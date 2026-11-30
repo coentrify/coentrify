@@ -1,6 +1,6 @@
 # Landing
 
-A spec for the three scripts that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default.
+A spec for the three scripts and the pre-push hook that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default.
 
 ## Merge
 
@@ -24,6 +24,12 @@ A spec for the three scripts that land work on the main branch when several agen
 - It runs every check it is given, then stages the paths it is given and commits them with the message, only when every check exits 0.
 - It refuses without a check, without a path, off the main branch, and while a merge is in progress. A check that builds takes the build lock, as in the main checks.
 
+## Pre-Push
+
+- A push without a version tag passes at once: the main checks gated every landing it carries, so a routine push costs nothing.
+- A push that carries a version tag runs the project's full chain on the tagged commit, and skips each check the main checks' record holds as passed on that tree, so the run at a version's close is never repeated.
+- It never reads the working tree, so another agent's unfinished work never fails it.
+
 ## The Check
 
 - A merge of a branch that holds the latest main lands it in one merge commit, its message's scope the story's id, `feat(STORY-1): description`.
@@ -34,4 +40,5 @@ A spec for the three scripts that land work on the main branch when several agen
 - Main checks that pass on a clean tree in a worktree, and a merge of that branch on main, print the checks as passed on the landed tree.
 - Main checks on a tree with a change or an untracked file record nothing, and a merge after them prints the tree as new.
 - A docs commit with a failing check commits nothing.
+- A push of main without a tag passes at once, with uncommitted work in the tree. A push with a version tag runs only the checks the record lacks for that tree.
 - Two runs that build on one tree, started together, both pass: the second waits for the first's build. A lock left by a killed run never stops the next.

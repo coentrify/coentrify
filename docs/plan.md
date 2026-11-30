@@ -9,4 +9,5 @@ Version 0.4.3: the split of Work Tracking, then the next filings, each brought t
 - A living page's stills keep their names, and an image stays small, #132, done
 - Proof shows its capture embedded, #133, done
 - A clip for a motion change, #134, done
+- A plain push, a pre-push hook that only runs at a version tag, #135, done
 - Call 0.4.3 (active)
