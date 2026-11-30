@@ -1,6 +1,6 @@
 # Silent Runs
 
-Every run the agent starts of a product with sound, a game above all, is silent.
+Every run the agent starts of a product with sound, a game above all, is silent, and stays off the director's screen and keyboard.
 
 ## Why
 
@@ -11,6 +11,12 @@ The director's focus stays unbroken.
 - The director works beside the agent, and sound from a preview an agent opened plays on until someone closes it in that agent's session.
 - A preview already open on a game is stopped at once.
 - The agent never starts a game session for the director to look at: the director runs the game, or checks the acceptance captures and videos.
+
+## Off The Screen
+
+- A run of the engine that draws nothing is headless. A run that needs a picture starts in the background, keeps its window off the screen, and hands the front back at once.
+- Capture runs are few, and one at a time through a lock, since each shares the machine with the director's own window.
+- A project builds a quiet runner for its engine from the Quiet Runner spec in the tools, and names it in its testing doc.
 
 ## In A Browser
 
