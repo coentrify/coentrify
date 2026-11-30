@@ -142,6 +142,7 @@ The unit of a list is the story. Each story of the current phase stands on exact
 - A ticket written before a template change passes on the sections of its own time.
 - A ticket an agent judges not ready for any other reason gets a `## To Refine` section naming what is still to spec, so the list catches it too.
 - A ticket's phase is its epic's. A ticket outside an epic is never on the list.
+- Every draft for coentrify that waits for the director stands on it too, linked ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
 - A story being built or reworked stands first.
 - The rest runs in the roadmap's order of epics, under each epic its stories, linked, with their tickets not yet ready, then its tickets outside a story.
 - A story leaves once every ticket of it is ready.
