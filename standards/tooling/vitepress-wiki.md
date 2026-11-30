@@ -17,6 +17,7 @@ The director reviews the docs, changelogs, captures and reels in the wiki while 
 - A new or deleted page is picked up in place: once the changes settle, the sidebar is rebuilt and the open pages reload. The server never restarts for it, since a burst of new pages would restart it over and over.
 - The wiki has one config file, `.vitepress/config`, and a session never creates a second one.
 - The watcher ignores the build output and the cache.
+- A build on a shared tree runs one at a time ([Parallel Agents](parallel-agents.md#landing)).
 - Every image enlarges on a click to the full window width, so the director judges a capture at full size. The arrow keys walk the page's images, Escape or a click closes it, a counter shows the position, and the hidden state has its own display rule.
 - Local search, last updated dates and clean URLs are on.
 - Headings are slugged as GitHub slugs them, set once in the config, so an anchor holds on GitHub, in an editor and the wiki. A log heading `## 12:57` links as `#1257`.

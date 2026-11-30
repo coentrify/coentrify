@@ -1,0 +1,10 @@
+{
+  "parallel-agents.md": {
+    "words": 635,
+    "reason": "several agents at once in one place: worktrees, models, the landing, its builds and the cleanup"
+  },
+  "vitepress-wiki.md": {
+    "words": 614,
+    "reason": "the wiki's setup, serving and build in one place"
+  }
+}

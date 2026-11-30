@@ -16,12 +16,13 @@ A spec for the three scripts that land work on the main branch when several agen
 - It refuses with no check named, while a merge is in progress, and while a merge holds the lock.
 - A failed check leaves its output in a log and the script prints where. The script exits with the failure.
 - It records each check that exited 0 against the tree it ran on, only where the working tree held nothing past its commit, untracked files included, at the run's start and at its end. The record stands in the repository's shared git folder, so a run in a builder's worktree is read where the branch lands.
+- A check that builds into the tree, such as the wiki's build, takes the build lock first, in the repository's shared git folder, and waits while another build holds it. A lock whose process is gone holds nothing.
 - It prints the five-minute load average and the core count last, for the conductor's next agent ([Agent Roles](../../standards/tickets-workflow/agent-roles.md#how-many)).
 
 ## Docs Commit
 
 - It runs every check it is given, then stages the paths it is given and commits them with the message, only when every check exits 0.
-- It refuses without a check, without a path, off the main branch, and while a merge is in progress.
+- It refuses without a check, without a path, off the main branch, and while a merge is in progress. A check that builds takes the build lock, as in the main checks.
 
 ## The Check
 
@@ -33,3 +34,4 @@ A spec for the three scripts that land work on the main branch when several agen
 - Main checks that pass on a clean tree in a worktree, and a merge of that branch on main, print the checks as passed on the landed tree.
 - Main checks on a tree with a change or an untracked file record nothing, and a merge after them prints the tree as new.
 - A docs commit with a failing check commits nothing.
+- Two runs that build on one tree, started together, both pass: the second waits for the first's build. A lock left by a killed run never stops the next.
