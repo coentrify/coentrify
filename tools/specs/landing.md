@@ -22,6 +22,8 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 ## Docs Commit
 
 - It runs every check it is given, then stages the paths it is given and commits them with the message, only when every check exits 0.
+- A listed path that is gone, such as a renamed page's old path, is staged as its deletion.
+- The commit holds the listed paths alone, `git commit -- <paths>`, whatever else is staged, so another agent's staged files stay as they were ([Verify Staging Before Committing](../../standards/commits/verify-staging-before-committing.md)).
 - It refuses without a check, without a path, off the main branch, and while a merge is in progress. A check that builds takes the build lock, as in the main checks.
 
 ## Pre-Push
@@ -40,5 +42,7 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - Main checks that pass on a clean tree in a worktree, and a merge of that branch on main, print the checks as passed on the landed tree.
 - Main checks on a tree with a change or an untracked file record nothing, and a merge after them prints the tree as new.
 - A docs commit with a failing check commits nothing.
+- A docs commit given a renamed page's old and new path commits the rename.
+- A docs commit with another agent's files staged commits its own paths alone, and leaves the others staged.
 - A push of main without a tag passes at once, with uncommitted work in the tree. A push with a version tag runs only the checks the record lacks for that tree.
 - Two runs that build on one tree, started together, both pass: the second waits for the first's build. A lock left by a killed run never stops the next.

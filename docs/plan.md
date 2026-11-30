@@ -10,4 +10,5 @@ Version 0.4.3: the split of Work Tracking, then the next filings, each brought t
 - Proof shows its capture embedded, #133, done
 - A clip for a motion change, #134, done
 - A plain push, a pre-push hook that only runs at a version tag, #135, done
+- A docs commit takes a rename and its own paths alone, #136, done
 - Call 0.4.3 (active)
