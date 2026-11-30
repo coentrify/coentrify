@@ -9,7 +9,8 @@ The director can reproduce every state a capture shows.
 ## Captures
 
 - A capture belongs to one ticket and is taken while that ticket is in progress, to see that what was just made looks good. It goes in the ticket's Done part ([The Done Part](../tickets-workflow/the-done-part.md)). There is no capture batch of every level at the close.
-- A later ticket that changes what an earlier capture shows takes a new capture under a new file name. A capture is never retaken under its old name, which would erase the step before.
+- A still that proves one ticket's state takes a name of its own, and is never retaken under it, so an archived ticket's Done part keeps showing what landed. A later ticket that changes what it shows takes a new capture under a new name.
+- A page that shows a living tool or screen keeps its stills under one name each, retaken as the thing changes, only where that part changed. Git holds the step before.
 - A report that hands a visible change made outside a ticket to the director carries its picture. A ticket's picture stands in its Done part.
 - Wait for the intro to settle before a still. Capture only what changed, plus a sanity check.
 - Every capture is read before it goes on the page ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
