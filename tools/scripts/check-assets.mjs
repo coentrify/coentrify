@@ -8,7 +8,8 @@
 // the installed package, beside the game's own.
 //
 // It fails when the style leaves a field empty, when a list does not link the style or leaves a field of
-// its blueprint empty, when an entry leaves a field empty or names a trait that does not exist, and when
+// its blueprint empty, when an entry leaves a field empty, its sheet included, which is none for an asset
+// without a shape, or names a trait that does not exist, and when
 // an entry's states miss a state that one of its traits needs.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -23,7 +24,7 @@ const MARKDOWN = '.md';
 const BLUEPRINT = 'Blueprint';
 const STYLE_FIELDS = ['Realism', 'Detail', 'Palette', 'Materials', 'Light', 'References'];
 const BLUEPRINT_FIELDS = ['Style', 'Scale', 'Materials', 'Decoration', 'Reference set'];
-const ENTRY_FIELDS = ['For', 'Traits', 'Look', 'Where', 'States', 'Files'];
+const ENTRY_FIELDS = ['For', 'Traits', 'Look', 'Where', 'States', 'Sheet', 'Files'];
 const HEADING = /^## (.+)$/;
 const FIELD = /^- ([^:]+): ?(.*)$/;
 const NEEDS = /^Needs: (.+?)\.?$/;

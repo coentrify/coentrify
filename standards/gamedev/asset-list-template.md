@@ -22,6 +22,7 @@ Assets of one kind come from one blueprint and are shown together, so the list i
 - `- Look:` what sets it apart within the blueprint, its silhouette first.
 - `- Where:` the scenes or the areas.
 - `- States:` its states by name, the ones its traits need included. Its variants and animations go with them.
+- `- Sheet:` the sheet the director picked it from, for an asset with a shape, or none ([Asset Layers](asset-layers.md#the-layers)).
 - `- Files:` the source and the exported asset.
 
 ## Per Type
