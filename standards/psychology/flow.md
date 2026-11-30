@@ -23,6 +23,7 @@ Absorption is what a player comes back for, and its conditions are the part a ga
 - [Communicate State](../gamedev/game-design-laws-ui.md#communicate-state) - immediate feedback
 - [Always Something To Do](../gamedev/game-design-laws-experience.md#always-something-to-do) - no stretch without something to do
 - [Fun First](../gamedev/game-design-laws-experience.md#fun-first) and [Friction In The World](../gamedev/game-design-laws-world.md#friction-in-the-world) - absorption in the loop
+- [No Dead Ends](../gamedev/game-design-laws-world.md#no-dead-ends) - movement that never has to turn back
 
 ## Related
 

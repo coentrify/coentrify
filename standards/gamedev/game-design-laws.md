@@ -106,6 +106,7 @@ The full text is in [Game Design Laws: World](game-design-laws-world.md).
 - [Friction In The World](game-design-laws-world.md#friction-in-the-world) - friction is something the player does there, never a menu or a wait
 - [No Artificial Gates](game-design-laws-world.md#no-artificial-gates) - out of reach for a reason the world gives, never an arbitrary one
 - [Contrast](game-design-laws-world.md#contrast) - dense and sparse, danger and safety, set each other off in space and through time
+- [No Dead Ends](game-design-laws-world.md#no-dead-ends) - every route is part of a loop, and a dead end stays only on purpose
 
 ### Own Style
 

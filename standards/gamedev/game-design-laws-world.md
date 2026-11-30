@@ -56,6 +56,14 @@ A world lives by the contrast between dense and sparse, and between danger and s
 
 Rests on: [Attention Restoration](../psychology/attention-restoration.md), [Optimal Arousal](../psychology/optimal-arousal.md), [Reference Dependence](../psychology/reference-dependence.md), [Habituation](../psychology/habituation.md), [Predictability](../psychology/predictability.md), [Variable Reward Schedules](../psychology/variable-reward-schedules.md).
 
+## No Dead Ends
+
+Relevant for: a world the player travels freely.
+
+Every route is part of a loop, so movement and a chase can always go on, and the player never backtracks the way they came. A dead end stays only on purpose: it hides a reward or a secret, or closes a set piece, and the world shows it is one before the player commits. Once the world exists as data, a test over its paths fails on a place with a single way in that is not marked as an intended dead end.
+
+Rests on: [Flow](../psychology/flow.md), [Cognitive Maps](../psychology/cognitive-maps.md).
+
 ## Related
 
 - [Game Design Laws: Experience](game-design-laws-experience.md)

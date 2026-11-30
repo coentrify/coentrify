@@ -31,6 +31,7 @@ A gate that waits on taste stalls an agent, and a question tied to a law turns t
 - Lore: is the message in the experience, never inserted? ([Embedded Relevance](game-design-laws-story.md#embedded-relevance))
 - World Building: can the player find the way? ([Wayfinding](wayfinding.md))
 - World Building: do dense and sparse, danger and safety set each other off? ([Contrast](game-design-laws-world.md#contrast))
+- World Building: is every route part of a loop, each dead end there on purpose? ([No Dead Ends](game-design-laws-world.md#no-dead-ends))
 - Gameplay: does the player want each thing before having it, and earn it? ([Desire Before Reward](game-design-laws-progress.md#desire-before-reward), [Earned Progress](game-design-laws-progress.md#earned-progress))
 - Gameplay: do the systems open possibilities? ([Emergent Gameplay](game-design-laws-progress.md#emergent-gameplay))
 - Vertical Slice: do its look, sound and play carry one message, and is what it taught written into the style? ([In Harmony](game-design-laws-own-style.md#in-harmony), [Asset Layers](asset-layers.md))
