@@ -17,7 +17,7 @@ Every message from the director runs through these steps before any work on it s
 - Classify every unit in the same pass ([Classifying A Unit](#classifying-a-unit)).
 - Turn each unit of work into a ticket that meets the Definition of Ready. A unit that needs no explanation becomes a short ticket, its empty sections `` `-` ``. The ticket holds the director's words parsed, never extended ([Docs Hold Only What The Director Decided](../behavior/docs-hold-only-what-the-director-decided.md)). A unit that cannot be made ready yet becomes a ticket all the same, with its question.
 - Work the director wants now, however small or urgent, still gets its ticket first, and is built at once.
-- A new epic gets its phase ([Work Tracking](work-tracking.md#phases)). Work that does not serve the current phase's goal is filed for its own phase.
+- A new epic gets its phase ([Work Tracking: Phases](work-tracking-phases.md)). Work that does not serve the current phase's goal is filed for its own phase.
 - Schedule it where the director named. Without a name: a bug or debt that hurts the current phase's goal goes into an epic of the current phase, and any other waits in its epic in a later phase ([Dev Tiers](../behavior/dev-tiers.md)). Something new while a version stabilizes goes into its epic ([Stabilize Before Adding](stabilize-before-adding.md)). "For later", "after the release" and "feedback for now" land in their epic and phase, built later and never parked. Anything else lands in its epic and phase, a new epic in its phase where none fits, and the report says so. Work for a phase beyond the next one joins the dump in `docs/ideas/` instead ([Processing The Ideas](processing-the-ideas.md)).
 - Report: a line per ticket created, its id, its context and a title of a few words ([The Conductor](the-conductor.md#what-it-says)). The agent's own decisions stand in the ticket's Veto section.
 
@@ -26,7 +26,7 @@ Every message from the director runs through these steps before any work on it s
 - A feature, a bug, a piece of debt, a piece of docs work, a spike or an epic is work.
 - An undecided idea becomes a ticket in its epic, its open point under Question, unless it is a maybe to investigate now ([A Maybe Is A Trigger To Investigate](../behavior/a-maybe-is-a-trigger-to-investigate.md)). An idea for the next phase gets its ticket with the director's words and little more, refined once its phase comes. One for a phase beyond the next waits in the dump ([Processing The Ideas](processing-the-ideas.md)).
 - A question for the director goes into the ticket it is about, under Question, which puts the ticket on the refine list.
-- An answer to an open question goes where [Work Tracking](work-tracking.md#the-open-questions) says.
+- An answer to an open question goes where [Work Tracking: Refinement](work-tracking-refinement.md#the-open-questions) says.
 - Feedback from someone outside the project waits for the director's review before it becomes work.
 - An instruction about how to work goes to the project's docs, or into the project's standards once the director says it holds everywhere.
 
@@ -36,7 +36,7 @@ A finding in the middle of other work is filed by its kind ([Note Issues](../beh
 
 - Technical (smell, suppression, deprecated pattern, missing test, missing tool or process) -> a debt ticket.
 - A clear bug, where the build does not do what its feature doc or spec says -> a bug ticket.
-- A functional doubt, where the intended behavior itself is unclear -> a question in the ticket it is about, which the refine list shows ([Work Tracking](work-tracking.md#the-open-questions)), never a bug ticket and never a fix.
+- A functional doubt, where the intended behavior itself is unclear -> a question in the ticket it is about, which the refine list shows ([Work Tracking: Refinement](work-tracking-refinement.md#the-open-questions)), never a bug ticket and never a fix.
 - A functional doc out of date or wrong (feature doc, spec) -> a small fix rides on the current ticket's go as a Veto line. A larger gap is a docs ticket.
 - A missing prerequisite -> a ticket of its own, named in the current ticket's Depends On, so the builder takes it first once it has its go ([Backward-Trace Missing Prerequisites](../behavior/backward-trace-missing-prerequisites.md)).
 - A sweep -> one debt ticket that lists every instance, or an epic when the sweep is too big for one item ([Sweeps Enumerate Into Tech-Debt First](../behavior/sweeps-enumerate-into-tech-debt-first.md)).
@@ -68,7 +68,7 @@ A ticket is ready to be scheduled and built when every one of these holds. The w
 - Every question that decides what gets built is answered.
 - It is the smallest piece that gives an actual feature. Anything larger becomes a story of smaller tickets.
 - It belongs to the current phase.
-- The tickets it waits on are named, each of its own story ([Work Tracking](work-tracking.md#stories)).
+- The tickets it waits on are named, each of its own story ([Work Tracking: Stories](work-tracking-stories.md)).
 
 ## Building
 
@@ -78,9 +78,9 @@ A ticket with its go is built from the plan and checked against the Definition o
 
 A refinement makes the current phase's tickets ready, one story from the refine list at a time, its tickets' questions together. Only the current phase is refined: the director's attention goes to what this phase needs, and a later phase refined now is refined again once things change.
 
-- The refine list carries links alone, and the chat points to it without repeating what a ticket holds, except a creative choice at `guided`, which the chat asks in full ([Creative Agency](../autonomy/creative-agency.md#asking-at-guided)). The director works from the ticket, its questions shaped as [Work Tracking](work-tracking.md#the-open-questions) says.
+- The refine list carries links alone, and the chat points to it without repeating what a ticket holds, except a creative choice at `guided`, which the chat asks in full ([Creative Agency](../autonomy/creative-agency.md#asking-at-guided)). The director works from the ticket, its questions shaped as [Work Tracking: Refinement](work-tracking-refinement.md#the-open-questions) says.
 - A scheme, a mechanic or an idea grown big enough to discuss gets a ticket of its own, so a ticket never carries several at once.
-- Answers go where [Work Tracking](work-tracking.md#the-open-questions) says, and a ticket that passes leaves the refine list by itself.
+- Answers go where [Work Tracking: Refinement](work-tracking-refinement.md#the-open-questions) says, and a ticket that passes leaves the refine list by itself.
 - Unblock as much as possible: a question goes into a ticket only when its choice is costly to undo or the director's words leave it open. A point whose recommended answer follows from the docs and is cheap to change is decided by the agent and written under Veto, so the ticket stays ready.
 - Every Veto line is checked for what it implies: a decision that grows the work or reaches into another feature becomes a question, or a ticket of its own.
 - Whatever has to be found out about how things are now is a spike for the scout, so refinement itself stays fast.
@@ -94,7 +94,7 @@ The director steers, decides and accepts. The agents groom.
 - The checks come in two layers. Code checks the structure: every section of the type's set present, the id and its prefix, the phase current, the dependencies inside the ticket's own story. An agent checks the rest: the current situation against the product, the entry points from every state the user can arrive in, the criteria functional, single and matching the goal, the ticket against its feature doc, each fact said once, vague words, whether it can be split.
 - A ticket held back from the planning page carries its reason in itself, under To Refine or as a workshop mark, so the readiness check keeps it on the refine list.
 - A bug that does not reproduce at first is traced, never handed back as a question: every route to the reported state is tried, each seeded scenario, a fresh start after other stored data in the same session, the state a service keeps across a fresh start, and every build the director uses, since builds can write their state at different moments. Only what no run can find goes to the director. A rework gets the same trace, and its Entry Points open with `The director's route:`, the moment and the scenario the director played, in the director's words.
-- The planning page lists every story whose tickets are all ready ([Work Tracking](work-tracking.md#the-lists)), links alone, each after its id. The director reads the tickets.
+- The planning page lists every story whose tickets are all ready ([Work Tracking: The Lists](work-tracking-the-lists.md)), links alone, each after its id. The director reads the tickets.
 - A planning is a final check: go or no go. A little question can still be settled there. Anything structural or undecided belongs to refinement first.
 - The template keeps changing, so a ticket is checked against the latest template the moment it goes on the planning page, never in a sweep. A ticket written before a change keeps its shape until it comes up.
 - Once its builder meets the Definition of Done, a ticket is done on its story's branch with its Done part. The story lands on main once every ticket in it is done, in one merge, and reaches the accept list. A heal lands on its own. The director accepts a story, never a ticket of one: on main, by using it through from its page with the Done parts beside it, and never checks out a branch. The story's builder and branch are kept until the verdict.

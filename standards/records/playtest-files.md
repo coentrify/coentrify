@@ -24,7 +24,7 @@ A playtest file records what was felt about a build, and the next build is held 
 
 - Write the file right after the log entry, before anything else is done with the feedback. Never afterward on request.
 - Feedback stays feedback: its units go where the project's workflow files new work, such as the intake of [Work Workflow](../tickets-workflow/work-workflow.md), where the director's "feedback for now" or "not for now" means built later in its epic and phase, never held.
-- In the tickets workflow, a story's done list marks what the last playtest has not seen: an `Untested` line above the tickets landed since, and a line parting them from the ones played. The last playtest's moment is the first commit of the newest playtest file. A story whose done tickets were all played shows no line ([Work Tracking](../tickets-workflow/work-tracking.md#stories)).
+- In the tickets workflow, a story's done list marks what the last playtest has not seen: an `Untested` line above the tickets landed since, and a line parting them from the ones played. The last playtest's moment is the first commit of the newest playtest file. A story whose done tickets were all played shows no line ([Work Tracking: Stories](../tickets-workflow/work-tracking-stories.md)).
 
 ## Outside Playtesters
 

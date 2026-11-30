@@ -1,6 +1,6 @@
 # Game Phases
 
-A game goes through four stages, and each stage holds phases. A phase ends at a phase gate. The page shape of a phase is in [Work Tracking](../tickets-workflow/work-tracking.md#phases), and the game layer around the phases in [Game Work Workflow](game-work-workflow.md).
+A game goes through four stages, and each stage holds phases. A phase ends at a phase gate. The page shape of a phase is in [Work Tracking: Phases](../tickets-workflow/work-tracking-phases.md), and the game layer around the phases in [Game Work Workflow](game-work-workflow.md).
 
 ## Why
 

@@ -1,6 +1,6 @@
 # Prototype Phase Template
 
-The Prototype phase page holds what the prototype tries and what it should answer, in fixed sections beside its goal, its gate and its Done When ([Work Tracking](../tickets-workflow/work-tracking.md#phases)).
+The Prototype phase page holds what the prototype tries and what it should answer, in fixed sections beside its goal, its gate and its Done When ([Work Tracking: Phases](../tickets-workflow/work-tracking-phases.md)).
 
 ## Why
 

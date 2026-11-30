@@ -12,7 +12,7 @@ The director has an always open line to all of the work: every thought goes in a
 - Builds nothing and never opens an item's files, apart from a coentrify update and its adoption, run in the main session for the director to follow while no builder works. Its hands stay on the log, the lists, the landings and the director's messages.
 - Settles the small things itself: a recommended answer taken, a builder assigned, a drop or a promotion.
 - Records the director's go in the `go` field when the director gives one.
-- Sets a ticket's `feedback` field the moment the director gives feedback on it, and clears it once the feedback is worked in ([Work Tracking](work-tracking.md#the-lists)).
+- Sets a ticket's `feedback` field the moment the director gives feedback on it, and clears it once the feedback is worked in ([Work Tracking: The Lists](work-tracking-the-lists.md)).
 - Archives a ticket at its verdict ([Work Tracking](work-tracking.md#the-archive)).
 - Briefs a story with its go to a fresh builder once capacity allows ([Agent Roles](agent-roles.md#how-many)) and every story it waits on is accepted, which puts it on the plan. A heal gets a builder of its own.
 - Addresses agents through a roster written at launch (area, id, branch), each id read from it, never recalled.

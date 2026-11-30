@@ -22,7 +22,7 @@ Trying things: a greybox, the outline and the size of the map, features. A proto
 
 - Concept is a dump of ideas, and unorganized by nature. Its material is parsed from the director's prompts and brainstorms into `docs/ideas/`.
 - The phases of Concept may overlap and loop back.
-- A phase page holds its goal, its gate and its Done When, never the content itself ([Work Tracking](../tickets-workflow/work-tracking.md#phases)).
+- A phase page holds its goal, its gate and its Done When, never the content itself ([Work Tracking: Phases](../tickets-workflow/work-tracking-phases.md)).
 - From Design on, the overview stays the short functional description of the game, and the decided docs take over the detail ([Docs Folder Structure](../docs/docs-folder-structure.md#knowledge)).
 - The flavors a game picks stand in `docs/flavors.md` from the Idea on, as they are decided ([Game Flavors](game-flavors.md)).
 - Concept's gathering is logged, and needs no tickets. A prototype is tracked by its one ticket ([Prototype Mode Is Speed First](../behavior/prototype-mode-is-speed-first.md)).

@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.4.3](0.4.3.md) - a round of filings
 - [0.4.2](0.4.2.md) - a round of filings: time in a browser case, waiting drafts on the refine list, a rework checked from the director's route, every ticket in a story, and what the last playtest has not seen
 - [0.4.1](0.4.1.md) - the phase gates and the rest of the filings from prototyping: a vertical slice, a gate called on its purpose with a sweep of the standards, a push setting, a draft's home, and Away Time
 - [0.4.0](0.4.0.md) - the first filings from prototyping a game on a dev machine: required standards in an update, checks recorded per tree, the work in progress on the plan, and a test world for assets
