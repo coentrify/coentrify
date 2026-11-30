@@ -1,6 +1,6 @@
 # Captures And Reels
 
-The day-to-day proof of a game change is a capture or a reel from the seeded scenarios, never a hand recording. One capture script per level labels its stills by the ticket's id and writes them into the wiki's image folder, linked from the ticket's Done part. One reel script per level records highlights as segments and joins them into one video with the game's own sound.
+The day-to-day proof of a game change is a capture or a reel from the seeded scenarios, never a hand recording. One capture script per level labels its stills by the ticket's id and writes them into the wiki's image folder, embedded in the ticket's Done part. One clip command records a short clip of one scenario. One reel script per level records highlights as segments and joins them into one video with the game's own sound.
 
 ## Why
 
@@ -14,6 +14,10 @@ The director can reproduce every state a capture shows.
 - A report that hands a visible change made outside a ticket to the director carries its picture. A ticket's picture stands in its Done part.
 - Wait for the intro to settle before a still. Capture only what changed, plus a sanity check.
 - Every capture is read before it goes on the page ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
+
+## Clips
+
+- A ticket that changes how something moves records a clip with the clip command, built once, which steps the scene a frame at a time. The clip goes into an ignored clips folder the local wiki serves, and the Done part embeds it from there, which a hygiene check holds.
 
 ## Reels
 
