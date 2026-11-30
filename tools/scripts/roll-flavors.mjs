@@ -13,7 +13,7 @@
 //   - Naming: favor Serious Names - the reason
 //   - Death: Respawn - what the pick covers, where a layer holds several
 //
-// check fails on a flavor that Game Flavors does not hold, on two picks that conflict, on a pick whose need
+// check fails on a doc that is not there, on a flavor that Game Flavors does not hold, on two picks that conflict, on a pick whose need
 // is not picked, and on a pick that is ruled out. A game's own strategy at a layer the catalog lacks passes,
 // and check names that layer as one to file. roll draws a flavor for the layer at
 // random, among the ones that fit the picks so far and are not ruled out, and prints the line to add with
@@ -205,6 +205,9 @@ const picked = picks(doc, all, stances, newLayers);
 const names = picked.map(([, name]) => name).filter((name) => name !== null);
 
 if (command === 'check') {
+  if (!existsSync(doc)) {
+    fail(`${doc} is not there, so no pick was checked. Name the doc that holds the game's picks.`);
+  }
   const problems = problemsOf(all, names, stances);
   if (problems.length) {
     fail(`${doc} does not hold:\n${list(problems)}`);
@@ -257,7 +260,7 @@ if (fits.length === 0) {
 }
 const rolled = fits[randomInt(fits.length)];
 console.log(`- ${layer}: ${rolled}`);
-console.log(`Rolled from the ${fits.length} that fit. Add the line to ${doc}, and run check.`);
+console.log(`Rolled from the ${fits.length} that fit. Add the line to ${doc}${existsSync(doc) ? '' : ', which is not there yet, so it starts the doc'}, and run check.`);
 const favored = fits.filter((name) => stances.favor.has(name));
 if (favored.length) {
   console.log('Favored, to consider strongly before taking the draw:');
