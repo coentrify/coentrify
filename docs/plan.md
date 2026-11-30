@@ -7,4 +7,5 @@ Version 0.4.3: the split of Work Tracking, then the next filings, each brought t
 - A law against dead ends in an open world, #130, done
 - One build at a time on the main tree, #131, done
 - A living page's stills keep their names, and an image stays small, #132, done
+- Proof shows its capture embedded, #133, done
 - Call 0.4.3 (active)
