@@ -99,13 +99,13 @@ A story is one layer between the epic and the ticket: the unit the director refi
 - A story of debt or docs is a group of tickets of one epic that share an area and the load of their checks.
 - A debt story gets a go and no verdict: it ends when its last ticket lands. A docs story gets the director's verdict, like a feature, since the director decides what the docs say.
 - A debt story is cut in refinement to be light, with no browser suite, or heavy, never mixed.
-- A ticket names its story in its `story` field. A ticket outside any story is the exception, refined, planned and accepted by itself. Loose tickets of one epic are grouped into a story, so they show as one line and get one go and one agent.
+- A ticket names its story in its `story` field. Every ticket of the current phase stands in a story, a heal and an epic apart, so the planning page holds stories alone. One not yet in a story waits on the refine list, marked to be put in one. The project's filing script refuses a ticket of the current phase without its story, and a hygiene check fails one.
 - A story is a page in `stories` with an id of its own, `STORY-8`, and its epic in its `epic` field: what to use, and how to reach and test it: a seeded scenario, a level, an editor, or the wiki page for docs.
 - The wiki lists a story's tickets on its page from their `story` field, in three lists: to refine, ready and done. A rework ticket carries a rework mark there.
 - A story's done list runs newest first, and each line ends with the date and time its ticket was done, read from its landing commit: `` `2026-12-31` `11:23` ``.
 - The director gives a story's go and verdict by its id: `STORY-8 go`, `STORY-8 accepted`.
 - A story is sized to fit one builder's context. One that does not fit is split in refinement.
-- A ticket waits only inside its story: its Depends On names tickets of its own story, the builder's order. Two tickets outside a story that depend on each other go into a story together.
+- A ticket waits only inside its story: its Depends On names tickets of its own story, the builder's order.
 - A story can be blocked on a story, the level the go is given at. Its page names the stories it waits on under Depends On, only where the order matters.
 - A block is avoided first: the order is made irrelevant, each story started by itself from a skeleton or a seeded scenario, or the shared piece is extracted into a small story of its own that unblocks both.
 - A blocked story is refined and given its go like any other. It gets no builder until its blocker is accepted, or merged where a debt story gets no verdict.
@@ -115,7 +115,7 @@ A story is one layer between the epic and the ticket: the unit the director refi
 
 Every list but the roadmap is a view the wiki generates from the tickets, the way a data loader reads each ticket's folder, front matter and parts at build time, and so are its lists of tickets per folder and per epic. The repository holds the list pages, each with its title and hand-kept sections, and never a generated list, which would go stale. The dev server regenerates a list the moment a file changes. Nobody moves a line by hand: a ticket's place follows from facts written once.
 
-The unit of a list is the story. Each story of the current phase stands on exactly one list: the first whose condition it meets, in this order. A ticket outside a story stands on one the same way, as a story of one ticket. Refine is the fallback, so nothing falls through. A story's own tickets show on its page. A later phase's story stands on none. Its epic and phase are its home. An epic stands on none either. The roadmap is its home.
+The unit of a list is the story. Each story of the current phase stands on exactly one list: the first whose condition it meets, in this order. A heal stands on one the same way, as a story of one ticket. Refine is the fallback, so nothing falls through. A story's own tickets show on its page. A later phase's story stands on none. Its epic and phase are its home. An epic stands on none either. The roadmap is its home.
 
 - `processing.md` - every story with a ticket that carries a `feedback` field, which keeps it off the director's inboxes until the conductor clears the field.
 - `accept.md` - every story with open tickets, each with a Done part, in landing order read from git. Debt never waits there, since it lands archived.
@@ -129,7 +129,6 @@ The unit of a list is the story. Each story of the current phase stands on exact
 - A list page holds its title, its list and its hand-kept sections, never a text on how the list works: the rules stand in the standards, once.
 - A hygiene check fails a current-phase ticket whose story stands on no list, or that stands on none by itself, and prose on a list page that explains its list.
 - A hygiene check fails a ticket whose Depends On names a ticket outside its story, and a story whose Depends On names anything but a story.
-- A hygiene check fails more than three tickets of one epic outside a story on the planning page.
 - The plan's logic lives in one module that the wiki's loader and a command-line script share, so an agent reads the plan without the wiki.
 - An agent finds tickets with `ls` and a grep on the front matter, never by reading a whole folder.
 - Continuous activities ("Resolve bugs", "Add tests") are never items. A testing push is an epic with a name of its own.
@@ -144,7 +143,7 @@ The unit of a list is the story. Each story of the current phase stands on exact
 - A ticket's phase is its epic's. A ticket outside an epic is never on the list.
 - Every draft for coentrify that waits for the director stands on it too, linked ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
 - A story being built or reworked stands first.
-- The rest runs in the roadmap's order of epics, under each epic its stories, linked, with their tickets not yet ready, then its tickets outside a story.
+- The rest runs in the roadmap's order of epics, under each epic its stories, linked, with their tickets not yet ready, then its tickets still to be put in a story.
 - A story leaves once every ticket of it is ready.
 - The list ends with a `## Last In Phase` section: every ticket marked `last` until each unmarked ticket of its phase is archived.
 - A blocked story's tickets are read again once its blocker is accepted, since what the blocker settled can change them.
