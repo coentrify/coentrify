@@ -26,6 +26,7 @@ Assets of one kind come from one blueprint and are shown together, so the list i
 - `- Sheet:` the sheet the director picked it from, for an asset with a shape, or none ([Asset Layers](asset-layers.md#the-layers)).
 - `- Files:` the source and the exported asset.
 - A line per point of the meta spec that its blueprint leaves to it, `- Brand: Rook Motors`. A point left out on purpose reads as none with its reason in a few words, `- Interior: none - seen only from outside`, so it is never taken for a gap. A point still undecided reads as open, and an entry with a sheet leaves no point open.
+- A `Brand` or `Maker` answer links its brand's entry, and the asset takes its emblem from there ([Content Template](content-template.md#the-kinds)).
 
 ## Starter Meta Specs
 

@@ -12,9 +12,9 @@
 // without a shape, or names a trait that does not exist, and when
 // an entry's states miss a state that one of its traits needs. An entry answers every point of its
 // blueprint's meta spec that the blueprint does not answer itself, a none with its reason, and an entry with
-// a sheet leaves no point open.
+// a sheet leaves no point open. A Brand or Maker answer links an existing brand entry.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const USAGE = 'usage: check-assets.mjs [folder]';
@@ -35,6 +35,9 @@ const NAMES = /, | and /;
 const NONE = /^none\.?$/i;
 const OPEN = /^open\.?$/i;
 const BARE_NONE = /^none\.?$/i;
+const BRAND_POINTS = ['brand', 'maker'];
+const LINK = /\]\(([^)\s#]+)(#[^)]*)?\)/;
+const NONE_WITH_REASON = /^none\b/i;
 
 // The sections of a page by their heading, each with its lines.
 function sections(path) {
@@ -156,6 +159,16 @@ for (const file of lists) {
     const bare = points.filter((point) => BARE_NONE.test(entry.get(point.toLowerCase()) ?? ''));
     if (bare.length) {
       problems.push(`${path}, ${name}: ${bare.join(', ')} none with no reason. Write each as none - and the reason`);
+    }
+    for (const point of BRAND_POINTS) {
+      const answer = entry.get(point) ?? '';
+      if (!answer || NONE_WITH_REASON.test(answer) || OPEN.test(answer)) {
+        continue;
+      }
+      const link = answer.match(LINK);
+      if (!link || !existsSync(join(dirname(path), link[1]))) {
+        problems.push(`${path}, ${name}: its ${point} names no brand entry. Link the brand's entry in the content`);
+      }
     }
     const sheet = entry.get('sheet') ?? '';
     const open = points.filter((point) => OPEN.test(entry.get(point.toLowerCase()) ?? ''));
