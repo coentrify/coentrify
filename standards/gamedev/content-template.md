@@ -8,12 +8,12 @@ The lore stays the full story, readable in one go, and fifty side characters sti
 
 ## The Kinds
 
-- The kinds are the game's own, such as characters, questlines, places and references.
+- The kinds are the game's own, such as characters, questlines, places and references. Something new that will come more than once is a kind of its own, and its fields are asked before its first entry is made ([Asset List Template](asset-list-template.md)).
 - The main questline and its key people are skeleton, and stay in the lore. Side questlines and side characters are content ([Game Phases: Design](game-phases-design.md#lore)).
 
 ## The Overview
 
-- A kind's `overview.md` opens with `## Fields`: the fields its entries carry, such as role, home, trait and voice for a character, or giver, goal, steps and reward for a questline.
+- A kind's `overview.md` opens with `## Fields`, its meta spec: the fields every entry answers, such as role, home, trait and voice for a character, or giver, goal, steps and reward for a questline.
 - `## Entries` follows, a line per entry: its link and one line of description.
 
 ## An Entry

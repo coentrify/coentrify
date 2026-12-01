@@ -9,10 +9,11 @@ Assets of one kind come from one blueprint and are shown together, so the list i
 ## The List
 
 - It opens with `## Blueprint`: a `- Style:` line that links `style.md`, then what the type adds to the style ([Asset Layers](asset-layers.md)).
-- The blueprint's lines: `- Scale:` the size of who uses it, `- Materials:`, `- Decoration:`, `- Reference set:` or none, and `- Meta spec:` the points every entry of the type answers, in four groups: what it is called and whose it is, its outside, its inside, and what it does. Its guidelines and artistic choices follow ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
+- The blueprint's lines: `- Scale:` the size of who uses it, `- Materials:`, `- Decoration:`, `- Reference set:` or none, and `- Meta spec:` the points every entry of the type answers, in four groups: what it is called and whose it is, its outside, its inside, and what it does.
+- The blueprint answers a point itself where the answer holds for every asset of the type, with its reason, `- Doors: none - nothing of the type opens`, and its entries never repeat it. Its guidelines and artistic choices follow ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
 - It links to where the assets are shown together ([Shown Together](game-design-laws-own-style.md#shown-together)).
 - It holds an entry per asset, under its own heading, named as the game names it.
-- A type gets its list the first time an asset of it is made.
+- A type gets its list, its blueprint and its meta spec before the first asset of it is made. Something new that will come more than once, such as a line of parody car brands, is a type of its own: the first question is what every one of it answers.
 - `check-assets.mjs` checks every list against its style, its blueprint and the traits of its entries ([Asset Layers](asset-layers.md#how-to-apply)).
 
 ## Every Entry
@@ -24,7 +25,7 @@ Assets of one kind come from one blueprint and are shown together, so the list i
 - `- States:` its states by name, the ones its traits need included. Its variants and animations go with them.
 - `- Sheet:` the sheet the director picked it from, for an asset with a shape, or none ([Asset Layers](asset-layers.md#the-layers)).
 - `- Files:` the source and the exported asset.
-- A line per point of the meta spec, `- Brand: Rook Motors`. An answer can be none, on purpose, or open while it is undecided. An entry with a sheet leaves no point open.
+- A line per point of the meta spec that its blueprint leaves to it, `- Brand: Rook Motors`. A point left out on purpose reads as none with its reason in a few words, `- Interior: none - seen only from outside`, so it is never taken for a gap. A point still undecided reads as open, and an entry with a sheet leaves no point open.
 
 ## Starter Meta Specs
 

@@ -11,7 +11,8 @@
 // its blueprint empty, when an entry leaves a field empty, its sheet included, which is none for an asset
 // without a shape, or names a trait that does not exist, and when
 // an entry's states miss a state that one of its traits needs. An entry answers every point of its
-// blueprint's meta spec, with none or open allowed, and an entry with a sheet leaves no point open.
+// blueprint's meta spec that the blueprint does not answer itself, a none with its reason, and an entry with
+// a sheet leaves no point open.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,6 +34,7 @@ const NEEDS = /^Needs: (.+?)\.?$/;
 const NAMES = /, | and /;
 const NONE = /^none\.?$/i;
 const OPEN = /^open\.?$/i;
+const BARE_NONE = /^none\.?$/i;
 
 // The sections of a page by their heading, each with its lines.
 function sections(path) {
@@ -132,7 +134,11 @@ for (const file of lists) {
     if (blueprint.get('style') && !blueprint.get('style').includes(STYLE)) {
       problems.push(`${path}, ${BLUEPRINT}: the style line does not link ${STYLE}`);
     }
-    points = names(blueprint.get(META_SPEC) ?? '');
+    const all = names(blueprint.get(META_SPEC) ?? '');
+    for (const point of all.filter((point) => BARE_NONE.test(blueprint.get(point.toLowerCase()) ?? ''))) {
+      problems.push(`${path}, ${BLUEPRINT}: ${point} is none with no reason. Write it as none - and the reason`);
+    }
+    points = all.filter((point) => !blueprint.get(point.toLowerCase()));
   }
   for (const [name, lines] of page) {
     if (name === BLUEPRINT) {
@@ -146,6 +152,10 @@ for (const file of lists) {
     const unanswered = missing(entry, points);
     if (unanswered.length) {
       problems.push(`${path}, ${name}: the meta spec's ${unanswered.join(', ')} unanswered. Answer each, none or open while undecided`);
+    }
+    const bare = points.filter((point) => BARE_NONE.test(entry.get(point.toLowerCase()) ?? ''));
+    if (bare.length) {
+      problems.push(`${path}, ${name}: ${bare.join(', ')} none with no reason. Write each as none - and the reason`);
     }
     const sheet = entry.get('sheet') ?? '';
     const open = points.filter((point) => OPEN.test(entry.get(point.toLowerCase()) ?? ''));
