@@ -51,16 +51,16 @@ The Gamedev standards: game development.
 - [Game Flavors: Tone](game-flavors-tone.md) - the emotional register the game speaks in, a main tone with accents
 - [Game Flavors: World Structure](game-flavors-world-structure.md) - how the world is laid out and opens up, from linear to generated each run
 - [Game Onboarding](game-onboarding.md) - `coentrify game` asks for the mode first, sets the project up, and runs the phases: a jam entry in one sitting, a full game over many sessions with playtests
-- [Game Phases](game-phases.md) - a game's phases in four stages, each phase but Post-Release ending at a phase gate, with the greybox, demos and outside playtests
+- [Game Phases](game-phases.md) - a game's phases in four stages, each phase but Post-Release ending at a phase gate, with the greybox and outside playtests
 - [Game Phases: Concept](game-phases-concept.md) - the divergent stage: Idea, Gathering, Outline and Prototype, loose inside and without tickets
-- [Game Phases: Design](game-phases-design.md) - the convergent stage: Lore, World Building, an optional Vertical Slice, Gameplay, First Playable and Game Design. A first playable is never a demo
+- [Game Phases: Design](game-phases-design.md) - the convergent stage: Lore, World Building, an optional Demo before the gameplay is decided, Gameplay, First Playable and Game Design
 - [Game Phases: Development](game-phases-development.md) - Pre-Alpha is functionally complete: every part present, rough allowed, undecided content on the agent's recommendation. Alpha polishes, Beta is for outsiders
 - [Game Phases: Live](game-phases-live.md) - Release, Aftercare and Post-Release. An everlasting project, so Post-Release has no phase gate
 - [Game Work Workflow](game-work-workflow.md) - the game layer on the work workflow: the user is the player, addressed as you, the game's own words, playtests feed intake, Lore and Game ticket types, the four stages in a line each
 - [Gamedev Working Cadence](gamedev-working-cadence.md) - the game day loop, feedback on an open version is a cutoff, full pre-push hook before the tag, nothing new after a wind-down
 - [Gate Check Questions](gate-check-questions.md) - a few questions per phase gate, each tied to a law, answered with reasoning. They prepare the director's call, and make it at `autonomous`
 - [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration
-- [Launch Strategy](launch-strategy.md) - how a game goes out: the quiet launch by default, the other choices, and what to weigh
+- [Launch Strategy](launch-strategy.md) - how a game goes out: the quiet launch by default, the other choices, what to weigh, and who sees a demo
 - [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, where the director hears it, never guessed
 - [Own Icons](own-icons.md) - own icon sprite, named by concept, with a wiki index page
 - [Prototype Phase Template](prototype-phase-template.md) - the Prototype phase page: what it tries, the round, the loop mechanism and its balance, what it needs, the questions with the law each tests, and what comes out of it

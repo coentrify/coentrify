@@ -20,7 +20,7 @@ A game meets its players at its best, the first time they hear of it.
 ## The Other Choices
 
 - A wishlist campaign: the store page goes up months early, and the release date is announced ahead.
-- A public demo: cut from the game during Alpha, and shown at a festival before the release.
+- A public demo: cut from the game during Alpha, when the main gameplay works and one part of the content is polished, and shown at a festival before the release.
 - A closed beta, in place of a public demo: the whole game in Beta, gated by who plays it.
 - Building in public: devlogs and a community from early on.
 - A publisher: the marketing is in someone else's hands, for a share of the revenue.
@@ -43,6 +43,7 @@ A game meets its players at its best, the first time they hear of it.
 
 - The strategy is picked before Alpha, since a wishlist campaign or a festival demo starts months ahead.
 - The pick stands on the page of the Release phase. A hygiene check fails that page without one.
+- Who sees a demo is part of the pick. Until the director picks otherwise, a demo stays inside the team.
 
 ## Related
 
