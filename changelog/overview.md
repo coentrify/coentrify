@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.4.7](0.4.7.md) - a round of filings
 - [0.4.6](0.4.6.md) - a round of filings from prototyping: no ticket or dump entry on a knowledge page, a short Outline, a roadmap from the current phase, linked flavors, and the asset docs split into design pages and a page per asset
 - [0.4.5](0.4.5.md) - a round of filings from prototyping: an ask as a criterion, a proof reviewed in the file the director gets, the Demo, how an asset sounds and what the player sets, parts and stand-ins, and a license beside an outside file
 - [0.4.4](0.4.4.md) - a meta spec per asset type that every entry answers, with starters per type, what a type leaves out on purpose, a new kind's meta spec asked first, and brands as a content kind
