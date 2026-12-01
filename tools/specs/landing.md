@@ -17,6 +17,7 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - A failed check leaves its output in a log and the script prints where. The script exits with the failure.
 - It records each check that exited 0 against the tree it ran on, only where the working tree held nothing past its commit, untracked files included, at the run's start and at its end. The record stands in the repository's shared git folder, so a run in a builder's worktree is read where the branch lands.
 - A check that builds into the tree, such as the wiki's build, takes the build lock first, in the repository's shared git folder, and waits while another build holds it. A lock whose process is gone holds nothing.
+- A wiki build in a tree without the ignored media a page embeds, a fresh worktree say, first copies each file it lacks from the main tree, cloned where the disk allows. It copies and never links, since a link would write the worktree's own new take into the main tree's folder.
 - It prints the five-minute load average and the core count last, for the conductor's next agent ([Agent Roles](../../standards/tickets-workflow/agent-roles.md#how-many)).
 
 ## Docs Commit
@@ -45,4 +46,5 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - A docs commit given a renamed page's old and new path commits the rename.
 - A docs commit with another agent's files staged commits its own paths alone, and leaves the others staged.
 - A push of main without a tag passes at once, with uncommitted work in the tree. A push with a version tag runs only the checks the record lacks for that tree.
+- Given a page that embeds a video from an ignored folder, a wiki build in a fresh worktree copies the file and passes, and the main tree's folder is as it was.
 - Two runs that build on one tree, started together, both pass: the second waits for the first's build. A lock left by a killed run never stops the next.
