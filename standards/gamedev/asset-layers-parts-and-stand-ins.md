@@ -25,3 +25,4 @@ A part of an asset starts flat, or from the real object it stands for, and a sta
 - [Asset Layers](asset-layers.md)
 - [Asset List Template](asset-list-template.md)
 - [Game Design Laws: Own Style](game-design-laws-own-style.md)
+- [License Beside The File](license-beside-the-file.md)

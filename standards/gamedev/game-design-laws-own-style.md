@@ -68,3 +68,4 @@ Rests on: [Benign Violations](../psychology/benign-violations.md), [Habituation]
 - [Game Design Laws: World](game-design-laws-world.md)
 - [Game Design Laws: Quality](game-design-laws-quality.md)
 - [Game Design Laws: Values](game-design-laws-values.md)
+- [License Beside The File](license-beside-the-file.md)
