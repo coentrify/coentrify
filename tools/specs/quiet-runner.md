@@ -1,6 +1,6 @@
 # Quiet Runner
 
-A spec for the script that runs a project's engine for an agent without reaching the director's screen, keyboard or speakers ([Silent Runs](../../standards/gamedev/silent-runs.md)). Each engine starts its own way, so a project writes the runner for its engine, and names it in its testing doc.
+A spec for the script that runs a project's engine for an agent without reaching the director's screen, keyboard or speakers, and for the hook that refuses a run outside it ([Silent Runs](../../standards/gamedev/silent-runs.md)). Each engine starts its own way, so a project writes the runner for its engine, and names it in its testing doc.
 
 ## What It Does
 
@@ -10,6 +10,14 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A run in a checkout without the engine's import, a fresh worktree say, imports the project first, headless, and says so. It imports only when the import is missing: an import before every run costs each run seconds, and writes into the main tree's import while the director's editor holds it.
 - A capture run takes the capture lock first, in the repository's shared git folder, and waits while another holds it, so two captures never share the graphics card with the director's window at once. A lock whose process is gone holds nothing.
 
+## The Hook
+
+- A hook runs before every shell command an agent runs, where the agent's app supports such a hook, and refuses one that runs the engine outside the quiet runner. Its message names the runner.
+- It reads the command word of each command, after the variables and wrappers before it, a shell's `-c` script and a command substitution included.
+- It refuses the engine's binary, and an `open` of its app.
+- A word that only names the engine, in a path or a message, passes.
+- The runner starts the engine from its own process, which no hook sees, so it needs no exception.
+
 ## The Check
 
 - While a capture run lasts, the app in front, read ten times a second, is never the engine.
@@ -17,3 +25,5 @@ A spec for the script that runs a project's engine for an agent without reaching
 - The first run in a fresh worktree says it imports first, then runs and passes. A second run skips the import, and a run in the main tree is as it was.
 - Two capture runs started together run one after the other.
 - A lock left by a killed run never stops the next.
+- Given an engine whose binary is `forge` and a runner script `run:quiet`, `forge --version` is refused with exit code 2 and a message naming the runner.
+- `npm run run:quiet -- --headless --version`, `grep -rn forge docs` and `git commit -m "fix: forge run"` pass.
