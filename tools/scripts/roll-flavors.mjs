@@ -12,8 +12,10 @@
 //   - Naming: never Parody Names - the reason
 //   - Naming: favor Serious Names - the reason
 //   - Death: Respawn - what the pick covers, where a layer holds several
+//   - Naming: [Parody Names](game-flavors-naming.md#parody-names) - a flavor may link its section, in any of these lines
 //
-// check fails on a doc that is not there, on a flavor that Game Flavors does not hold, on two picks that conflict, on a pick whose need
+// check fails on a doc that is not there, on a flavor that Game Flavors does not hold, on a link to anything
+// but the flavor's own section, by its page's file name and its anchor, on two picks that conflict, on a pick whose need
 // is not picked, and on a pick that is ruled out. A game's own strategy at a layer the catalog lacks passes,
 // and check names that layer as one to file. roll draws a flavor for the layer at
 // random, among the ones that fit the picks so far and are not ruled out, and prints the line to add with
@@ -40,6 +42,12 @@ const OWN = /^own\b/i;
 const OWN_STRATEGY = /^own - \S/i;
 const STANCE = /^(never|favor) (.+?) - (\S.*)$/i;
 const NOTE = ' - ';
+const FLAVOR_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/;
+const ANCHOR_MARK = '#';
+const PATH_SEPARATOR = '/';
+const PAGE_EXTENSION = /\.md$/;
+const NOT_IN_SLUG = /[^\p{L}\p{M}\p{N}\p{Pc} -]/gu;
+const SPACE = / /g;
 // Layers renamed at the source, by their old name, so a pick left under the old name hears the new one.
 const RENAMED = new Map([['Plot', 'Basic Plot']]);
 const pages = new Map();
@@ -110,7 +118,8 @@ function picks(doc, all, stances, newLayers) {
     if (!match) {
       continue;
     }
-    const [, layer, value] = match;
+    const [, layer, written] = match;
+    const value = all.has(layer) ? unlinked(doc, layer, written) : written;
     if (RENAMED.has(layer) && !all.has(layer)) {
       fail(`${doc} picks for ${layer}, which is now ${RENAMED.get(layer)}. Rename the line to - ${RENAMED.get(layer)}: ${value}`);
     }
@@ -152,6 +161,29 @@ function picks(doc, all, stances, newLayers) {
     }
   }
   return result;
+}
+
+// A heading's anchor, the way GitHub and the wiki slug it.
+function slug(heading) {
+  return heading.trim().toLowerCase().replace(NOT_IN_SLUG, '').replace(SPACE, '-');
+}
+
+// What the doc wrote after the layer, with a linked flavor back to its bare name. A link holds when it
+// points at the flavor's own section: the layer's page by its file name, wherever the standards sit, and
+// the anchor of the flavor's heading.
+function unlinked(doc, layer, value) {
+  const link = value.match(FLAVOR_LINK);
+  if (!link) {
+    return value;
+  }
+  const [whole, name, target] = link;
+  const [path, anchor = ''] = target.split(ANCHOR_MARK);
+  const page = pages.get(layer).replace(PAGE_EXTENSION, '');
+  const file = path.split(PATH_SEPARATOR).pop().replace(PAGE_EXTENSION, '');
+  if (file !== page || anchor !== slug(name)) {
+    fail(`${doc} links ${name} to ${target}, which is not its section. Its section is ${page}${ANCHOR_MARK}${slug(name)}.`);
+  }
+  return value.replace(whole, name);
 }
 
 function flavor(all, name) {

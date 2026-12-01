@@ -55,6 +55,7 @@ The layers run from the top down, and a layer is picked within what the layers a
 - A layer that does not fit the game, such as The Secret in a game without a mystery, is left out of its doc and never rolled.
 - A layer whose flavors do not conflict can hold several picks, each naming what it covers after a dash: `- Death: Respawn - the player`.
 - A flavor is named by its name, never copied, the way a laws doc adopts a law.
+- A flavor named in the doc links its section on its layer's page, `- Naming: [Parody Names](game-flavors-naming.md#parody-names)`, in a pick and in a line that rules one out or favors one, so the director opens what it means. The check reads a line with or without its link, and fails a link to anything but the flavor's own section.
 - The doc can rule a flavor out, `- Naming: never Parody Names - ` and the reason, often from the audience profile ([Audience Profile Template](audience-profile-template.md)). A roll skips it.
 - The doc can favor a flavor, `- Naming: favor Serious Names - ` and the reason. A roll names the favored flavors that fit, and the agent considers them strongly before it takes the draw.
 - A layer is picked by the director, or rolled. A roll is drawn by code, since a model's random pick drifts to the most likely one: `node node_modules/coentrify/src/tools/scripts/roll-flavors.mjs roll <layer>`.

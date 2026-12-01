@@ -2,6 +2,5 @@
 
 Version 0.4.6: a round of filings, each brought to the director one by one.
 
-- A flavor pick links its flavor, #156 (active)
-- The asset docs: a blueprint as a design page, #153, a page per asset and per shared part, #154, and two fixes to `check-assets.mjs`, #157 and #158
+- The asset docs: a blueprint as a design page, #153, a page per asset and per shared part, #154, and two fixes to `check-assets.mjs`, #157 and #158 (active)
 - Call 0.4.6
