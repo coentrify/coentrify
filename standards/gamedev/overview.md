@@ -61,7 +61,7 @@ The Gamedev standards: game development.
 - [Gate Check Questions](gate-check-questions.md) - a few questions per phase gate, each tied to a law, answered with reasoning. They prepare the director's call, and make it at `autonomous`
 - [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration
 - [Launch Strategy](launch-strategy.md) - how a game goes out: the quiet launch by default, the other choices, and what to weigh
-- [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, never guessed
+- [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, where the director hears it, never guessed
 - [Own Icons](own-icons.md) - own icon sprite, named by concept, with a wiki index page
 - [Prototype Phase Template](prototype-phase-template.md) - the Prototype phase page: what it tries, the round, the loop mechanism and its balance, what it needs, the questions with the law each tests, and what comes out of it
 - [Silent Runs](silent-runs.md) - an agent's runs of a game make no sound and stay off the director's screen and keyboard: muted captures, headless or off-screen runs, one capture at a time, never the browser pane on a game with sound

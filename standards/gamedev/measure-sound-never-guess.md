@@ -12,6 +12,8 @@ Every sound sits at the right level beside the others.
 - A level worked out on paper misleads, since filtered soft noise has little energy up high.
 - A reading counts only when the mix was silent before it: a long recording bleeds into the next reading.
 - Silence the scene's own random sounds and beds first, and wait for silence between readings.
+- A sound is measured where the director hears it, at the speakers or in a recording's own track, since the path from its source filters it.
+- A measure shows a sound's level, its frequency band and its timing, never how it sounds. A change to how a sound sounds lands as unheard until the director has listened, and its report says so.
 
 ## In A Browser
 
@@ -22,3 +24,4 @@ Every sound sits at the right level beside the others.
 
 - [Captures And Reels](captures-and-reels.md)
 - [Game Design Laws: Experience](game-design-laws-experience.md)
+- [Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)
