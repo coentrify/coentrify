@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.4.5](0.4.5.md) - a round of filings
+- [0.4.5](0.4.5.md) - a round of filings from prototyping: an ask as a criterion, a proof reviewed in the file the director gets, the Demo, how an asset sounds and what the player sets, parts and stand-ins, and a license beside an outside file
 - [0.4.4](0.4.4.md) - a meta spec per asset type that every entry answers, with starters per type, what a type leaves out on purpose, a new kind's meta spec asked first, and brands as a content kind
 - [0.4.3](0.4.3.md) - Work Tracking split into parts, the sheet as a new asset layer, No Dead Ends, a plain push and a cheap pre-push hook, clips and captures that reach the director, and runs off the director's screen
 - [0.4.2](0.4.2.md) - a round of filings: time in a browser case, waiting drafts on the refine list, a rework checked from the director's route, every ticket in a story, and what the last playtest has not seen
