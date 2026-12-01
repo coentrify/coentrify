@@ -12,7 +12,7 @@ Braindumps, a rant room, brainstorming. Gathering never closes: ideas keep comin
 
 ## Outline
 
-The rest of `docs/overview.md` during Concept, made from the ideas: the story, the world and the core loop, each in outline. What the prototype tries stands on the Prototype phase page, a plan that leaves when it is done. Gate: does it say what to prototype?
+The rest of `docs/overview.md` during Concept, made from the ideas: the story, the world and the core loop, a section each. A section is a short paragraph of a line or two, the core loop in its few steps. It names no dump entry ([Docs State Knowledge](../docs/docs-state-knowledge.md)), and links the doc that holds its details once one does. What the prototype tries stands on the Prototype phase page, a plan that leaves when it is done. Gate: does it say what to prototype?
 
 ## Prototype
 
