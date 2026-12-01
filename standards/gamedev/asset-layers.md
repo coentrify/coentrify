@@ -42,6 +42,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 
 ## Related
 
+- [Asset Layers: Parts And Stand-Ins](asset-layers-parts-and-stand-ins.md)
 - [Asset List Template](asset-list-template.md)
 - [Asset Traits](asset-traits.md)
 - [Blueprint First](game-design-laws-own-style.md#blueprint-first)
