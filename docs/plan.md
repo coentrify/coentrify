@@ -2,6 +2,5 @@
 
 Version 0.4.5: a round of filings, each brought to the director one by one.
 
-- The meta spec in Asset List Template: how an asset sounds, #144, what the player can change, #145, and the vehicle starter, #150 (active)
-- Asset Layers: a small flat part in named options, #146, a part that stands for a real-world object, #147, a stand-in stays rough, #152, and a file the project did not make, #148
+- Asset Layers: a small flat part in named options, #146, a part that stands for a real-world object, #147, a stand-in stays rough, #152, and a file the project did not make, #148 (active)
 - Call 0.4.5
