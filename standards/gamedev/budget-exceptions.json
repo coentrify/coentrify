@@ -1,4 +1,8 @@
 {
+  "asset-layers.md": {
+    "words": 612,
+    "reason": "every layer an asset grows through, one dimension at a time, and the test world it is checked in"
+  },
   "captures-and-reels.md": {
     "words": 636,
     "reason": "every kind of proof from code in one place: captures, clips, reels, and how each is kept"

@@ -10,7 +10,8 @@
 // It fails when the style leaves a field empty, when a list does not link the style or leaves a field of
 // its blueprint empty, when an entry leaves a field empty, its sheet included, which is none for an asset
 // without a shape, or names a trait that does not exist, and when
-// an entry's states miss a state that one of its traits needs.
+// an entry's states miss a state that one of its traits needs. An entry answers every point of its
+// blueprint's meta spec, with none or open allowed, and an entry with a sheet leaves no point open.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,13 +24,15 @@ const OWN_TRAITS = 'traits.md';
 const MARKDOWN = '.md';
 const BLUEPRINT = 'Blueprint';
 const STYLE_FIELDS = ['Realism', 'Detail', 'Palette', 'Materials', 'Light', 'References'];
-const BLUEPRINT_FIELDS = ['Style', 'Scale', 'Materials', 'Decoration', 'Reference set'];
+const BLUEPRINT_FIELDS = ['Style', 'Scale', 'Materials', 'Decoration', 'Reference set', 'Meta spec'];
+const META_SPEC = 'meta spec';
 const ENTRY_FIELDS = ['For', 'Traits', 'Look', 'Where', 'States', 'Sheet', 'Files'];
 const HEADING = /^## (.+)$/;
 const FIELD = /^- ([^:]+): ?(.*)$/;
 const NEEDS = /^Needs: (.+?)\.?$/;
 const NAMES = /, | and /;
 const NONE = /^none\.?$/i;
+const OPEN = /^open\.?$/i;
 
 // The sections of a page by their heading, each with its lines.
 function sections(path) {
@@ -117,6 +120,7 @@ if (existsSync(ownTraits)) {
 for (const file of lists) {
   const path = join(folder, file);
   const page = sections(path);
+  let points = [];
   if (!page.has(BLUEPRINT)) {
     problems.push(`${path}: no ## ${BLUEPRINT}`);
   } else {
@@ -128,6 +132,7 @@ for (const file of lists) {
     if (blueprint.get('style') && !blueprint.get('style').includes(STYLE)) {
       problems.push(`${path}, ${BLUEPRINT}: the style line does not link ${STYLE}`);
     }
+    points = names(blueprint.get(META_SPEC) ?? '');
   }
   for (const [name, lines] of page) {
     if (name === BLUEPRINT) {
@@ -137,6 +142,15 @@ for (const file of lists) {
     const empty = missing(entry, ENTRY_FIELDS);
     if (empty.length) {
       problems.push(`${path}, ${name}: no ${empty.join(', ')}`);
+    }
+    const unanswered = missing(entry, points);
+    if (unanswered.length) {
+      problems.push(`${path}, ${name}: the meta spec's ${unanswered.join(', ')} unanswered. Answer each, none or open while undecided`);
+    }
+    const sheet = entry.get('sheet') ?? '';
+    const open = points.filter((point) => OPEN.test(entry.get(point.toLowerCase()) ?? ''));
+    if (sheet && !NONE.test(sheet) && open.length) {
+      problems.push(`${path}, ${name}: has a sheet, and leaves ${open.join(', ')} open. A spec answers its meta spec before its sheet is drawn`);
     }
     const named = NONE.test(entry.get('traits') ?? '') ? [] : names(entry.get('traits') ?? '');
     const states = names(entry.get('states') ?? '').map((state) => state.toLowerCase());
