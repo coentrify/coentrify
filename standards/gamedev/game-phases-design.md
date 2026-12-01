@@ -23,7 +23,7 @@ The main gameplay: the core loop and the main mechanics. Its work is Game ticket
 The first build of the real game, once the gameplay is decided: one of everything, rough, with one of each kind of content and one of each mechanic playable together. Game tickets design it, and the Feature tickets they lead to build it. Gate: does the core hold up when played?
 
 - It shows that the core holds up when played, and that the project builds end to end.
-- Beside it stands a style sample, or the demo's: a few assets at target quality, made in the test world, which set the look and show what a part costs ([Asset Layers](asset-layers.md#the-test-world)). The look is written into the game's style, which every asset list takes ([Asset Layers](asset-layers.md)).
+- Beside it stands a style sample, or the demo's: a few assets at target quality, made in the test world, which set the look and show what a part costs ([Asset Layers](asset-layers.md#the-test-world)). The look is written into the game's style, which every blueprint takes ([Asset Layers](asset-layers.md)).
 - Nothing else is polished, since polish waits for Alpha.
 
 ## Game Design

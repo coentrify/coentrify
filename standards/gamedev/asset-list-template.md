@@ -1,24 +1,34 @@
 # Asset List Template
 
-A game keeps one list per asset type in its docs, `docs/assets/<type>.md`. A list opens with the type's blueprint, which takes the game's style, and holds an entry per asset built from it.
+A game keeps a design page per asset type, `docs/design/<type>.md`, with the type's blueprint, which takes the game's style. The assets built from it stand in a folder per type, `docs/assets/<type>/`: an overview that lists them, and a page per asset.
 
 ## Why
 
-Assets of one kind come from one blueprint and are shown together, so the list is where a style is judged and where an agent looks before it makes another.
+A blueprint is a decision about the game, and an asset is a thing made from it. Kept apart, the design reads as design, and a type's assets stay findable before the next one is made.
 
-## The List
+## The Blueprint
 
-- It opens with `## Blueprint`: a `- Style:` line that links `style.md`, then what the type adds to the style ([Asset Layers](asset-layers.md)).
+- A type's design page opens with `## Blueprint`: a `- Style:` line that links `style.md`, then what the type adds to the style ([Asset Layers](asset-layers.md)).
 - The blueprint's lines: `- Scale:` the size of who uses it, `- Materials:`, `- Decoration:`, `- Reference set:` or none, and `- Meta spec:` the points every entry of the type answers, in four groups: what it is called and whose it is, its outside, its inside, and what it does.
 - A point of what it does answers what moves and what sounds, `- Hatch: swings up in a second, with a creak`. None is an answer for either, with its reason.
 - Every meta spec holds the point Player Sets in its first group: what of the asset the player can change, `- Player Sets: the name on the hull`. A part the player sets is built to take its value while the game runs, never drawn into the model or its picture.
-- The blueprint answers a point itself where the answer holds for every asset of the type, with its reason, `- Doors: none - nothing of the type opens`, and its entries never repeat it. Its guidelines and artistic choices follow ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
+- The blueprint answers a point itself where the answer holds for every asset of the type, with its reason, `- Doors: none - nothing of the type opens`, and its entries never repeat it. It answers in its own list, above its first subsection, where its guidelines and artistic choices follow ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
+- A point is never named after a blueprint line: Style, Scale, Materials, Decoration, Reference set or Meta spec.
 - It links to where the assets are shown together ([Shown Together](game-design-laws-own-style.md#shown-together)).
-- It holds an entry per asset, under its own heading, named as the game names it.
-- A type gets its list, its blueprint and its meta spec before the first asset of it is made. Something new that will come more than once, such as a line of parody car brands, is a type of its own: the first question is what every one of it answers.
-- `check-assets.mjs` checks every list against its style, its blueprint and the traits of its entries ([Asset Layers](asset-layers.md#how-to-apply)).
+- A type gets its design page, its blueprint and its meta spec before the first asset of it is made. Something new that will come more than once, such as a line of parody car brands, is a type of its own: the first question is what every one of it answers.
+- `check-assets.mjs` checks every blueprint against the style, and every asset against its blueprint and its traits ([Asset Layers](asset-layers.md#how-to-apply)).
+
+## The Assets
+
+- A type's `overview.md` holds `## Entries`, a line per asset: its link and one line of description. Where the type shares parts, `## Parts` lists them the same way.
+- An asset is a page of its own, named as the game names it.
+- A part that a type shares, such as a sound model or a printed part every asset wears, is a page of its own, and every asset links it.
+- A page states its spec as a short summary, to the point.
+- The docs hold no asset: a page holds the spec and the captures that prove it, and the files stay with the build.
 
 ## Every Entry
+
+An asset's page opens with its fields, a line each.
 
 - `- For:` its role in play, in a sentence.
 - `- Traits:` what the player can do with it, by name, or none ([Asset Traits](asset-traits.md)).
@@ -26,9 +36,9 @@ Assets of one kind come from one blueprint and are shown together, so the list i
 - `- Where:` the scenes or the areas.
 - `- States:` its states by name, the ones its traits need included. Its variants and animations go with them.
 - `- Sheet:` the sheet the director picked it from, for an asset with a shape, or none ([Asset Layers](asset-layers.md#the-layers)).
-- `- Files:` the source and the exported asset.
+- `- Files:` where the source and the exported asset stand in the build.
 - A line per point of the meta spec that its blueprint leaves to it, `- Brand: Rook Motors`. A point left out on purpose reads as none with its reason in a few words, `- Interior: none - seen only from outside`, so it is never taken for a gap. A point still undecided reads as open, and an entry with a sheet leaves no point open.
-- A `Brand` or `Maker` answer links its brand's entry, and the asset takes its emblem from there ([Content Template](content-template.md#the-kinds)).
+- A `Brand` or `Maker` answer links its brand's entry, beside the page or from the root of the docs, and the asset takes its emblem from there ([Content Template](content-template.md#the-kinds)).
 
 ## Starter Meta Specs
 

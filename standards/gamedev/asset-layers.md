@@ -8,8 +8,8 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 
 ## The Layers
 
-- The style - the look of the whole game, in `docs/assets/style.md`, set by the style sample ([Game Phases: Design](game-phases-design.md#first-playable)) and starting from an Art Style pick ([Game Flavors: Art Style](game-flavors-art-style.md)). Every list links it.
-- The blueprint - what a type adds to the style, at the head of its list ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
+- The style - the look of the whole game, in `docs/design/style.md`, set by the style sample ([Game Phases: Design](game-phases-design.md#first-playable)) and starting from an Art Style pick ([Game Flavors: Art Style](game-flavors-art-style.md)). Every blueprint links it.
+- The blueprint - what a type adds to the style, on its design page ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
 - The traits - what the player can do with an asset, picked from a catalog, like the use cases of a feature ([Asset Traits](asset-traits.md)).
 - The spec - an asset's answers to its type's meta spec, given before its sheet is drawn ([Asset List Template](asset-list-template.md)): its states, animations and sounds, which cover what its traits need, and for an asset with a shape its measurements, kept as data.
 - The sheet - for an asset with a shape, its views drawn from those measurements, in a few options where the choice is open, for the director to pick.
@@ -29,7 +29,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 - An asset is made and checked in the test world first: a flat, neutral level with the game's camera, light and style, where the assets of a type stand in a row beside a human-sized reference. In a 2D game it is a test scene.
 - A character is walked there, and a vehicle driven, so scale and motion are checked before the asset is placed.
 - An asset is placed in the world once it passes there, and a capture from the test world stands as the proof in its ticket's Done part ([Captures And Reels](captures-and-reels.md)).
-- The test world stands from the style sample on, and serves every asset list.
+- The test world stands from the style sample on, and serves every asset type.
 
 ## How To Apply
 
@@ -38,7 +38,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 - The instruction that makes an asset, a prompt or a brief, is written from its layers: the style, the blueprint, the traits, and the qualities and characteristics it aims for, focused on that one asset.
 - A layer can be picked from flavors, where flavors for it exist ([Game Flavors](game-flavors.md)).
 - A blueprint can draw on a reference set, such as the buildings of one real town ([References Stay References](game-design-laws-own-style.md#references-stay-references)).
-- `node node_modules/coentrify/src/tools/scripts/check-assets.mjs` checks the chain: the style fills its fields, every list links it and fills its blueprint, every trait exists, every entry's states cover its traits, and every entry names its sheet or none.
+- `node node_modules/coentrify/src/tools/scripts/check-assets.mjs` checks the chain: the style fills its fields, every blueprint links it and fills its lines, every trait exists, every entry's states cover its traits, and every entry names its sheet or none.
 
 ## Related
 

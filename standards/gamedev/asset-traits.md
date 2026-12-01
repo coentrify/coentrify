@@ -10,7 +10,7 @@ A trait written once says what an asset must hold to deliver it, so an asset is 
 
 - A trait is a heading: the use case in a sentence, a `Needs:` line with the states it needs, and a `Serves:` line with its law.
 - An entry names its traits on its `Traits:` line, and its `States:` line covers what they need ([Asset List Template](asset-list-template.md)).
-- A game's own traits stand in `docs/assets/traits.md`, in the same shape. One that holds for other games is filed with coentrify ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
+- A game's own traits stand in `docs/design/traits.md`, in the same shape. One that holds for other games is filed with coentrify ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
 
 ## Interactive
 
