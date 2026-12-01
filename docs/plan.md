@@ -2,7 +2,6 @@
 
 Version 0.4.6: a round of filings, each brought to the director one by one.
 
-- The wiki's front page as the Overview, #162 (active)
-- A flavor pick links its flavor, #156
+- A flavor pick links its flavor, #156 (active)
 - The asset docs: a blueprint as a design page, #153, a page per asset and per shared part, #154, and two fixes to `check-assets.mjs`, #157 and #158
 - Call 0.4.6
