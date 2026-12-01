@@ -14,8 +14,9 @@ The director can tell quickly whether the work is really done.
 - A capture is embedded where it is shown, in the Done part or on a page whose section the proof links. A bare link to an image file is no proof: the built wiki carries only an image a page embeds. A clip of a motion change is embedded from the local wiki's clips folder ([Captures And Reels](../gamedev/captures-and-reels.md#clips)).
 - No spec case ids, no tests line, no checks and no parts list: those go in the builder's report and the commits. A hygiene check fails a Done part holding a spec case id.
 - Past about 100 words a Done part counts as long. One kept long carries `long-done: true`, which a hygiene check requires, so its length is always a choice.
-- Veto: each choice the build made that the ticket did not and the director could want undone, in a few words. A departure from a criterion is a Veto line. Placement, wording that follows the page and bookkeeping are no decisions.
+- Veto: each choice the build made that the ticket did not and the director could want undone, in a few words. A departure meets a criterion in full by another way, and is a Veto line. Placement, wording that follows the page and bookkeeping are no decisions.
 - An unmet criterion is no departure. Before the Done part is written, each criterion is held against what was done, every unmet one is listed to the director with one push back ([Honest Assessments](../behavior/general-working-rules.md#honest-assessments)), and the ticket waits for the answer. A Veto line then records the director's call.
+- What the director asked is a criterion, written in the ticket or not. Doing part of it, such as keeping some of what was asked removed, is an unmet criterion, and no choice of the build. The whole ask is built, and a reason to keep a part reaches the director as one push back.
 - A ticket whose change holds beyond the project carries its draft for coentrify under `### Issue For Coentrify` ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
 - Code details stay in the commit messages.
 - A spike's Proof holds its findings, a line per criterion with how it was checked.

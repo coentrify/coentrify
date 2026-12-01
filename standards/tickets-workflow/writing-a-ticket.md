@@ -8,7 +8,7 @@ A builder can build from the ticket alone.
 
 ## Style
 
-- Say each fact once: it stands in the one section that owns it, and no other section restates it. The criteria own what must be true, the Solution owns the how, the Done part shows what was achieved.
+- Say each fact once, in the one section that owns it. The criteria own what must be true, the Solution owns the how, the Done part shows what was achieved.
 - One line per bullet. A point with parts gets a subsection of its own. Nested bullets are allowed but strongly discouraged.
 - The summary says what should change, with should, since a ticket is a change. The end state in the present tense belongs to the criteria. It keeps its articles and reads cold to a human, never like an agent's footnote.
 - Elsewhere articles and filler words go. A concept goes by its name in words, never by a session's or a doc's shorthand.
@@ -34,7 +34,7 @@ What must be observably true, from the user's side, for the work to count as don
 - No vague word ("properly", "where needed", "nice") without a measure.
 - A criterion that needs a measurement names one that settles in a single run. A measure not yet proven gets a spike first.
 - At least one criterion shows the change against today.
-- Every fact in the Current Situation has its criterion.
+- Every fact in the Current Situation and every ask in the Source has its criterion.
 - A bug: the reproduce steps now give the Expected.
 - Debt: the state that shows the debt is gone.
 - A spike: the questions it must answer, one per bullet.
