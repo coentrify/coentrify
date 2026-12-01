@@ -2,8 +2,7 @@
 
 Version 0.4.6: a round of filings, each brought to the director one by one.
 
-- The Lists: the roadmap from the current phase, #160, and the accept list by story, #161 (active)
-- Processing The Ideas: an entry's phase beside it, #163, and an idea named as a suggestion, #164
+- Processing The Ideas: an entry's phase beside it, #163, and an idea named as a suggestion, #164 (active)
 - The wiki's front page as the Overview, #162
 - A flavor pick links its flavor, #156
 - The asset docs: a blueprint as a design page, #153, a page per asset and per shared part, #154, and two fixes to `check-assets.mjs`, #157 and #158
