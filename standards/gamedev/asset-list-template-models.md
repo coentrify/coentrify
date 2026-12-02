@@ -9,6 +9,8 @@ A model is an asset of a kind, with a page of its own in its level's `models/`. 
 - A model's page opens with its title and a summary of a line or two, which says its role in play.
 - A model's config answers follow under `## Config`, then a section per subject, its look under `## <Model> Aesthetics`: what sets it apart within its kind, its silhouette first.
 - A model's page shows the captures its set names, and no more. A ticket's proof stays in the ticket's Done part.
+- A model's captures keep one name each, and are retaken in the same work as every change to the model.
+- A capture that moves shows the model's main features in about 20 seconds.
 - The docs hold no asset: a page holds the spec and the captures, and the files stay with the build.
 - `check-assets.mjs` checks every blueprint and config, and every model against its chain, its traits and its set of captures ([Asset Layers](asset-layers.md#how-to-apply)).
 
