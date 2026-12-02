@@ -11,8 +11,9 @@ The director reviews the docs, changelogs, captures and reels in the wiki while 
 - The sidebar mirrors the docs folder tree ([Docs Folder Structure](../docs/docs-folder-structure.md)), generated, with no page listed by hand.
 - The root pages stand on top in the order they read, any other root page after them, so a new page never goes missing.
 - Every folder is a collapsed group. The known folders come in a set order, any other folder after them.
-- A sidebar group is never a page itself, since a group that links cannot be closed by clicking it again. Its overview is the first item inside the dropdown.
-- A page's title is its H1, and a spec nests collapsed under its feature.
+- A sidebar group is never a page itself, since a group that links cannot be closed by clicking it again. Its overview is the first item inside the dropdown, and reads Overview, so the group's name never repeats as its first item.
+- A page's title is its H1, a folder's overview apart, and a spec nests collapsed under its feature.
+- The links to the previous and next page keep the overview's H1, so a link never reads Overview alone.
 - The record groups run newest first: the log, the activity, the playtests, the user tests and the changelog. The activity and log groups are titled Activity Log and Request Log.
 - A new or deleted page is picked up in place: once the changes settle, the sidebar is rebuilt and the open pages reload. The server never restarts for it, since a burst of new pages would restart it over and over.
 - The wiki has one config file, `.vitepress/config`, and a session never creates a second one.

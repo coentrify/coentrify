@@ -17,7 +17,9 @@ const ROOT_PAGE_ORDER: readonly string[] = [
   'commands.md',
   'origin.md',
 ];
-const FOLDER_PAGE_ORDER: readonly string[] = ['overview.md'];
+const FOLDER_OVERVIEW: string = 'overview.md';
+const FOLDER_OVERVIEW_TEXT: string = 'Overview';
+const FOLDER_PAGE_ORDER: readonly string[] = [FOLDER_OVERVIEW];
 const NEWEST_FIRST_FOLDERS: readonly string[] = ['changelog'];
 const TITLE_PATTERN: RegExp = /^# (.+)$/m;
 const FOLDER_TITLES: Readonly<Record<string, string>> = {
@@ -27,7 +29,7 @@ const FOLDER_TITLES: Readonly<Record<string, string>> = {
   typescript: 'TypeScript',
 };
 
-type RankedPage = { rank: number; text: string; link: string };
+type RankedPage = { rank: number; text: string; link: string; docFooterText?: string };
 
 function pageTitle(filePath: string, fallback: string): string {
   const match: RegExpMatchArray | null = readFileSync(filePath, 'utf8').match(TITLE_PATTERN);
@@ -72,11 +74,13 @@ function folderItems(
     .filter((entry: Dirent): boolean => entry.isFile() && entry.name.endsWith(MARKDOWN_EXTENSION))
     .map((entry: Dirent): RankedPage => {
       const relativePath: string = join(relativeFolder, entry.name);
-      return {
-        rank: pageRank(entry.name, order),
-        text: pageTitle(join(root, relativePath), entry.name),
-        link: pageLink(relativePath),
-      };
+      const title: string = pageTitle(join(root, relativePath), entry.name);
+      const rank: number = pageRank(entry.name, order);
+      const link: string = pageLink(relativePath);
+      if (relativeFolder !== '' && entry.name === FOLDER_OVERVIEW) {
+        return { rank, text: FOLDER_OVERVIEW_TEXT, link, docFooterText: title };
+      }
+      return { rank, text: title, link };
     })
     .sort(
       (a: RankedPage, b: RankedPage): number =>
@@ -85,7 +89,9 @@ function folderItems(
           ? b.text.localeCompare(a.text, undefined, { numeric: true })
           : a.text.localeCompare(b.text)),
     )
-    .map(({ text, link }: RankedPage): DefaultTheme.SidebarItem => ({ text, link }));
+    .map(({ text, link, docFooterText }: RankedPage): DefaultTheme.SidebarItem =>
+      docFooterText ? { text, link, docFooterText } : { text, link },
+    );
 
   const groups: DefaultTheme.SidebarItem[] = entries
     .filter((entry: Dirent): boolean => entry.isDirectory())
