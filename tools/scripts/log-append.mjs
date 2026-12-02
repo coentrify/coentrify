@@ -1,0 +1,76 @@
+#!/usr/bin/env node
+// Log Append: adds the heading of a message to the request log, on the page of its DEV day.
+//
+// usage: log-append.mjs [--at <YYYY-MM-DDTHH:MM>]
+//
+// Run from the root of the project, for every message, before its entry is written. The docs folder comes
+// from coentrify.json, and the log stands in records/log/ under it. The page is picked by the DEV day's
+// date: before 04:00 local time the date is the day before, so a session past midnight stays on its page. A
+// page that does not exist yet opens with its H1, the date and its DEV day, # 2026-09-14 - DEV day 6. The DEV
+// day is counted from git, from the date of the page that carries DEV day 1: the days with a commit since,
+// each turning at 04:00, with the new day counted. A log without such a page starts at DEV day 1. The script
+// appends the time heading from the clock, ## HH:MM, and prints the page, for the agent to write the entry
+// under it. --at stands in for the clock.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { git, project } from './docs-checks.mjs';
+
+const LOG_FOLDER = 'records/log';
+const AT_FLAG = '--at';
+const DAY_TURNS_AT_HOUR = 4;
+const HOUR = 60 * 60 * 1000;
+const PAGE = /^(\d{4}-\d{2}-\d{2})\.md$/;
+const FIRST_DAY = /^# (\d{4}-\d{2}-\d{2}) - DEV day 1\s*$/m;
+const MARKDOWN = '.md';
+
+const pad = (number) => String(number).padStart(2, '0');
+const dateOf = (moment) => `${moment.getFullYear()}-${pad(moment.getMonth() + 1)}-${pad(moment.getDate())}`;
+// The date a moment counts toward, the day turning at 04:00 local time.
+const devDateOf = (moment) => dateOf(new Date(moment.getTime() - DAY_TURNS_AT_HOUR * HOUR));
+
+function clock() {
+  const index = process.argv.indexOf(AT_FLAG);
+  if (index === -1) {
+    return new Date();
+  }
+  const at = new Date(process.argv[index + 1] ?? '');
+  if (Number.isNaN(at.getTime())) {
+    console.error(`log: ${AT_FLAG} takes a local date and time, such as 2026-09-14T21:00`);
+    process.exit(2);
+  }
+  return at;
+}
+
+// The DEV day of a date: the date of the page that carries DEV day 1, the days with a commit since, and the
+// new day itself.
+function devDay(folder, today) {
+  const pages = existsSync(folder) ? readdirSync(folder).filter((file) => PAGE.test(file)) : [];
+  const first = pages
+    .map((file) => readFileSync(join(folder, file), 'utf8').match(FIRST_DAY)?.[1])
+    .find(Boolean);
+  if (first === undefined || first >= today) {
+    return 1;
+  }
+  const committed = new Set(
+    git(['log', '--format=%at'])
+      .split('\n')
+      .filter(Boolean)
+      .map((seconds) => devDateOf(new Date(Number(seconds) * 1000)))
+      .filter((date) => date > first && date < today),
+  );
+  return 1 + committed.size + 1;
+}
+
+const moment = clock();
+const today = devDateOf(moment);
+const folder = join(project().docs, LOG_FOLDER);
+const page = join(folder, `${today}${MARKDOWN}`);
+const heading = `## ${pad(moment.getHours())}:${pad(moment.getMinutes())}`;
+if (existsSync(page)) {
+  const text = readFileSync(page, 'utf8').replace(/\n*$/, '');
+  writeFileSync(page, `${text}\n\n${heading}\n`);
+} else {
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(page, `# ${today} - DEV day ${devDay(folder, today)}\n\n${heading}\n`);
+}
+console.log(page);

@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SCRIPTS = fileURLToPath(new URL('../../tools/scripts/', import.meta.url));
+const UTC = 'UTC';
 
 export class Project {
   constructor(settings = {}) {
@@ -17,7 +18,7 @@ export class Project {
   }
 
   git(...args) {
-    const result = spawnSync('git', args, { cwd: this.root, encoding: 'utf8' });
+    const result = spawnSync('git', args, { cwd: this.root, encoding: 'utf8', env: { ...process.env, ...this.moment } });
     if (result.status !== 0) {
       throw new Error(`git ${args.join(' ')}: ${result.stderr}`);
     }
@@ -40,6 +41,14 @@ export class Project {
     return this;
   }
 
+  // Writes the files and commits them at a moment of local time, read in UTC, for a count of days.
+  commitAt(moment, files) {
+    this.moment = { GIT_AUTHOR_DATE: `${moment}:00`, GIT_COMMITTER_DATE: `${moment}:00`, TZ: UTC };
+    this.commit(files);
+    this.moment = undefined;
+    return this;
+  }
+
   // Writes the files and stages them, as the commit the check reads.
   stage(files) {
     for (const [path, content] of Object.entries(files)) {
@@ -50,7 +59,7 @@ export class Project {
   }
 
   run(script, ...args) {
-    const result = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { cwd: this.root, encoding: 'utf8' });
+    const result = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { cwd: this.root, encoding: 'utf8', env: { ...process.env, TZ: UTC } });
     return { status: result.status, output: `${result.stdout}${result.stderr}` };
   }
 

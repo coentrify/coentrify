@@ -22,7 +22,7 @@ A changelog says what a version holds: for testing it, for sharing it and for mi
 
 ## Without Tickets
 
-A project without tickets keeps the list through its append script.
+A project without tickets keeps the list through Changelog Append, a base script in the tools.
 
 - The page holds one `## Changed` list.
 - Every landing appends one line at the bottom, ending in its time: ``- <what changed> `HH:MM` ``.

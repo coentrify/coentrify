@@ -1,0 +1,59 @@
+// The cases of the Log Append spec, run against the base script.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterEach, test } from 'node:test';
+import { Project } from './project.mjs';
+
+const LOG = 'docs/records/log';
+const FIRST = `${LOG}/2026-09-13.md`;
+
+let project;
+afterEach(() => project?.remove());
+
+const read = (path) => readFileSync(join(project.root, path), 'utf8');
+const append = (moment) => project.run('log-append.mjs', '--at', moment);
+
+test('at 21:00 a message goes on the page of its date', () => {
+  project = new Project().commitAt('2026-09-14T10:00', { [`${LOG}/2026-09-14.md`]: '# 2026-09-14 - DEV day 1\n\n## 10:00\n\nA request.\n' });
+  const result = append('2026-09-14T21:00');
+  assert.equal(result.status, 0, result.output);
+  assert.match(read(`${LOG}/2026-09-14.md`), /A request\.\n\n## 21:00\n$/);
+});
+
+test('at 00:30 a message goes on the page of the day before', () => {
+  project = new Project().commitAt('2026-09-14T10:00', { [`${LOG}/2026-09-14.md`]: '# 2026-09-14 - DEV day 1\n\n## 10:00\n' });
+  append('2026-09-15T00:30');
+  assert.match(read(`${LOG}/2026-09-14.md`), /## 00:30\n$/);
+});
+
+test('at 04:10 a new page opens with its H1 and the next DEV day', () => {
+  project = new Project()
+    .commitAt('2026-09-13T10:00', { [FIRST]: '# 2026-09-13 - DEV day 1\n' })
+    .commitAt('2026-09-14T12:00', { 'readme.md': '# Readme\n' });
+  append('2026-09-15T04:10');
+  assert.equal(read(`${LOG}/2026-09-15.md`), '# 2026-09-15 - DEV day 3\n\n## 04:10\n');
+});
+
+test('a commit at 01:00 counts toward the day before', () => {
+  project = new Project()
+    .commitAt('2026-09-13T10:00', { [FIRST]: '# 2026-09-13 - DEV day 1\n' })
+    .commitAt('2026-09-14T12:00', { 'a.md': '# A\n' })
+    .commitAt('2026-09-15T01:00', { 'b.md': '# B\n' });
+  append('2026-09-16T10:00');
+  assert.match(read(`${LOG}/2026-09-16.md`), /^# 2026-09-16 - DEV day 3\n/);
+});
+
+test('a day without a commit adds nothing to the count', () => {
+  project = new Project()
+    .commitAt('2026-09-13T10:00', { [FIRST]: '# 2026-09-13 - DEV day 1\n' })
+    .commitAt('2026-09-15T12:00', { 'a.md': '# A\n' });
+  append('2026-09-16T10:00');
+  assert.match(read(`${LOG}/2026-09-16.md`), /^# 2026-09-16 - DEV day 3\n/);
+});
+
+test('a log without a page of DEV day 1 starts at DEV day 1', () => {
+  project = new Project().commitAt('2026-09-13T10:00', { 'readme.md': '# Readme\n' });
+  append('2026-09-14T09:00');
+  assert.equal(read(`${LOG}/2026-09-14.md`), '# 2026-09-14 - DEV day 1\n\n## 09:00\n');
+});

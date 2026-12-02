@@ -1,6 +1,12 @@
 # Log Append
 
-A spec for the script that adds the heading of a message to the request log, on the page of its DEV day ([Request Log](../../standards/records/request-log.md), [The DEV Day](../../standards/records/the-dev-day.md)).
+The base script that adds the heading of a message to the request log, on the page of its DEV day, and its spec ([Request Log](../../standards/records/request-log.md), [The DEV Day](../../standards/records/the-dev-day.md)).
+
+## The Base Script
+
+- `tools/scripts/log-append.mjs` in the installed package is the script. The agent runs `node node_modules/coentrify/src/tools/scripts/log-append.mjs` for every message, before its entry is written, and writes the entry under the heading the script prints. `--at <YYYY-MM-DDTHH:MM>` stands in for the clock. An update brings every change to the script.
+- A project that needs a script of its own marks `log-append` as `customized` under `checks` in `coentrify.json` and runs its own. An update then reports each change to the base script.
+- The cases under The Check run against the base script in coentrify's own tests.
 
 ## What It Does
 

@@ -9,7 +9,7 @@ Every doc and ticket can be checked against the words that produced it.
 ## The File
 
 - The H1 is the date with its DEV day: `2026-09-14 - DEV day 6` ([The DEV Day](the-dev-day.md)).
-- One `##` per message, titled with its time. The heading and the page are written by the append script, built from the Log Append spec in the tools, never typed: typed headings run ahead of the clock, and a page picked by hand past midnight lands on the wrong day.
+- One `##` per message, titled with its time. The heading and the page are written by Log Append, a base script in the tools, never typed: typed headings run ahead of the clock, and a page picked by hand past midnight lands on the wrong day.
 - The days before the agent are reconstructed from the commit history as entries of their own, so the log starts at the project's first day.
 
 ## How To Apply

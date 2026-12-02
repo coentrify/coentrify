@@ -1,6 +1,12 @@
 # Changelog Append
 
-A spec for the script that adds one line to a version's changelog in a project without tickets ([Changelog Per Version](../../standards/records/changelog-per-version.md)).
+The base script that adds one line to a version's changelog in a project without tickets, and its spec ([Changelog Per Version](../../standards/records/changelog-per-version.md)).
+
+## The Base Script
+
+- `tools/scripts/changelog-append.mjs` in the installed package is the script. The agent runs `node node_modules/coentrify/src/tools/scripts/changelog-append.mjs <page> <entry>` at every landing, the entry one bullet with its time. An update brings every change to the script.
+- A project that needs a script of its own marks `changelog-append` as `customized` under `checks` in `coentrify.json` and runs its own. An update then reports each change to the base script.
+- The cases under The Check run against the base script in coentrify's own tests.
 
 ## What It Does
 
