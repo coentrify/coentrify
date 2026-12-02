@@ -1,6 +1,6 @@
 # Anchor Check
 
-The base script of a check that holds every link's anchor to a heading on its target page, and a ticket's `go` and `feedback` fields to the log, and its spec ([Request Log](../../standards/records/request-log.md)).
+The base script of a check that holds every link to a page of the docs and its anchor to a heading on its target page, and a ticket's `go` and `feedback` fields to the log, and its spec ([Request Log](../../standards/records/request-log.md)).
 
 ## The Base Script
 
@@ -19,8 +19,11 @@ The base script of a check that holds every link's anchor to a heading on its ta
 - A link with an anchor to a page of the docs, from the wiki's root, by a relative path, or within its own page, lands on a heading of its target: one heading slugs to the anchor the way GitHub slugs it, lower case, punctuation dropped and spaces as dashes, with a repeated heading numbered `-1`, `-2` and on.
 - A link to a log entry, `/records/log/<date>#<hhmm>`, needs that day's log, and an entry heading that slugs to the anchor. The check's refusal names the fix: read the entry's heading back, `## 12:57` as `#1257`.
 - A ticket's `go` and `feedback` fields, `<date>#<hhmm>`, are held to the log the same way as a link to a log entry.
-- A link to a ticket by its id, `/tickets/<ID>#<anchor>`, lands on a heading of the page whose front matter carries the id, open or archived, the way the wiki resolves it. A link to an id no page carries refuses, naming the id.
-- A link without an anchor stays with the wiki's dead link check, and a link outside the docs is left alone.
+- A link to a ticket by its id, `/tickets/<ID>#<anchor>`, lands on a heading of the page whose front matter carries the id, open or archived, the way the wiki resolves it. A link to an id no page carries refuses, naming the id, with or without an anchor.
+- A link to a page of the docs, with or without an anchor, needs its page, resolved the way the wiki resolves it: by its path, with `.md` or `.html`, or as a folder's `index.md` or `overview.md`. A dead link is refused in the commit that makes it, before the wiki build after the push.
+- The refusal names the file, the line, the link, the page it looked for and the fix: point the link at a page that exists, or create the page.
+- A link to a file other than a page, such as an image or a video, passes unread, and so do a link to another site and a link that leaves the docs.
+- A link from the wiki's root whose first folder names nothing under the docs passes unread, since the wiki serves it from elsewhere. A typo in that folder stays with the wiki's dead link check.
 
 ## The Check
 
@@ -34,3 +37,7 @@ The base script of a check that holds every link's anchor to a heading on its ta
 - A link to `/tickets/HEAL-999#done`, an id no page carries, refuses, naming the id.
 - A link from `standards/decisions.md` to a heading that does not exist refuses, and so does one from a customized standard or one of the project's own, while a tracked standard with the same link passes.
 - A link to another site with an anchor passes unread.
+- A link to `/features/upload` with no page there refuses, naming `docs/features/upload` and the fix, and so does `upload.md#retries`.
+- A link to an existing page passes by its path, its `.md` and `.html` names, its folder's `overview.md` or `index.md`, and an escaped name.
+- An image, a video in the public folder, another site, a link out of the docs and `/standards/behavior/prose-style`, whose first folder names nothing under the docs, pass unread.
+- A link to `/tickets/HEAL-999` without an anchor, an id no page carries, refuses.

@@ -15,8 +15,12 @@
 // - A ticket's go and feedback fields, <date>#<hhmm>, are held to the log the same way as such a link.
 // - A link to a ticket by its id, /tickets/<ID>#<anchor>, lands on a heading of the page whose front matter
 //   carries the id, open or archived, the way the wiki resolves it, and a link to an id no page carries refuses.
-// - A link without an anchor stays with the wiki's dead link check, and a link outside the docs is read
-//   no further.
+// - A link to a page of the docs, with or without an anchor, needs its page, resolved the way the wiki
+//   resolves it: by its path, with .md or .html, or as a folder's index.md or overview.md. A link to an id no
+//   page carries refuses as well.
+// - A link to a file other than a page, such as an image, a link to another site, a link that leaves the docs
+//   and a link from the wiki's root whose first folder names nothing under the docs, a page the wiki serves
+//   from elsewhere, pass unread.
 // - The project's own pages under the standards are read as well: the decisions, every standard coentrify.json
 //   marks customized, and every standard of the project's own. A tracked standard stays out, since coentrify
 //   checks its source.
@@ -26,7 +30,7 @@ import { finish, git, isDocsPage, project, proseLines } from './docs-checks.mjs'
 import { headingSlug } from './heading-slug.mjs';
 
 const NAME = 'anchors';
-const LINK = /\]\(([^)\s#]*)#([^)\s]+)\)/g;
+const LINK = /\]\(([^)\s#]*)(?:#([^)\s]+))?\)/g;
 const OUTSIDE = /^[a-z][a-z0-9+.-]*:/i;
 const HEADING = /^#{1,6}\s+(.+?)\s*#*\s*$/;
 const LOG_FOLDER = 'records/log';
@@ -38,6 +42,9 @@ const TICKET_FIELD = /^(go|feedback):\s*(\d{4}-\d{2}-\d{2})#(\S+)\s*$/;
 const FRONT_MATTER = '---';
 const ENTRY = /^##\s+(\d{1,2}):(\d{2})\b/;
 const MARKDOWN = '.md';
+const HTML = '.html';
+const EXTENSION = /\.[A-Za-z0-9]+$/;
+const FOLDER_PAGES = ['index.md', 'overview.md'];
 const FENCE = '```';
 
 const { docs, standards, modules } = project();
@@ -83,13 +90,41 @@ function anchorsOf(page) {
   return ids.get(page);
 }
 
-// The page a link's address names, from the wiki's root with a leading slash, beside the page otherwise,
-// with or without .md, or undefined when no page of the docs has it.
+// A link's address with its escapes read, such as %20 for a space, or as written where it holds a bare %.
+function decoded(address) {
+  try {
+    return decodeURI(address);
+  } catch {
+    return address;
+  }
+}
+
+// The path a link's address names, from the wiki's root with a leading slash, beside the page otherwise.
+function base(address, page) {
+  return address.startsWith('/') ? posix.join(docs, address) : posix.join(posix.dirname(page), address);
+}
+
+// The page a link's address names, with or without .md, by its .html name, or as a folder's index or overview,
+// or undefined when no page has it.
 function target(address, page) {
-  const base = address.startsWith('/') ? posix.join(docs, address) : posix.join(posix.dirname(page), address);
-  return [base, `${base}${MARKDOWN}`, posix.join(base, 'index.md')].find(
-    (path) => existsSync(path) && statSync(path).isFile() && path.endsWith(MARKDOWN),
+  const path = base(address, page);
+  const stem = path.endsWith(HTML) ? path.slice(0, -HTML.length) : path;
+  return [stem, `${stem}${MARKDOWN}`, ...FOLDER_PAGES.map((file) => posix.join(stem, file))].find(
+    (candidate) => existsSync(candidate) && statSync(candidate).isFile() && candidate.endsWith(MARKDOWN),
   );
+}
+
+// A link the check reads no further when its page is missing: a file other than a page, a link that leaves
+// the docs, and a link from the wiki's root whose first folder names nothing under the docs, which the wiki
+// serves from elsewhere.
+function unread(address, page) {
+  const path = base(address, page);
+  const extension = path.match(EXTENSION)?.[0];
+  if ((extension && extension !== MARKDOWN && extension !== HTML) || !path.startsWith(`${docs}/`)) {
+    return true;
+  }
+  const first = address.split('/').filter(Boolean)[0];
+  return address.startsWith('/') && first !== undefined && !existsSync(posix.join(docs, first)) && !existsSync(posix.join(docs, `${first}${MARKDOWN}`));
 }
 
 // The entries of a day's log, read back the way a link names them, for a refusal that shows the fix.
@@ -138,13 +173,15 @@ const tickets = ticketPages(pages);
 for (const page of pages) {
   const text = readFileSync(page, 'utf8');
   for (const [number, line] of proseLines(text)) {
-    for (const [, address, anchor] of line.matchAll(LINK)) {
-      if (OUTSIDE.test(address)) {
+    for (const [, written, anchor] of line.matchAll(LINK)) {
+      if (OUTSIDE.test(written) || (written === '' && anchor === undefined)) {
         continue;
       }
+      const address = decoded(written);
       const where = `${page}:${number}`;
+      const shown = anchor === undefined ? address : `${address}#${anchor}`;
       const log = address.match(LOG_LINK);
-      if (log) {
+      if (log && anchor !== undefined) {
         const problem = checkLogEntry(where, log[1], anchor);
         if (problem) {
           problems.push(problem);
@@ -155,15 +192,19 @@ for (const page of pages) {
       if (ticket) {
         const ticketPage = tickets.get(ticket[1]);
         if (!ticketPage) {
-          problems.push(`${where}: links ${address}#${anchor}, and no page of the tickets carries the id ${ticket[1]}. Link an id a ticket, a story or an epic carries (Anchor Check)`);
-        } else if (!anchorsOf(ticketPage).has(anchor)) {
-          problems.push(`${where}: links ${address}#${anchor}, which names no heading of ${ticketPage}. Link a heading the page has, slugged the way GitHub slugs it (Anchor Check)`);
+          problems.push(`${where}: links ${shown}, and no page of the tickets carries the id ${ticket[1]}. Link an id a ticket, a story or an epic carries (Anchor Check)`);
+        } else if (anchor !== undefined && !anchorsOf(ticketPage).has(anchor)) {
+          problems.push(`${where}: links ${shown}, which names no heading of ${ticketPage}. Link a heading the page has, slugged the way GitHub slugs it (Anchor Check)`);
         }
         continue;
       }
       const linked = address === '' ? page : target(address, page);
-      if (linked && !anchorsOf(linked).has(anchor)) {
-        problems.push(`${where}: links ${address}#${anchor}, which names no heading of ${linked}. Link a heading the page has, slugged the way GitHub slugs it (Anchor Check)`);
+      if (!linked) {
+        if (!unread(address, page)) {
+          problems.push(`${where}: links ${shown}, and no page stands at ${base(address, page)}. Point the link at a page that exists, or create the page (Anchor Check)`);
+        }
+      } else if (anchor !== undefined && !anchorsOf(linked).has(anchor)) {
+        problems.push(`${where}: links ${shown}, which names no heading of ${linked}. Link a heading the page has, slugged the way GitHub slugs it (Anchor Check)`);
       }
     }
   }

@@ -112,3 +112,33 @@ test("the project's own pages under the standards are held, and a tracked standa
   project = new Project(settings).stage(files);
   assert.equal(project.run('anchor-check.mjs').status, 0, project.run('anchor-check.mjs').output);
 });
+
+test('a link to a missing page refuses, with and without an anchor, naming the page it looked for and the fix', () => {
+  const result = check({ 'docs/features/lamp.md': '# Lamp\n\nSee [Upload](/features/upload) and [Retries](upload.md#retries).\n' });
+  assert.equal(result.status, 1);
+  assert.match(result.output, /lamp\.md:3: links \/features\/upload, and no page stands at docs\/features\/upload\. Point the link at a page that exists, or create the page/);
+  assert.match(result.output, /links upload\.md#retries, and no page stands at docs\/features\/upload\.md/);
+});
+
+test('a link to an existing page passes by its path, its .md and .html names, and its folder\'s overview or index page', () => {
+  const result = check({
+    'docs/features/upload.md': '# Upload\n',
+    'docs/features/overview.md': '# Features\n',
+    'docs/guides/index.md': '# Guides\n',
+    'docs/features/lamp.md': '# Lamp\n\n[Upload](/features/upload), [Upload](upload.md), [Upload](upload.html), [Features](/features/), [Guides](../guides/) and [Upload](/features/up%6Coad).\n',
+  });
+  assert.equal(result.status, 0, result.output);
+});
+
+test('a media file, another site, a link out of the docs and a root folder that names nothing under the docs pass unread', () => {
+  const result = check({
+    'docs/features/lamp.md': '# Lamp\n\n![Lamp](/media/lamp.png), [Clip](../public/lamp.mp4), [Site](https://example.com/gone), [Rule](../../standards/behavior/prose-style.md) and [Standard](/standards/behavior/prose-style).\n',
+  });
+  assert.equal(result.status, 0, result.output);
+});
+
+test('a link to a ticket by an id no page carries refuses without an anchor too', () => {
+  const result = check({ 'docs/features/lamp.md': '# Lamp\n\nSee [HEAL-999](/tickets/HEAL-999).\n' });
+  assert.equal(result.status, 1);
+  assert.match(result.output, /links \/tickets\/HEAL-999, and no page of the tickets carries the id HEAL-999/);
+});
