@@ -8,10 +8,12 @@ The versions on the way to 1.0.
 - 0.2.x - a second project moves onto the package, one that already ran an earlier coentrify from memory
 - 0.3.x - autonomy as an opt-in: the agent directs and the director is a stakeholder, piloted on games
 - 0.4.x - filings from prototyping a game on a dev machine
+- 0.5.0 - base scripts for the checks of the default tracking, which a project can override, in place of a spec each project builds
 - 1.0.0 - the director is happy with the whole
 
 ## Next
 
+- Remove the asset check's messages for the 0.4.8 shape of a type's design at 0.5.0.
 - Probe the standards again at every new model release, on new traps.
 - Check each new game law against the psychology findings as the laws grow, so it ends with the findings it rests on or says it rests on none.
 - Probe the bare word again once coentrify is indexed and linked from other sites, and simplify the first prompt when it passes.
