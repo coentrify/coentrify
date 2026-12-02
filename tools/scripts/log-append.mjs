@@ -10,13 +10,16 @@
 // day is counted from git, from the date of the page that carries DEV day 1: the days with a commit since,
 // each turning at 04:00, with the new day counted. A log without such a page starts at DEV day 1. The script
 // appends the time heading from the clock, ## HH:MM, and prints the page, for the agent to write the entry
-// under it. --at stands in for the clock.
+// under it. --at stands in for the clock. --help prints the usage, and any other argument refuses, both
+// changing nothing.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { git, project } from './docs-checks.mjs';
 
 const LOG_FOLDER = 'records/log';
 const AT_FLAG = '--at';
+const HELP_FLAG = '--help';
+const USAGE = 'usage: log-append.mjs [--at <YYYY-MM-DDTHH:MM>], which appends the time heading of a message to the request log and prints its page';
 const DAY_TURNS_AT_HOUR = 4;
 const HOUR = 60 * 60 * 1000;
 const PAGE = /^(\d{4}-\d{2}-\d{2})\.md$/;
@@ -29,11 +32,21 @@ const dateOf = (moment) => `${moment.getFullYear()}-${pad(moment.getMonth() + 1)
 const devDateOf = (moment) => dateOf(new Date(moment.getTime() - DAY_TURNS_AT_HOUR * HOUR));
 
 function clock() {
-  const index = process.argv.indexOf(AT_FLAG);
+  const args = process.argv.slice(2);
+  if (args.includes(HELP_FLAG)) {
+    console.log(USAGE);
+    process.exit(0);
+  }
+  const index = args.indexOf(AT_FLAG);
+  const known = args.length === 0 || (args.length === 2 && index === 0);
+  if (!known) {
+    console.error(`log: ${args.join(' ')} is no argument the script takes, and nothing was appended. ${USAGE}`);
+    process.exit(2);
+  }
   if (index === -1) {
     return new Date();
   }
-  const at = new Date(process.argv[index + 1] ?? '');
+  const at = new Date(args[index + 1] ?? '');
   if (Number.isNaN(at.getTime())) {
     console.error(`log: ${AT_FLAG} takes a local date and time, such as 2026-09-14T21:00`);
     process.exit(2);

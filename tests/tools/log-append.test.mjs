@@ -57,3 +57,17 @@ test('a log without a page of DEV day 1 starts at DEV day 1', () => {
   append('2026-09-14T09:00');
   assert.equal(read(`${LOG}/2026-09-14.md`), '# 2026-09-14 - DEV day 1\n\n## 09:00\n');
 });
+
+test('--help prints the usage and an unknown argument refuses, both leaving the log as it was', () => {
+  project = new Project().commitAt('2026-09-14T10:00', { [`${LOG}/2026-09-14.md`]: '# 2026-09-14 - DEV day 1\n' });
+  const before = read(`${LOG}/2026-09-14.md`);
+  const help = project.run('log-append.mjs', '--help');
+  assert.equal(help.status, 0);
+  assert.match(help.output, /usage: log-append\.mjs/);
+  const unknown = project.run('log-append.mjs', '--now');
+  assert.equal(unknown.status, 2);
+  assert.match(unknown.output, /nothing was appended/);
+  assert.equal(read(`${LOG}/2026-09-14.md`), before);
+  assert.equal(append('2026-09-14T11:00').status, 0);
+  assert.match(read(`${LOG}/2026-09-14.md`), /## 11:00\n$/);
+});

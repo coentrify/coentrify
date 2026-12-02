@@ -14,6 +14,7 @@ The base script that adds the heading of a message to the request log, on the pa
 - A page that does not exist yet opens with its H1, the date and its DEV day: `# 2026-09-14 - DEV day 6`.
 - The DEV day is counted from git, from the date of the page that carries DEV day 1: the days with a commit since, each turning at 04:00, with the new day counted. A log without a page that carries DEV day 1 starts at DEV day 1.
 - The script appends the time heading from the clock, `## HH:MM`, and prints the page, for the agent to write the entry under it.
+- `--help` prints the usage and changes nothing, and any argument other than `--at <moment>` refuses, names the usage and changes nothing.
 
 ## The Check
 
@@ -22,3 +23,4 @@ The base script that adds the heading of a message to the request log, on the pa
 - At 04:10 on 2026-09-15, with no page for that date, it opens `2026-09-15.md` with its H1 and the next DEV day.
 - A commit at 01:00 on 2026-09-15 counts toward 2026-09-14.
 - A day without a commit adds nothing to the count.
+- `--help` prints the usage and leaves the log as it was, `--now` refuses and leaves the log as it was, and `--at 2026-01-05T10:00` appends its heading.
