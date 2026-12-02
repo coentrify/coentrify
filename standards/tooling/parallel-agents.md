@@ -28,6 +28,7 @@ Agents that work at the same time should not conflict.
 - An agent builds only in its own worktree. A build on the main tree runs one at a time through a build lock, so the wiki served from it is never overwritten halfway ([Landing](../../tools/specs/landing.md)).
 - After any `git merge --abort`, `git cherry main <branch>` runs before a landing is reported.
 - Before its story merges, the builder rebases the branch onto main and runs the main checks green on its last commit, with nothing beside it, the development build's warnings read. The merge script refuses a branch that main has moved past, and names the checks that passed on the tree it lands.
+- A branch main has moved past goes back to its builder, which rebases it in its own worktree. The conductor never lands a copy, since the ignored videos stand in the builder's worktree alone.
 - A landing that changes the app's shell, its routes, how screens load or what boots first gets the whole browser suite in its builder's worktree before it merges.
 - A docs commit that adds spec cases lands together with the commit tagging their tests.
 

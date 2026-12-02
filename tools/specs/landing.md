@@ -6,6 +6,7 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 
 - It merges one branch into the main branch with `--no-ff` and the message it is given.
 - It refuses a branch that does not hold the latest main, so the tree that lands is the one its builder checked.
+- It refuses a branch with no worktree of its own, and names the fix: its builder rebases it. A builder's branch keeps its worktree until it lands, so only a copy is refused, and the videos always come from the worktree that recorded them.
 - After the merge it prints one of two lines: the checks that passed on the landed tree, from the main checks' record, or that the tree is new.
 - It refuses while a merge is in progress, on a tree with tracked changes, off the main branch, without exactly one branch named, and with a message whose scope is not a story's or a ticket's id.
 - It takes a lock first, and refuses while another merge holds it, so two merges never run at once.
@@ -41,6 +42,7 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 
 - A merge of a branch that holds the latest main lands it in one merge commit, its message's scope the story's id, `feat(STORY-1): description`.
 - A merge of a branch that main has moved past refuses, and main is as it was.
+- A merge of a branch rebased in a scratch worktree, removed before the merge, refuses and names the builder's rebase as the fix.
 - A merge on a dirty tree, off main, while the lock is held, or with a message without an id refuses and changes nothing.
 - A merge that lands ends with a line naming the branch and the step that follows.
 - Main checks with no check named refuses. With a passing and a failing check, it prints both codes and exits with the failure.
