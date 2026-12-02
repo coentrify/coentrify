@@ -2,8 +2,7 @@
 
 Version 0.4.8: a round of filings, each brought to the director one by one.
 
-- The quiet runner ends a run at a load error and at a time limit, #168 (active)
-- A landing brings a worktree's ignored videos to the main tree, #169
+- A landing brings a worktree's ignored videos to the main tree, #169 (active)
 - An image on a page with an id embeds from the wiki's source root, #174
 - A brief reads like a page, #177
 - Every reference resolves inside its own sentence, #171
