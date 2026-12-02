@@ -11,6 +11,7 @@ A spec for the check that keeps a project's `coentrify.json` true ([coentrify.js
 - It fails on a library under `libraries` without a `source`, or with a `filing` other than `automatic` or `review`.
 - As a pre-commit step it also refuses a commit that changes a tracked standard by hand. The commit passes once the state is `customized`, or when the commit changes the version, as an update does.
 - A commit that adopts a standard passes the same way: the staged file lists a standard that the last commit's does not, a module's `source` key aside, since an adoption brings the links to it back in the tracked standards.
+- A commit that changes a tracked standard also passes when the staged file matches its source in the installed coentrify, apart from the links the unlink script removes. So a customized standard set back to its source may turn tracked in any commit.
 
 ## The Check
 
@@ -23,3 +24,4 @@ A spec for the check that keeps a project's `coentrify.json` true ([coentrify.js
 - A commit that edits tracked standards and changes the version passes.
 - A commit that adopts a standard and edits tracked standards passes.
 - A commit that changes `coentrify.json` without adopting a standard, and edits a tracked standard, refuses.
+- A commit that turns a customized standard tracked passes when its file matches the installed source apart from the removed links, and refuses while a line of the project's own stays in the file.

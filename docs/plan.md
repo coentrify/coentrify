@@ -2,7 +2,6 @@
 
 Version 0.4.9: a round of filings, each brought to the director one by one.
 
-- A customized standard that matches its source again turns tracked in any commit, #184 (active)
-- An image check holds the cap on what a commit adds or changes, #186, and a sheet keeps its full quality, split per view, #187
+- An image check holds the cap on what a commit adds or changes, #186, and a sheet keeps its full quality, split per view, #187 (active)
 - A reference picture in a private repository, #185
 - Call 0.4.9

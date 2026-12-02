@@ -56,6 +56,8 @@ A module whose standards come from somewhere else can carry a `source` of its ow
 
 A tracked standard that is changed by hand becomes customized. So does a standard whose update the director declines. The reason goes in `standards/decisions.md`.
 
+A customized standard that matches its source again may turn tracked, in any commit, and its reason leaves `standards/decisions.md`.
+
 A standard the project wrote itself is not listed. It goes in the module it belongs to, beside the standards from coentrify, so the links and the index keep working. A subject coentrify does not cover yet, such as React, gets a module of its own.
 
 ## Versions
@@ -74,4 +76,4 @@ A check built from its spec in the [tools](tools/overview.md) keeps the file tru
 - `healing`, `filing` and `update` are `automatic` or `review`, and `filing` stands only beside `contributor: true`.
 - `agency` is `manual`, `assisted`, `guided` or `autonomous`.
 
-With `--staged`, as a pre-commit step, the check also refuses a commit that changes a tracked standard by hand. The commit passes once the state is `customized`, when the commit changes the version, as an update does, or when it adopts a standard, which brings the links to it back.
+With `--staged`, as a pre-commit step, the check also refuses a commit that changes a tracked standard by hand. The commit passes once the state is `customized`, when the commit changes the version, as an update does, when it adopts a standard, which brings the links to it back, or when the staged file matches its source in the installed coentrify, apart from the links the unlink script removes.
