@@ -11,6 +11,7 @@ The base script that adds one entry to the healing log, and its spec ([Healing L
 ## What It Does
 
 - The script takes the log, what went wrong, what changed, and the commit, which defaults to the current one.
+- A named commit is resolved with `git rev-parse --verify --short <commit>^{commit}` in the log's repository and written short. One git does not know refuses and changes nothing.
 - The script appends one line: `- <date> - <what went wrong> - <what changed> - <commit>`, with today's date.
 - The script creates the log with its title when it does not exist.
 - The script refuses an empty part, a part that holds ` - `, which would break the shape, and a semicolon, since one entry holds one change.
@@ -19,3 +20,4 @@ The base script that adds one entry to the healing log, and its spec ([Healing L
 
 - Two appends give two lines in the same shape, under the title.
 - A part with ` - ` or a semicolon refuses and changes nothing.
+- A named commit git knows is written in its short form, and a placeholder that names no commit, `abc1234` say, refuses, and the log stays as it was.

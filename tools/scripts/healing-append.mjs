@@ -4,9 +4,12 @@
 // usage: healing-append.mjs <log> <what went wrong> <what changed> [commit]
 //
 // Run from the root of the project, once the change is committed. It appends one line, - <date> - <what went
-// wrong> - <what changed> - <commit>, with today's date and the current commit unless one is named. It
+// wrong> - <what changed> - <commit>, with today's date and the current commit unless one is named. A named
+// commit is resolved in the log's repository and written the way git shortens it, and one git does not know
+// refuses. It
 // creates the log with its title when it does not exist. It refuses an empty part, a part that holds " - ",
 // which would break the shape, and a semicolon, since one entry holds one change. A refusal changes nothing.
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { git } from './docs-checks.mjs';
@@ -26,7 +29,15 @@ if (log === undefined) {
   console.error('healing: usage: healing-append.mjs <log> <what went wrong> <what changed> [commit]');
   process.exit(2);
 }
-const commit = named ?? git(['rev-parse', '--short', 'HEAD']).trim();
+let commit = named ?? git(['rev-parse', '--short', 'HEAD']).trim();
+if (named !== undefined && named.trim() !== '') {
+  const folder = existsSync(dirname(log)) ? dirname(log) : '.';
+  const resolved = spawnSync('git', ['rev-parse', '--verify', '--quiet', '--short', `${named.trim()}^{commit}`], { cwd: folder, encoding: 'utf8' });
+  if (resolved.status !== 0) {
+    refuse(`git knows no commit ${named.trim()} in the log's repository. Name the commit of the change, once it is committed.`);
+  }
+  commit = resolved.stdout.trim();
+}
 const parts = [['what went wrong', wrong], ['what changed', changed], ['the commit', commit]];
 for (const [name, part] of parts) {
   if (!part?.trim()) {
