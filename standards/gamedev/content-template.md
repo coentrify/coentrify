@@ -40,6 +40,7 @@ The lore stays the full story, readable in one go, and fifty side characters sti
 - Content waits in the dump through Lore, World Building and Gameplay, and is made from Game Design on, as the levels take it ([Processing The Ideas](../tickets-workflow/processing-the-ideas.md)).
 - An entry changes freely under the content rule, the agent's recommendation under Veto ([Game Work Workflow](game-work-workflow.md#content)), while the skeleton stays stable.
 - An entry never changes the skeleton. A detail that would change the skeleton goes to the director as a change to the lore.
+- An entry whose details still wait in the dump keeps its line on its category page, with details waiting and the dump entries ([Processing The Ideas](../tickets-workflow/processing-the-ideas.md#the-ideas-folder)).
 
 ## Related
 
