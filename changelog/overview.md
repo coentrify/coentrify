@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.4.9](0.4.9.md) - a round of filings
 - [0.4.8](0.4.8.md) - a round about how a page reads: the two docs rules as Core Rules, a section per subject, references that name their thing, the product alone on a knowledge page, a Writing Check, a budget that never cuts wording, and a type's design as a folder
 - [0.4.7](0.4.7.md) - a round of filings from prototyping: a passed phase's verdict on its page, what git ignores brought into a fresh worktree, and a hook that refuses an engine run outside the quiet runner
 - [0.4.6](0.4.6.md) - a round of filings from prototyping: no ticket or dump entry on a knowledge page, a short Outline, a roadmap from the current phase, linked flavors, and the asset docs split into design pages and a page per asset
