@@ -51,7 +51,7 @@ With `update` on `automatic`, the director's setting in `coentrify.json`, the se
 - Bring each customized check in line with its base script, where the plan names the base script as changed. A tracked check needs nothing, since its base script runs from the installed package.
 - Apply each setup change the changelog names since the project's version, the way the onboarding now reads.
 - Report the changes for a customized standard, and a standard renamed, moved or removed at the source.
-- Adopt the new standards the plan names as required at once, as part of the update, and report them: a tracked standard now rests on each.
+- `--apply` adopts the new standards the plan names as required, as part of the update, since a tracked standard now rests on each, and the report names them. A required standard that shares its name with one of the project's own is shown to the director.
 - Suggest the new standards and modules worth adopting, by name, and surface one that has the same name as one of the project's own.
 - Once the update is committed, adopt the new standards and modules the director accepts in one call, `node node_modules/coentrify/src/tools/scripts/coentrify-update.mjs --adopt <module>[/<standard>]...`. The script copies the adopted standards in with their budget entries, lists them as `tracked`, and brings the links to them back in the tracked standards.
 - An ok in a later session is adopted with the same `--adopt` call, while the project is at the installed version.

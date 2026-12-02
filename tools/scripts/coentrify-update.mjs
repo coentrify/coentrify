@@ -9,11 +9,13 @@
 // project's version of the package from npm to compare, and keeps it in node_modules/.cache.
 //
 // Without --apply it prints the plan. With --apply it also replaces every tracked standard that changed,
-// its line in the module's overview and its entry in the module's budget list, and writes the new version
-// to coentrify.json. The rest stays with the agent, as the plan says:
+// its line in the module's overview and its entry in the module's budget list, adopts each new standard a
+// replaced tracked standard now rests on, with its overview line and its budget entry, and writes the new
+// version to coentrify.json. The rest stays with the agent, as the plan says:
 // - a customized standard that changed, to show the director
 // - a standard that was renamed, moved or removed at the source
-// - a new standard that a replaced tracked standard now links to, which the project rests on, to adopt
+// - a new standard that a replaced tracked standard now links to, which --apply adopts, unless it shares its
+//   name with a standard of the project's own
 // - a new standard in a module the project adopted, and a new module, worth considering
 // - the overview line of a customized standard that changed, to show the director
 // - a tool spec that changed, so the project rebuilds what it built from it, apart from the spec of a base
@@ -322,6 +324,39 @@ function adopt(targets) {
     return;
   }
 
+  const byHand = bringIn(chosen);
+
+  for (const [module, standards] of Object.entries(config.modules)) {
+    if (MODULE_SOURCE in standards) {
+      continue;
+    }
+    for (const [name, state] of Object.entries(standards)) {
+      const source = `${current}/${STANDARDS}/${module}/${name}${MARKDOWN}`;
+      const target = join(folder, module, `${name}${MARKDOWN}`);
+      if (state === TRACKED && existsSync(source) && existsSync(target)) {
+        writeFileSync(target, readFileSync(source, 'utf8'));
+      }
+    }
+  }
+  writeFileSync(FILE, `${JSON.stringify(config, null, 2)}\n`);
+  const unlink = spawnSync(process.execPath, [UNLINK_SCRIPT, folder], { stdio: ['ignore', 'ignore', 'inherit'] });
+  if (unlink.status !== 0) {
+    fail(`update: the unlink script failed. Run it again by hand: node ${UNLINK_SCRIPT} ${folder}`);
+  }
+
+  console.log(`\nAdopted ${chosen.length} standard${chosen.length === 1 ? '' : 's'}, and brought the links to them back in the tracked standards:`);
+  for (const [module, name] of chosen) {
+    console.log(`- ${module}/${name}`);
+  }
+  for (const item of byHand) {
+    console.log(`- Add ${item} by hand.`);
+  }
+  console.log('Set the adopted standards up in full, and commit the adoption on its own.');
+}
+
+// Copies the standards in from the installed package, lists them as tracked, and adds their overview lines,
+// a new module's line in the index and their budget entries. Returns what is left to add by hand.
+function bringIn(chosen) {
   for (const [module, name] of chosen) {
     mkdirSync(join(folder, module), { recursive: true });
     writeFileSync(join(folder, module, `${name}${MARKDOWN}`), readFileSync(`${current}/${STANDARDS}/${module}/${name}${MARKDOWN}`, 'utf8'));
@@ -376,33 +411,7 @@ function adopt(targets) {
       writeFileSync(join(folder, module, BUDGET_LIST), list);
     }
   }
-
-  for (const [module, standards] of Object.entries(config.modules)) {
-    if (MODULE_SOURCE in standards) {
-      continue;
-    }
-    for (const [name, state] of Object.entries(standards)) {
-      const source = `${current}/${STANDARDS}/${module}/${name}${MARKDOWN}`;
-      const target = join(folder, module, `${name}${MARKDOWN}`);
-      if (state === TRACKED && existsSync(source) && existsSync(target)) {
-        writeFileSync(target, readFileSync(source, 'utf8'));
-      }
-    }
-  }
-  writeFileSync(FILE, `${JSON.stringify(config, null, 2)}\n`);
-  const unlink = spawnSync(process.execPath, [UNLINK_SCRIPT, folder], { stdio: ['ignore', 'ignore', 'inherit'] });
-  if (unlink.status !== 0) {
-    fail(`update: the unlink script failed. Run it again by hand: node ${UNLINK_SCRIPT} ${folder}`);
-  }
-
-  console.log(`\nAdopted ${chosen.length} standard${chosen.length === 1 ? '' : 's'}, and brought the links to them back in the tracked standards:`);
-  for (const [module, name] of chosen) {
-    console.log(`- ${module}/${name}`);
-  }
-  for (const item of byHand) {
-    console.log(`- Add ${item} by hand.`);
-  }
-  console.log('Set the adopted standards up in full, and commit the adoption on its own.');
+  return byHand;
 }
 
 const args = process.argv.slice(2);
@@ -533,7 +542,7 @@ console.log(`\nRemoved at the source: ${gone.length}`);
 for (const [module, name] of gone) {
   console.log(`- ${module}/${name}`);
 }
-console.log(`\nNew and required, a replaced tracked standard now rests on it: ${required.length}`);
+console.log(`\nNew and required, a replaced tracked standard now rests on it, adopted with --apply: ${required.length}`);
 for (const [module, name] of required) {
   console.log(`- ${module}/${name}, ${title(current, `${STANDARDS}/${module}/${name}.md`)}`);
 }
@@ -589,6 +598,10 @@ if (apply) {
   for (const [module, list] of budgets) {
     writeFileSync(join(folder, module, BUDGET_LIST), list);
   }
+  // A required standard is adopted with the update, so the update's commit holds every page its links need.
+  const clashing = required.filter(([module, name]) => existsSync(join(folder, module, `${name}${MARKDOWN}`)));
+  const adoptedNow = required.filter((standard) => !clashing.includes(standard));
+  const byHand = bringIn(adoptedNow);
   config.version = end;
   writeFileSync(FILE, `${JSON.stringify(config, null, 2)}\n`);
   console.log(
@@ -597,9 +610,15 @@ if (apply) {
   for (const standard of missing) {
     console.log(`- The overview line of ${standard} was not found, update it by hand.`);
   }
-  console.log('Run the unlink script next.');
-  if (required.length) {
-    console.log(`Once the update is committed, adopt the required ones at once, as part of the update: --adopt ${required.map(([module, name]) => `${module}/${name}`).join(' ')}`);
+  if (adoptedNow.length) {
+    console.log(`Adopted ${adoptedNow.length} new standard${adoptedNow.length === 1 ? '' : 's'} a replaced tracked standard rests on: ${adoptedNow.map(([module, name]) => `${module}/${name}`).join(', ')}`);
   }
+  for (const [module, name] of clashing) {
+    console.log(`- ${module}/${name} shares its name with a standard of the project's own, so it was not adopted. Show the director.`);
+  }
+  for (const item of byHand) {
+    console.log(`- Add ${item} by hand.`);
+  }
+  console.log('Run the unlink script next.');
   console.log('Then suggest the new standards and modules worth adopting, and adopt the ones the director accepts with --adopt.');
 }
