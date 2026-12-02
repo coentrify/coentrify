@@ -107,3 +107,27 @@ test('a standards folder inside the docs stays out of the knowledge pages\' rule
   });
   assert.equal(project.run('writing-check.mjs').status, 1);
 });
+
+test('a line that only changes a link\'s address passes, an older line that opens with It included, and a reworded one refuses', () => {
+  const ticket = 'docs/development/features/feat-1-lamp.md';
+  const repointed = check(
+    { [ticket]: '# Lamp\n\nIt glows under the [Lamp](/old/lamp).\n' },
+    { [ticket]: '# Lamp\n\nIt glows under the [Lamp](/features/lamp).\n' },
+  );
+  assert.equal(repointed.status, 0, repointed.output);
+  project.remove();
+  const reworded = check(
+    { [ticket]: '# Lamp\n\nIt glows under the [Lamp](/old/lamp).\n' },
+    { [ticket]: '# Lamp\n\nIt shines under the [Lamp](/features/lamp).\n' },
+  );
+  assert.equal(reworded.status, 1);
+});
+
+test("a filed draft's link whose text opens with Its passes, and the same link in a draft that waits refuses", () => {
+  const ticket = 'docs/development/features/feat-1-lamp.md';
+  const filed = check({}, { [ticket]: '# Lamp\n\n### Issue For Coentrify\n\nFiled: [Its glow holds](https://example.com/issues/1)\n' });
+  assert.equal(filed.status, 0, filed.output);
+  project.remove();
+  const waiting = check({}, { [ticket]: "# Lamp\n\n### Issue For Coentrify\n\nWaits for the director's look: [Its glow holds](https://example.com/issues/1)\n" });
+  assert.equal(waiting.status, 1);
+});

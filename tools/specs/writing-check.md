@@ -12,7 +12,9 @@ The base script of a check that holds the shape of what an agent writes in the d
 
 - In the pre-commit hook, beside the hygiene checks, on every commit.
 - The check reads only the lines a commit adds, so an older page passes until a line of it is touched. A check of the whole tree would fail at once in a project with older pages.
-- The records and the archive stay out, since nobody edits them apart from a link repointed in the archive, which keeps its text.
+- The records and the archive stay out, since nobody edits them apart from a link repointed in the archive, which keeps its text, and a draft for coentrify that its filed issue's link replaces.
+- On any page, an added line whose only change is a link's address passes, since its words stand as they were: the check reads it as a line its hunk removes once each link's address is set aside.
+- The lines of a draft for coentrify, under `### Issue For Coentrify`, pass once its state reads Filed.
 - The check refuses with a message that names the page, the line and the text.
 
 ## Pointing Words
@@ -57,5 +59,7 @@ The base script of a check that holds the shape of what an agent writes in the d
 - A commit that adds a third `- Billing:` item to a list refuses, naming the page, the line and the label. A list with two such items passes, and so does an older list no line was added to.
 - An added line "The prototype tried this in a mockup" on a feature doc refuses, naming the page, the line and the word. The same line on a page of the development docs passes, and so does the word inside code or a link's address.
 - With the standards in `docs/standards`, an added line "The demo follows the prototype" on a standard passes, the same line on a feature page refuses, and an added item "- It opens with the concept" on a standard refuses.
+- An added line that only changes a link's address passes, an older line that opens with "It" included.
+- A filed draft's link whose text opens with "Its" passes, and the same link in a draft that waits refuses.
 - An added line "Ideas, not decided:" on a feature doc refuses, naming the page, the line and the phrase. The same line on a page of the ideas passes.
 - An added line "The car no longer has a spoiler" on a design page refuses, naming the page, the line and the words. The same line in a record passes.

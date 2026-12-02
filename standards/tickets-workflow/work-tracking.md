@@ -74,8 +74,8 @@ A ticket is one file in its type's folder. A ticket's sections and front matter 
 - A story page is archived with its last ticket, at its verdict, or a debt story's at its last landing, to `archive/stories/`.
 - A dropped ticket is archived at once, and a workshop's ticket once its outcome is ready tickets, so no id is used twice. An epic is archived with its last ticket.
 - Archived tickets are never edited again. More work on an archived ticket's topic, a rework included, is a new ticket.
-- A link in the archive is repointed when the page or the heading it names moves or is renamed, since a dead link fails the wiki's build or the anchor check.
-- Nothing else on an archived page changes, a repointed link's text included.
+- A link in the archive, or in a landed ticket outside the archive, is repointed when the page or the heading it names moves or is renamed, since a dead link fails the wiki's build or the anchor check.
+- Nothing on an archived page or a landed ticket changes but a repointed link's address and the draft for coentrify, which its filed issue's link replaces ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
 
 ## Related
 

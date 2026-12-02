@@ -16,7 +16,7 @@ A story is one layer between the epic and the ticket: the unit the director refi
 - A story can be blocked on a story, the level the go is given at. A blocked story's page names the stories it waits on under Depends On, only where the order matters.
 - A block is avoided first: the order is made irrelevant, each story started by itself from a skeleton or a seeded scenario, or the shared piece is extracted into a small story of its own that unblocks both.
 - A blocked story is refined and given its go like any other. A blocked story gets no builder until its blocker is accepted, or merged where a debt story gets no verdict.
-- The director's findings on a story become new tickets in it, each tagged with the landed ticket it redoes in its `rework` field, so rework is counted and its causes are found. A landed ticket is never reopened.
+- The director's findings on a story become new tickets in it, each tagged with the landed ticket it redoes in its `rework` field, so rework is counted and its causes are found. A landed ticket is never reopened, and nothing in it changes but a link whose page moves and the draft for coentrify once its issue is filed ([Work Tracking](work-tracking.md#the-archive)).
 
 ## Related
 

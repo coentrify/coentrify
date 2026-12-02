@@ -10,7 +10,7 @@ const DEFAULT_STANDARDS = 'standards';
 const FENCE = '```';
 const CODE_SPAN = /`[^`]*`/g;
 const LINK_ADDRESS = /\]\([^)]*\)/g;
-const HUNK = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/gm;
+const HUNK_HEAD = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/;
 const NO_KNOWLEDGE_FOLDERS = new Set(['development', 'records', 'workspace', 'ideas']);
 const UNREAD_FOLDERS = ['records', 'development/archive'];
 const FRONT_PAGE = 'index.md';
@@ -46,16 +46,38 @@ export function stagedText(path) {
   return git(['show', `:${path}`]);
 }
 
-// The numbers of the lines a commit adds to a page, in its staged text.
+const wordsOf = (line) => line.replace(LINK_ADDRESS, '](');
+
+// The numbers of the lines a commit adds to a page, in its staged text, whose words change. A line whose only
+// change is a link's address reads as a line its hunk removes, so it counts as unchanged.
 export function addedLines(path) {
   const numbers = new Set();
-  for (const match of git(['diff', '--cached', '--unified=0', '--', path]).matchAll(HUNK)) {
-    const start = Number(match[1]);
-    const count = match[2] === undefined ? 1 : Number(match[2]);
-    for (let number = start; number < start + count; number += 1) {
-      numbers.add(number);
+  let next = undefined;
+  let removed = [];
+  let added = [];
+  const settle = () => {
+    const kept = new Set(removed.map(wordsOf));
+    for (const [number, line] of added) {
+      if (!kept.has(wordsOf(line))) {
+        numbers.add(number);
+      }
+    }
+    removed = [];
+    added = [];
+  };
+  for (const row of git(['diff', '--cached', '--unified=0', '--', path]).split('\n')) {
+    const hunk = row.match(HUNK_HEAD);
+    if (hunk) {
+      settle();
+      next = Number(hunk[1]);
+    } else if (next !== undefined && row.startsWith('-')) {
+      removed.push(row.slice(1));
+    } else if (next !== undefined && row.startsWith('+')) {
+      added.push([next, row.slice(1)]);
+      next += 1;
     }
   }
+  settle();
   return numbers;
 }
 

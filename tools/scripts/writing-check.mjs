@@ -25,6 +25,27 @@ const SAME_LABELS = 3;
 const WORK_WORDS = /\b(demos?|demoed|prototyp\w*|gr[ae]y[- ]?box\w*)\b/i;
 const NOT_DECIDED = /\b(not decided|undecided)\b/i;
 const TIME_WORDS = /\b(recently|no longer|anymore|for now|as discussed)\b/i;
+const DRAFT_HEADING = /^#{1,6}\s+Issue For Coentrify\s*$/;
+const SECTION_END = /^#{1,3}\s/;
+const FILED = /^\W*Filed\b/;
+
+// The lines of a draft for coentrify whose state reads Filed: its issue's link has taken its place.
+function filedDrafts(text) {
+  const numbers = new Set();
+  const lines = text.split('\n');
+  lines.forEach((line, index) => {
+    if (!DRAFT_HEADING.test(line)) {
+      return;
+    }
+    const end = lines.findIndex((later, at) => at > index && SECTION_END.test(later));
+    const section = lines.slice(index + 1, end === -1 ? lines.length : end);
+    const state = section.find((row) => row.trim() !== '') ?? '';
+    if (FILED.test(state)) {
+      section.forEach((_, offset) => numbers.add(index + 2 + offset));
+    }
+  });
+  return numbers;
+}
 
 // The lists of a page: items at one indent, ended by a blank line, a heading or a line of text. A deeper
 // item opens a list of its own.
@@ -71,8 +92,10 @@ const pages = stagedChanges()
   .filter((path) => isDocsPage(path, docs) && !isUnread(path, docs));
 
 for (const page of pages) {
-  const added = addedLines(page);
-  const prose = proseLines(stagedText(page));
+  const text = stagedText(page);
+  const filed = filedDrafts(text);
+  const added = new Set([...addedLines(page)].filter((number) => !filed.has(number)));
+  const prose = proseLines(text);
   const knowledge = isKnowledgePage(page, docs, standards);
   for (const [number, line] of prose) {
     if (!added.has(number)) {
