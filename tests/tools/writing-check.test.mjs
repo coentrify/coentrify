@@ -131,3 +131,45 @@ test("a filed draft's link whose text opens with Its passes, and the same link i
   const waiting = check({}, { [ticket]: "# Lamp\n\n### Issue For Coentrify\n\nWaits for the director's look: [Its glow holds](https://example.com/issues/1)\n" });
   assert.equal(waiting.status, 1);
 });
+
+const PHASES = {
+  'docs/development/phases/alpha.md': '# Alpha\n',
+  'docs/development/phases/pre-alpha.md': '# Pre-Alpha\n',
+  'docs/development/phases/release.md': '# Release\n',
+  'docs/development/phases/overview.md': '# Phases\n',
+};
+
+test("a knowledge page that names one of the project's phases refuses, naming the phase and the fix", () => {
+  const result = check(PHASES, { 'docs/features/shop.md': '# Shop\n\nThe prices are settled in Alpha.\n' });
+  assert.equal(result.status, 1);
+  assert.match(result.output, /names the phase Alpha\. State the product alone/);
+  project.remove();
+  const whole = check(PHASES, { 'docs/features/shop.md': '# Shop\n\nThe prices are settled in Pre-Alpha.\n' });
+  assert.match(whole.output, /names the phase Pre-Alpha\./);
+  project.remove();
+  const linked = check(PHASES, { 'docs/features/shop.md': '# Shop\n\nThe prices wait for [the next step](/development/phases/alpha).\n' });
+  assert.equal(linked.status, 1);
+  assert.match(linked.output, /links the phase Alpha/);
+});
+
+test('a phase named on a development page or a standard passes, and so does an older line', () => {
+  project = new Project({ folders: { docs: 'docs', standards: 'docs/standards' } }).commit(PHASES).stage({
+    'docs/development/stories/story-1-shop.md': '# Shop\n\nThe prices are settled in Alpha.\n',
+    'docs/standards/gamedev/phases.md': '# Phases\n\nThe prices are settled in Alpha.\n',
+  });
+  const result = project.run('writing-check.mjs');
+  assert.equal(result.status, 0, result.output);
+  project.remove();
+  const older = check(
+    { ...PHASES, 'docs/features/shop.md': '# Shop\n\nThe prices are settled in Alpha.\n' },
+    { 'docs/features/shop.md': '# Shop\n\nThe prices are settled in Alpha.\n\nA price shows on every item.\n' },
+  );
+  assert.equal(older.status, 0, older.output);
+});
+
+test("a page's own title, another page's link and the everyday word pass", () => {
+  const result = check(PHASES, {
+    'docs/features/release.md': '# Release\n\nThe player can release the button, as [Release\nChecklist](/features/checklist) and [Release Notes](/features/notes) say.\n',
+  });
+  assert.equal(result.status, 0, result.output);
+});

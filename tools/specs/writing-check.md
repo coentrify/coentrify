@@ -39,7 +39,11 @@ The base script of a check that holds the shape of what an agent writes in the d
 
 - On a knowledge page, the check refuses an added line that names demo, prototype or greybox in any form, outside code and link addresses ([Docs State Knowledge](../../standards/docs/docs-state-knowledge.md#the-product-alone)).
 - The development docs, the records, the workspace docs, the ideas, the wiki's front page and the standards, wherever `coentrify.json` keeps them, are no knowledge pages.
-- A phase, a build, a playtest and a ticket stay a judgment, and pass.
+- The check also refuses an added line on a knowledge page that names one of the project's phases, by the H1 of each page under `development/phases` in the docs, the overview left out, and a link to a phase's page.
+- A phase's name is read as a word in its own case, so "release the button" passes, and a longer name is read whole, so Pre-Alpha is never read as Alpha.
+- A page's own H1 passes, and so does the text of a link to any page but a phase's, such as a Release Checklist, a link's text broken over two lines included.
+- The failure names the fix: state the product alone, and keep what the line says of the phase on the phase's page, no point cut.
+- A build, a playtest and a ticket stay a judgment, and pass.
 
 ## An Idea Not Decided
 
@@ -61,5 +65,7 @@ The base script of a check that holds the shape of what an agent writes in the d
 - With the standards in `docs/standards`, an added line "The demo follows the prototype" on a standard passes, the same line on a feature page refuses, and an added item "- It opens with the concept" on a standard refuses.
 - An added line that only changes a link's address passes, an older line that opens with "It" included.
 - A filed draft's link whose text opens with "Its" passes, and the same link in a draft that waits refuses.
+- With phase pages titled Alpha, Pre-Alpha and Release, an added line "the prices are settled in Alpha" on a feature page refuses, naming the phase and the fix. The same line on a development page or a standard passes, Pre-Alpha is named whole, and a link to a phase's page refuses.
+- A page titled Release, a link titled Release Checklist and a link's text broken over two lines pass, and so does an older line that names a phase.
 - An added line "Ideas, not decided:" on a feature doc refuses, naming the page, the line and the phrase. The same line on a page of the ideas passes.
 - An added line "The car no longer has a spoiler" on a design page refuses, naming the page, the line and the words. The same line in a record passes.
