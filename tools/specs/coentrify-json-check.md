@@ -1,6 +1,12 @@
 # Coentrify JSON Check
 
-A spec for the check that keeps a project's `coentrify.json` true ([coentrify.json](../../coentrify-json.md)). The check runs as a pre-commit step in the project.
+The base script of the check that keeps a project's `coentrify.json` true, and its spec ([coentrify.json](../../coentrify-json.md)). The check runs as a pre-commit step in the project.
+
+## The Base Script
+
+- `tools/scripts/coentrify-json-check.mjs` in the installed package is the check. A project's pre-commit hook runs `node node_modules/coentrify/src/tools/scripts/coentrify-json-check.mjs --staged`, so an update brings every change to the check. Without `--staged`, the check reads the file on disk and holds only its values.
+- A project that needs a check of its own marks `coentrify-json-check` as `customized` under `checks` in `coentrify.json` and runs its own script. An update then reports each change to the base script.
+- The cases under The Check run against the base script in coentrify's own tests.
 
 ## What It Does
 

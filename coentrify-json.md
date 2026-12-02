@@ -78,7 +78,7 @@ A standard the changelog does not name needs no attention.
 
 ## The Check
 
-A check built from its spec in the [tools](tools/overview.md) keeps the file true.
+The Coentrify JSON Check, a base script in the [tools](tools/overview.md), keeps the file true.
 
 - A folder the file names has to exist.
 - A standard the file lists has to be on disk.

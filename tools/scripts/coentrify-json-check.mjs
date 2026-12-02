@@ -1,0 +1,176 @@
+#!/usr/bin/env node
+// The Coentrify JSON Check: keeps a project's coentrify.json true.
+//
+// usage: coentrify-json-check.mjs [--staged]
+//
+// Run from the root of the project. It fails when the file does not parse, a folder it names is missing, a
+// standard it lists is not on disk, a state is not tracked or customized, a choice holds a value it does not
+// take, filing stands without contributor: true, a check names no base script of the installed package, or a
+// library lacks its source.
+//
+// With --staged, as a step of the pre-commit hook, it reads the staged file, and also refuses a commit that
+// changes a tracked standard by hand. The commit passes once the standard's state is customized, when the
+// commit changes the version, as an update does, when it adopts a standard, which brings the links to it
+// back, or when the staged file matches its source in the installed coentrify, apart from the links the
+// unlink script removes.
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { finish, git } from './docs-checks.mjs';
+
+const NAME = 'coentrify.json';
+const FILE = 'coentrify.json';
+const STAGED_FLAG = '--staged';
+const STATES = ['tracked', 'customized'];
+const TRACKED = 'tracked';
+const CHOICES = ['automatic', 'review'];
+const CHOICE_KEYS = ['healing', 'filing', 'update', 'push'];
+const AGENCIES = ['manual', 'assisted', 'guided', 'autonomous'];
+const VISIBILITIES = ['private', 'public'];
+const SOURCE_KEY = 'source';
+const DEFAULT_PACKAGE = 'coentrify';
+const DEFAULT_STANDARDS = 'standards';
+const MARKDOWN = '.md';
+const SCRIPT = '.mjs';
+const HERE = dirname(fileURLToPath(import.meta.url));
+const UNLINK_SCRIPT = join(HERE, 'unlink-missing-standards.mjs');
+const READ_IT = '(coentrify.json)';
+
+function isFolder(path) {
+  return existsSync(path) && statSync(path).isDirectory();
+}
+
+// Every standard the file lists, by module/name, with its state.
+function standardsOf(config) {
+  const found = new Map();
+  for (const [module, standards] of Object.entries(config?.modules ?? {})) {
+    for (const [name, state] of Object.entries(standards ?? {})) {
+      if (name !== SOURCE_KEY) {
+        found.set(`${module}/${name}`, state);
+      }
+    }
+  }
+  return found;
+}
+
+function parse(text, where) {
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    finish(NAME, [`${where} does not parse: ${error.message}. Write it as valid JSON ${READ_IT}`]);
+    return undefined;
+  }
+}
+
+function validate(config) {
+  const problems = [];
+  const standardsFolder = config.folders?.standards ?? DEFAULT_STANDARDS;
+  for (const [role, folder] of Object.entries(config.folders ?? {})) {
+    if (!isFolder(folder)) {
+      problems.push(`the ${role} folder, ${folder}, does not exist. Create it, or name the folder the project uses ${READ_IT}`);
+    }
+  }
+  for (const [standard, state] of standardsOf(config)) {
+    if (!existsSync(join(standardsFolder, `${standard}${MARKDOWN}`))) {
+      problems.push(`${standard} is listed and not on disk at ${standardsFolder}/${standard}${MARKDOWN}. Take it off the list, or bring its file back ${READ_IT}`);
+    }
+    if (!STATES.includes(state)) {
+      problems.push(`${standard} is ${state}. A state is tracked or customized ${READ_IT}`);
+    }
+  }
+  for (const key of CHOICE_KEYS) {
+    if (key in config && !CHOICES.includes(config[key])) {
+      problems.push(`${key} is ${config[key]}. It takes automatic or review ${READ_IT}`);
+    }
+  }
+  if ('filing' in config && config.contributor !== true) {
+    problems.push(`filing stands without contributor: true. Set contributor, or take filing out ${READ_IT}`);
+  }
+  if ('agency' in config && !AGENCIES.includes(config.agency)) {
+    problems.push(`agency is ${config.agency}. It takes ${AGENCIES.join(', ')} ${READ_IT}`);
+  }
+  if ('visibility' in config && !VISIBILITIES.includes(config.visibility)) {
+    problems.push(`visibility is ${config.visibility}. It takes private or public ${READ_IT}`);
+  }
+  for (const [check, state] of Object.entries(config.checks ?? {})) {
+    if (!STATES.includes(state)) {
+      problems.push(`the check ${check} is ${state}. A state is tracked or customized ${READ_IT}`);
+    }
+    if (!existsSync(join(HERE, `${check}${SCRIPT}`))) {
+      problems.push(`the check ${check} names no base script of the installed package. Name one of tools/scripts, or take it out ${READ_IT}`);
+    }
+  }
+  if ('imageCapKb' in config && !(typeof config.imageCapKb === 'number' && config.imageCapKb > 0)) {
+    problems.push(`imageCapKb is ${config.imageCapKb}. It takes a positive number of KB ${READ_IT}`);
+  }
+  for (const [library, settings] of Object.entries(config.libraries ?? {})) {
+    if (!settings?.source) {
+      problems.push(`the library ${library} has no source. Name the repository it comes from ${READ_IT}`);
+    }
+    if (settings && 'filing' in settings && !CHOICES.includes(settings.filing)) {
+      problems.push(`the library ${library} has a filing of ${settings.filing}. It takes automatic or review ${READ_IT}`);
+    }
+  }
+  return problems;
+}
+
+// Whether a standard's staged text is its source in the installed coentrify, apart from the links the unlink
+// script removes, read against the standards the project holds.
+function matchesSource(config, standard, staged) {
+  const source = join('node_modules', config.package ?? DEFAULT_PACKAGE, 'src', DEFAULT_STANDARDS, `${standard}${MARKDOWN}`);
+  if (!existsSync(source)) {
+    return false;
+  }
+  const text = readFileSync(source, 'utf8');
+  if (text === staged) {
+    return true;
+  }
+  const standardsFolder = config.folders?.standards ?? DEFAULT_STANDARDS;
+  const root = mkdtempSync(join(tmpdir(), 'coentrify-json-'));
+  try {
+    const copy = join(root, standardsFolder);
+    for (const path of git(['ls-files', '--', standardsFolder]).split('\n').filter((file) => file.endsWith(MARKDOWN))) {
+      mkdirSync(dirname(join(root, path)), { recursive: true });
+      writeFileSync(join(root, path), '');
+    }
+    const target = join(copy, `${standard}${MARKDOWN}`);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, text);
+    spawnSync(process.execPath, [UNLINK_SCRIPT, copy], { encoding: 'utf8' });
+    return readFileSync(target, 'utf8') === staged;
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+
+function stagedProblems(config) {
+  const headText = spawnSync('git', ['show', `HEAD:${FILE}`], { encoding: 'utf8' });
+  const head = headText.status === 0 ? parse(headText.stdout, `${FILE} at HEAD`) : undefined;
+  if (head === undefined || head.version !== config.version) {
+    return [];
+  }
+  const before = standardsOf(head);
+  const now = standardsOf(config);
+  if ([...now.keys()].some((standard) => !before.has(standard))) {
+    return [];
+  }
+  const standardsFolder = config.folders?.standards ?? DEFAULT_STANDARDS;
+  const problems = [];
+  for (const path of git(['diff', '--cached', '--name-only', '--diff-filter=M', '--', standardsFolder]).split('\n').filter(Boolean)) {
+    const standard = path.slice(standardsFolder.length + 1, -MARKDOWN.length);
+    if (now.get(standard) === TRACKED && !matchesSource(config, standard, git(['show', `:${path}`]))) {
+      problems.push(`${path} is tracked and changed by hand. Set it to customized, with its reason in standards/decisions.md, or bring it back to its source ${READ_IT}`);
+    }
+  }
+  return problems;
+}
+
+const staged = process.argv.includes(STAGED_FLAG);
+const inIndex = staged && spawnSync('git', ['cat-file', '-e', `:${FILE}`]).status === 0;
+if (!inIndex && !existsSync(FILE)) {
+  finish(NAME, [`there is no ${FILE} at the root of the project. Write it as the onboarding does ${READ_IT}`]);
+}
+const config = parse(inIndex ? git(['show', `:${FILE}`]) : readFileSync(FILE, 'utf8'), FILE);
+finish(NAME, [...validate(config), ...(staged ? stagedProblems(config) : [])]);

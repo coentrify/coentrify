@@ -124,7 +124,7 @@ Every session starts with `coentrify check`. The check says when `coentrify.json
 
 ### The Coentrify File
 
-`coentrify.json` holds the choices, the version and the state of every standard ([coentrify.json](coentrify-json.md)). Where the project has a pre-commit hook, a check built from its spec in the [tools](tools/overview.md) keeps the file true.
+`coentrify.json` holds the choices, the version and the state of every standard ([coentrify.json](coentrify-json.md)). Where the project has a pre-commit hook, the Coentrify JSON Check, a base script in the [tools](tools/overview.md), keeps the file true.
 
 ### The Decisions
 
