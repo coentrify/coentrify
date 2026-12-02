@@ -11,7 +11,7 @@ A hierarchy gives every page the right focus level, for efficient and effective 
 - The page opens with a summary at its own focus level, one or two lines right under the title: what the thing is and what it is for, no details and no visual description, which rot when the look changes.
 - An introduction, when the page needs one, is distinct from the summary: it is the first item of the contents, where the content begins.
 - Then a contents section one focus level deeper, under a heading that fits the thing: `## Parts`, `## Features`. The items are grouped by what they do (`### Account Settings`, `### Billing`), one line each with a dash and a few words ("The Profile - Name And Photo").
-- Then a `##` heading per item, in the same order. An item with one or a few things to say gets one line under its heading and a link to its own page. An item with more gets a page of its own, its features under headings. Sub-items take `###`.
+- Then a `##` heading per item, in the order of the contents. An item with one or a few things to say gets one line under its heading and a link to its own page. An item with more gets a page of its own, its features under headings. Sub-items take `###`.
 - The look of the thing goes under an `## <Thing> Aesthetics` heading, in prose.
 - A section with subsections opens with a short list of them as in-page links before its own text.
 - A page holds only what relates to its own thing and its state. A fact that is always true, or that belongs to another thing, lives on that thing's page.
@@ -23,12 +23,12 @@ A hierarchy gives every page the right focus level, for efficient and effective 
 ## Folders
 
 - A thing whose items have pages of their own is a folder: its `overview.md` is the thing's own page and every item's page sits beside it, never a page standing outside the folder of its name. A simple thing stays a single file.
-- The same holds one level up: a group's index page is its folder's `overview.md`.
+- A group's index page is its folder's `overview.md`, one level up.
 - The wiki's sidebar follows the folders ([VitePress Wiki](../tooling/vitepress-wiki.md)).
 
 ## Writing
 
-- Name things outright: the settings page, never "the page the gear icon opens".
+- Name things outright: the settings page, never "the page the gear icon opens". What a reference may lean on is in [Prose Style](../behavior/prose-style.md#references).
 - An abbreviation the project coins is spelled out where a page first uses it, headings included, the short form in brackets after: Single Source Of Truth (SSOT). Common ones, UI or CPU, need no spelling out.
 - One short sentence per list item. Several facts become several items or a short paragraph under a heading, never a long list of long items.
 - Good organization beats both lists and prose: structure first, then short lists, prose only for descriptive matter such as the look.

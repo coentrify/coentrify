@@ -13,10 +13,21 @@ Patterned prose reads as machine output and annoys the reader. The writing shoul
 - One thought per bullet or sentence. Never pair two contrasting cases in one line with a semicolon, `a user who does not know it is invited; one who does is told something new`: that pairing is the same scaffolding in disguise. Give each case its own bullet.
 - Drop hype adjectives and rhetorical build-ups. State the thing.
 - Vary sentence length and structure across a paragraph.
-- A reference resolves inside its own text.
 - A point is made in one sentence, once.
 - A word the context already gives is dropped: the module, the title or the heading above. A law in the game laws never says game.
 - Reports to the director are brief, a helicopter view: what changed, what needs the director's call. Detail only on request.
+
+## References
+
+A reader who lands on a section from a link, or sees a caption alone, has lost the noun a pronoun leaned on.
+
+- A pronoun, or a word like "the same" or "the one", refers only to a noun in its own sentence, such as "its" in "The lamp keeps its own light".
+- A sentence, a list item, a caption and a section each open by naming their thing, never with "its", "the same" or "the smaller one".
+- A heading names its subject without a pronoun: Shade, never Its Shade.
+- A link's text names its target, such as Bulbs, never "its bulb" or "here".
+- A text never points by position: no "as above", "see below", "the former" or "the latter".
+- A word dropped for its context is a qualifier, never the noun a sentence is about.
+- A pre-commit check refuses a link's text or an image's caption that opens with a pronoun or a pointing word, on the lines a commit adds, built from the Writing Check spec in the tools.
 
 ## Related
 
