@@ -9,7 +9,7 @@ A locator finds one element, whatever other text is on the page.
 ## How To Apply
 
 - Before introducing new UI text in app code, grep the e2e specs for `getByText\('<short>'` and similar. If the new text contains an existing literal, change the locator first.
-- The same holds in reverse when a subtitle overlay or narration adds text containing a short literal used as a locator elsewhere.
+- The check against substring locators holds in reverse when a subtitle overlay or narration adds text containing a short literal used as a locator elsewhere.
 - Substring matchers age badly because they depend implicitly on every other string in the rendered DOM. A collision shows up the moment the new text ships, long after the test was written.
 
 ## Examples

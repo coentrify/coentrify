@@ -52,7 +52,7 @@ Example:
 
 ### Confirms
 
-- Always confirm the result of an action - the action step alone is not enough. The case is verified by the visible outcome.
+- Always confirm the result of an action - the action step alone is not enough. A case is verified by the visible outcome.
 - One observation per step. Multiple confirms after a single action are fine and often clearer than one packed sentence.
 - Insert an intermediate confirm between two actions when the first action could realistically fail or produce an unexpected state - otherwise the second action runs on an unverified premise and the eventual failure points the wrong way. Pure data-entry actions (type a comment, tick a box) can skip the intermediate confirm and merge with the next action.
 - Negative confirms must be observable. "No silent re-auth is attempted" is too vague to assert. "No redirect to the sign-in provider occurs" is concrete.
@@ -64,14 +64,14 @@ Example:
 
 ## Stable IDs
 
-- IDs never renumber. Adding a case adds a new ID. Removing one leaves the gap.
+- IDs never renumber. Adding a case adds a new ID. Removing a case leaves the gap.
 - An id changes only together with every reference to it, its tags and links included, in one change ([Propagate Renames And Convention Changes Everywhere](../behavior/propagate-renames-and-convention-changes-everywhere.md)).
 - E2E tests carry the matching `@<feature-id>-N` tag. The spec is the source of truth.
 
 ## Coverage
 
 - One use case per scenario worth verifying, including each edge case from the feature doc.
-- Every spec ends with an `Overview` use case (`<feature-id>-overview` ID, no number) that strings the happy-path flows of the feature into a single showcase tour. This case is the source of truth for the overview take. Keep it concise - showcase main features, skip edge cases.
+- Every spec ends with an `Overview` use case (`<feature-id>-overview` ID, no number) that strings the happy-path flows of the feature into a single showcase tour. This case is the source of truth for the overview take. Keep the `Overview` use case concise - showcase main features, skip edge cases.
 - Add the spec entry first, then the test that covers it.
 - When finalizing, audit coverage in both directions: every feature and edge case in the feature doc has at least one use case here, and every use case maps to a feature or edge case there. Close a gap by writing the missing entry or moving the case to the spec that owns it.
 - A use case lives in the spec of its *primary* feature. If a case is really about another feature (e.g. a search behavior that only happens to be exercised through a responsive scenario), move it to that feature's spec - don't duplicate.

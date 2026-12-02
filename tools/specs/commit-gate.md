@@ -5,14 +5,14 @@ A spec for a hook that refuses a commit an agent did not gate on its check ([Gat
 ## Where It Runs
 
 - Before every shell command an agent runs, where the agent's app supports such a hook.
-- It reads the command and nothing else, and refuses it with a message that says what to do instead.
+- The hook reads the command and nothing else, and refuses it with a message that says what to do instead.
 
 ## What It Does
 
-- It refuses a `git commit` or a `git tag` that runs right after a `;`.
-- It refuses one that follows a check piped into `grep`, `tail` or `head` anywhere before it in the command, since the pipe hides the check's exit code, saved in a variable or not.
-- It refuses a `git commit` that follows a `git add` in the same command, since the staged list was not read in between.
-- It ignores what is quoted, a heredoc body, a command substitution and a comment, so a message with a `;` in it passes.
+- The hook refuses a `git commit` or a `git tag` that runs right after a `;`.
+- The hook refuses a `git commit` or a `git tag` that follows a check piped into `grep`, `tail` or `head` anywhere before it in the command, since the pipe hides the check's exit code, saved in a variable or not.
+- The hook refuses a `git commit` that follows a `git add` in the same command, since the staged list was not read in between.
+- The hook ignores what is quoted, a heredoc body, a command substitution and a comment, so a message with a `;` in it passes.
 - A `git tag` that only lists tags passes, piped onward or not, a listing option such as `--sort` or `--contains` included.
 
 ## The Check

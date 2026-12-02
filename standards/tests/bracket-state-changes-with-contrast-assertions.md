@@ -26,10 +26,10 @@ A test proves that the new state replaced the old one.
 
 ## Combine Simple Opposites Into One Bracketed Test
 
-Two tests for opposite sides of one binary toggle (`hidden when disabled` and `visible when enabled`, `locked before the previous step` and `unlocked after it`, `closed by default` and `open after click`) become one bracketed test of the transition. It carries both use-case ids, so the mapping in the feature spec stays intact and a search by either id finds it.
+Two tests for opposite sides of one binary toggle (`hidden when disabled` and `visible when enabled`, `locked before the previous step` and `unlocked after it`, `closed by default` and `open after click`) become one bracketed test of the transition. The bracketed test carries both use-case ids, so the mapping in the feature spec stays intact and a search by either id finds it.
 
-- Two single-axis tests both pass on an implementation that always shows the positive state. One bracketed test catches it.
-- It halves boot and teardown cost and reads as the behavior the user sees: flip the flag, see the change.
+- Two single-axis tests both pass on an implementation that always shows the positive state, which one bracketed test catches.
+- One bracketed test halves boot and teardown cost and reads as the behavior the user sees: flip the flag, see the change.
 - Opposite cases that are functionally distinct scenarios with different inputs keep separate tests: lookup hit and miss, mutation success, server error and validation error, normal flow and auth error.
 
 ## Related

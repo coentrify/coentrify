@@ -1,6 +1,6 @@
 # Plan Template
 
-`docs/development/plan.md` is the workspace plan: a thin parent. The detailed, in-flight items live in the per-app plans (`docs/development/<app>/plan.md`). The workspace plan stays short and points down to them. In a project with one app, `docs/development/plan.md` is the plan itself.
+`docs/development/plan.md` is the workspace plan: a thin parent. The detailed, in-flight items live in the per-app plans (`docs/development/<app>/plan.md`). The workspace plan stays short and points down to the per-app plans. In a project with one app, `docs/development/plan.md` is the plan itself.
 
 ## Purpose
 
@@ -11,12 +11,12 @@ The short-horizon working doc: what's in flight right now, what's queued for imm
 - Title: `# Plan`.
 - Active focus statement: a one-liner right under the title naming the current focus across the workspace.
 - A flat dash list of pointers to the per-app plans that hold the detail - not the detailed items themselves.
-- Keep it short. It should rarely need editing as app-level work churns.
+- Keep the workspace plan short: it should rarely need editing as app-level work churns.
 
 ## App Plan (`docs/development/<app>/plan.md`)
 
 - Same shape, scoped to the app: title + active-focus one-liner, then the overview list right under the title.
-- The immediate items live here, in the overview list ([Overview List](#overview-list)). Promote an item to a `##` subsection only when it needs explanation ([No Faux Headers In Lists](../docs/no-faux-headers-in-lists.md)). The subsection is titled the same as its overview entry.
+- The immediate items live in the app plan, in the overview list ([Overview List](#overview-list)). Promote an item to a `##` subsection only when it needs explanation ([No Faux Headers In Lists](../docs/no-faux-headers-in-lists.md)). The subsection is titled the same as its overview entry.
 
 ## Overview List
 
@@ -32,13 +32,13 @@ The short-horizon working doc: what's in flight right now, what's queued for imm
 ## What Belongs
 
 - Items in flight right now or about to be picked up next (in the app plan).
-- The one-line current direction (in both, scoped accordingly).
+- The one-line current direction (in both the workspace plan and the app plan, scoped accordingly).
 
 ## What Doesn't Belong
 
 - Long-horizon goals - those live in [Roadmap Template](roadmap-template.md).
 - Small unsorted follow-ups - the workspace inbox (the free-form dead drop).
-- Status snapshots ("E2E harness: complete..."). They go stale fast and belong in commit history or release notes.
+- Status snapshots ("E2E harness: complete..."). Status snapshots go stale fast and belong in commit history or release notes.
 - Speculation about future work, restart notes, decision logs.
 - Detailed immediate items in the workspace plan - those belong in the app plan.
 

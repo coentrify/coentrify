@@ -4,16 +4,16 @@ A game's assets are decided in layers, the way a feature goes from its spec to i
 
 ## Why
 
-Assets made one prompt at a time differ in style and in scale. Decided in layers, they share their choices and fit together, and one style connects them all.
+Assets made one prompt at a time differ in style and in scale. Decided in layers, assets share their choices and fit together, and one style connects them all.
 
 ## The Layers
 
-- The style - the look of the whole game, in `docs/design/style.md`, set by the style sample ([Game Phases: Design](game-phases-design.md#first-playable)) and starting from an Art Style pick ([Game Flavors: Art Style](game-flavors-art-style.md)). Every blueprint links it.
+- The style - the look of the whole game, in `docs/design/style.md`, set by the style sample ([Game Phases: Design](game-phases-design.md#first-playable)) and starting from an Art Style pick ([Game Flavors: Art Style](game-flavors-art-style.md)). Every blueprint links the style.
 - The blueprint - what a type adds to the style, in its type's design, with its config beside it, the choices each of its models makes ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
 - The traits - what the player can do with an asset, picked from a catalog, like the use cases of a feature ([Asset Traits](asset-traits.md)).
 - The spec - a model's answers to every config up its chain, given before its sheet is drawn ([Asset List Template](asset-list-template.md)): its states, animations and sounds, which cover what its traits need, and for an asset with a shape its measurements, kept as data.
-- The sheet - for an asset with a shape, its views drawn from those measurements, in a few options where the choice is open, for the director to pick.
-- The files - the asset itself, made from all of the above. A 3D model is built from its sheet's measurements, and its build fails when the two drift apart.
+- The sheet - for an asset with a shape, its views drawn from its spec's measurements, in a few options where the choice is open, for the director to pick.
+- The files - the asset itself, made from every layer above. A 3D model is built from its sheet's measurements, and its build fails when the two drift apart.
 
 ## The Style
 
@@ -26,9 +26,9 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 
 ## The Test World
 
-- An asset is made and checked in the test world first: a flat, neutral level with the game's camera, light and style, where the assets of a type stand in a row beside a human-sized reference. In a 2D game it is a test scene.
-- A character is walked there, and a vehicle driven, so scale and motion are checked before the asset is placed.
-- An asset is placed in the world once it passes there, and a capture from the test world stands as the proof in its ticket's Done part ([Captures And Reels](captures-and-reels.md)).
+- An asset is made and checked in the test world first: a flat, neutral level with the game's camera, light and style, where the assets of a type stand in a row beside a human-sized reference. In a 2D game the test world is a test scene.
+- A character is walked in the test world, and a vehicle driven, so scale and motion are checked before the asset is placed.
+- An asset is placed in the world once it passes in the test world, and a capture from there stands as the proof in its ticket's Done part ([Captures And Reels](captures-and-reels.md)).
 - The test world stands from the style sample on, and serves every asset type.
 
 ## How To Apply

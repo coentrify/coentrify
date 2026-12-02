@@ -1,10 +1,10 @@
 # Game Design Laws: Values
 
-Laws about what a game does to the person playing it. The laws aim for truth and goodness: a game never leaves a player with an addiction or a problem in real life, beyond a gaming habit. The index and the way a game uses them are in [Game Design Laws](game-design-laws.md).
+Laws about what a game does to the person playing it. The laws aim for truth and goodness: a game never leaves a player with an addiction or a problem in real life, beyond a gaming habit. The index and the way a game uses the laws are in [Game Design Laws](game-design-laws.md).
 
 ## Compulsion Is Considered
 
-Compulsion is always explicitly considered. Where the player is compelled, it comes from blocked paths and perhaps a setback, never from being made to do aggravating work. A level built around forced labor exists to break free from it: the player wants to escape, or to defeat whoever holds them.
+Compulsion is always explicitly considered. Where the player is compelled, the compulsion comes from blocked paths and perhaps a setback, never from being made to do aggravating work. A level built around forced labor exists to break free from it: the player wants to escape, or to defeat whoever holds them.
 
 Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Controllability](../psychology/controllability.md), [Reactance](../psychology/reactance.md).
 

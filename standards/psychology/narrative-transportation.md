@@ -14,7 +14,7 @@ A story the player is absorbed in carries the game, and an invented world does t
 
 ## Limits
 
-- The research uses stories that are read or watched. It never compared showing with telling, or playing with watching.
+- The research uses stories that are read or watched. The research never compared showing with telling, or playing with watching.
 
 ## The Laws On It
 

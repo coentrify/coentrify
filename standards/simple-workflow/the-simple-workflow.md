@@ -14,7 +14,7 @@ Everything has a place to go, with light organization that stays simple.
 - Plan - the active file, with what is in flight now
 - Bugs and debt - the other lists the plan pulls from
 
-Every list is a file in `docs/development/`: `inbox.md`, `todo.md`, `roadmap.md`, `plan.md`, `bugs.md` and `tech-debt.md`. A workspace with several apps gives each app a folder of its own in it.
+Every list is a file in `docs/development/`: `inbox.md`, `todo.md`, `roadmap.md`, `plan.md`, `bugs.md` and `tech-debt.md`. A workspace with several apps gives each app a folder of its own in `docs/development/`.
 
 ## How To Apply
 

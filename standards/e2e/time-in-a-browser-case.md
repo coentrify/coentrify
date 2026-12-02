@@ -4,7 +4,7 @@ A browser case that holds or reads time follows the page's clock, the order of i
 
 ## Why
 
-These cases pass alone and fail under load, and the cause hides in time the case never looked at.
+Browser cases that hold or read time pass alone and fail under load, and the cause hides in time the case never looked at.
 
 ## How To Apply
 

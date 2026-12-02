@@ -1,6 +1,6 @@
 # Hidden Attribute Loses To Display
 
-An element toggled with the hidden attribute carries no display rule of its own, or its display rule yields to `[hidden]`. Its closed state is verified by what is painted.
+An element toggled with the hidden attribute carries no display rule of its own, or its display rule yields to `[hidden]`. A hidden-toggled element's closed state is verified by what is painted.
 
 ## Why
 
@@ -14,7 +14,7 @@ A closed state is judged by what the user sees.
 
 ## Examples
 
-- An overlay with its own flex display and the hidden flag set covers the whole page. A check that reads the flag back from the DOM calls it closed, while the computed display stays flex.
+- An overlay with its own flex display and the hidden flag set covers the whole page. A check that reads the flag back from the DOM calls the overlay closed, while the computed display stays flex.
 
 ## Related
 

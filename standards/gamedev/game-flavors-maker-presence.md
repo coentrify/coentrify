@@ -34,7 +34,7 @@ Conflicts: Invisible Maker.
 
 ## Real Counterparts
 
-The game shows the real people and animals behind its cast, a photo beside each character, most often in the credits, as a film based on a true story closes. It pairs with [Personal Circle Names](game-flavors-naming.md#personal-circle-names).
+The game shows the real people and animals behind its cast, a photo beside each character, most often in the credits, as a film based on a true story closes. Real Counterparts pairs with [Personal Circle Names](game-flavors-naming.md#personal-circle-names).
 
 Example: after the last scene, the old ferryman stands beside a photo of the developer's grandfather at his own boat.
 

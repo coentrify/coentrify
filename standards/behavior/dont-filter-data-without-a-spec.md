@@ -8,8 +8,8 @@ Unexpected data surfaces, so someone sees it and decides.
 
 ## How To Apply
 
-- Before adding any filter - a `.filter()`, a narrowing request param, a guard that skips records - confirm the exclusion is specified. If it isn't, surface the data and get it specced first.
-- When the exclusion is wanted, document it (feature doc or spec) and add a test that asserts it.
+- Before adding any filter - a `.filter()`, a narrowing request param, a guard that skips records - confirm the exclusion is specified. If the exclusion isn't, surface the data and get it specced first.
+- When an exclusion is wanted, document it (feature doc or spec) and add a test that asserts it.
 - Default to surfacing unexpected data as a distinct state or error over quietly removing it.
 
 ## Related

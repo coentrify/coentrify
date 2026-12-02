@@ -6,16 +6,16 @@ A story is one layer between the epic and the ticket: the unit the director refi
 - A story of debt or docs is a group of tickets of one epic that share an area and the load of their checks.
 - A debt story gets a go and no verdict: it ends when its last ticket lands. A docs story gets the director's verdict, like a feature, since the director decides what the docs say.
 - A debt story is cut in refinement to be light, with no browser suite, or heavy, never mixed.
-- A ticket names its story in its `story` field. Every ticket of the current phase stands in a story, a heal and an epic apart, so the planning page holds stories alone. One not yet in a story waits on the refine list, marked to be put in one. A hygiene check fails one, and where the project files tickets through a script of its own, the script refuses one.
+- A ticket names its story in its `story` field. Every ticket of the current phase stands in a story, a heal and an epic apart, so the planning page holds stories alone. A ticket not yet in a story waits on the refine list, marked to be put in one. A hygiene check fails one, and where the project files tickets through a script of its own, the script refuses one.
 - A story is a page in `stories` with an id of its own, `STORY-8`, and its epic in its `epic` field: what to use, and how to reach and test it: a seeded scenario, a level, an editor, or the wiki page for docs.
-- The wiki lists a story's tickets on its page from their `story` field, in three lists: to refine, ready and done. A rework ticket carries a rework mark there.
+- The wiki lists a story's tickets on its page from their `story` field, in three lists: to refine, ready and done. A rework ticket carries a rework mark on the story's page.
 - A story's done list runs newest first, and each line ends with the date and time its ticket was done, read from its landing commit: `` `2026-12-31` `11:23` ``.
 - The director gives a story's go and verdict by its id: `STORY-8 go`, `STORY-8 accepted`.
-- A story is sized to fit one builder's context. One that does not fit is split in refinement.
+- A story is sized to fit one builder's context. A story that does not fit is split in refinement.
 - A ticket waits only inside its story: its Depends On names tickets of its own story, the builder's order.
-- A story can be blocked on a story, the level the go is given at. Its page names the stories it waits on under Depends On, only where the order matters.
+- A story can be blocked on a story, the level the go is given at. A blocked story's page names the stories it waits on under Depends On, only where the order matters.
 - A block is avoided first: the order is made irrelevant, each story started by itself from a skeleton or a seeded scenario, or the shared piece is extracted into a small story of its own that unblocks both.
-- A blocked story is refined and given its go like any other. It gets no builder until its blocker is accepted, or merged where a debt story gets no verdict.
+- A blocked story is refined and given its go like any other. A blocked story gets no builder until its blocker is accepted, or merged where a debt story gets no verdict.
 - The director's findings on a story become new tickets in it, each tagged with the landed ticket it redoes in its `rework` field, so rework is counted and its causes are found. A landed ticket is never reopened.
 
 ## Related

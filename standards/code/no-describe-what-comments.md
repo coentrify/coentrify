@@ -8,7 +8,7 @@ What the code does is said once, by the code and its names.
 
 ## How To Apply
 
-Default is no comment. Only keep one for:
+Default is no comment. Only keep a comment for:
 
 - Hidden constraints (an invariant the code doesn't make obvious).
 - Library quirks that would tempt a wrong rewrite.

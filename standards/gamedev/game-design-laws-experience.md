@@ -1,10 +1,10 @@
 # Game Design Laws: Experience
 
-Laws about what the player lives through from moment to moment. The index and the way a game uses them are in [Game Design Laws](game-design-laws.md).
+Laws about what the player lives through from moment to moment. The index and the way a game uses the laws are in [Game Design Laws](game-design-laws.md).
 
 ## Always Something To Do
 
-The player always has something to do. Short term, the pull to expand and explore. Mid term, the next objective and the one after it: the goals form a queue, so reaching one never leaves the player in the void that follows the last episode of a series. The queue brings no pressure, only something to want next. Long term, a dot on the horizon. When closing in on it, the outline of the next dot is already visible. The ultimate goal is not revealed too soon, but is visible from early mid-game. That holds at every skill level: a skilled player who goes fast never runs out of things to do. Things in the world take time, a craft, a train on its way, the weather or the time of day, and meanwhile there is still something to do, so play never falls into a moment of what now. A technical wait, such as loading, is as short as it can be, and shows that it is working. Nothing new to pursue for a moment is not nothing to do: there is the state to check and the next choice to think about, such as the balance when there is nothing to buy yet. Leave space for thinking, just not too much when the player already knows what to do. The better the player plays, the less time there is to think.
+The player always has something to do. Short term, the pull to expand and explore. Mid term, the next objective and the one after it: the goals form a queue, so reaching one never leaves the player in the void that follows the last episode of a series. The queue brings no pressure, only something to want next. Long term, a dot on the horizon. When closing in on a dot, the outline of the next dot is already visible. The ultimate goal is not revealed too soon, but is visible from early mid-game. The law holds at every skill level: a skilled player who goes fast never runs out of things to do. Things in the world take time, a craft, a train on its way, the weather or the time of day, and meanwhile there is still something to do, so play never falls into a moment of what now. A technical wait, such as loading, is as short as it can be, and shows that it is working. Nothing new to pursue for a moment is not nothing to do: there is the state to check and the next choice to think about, such as the balance when there is nothing to buy yet. Leave space for thinking, just not too much when the player already knows what to do. The better the player plays, the less time there is to think.
 
 Rests on: [Flow](../psychology/flow.md), [Resuming An Interrupted Task](../psychology/resuming-an-interrupted-task.md), [The Goal Gradient](../psychology/the-goal-gradient.md), [Response Time Limits](../psychology/response-time-limits.md).
 
@@ -40,13 +40,13 @@ Rests on: [Hedonic Adaptation](../psychology/hedonic-adaptation.md), [Cognitive 
 
 ## Once Per Save
 
-A story cutscene plays once per save, the first time its moment comes. Every later run of that save goes past it without stopping. A replayed run or a prestige never replays it, and a new save plays it again. A progression minigame plays once per save too: a later run passes a won minigame at once, its outcome given.
+A story cutscene plays once per save, the first time its moment comes: every later run of that save goes past it without stopping. A replayed run or a prestige never replays a story cutscene, and a new save plays it again. A progression minigame plays once per save too: a later run passes a won minigame at once, its outcome given.
 
 Rests on: [Hedonic Adaptation](../psychology/hedonic-adaptation.md), [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md).
 
 ## AFK Safe
 
-The player can always be away, planned, unplanned or urgent, without negative effects from the game state. This goes two ways: nothing dies, nothing is lost and no events are missed while away, and nothing progresses beyond what the player set running. No blocking pop-ups that stop the game until OK is clicked.
+The player can always be away, planned, unplanned or urgent, without negative effects from the game state. The law goes two ways: nothing dies, nothing is lost and no events are missed while away, and nothing progresses beyond what the player set running. No blocking pop-ups that stop the game until OK is clicked.
 
 - What the player set running keeps running until the player pauses it: a factory produces, perhaps until its materials run out, and currency grows.
 - Nothing upgrades on its own, and no raid or heavy debuff lands while the player is away.
@@ -71,7 +71,7 @@ Player experience is priority number one. The game is fun, and so is the main ga
 
 - A test of the design: a good game clips well. Plain footage of the game being played holds a viewer.
 - Footage that does not hold up points at a change in the design, never at more steering.
-- Nothing is designed for the clip. A good game produces those moments by itself.
+- Nothing is designed for a clip: a good game produces those moments by itself.
 
 Rests on: [Flow](../psychology/flow.md).
 

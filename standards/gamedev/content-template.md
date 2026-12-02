@@ -10,7 +10,7 @@ The lore stays the full story, readable in one go, and fifty side characters sti
 
 - The kinds are the game's own, such as characters, questlines, places and references. Something new that will come more than once is a kind of its own, and its fields are asked before its first entry is made ([Asset List Template](asset-list-template.md)).
 - The main questline and its key people are skeleton, and stay in the lore. Side questlines and side characters are content ([Game Phases: Design](game-phases-design.md#lore)).
-- Brands are a kind as soon as the world has a maker's name on anything. A brand's fields: its origin story, what it makes, its emblem, its lettering, and who in the world owns or uses it. Its emblem is drawn once, as the brand's, and every asset that wears it takes that drawing.
+- Brands are a kind as soon as the world has a maker's name on anything. A brand's fields: its origin story, what it makes, its emblem, its lettering, and who in the world owns or uses it. A brand's emblem is drawn once, as the brand's, and every asset that wears it takes that drawing.
 
 ## The Overview
 
@@ -20,14 +20,14 @@ The lore stays the full story, readable in one go, and fifty side characters sti
 ## An Entry
 
 - An entry is a file of its own, named after it, such as `characters/the-ferryman.md`.
-- It opens with its fields, a line each, then what it is in a few lines.
-- `- Hangs on:` names where it hangs on the skeleton: which part of the main questline, which place, which key person.
+- An entry opens with its fields, a line each, then what it is in a few lines.
+- `- Hangs on:` names where its entry hangs on the skeleton: which part of the main questline, which place, which key person.
 
 ## How To Apply
 
 - Content waits in the dump through Lore, World Building and Gameplay, and is made from Game Design on, as the levels take it ([Processing The Ideas](../tickets-workflow/processing-the-ideas.md)).
 - An entry changes freely under the content rule, the agent's recommendation under Veto ([Game Work Workflow](game-work-workflow.md#content)), while the skeleton stays stable.
-- An entry never changes the skeleton. A detail that would change it goes to the director as a change to the lore.
+- An entry never changes the skeleton. A detail that would change the skeleton goes to the director as a change to the lore.
 
 ## Related
 

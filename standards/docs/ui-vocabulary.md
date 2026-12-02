@@ -10,7 +10,7 @@ Functional names work for every reader without explaining the implementation.
 
 ## Drawer Vs Sheet
 
-Both are valid functional names for distinct patterns - don't collapse them into one. A panel can be a drawer on desktop and a sheet on mobile - call each by its role in that layout.
+Drawer and sheet are both valid functional names for distinct patterns - don't collapse them into one. A panel can be a drawer on desktop and a sheet on mobile - call each by its role in that layout.
 
 ### Drawer
 

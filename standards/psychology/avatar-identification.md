@@ -15,7 +15,7 @@ A character the player can recognize as themselves becomes the player's own, and
 
 ## Limits
 
-- The Proteus effect runs the other way: the avatar changes the player. It supports caution with a character given to the player, never the value of making oneself.
+- The Proteus effect runs the other way: the avatar changes the player. The Proteus effect supports caution with a character given to the player, never the value of making oneself.
 
 ## The Laws On It
 

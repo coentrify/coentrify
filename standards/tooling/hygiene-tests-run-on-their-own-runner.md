@@ -1,6 +1,6 @@
 # Hygiene Tests Run On Their Own Runner
 
-Source hygiene checks (import boundaries, banned legacy APIs, dead components, TODO trails) are plain vitest specs that read the source tree with node's file system, kept in their own top-level folder with their own vitest config in the node environment and their own npm script. They never go through the framework's unit-test builder, which bundles specs for a browser-like environment where node modules are not available.
+Source hygiene checks (import boundaries, banned legacy APIs, dead components, TODO trails) are plain vitest specs that read the source tree with node's file system, kept in their own top-level folder with their own vitest config in the node environment and their own npm script. Hygiene checks never go through the framework's unit-test builder, which bundles specs for a browser-like environment where node modules are not available.
 
 ## Why
 

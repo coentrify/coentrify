@@ -8,18 +8,18 @@ Every message from the director is handled at once, while the work keeps landing
 
 ## The Conductor
 
-- Its own page is [The Conductor](the-conductor.md): what it does, what it says to the director, and what it checks before and at a landing.
+- The conductor's own page is [The Conductor](the-conductor.md): what it does, what it says to the director, and what it checks before and at a landing.
 
 ## The Builder
 
-- Its own page is [The Builder](the-builder.md), and how it builds a ticket is in [Building A Ticket](building-a-ticket.md) and [The Done Part](the-done-part.md).
+- The builder's own page is [The Builder](the-builder.md), and how it builds a ticket is in [Building A Ticket](building-a-ticket.md) and [The Done Part](the-done-part.md).
 
 ## The Docs Agent
 
 - Runs only for a docs sweep or to process a queue of tickets.
 - A docs sweep is docs work, with its go and its plan section.
-- It grooms under a docs ticket of its own, and the tickets it edits while doing so stay unassigned.
-- Its commit passes hygiene and the wiki build, since hygiene misses a dead link.
+- The docs agent grooms under a docs ticket of its own, and the tickets it edits while doing so stay unassigned.
+- The docs agent's commit passes hygiene and the wiki build, since hygiene misses a dead link.
 
 ## The Scout
 
@@ -38,7 +38,7 @@ Every message from the director is handled at once, while the work keeps landing
 ## Every Brief Says
 
 - A brief reads like a page ([Docs Are Hierarchical, Explicit And Short](../docs/docs-are-hierarchical-explicit-and-short.md#a-page)): a title, a summary of a line, then a `##` section per subject, such as Setup, Change and Report, each a short paragraph or a short list. A brief in one long list sets the example for the pages its agent writes.
-- The ticket it works, linked and never retyped. Its acceptance criteria are the target ([Work Workflow](work-workflow.md)).
+- The ticket the agent works, linked and never retyped. The ticket's acceptance criteria are the target ([Work Workflow](work-workflow.md)).
 - The setup commands, exact and with absolute paths.
 - Never a list of standards to read in full, and never a summary of them: the Core Rules and the index load by themselves, and the agent opens the standards its work touches, [The Builder](the-builder.md) and [Building A Ticket](building-a-ticket.md) among them.
 - An agent adding use cases to a spec gets a fixed id range of its own, written in the brief and read from the specs' own ids per prefix across every spec file.

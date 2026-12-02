@@ -8,7 +8,7 @@ A reel is proof that can be watched, and recorded from code it can be made again
 
 ## Rules
 
-- A reel shows what it claims. An agent cannot watch it: where it matters, it takes stills of the moments that count from frames of the recording, and checks them ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)). If nothing visible changes between them, the reel proves nothing ([E2E Tests Must Demonstrate Behavior](../e2e/e2e-tests-must-demonstrate-behavior.md)).
+- A reel shows what it claims. An agent cannot watch a reel: where it matters, the agent takes stills of the moments that count from frames of the recording, and checks them ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)). If nothing visible changes between the stills, the reel proves nothing ([E2E Tests Must Demonstrate Behavior](../e2e/e2e-tests-must-demonstrate-behavior.md)).
 - A reel is a product artifact: no sudden resizes, the recording's size matches the viewport (no letterboxing or downscaling), and it ends on a complete state, never mid-transition.
 - Scope matches level. Footage of one feature stays portable, with no framing for one audience. Audience framing belongs only in a reel of the whole product.
 - Copy on screen stays generic, such as "the X", unless the first person is the point.
@@ -21,7 +21,7 @@ For reels with narration or subtitles, and for any speech a TTS model generates,
 - The user is the subject and the simulated world is what they act in: "the user logs in to X", never "as X".
 - Reading-time formulas underestimate TTS, especially outside English. When two lines collide, give them more time.
 - A cheap TTS model says exactly what it reads: spell names and odd words the way they should sound in the input it gets, and keep the display text separate when the two differ.
-- Generated speech is unverified until it is checked. The agent transcribes it with a tool, and brings a clip to the director when only an ear can tell, such as how a name sounds.
+- Generated speech is unverified until it is checked. The agent transcribes the speech with a tool, and brings a clip to the director when only an ear can tell, such as how a name sounds.
 - Unverified speech can still ship, and is reported as unverified.
 
 ## Related

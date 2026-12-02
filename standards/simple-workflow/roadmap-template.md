@@ -32,7 +32,7 @@ Answers "what's next?" at a glance. Active surfaces the current focus. Prioritie
 
 ## The Lists Beside It
 
-The inbox, the todo and the plan stand beside the roadmap, each with its own job ([The Simple Workflow](the-simple-workflow.md#the-lists)). Before asking the director whether an unbuilt item is still wanted, check which of them holds it.
+The inbox, the todo and the plan stand beside the roadmap, each with its own job ([The Simple Workflow](the-simple-workflow.md#the-lists)). Before asking the director whether an unbuilt item is still wanted, check which of the inbox, the todo and the plan holds it.
 
 ## Related
 

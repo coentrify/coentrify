@@ -8,13 +8,13 @@ A spec for a hook that puts the Core Rules back in context after a compaction ([
 
 ## What It Does
 
-- It reads the index, `standards/overview.md` unless the project keeps it elsewhere.
-- It prints every standard that the Core Rules section of the index links to, in full and in order.
-- It skips a link to a file that is not on disk.
-- It prints nothing, and still succeeds, when the project has no index.
+- The hook reads the index, `standards/overview.md` unless the project keeps it elsewhere.
+- The hook prints every standard that the Core Rules section of the index links to, in full and in order.
+- The hook skips a link to a file that is not on disk.
+- The hook prints nothing, and still succeeds, when the project has no index.
 
 ## The Check
 
-- With an index that links three Core Rules, it prints all three in order.
-- With one of them missing on disk, it prints the other two.
-- Without an index, it prints nothing and exits 0.
+- With an index that links three Core Rules, the hook prints all three in order.
+- With one of three linked Core Rules missing on disk, the hook prints the other two.
+- Without an index, the hook prints nothing and exits 0.

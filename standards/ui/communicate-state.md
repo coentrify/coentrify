@@ -8,7 +8,7 @@ The user always knows what the system is doing.
 
 ## How To Apply
 
-- Model async data as explicit states (loading / loaded / empty / error) instead of a single value with an empty fallback. Each gets its own affordance: skeleton or spinner, empty state, error callout, success toast.
+- Model async data as explicit states (loading / loaded / empty / error) instead of a single value with an empty fallback. Each state gets its own affordance: skeleton or spinner, empty state, error callout, success toast.
 - Disabled or locked controls signal why they are inert.
 - Use an existing design-system component for the feedback (callout, toast, empty state) per [UI Components First](ui-components-first.md).
 - Visibility of system status is the first usability heuristic.

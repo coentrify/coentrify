@@ -1,12 +1,12 @@
 # Game Design Laws: Companions
 
-Laws about the characters who stand with the player: companions, allies, associates and the people under or over the player. The index and the way a game uses them are in [Game Design Laws](game-design-laws.md). Much of it holds for other players too, and a game with multiplayer files what it adds ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
+Laws about the characters who stand with the player: companions, allies, associates and the people under or over the player. The index and the way a game uses the laws are in [Game Design Laws](game-design-laws.md). Much of what the laws say holds for other players too, and a game with multiplayer files what it adds ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
 
 ## Characters Of Their Own
 
 Relevant for: a game with companions or allies.
 
-A companion or ally is a character of its own, never a voice for a part of the hero's ego. It has its own interesting conditions, orthogonal and complementary to the player's. The best have their own thing going on, and are available to go on quests with the player. Companions enrich the world: quest givers, associates to get value from and trade with, people to share the experience with, people under the player's management or above it, protectors, and people who widen the horizon.
+A companion or ally is a character of its own, never a voice for a part of the hero's ego. A companion has its own interesting conditions, orthogonal and complementary to the player's. The best companions have their own thing going on, and are available to go on quests with the player. Companions enrich the world: quest givers, associates to get value from and trade with, people to share the experience with, people under the player's management or above it, protectors, and people who widen the horizon.
 
 Rests on: [Parasocial Bonds](../psychology/parasocial-bonds.md), [Presence](../psychology/presence.md).
 
@@ -14,7 +14,7 @@ Rests on: [Parasocial Bonds](../psychology/parasocial-bonds.md), [Presence](../p
 
 Relevant for: a game with companions or allies.
 
-A companion who fights or travels with the player pulls its weight. It never gets in the way or needs rescuing over and over, unless its helplessness is the point. It never takes away fun the player can have alone, unless the moment is a job for two.
+A companion who fights or travels with the player pulls its weight. A companion never gets in the way or needs rescuing over and over, unless its helplessness is the point. A companion never takes away fun the player can have alone, unless the moment is a job for two.
 
 Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Effort And The IKEA Effect](../psychology/effort-and-the-ikea-effect.md).
 
@@ -38,7 +38,7 @@ Rests on: [Shared Experience](../psychology/shared-experience.md).
 
 Relevant for: a game with companions or allies.
 
-A companion reacts from its own experience, and never judges. It tells the player what the player cannot perceive, and never explains what is going on or what the player can already see ([Dialog Gives Context](game-design-laws-story.md#dialog-gives-context), [No Yellow Paint](game-design-laws-guidance.md#no-yellow-paint)).
+A companion reacts from its own experience, and never judges. A companion tells the player what the player cannot perceive, and never explains what is going on or what the player can already see ([Dialog Gives Context](game-design-laws-story.md#dialog-gives-context), [No Yellow Paint](game-design-laws-guidance.md#no-yellow-paint)).
 
 Rests on: [Cognitive Load](../psychology/cognitive-load.md), [Rewards And Feedback](../psychology/rewards-and-feedback.md).
 
@@ -54,7 +54,7 @@ Rests on: [Habituation](../psychology/habituation.md), [Processing Fluency](../p
 
 Relevant for: a game with companions or allies.
 
-A companion mirrors the player's advances. It opens up as the player opens up, and a romanceable companion flirts back. It may make the first move, then waits for the player: push and pull, the dynamics of a good relationship.
+A companion mirrors the player's advances. A companion opens up as the player opens up, and a romanceable companion flirts back. A companion may make the first move, then waits for the player: push and pull, the dynamics of a good relationship.
 
 Rests on: [Reciprocity](../psychology/reciprocity.md).
 

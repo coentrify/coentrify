@@ -16,7 +16,7 @@ A risk the player can read leaves the rest of the world safe, and a risk that ca
 ## Limits
 
 - The research uses real pain and threat. A game's danger is chosen and mild, and some players seek out the tension of the unknown.
-- It covers seeing a danger coming. Steering it is [Controllability](controllability.md).
+- The finding covers seeing a danger coming. Steering a danger is [Controllability](controllability.md).
 
 ## The Laws On It
 

@@ -1,6 +1,6 @@
 # Motion Onset
 
-A movement that starts draws the eye. Steady motion does not draw it by itself, and a change slow enough can go unnoticed altogether.
+A movement that starts draws the eye. Steady motion does not draw the eye by itself, and a change slow enough can go unnoticed altogether.
 
 ## Why
 

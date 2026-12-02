@@ -1,6 +1,6 @@
 # Always Use Design Tokens For Colors
 
-Every color comes from the project's own token layer, which wraps the design system's tokens in one place: its SCSS namespace, the custom properties it documents as public, or a token object in code. Components use that layer, such as `color.$bg-brand-default`. Never hardcode a hex or rgb literal, never invent your own color, and never reach past the layer to the design system's own variables.
+Every color comes from the project's own token layer, which wraps the design system's tokens in one place: its SCSS namespace, the custom properties it documents as public, or a token object in code. Components use the token layer, such as `color.$bg-brand-default`. Never hardcode a hex or rgb literal, never invent your own color, and never reach past the token layer to the design system's own variables.
 
 ## Why
 
@@ -8,8 +8,8 @@ Every color follows the design system, its themes and its renames included.
 
 ## How To Apply
 
-- Where the layer is SCSS, color is pulled from its `@use`'d namespace: `@use '...scss/color'; stroke: color.$bg-brand-default;`. The same discipline covers spacing, radius and typography tokens.
-- When the color is dynamic or chosen in TS, the component emits a key or variant, never a hex or a `var(--...)` string, and the SCSS maps that key to the token (a modifier class, an `@each` over a `$key: color.$token` map). SVG `stroke=`/`fill=` presentation attributes can't resolve tokens, so bind a class instead of a style string.
+- Where the token layer is SCSS, color is pulled from its `@use`'d namespace: `@use '...scss/color'; stroke: color.$bg-brand-default;`. The same discipline as for color covers spacing, radius and typography tokens.
+- When a color is dynamic or chosen in TS, the component emits a key or variant, never a hex or a `var(--...)` string, and the SCSS maps that key to the token (a modifier class, an `@each` over a `$key: color.$token` map). SVG `stroke=`/`fill=` presentation attributes can't resolve tokens, so bind a class instead of a style string.
 - A scene drawn in code, such as a canvas, reads its colors from the token layer's object in code.
 - Pick an existing color as it is before any new one: no lightened, darkened or blended shade of a token for a new element when an existing color reads well.
 - A missing token is added to the project's own token layer, never a raw value in its place. Where the design system is large and mature enough to have owners, the gap is surfaced for them ([Library Feedback](../docs/library-feedback.md)).

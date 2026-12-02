@@ -33,9 +33,9 @@ An entry script calls a task, such as `"hooks:pre-commit": "npm run lint"`, so a
 
 ## Wrappers
 
-For tools that ship as installable binaries (Playwright, MSW, etc.), add a thin wrapper script in `package.json`: `"install:playwright": "playwright install --with-deps chromium"`. Call it via `npm run install:playwright` rather than invoking the binary directly.
+For tools that ship as installable binaries (Playwright, MSW, etc.), add a thin wrapper script in `package.json`: `"install:playwright": "playwright install --with-deps chromium"`. Call the wrapper via `npm run install:playwright` rather than invoking the binary directly.
 
-Don't expose internal env vars or build flags (`DEMO=1`, `CI=true`) in script names. Keep them inside the script.
+Don't expose internal env vars or build flags (`DEMO=1`, `CI=true`) in script names. Keep env vars and build flags inside the script.
 
 ## Related
 

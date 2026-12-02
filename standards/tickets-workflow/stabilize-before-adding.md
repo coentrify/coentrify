@@ -10,7 +10,7 @@ Every version reaches stable and clean.
 
 - Stable and clean comes first, then the roadmap's current phase, then new things.
 - New things ride in from playtest and user test notes easily, and a version that mixes them with its fixes is never stable.
-- When parsing a note, ask whether the thing exists in the product today. If not, it is new and goes into its epic, unless the director explicitly pulls it into the version.
+- When parsing a note, ask whether the thing exists in the product today. If not, the thing is new and goes into its epic, unless the director explicitly pulls it into the version.
 
 ## Related
 

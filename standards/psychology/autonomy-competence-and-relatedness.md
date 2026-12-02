@@ -1,6 +1,6 @@
 # Autonomy, Competence And Relatedness
 
-Self-Determination Theory names three basic needs: autonomy, acting by one's own will, competence, feeling effective, and relatedness, feeling connected to others. Where a game meets them, players enjoy it more and want to come back.
+Self-Determination Theory names three basic needs: autonomy, acting by one's own will, competence, feeling effective, and relatedness, feeling connected to others. Where a game meets the three needs, players enjoy it more and want to come back.
 
 ## Why
 
@@ -19,7 +19,7 @@ The three needs are the best supported account of why people play at all, so mos
 
 - Autonomy means acting by one's own will, which differs from having many options. More choice is not more autonomy.
 - The deadline study used puzzles in a lab. Reading a game's daily clock as a deadline is an extrapolation.
-- The study of reasons used a dull lab task. A reason the world gives for a gate is the same idea, by inference.
+- The study of reasons used a dull lab task. A reason the world gives for a gate is the same idea as the reason in the study, by inference.
 - In games, relatedness has been measured with other players. Whether a bond with a character counts is still open (Tyack and Mekler 2020, [doi:10.1145/3313831.3376723](https://doi.org/10.1145/3313831.3376723)).
 
 ## The Laws On It

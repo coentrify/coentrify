@@ -1,6 +1,6 @@
 # Game Onboarding
 
-`coentrify game` starts a game. It asks for the mode first, sets the project up, and runs the phases the way the mode says.
+`coentrify game` starts a game. The command asks for the mode first, sets the project up, and runs the phases the way the mode says.
 
 ## Why
 

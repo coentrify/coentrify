@@ -14,7 +14,7 @@ An agent can reproduce the actual bug and fix it.
 
 - User-facing bug -> bugs.md.
 - Test-tooling limitation, dev-mock gap, internal-only issue -> the debt list ([Technical Debt Template](technical-debt-template.md)).
-- If real users never hit it, it's not a bug.
+- If real users never hit an issue, it's not a bug.
 
 ## Sections
 

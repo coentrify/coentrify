@@ -16,13 +16,13 @@ The end of a session, a level or a game weighs heavily in how the player remembe
 
 ## Limits
 
-- It holds for a session, a level or a set piece. For a whole game played over weeks it weakens (Miron-Shatz 2009, [doi:10.1037/a0015295](https://doi.org/10.1037/a0015295)).
+- The peak-end rule holds for a session, a level or a set piece. For a whole game played over weeks the rule weakens (Miron-Shatz 2009, [doi:10.1037/a0015295](https://doi.org/10.1037/a0015295)).
 - Ending on a high is supported. Leaving the player wanting more is untested.
 
 ## The Laws On It
 
 - [Start And End](../gamedev/game-design-laws-progress.md#start-and-end) - the game has an end
-- [As Long As It Is Interesting](../gamedev/game-design-laws-progress.md#as-long-as-it-is-interesting) - it ends on a high, with nothing lesser right after the climax
+- [As Long As It Is Interesting](../gamedev/game-design-laws-progress.md#as-long-as-it-is-interesting) - the game ends on a high, with nothing lesser right after the climax
 - [Natural Breaks](../gamedev/game-design-laws-experience.md#natural-breaks) - a break comes after a high, so a session ends well
 
 ## Related

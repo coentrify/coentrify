@@ -1,6 +1,6 @@
 # Gate Check Questions
 
-Every phase gate of a game has a few check questions, each tied to a law or a standard, that an agent answers with its reasoning. They prepare the director's call, and at `autonomous` they make it, under veto.
+Every phase gate of a game has a few check questions, each tied to a law or a standard, that an agent answers with its reasoning. The questions prepare the director's call, and at `autonomous` they make it, under veto.
 
 ## Why
 
@@ -13,7 +13,7 @@ A gate that waits on taste stalls an agent, and a question tied to a law turns t
 - Below `autonomous`, the director calls the gate. At `autonomous`, the gate passes when its questions do, and the reasoning stands for the director's veto ([Creative Agency](../autonomy/creative-agency.md)).
 - A game adds questions for its own laws, and leaves one out with a reason, the way its laws doc does ([Game Design Laws](game-design-laws.md)). A question left out stays on the page, with the reason as its answer.
 - The hygiene check that fails a phase page without its `Gate:` line also fails a passed phase, one whose page carries `Passed:`, whose questions have no answer ([Work Tracking: Phases](../tickets-workflow/work-tracking-phases.md)).
-- It also fails the page of a phase not yet passed that lacks one of its gate's questions here, the ones under its phase's heading, matched without links or the question mark. A passed phase keeps the questions it was called on.
+- The hygiene check also fails the page of a phase not yet passed that lacks one of its gate's questions here, the ones under its phase's heading, matched without links or the question mark. A passed phase keeps the questions it was called on.
 - The Prototype keeps its own questions ([Prototype Phase Template](prototype-phase-template.md)).
 
 ## Concept

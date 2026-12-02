@@ -1,10 +1,10 @@
 # Game Flavors: Together
 
-Who the player plays with. Much of [Game Design Laws: Companions](game-design-laws-companions.md) holds for other players too. These are the seven main ones, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
+Who the player plays with. Much of [Game Design Laws: Companions](game-design-laws-companions.md) holds for other players too. These are the seven main flavors, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
 
 ## How Playing Together Mixes
 
-- It mixes by scope: a solo story with co-op side content, say: `- Together: Solo - the story`, `- Together: Co-op - the side quests`.
+- Playing together mixes by scope: a solo story with co-op side content, say: `- Together: Solo - the story`, `- Together: Co-op - the side quests`.
 - One player's pause cannot stop everyone's world online, so a game that plays live with others sets [Easy Pause](game-design-laws-experience.md#easy-pause) and [AFK Safe](game-design-laws-experience.md#afk-safe) aside where they cannot hold, with its reason.
 - An experience shared is felt more strongly ([Shared Experience](../psychology/shared-experience.md)).
 
@@ -26,7 +26,7 @@ Weighs: triumphs that are shared, and the slowest player sets the pace.
 
 ## Competitive
 
-Players play against each other. It stands outside [No Try Hard](game-design-laws-progress.md#no-try-hard).
+Players play against each other. Competitive play stands outside [No Try Hard](game-design-laws-progress.md#no-try-hard).
 
 Example: four rival bakers race to fill the king's order first.
 

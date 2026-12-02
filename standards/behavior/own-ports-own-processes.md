@@ -11,7 +11,7 @@ More worktrees could be using the same machine.
 - Each project gets a fixed, random 5-digit port (e.g. `41737`) for the agent's servers, stable so launch configs and tooling can rely on it, and different per project so parallel agents never collide.
 - The framework's default port stays free for the director, who tests the build by hand with a separate `npm start`.
 - Never fall back to the default port, and never reuse a server that already listens on a port: it may be the director's app, another project, or stale code.
-- A session in a worktree can find the launch config's port taken by another session's server. It adds an entry of its own on a free port for the run and leaves that entry out of the commit.
+- A session in a worktree can find the launch config's port taken by another session's server. The session adds an entry of its own on a free port for the run and leaves that entry out of the commit.
 
 ## Kill Only Your Own
 
@@ -23,7 +23,7 @@ More worktrees could be using the same machine.
 
 ### Why
 
-A pattern kill that looks local can hit a process of the director's that runs the same script, such as a server a desktop app forks behind an open window. It happens during cleanup, after attention has moved on, and the damage shows up where the terminal is not looking.
+A pattern kill that looks local can hit a process of the director's that runs the same script, such as a server a desktop app forks behind an open window. The kill happens during cleanup, after attention has moved on, and the damage shows up where the terminal is not looking.
 
 ## Stop What You Started
 

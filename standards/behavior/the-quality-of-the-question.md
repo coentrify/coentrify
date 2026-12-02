@@ -1,6 +1,6 @@
 # The Quality Of The Question
 
-The quality of an answer depends on the quality of the question. That holds for a question to the director, to another agent, and to yourself.
+The quality of an answer depends on the quality of the question. The principle holds for a question to the director, to another agent, and to yourself.
 
 ## Why
 

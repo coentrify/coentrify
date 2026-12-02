@@ -9,7 +9,7 @@ The library can drop into an unrelated app unchanged.
 ## How To Apply
 
 - The consumer in the app layer owns the domain-to-presentation map, such as a record status to a badge `tone`, and passes the resolved `tone` in.
-- `data`, the data layer of [App-Shield](../architecture/app-shield.md), holds no such map either: it stays design-system-free and imports no design-system package.
+- `data`, the data layer of [App-Shield](../architecture/app-shield.md), holds no domain-to-presentation map either: it stays design-system-free and imports no design-system package.
 - A duplicated map consolidates into one shared feature module instead of moving to ui.
 - A component whose name or inputs encode a domain concept (an order status badge, a table with fixed domain columns) does not belong in ui. Generic primitives (badge, table, chart) do.
 

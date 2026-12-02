@@ -13,10 +13,10 @@ A player who can read the world finds the way without a minimap or an arrow, so 
 ## The Five Elements
 
 - Paths - the channels the player moves along. A good path has a clear identity and a clear direction.
-- Edges - linear boundaries the player does not move along: a coast, a wall, a river. Some can be crossed and some cannot.
+- Edges - linear boundaries the player does not move along: a coast, a wall, a river. Some edges can be crossed and some cannot.
 - Districts - larger areas with a shared character that the player feels inside of.
 - Nodes - strategic points the player enters: a junction, a square, a station.
-- Landmarks - points of reference the player sees and does not enter. A distant one orients, a local one marks a spot.
+- Landmarks - points of reference the player sees and does not enter. A distant landmark orients, a local one marks a spot.
 
 ## How To Apply
 

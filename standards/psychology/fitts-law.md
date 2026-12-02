@@ -1,6 +1,6 @@
 # Fitts's Law
 
-The time to point at a target rises with its distance and falls with its size. It holds for targets that stand still.
+The time to point at a target rises with its distance and falls with its size. Fitts's law holds for targets that stand still.
 
 ## Why
 
@@ -17,7 +17,7 @@ A small target, such as a close icon, is hit faster and with fewer misses when i
 
 - What counts is the area that takes the click. Padding that only looks bigger does nothing.
 - A target that is easy to hit is easy to hit by accident, so its neighbors need room.
-- It models targets that stand still. A control that moves misses for another reason, covered by [Spatial Memory](spatial-memory.md).
+- Fitts's law models targets that stand still. A control that moves misses for another reason, covered by [Spatial Memory](spatial-memory.md).
 
 ## The Laws On It
 

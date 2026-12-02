@@ -13,7 +13,7 @@ A package works away from the repository, and the packaged suite proves it on th
 - All platform packages build from one machine where the packager allows it. When the app has no auto updater, its side files can go.
 - The packaged suite probes what breaks silently in a package: the fonts, the icons, the store path.
 - A build that goes out is signed, and on a Mac notarized, by the build itself in CI, from a certificate and an API key held as the CI's secrets, never through the director's keychain ([Keep Secrets Away From Agents](../security/keep-secrets-away-from-agents.md)). An unsigned build may not open on another machine.
-- A release checklist names the steps around such a build: the debug tools stripped, the signing and notarization, the platforms tested by hand.
+- A release checklist names the steps around a build that goes out: the debug tools stripped, the signing and notarization, the platforms tested by hand.
 
 ## Related
 

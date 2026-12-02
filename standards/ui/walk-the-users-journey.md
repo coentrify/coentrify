@@ -9,12 +9,12 @@ Every screen answers the questions the user has.
 ## How To Apply
 
 - Write the journey before the screen: who, experiencing what, wanting what, then the user's thoughts in order.
-- Walk it for both ways of thinking: the explorer asking what can I do here, and the follower asking what does the product want me to do. A screen serves both: it shows what is possible, and it sets a goal, an empty cart beside the products, say.
+- Walk the journey for both ways of thinking: the explorer asking what can I do here, and the follower asking what does the product want me to do. A screen serves both: it shows what is possible, and it sets a goal, an empty cart beside the products, say.
 - At each step ask what the user wonders and whether the screen answers it. A word or number that answers nothing the user asks goes.
 - A number needs a reference: for a value with steps, such as a plan or a level, show where the user stands, where it goes and the difference, and what it comes to.
 - No spoilers: copy never names an event, a reward or a step the user has not reached yet, though the docs and tickets already hold it.
 - What lies ahead can still show, locked or disabled, such as a step locked until the one before it is done, and it is told in words the user already knows.
-- Foreshadowing is the exception: a hint placed on purpose, vague enough to pass now and plain on a second visit. It is designed in the product's narrative, never leaked from a ticket.
+- Foreshadowing is the exception: a hint placed on purpose, vague enough to pass now and plain on a second visit. Foreshadowing is designed in the product's narrative, never leaked from a ticket.
 - Walk the journey in the running app before calling the change done.
 
 ## Examples

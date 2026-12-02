@@ -29,11 +29,11 @@ A feature doc stays true while the code changes.
 - Order items logically: broad-to-specific (universal rules first, item-specific after) and cause-before-effect (trigger before effect).
 - One feature = one feature doc. Behaviors that belong to a sibling feature live in that feature's own doc. Reference, don't duplicate.
 - Skip baselines that aren't specific to the feature (e.g. "code is accessible") - they're quality bars, not features.
-- Skip generic interaction patterns - submit buttons, validation and error states, toasts, loaders. A feature-specific constraint (e.g. "email must be a company address") is still a property. The generic mechanics around it are not.
+- Skip generic interaction patterns - submit buttons, validation and error states, toasts, loaders. A feature-specific constraint (e.g. "email must be a company address") is still a property. The generic mechanics around a feature-specific constraint are not.
 
 ## Use Cases Live In The Spec
 
-Don't write use cases, scenarios, or step-by-step flows in the feature doc. They go in the spec with stable IDs. The feature doc declares. The spec verifies.
+Don't write use cases, scenarios, or step-by-step flows in the feature doc. Use cases, scenarios and step-by-step flows go in the spec with stable IDs. The feature doc declares. The spec verifies.
 
 ## Functional Only
 

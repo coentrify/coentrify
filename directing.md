@@ -1,6 +1,6 @@
 # Directing
 
-How you, the director, work with coentrify. The agents follow the standards. This page gathers what the standards ask of you, and the craft of using it.
+How you, the director, work with coentrify. The agents follow the standards. This page gathers what the standards ask of you, and the craft of using coentrify.
 
 - The Role - what stays yours
 - Your Words - the moves that steer the work
@@ -19,7 +19,7 @@ You decide what is built, the agents build it, and the checks keep it honest. In
 
 - A go - your approval to build ready work: `FEAT-214 go`, `STORY-8 go`, or one word for all that is ready. An ask is no go. Once work has its go, it is built and lands without asking again.
 - A verdict - you accept a story by using it through on main, with its Done parts beside it: `STORY-8 accepted`. Findings go in the chat as they come, become rework in the story, and the story's go starts the rework.
-- A veto - an agent names every choice it made on its own. Say which one you want undone. A choice you leave stands.
+- A veto - an agent names every choice it made on its own. Say which choice you want undone. A choice you leave stands.
 - A maybe - say an idea with doubt, and the agent looks into it at once and reports what it found.
 - A name for the work - call it a prototype, a spike or a workshop before it starts. Unnamed, work takes the full path.
 - Short words - "not now" means later, "next is X" names the next topic only, and a short line is read as said, never widened.
@@ -53,7 +53,7 @@ Next to the agents, you are the rest of the team. You wear the product owner's h
 
 ## Tightening And Loosening
 
-- A Veto line that keeps coming back is a pattern. It becomes a rule, so the Veto empties over time.
+- A Veto line that keeps coming back is a pattern. The pattern becomes a rule, so the Veto empties over time.
 - A rule that only adds friction and catches nothing is loosened, with your yes.
 - A mistake that comes back means its rule was too weak. The harness heals, and you rule on the change.
 - An existing project starts stricter than it is. New work meets the standards from the first day, and old parts are brought up when the work touches them.
@@ -71,7 +71,7 @@ Next to the agents, you are the rest of the team. You wear the product owner's h
 - Under-steering - leaving the vision, the pillars or the laws unsaid. The agents then fill the gaps with the average.
 - Accepting from the chat - the proof lives in the Done parts and the wiki. Use the product before you accept it.
 - A go out of habit - a go covers what it names, and an ask is no go.
-- Fighting the structure - when a rule chafes, change the rule. Working around it teaches the agents nothing.
+- Fighting the structure - when a rule chafes, change the rule. Working around the rule teaches the agents nothing.
 - An unread Veto - the veto is yours only while you read the list.
 
 ## Related

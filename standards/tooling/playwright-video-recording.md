@@ -8,7 +8,7 @@ A recording is proof, so it has to come out sharp and whole.
 
 ## Video Options Are Per File
 
-`test.use({ video: { mode, size } })` cannot live inside a `test.describe` block. Playwright rejects it with "Cannot use({ video }) in a describe group, because it forces a new worker". A spec file is its own worker scope, so the option works at the top of a file only.
+`test.use({ video: { mode, size } })` cannot live inside a `test.describe` block: Playwright rejects it with "Cannot use({ video }) in a describe group, because it forces a new worker". A spec file is its own worker scope, so the option works at the top of a file only.
 
 - The default `video.size` is the viewport scaled to fit 800x800, which downscales mobile-shaped footage noticeably.
 - When footage must be 1:1 sharp at several viewports, split the spec into one file per viewport (e.g. `*.mobile.spec.ts`), each with its own `test.use`, sharing one `deviceOptions(size)` helper that bundles viewport and video size.

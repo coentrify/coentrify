@@ -1,6 +1,6 @@
 # Work Tracking
 
-A project tracks its work in its own docs, next to the code: a ticket per piece of work, stories and epics grouping tickets, phases grouping epics, lists generated from the tickets, and an archive of what is done. Tickets are data. The lists are views of them.
+A project tracks its work in its own docs, next to the code: a ticket per piece of work, stories and epics grouping tickets, phases grouping epics, lists generated from the tickets, and an archive of what is done. Tickets are data. The lists are views of the tickets.
 
 ## Why
 
@@ -31,15 +31,15 @@ docs/development/
 
 ## Types
 
-A ticket's type is its folder, and the archive keeps the same folders. No front matter field repeats it.
+A ticket's type is its folder, and the archive keeps the same folders. No front matter field repeats the type.
 
 - Feature, in `features`, prefix `FEAT`: what the user gains.
-- Bug, in `bugs`, prefix `BUG`: what goes wrong for the user. User-facing only: what a real user never hits is debt. It describes the symptom as the user meets it, never a guess at the cause, and links its feature doc and spec case.
-- Debt, in `debt`, prefix `DEBT`: the workspace's own code and tooling, its test gaps and its structure. It holds what is broken, what success looks like, and its Solution: the strategy at the ticket's focus level, worked out before the build so the easy way out is ruled out. It never names the classes and files.
-- Heal, in `healing`, prefix `HEAL`: a change to the harness, to a standard, a check or a tool, that healing makes ([Always Make No Mistakes](../behavior/always-make-no-mistakes.md)) or that a coentrify update brings. It has a debt ticket's sections, and lands archived like one. With `healing` automatic, a heal's go comes with it, and its healer builds it at once, named in its `agent` field from the start, so it stands on the plan until it lands, which a hygiene check holds. With `update` automatic, an update's go comes with it the same way. Under `review`, the director's go on the change is the ticket's go.
+- Bug, in `bugs`, prefix `BUG`: what goes wrong for the user. User-facing only: what a real user never hits is debt. A bug describes the symptom as the user meets it, never a guess at the cause, and links its feature doc and spec case.
+- Debt, in `debt`, prefix `DEBT`: the workspace's own code and tooling, its test gaps and its structure. A debt ticket holds what is broken, what success looks like, and its Solution: the strategy at the ticket's focus level, worked out before the build so the easy way out is ruled out. A debt ticket never names the classes and files.
+- Heal, in `healing`, prefix `HEAL`: a change to the harness, to a standard, a check or a tool, that healing makes ([Always Make No Mistakes](../behavior/always-make-no-mistakes.md)) or that a coentrify update brings. A heal has a debt ticket's sections, and lands archived like one. With `healing` automatic, a heal's go comes with it, and its healer builds it at once, named in its `agent` field from the start, so it stands on the plan until it lands, which a hygiene check holds. With `update` automatic, an update's go comes with it the same way. Under `review`, the director's go on the change is the ticket's go.
 - Docs, in `docs`, prefix `DOCS`: the work on the docs and the work tracking. The wiki's own tooling is code, so Debt.
 - Spike, in `spikes`, prefix `SPIKE`: finding out how something is now, worked by the scout ([Agent Roles](agent-roles.md)).
-- Epic, in `epics`, prefix `EPIC`: a ticket that groups others under one outcome. Its file holds its `phase` field, a `## Goal` section of one short line and a Source, no summary and no acceptance criteria since its tickets hold their own. Which tickets belong to it lives only in each ticket's `epic` field, and the wiki lists them.
+- Epic, in `epics`, prefix `EPIC`: a ticket that groups others under one outcome. An epic's file holds its `phase` field, a `## Goal` section of one short line and a Source, no summary and no acceptance criteria since its tickets hold their own. Which tickets belong to an epic lives only in each ticket's `epic` field, and the wiki lists them.
 
 A ticket's type never changes. Work that turns out to be of another type is a new ticket with an id of its own, and the old ticket is dropped: at once when the director never saw or refined it, otherwise with the director's yes. A new type applies to tickets filed from then on. An existing ticket keeps its type. A product layer may add types of its own, a game's in [Game Work Workflow](../gamedev/game-work-workflow.md).
 
@@ -47,18 +47,18 @@ A ticket's type never changes. Work that turns out to be of another type is a ne
 
 Every ticket, every story and every epic carries an id of its own, kept for life, so the director gives a go or a verdict by the id alone.
 
-- The id stands in the front matter, `id: FEAT-214`, and the wiki shows it right below the title. The file's name leads with it in lowercase, `feat-214-upload-retries.md`, so a glob finds a ticket by its id.
-- Its prefix says the type. The number counts per prefix, so FEAT-1 and BUG-1 both stand. A new ticket takes one past the highest of its prefix, the archive's included.
+- The id stands in the front matter, `id: FEAT-214`, and the wiki shows it right below the title. The file's name leads with the id in lowercase, `feat-214-upload-retries.md`, so a glob finds a ticket by its id.
+- An id's prefix says the type. The number counts per prefix, so FEAT-1 and BUG-1 both stand. A new ticket takes one past the highest of its prefix, the archive's included.
 - An id never changes: archiving keeps it, and a list's position never stands for it.
 - Every list line starts with its ticket's id, and the director names a ticket by its id: `FEAT-214 go`, `FEAT-214 accepted`.
 - A link never depends on where a file lives, so archiving is a `git mv` and nothing else: a ticket, a story or an epic is linked through its id, `[DEBT-81](/tickets/DEBT-81)`, which the wiki resolves wherever the file is, and any other page from the wiki's root, `/records/log/2026-10-25#1257`.
 - An image embeds by its path from the wiki's source root, which can differ from the root a page link takes, such as `/docs/features/x.png` where the wiki builds from the repository.
 - The wiki and the hygiene check share one list of the id folders, the archive's included.
-- A hygiene check fails two pages sharing an id, a prefix that does not match the page's folder, a file name that does not lead with its id, a link to a page with an id by its file path, and a relative link on such a page. It also fails an embedded image on such a page whose path the wiki's build cannot resolve, a relative one included, with a message that names the path that builds.
+- A hygiene check fails two pages sharing an id, a prefix that does not match the page's folder, a file name that does not lead with its id, a link to a page with an id by its file path, and a relative link on such a page. The check also fails an embedded image on such a page whose path the wiki's build cannot resolve, a relative one included, with a message that names the path that builds.
 
 ## The Ticket
 
-A ticket is one file in its type's folder. Its sections and front matter are in [Ticket Template](ticket-template.md), how it is written and its criteria in [Writing A Ticket](writing-a-ticket.md), and its Done part in [The Done Part](the-done-part.md).
+A ticket is one file in its type's folder. A ticket's sections and front matter are in [Ticket Template](ticket-template.md), how it is written and its criteria in [Writing A Ticket](writing-a-ticket.md), and its Done part in [The Done Part](the-done-part.md).
 
 ## The Parts
 
@@ -73,7 +73,7 @@ A ticket is one file in its type's folder. Its sections and front matter are in 
 - A version's changelog lists the tickets that landed in it, generated ([Changelog Per Version](../records/changelog-per-version.md)).
 - A story page is archived with its last ticket, at its verdict, or a debt story's at its last landing, to `archive/stories/`.
 - A dropped ticket is archived at once, and a workshop's ticket once its outcome is ready tickets, so no id is used twice. An epic is archived with its last ticket.
-- Archived tickets are never edited again. More work on the same topic, a rework included, is a new ticket.
+- Archived tickets are never edited again. More work on an archived ticket's topic, a rework included, is a new ticket.
 - A link in the archive is repointed when the page or the heading it names moves or is renamed, since a dead link fails the wiki's build or the anchor check.
 - Nothing else on an archived page changes, a repointed link's text included.
 

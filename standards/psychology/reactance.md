@@ -1,6 +1,6 @@
 # Reactance
 
-When people feel a freedom threatened, by an order, a push or a message pressed on them, they push back. They grow angry, discount the message, and lean toward what was forbidden.
+When people feel a freedom threatened, by an order, a push or a message pressed on them, they push back: they grow angry, discount the message, and lean toward what was forbidden.
 
 ## Why
 
@@ -15,7 +15,7 @@ A game that orders, pushes or preaches meets resistance, and a player who choose
 
 ## Limits
 
-- Most studies test persuasive messages, such as health campaigns. Carrying them to a quest or a level is an inference.
+- Most studies test persuasive messages, such as health campaigns. Carrying the studies to a quest or a level is an inference.
 - A limit that comes with a meaningful reason meets less resistance ([Autonomy, Competence And Relatedness](autonomy-competence-and-relatedness.md)).
 
 ## The Laws On It

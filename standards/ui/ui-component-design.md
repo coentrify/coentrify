@@ -1,6 +1,6 @@
 # UI Component Design
 
-Shared UI components encapsulate UI behavior and presentation. They hold no app-specific data, render no app-controlled behavior and expose clear extension points for the consumer.
+Shared UI components encapsulate UI behavior and presentation. Shared UI components hold no app-specific data, render no app-controlled behavior and expose clear extension points for the consumer.
 
 ## Why
 
@@ -14,13 +14,13 @@ A component that pairs a UI shell with a purpose is the classic trap: a confirm 
 
 ## Prefer Content Projection, Strongly
 
-Default to content projection. Before adding any input, for data, composition or state, check whether the variation can be expressed by what the consumer projects. It almost always can. The component reserves space and styles it, and the consumer fills it. The component never renders a button on the page's behalf, even when it has a matching output.
+Default to content projection. Before adding any input, for data, composition or state, check whether the variation can be expressed by what the consumer projects. A variation almost always can. The component reserves space and styles it, and the consumer fills it. The component never renders a button on the page's behalf, even when it has a matching output.
 
 Slots name regions, by the names and rules in [UI Layout Via Slot Composition](ui-layout-via-slot-composition.md).
 
 ## Inputs As Fallback
 
-When projection can't model the variation (a boolean that only changes styling, like `isDisabled`), use a typed input. Nothing app-specific is imported inside the shared lib. The component owns the visual treatment of each input value, and the consumer decides when each applies.
+When projection can't model a variation (a boolean that only changes styling, like `isDisabled`), use a typed input. Nothing app-specific is imported inside the shared lib. The component owns the visual treatment of each input value, and the consumer decides when each applies.
 
 ## Styling Uses Strict BEM
 

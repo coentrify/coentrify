@@ -5,11 +5,11 @@ A spec for a hook that refuses a commit of code or tests without a ticket's or a
 ## Where It Runs
 
 - As the commit-msg hook, beside the commitlint, on every commit.
-- It reads the message and the staged files, and refuses with a message that names the rule and the form: `feat(FEAT-123): description`.
+- The hook reads the message and the staged files, and refuses with a message that names the rule and the form: `feat(FEAT-123): description`.
 
 ## What It Does
 
-- It refuses a commit that stages code or tests unless the scope of its subject is a ticket's or a story's id.
+- The hook refuses a commit that stages code or tests unless the scope of its subject is a ticket's or a story's id.
 - An id is a prefix the project's tickets use, a dash and a number.
 - A commit of docs alone passes with a freeform scope, as a request log entry does.
 - How the project tells code and tests from docs is its own, such as by folder or by file extension.

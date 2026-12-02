@@ -11,29 +11,29 @@ The director reviews the docs, changelogs, captures and reels in the wiki while 
 - The sidebar mirrors the docs folder tree ([Docs Folder Structure](../docs/docs-folder-structure.md)), generated, with no page listed by hand.
 - The root pages stand on top in the order they read, any other root page after them, so a new page never goes missing.
 - Every folder is a collapsed group. The known folders come in a set order, any other folder after them.
-- A sidebar group is never a page itself, since a group that links cannot be closed by clicking it again. Its overview is the first item inside the dropdown, and reads Overview, so the group's name never repeats as its first item.
+- A sidebar group is never a page itself, since a group that links cannot be closed by clicking it again. A group's overview is the first item inside the dropdown, and reads Overview, so the group's name never repeats as its first item.
 - A page's title is its H1, a folder's overview apart, and a spec nests collapsed under its feature.
 - The links to the previous and next page keep the overview's H1, so a link never reads Overview alone.
 - The record groups run newest first: the log, the activity, the playtests, the user tests and the changelog. The activity and log groups are titled Activity Log and Request Log.
-- A new or deleted page is picked up in place: once the changes settle, the sidebar is rebuilt and the open pages reload. The server never restarts for it, since a burst of new pages would restart it over and over.
+- A new or deleted page is picked up in place: once the changes settle, the sidebar is rebuilt and the open pages reload. The server never restarts for a new or deleted page, since a burst of new pages would restart it over and over.
 - The wiki has one config file, `.vitepress/config`, and a session never creates a second one.
 - The watcher ignores the build output and the cache.
 - A build on a shared tree runs one at a time ([Parallel Agents](parallel-agents.md#landing)).
-- Every image enlarges on a click to the full window width, so the director judges a capture at full size. The arrow keys walk the page's images, Escape or a click closes it, a counter shows the position, and the hidden state has its own display rule.
+- Every image enlarges on a click to the full window width, so the director judges a capture at full size. The arrow keys walk the page's images, Escape or a click closes the enlarged image, a counter shows the position, and the hidden state has its own display rule.
 - Local search, last updated dates and clean URLs are on.
 - A hosted build clones the full history with its tags, since the wiki reads its dates, its order and its versions from git.
 - The wiki's config fails a build in CI on a shallow clone, and names the fix: `fetch-depth: 0`, or `git fetch --unshallow --tags` before the build.
 - Headings are slugged as GitHub slugs them, set once in the config, so an anchor holds on GitHub, in an editor and the wiki. A log heading `## 12:57` links as `#1257`.
 - The dev server sends `Cache-Control: no-store`, so the director never reviews a stale image.
 - Videos sit in the public folder and embed with a plain video tag.
-- A bare word in angle brackets in a page, `<name>`, reads as an html tag and fails the build. It goes in code marks.
+- A bare word in angle brackets in a page, `<name>`, reads as an html tag and fails the build. A bare word in angle brackets goes in code marks.
 - A hosts-file domain is a stopgap not worth keeping.
 - The URL with the port is the bookmark.
 
 ## How To Apply
 
 - Set the wiki up on day one with the docs skeleton, before any feature.
-- At session start, run the wiki when the project has one and hand over its URL. It keeps running after the session when the director asked for it ([Own Ports, Own Processes](../behavior/own-ports-own-processes.md)).
+- At session start, run the wiki when the project has one and hand over its URL. The wiki keeps running after the session when the director asked for it ([Own Ports, Own Processes](../behavior/own-ports-own-processes.md)).
 - Keep the config generic, with no hand-kept page lists.
 - A full wiki cleanup check against the product as it is is filed as work at each version's close: stale names, drifted references, duplicated facts, the reconstructed history checked against the changelogs.
 - Verify a theme change on a fresh navigation, with a page at rest and one with the feature in use, by what is painted ([Hidden Attribute Loses To Display](../web/hidden-attribute-loses-to-display.md)). A hot reload replaces a page's images without the lightbox listeners, so a stale page reads as a broken lightbox.

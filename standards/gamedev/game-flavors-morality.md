@@ -1,10 +1,10 @@
 # Game Flavors: Morality
 
-How the game judges what the player does. [Make Yourself](game-design-laws-story.md#make-yourself) asks the game not to steer the player's judgment, so a flavor that labels deeds says so. These are the six main ones, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
+How the game judges what the player does. [Make Yourself](game-design-laws-story.md#make-yourself) asks the game not to steer the player's judgment, so a flavor that labels deeds says so. These are the six main flavors, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
 
 ## Karma Meter
 
-One scale from good to evil, and the game reacts to the score. It labels deeds, so it sets that part of Make Yourself aside.
+One scale from good to evil, and the game reacts to the score. Karma Meter labels deeds, so it sets that part of Make Yourself aside.
 
 Example: helping the orphanage tips the needle toward light, and the shadow guild stops answering letters.
 

@@ -27,7 +27,7 @@ Passed: the verdict, once the gate is called.
 - A phase's gate ([Project Lifecycle](../behavior/project-lifecycle.md)) is written as its leading question, with Done When listing what answers it.
 - A hygiene check fails a phase page without its `Gate:` line.
 - A passed phase carries its `Passed:` line below `Gate:`, with the verdict. Every check that asks whether a phase has passed reads that line, never the roadmap, which a passed phase leaves ([Work Tracking: The Lists](work-tracking-the-lists.md)).
-- Which epics belong to a phase lives only in each epic's `phase` field. The wiki lists them on the phase's page.
+- Which epics belong to a phase lives only in each epic's `phase` field. The wiki lists a phase's epics on its page.
 - Work is planned as tickets for the current phase and the next one. What lies further waits as an idea in `docs/ideas/` until its phase is next, since its prerequisites have not checked out yet ([Processing The Ideas](processing-the-ideas.md)). A phase whose work may start earlier says so, as a game's lore does ([Game Work Workflow](../gamedev/game-work-workflow.md#design-ticket-types)).
 - Anything that does not serve the current phase's goal waits for its phase, never refined or built early. Bugs and debt are filed as tickets in any phase, since each records a fact: one that does not hurt the goal waits ([Dev Tiers](../behavior/dev-tiers.md)).
 - A ticket's phase and priority are the director's call. An agent files a finding in the phase where it hurts the goal, a later one unless it hurts the current goal now, and leaves the priority out.

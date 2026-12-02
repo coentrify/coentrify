@@ -13,7 +13,7 @@ The director decides on everything that goes in. A decision that moves into the 
 - A gap is filled from the laws and what the project decided, never with the average ([Creative Agency](../autonomy/creative-agency.md)).
 - An impactful change is discussed before it is made: one that adds scope, or drops, loosens or moves a rule or a decision away from the director.
 - In a ticket, the flag is a line in its Veto section, holding only what the director could want undone, in a few words ([The Done Part](../tickets-workflow/the-done-part.md)).
-- Outside a ticket, the report names each one as its own line.
+- Outside a ticket, the report names each addition as its own line.
 - The docs carry a decision from its build on, and the director's verdict on the story settles it ([Docs Hold Only What The Director Decided](docs-hold-only-what-the-director-decided.md)).
 
 ## Related

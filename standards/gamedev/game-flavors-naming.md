@@ -20,7 +20,7 @@ Conflicts: Parody Names.
 
 ## Personal Circle Names
 
-The cast carries the first names of people from the maker's own life, often paired with a trait of theirs, and never a full name. It is an in-joke the player meets as plain names.
+The cast carries the first names of people from the maker's own life, often paired with a trait of theirs, and never a full name. The cast's naming is an in-joke the player meets as plain names.
 
 Example: a bartender named after the developer's brother.
 
@@ -32,7 +32,7 @@ Example: a guard, a baker and a ferryman, each called by their trade.
 
 ## Telling Names
 
-A name tells what its bearer is or will become. It says so plainly by its meaning, hides it in an anagram or a word spelled backward, or turns it around by irony. At its plainest it is a cliche the player reads at once.
+A name tells what its bearer is or will become: it says so plainly by its meaning, hides it in an anagram or a word spelled backward, or turns it around by irony. At its plainest a telling name is a cliche the player reads at once.
 
 Example: a gentle herbalist named Nosiop, poison spelled backward, and a towering ogre everyone calls Pebble.
 

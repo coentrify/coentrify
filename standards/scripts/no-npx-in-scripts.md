@@ -8,7 +8,7 @@ A script runs what the lock file declares, online or offline.
 
 ## How To Apply
 
-- `npx` exists for the case where a tool is not installed locally: it falls back to fetching from the network. In a script it hides that a dependency should be declared, masks a mismatch between `package-lock.json` and what runs, and quietly does the wrong thing in an offline or locked-down CI.
+- `npx` exists for the case where a tool is not installed locally: it falls back to fetching from the network. In a script `npx` hides that a dependency should be declared, masks a mismatch between `package-lock.json` and what runs, and quietly does the wrong thing in an offline or locked-down CI.
 
 ## Exceptions
 

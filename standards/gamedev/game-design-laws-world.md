@@ -1,19 +1,19 @@
 # Game Design Laws: World
 
-Laws about the world the player moves through: its secrets, its reactions and its friction. The index and the way a game uses them are in [Game Design Laws](game-design-laws.md).
+Laws about the world the player moves through: its secrets, its reactions and its friction. The index and the way a game uses the laws are in [Game Design Laws](game-design-laws.md).
 
 ## Fair Surprise
 
 The world has rules the player does not know yet, and the player finds them by playing, never by being told.
 
-- A surprise answers something the player did. It never comes out of nothing.
-- It warns once, in the world's own way: a sign of strength for the player who looks.
-- It may hurt, at a cost the game has already made normal.
-- It opens something: a path of discovery, a questline, a reward for the player who learns to use it.
-- After the first time the risk is readable. The player sees it coming and can partly steer it.
+- A surprise answers something the player did. A surprise never comes out of nothing.
+- A surprise warns once, in the world's own way: a sign of strength for the player who looks.
+- A surprise may hurt, at a cost the game has already made normal.
+- A surprise opens something: a path of discovery, a questline, a reward for the player who learns to use it.
+- After the first time the risk is readable. The player sees the risk coming and can partly steer it.
 - A risk that can never be read is a dice roll, and teaches nothing.
 
-An example of the surprise: an ordinary-looking creature, attacked by accident, turns out far stronger than anything met so far. It takes the first hit and gives a warning no other character gives. The player who goes on loses the fight, wakes up where every lost fight ends, and has found the start of a hidden questline.
+An example of the surprise: an ordinary-looking creature, attacked by accident, turns out far stronger than anything met so far. The creature takes the first hit and gives a warning no other character gives. The player who goes on loses the fight, wakes up where every lost fight ends, and has found the start of a hidden questline.
 
 An example of the readable risk: speeding with forbidden goods can get the player pulled over. The player chose the speed, and can still pay, talk or run. A fine that lands at random leaves nothing to learn.
 
@@ -45,12 +45,12 @@ Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competen
 
 Relevant for: an open world, and a world or a player that grows.
 
-A world lives by the contrast between dense and sparse, and between danger and safety, in space and through time. In space, a city feels full and busy only beside an empty forest, and the forest feels empty only beside the city. Through time, an empty or small start sets off a full or large end: the world fills, the player grows, and the growth is felt only against where it began ([Earned Progress](game-design-laws-progress.md#earned-progress)). A world crammed full everywhere, or full from the start, loses both.
+A world lives by the contrast between dense and sparse, and between danger and safety, in space and through time. In space, a city feels full and busy only beside an empty forest, and the forest feels empty only beside the city. Through time, an empty or small start sets off a full or large end: the world fills, the player grows, and the growth is felt only against where it began ([Earned Progress](game-design-laws-progress.md#earned-progress)). A world crammed full everywhere, or full from the start, loses both contrasts.
 
-- A sparse area holds few points of interest, maybe one: an artifact hidden deep in the forest. It feels quiet, yet the player senses something could be out there, and the wish to explore is fed at irregular moments ([Exploration Is Rewarded](game-design-laws-experience.md#exploration-is-rewarded)).
+- A sparse area holds few points of interest, maybe one: an artifact hidden deep in the forest. A sparse area feels quiet, yet the player senses something could be out there, and the wish to explore is fed at irregular moments ([Exploration Is Rewarded](game-design-laws-experience.md#exploration-is-rewarded)).
 - The contrast pulls the player toward the center and away from looking for the edges: the closer to the center, the busier and more exciting, as naturally as possible.
 - A drive out of a busy area and its pressure feels like an escape, from the surroundings alone.
-- Danger and safety set each other off, as a deadline and a breather from the clock do ([Natural Breaks](game-design-laws-experience.md#natural-breaks)). An area that keeps demanding focus lies apart from a safe haven, with a no-man's land in between. In the haven the player sinks into an activity without worrying about an attack: immersion nested inside the game. What the player needs comes from the busy area, with its risk, its variance and its rewards for exploring, and the player returns to the haven, in a loop.
+- Danger and safety set each other off, as a deadline and a breather from the clock do ([Natural Breaks](game-design-laws-experience.md#natural-breaks)). An area that keeps demanding focus lies apart from a safe haven, with a no-man's land in between. In a safe haven the player sinks into an activity without worrying about an attack: immersion nested inside the game. What the player needs comes from the busy area, with its risk, its variance and its rewards for exploring, and the player returns to the haven, in a loop.
 - Never miles and miles of nothing: an explorer gets back to the busy world reasonably quickly.
 - A game names its poles, in space and through time, and where the player meets each.
 

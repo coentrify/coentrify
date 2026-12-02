@@ -15,7 +15,7 @@ A new player has little room to spare, so a game spends it on what matters, and 
 
 ## Limits
 
-- It cuts the load that adds nothing. The challenge itself is the point of a game, and the theory never asks to remove it.
+- Cognitive load theory cuts the load that adds nothing. The challenge itself is the point of a game, and the theory never asks to remove it.
 - Step-by-step guidance turns into clutter for an experienced player.
 
 ## The Laws On It

@@ -1,6 +1,6 @@
 # Game Design Laws: UI
 
-Laws about what the player sees and touches. The index and the way a game uses them are in [Game Design Laws](game-design-laws.md).
+Laws about what the player sees and touches. The index and the way a game uses the laws are in [Game Design Laws](game-design-laws.md).
 
 ## Communicate State
 
@@ -16,13 +16,13 @@ Rests on: [Redundant Signals](../psychology/redundant-signals.md), [Color Vision
 
 ## Alive World, Static Actions
 
-The world feels alive: something always moves, slowly, never flashy. It tells the player the world is not paused: it breathes, and the player is in it, never looking at a still image. A movement that starts or stops draws the eye, so it is placed on purpose, or its pull is weighed first. Depending on the game, a setting for less motion, such as less head bob or a motion sickness mode, is worth considering. Actions feel static: each action is just there. No idle animations on buttons, no slow bubble-up animations on modals or pop-ups that hold a secondary action, because those make the player wait again. The player stays in control.
+The world feels alive: something always moves, slowly, never flashy. Movement tells the player the world is not paused: it breathes, and the player is in it, never looking at a still image. A movement that starts or stops draws the eye, so it is placed on purpose, or its pull is weighed first. Depending on the game, a setting for less motion, such as less head bob or a motion sickness mode, is worth considering. Actions feel static: each action is just there. No idle animations on buttons, no slow bubble-up animations on modals or pop-ups that hold a secondary action, because those make the player wait again. The player stays in control.
 
 Rests on: [Presence](../psychology/presence.md), [Motion Onset](../psychology/motion-onset.md), [Response Time Limits](../psychology/response-time-limits.md).
 
 ## No Hard Edges
 
-No sharp edge exists anywhere unless it is necessary. Every panel, button, row and box has rounded corners, if only slightly, and so does everything the scenes draw, a screen on a wall included. In the world the law holds in a softer form: nothing real is perfectly sharp, a building's corner is worn and a plank is sanded, so a model's edges carry a slight bevel, and a hard edge sticks out. A corner stays sharp only when the thing itself would read wrong rounded. In the world that is a deliberate choice, and canon in the game: a blade, barbed wire, a spiked fence.
+No sharp edge exists anywhere unless it is necessary. Every panel, button, row and box has rounded corners, if only slightly, and so does everything the scenes draw, a screen on a wall included. In the world the law holds in a softer form: nothing real is perfectly sharp, a building's corner is worn and a plank is sanded, so a model's edges carry a slight bevel, and a hard edge sticks out. A corner stays sharp only when the thing itself would read wrong rounded. In the world a sharp corner is a deliberate choice, and canon in the game: a blade, barbed wire, a spiked fence.
 
 Rests on: [Curved Over Sharp Contours](../psychology/curved-over-sharp-contours.md).
 
@@ -40,7 +40,7 @@ Rests on: [Spatial Memory](../psychology/spatial-memory.md).
 
 ## Same Trigger Both Ways
 
-What opens an interaction closes it. A menu that opens on Escape closes on Escape. A key that opens an inventory never does something else when it is pressed again while the inventory is open. That is easy on expectations.
+What opens an interaction closes it. A menu that opens on Escape closes on Escape. A key that opens an inventory never does something else when it is pressed again while the inventory is open. The law is easy on expectations.
 
 Rests on: [Processing Fluency](../psychology/processing-fluency.md).
 

@@ -11,7 +11,7 @@ What the spec says and what the tests verify should be easy to check against eac
 - An e2e case walks a route the user can take:
   - In an app, a sign-in or a search.
   - In a game, a new game or a continue.
-- A developer tool, such as a debug panel or a seed endpoint, may seed the state a case starts from. Its own routes (a jump, a scenario, a reset) are never the flow under test.
+- A developer tool, such as a debug panel or a seed endpoint, may seed the state a case starts from. A tool's own routes (a jump, a scenario, a reset) are never the flow under test.
 - A bug only a tool can reach belongs to the tool and gets a unit test of the tool.
 
 ## File And Describe
@@ -26,7 +26,7 @@ The test title is the use-case name, as its spec's heading has it: no "happy pat
 - Happy path is the use case as-is: `Create User`, `Edit User`, `User List`.
 - Edge cases append ` - <Variant>` with a spaced dash: `Create User - Invalid Email`, `Edit User - Error`, `Delete User - Cancel`.
 - The per-feature overview is `<Feature> - Overview`, one per feature spec ([Per-Feature Overview Test](per-feature-overview-test.md)).
-- The cross-feature application overview, one per application, is `<Application> - Overview`, the same as a feature's. The describe block and its single test carry the same name.
+- The cross-feature application overview, one per application, is `<Application> - Overview`, the same as a feature's. The application overview's describe block and its single test carry the same name.
 
 ## Tags
 
@@ -36,7 +36,7 @@ The test title is the use-case name, as its spec's heading has it: no "happy pat
 - Both overview tags also prefix the narrated demo reel's output filename. No separate ticket tag is needed.
 - `@demo` - on the per-feature overview and the application overview.
 - `@error` - only on unhappy paths. Reports color the chip red. Happy is the absence of `@error`, so there is no `@happy`.
-- Modular features: once an application needs module folders (`features/users/`, `features/authentication/`), the feature takes its module as a prefix, `@users-create-user-1`, renaming every id and tag of the feature at once. Flat until that earns its keep.
+- Modular features: once an application needs module folders (`features/users/`, `features/authentication/`), a feature takes its module as a prefix, `@users-create-user-1`, renaming every id and tag of the feature at once. Flat until module folders earn their keep.
 - Pattern tags - only for a cross-feature, user-perceived category that filtering benefits from:
   - `@list` - collection or list view.
   - `@empty` - empty state.

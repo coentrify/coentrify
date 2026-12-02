@@ -1,6 +1,6 @@
 # Benign Violations
 
-Something is funny when it breaks how things should be and is harmless at the same time. Distance, another norm that allows it, or a weak bond with the norm broken make it harmless.
+Something is funny when it breaks how things should be and is harmless at the same time. Distance, another norm that allows the break, or a weak bond with the norm broken make the break harmless.
 
 ## Why
 

@@ -1,6 +1,6 @@
 # Memory Reconsolidation
 
-Recalling a memory can open it again, and it is then stored anew, updated or stronger. It opens when what happens differs a little from what was expected. A large difference starts a new memory instead.
+Recalling a memory can open it again, and it is then stored anew, updated or stronger. A memory opens when what happens differs a little from what was expected. A large difference starts a new memory instead.
 
 ## Why
 

@@ -8,11 +8,11 @@ A comment keeps every session from flagging the hatch or "fixing" it.
 
 ## Confirm It's Needed First
 
-Before keeping an escape hatch, confirm it's required. Many are copied along without a need or left over from an earlier approach and disappear once the real cause is addressed. Prefer removing the hatch over documenting it.
+Before keeping an escape hatch, confirm it's required. Many escape hatches are copied along without a need or left over from an earlier approach and disappear once the real cause is addressed. Prefer removing the hatch over documenting it.
 
 ## If It Stays, Comment Why
 
-An escape hatch that survives gets a short inline comment stating why. Without it the next reader either deletes it - reintroducing whatever it guarded against - or misreads it as accidental. This is one of the few "why" comments worth keeping: it documents a non-obvious local deviation, not what the code does.
+An escape hatch that survives gets a short inline comment stating why. Without the comment the next reader either deletes the hatch - reintroducing whatever it guarded against - or misreads it as accidental. An escape hatch comment is one of the few "why" comments worth keeping: it documents a non-obvious local deviation, not what the code does.
 
 ## Related
 

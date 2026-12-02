@@ -1,10 +1,10 @@
 # Game Design Laws: Progress
 
-Laws about the shape of the whole game: its length, its completion and the progress the player makes. The index and the way a game uses them are in [Game Design Laws](game-design-laws.md).
+Laws about the shape of the whole game: its length, its completion and the progress the player makes. The index and the way a game uses the laws are in [Game Design Laws](game-design-laws.md).
 
 ## Start And End
 
-The game has a start and an end. That also counts for prestige and new game plus.
+The game has a start and an end. The law also counts for prestige and new game plus.
 
 Rests on: [The Peak-End Rule](../psychology/the-peak-end-rule.md).
 
@@ -15,7 +15,7 @@ The game is as long as it is interesting, not the other way around.
 - No level, scene or story beat has a target length. Everything is there as it should be
 - Nothing is stretched to fill a playtime, and nothing is cut to meet one
 - A fast player goes fast
-- The game ends on a high, while the player still wants more. The player walks away with a strong sense of closure and achievement, and a way back in: the itch to do another loop, even when nothing is left to do, because the player misses it
+- The game ends on a high, while the player still wants more. The player walks away with a strong sense of closure and achievement, and a way back in: the itch to do another loop, even when nothing is left to do, because the player misses the game
 - The end is a soft closure, never a hard what now: play may go on after it, and slowly matters less. What comes next fits the climax: a minor task right after it leaves a gap
 - A level or a loop ends on a high too, and makes a natural break ([Natural Breaks](game-design-laws-experience.md#natural-breaks))
 
@@ -45,7 +45,7 @@ Rests on: [Controllability](../psychology/controllability.md), [Autonomy, Compet
 
 ## Desire Before Reward
 
-The player wants a thing before they can have it. A wreck on the horizon is seen long before it can be reached ([Always Something To Do](game-design-laws-experience.md#always-something-to-do)). The wanting makes the way there worth playing, a dull task included. A reward that comes before the wanting is enjoyed, and pulls the player nowhere. It also spends the wanting: what the player already has can no longer be earned, and the gap between the start and the end shrinks ([Earned Progress](#earned-progress)).
+The player wants a thing before they can have it. A wreck on the horizon is seen long before it can be reached ([Always Something To Do](game-design-laws-experience.md#always-something-to-do)). The wanting makes the way there worth playing, a dull task included. A reward that comes before the wanting is enjoyed, and pulls the player nowhere. A reward that comes before the wanting also spends it: what the player already has can no longer be earned, and the gap between the start and the end shrinks ([Earned Progress](#earned-progress)).
 
 Rests on: [Wanting Apart From Liking](../psychology/wanting-apart-from-liking.md), [Reference Dependence](../psychology/reference-dependence.md).
 

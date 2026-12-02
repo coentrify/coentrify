@@ -8,8 +8,8 @@ The director can reproduce every state a capture shows.
 
 ## Captures
 
-- A capture belongs to one ticket and is taken while that ticket is in progress, to see that what was just made looks good. It goes in the ticket's Done part ([The Done Part](../tickets-workflow/the-done-part.md)). There is no capture batch of every level at the close.
-- A still that proves one ticket's state takes a name of its own, and is never retaken under it, so an archived ticket's Done part keeps showing what landed. A later ticket that changes what it shows takes a new capture under a new name.
+- A capture belongs to one ticket and is taken while that ticket is in progress, to see that what was just made looks good. A capture goes in its ticket's Done part ([The Done Part](../tickets-workflow/the-done-part.md)). There is no capture batch of every level at the close.
+- A still that proves one ticket's state takes a name of its own, and is never retaken under it, so an archived ticket's Done part keeps showing what landed. A later ticket that changes what a still shows takes a new capture under a new name.
 - A page that shows a living tool or screen keeps its stills under one name each, retaken as the thing changes, only where that part changed. Git holds the step before.
 - A report that hands a visible change made outside a ticket to the director carries its picture. A ticket's picture stands in its Done part.
 - Wait for the intro to settle before a still. Capture only what changed, plus a sanity check.
@@ -17,8 +17,8 @@ The director can reproduce every state a capture shows.
 
 ## Clips
 
-- A ticket that changes how something moves records a clip with the clip command, built once, which steps the scene a frame at a time. The clip goes into an ignored clips folder the local wiki serves, and the Done part embeds it from there, which a hygiene check holds.
-- Git carries no ignored video. A wiki build in a worktree copies the ones it lacks from the main tree, and a landing brings a worktree's new ones back ([Landing](../../tools/specs/landing.md)).
+- A ticket that changes how something moves records a clip with the clip command, built once, which steps the scene a frame at a time. A clip goes into an ignored clips folder the local wiki serves, and its ticket's Done part embeds it from there, which a hygiene check holds.
+- Git carries no ignored video. A wiki build in a worktree copies the videos it lacks from the main tree, and a landing brings a worktree's new ones back ([Landing](../../tools/specs/landing.md)).
 
 ## Reels
 
@@ -37,10 +37,10 @@ The director can reproduce every state a capture shows.
 - Suites and capture runs are muted ([Silent Runs](silent-runs.md)).
 - Only the reel records sound.
 - A recording, a reel's segment or a clip, knows its length, and fails when its video is shorter, or when more than 1 in 100 of its steps stall: a step that barely changes between steps that move.
-- A 10-second segment at 30 frames a second that stalls every third step fails with its count of stalls, and saves nothing. The same segment moving every step saves, and so does one that stands still for a second.
+- A 10-second segment at 30 frames a second that stalls every third step fails with its count of stalls, and saves nothing. A 10-second segment at 30 frames a second moving every step saves, and so does one that stands still for a second.
 - A recording is measured from its saved picture, never from the engine's count of frames drawn: a movie writer saves a frame for every step, drawn or not.
 - The videos stay untracked in git, the reels and the changelog's copies alike: they are heavy, and generated from the code, like a build. Ignore the video folders on day one.
-- A video of a state that can no longer be made, such as a reel of a retired build, is a historical reference, worth having when looking back. A project may track it, or a store page's video, as an explicit choice, linked from a page such as the retired prototype's phase page. Git stays small, so each one is chosen.
+- A video of a state that can no longer be made, such as a reel of a retired build, is a historical reference, worth having when looking back. A project may track a historical reference, or a store page's video, as an explicit choice, linked from a page such as the retired prototype's phase page. Git stays small, so each tracked video is chosen.
 - A still or a video is tracked only while a page shows it ([Docs Folder Structure](../docs/docs-folder-structure.md#images)).
 
 ## Related

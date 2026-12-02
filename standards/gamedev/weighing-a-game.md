@@ -4,7 +4,7 @@
 
 ## Why
 
-A cost looks small on its own layer. Beside the other picks it can double, clash or go unanswered, and the players find it first.
+A cost looks small on its own layer. Beside the other picks a cost can double, clash or go unanswered, and the players find it first.
 
 ## What It Reads
 
@@ -26,7 +26,7 @@ A cost looks small on its own layer. Beside the other picks it can double, clash
 
 - Each finding names the picks or laws it comes from, what it may cost the player, and one way to soften it.
 - The report names what holds up too: the picks that carry each other.
-- A finding is accepted with its reason, softened, or answered with another pick. An accepted one is written beside the pick or the law it touches, so the next weigh names it as decided.
+- A finding is accepted with its reason, softened, or answered with another pick. An accepted finding is written beside the pick or the law it touches, so the next weigh names it as decided.
 - The question on ratio, composition and synergy at the Game Design gate is answered with a weigh ([Gate Check Questions](gate-check-questions.md#design)).
 - The game is weighed again before Release ([Gate Check Questions](gate-check-questions.md#live)), and whenever the director asks.
 

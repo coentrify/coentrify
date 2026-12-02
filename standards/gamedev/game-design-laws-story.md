@@ -1,10 +1,10 @@
 # Game Design Laws: Story
 
-Laws about what the game says. The index and the way a game uses them are in [Game Design Laws](game-design-laws.md).
+Laws about what the game says. The index and the way a game uses the laws are in [Game Design Laws](game-design-laws.md).
 
 ## Show, Don't Tell
 
-Never tell the player what happened, what to feel or what to experience. Let the player experience it. A bad guy is discovered by doing a bad thing to the player, so the frustration is felt rather than announced. A good thing arrives as emotionless stats that do something, not as lore or explanation. The player attaches their own judgment. When words are needed, they are short and easy to understand, preferably voiced, subtitled and animated, without being too spot on.
+Never tell the player what happened, what to feel or what to experience: let the player experience it. A bad guy is discovered by doing a bad thing to the player, so the frustration is felt rather than announced. A good thing arrives as emotionless stats that do something, not as lore or explanation. The player attaches their own judgment. When words are needed, they are short and easy to understand, preferably voiced, subtitled and animated, without being too spot on.
 
 Rests on: [Narrative Transportation](../psychology/narrative-transportation.md).
 
@@ -41,7 +41,7 @@ Rests on: [Cognitive Load](../psychology/cognitive-load.md), [Narrative Transpor
 
 ## Recognizable With Tension
 
-A character, a situation, an item or a building reads at a glance as something the player knows, and carries a specific, true detail or two that pull against it. The recognition makes it land, and the tension makes it funny or touching. A self-insert the player cannot read, and a message forced in, carry neither ([Embedded Relevance](#embedded-relevance)).
+A character, a situation, an item or a building reads at a glance as something the player knows, and carries a specific, true detail or two that pull against it: the recognition makes it land, and the tension makes it funny or touching. A self-insert the player cannot read, and a message forced in, carry neither recognition nor tension ([Embedded Relevance](#embedded-relevance)).
 
 Rests on: [Benign Violations](../psychology/benign-violations.md), [Processing Fluency](../psychology/processing-fluency.md).
 
@@ -51,7 +51,7 @@ Relevant for: a player character.
 
 The player can personalize the game to reflect themselves: the character can look like them, their hair, their face, their build, and the world carries what they stand for. Being represented matters more than a look of a certain vibe or graphical realism. A player who cannot make themselves is missing something.
 
-The player needs the ability and the space to represent themselves: the personalization options, and no steering of their judgment. The game stays as neutral as it can, so the character can relate. That is no indifference when a bad guy is being bad. It means not clouding it with external reasoning or noise, the writer's judgment among them.
+The player needs the ability and the space to represent themselves: the personalization options, and no steering of their judgment. The game stays as neutral as it can, so the character can relate. Staying neutral is no indifference when a bad guy is being bad: it means not clouding it with external reasoning or noise, the writer's judgment among them.
 
 Rests on: [Avatar Identification](../psychology/avatar-identification.md).
 

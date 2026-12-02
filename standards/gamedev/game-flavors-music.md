@@ -1,6 +1,6 @@
 # Game Flavors: Music
 
-How music works in the game: what plays, when, and how it follows play. These are the seven main ones, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
+How music works in the game: what plays, when, and how it follows play. These are the seven main flavors, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
 
 ## How Music Mixes
 

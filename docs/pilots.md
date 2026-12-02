@@ -3,7 +3,7 @@
 A pilot makes a small game end to end, to show where the system feels off. Pilots run on `autonomous` and on `guided`, from 0.3.0 on.
 
 - The Run - how a pilot is made
-- The Playtest - how it is judged
+- The Playtest - how a pilot is judged
 - The Template - the page of one pilot
 - After - where the gaps go
 
@@ -18,8 +18,8 @@ A pilot makes a small game end to end, to show where the system feels off. Pilot
 ## The Playtest
 
 - People who did not make the game play it.
-- Each one writes what felt off and what worked.
-- Each one rates fun, coherence, vibe and synergy from 1 to 5, as a feeling, with a line why.
+- Each player writes what felt off and what worked.
+- Each player rates fun, coherence, vibe and synergy from 1 to 5, as a feeling, with a line why.
 
 ## The Template
 

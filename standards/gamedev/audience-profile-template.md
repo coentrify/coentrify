@@ -13,7 +13,7 @@ Who a game is for directs many choices later on, from the references it can make
 - What the reach means - a niche game goes deep, with specific references, and gives up width. A broad game goes wide, with references everyone gets.
 - What they know - what the game can take for granted, and what it explains.
 - What moves them and what bores them, as a group, each point with the finding it rests on where one exists ([Psychology](../psychology/overview.md)).
-- The flavors it rules out or favors, each with its reason ([Game Flavors](game-flavors.md)).
+- The flavors the profile rules out or favors, each with its reason ([Game Flavors](game-flavors.md)).
 
 ## The Bound
 

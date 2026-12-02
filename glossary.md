@@ -37,7 +37,7 @@ A folder of standards on one subject, such as Docs or Tests.
 
 ### Core Rules
 
-The rules every task follows, in every session. An agent loads them at the start of each session ([Overview](standards/overview.md)).
+The rules every task follows, in every session. An agent loads the Core Rules at the start of each session ([Overview](standards/overview.md)).
 
 ### Check
 
@@ -49,7 +49,7 @@ Everything that guides and limits the work of an agent: the standards, the check
 
 ### Coentrify
 
-The harness described on these pages. As a verb: to set a project up with it ([Origin](origin.md)).
+The harness described on these pages. As a verb: to set a project up with coentrify ([Origin](origin.md)).
 
 ### Pillar
 
@@ -65,7 +65,7 @@ The section of a standard that says why its rule is needed.
 
 ### Part Page
 
-A standard that holds one part of a larger standard. Its title starts with the title of the larger standard, followed by a colon.
+A standard that holds one part of a larger standard. A part page's title starts with the title of the larger standard, followed by a colon.
 
 ## The Work
 
@@ -95,7 +95,7 @@ One stretch of an agent's work on a request, from taking it up to reporting it. 
 
 ### Maybe
 
-An idea the director phrases with uncertainty. An agent investigates it at once and reports the outcome ([A Maybe Is A Trigger To Investigate](standards/behavior/a-maybe-is-a-trigger-to-investigate.md)).
+An idea the director phrases with uncertainty. An agent investigates the idea at once and reports the outcome ([A Maybe Is A Trigger To Investigate](standards/behavior/a-maybe-is-a-trigger-to-investigate.md)).
 
 ### Veto
 

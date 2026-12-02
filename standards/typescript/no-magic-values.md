@@ -26,7 +26,7 @@ export const SortOrder = {
 export type SortOrderType = Enum<typeof SortOrder>;
 ```
 
-`Enum<T>` is the generic `type Enum<T> = T[keyof T]`. Define it once, in config or core, for every layer but ui. ui stays free of the workspace, so it can be picked up and used elsewhere, and keeps its own copy in its `generics/` under a name of its own, such as `EnumOption<T>`. Which layer holds the shared one is the project's call.
+`Enum<T>` is the generic `type Enum<T> = T[keyof T]`. Define `Enum<T>` once, in config or core, for every layer but ui. ui stays free of the workspace, so it can be picked up and used elsewhere, and keeps its own copy in its `generics/` under a name of its own, such as `EnumOption<T>`. Which layer holds the shared `Enum<T>` is the project's call.
 
 For a single scalar constant (not a set), annotate its plain type, never `as const` or `Readonly<T>`, which protect nothing on a primitive - e.g. `export const BOT_USER_EMAIL: string = '...';` or `const DEFAULT_LIMIT: number = 50;`. Protection goes where it is needed: `as const` is reserved for the object that backs a union via `Enum<T>`.
 

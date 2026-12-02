@@ -1,6 +1,6 @@
 # Game Flavors: Choice
 
-How much the player's decisions shape the story. What the player decides lasts ([Lasting Impact](game-design-laws-progress.md#lasting-impact)), and a flavor that sets that aside says so. These are the five main ones, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
+How much the player's decisions shape the story. What the player decides lasts ([Lasting Impact](game-design-laws-progress.md#lasting-impact)), and a flavor that sets that aside says so. These are the five main flavors, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
 
 ## How Choices Mix
 
@@ -41,7 +41,7 @@ Weighs: small choices felt for a long time, and the game has to remember everyth
 
 ## Illusion Of Choice
 
-Choices that feel meaningful and come back together. Sometimes a story has to converge, and the choice then lies in how, never whether. It sets Lasting Impact aside, so a game that picks it leaves the law out with its reason.
+Choices that feel meaningful and come back together. Sometimes a story has to converge, and the choice then lies in how, never whether. Illusion Of Choice sets Lasting Impact aside, so a game that picks it leaves the law out with its reason.
 
 Example: whatever the player answers, the captain sails at dawn.
 

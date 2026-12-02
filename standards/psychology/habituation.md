@@ -1,6 +1,6 @@
 # Habituation
 
-The response to a stimulus that repeats grows weaker. It recovers after a pause, weaker and more frequent stimuli fade faster, and a different stimulus brings the response back.
+The response to a stimulus that repeats grows weaker. The response recovers after a pause, weaker and more frequent stimuli fade faster, and a different stimulus brings the response back.
 
 ## Why
 
@@ -14,8 +14,8 @@ A sound that repeats the same way fades into the background, which suits an ambi
 
 ## Limits
 
-- A small change in pitch and length may still fall inside what habituates. Its main use is to keep a repeat from sounding mechanical, a matter of perception the research does not cover.
-- Spacing a repeat lets the response recover, which the variation alone does not.
+- A small change in pitch and length may still fall inside what habituates. The main use of a small change is to keep a repeat from sounding mechanical, a matter of perception the research does not cover.
+- Spacing a repeat lets the response recover, which variation alone does not.
 
 ## The Laws On It
 

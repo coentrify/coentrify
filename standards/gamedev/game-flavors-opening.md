@@ -49,7 +49,7 @@ Conflicts: In Medias Res, Ordinary World and Straight Into Play.
 
 ## Taste Of Power
 
-The player starts with a setup from later in the game, plays it briefly, and loses it, so the climb back starts with the wanting in place ([Desire Before Reward](game-design-laws-progress.md#desire-before-reward)). The taste comes from the early middle, never the peak. It shows what the game can become and guides toward a setup, and enough lies beyond it to find unguided.
+The player starts with a setup from later in the game, plays it briefly, and loses it, so the climb back starts with the wanting in place ([Desire Before Reward](game-design-laws-progress.md#desire-before-reward)). The taste comes from the early middle, never the peak. The taste shows what the game can become and guides toward a setup, and enough lies beyond it to find unguided.
 
 Example: a factory game opens on a humming line that smelts ore and stamps gears, until a storm leaves the player one drill and a pickaxe.
 

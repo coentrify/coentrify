@@ -15,7 +15,7 @@ Every run starts clean, so it shows the code as it stands.
   - A listener that is not yours means another port.
   - An "up" from a curl proves nothing while it stands.
 - Stopping a `start:e2e` mid-build does not stop it: its preview can still come up later on the port, so look for the port's listener instead of the npm process.
-- What listens there can be the director's own app, another project's server, or a stale watcher of this one that does not always rebuild. The tell is a capture of the old state, a snapshot of a different page, or role and locator queries that time out with no error.
+- What listens on the port can be the director's own app, another project's server, or a stale watcher of this one that does not always rebuild. The tell is a capture of the old state, a snapshot of a different page, or role and locator queries that time out with no error.
 
 ## Related
 

@@ -1,6 +1,6 @@
 # Game Flavors: Away Time
 
-What the world does while the game is closed. [Game Flavors: Time](game-flavors-time.md) covers a game left running, and this layer covers the time between sessions. These are the four main ones, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
+What the world does while the game is closed. [Game Flavors: Time](game-flavors-time.md) covers a game left running, and this layer covers the time between sessions. These are the four main flavors, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
 
 ## How Away Time Mixes
 
@@ -33,7 +33,7 @@ Weighs: a generous return, and a long absence can skip the pacing.
 
 ## World Moves On
 
-The world goes on while the game is closed, for good and for ill. It sets [AFK Safe](game-design-laws-experience.md#afk-safe) aside, so a game that picks it leaves the law out with its reason.
+The world goes on while the game is closed, for good and for ill. World Moves On sets [AFK Safe](game-design-laws-experience.md#afk-safe) aside, so a game that picks it leaves the law out with its reason.
 
 Example: the village market sells out of bread, and weeds come up between the cabbages.
 

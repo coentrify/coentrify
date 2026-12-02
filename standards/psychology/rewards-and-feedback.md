@@ -1,6 +1,6 @@
 # Rewards And Feedback
 
-An expected reward for something a person already enjoys lowers the wish to do it freely, and so does feedback that feels controlling. Feedback that informs raises it. Praise helps when it is sincere, about what the person did, and free of pressure.
+An expected reward for something a person already enjoys lowers the wish to do it freely, and so does feedback that feels controlling. Feedback that informs raises the wish. Praise helps when it is sincere, about what the person did, and free of pressure.
 
 ## Why
 

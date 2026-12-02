@@ -1,6 +1,6 @@
 # Baby Schema
 
-Baby-like features, such as a large head, a round face and big eyes, look cute and move people to take care. The more of them, the stronger the pull.
+Baby-like features, such as a large head, a round face and big eyes, look cute and move people to take care. The more baby-like features, the stronger the pull.
 
 ## Why
 
@@ -13,7 +13,7 @@ A weak or helpless character draws the player in to protect it.
 
 ## Limits
 
-- The test used human infant faces. Whether animals and drawn characters work the same way, it did not test.
+- The test used human infant faces, and did not test whether animals and drawn characters work the same way.
 - Helplessness that keeps demanding care turns into a chore, so the care stays the player's choice.
 
 ## The Laws On It

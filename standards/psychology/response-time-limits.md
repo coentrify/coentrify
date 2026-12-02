@@ -18,7 +18,7 @@ An action answered at once feels like the player's own, and a wait the player ca
 ## Limits
 
 - A tenth of a second is not instant for fast action, where tens of milliseconds count.
-- The limits grade a wait: feedback past a second, progress and a way out past ten. They never call every wait a failure.
+- The limits grade a wait: feedback past a second, progress and a way out past ten. The limits never call every wait a failure.
 - Acting on the press fires the length of a click earlier. For an ordinary menu, the web's accessibility rules ask for action on release, or an undo, so a slip can be taken back (WCAG 2.2, criterion 2.5.2).
 
 ## The Laws On It

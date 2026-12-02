@@ -4,39 +4,39 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 
 ## Merge
 
-- It merges one branch into the main branch with `--no-ff` and the message it is given.
-- It refuses a branch that does not hold the latest main, so the tree that lands is the one its builder checked.
-- It refuses a branch with no worktree of its own, and names the fix: its builder rebases it. A builder's branch keeps its worktree until it lands, so only a copy is refused, and the videos always come from the worktree that recorded them.
-- After the merge it prints one of two lines: the checks that passed on the landed tree, from the main checks' record, or that the tree is new.
-- It refuses while a merge is in progress, on a tree with tracked changes, off the main branch, without exactly one branch named, and with a message whose scope is not a story's or a ticket's id.
-- It takes a lock first, and refuses while another merge holds it, so two merges never run at once.
+- The script merges one branch into the main branch with `--no-ff` and the message it is given.
+- The script refuses a branch that does not hold the latest main, so the tree that lands is the one its builder checked.
+- The script refuses a branch with no worktree of its own, and names the fix: its builder rebases it. A builder's branch keeps its worktree until it lands, so only a copy is refused, and the videos always come from the worktree that recorded them.
+- After the merge the script prints one of two lines: the checks that passed on the landed tree, from the main checks' record, or that the tree is new.
+- The script refuses while a merge is in progress, on a tree with tracked changes, off the main branch, without exactly one branch named, and with a message whose scope is not a story's or a ticket's id.
+- The script takes a lock first, and refuses while another merge holds it, so two merges never run at once.
 - After the merge, each ignored video the main tree lacks is copied from the branch's worktree, and the landing names it.
-- A video the main tree holds with other content is replaced only when the landed pages embed it, since the branch then took it again for its own ticket. Any other stays the main tree's, named.
+- A video the main tree holds with other content is replaced only when the landed pages embed it, since the branch then took it again for its own ticket. Any other video stays the main tree's, named.
 - A copy clones where the disk allows, through the system's own copy, `cp -c` say: a runtime's file copy can write every byte on a disk that clones.
-- Its last line names the step that follows and the branch: the builder's session ended, then the branch deleted after `git cherry`.
+- The script's last line names the step that follows and the branch: the builder's session ended, then the branch deleted after `git cherry`.
 
 ## Main Checks
 
-- It runs every check it is given, as the project's own scripts, and prints each one's exit code.
-- It refuses with no check named, while a merge is in progress, and while a merge holds the lock.
+- The script runs every check it is given, as the project's own scripts, and prints each one's exit code.
+- The script refuses with no check named, while a merge is in progress, and while a merge holds the lock.
 - A failed check leaves its output in a log and the script prints where. The script exits with the failure.
-- It records each check that exited 0 against the tree it ran on, only where the working tree held nothing past its commit, untracked files included, at the run's start and at its end. The record stands in the repository's shared git folder, so a run in a builder's worktree is read where the branch lands.
+- The script records each check that exited 0 against the tree it ran on, only where the working tree held nothing past its commit, untracked files included, at the run's start and at its end. The record stands in the repository's shared git folder, so a run in a builder's worktree is read where the branch lands.
 - A check that builds into the tree, such as the wiki's build, takes the build lock first, in the repository's shared git folder, and waits while another build holds it. A lock whose process is gone holds nothing.
-- A wiki build in a tree without the ignored media a page embeds, a fresh worktree say, first copies each file it lacks from the main tree, cloned where the disk allows. It copies and never links, since a link would write the worktree's own new take into the main tree's folder.
-- It prints the five-minute load average and the core count last, for the conductor's next agent ([Agent Roles](../../standards/tickets-workflow/agent-roles.md#how-many)).
+- A wiki build in a tree without the ignored media a page embeds, a fresh worktree say, first copies each file it lacks from the main tree, cloned where the disk allows. A wiki build copies and never links, since a link would write the worktree's own new take into the main tree's folder.
+- The script prints the five-minute load average and the core count last, for the conductor's next agent ([Agent Roles](../../standards/tickets-workflow/agent-roles.md#how-many)).
 
 ## Docs Commit
 
-- It runs every check it is given, then stages the paths it is given and commits them with the message, only when every check exits 0.
+- The script runs every check it is given, then stages the paths it is given and commits them with the message, only when every check exits 0.
 - A listed path that is gone, such as a renamed page's old path, is staged as its deletion.
 - The commit holds the listed paths alone, `git commit -- <paths>`, whatever else is staged, so another agent's staged files stay as they were ([Verify Staging Before Committing](../../standards/commits/verify-staging-before-committing.md)).
-- It refuses without a check, without a path, off the main branch, and while a merge is in progress. A check that builds takes the build lock, as in the main checks.
+- The script refuses without a check, without a path, off the main branch, and while a merge is in progress. A check that builds takes the build lock, as in the main checks.
 
 ## Pre-Push
 
 - A push without a version tag passes at once: the main checks gated every landing it carries, so a routine push costs nothing.
 - A push that carries a version tag runs the project's full chain on the tagged commit, and skips each check the main checks' record holds as passed on that tree, so the run at a version's close is never repeated.
-- It never reads the working tree, so another agent's unfinished work never fails it.
+- The hook never reads the working tree, so another agent's unfinished work never fails it.
 
 ## The Check
 
@@ -45,7 +45,7 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - A merge of a branch rebased in a scratch worktree, removed before the merge, refuses and names the builder's rebase as the fix.
 - A merge on a dirty tree, off main, while the lock is held, or with a message without an id refuses and changes nothing.
 - A merge that lands ends with a line naming the branch and the step that follows.
-- Main checks with no check named refuses. With a passing and a failing check, it prints both codes and exits with the failure.
+- Main checks with no check named refuses. With a passing and a failing check, the script prints both codes and exits with the failure.
 - Main checks end with a line holding the load average and the core count.
 - Main checks that pass on a clean tree in a worktree, and a merge of that branch on main, print the checks as passed on the landed tree.
 - Main checks on a tree with a change or an untracked file record nothing, and a merge after them prints the tree as new.

@@ -16,8 +16,8 @@ The project's workflow names the home of each kind of finding: [The Simple Workf
 
 - Stop briefly, add a short entry to the right doc, return to current work. One line is enough most of the time, with supporting context only when necessary.
 - Never just suppress (eslint-disable, ts-ignore, swallowed error) without a matching note.
-- Filing means writing it to a doc. Mentioning it in chat, or asking "want me to file this?", is not filing: the mention scrolls away. If you flag it at all, write it down the same turn.
-- When unsure whether it's worth tracking or where it belongs, file it as debt, or as a question when it is functional, rather than drop it.
+- Filing means writing a finding to a doc. Mentioning a finding in chat, or asking "want me to file this?", is not filing: the mention scrolls away. If you flag a finding at all, write it down the same turn.
+- When unsure whether a finding is worth tracking or where it belongs, file it as debt, or as a question when it is functional, rather than drop it.
 
 ## Related
 

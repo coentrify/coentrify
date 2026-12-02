@@ -18,7 +18,7 @@ Weighs: it is easy to like, and hard to make matter.
 
 ## Earnest
 
-Sincere and warm, it means what it says, with no wink.
+Sincere and warm, the game means what it says, with no wink.
 
 Example: a lighthouse keeper writes letters to a daughter far away.
 

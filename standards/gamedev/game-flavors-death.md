@@ -20,7 +20,7 @@ Weighs: the world stays whole, and a fall loses its stakes.
 
 ## Respawn
 
-Coming back is a convention of the game. Whether anyone explains it is up to [Conventions](game-flavors-conventions.md).
+Coming back is a convention of the game. Whether anyone explains the convention is up to [Conventions](game-flavors-conventions.md).
 
 Example: the player reappears at the last campfire after a fall.
 
@@ -36,7 +36,7 @@ Weighs: every death lands as written, and the player has no say over one.
 
 ## Unkillable
 
-The characters who matter cannot die. A blow leaves them down for a moment, and the story goes on.
+The characters who matter cannot die: a blow leaves them down for a moment, and the story goes on.
 
 Example: the blacksmith shrugs off a stray arrow and goes back to the forge.
 

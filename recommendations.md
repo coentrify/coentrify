@@ -40,10 +40,10 @@ A stack module follows the stack the project chose, and never leads the choice.
 
 ### Picked By The Director
 
-- Gamedev - a game, where the director picks the game design laws that apply. It brings the tickets workflow, the activity log, and playtests once others play
-- Psychology - a game whose laws should carry the findings about people they rest on, with their sources. Without it, every law keeps its finding named in its own words
+- Gamedev - a game, where the director picks the game design laws that apply. Gamedev brings the tickets workflow, the activity log, and playtests once others play
+- Psychology - a game whose laws should carry the findings about people they rest on, with their sources. Without Psychology, every law keeps its finding named in its own words
 - Reporting - a project whose director wants reports and reels
-- Autonomy - experimental: the agents direct and the director is a stakeholder, piloted on games. It comes with `agency` set past `manual`, and `coentrify game` starts a game with it
+- Autonomy - experimental: the agents direct and the director is a stakeholder, piloted on games. Autonomy comes with `agency` set past `manual`, and `coentrify game` starts a game with it
 - Commits - how work is committed and gated. The module is strongly opinionated, so the director decides which of its standards to adopt. [Gate Commits On Exit Codes](standards/commits/gate-commits-on-exit-codes.md) is advised at least: every project's agent commits, and it keeps a red check from landing
 
 ## Workflow
@@ -66,11 +66,11 @@ A record is a dated trail, written as things happen. An agent starts every sessi
 - [Changelog](standards/records/changelog-per-version.md) - a page per version, so everyone sees what landed
 - [Healing log](standards/records/healing-log.md) - every change automatic healing made, so the director can rule on each one later
 - [Playtests](standards/records/playtest-files.md) - a page per playtest of a game, so feedback turns into work
-- [User tests](standards/records/user-test-files.md) - the same for a product, a page per session with real users
+- [User tests](standards/records/user-test-files.md) - the same as playtests for a product, a page per session with real users
 
 Which records to keep depends on the project, record by record.
 
-- The request log - for a project with one director. Where other people read the project, the director weighs it first, since it holds every word the director said.
+- The request log - for a project with one director. Where other people read the project, the director weighs the request log first, since it holds every word the director said.
 - The activity log - for a team that holds standups, and for a game whose director wants a daily trail
 - The changelog - for every project that ships versions
 - The healing log - for every project whose healing is automatic
@@ -93,10 +93,10 @@ A caught mistake strengthens the harness: a rule gets sharper, or a check is add
 
 ### Filing
 
-A contributor also files a change that holds beyond the project with coentrify ([File A Change With Coentrify](standards/behavior/file-a-change-with-coentrify.md)). `filing` says who files it.
+A contributor also files a change that holds beyond the project with coentrify ([File A Change With Coentrify](standards/behavior/file-a-change-with-coentrify.md)). `filing` says who files the change.
 
 - Review - recommended: the director looks at the issue before it is filed, since the source is public
-- Automatic - the subagent files it on its own
+- Automatic - the subagent files the change on its own
 
 ## Updates
 

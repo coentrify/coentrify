@@ -11,7 +11,7 @@ Tests stay as close to real usage as possible, down to the timing of a click.
 - When a component's frame loop reads an input that a click sets, never reset or derive state from the input not being set yet inside the loop. Take the input's arrival as the start instead.
 - The regression case uses the real mouse. If the target moves, read its bounding box right before the click.
 - Assert the user-visible outcome, a canvas pixel at the center or a visible element, never the internal timestamp.
-- Reels and helpers that dispatch events are fine for everything else. The helper that deviates says why.
+- Reels and helpers that dispatch events are fine for everything else. A helper that deviates says why.
 - A dispatched event never gives the frame the head start a real click does, so the bug never shows.
 
 ## Examples

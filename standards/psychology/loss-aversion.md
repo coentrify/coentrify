@@ -16,7 +16,7 @@ A player who expects to lose something while away dreads coming back, and may no
 
 ## Limits
 
-- The finding says losses weigh more. Keeping them away from the player is a value choice it informs, since the same finding is used to build streaks that pull players back.
+- The finding says losses weigh more. Keeping losses away from the player is a value choice the finding informs, since the same finding is used to build streaks that pull players back.
 - For small stakes the effect may be weak.
 
 ## The Laws On It

@@ -15,7 +15,7 @@ Desire can be built as something of its own, apart from the pleasure a reward gi
 
 ## Limits
 
-- It says nothing about order. A reward that was never wanted can still be liked.
+- The finding says nothing about order. A reward that was never wanted can still be liked.
 - Wanting driven by cues can outgrow liking, which is the core of addiction. A law that builds desire holds it to what the player still enjoys.
 
 ## The Laws On It

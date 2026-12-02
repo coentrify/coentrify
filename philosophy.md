@@ -15,7 +15,7 @@ The four principles the system rests on.
 
 Specs & Checks is a claim paired with its proof. What is wanted gets documented and specified first. What is built gets shown, and checked against what was written. Done means demonstrated.
 
-The writing lives with the work. The docs sit beside the code, and the standards sit beside the project. A wiki shows all of it as one readable whole.
+The writing lives with the work. The docs sit beside the code, and the standards sit beside the project. A wiki shows all of the writing as one readable whole.
 
 - Write before building
 - Every case verified
@@ -28,7 +28,7 @@ Layering is structure in small, dedicated pieces. Layering starts from single re
 
 Every layer rests on the layer below, and is made solid before the next layer goes on top. The same shape repeats at every scale, from a whole project down to a single page.
 
-Two layers can be held against each other. A gap between the two shows what is missing.
+Two layers can be held against each other. A gap between the two layers shows what is missing.
 
 - One purpose per file
 - One step per change
@@ -42,7 +42,7 @@ Harmony is tension held in balance. Two forces pull in opposite directions, and 
 
 The tension lives between standards and inside them: brevity pulls at completeness, and strictness pulls at pragmatism. Creative humans pull toward change, and rigid systems pull toward what was written. Agents do the work in between, held by both.
 
-Keep both sides of a tension. Fine-tune the balance between them, and weigh how far the tuning goes. Dropping one side breaks the bridge, and averaging the two produces mush.
+Keep both sides of a tension. Fine-tune the balance between the two sides, and weigh how far the tuning goes. Dropping one side breaks the bridge, and averaging the two produces mush.
 
 - Conflicts surfaced and settled
 - Deliberate trade-offs

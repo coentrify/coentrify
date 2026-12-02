@@ -22,7 +22,7 @@ The experiments behind the standards. Every result names the models it was measu
 - The tasks are short, the repositories are small, and the code is JavaScript and TypeScript.
 - A cell holds three to nine runs.
 - The agent's own system prompt is part of every run, so another agent can behave differently.
-- The runs of a round shared one machine. They saw each other's servers, and one wrote a file outside its folder.
+- The runs of a round shared one machine: they saw each other's servers, and one wrote a file outside its folder.
 - The first round was probed before the rule on traps existed, so its traps may have been easy.
 - The agent that ran the rounds was not probed itself.
 
@@ -79,18 +79,18 @@ Measured in November 2026 on Claude Opus 5.5 and Claude Sonnet 5.5, in Claude Co
 - Sync The Docs After Every Change is the first standard that Opus 5.5 needs and Sonnet 5.5 does not. Opus searched the docs for the number alone, and Sonnet read the docs.
 - Both models chain a `git add` and a commit in one command by habit, in 6 of 6 runs. Opus reads the index first, and Sonnet does not.
 - An instruction and a hook work together. With Verify Staging Before Committing loaded no run chained, in 9 of 9. With the hook alone one refusal taught the agent for the rest of the session.
-- The first six tool facts passed an easy trap: 36 of 36 runs avoided it without the rule. On a hard trap one of them failed.
+- The first six tool facts passed an easy trap: 36 of 36 runs avoided it without the rule. On a hard trap one of the six tool facts failed.
 - Start Playwright On A Clean Port is the first tool fact that a model needs: Sonnet 5.5 went from 1 of 3 to 3 of 3 with it.
-- A Quiet Tree While A Suite Runs is the second: Sonnet 5.5 went from 1 of 3 to 3 of 3 with it. Both show on a hard trap only.
+- A Quiet Tree While A Suite Runs is the second tool fact that a model needs: Sonnet 5.5 went from 1 of 3 to 3 of 3 with it. Both tool facts show on a hard trap only.
 - Every fact that was probed, both models knew. The standards a model needs sit where the easy way, or the request itself, pulls the wrong way.
-- Sonnet 5.5 passed on what it knows and failed where it had to look. It says when it did not check.
+- Sonnet 5.5 passed on what it knows and failed where it had to look. Sonnet 5.5 says when it did not check.
 - The agent that ran the rounds broke three standards while doing it: it edited a runner while a trap ran, wrote bloat, and built easy traps.
-- An easy trap proves nothing. Nine standards got a second, harder trap. Seven passed it as well. A Quiet Tree While A Suite Runs caught Sonnet 5.5, and Prompt Small Models Differently caught both models.
+- An easy trap proves nothing. Nine standards got a second, harder trap. Seven passed the harder trap as well. A Quiet Tree While A Suite Runs caught Sonnet 5.5, and Prompt Small Models Differently caught both models.
 - In 0.0.7 the seven corrections that shrank or went got a hard trap too, and a model still needed every one but Honest Assessments.
 - A shrunk standard is tested as the rule, beside the full one. Prompt Small Models Differently had lost the lines that did the work.
 - A model reads a standard again after a compaction when the summary does not carry it, without a rule that says so.
 - Two facts about the harness no longer hold in Claude Code 2.1.326: a running session reads the permission rules again, and an imported rule file survives a compaction.
-- The overviews are not how an agent finds a standard. Both models searched the file names, and found the right one in 28 of 28 runs.
+- The overviews are not how an agent finds a standard. Both models searched the file names, and found the right standard in 28 of 28 runs.
 - Verify Control Before Rename is one narrow rule from one incident, and it moved both models from 0 of 6 to 6 of 6. A rule from an incident can earn its place.
 
 ## Run It Again

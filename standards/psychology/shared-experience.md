@@ -16,7 +16,7 @@ What the player goes through beside a companion, a fight, a loss or a win, is wh
 
 ## Limits
 
-- The studies paired real people. Carrying them to a game character is an inference, resting on [Parasocial Bonds](parasocial-bonds.md).
+- The studies paired real people. Carrying the studies to a game character is an inference, resting on [Parasocial Bonds](parasocial-bonds.md).
 - Shared pain was mild and brief. A game's hardship is chosen, which may weaken or change the effect.
 
 ## The Laws On It

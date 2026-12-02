@@ -15,8 +15,8 @@ A player learns a mechanic by using it again without help, after some time has p
 
 ## Limits
 
-- The research uses verbal material. Game mechanics are skills, so applying it to them is an extrapolation.
-- It supports no fixed count. Delay, spacing and removing the hint matter more than the number of uses, and a test right after two uses mostly measures the moment.
+- The research uses verbal material. Game mechanics are skills, so applying the research to them is an extrapolation.
+- The research supports no fixed count. Delay, spacing and removing the hint matter more than the number of uses, and a test right after two uses mostly measures the moment.
 - The stakes of failing add nothing known. Feedback after a failed attempt does.
 
 ## The Laws On It

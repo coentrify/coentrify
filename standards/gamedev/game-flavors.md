@@ -41,9 +41,9 @@ The layers run from the top down, and a layer is picked within what the layers a
 ## A Flavor
 
 - A flavor is a heading on its layer's page: what it decides and how, then an `Example:` line.
-- A layer's flavors are its main ones, never all there are. A game's own is an `own` pick, and the catalog grows with every sweep.
-- A `Conflicts:` line names the flavors it never goes with, and a `Needs:` line the flavors it needs. Each is left out when it is empty.
-- A flavor with real implications names them on a `Weighs:` line: what it gives, and what it costs. A pick weighs both.
+- A layer's flavors are its main ones, never all there are. A game's own flavor is an `own` pick, and the catalog grows with every sweep.
+- A `Conflicts:` line names the flavors it never goes with, and a `Needs:` line the flavors it needs. Each line is left out when it is empty.
+- A flavor with real implications names them on a `Weighs:` line: what it gives, and what it costs. A pick weighs what a flavor gives and what it costs.
 - A cost is no verdict. Many loved games pick a flavor for its gain, and live with its cost or soften it.
 - No flavor is better than another. A device proven to work is a pattern ([Game Design Patterns](game-design-patterns.md)), and a rule that holds for every game is a law ([Game Design Laws](game-design-laws.md)).
 - Coentrify holds no default taste. A game's character comes from its picks ([Creative Agency](../autonomy/creative-agency.md)).
@@ -51,12 +51,12 @@ The layers run from the top down, and a layer is picked within what the layers a
 ## How To Apply
 
 - A game's picks stand in `docs/flavors.md`, a `##` heading per layer in the order of the layers, with the layer's picks as a short list under it: `- Parody Names` under `## Naming`, or `- own - ` and the game's own strategy.
-- The game's own strategy can stand at a layer the catalog lacks, and the check names that layer as one to file.
+- A game's own strategy can stand at a layer the catalog lacks, and the check names that layer as one to file.
 - A layer that does not fit the game, such as The Secret in a game without a mystery, is left out of its doc and never rolled.
 - A layer whose flavors do not conflict can hold several picks, each naming what it covers after a dash: `- Respawn - the player` under `## Death`. A note on a pick, such as a weighed cost, stays a deeper item under the pick.
 - A flavor is named by its name, never copied, the way a laws doc adopts a law.
 - A flavor named in the doc links its section on its layer's page, `- [Parody Names](game-flavors-naming.md#parody-names)`, in a pick and in an item that rules one out or favors one, so the director opens what it means. The check reads an item with or without its link, and fails a link to anything but the flavor's own section.
-- The doc can rule a flavor out, `- never Parody Names - ` and the reason under the layer's heading, often from the audience profile ([Audience Profile Template](audience-profile-template.md)). A roll skips it.
+- The doc can rule a flavor out, `- never Parody Names - ` and the reason under the layer's heading, often from the audience profile ([Audience Profile Template](audience-profile-template.md)). A roll skips a ruled-out flavor.
 - The doc can favor a flavor, `- favor Serious Names - ` and the reason. A roll names the favored flavors that fit, and the agent considers them strongly before it takes the draw.
 - A layer is picked by the director, or rolled. A roll is drawn by code, since a model's random pick drifts to the most likely one: `node node_modules/coentrify/src/tools/scripts/roll-flavors.mjs roll <layer>`.
 - A roll draws among the flavors that fit the picks so far. `roll-flavors.mjs check` holds the picks to their conflicts and needs, after every change to the doc.
@@ -67,12 +67,12 @@ The layers run from the top down, and a layer is picked within what the layers a
 
 - `coentrify extract flavors` sweeps the project: its request log and its decided docs ([Request Log](../records/request-log.md)).
 - `coentrify extract flavors <game>` sweeps a public game, from what is public about it, as a reference ([References Stay References](game-design-laws-own-style.md#references-stay-references)).
-- It names each strategy used, per layer, with the reasoning behind it.
+- A sweep names each strategy used, per layer, with the reasoning behind it.
 - Each strategy is matched against the catalog and the patterns first ([Game Design Patterns](game-design-patterns.md)).
 - A match is the flavor or pattern it already is. In a project, a flavor is recorded in `docs/flavors.md` by its name.
-- A near match is recorded as that flavor, with how the game differs after the dash.
+- A near match is recorded as the flavor it nearly matches, with how the game differs after the dash.
 - A strategy that no flavor or pattern holds is recorded as the game's own.
-- Only a real gap is filed with coentrify: a strategy that holds for other games, which no flavor or pattern holds. It is filed as a flavor, a pattern, or a new layer with its first flavors, in the abstract and with made-up examples, so nothing of the game's content shows ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)). Running the command is the director's go to file.
+- Only a real gap is filed with coentrify: a strategy that holds for other games, which no flavor or pattern holds. A real gap is filed as a flavor, a pattern, or a new layer with its first flavors, in the abstract and with made-up examples, so nothing of the game's content shows ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)). Running the command is the director's go to file.
 - The report names what the sweep confirmed beside what it found new.
 
 ## Related

@@ -1,6 +1,6 @@
 # Game Design Laws: Own Style
 
-Laws about what makes the game its own: its assets and its inventions. The index and the way a game uses them are in [Game Design Laws](game-design-laws.md).
+Laws about what makes the game its own: its assets and its inventions. The index and the way a game uses the laws are in [Game Design Laws](game-design-laws.md).
 
 ## No Asset Flips
 
@@ -39,7 +39,7 @@ Relevant for: references and parody.
 A reference stays a reference: a parody, a spin or a nod, never a copy that infringes or invites legal trouble.
 
 - A famous real person gets a parody name only.
-- A character from a film or a series keeps a name that is generic, such as John Johnson. A distinctive one, such as Harvey Specter, gets a spin, and so does a name in the gray area between.
+- A character from a film or a series keeps a name that is generic, such as John Johnson. A distinctive name, such as Harvey Specter, gets a spin, and so does a name in the gray area between.
 - Likeness means the character, never the actor: the character is recreated in the game's own style, and resembles the original through traits such as a beard or an outfit, never the actor's face.
 - References are extra, never what the game stands on: most of it stays funny for a player who misses the reference. Heavy parody is the exception, since it needs the reference.
 
@@ -47,7 +47,7 @@ Rests on: [Benign Violations](../psychology/benign-violations.md).
 
 ## In Harmony
 
-The senses form one whole: music, picture, story and feel carry the same message together, and the game is never one of them alone. They may be slightly misaligned, one cue stronger than another, as long as the pattern correlates, and a clash between them is a deliberate contrast. A moment may be all chill, or any other vibe, and the game as a whole balances chill and excitement. The senses are never overloaded or underloaded, unless the level is built for it.
+The senses form one whole: music, picture, story and feel carry the same message together, and the game is never one of them alone. The senses may be slightly misaligned, one cue stronger than another, as long as the pattern correlates, and a clash between them is a deliberate contrast. A moment may be all chill, or any other vibe, and the game as a whole balances chill and excitement. The senses are never overloaded or underloaded, unless the level is built for it.
 
 Rests on: [Processing Fluency](../psychology/processing-fluency.md), [Optimal Arousal](../psychology/optimal-arousal.md).
 

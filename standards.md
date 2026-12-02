@@ -18,7 +18,7 @@ Standards come in modules. A module holds the standards on one subject, such as 
 
 A module joins once a project has proven its standards: a framework, an engine, a kind of product.
 
-A standard for one kind of project says so in its title. Where a title cannot, a `Relevant for:` line under the rule names it, and the overview line repeats it.
+A standard for one kind of project says so in its title. Where a title cannot, a `Relevant for:` line under the rule names the kind of project, and the overview line repeats it.
 
 ## Skills
 

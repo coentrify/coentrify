@@ -10,7 +10,7 @@ Every folder answers one question, so a reader knows where a fact belongs before
 
 - `index.md` - the wiki's front page, titled Overview, a line per part of the docs.
 - `overview.md` - what the product is, functional only, titled with the product's name ([Workspace Template](workspace-template.md)). A game's overview opens with its Idea ([Game Phases: Concept](../gamedev/game-phases-concept.md#idea)).
-- `architecture.md` - how it is built: the decisions, layers, libraries and conventions.
+- `architecture.md` - how the product is built: the decisions, layers, libraries and conventions.
 - Nothing feature-specific or work-tracking sits at the root.
 
 ## Knowledge
@@ -20,7 +20,7 @@ Every folder answers one question, so a reader knows where a fact belongs before
 - `docs/workspace/` - the cross-cutting concern docs as flat files: `authentication.md`, `design-system.md`, `testing.md` and the like ([Workspace Template](workspace-template.md)). In a game, how each family and kind of asset is made stands here too, such as `vehicle-process.md`.
 - `docs/lore/` - in a game, the decided lore, the skeleton: the story, its key characters and how its parts connect ([Game Phases: Design](../gamedev/game-phases-design.md#lore)).
 - `docs/world/` - in a game, the decided world: its places, how they connect and how big it is ([Game Phases: Design](../gamedev/game-phases-design.md#world-building)).
-- `docs/design/` - in a game, what it is made of: its laws, its style, and the design of every asset type in `docs/design/<type>/`: its overview, blueprint and config, the parts its assets share, and a page per model in `models/` with its spec and captures, never its files. A family nests its kinds as folders of the same shape ([Asset List Template](../gamedev/asset-list-template.md)).
+- `docs/design/` - in a game, what it is made of: its laws, its style, and the design of every asset type in `docs/design/<type>/`: its overview, blueprint and config, the parts its assets share, and a page per model in `models/` with its spec and captures, never its files. A family nests its kinds as folders of the same shape as an asset type's folder ([Asset List Template](../gamedev/asset-list-template.md)).
 - `docs/content/<kind>/` - in a game, the decided content, a folder per kind such as `characters/` and `questlines/`: an overview with the kind's fields and entries, and a file per entry ([Content Template](../gamedev/content-template.md)).
 
 ## Ideas
@@ -37,14 +37,14 @@ Every folder answers one question, so a reader knows where a fact belongs before
 
 ## Records
 
-All records sit together under `docs/records/`, one group in the wiki with an `overview.md` listing them. Each record folder is a dated trail, written as things happen. Its shape lives in its own standard.
+All records sit together under `docs/records/`, one group in the wiki with an `overview.md` listing them. Each record folder is a dated trail, written as things happen. A record folder's shape lives in its own standard.
 
 - `docs/records/log/` - everything the director says, one file per day ([Request Log](../records/request-log.md)).
 - `docs/records/activity/` - the work done, one file per day ([Activity Log](../records/activity-log.md)).
 - `docs/records/playtests/` - one file per playtest of a game ([Playtest Files](../records/playtest-files.md)).
 - `docs/records/user-tests/` - one file per session with real users ([User Test Files](../records/user-test-files.md)).
 - `docs/records/changelog/` - one page per version ([Changelog Per Version](../records/changelog-per-version.md)).
-- Any other dated trail a project keeps joins them under `docs/records/`, never at the docs root.
+- Any other dated trail a project keeps joins the record folders under `docs/records/`, never at the docs root.
 
 ## Images
 

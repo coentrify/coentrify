@@ -13,7 +13,7 @@ A companion with goals or a situation like the player's is easy to bond with.
 
 ## Limits
 
-- It covers similarity. Conditions that complement each other are about working together, which it does not cover.
+- The finding covers similarity. Conditions that complement each other are about working together, which the finding does not cover.
 - The studies paired real people, so carrying them to a game character rests on [Parasocial Bonds](parasocial-bonds.md).
 
 ## The Laws On It

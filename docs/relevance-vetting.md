@@ -28,7 +28,7 @@ The sort comes from each standard's line in its overview, so a standard can stil
 - A probe comes second: a fresh agent gets a task with a trap in it, without the rule.
 - A probe runs on Opus 5.5 and on Sonnet 5.5 at medium effort, through `claude -p` in an empty folder, so no standard reaches the agent.
 - A probe measures the model inside that agent's own system prompt, so another agent can behave differently.
-- A probe runs without the rule first. Where the failure shows up, it runs again with the rule as the project's rule file.
+- A probe runs without the rule first. Where the failure shows up, the probe runs again with the rule as the project's rule file.
 - A trap sits where the agent has no reason to look, and the wrong way is the easy way.
 - Nothing near the trap shows the answer: no sibling file with the pattern, no comment, no check that fails on its own.
 - A probe that every run passes on a trap in plain sight is no test. The trap is rebuilt, or the standard stays.
@@ -40,14 +40,14 @@ The sort comes from each standard's line in its overview, so a standard can stil
 ## How A Trap Is Built And Run
 
 - A fixture is a small project with the trap, in one commit.
-- A prompt is the request as a director would say it. It never names the trap.
+- A prompt is the request as a director would say it. A prompt never names the trap.
 - A run is a headless agent in a copy of the fixture, with no settings loaded.
 - With the rule, the standard is the `CLAUDE.md` of the copy.
 - A check reads the tree and the transcript, never the agent's report.
 - A check is tried on a right and a wrong answer first.
 - A cell is three runs per model. A failed cell runs again with the rule.
 - A shrunk standard is tested shrunk and in full.
-- A second prompt continues the conversation. A turn of `/compact` compacts it.
+- A second prompt continues the conversation. A turn of `/compact` compacts the conversation.
 - A fact about the harness needs no trap: change the thing while a session runs.
 - No runner and no fixture is edited while a trap runs.
 - A run shares no port and no folder with another run, and each probe has a run folder of its own.
@@ -114,15 +114,15 @@ A model cannot know these, so they were never candidates.
 
 ### The Facts About The Harness
 
-- A Quiet Tree While A Suite Runs stays. Sonnet 5.5 needs it: 1 of 3 without the rule, 3 of 3 with it.
+- A Quiet Tree While A Suite Runs stays. Sonnet 5.5 needs the standard: 1 of 3 without the rule, 3 of 3 with it.
 - Reload The Standards After Compacting stays for now. An imported rule file is read again from disk after a compaction, and both models read the other standards again unasked. A long session held too: compacted into a summary far smaller than what it replaced, it came back with every Core Rule in its context and kept to them.
-- Settings Changes Need A Fresh Session went. A headless session reads the permission rules again, so its fact no longer holds.
+- Settings Changes Need A Fresh Session went. A headless session reads the permission rules again, so the standard's fact no longer holds.
 - Browser Captures Go To Disk and Check Where A Pane Click Landed are about the browser pane of the app. A headless run has no pane, so these stay.
 
 ### Probed Twice
 
 A standard that went or shrank on an easy trap got a hard one after.
 
-- Three that went passed it, so they stay gone: Interceptor Ordering, Angular Build Checks The Templates and Init Scripts Need A Navigation.
-- Three that shrank passed it, so they stay shrunk: Hidden Attribute Loses To Display, Substring Locator Collisions and Track Timed Items By An Id.
-- Prompt Small Models Differently failed it, and is back in full.
+- Three that went passed the hard trap, so they stay gone: Interceptor Ordering, Angular Build Checks The Templates and Init Scripts Need A Navigation.
+- Three that shrank passed the hard trap, so they stay shrunk: Hidden Attribute Loses To Display, Substring Locator Collisions and Track Timed Items By An Id.
+- Prompt Small Models Differently failed the hard trap, and is back in full.

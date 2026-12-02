@@ -1,6 +1,6 @@
 # Game Flavors: Time
 
-How time runs in the game, and who controls it. These are the six main ones, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
+How time runs in the game, and who controls it. These are the six main flavors, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
 
 ## How Time Mixes
 

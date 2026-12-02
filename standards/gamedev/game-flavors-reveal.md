@@ -52,7 +52,7 @@ Conflicts: Shifting World, Late Twist, Known From The Start, Slow Burn, New Eyes
 
 ## Nested Secrets
 
-A secret the player learns early, often while the characters stay unaware, hides a deeper one that turns the story late. The Secret holds the deeper one, since it turns the story.
+A secret the player learns early, often while the characters stay unaware, hides a deeper one that turns the story late. The Secret holds the deeper secret, since it turns the story.
 
 Example: the player learns in the first hour that the orphanage's founder is not who she claims, and only at the end who she was.
 

@@ -4,7 +4,7 @@ Test reporting should show whether the suite is green right now, nothing more. S
 
 ## Why
 
-What matters is a fast, reliable signal: did it pass, did it fail, and where.
+What matters is a fast, reliable signal: did the suite pass, did it fail, and where.
 
 ## How To Apply
 

@@ -8,10 +8,10 @@ Naming by concept keeps the code stable while the copy is free to move.
 
 ## How To Apply
 
-- Name the identifier for what it represents in generic English: `ordersTab`, `SETTINGS_TAB`, `notesLabel`.
-- Keep the literal copy as the string value it points at: `tab(page, '<label in the UI language>')`.
+- Name an identifier for what it represents in generic English: `ordersTab`, `SETTINGS_TAB`, `notesLabel`.
+- Keep the literal copy as the string value the identifier points at: `tab(page, '<label in the UI language>')`.
 - Applies everywhere a name is chosen: consts, locals, params, helpers, and test fixtures.
-- Catch it with a lint rule or a sweep ([Pre-Empt Recurring Code-Review Nits](pre-empt-recurring-code-review-nits.md)).
+- Catch a violation with a lint rule or a sweep ([Pre-Empt Recurring Code-Review Nits](pre-empt-recurring-code-review-nits.md)).
 
 ## Related
 

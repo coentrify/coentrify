@@ -8,17 +8,17 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A run that needs a picture, such as a capture, starts the engine in the background with its window off the screen, and hands the front straight back to the app that held it.
 - A run that needs a picture draws every frame while its window is off the screen, once the scene has stepped, so a recording moves every step. A system draws no window nobody can see, and a draw forced before the step shows the step before.
 - Every run is muted.
-- A run in a checkout without the engine's import, a fresh worktree say, imports the project first, headless, and says so. It imports only when the import is missing: an import before every run costs each run seconds, and writes into the main tree's import while the director's editor holds it.
+- A run in a checkout without the engine's import, a fresh worktree say, imports the project first, headless, and says so. A run imports only when the import is missing: an import before every run costs each run seconds, and writes into the main tree's import while the director's editor holds it.
 - A capture run takes the capture lock first, in the repository's shared git folder, and waits while another holds it, so two captures never share the graphics card with the director's window at once. A lock whose process is gone holds nothing.
-- A run reads the engine's output as it comes, and ends the engine at its first load error, headless or not. An engine prints such an error and runs on, and the code that would move its window away can stand in the script that failed to load.
+- A run reads the engine's output as it comes, and ends the engine at its first load error, headless or not. An engine prints a load error and runs on, and the code that would move its window away can stand in the script that failed to load.
 - Every run ends at a time limit, well past the longest real run, with exit code 1.
 - A run of an engine flag that quits by itself, an import say, ends only at the limit, since its report can name scripts it never runs.
 
 ## The Hook
 
-- A hook runs before every shell command an agent runs, where the agent's app supports such a hook, and refuses one that runs the engine outside the quiet runner. Its message names the runner.
-- It reads the command word of each command, after the variables and wrappers before it, a shell's `-c` script and a command substitution included.
-- It refuses the engine's binary, and an `open` of its app.
+- A hook runs before every shell command an agent runs, where the agent's app supports such a hook, and refuses one that runs the engine outside the quiet runner. The hook's message names the runner.
+- The hook reads the command word of each command, after the variables and wrappers before it, a shell's `-c` script and a command substitution included.
+- The hook refuses the engine's binary, and an `open` of its app.
 - A word that only names the engine, in a path or a message, passes.
 - The runner starts the engine from its own process, which no hook sees, so it needs no exception.
 

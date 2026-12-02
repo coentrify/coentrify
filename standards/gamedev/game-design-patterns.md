@@ -10,35 +10,35 @@ A named pattern is reused on purpose and recognized when it comes up, so it neve
 
 A No-Gear level takes the player's gear away for a while: the tools, the money, the places, the network. The player plays the core loop again from nothing, in a limited place.
 
-- It is an intermezzo, a disruption in the middle of the game, never the end game.
-- The loop the player knows carries it, so nothing new has to be taught: the player proves the skill without the gear.
+- A No-Gear level is an intermezzo, a disruption in the middle of the game, never the end game.
+- The loop the player knows carries a No-Gear level, so nothing new has to be taught: the player proves the skill without the gear.
 - The loss answers something the player did, such as getting caught, never a twist out of nothing ([Fair Surprise](game-design-laws-world.md#fair-surprise)).
-- It ends with the gear coming back, which makes what was built feel earned a second time ([Earned Progress](game-design-laws-progress.md#earned-progress)).
-- At a game's start, its sibling is the opening Taste Of Power ([Game Flavors: Opening](game-flavors-opening.md#taste-of-power)).
+- A No-Gear level ends with the gear coming back, which makes what was built feel earned a second time ([Earned Progress](game-design-laws-progress.md#earned-progress)).
+- At a game's start, the sibling of a No-Gear level is the opening Taste Of Power ([Game Flavors: Opening](game-flavors-opening.md#taste-of-power)).
 
 Rests on: [Effort And The IKEA Effect](../psychology/effort-and-the-ikea-effect.md).
 
 ## The Fall
 
-Well into the game, the player loses what they built, and builds it again by playing. It is the No-Gear level's harder sibling: the gear does not come back, and the rebuild is the point.
+Well into the game, the player loses what they built, and builds it again by playing. The Fall is the No-Gear level's harder sibling: the gear does not come back, and the rebuild is the point.
 
-- The loss answers something the player did, or a turn the story set up ([Fair Surprise](game-design-laws-world.md#fair-surprise)). It comes in the middle, never at the very start or the end. At the start, it is the opening Taste Of Power ([Game Flavors: Opening](game-flavors-opening.md#taste-of-power)).
+- The loss answers something the player did, or a turn the story set up ([Fair Surprise](game-design-laws-world.md#fair-surprise)). The Fall comes in the middle, never at the very start or the end: at the start, it is the opening Taste Of Power ([Game Flavors: Opening](game-flavors-opening.md#taste-of-power)).
 - The rebuild is quicker and cheaper than the first climb: what the player knows carries over, and shortcuts open, so it never feels like a do-over punishment.
 - Something small survives, a keepsake or one ally, and what the game needs comes back ([No Softlock](game-design-laws-progress.md#no-softlock)).
 - The second climb runs in a slightly changed situation, recognizably the same, and can turn out better than the first.
-- Chosen, it is prestige or new game plus: the player gives up what they built for a lasting edge ([Start And End](game-design-laws-progress.md#start-and-end)).
-- It is the central crisis of Rags To Riches ([Game Flavors: Basic Plot](game-flavors-plot.md)), and it often takes an empire or allies ([Game Flavors: Power](game-flavors-power.md)).
+- Chosen, a fall is prestige or new game plus: the player gives up what they built for a lasting edge ([Start And End](game-design-laws-progress.md#start-and-end)).
+- The Fall is the central crisis of Rags To Riches ([Game Flavors: Basic Plot](game-flavors-plot.md)), and it often takes an empire or allies ([Game Flavors: Power](game-flavors-power.md)).
 
 Rests on: [Effort And The IKEA Effect](../psychology/effort-and-the-ikea-effect.md), [Loss Aversion](../psychology/loss-aversion.md), [Memory Reconsolidation](../psychology/memory-reconsolidation.md).
 
 ## Kishōtenketsu Level
 
-A level built in four beats around one idea, after the old four-part form: introduce it, develop it, twist it, conclude it. It is [Adopt, Repeat, Confirm](game-design-laws-guidance.md#adopt-repeat-confirm-arc) inside one level.
+A level built in four beats around one idea, after the old four-part form: introduce it, develop it, twist it, conclude it. A Kishōtenketsu level is [Adopt, Repeat, Confirm](game-design-laws-guidance.md#adopt-repeat-confirm-arc) inside one level.
 
 - Ki introduces the idea in a safe spot, where nothing can go wrong.
-- Shō develops it, a little harder.
-- Ten twists it, used in a way the player did not see coming, and still answering the idea ([Fair Surprise](game-design-laws-world.md#fair-surprise)).
-- Ketsu concludes it with a last flourish, and the idea is retired. The next level brings a new one.
+- Shō develops the idea, a little harder.
+- Ten twists the idea, used in a way the player did not see coming, and still answering the idea ([Fair Surprise](game-design-laws-world.md#fair-surprise)).
+- Ketsu concludes the idea with a last flourish, and the idea is retired. The next level brings a new idea.
 - One new idea per level, so each one lands. The story's own four-part form is in [Game Flavors: Story Structure](game-flavors-story-structure.md).
 
 Rests on: [Cognitive Load](../psychology/cognitive-load.md), [Memory Reconsolidation](../psychology/memory-reconsolidation.md), [Retrieval Practice](../psychology/retrieval-practice.md).
@@ -48,8 +48,8 @@ Rests on: [Cognitive Load](../psychology/cognitive-load.md), [Memory Reconsolida
 Every action gets generous feedback across the senses at once: a squash and stretch, a sound, a burst of particles, a nudge of the screen, so it feels alive and good to do ([Every Sense Carries It](game-design-laws-ui.md#every-sense-carries-it)).
 
 - Every input answers at once, and the feedback plays around the action, never in front of it, so the action stays instant ([Alive World, Static Actions](game-design-laws-ui.md#alive-world-static-actions)).
-- Its strength follows what matters: a small action gets a small answer, a big one a big answer.
-- It follows the tone and stays in harmony with the rest, so it never turns a serious or a calm game into a circus ([In Harmony](game-design-laws-own-style.md#in-harmony), [Game Flavors: Tone](game-flavors-tone.md)).
+- The feedback's strength follows what matters: a small action gets a small answer, a big one a big answer.
+- The feedback follows the tone and stays in harmony with the rest, so it never turns a serious or a calm game into a circus ([In Harmony](game-design-laws-own-style.md#in-harmony), [Game Flavors: Tone](game-flavors-tone.md)).
 - A setting tones down shake and flashes for the players who need it.
 
 Rests on: [Rewards And Feedback](../psychology/rewards-and-feedback.md), [Response Time Limits](../psychology/response-time-limits.md).
@@ -60,7 +60,7 @@ Small, invisible windows of forgiveness, so the game does what the player meant 
 
 - Coyote time: for a moment after running off a ledge, a jump still counts.
 - An input buffer: a press a moment too early is remembered, and acted on as soon as it can be.
-- Its relatives: a jump that clips a corner is nudged over it, and the player's hitbox is generous while an enemy's stays exact.
+- The windows' relatives: a jump that clips a corner is nudged over it, and the player's hitbox is generous while an enemy's stays exact.
 - The windows stay invisible, sized by playtest, and identical for every player in a competitive game.
 - The player can still fail. Forgiveness that never lets a move miss plays the game for the player, and a game beaten with the controller down is a film ([Full Control](game-design-laws-experience.md#full-control)).
 
@@ -68,11 +68,11 @@ Rests on: [Controllability](../psychology/controllability.md), [Fitts's Law](../
 
 ## Pity Timer
 
-Bad luck protection for a random reward: each miss raises the chance of the next, so a cruel streak cannot happen. It makes chance livable over a long game ([Game Flavors: Kind Of Play](game-flavors-kind-of-play.md#chance)).
+Bad luck protection for a random reward: each miss raises the chance of the next, so a cruel streak cannot happen. A pity timer makes chance livable over a long game ([Game Flavors: Kind Of Play](game-flavors-kind-of-play.md#chance)).
 
 - The chance grows with every miss and resets on a hit, or the reward comes by a set number of tries at the latest.
-- Shown, it turns the gamble into a countdown ([Know What Is Coming](game-design-laws-progress.md#know-what-is-coming)). Hidden, it keeps the hope of luck.
-- It softens chance and never feeds a slot machine: never with real money, and compulsion is always weighed. A pity timer in a paid gacha is exactly what the Values laws rule out ([No Real Money In Play](game-design-laws-values.md#no-real-money-in-play), [Compulsion Is Considered](game-design-laws-values.md#compulsion-is-considered)).
+- Shown, a pity timer turns the gamble into a countdown ([Know What Is Coming](game-design-laws-progress.md#know-what-is-coming)). Hidden, a pity timer keeps the hope of luck.
+- A pity timer softens chance and never feeds a slot machine: never with real money, and compulsion is always weighed. A pity timer in a paid gacha is exactly what the Values laws rule out ([No Real Money In Play](game-design-laws-values.md#no-real-money-in-play), [Compulsion Is Considered](game-design-laws-values.md#compulsion-is-considered)).
 
 Rests on: [Variable Reward Schedules](../psychology/variable-reward-schedules.md), [Loss Aversion](../psychology/loss-aversion.md).
 
@@ -82,7 +82,7 @@ What the game shows with weight early pays off later, and what pays off later wa
 
 - An object, a character, a skill or a place shown with emphasis comes back with meaning. In a game the gun can be a mechanic: a skill learned in the first hour is the key to the last fight.
 - Weight makes the promise: only what the game lingers on owes a payoff, and a gun that never fires is a broken promise.
-- At its best it hides in plain sight. It reads as an odd detail, a small break in the harmony, until the payoff ties it back in ([In Harmony](game-design-laws-own-style.md#in-harmony)).
+- At its best a gun hides in plain sight: it reads as an odd detail, a small break in the harmony, until the payoff ties it back in ([In Harmony](game-design-laws-own-style.md#in-harmony)).
 - A plant that is too plain gives the twist away. Clues are guns too ([Game Flavors: Reveal](game-flavors-reveal.md)).
 - A hidden name is the gun at the scale of a word: the name is the plant, and the reveal pays it off ([Game Flavors: Naming](game-flavors-naming.md#telling-names)).
 
@@ -92,10 +92,10 @@ Rests on: [Curiosity As An Information Gap](../psychology/curiosity-as-an-inform
 
 Small rewards along the intended path lead the player on without a marker: a trail of coins, a glint, a pickup around the corner.
 
-- A crumb invites and never commands. It is a small reward the world would plausibly hold, never a sign that does the player's thinking ([No Yellow Paint](game-design-laws-guidance.md#no-yellow-paint)).
+- A crumb invites and never commands. A crumb is a small reward the world would plausibly hold, never a sign that does the player's thinking ([No Yellow Paint](game-design-laws-guidance.md#no-yellow-paint)).
 - Crumbs gather where the path matters, and thin out where the player should roam freely.
 - A trail can lead off the path to a secret ([Exploration Is Rewarded](game-design-laws-experience.md#exploration-is-rewarded)).
-- Crumbs supplement the landmarks and never replace them ([Wayfinding](wayfinding.md)). Too many turn the world into a theme-park ride.
+- Crumbs supplement the landmarks and never replace them ([Wayfinding](wayfinding.md)). Too many crumbs turn the world into a theme-park ride.
 
 Rests on: [The Goal Gradient](../psychology/the-goal-gradient.md), [Rewards And Feedback](../psychology/rewards-and-feedback.md).
 
@@ -115,8 +115,8 @@ Rests on: [Avatar Identification](../psychology/avatar-identification.md), [Effo
 Ma (間), from Japanese art, is a designed pause: an interval between moments of intensity that gives them their shape. The player does little, and the moment still holds what came before and what is coming. Ma is an aesthetic concept more than a finding or a law, so a game uses it as a choice of style.
 
 - The pause is placed on purpose and charged, never a moment of what now ([Always Something To Do](game-design-laws-experience.md#always-something-to-do)).
-- The world keeps breathing through it, so it never reads as a frozen screen ([Alive World, Static Actions](game-design-laws-ui.md#alive-world-static-actions)).
-- It is the rest in the groove ([Cadence](game-design-laws-progress.md#cadence)), and it gives the sparse its meaning ([Contrast](game-design-laws-world.md#contrast)).
+- The world keeps breathing through the pause, so it never reads as a frozen screen ([Alive World, Static Actions](game-design-laws-ui.md#alive-world-static-actions)).
+- Ma is the rest in the groove ([Cadence](game-design-laws-progress.md#cadence)), and it gives the sparse its meaning ([Contrast](game-design-laws-world.md#contrast)).
 - Where the player can step away, the pause doubles as a natural break ([Natural Breaks](game-design-laws-experience.md#natural-breaks)).
 
 Rests on, as the nearest findings: [Hedonic Adaptation](../psychology/hedonic-adaptation.md), [Habituation](../psychology/habituation.md), [Attention Restoration](../psychology/attention-restoration.md).

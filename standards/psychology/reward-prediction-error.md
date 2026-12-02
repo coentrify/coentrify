@@ -1,6 +1,6 @@
 # Reward Prediction Error
 
-Dopamine neurons signal the gap between a reward and its expectation. A reward better than expected makes them fire, one exactly as expected stirs nothing new, and one worse than expected makes them dip.
+Dopamine neurons signal the gap between a reward and its expectation. A reward better than expected makes dopamine neurons fire, one exactly as expected stirs nothing new, and one worse than expected makes them dip.
 
 ## Why
 

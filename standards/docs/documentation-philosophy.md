@@ -8,7 +8,7 @@ The docs orient every reader, and they are the basis for manual testing and for 
 
 ## What The Product Does
 
-Docs describe what the product does and who uses it. The architecture doc holds the decisions about how it is built, and the details stay in the code ([Docs Describe Behavior, Not Wiring](docs-describe-behavior-not-wiring.md)).
+Docs describe what the product does and who uses it. The architecture doc holds the decisions about how the product is built, and the details stay in the code ([Docs Describe Behavior, Not Wiring](docs-describe-behavior-not-wiring.md)).
 
 ## Brevity
 
@@ -24,7 +24,7 @@ Don't open a doc with a paragraph explaining what the doc is for or how to read 
 
 ## User-Facing Concepts
 
-Even when the code reuses a single component for multiple flows, doc readers care about the user-facing concept. Split "Create User dialog" and "Edit User dialog" into two items. Don't collapse them because the code does.
+Even when the code reuses a single component for multiple flows, doc readers care about the user-facing concept. Split "Create User dialog" and "Edit User dialog" into two items. Don't collapse the two dialogs because the code does.
 
 ## Plain Punctuation
 

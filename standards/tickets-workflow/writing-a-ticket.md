@@ -10,7 +10,7 @@ A builder can build from the ticket alone.
 
 - Say each fact once: it stands in the one section that owns it, and no other section restates it. The criteria own what must be true, the Solution owns the how, the Done part shows what was achieved.
 - One line per bullet. A point with parts gets a subsection of its own. Nested bullets are allowed but strongly discouraged.
-- The summary says what should change, with should, since a ticket is a change. The end state in the present tense belongs to the criteria. It keeps its articles and reads cold to a human, never like an agent's footnote.
+- The summary says what should change, with should, since a ticket is a change. The end state in the present tense belongs to the criteria. The summary keeps its articles and reads cold to a human, never like an agent's footnote.
 - Elsewhere articles and filler words go. A concept goes by its name in words, never by a session's or a doc's shorthand.
 - An empty section is the dash in backticks, `` `-` ``, since a bare dash renders as an empty bullet.
 - The summary, Why, Current Situation, Acceptance Criteria and Source always hold a real answer.
@@ -19,9 +19,9 @@ A builder can build from the ticket alone.
 - Past about 300 words before Done a ticket counts as long, headings and the dash of an empty section not counted, and the agent grooming it ([Agent Roles](agent-roles.md)) trims it unless the length is necessary. A ticket kept long carries `long: true`, which a hygiene check requires. A long ticket never loses an important point, and never splits for its length alone.
 - The check's failure names this standard, and says to trim the fluff, the repetition and the fuzzy wording, to mark the ticket `long: true` where every point is needed, and never to cut a point, its meaning or its intent ([Prose Style](../behavior/prose-style.md#length)).
 - A small ticket is always better ([Definition Of Ready](work-workflow.md#definition-of-ready)): it is easy to place, waits on less, is fast to build and easy to accept.
-- The Current Situation is written first. A ticket asking for something built already shows it there and never reaches the plan.
+- The Current Situation is written first. A ticket asking for something built already shows it in the Current Situation and never reaches the plan.
 - Left Out holds decisions only. Something built already or decided elsewhere is refined away. An unsure split is a Question.
-- The ticket is functional. Tests, specs, docs and code are the Definition of Done and the builder's.
+- A ticket is functional. Tests, specs, docs and code are the Definition of Done and the builder's.
 - A ticket describes the work. The product is described in its feature docs, which a feature ticket updates. A part not built yet carries a `(Not Yet Implemented)` mark with its ticket's link. A hygiene check flags a mark without a ticket or with an archived one, the cue to update the doc.
 
 ## Acceptance Criteria
@@ -42,7 +42,7 @@ What must be observably true, from the user's side, for the work to count as don
 
 ## The Done Part
 
-Its own page is [The Done Part](the-done-part.md).
+The Done part's own page is [The Done Part](the-done-part.md).
 
 ## Related
 

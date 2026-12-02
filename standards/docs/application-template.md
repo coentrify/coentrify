@@ -25,7 +25,7 @@ Entry point for the application - a reader should grasp the application's size a
 ### Status Markers
 
 - A whole feature or view not built yet stands under Features or Views with a `(Not Yet Implemented)` suffix, linking its ticket, or its roadmap item in the simple workflow.
-- The mark stands only on the feature itself, where it is described. A page that merely refers to it carries no mark, since marks spread over references rot once the feature lands.
+- The mark stands only on the feature itself, where it is described. A page that merely refers to the feature carries no mark, since marks spread over references rot once the feature lands.
 - Each `Functional Debt` item links to the roadmap item that resolves it.
 
 ### Features Ordering

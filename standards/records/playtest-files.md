@@ -1,6 +1,6 @@
 # Playtest Files
 
-Every playtest gets its own file in `docs/records/playtests/`, dated and numbered (`<date>-playtest-<n>.md`), listed newest on top in the wiki. It holds the date and DEV day, the version played with a link to its changelog, the focus, a short summary and the feedback as a flat list, one item per bullet, reworded from the log but never reinterpreted.
+Every playtest gets its own file in `docs/records/playtests/`, dated and numbered (`<date>-playtest-<n>.md`), listed newest on top in the wiki. A playtest file holds the date and DEV day, the version played with a link to its changelog, the focus, a short summary and the feedback as a flat list, one item per bullet, reworded from the log but never reinterpreted.
 
 ## Why
 

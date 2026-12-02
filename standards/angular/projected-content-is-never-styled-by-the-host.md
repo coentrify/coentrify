@@ -1,6 +1,6 @@
 # Projected Content Is Never Styled By The Host
 
-A component's styles never reach content projected through `ng-content`. The content is styled from its own component, or the host renders the element itself.
+A component's styles never reach content projected through `ng-content`. Projected content is styled from its own component, or the host renders the element itself.
 
 ## Why
 
@@ -10,7 +10,7 @@ A style belongs with the component that owns the element.
 
 - Style projected children from their own component, or give the host an input that renders the element itself (such as an `emptyText` input).
 - Put state that must affect projected content on the container the host owns (the host's own wrapper element, not the projected child).
-- Never reach for `::ng-deep` or `ViewEncapsulation.None` for this. Treat the miss as a design smell.
+- Never reach for `::ng-deep` or `ViewEncapsulation.None` to style projected content. Treat the miss as a design smell.
 
 ## Examples
 

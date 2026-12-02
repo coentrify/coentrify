@@ -8,7 +8,7 @@ A capture is proof, so it reaches the disk byte for byte.
 
 ## How To Apply
 
-- Return the base64 padded past the inline limit (a long run of spaces), so the result lands in a file. Extract it with a regex on the base64 alphabet and decode with node.
+- Return the base64 padded past the inline limit (a long run of spaces), so the result lands in a file. Extract the base64 with a regex on the base64 alphabet and decode with node.
 - Pixel art captures at native size, then nearest-neighbor upscaled with ffmpeg (`scale=W:H:flags=neighbor`), flattened onto the app's ground color when the canvas is transparent.
 - Review every capture with the image reader before it lands on a page ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
 - When the project has a Playwright suite, the capture scripts there are the way ([Use The E2E Pipeline For Browser Probing](../e2e/use-the-e2e-pipeline-for-browser-probing.md)).

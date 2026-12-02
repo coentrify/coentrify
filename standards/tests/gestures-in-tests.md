@@ -8,10 +8,10 @@ Tests stay as close to real usage as possible.
 
 ## One Test Per Dispatcher
 
-Two tests that differ only in how the user triggers the same dispatcher exercise the dispatcher twice and add nothing for the gestures. Collapse them into one test that drives the dispatcher with both gestures in sequence.
+Two tests that differ only in how the user triggers the same dispatcher exercise the dispatcher twice and add nothing for the gestures. Collapse the two tests into one test that drives the dispatcher with both gestures in sequence.
 
 - Fold two tests whose bodies differ only in `press('Enter')` versus `button.click()`. The natural home for the alternative gesture is a multi-step happy path (first action via Enter, follow-up via click).
-- Keep the tests separate when the alternative gesture trips a different code path (Enter picks a dropdown option, a click triggers a route change). That is a different dispatcher.
+- Keep the tests separate when the alternative gesture trips a different code path (Enter picks a dropdown option, a click triggers a route change). A different code path is a different dispatcher.
 - Validation that routes through a shared submit handler gets no "via X" variant. Test the handler once.
 
 ## Every Edge Case Keeps Its Test
@@ -26,7 +26,7 @@ Multi-gesture helpers default to the gesture a real user makes at that viewport:
   - Below is mobile and clicks.
   - At or above uses keyboard or click.
 - Keep an explicit `gesture` parameter so the dispatcher test can drive both paths in sequence.
-- The same holds anywhere a test touches the UI: swipe or scroll wheel, long-press or right-click.
+- Choosing the gesture by device holds anywhere a test touches the UI: swipe or scroll wheel, long-press or right-click.
 
 ## Related
 

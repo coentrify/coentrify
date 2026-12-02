@@ -1,6 +1,6 @@
 # Ticket Template
 
-A ticket is one file, the single source of truth for one piece of work. This standard holds its shape. How to fill it is in [Writing A Ticket](writing-a-ticket.md), and the tracking around it in [Work Tracking](work-tracking.md).
+A ticket is one file, the single source of truth for one piece of work. This standard holds a ticket's shape. How to fill a ticket is in [Writing A Ticket](writing-a-ticket.md), and the tracking around it in [Work Tracking](work-tracking.md).
 
 ## Why
 
@@ -8,7 +8,7 @@ Every agent reads a ticket in one shape, and code checks it the same way each ti
 
 ## The Template
 
-Its filename is the slug of its name ([Work Item Names](work-item-names.md)). It holds two routes, kept apart: the work's, from the current situation (A) to the acceptance criteria (B) with the solution between them, and the user's, the entry points where the user meets the change. Each section answers one question.
+A ticket's filename is the slug of its name ([Work Item Names](work-item-names.md)). A ticket holds two routes, kept apart: the work's, from the current situation (A) to the acceptance criteria (B) with the solution between them, and the user's, the entry points where the user meets the change. Each section answers one question.
 
 | Question | Section | Answered well when |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Its filename is the slug of its name ([Work Item Names](work-item-names.md)). It
 | How is it when it is done? | Acceptance Criteria (B) | a bullet per check the director can verify by using the product ([Acceptance Criteria](writing-a-ticket.md#acceptance-criteria)) |
 | How do we get there? | Solution | the strategy at the ticket's focus level, a short task per bullet, worked out before the build, never the criteria again, never code or tests |
 | What will the user read? | Content, under Solution | every text that ends up in the product, exactly as it will read |
-| How must it look? | Visual Quality | the ticket's own visual points. The generic ones sit in the project's visual checklist, which the Definition of Done points to |
+| How must it look? | Visual Quality | the ticket's own visual points. The generic visual points sit in the project's visual checklist, which the Definition of Done points to |
 | What did an agent decide? | Veto | a decision per bullet, each checked in refinement for what it implies |
 | Can we split it, or leave something out? | Left Out | each part split off into a ticket of its own, or left out with its reason |
 | What could go wrong? | Risks | each risk with its mitigation, decided in refinement: a step inside the ticket when it is small and relevant, a design risk mitigated by design say, otherwise the ticket that closes the gap. A mitigation never grows the ticket's work ([Building A Ticket](building-a-ticket.md#a-ticket-lands-right)) |
@@ -89,7 +89,7 @@ What should change, in one or two plain sentences.
 ### Issue For Coentrify    (when its change holds beyond the project)
 ```
 
-The `epic` and `story` fields name their epic and story by id, never by name, so a name used twice never moves a ticket. The hygiene check fails a field that names no epic or story by its id.
+The `epic` and `story` fields name their epic and story by id, never by name, so a name used twice never moves a ticket. A hygiene check fails a field that names no epic or story by its id.
 
 ## Related
 

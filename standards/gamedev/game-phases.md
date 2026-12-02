@@ -30,7 +30,7 @@ The game grows in steady steps, and a mistake is caught while it is still cheap.
 - From Design on, a game is in one phase at a time.
 - Every phase holds for every game, even when it is short: Pong's world is a black void, and its story can be a single line. Demo is the one exception, taken where the look is the bigger unknown.
 - The page of a phase carries the leading question of its phase gate in a `Gate:` line, and its check questions with their answers ([Gate Check Questions](gate-check-questions.md)).
-- Post-Release, the last phase of Live, has no phase gate, since the game is an everlasting project. Its page reads `Gate: none - the game is an everlasting project`.
+- Post-Release, the last phase of Live, has no phase gate, since the game is an everlasting project. Post-Release's page reads `Gate: none - the game is an everlasting project`.
 
 ## The Greybox
 
@@ -44,7 +44,7 @@ A greybox is the tool of three phases.
 ## Outsiders
 
 - Who sees a demo is the director's pick, in the [Launch Strategy](launch-strategy.md).
-- The phase gates of Pre-Alpha and Alpha allow a playtest by outsiders. Beta stays the phase that is about them.
+- The phase gates of Pre-Alpha and Alpha allow a playtest by outsiders. Beta stays the phase that is about outsiders.
 
 ## Related
 

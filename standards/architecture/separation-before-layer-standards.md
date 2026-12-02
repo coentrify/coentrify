@@ -1,6 +1,6 @@
 # Separation Before Layer Standards
 
-When cleaning up the codebase, getting [App-Shield](app-shield.md) layer separation clean comes first: every file should sit in its correct layer (ui / app / data / core / config) before any per-layer standards work begins. This is the top cleanup priority.
+When cleaning up the codebase, getting [App-Shield](app-shield.md) layer separation clean comes first: every file should sit in its correct layer (ui / app / data / core / config) before any per-layer standards work begins. Layer separation is the top cleanup priority.
 
 ## Why
 

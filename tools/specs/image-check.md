@@ -5,21 +5,21 @@ A spec for a check that holds the size cap on the images a project tracks in its
 ## Where It Runs
 
 - In the pre-commit hook, beside the hygiene checks, on every commit.
-- It refuses with a message that names the image or the page, and what it breaks.
+- The check refuses with a message that names the image or the page, and what it breaks.
 
 ## The Cap
 
-- It reads every image file under the docs that a commit adds or changes, at its staged size.
+- The check reads every image file under the docs that a commit adds or changes, at its staged size.
 - The cap is the project's, 300 KB by default, counted as 300,000 bytes.
 - An image past the cap refuses.
-- It reads only what a commit adds or changes, so an older image passes until a commit changes it. A check of the whole tree would fail at once in a project with older images.
+- The check reads only what a commit adds or changes, so an older image passes until a commit changes it. A check of the whole tree would fail at once in a project with older images.
 
 ## Reference Pictures
 
 - A reference picture is an image whose file name opens with `reference-`.
-- It refuses every tracked reference picture while `visibility` in `coentrify.json` is not `private`, left out included.
-- It refuses a page that shows more than two reference pictures. A link to a picture shows none, and a picture shown twice on a page counts once.
-- It reads the whole tree for both, so a project that turns public finds every reference picture at once.
+- The check refuses every tracked reference picture while `visibility` in `coentrify.json` is not `private`, left out included.
+- The check refuses a page that shows more than two reference pictures. A link to a picture shows none, and a picture shown twice on a page counts once.
+- The check reads the whole tree for both refusals, so a project that turns public finds every reference picture at once.
 
 ## The Check
 

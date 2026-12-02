@@ -4,10 +4,10 @@ A spec for the script that adds the heading of a message to the request log, on 
 
 ## What It Does
 
-- It picks the page by the DEV day's date. Before 04:00 local time the date is the day before, so a session past midnight stays on its page.
+- The script picks the page by the DEV day's date. Before 04:00 local time the date is the day before, so a session past midnight stays on its page.
 - A page that does not exist yet opens with its H1, the date and its DEV day: `# 2026-09-14 - DEV day 6`.
-- The DEV day is counted from git, from the date of the page that carries DEV day 1: the days with a commit since, each turning at 04:00, with the new day counted. A log without such a page starts at DEV day 1.
-- It appends the time heading from the clock, `## HH:MM`, and prints the page, for the agent to write the entry under it.
+- The DEV day is counted from git, from the date of the page that carries DEV day 1: the days with a commit since, each turning at 04:00, with the new day counted. A log without a page that carries DEV day 1 starts at DEV day 1.
+- The script appends the time heading from the clock, `## HH:MM`, and prints the page, for the agent to write the entry under it.
 
 ## The Check
 

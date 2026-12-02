@@ -9,7 +9,7 @@ A test fails only for the property it tests.
 ## How To Apply
 
 - Before writing an e2e test that combines pagination and states side by side, scan the seed and confirm every state the test names is in the first-page slice.
-- If reordering the seed isn't an option (shared fixture data ordered for another reason), open with a filter or sort that surfaces those states first, then assert.
+- If reordering the seed isn't an option (shared fixture data ordered for another reason), open with a filter or sort that surfaces every state the test names first, then assert.
 - An "element not found" for a state past the first page looks like a broken assertion, while the fault is the seed's order.
 
 ## Related

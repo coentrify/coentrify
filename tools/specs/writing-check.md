@@ -5,13 +5,13 @@ A spec for a check that holds the shape of what an agent writes in the docs, on 
 ## Where It Runs
 
 - In the pre-commit hook, beside the hygiene checks, on every commit.
-- It reads only the lines a commit adds, so an older page passes until a line of it is touched. A check of the whole tree would fail at once in a project with older pages.
+- The check reads only the lines a commit adds, so an older page passes until a line of it is touched. A check of the whole tree would fail at once in a project with older pages.
 - The records and the archive stay out, since nobody edits them apart from a link repointed in the archive, which keeps its text.
-- It refuses with a message that names the page, the line and the text.
+- The check refuses with a message that names the page, the line and the text.
 
 ## Pointing Words
 
-- It refuses a link's text or an image's caption that opens with a pronoun or a pointing word: its, his, her, their, this, that, these, those, it, here, there, above or below.
+- The check refuses a link's text or an image's caption that opens with a pronoun or a pointing word: its, his, her, their, this, that, these, those, it, here, there, above or below.
 - A link in code passes.
 - A pronoun inside a sentence is a judgment, and stays with the rule.
 
@@ -23,19 +23,19 @@ A spec for a check that holds the shape of what an agent writes in the docs, on 
 
 ## Repeated Labels
 
-- It refuses a list in which three or more items at one indent open with the same label: one to four words and a colon, outside code and links ([Docs Are Hierarchical, Explicit And Short](../../standards/docs/docs-are-hierarchical-explicit-and-short.md#writing)).
+- The check refuses a list in which three or more items at one indent open with the same label: one to four words and a colon, outside code and links ([Docs Are Hierarchical, Explicit And Short](../../standards/docs/docs-are-hierarchical-explicit-and-short.md#writing)).
 - A blank line, a heading or a line of text ends a list, and a deeper item opens a list of its own.
-- It reads only the lists a commit adds a line to. Two items with the same label pass.
+- The check reads only the lists a commit adds a line to. Two items with the same label pass.
 
 ## The Work On A Knowledge Page
 
-- On a knowledge page, it refuses an added line that names demo, prototype or greybox in any form, outside code and link addresses ([Docs State Knowledge](../../standards/docs/docs-state-knowledge.md#the-product-alone)).
+- On a knowledge page, the check refuses an added line that names demo, prototype or greybox in any form, outside code and link addresses ([Docs State Knowledge](../../standards/docs/docs-state-knowledge.md#the-product-alone)).
 - The development docs, the records, the workspace docs, the ideas and the wiki's front page are no knowledge pages.
 - A phase, a build, a playtest and a ticket stay a judgment, and pass.
 
 ## An Idea Not Decided
 
-- On a knowledge page, it refuses an added line that says "not decided" or "undecided" in any letter case, outside code and link addresses ([Docs State Knowledge](../../standards/docs/docs-state-knowledge.md#decisions-alone)).
+- On a knowledge page, the check refuses an added line that says "not decided" or "undecided" in any letter case, outside code and link addresses ([Docs State Knowledge](../../standards/docs/docs-state-knowledge.md#decisions-alone)).
 - Another wording of an idea not decided stays a judgment.
 
 ## Time Words

@@ -18,7 +18,7 @@ A companion, an ally or a rival works through the bond a player forms with it, a
 ## Limits
 
 - The bond is one-sided. A game character answers the player, which strains the one-sidedness, and research on it is young.
-- Grief is real, and it runs through no fixed stages. In a large study its feelings peaked in a rough order and overlapped throughout, with acceptance present from the start (Maciejewski, Zhang, Block and Prigerson 2007, An empirical examination of the stage theory of grief, JAMA 297(7), 716-723, [doi:10.1001/jama.297.7.716](https://doi.org/10.1001/jama.297.7.716)).
+- Grief is real, and it runs through no fixed stages. In a large study the feelings of grief peaked in a rough order and overlapped throughout, with acceptance present from the start (Maciejewski, Zhang, Block and Prigerson 2007, An empirical examination of the stage theory of grief, JAMA 297(7), 716-723, [doi:10.1001/jama.297.7.716](https://doi.org/10.1001/jama.297.7.716)).
 
 ## The Laws On It
 

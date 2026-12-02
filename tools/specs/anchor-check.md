@@ -5,13 +5,13 @@ A spec for a check that holds every link's anchor to a heading on its target pag
 ## Where It Runs
 
 - In the pre-commit hook, beside the hygiene checks, on every commit.
-- It reads the docs in the working tree, the way the wiki build does, and refuses with a message that names the file, the line, the link and the fix.
+- The check reads the docs in the working tree, the way the wiki build does, and refuses with a message that names the file, the line, the link and the fix.
 
 ## What It Does
 
 - A link with an anchor to a page of the docs, from the wiki's root, by a relative path, or within its own page, lands on a heading of its target: one heading slugs to the anchor the way GitHub slugs it, lower case, punctuation dropped and spaces as dashes, with a repeated heading numbered `-1`, `-2` and on.
-- A link to a log entry, `/records/log/<date>#<hhmm>`, needs that day's log, and an entry heading that slugs to the anchor. Its refusal names the fix: read the entry's heading back, `## 12:57` as `#1257`.
-- A ticket's `go` and `feedback` fields, `<date>#<hhmm>`, are held to the log the same way.
+- A link to a log entry, `/records/log/<date>#<hhmm>`, needs that day's log, and an entry heading that slugs to the anchor. The check's refusal names the fix: read the entry's heading back, `## 12:57` as `#1257`.
+- A ticket's `go` and `feedback` fields, `<date>#<hhmm>`, are held to the log the same way as a link to a log entry.
 - A link without an anchor stays with the wiki's dead link check, and a link outside the docs is left alone.
 
 ## The Check

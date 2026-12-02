@@ -4,7 +4,7 @@ What coentrify provides beside the standards: the scripts behind its own command
 
 ## Scripts
 
-These run with Node from the installed package, in `node_modules/coentrify/src/tools/scripts`, never copied into a project, so they follow every change to coentrify's own format.
+The scripts run with Node from the installed package, in `node_modules/coentrify/src/tools/scripts`, never copied into a project, so they follow every change to coentrify's own format.
 
 - `scripts/check-assets.mjs` - checks a game's asset layers: the style, the blueprint and config of every type and kind, a family nesting its kinds, and every model's page: the states its traits need, its sheet, and its answer to every point of the configs up its chain ([Asset Layers](../standards/gamedev/asset-layers.md))
 - `scripts/coentrify-update.mjs` - works out an update from the installed package and the project's version on npm: replaces the tracked standards that changed with their overview lines and budget entries, names the new standards a tracked one now rests on, to adopt at once, reports the rest for the agent, the changed specs included, and adopts the standards and modules the director accepts, with the links to them ([Commands](../commands.md#coentrify-update))
@@ -14,7 +14,7 @@ These run with Node from the installed package, in `node_modules/coentrify/src/t
 
 ## Specs
 
-A project's agent builds these in the project's own stack, since each project runs a different app, shell and toolchain. A spec says where the tool runs, what it does, and the cases an implementation has to pass.
+A project's agent builds the tools the specs describe in the project's own stack, since each project runs a different app, shell and toolchain. A spec says where the tool runs, what it does, and the cases an implementation has to pass.
 
 - [Commit Gate](specs/commit-gate.md) - refuses a commit that does not hang on its check, and one that follows a `git add` in the same command
 - [Reload Core Rules](specs/reload-core-rules.md) - prints the Core Rules after a compaction

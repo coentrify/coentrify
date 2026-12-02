@@ -1,6 +1,6 @@
 # Flow
 
-Flow is deep, effortless absorption in an activity. It is likeliest with clear goals, immediate feedback, and a challenge that stretches skill without overwhelming it.
+Flow is deep, effortless absorption in an activity. Flow is likeliest with clear goals, immediate feedback, and a challenge that stretches skill without overwhelming it.
 
 ## Why
 

@@ -1,6 +1,6 @@
 # Variable Reward Schedules
 
-A reward that comes after an unpredictable number of actions keeps behavior high and steady, and slow to fade. The same schedule is what makes paid random rewards compulsive.
+A reward that comes after an unpredictable number of actions keeps behavior high and steady, and slow to fade. The same variable schedule is what makes paid random rewards compulsive.
 
 ## Why
 
@@ -15,7 +15,7 @@ Irregular rewards keep a player exploring, and the line between curiosity and co
 
 ## Limits
 
-- The evidence on harm covers paid, random rewards. It says nothing against a find that rewards curiosity.
+- The evidence on harm covers paid, random rewards. The evidence says nothing against a find that rewards curiosity.
 - What separates the two is not settled research. Real money, a reward detached from the act, and play that runs on after the fun has gone are the warning signs.
 
 ## The Laws On It

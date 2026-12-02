@@ -1,6 +1,6 @@
 # Game Flavors: Difficulty
 
-How hard the game is, and who sets it. Success is a window, never an exact point ([Bands, Not Bullseyes](game-design-laws-progress.md#bands-not-bullseyes)), and a game made for every type of player never requires playing try hard ([No Try Hard](game-design-laws-progress.md#no-try-hard)). These are the five main ones, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
+How hard the game is, and who sets it. Success is a window, never an exact point ([Bands, Not Bullseyes](game-design-laws-progress.md#bands-not-bullseyes)), and a game made for every type of player never requires playing try hard ([No Try Hard](game-design-laws-progress.md#no-try-hard)). These are the five main flavors, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
 
 ## How Difficulty Mixes
 

@@ -1,6 +1,6 @@
 # Change Report
 
-When a unit of work is done - a fixed bug, a resolved finding, an improvement, a new or changed feature - write a short report a teammate can read in two minutes and trust. It shows the problem with proof, where it lived, why it happened, what else it touched, and the fix with the same proof. For a feature it shows the old flow, what changed, and the user benefit.
+When a unit of work is done - a fixed bug, a resolved finding, an improvement, a new or changed feature - write a short report a teammate can read in two minutes and trust. The report shows the problem with proof, where it lived, why it happened, what else it touched, and the fix with the same proof. For a feature the report shows the old flow, what changed, and the user benefit.
 
 ## Why
 
@@ -15,7 +15,7 @@ A change report proves a change and shows how far it spread, so the work is revi
 - Analysis - root cause in a sentence or two. A bug is smoke, name the fire.
 - The Sweep - grep for siblings of the same pattern. Record what else was affected (screenshots) and what was verified clean. This is what earns trust.
 - The Fix (feature: *After*) - what changed, with before/after images at every location the sweep named.
-- Verification - how it was confirmed: test added, e2e, type check, manual. Never an unconfirmed fix.
+- Verification - how the fix was confirmed: test added, e2e, type check, manual. Never an unconfirmed fix.
 - Impact (feature: *Benefit*, led with) - user-facing effect, plus follow-ups linked out.
 - References - feature/spec/use-case/bug/PR, and related reports.
 
@@ -27,8 +27,8 @@ Where a project keeps a changelog per version, that page is the record and this 
 
 ## How To Apply
 
-- Reach for this when picking an item off a bugs list, recording a finding, or finishing a feature.
-- Only product changes are entries: what the user of the product sees or does differently. Changes to the wiki, the capture and reel scripts, lint or hooks are not changelog entries. Their commit is the record.
+- Reach for a change report when picking an item off a bugs list, recording a finding, or finishing a feature.
+- Only product changes are entries: what the user of the product sees or does differently. Changes to the wiki, the capture and reel scripts, lint or hooks are not changelog entries: their commit is the record.
 - Run the enumerate-first sweep before declaring the pattern closed.
 - Capture proof and verify before reporting.
 - Never soften a state in the proof.

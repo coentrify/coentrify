@@ -1,6 +1,6 @@
 # Asset List Template
 
-A game keeps the design of an asset type in `docs/design/<type>/`: what the type is, its blueprint, which takes the game's style, its config, the parts its assets share, and a page per model. A family nests its kinds, each a folder of the same shape.
+A game keeps the design of an asset type in `docs/design/<type>/`: what the type is, its blueprint, which takes the game's style, its config, the parts its assets share, and a page per model. A family nests its kinds, each a folder of the same shape as the family's.
 
 ## Why
 
@@ -9,12 +9,12 @@ A model stands beside the design it answers, so the two read together. Each leve
 ## A Type's Design
 
 - A type is a folder, `docs/design/<type>/`, and every level of it holds the same pages.
-- `overview.md` says what the level is, and lists its kinds under `## Kinds` and its models under `## Models`, a line each: its link and one line of description.
-- `blueprint.md` holds the blueprint: what every one of the level is and does by default, like a class.
-- `config.md` holds the config: the choices each model of the level makes, answered on the model's own page.
+- `overview.md` says what its level is, and lists its kinds under `## Kinds` and its models under `## Models`, a line each: its link and one line of description.
+- `blueprint.md` holds the blueprint: what every one of its level is and does by default, like a class.
+- `config.md` holds the config: the choices each model of its level makes, answered on the model's own page.
 - `models/` holds a page per model ([Asset List Template: Models](asset-list-template-models.md)).
-- A part every model of the level shares, such as a sound set or a printed part every model wears, is a page beside them, and every model links it. A shared part can be an asset in code as well, and stays with the design.
-- A base that every model of the level is made from, such as the one body of a character type, is design too, and stands there as a page.
+- A part every model of a level shares, such as a sound set or a printed part every model wears, is a page in the level's folder, and every model links it. A shared part can be an asset in code as well, and stays with the design.
+- A base that every model of a level is made from, such as the one body of a character type, is design too, and stands in the level's folder as a page.
 
 ## Families And Kinds
 
@@ -27,20 +27,20 @@ A model stands beside the design it answers, so the two read together. Each leve
 ## The Blueprint
 
 - A blueprint stands under `## Blueprint`. A type's top blueprint opens with `- Style:`, a link to `style.md`, then what the type adds to the style ([Asset Layers](asset-layers.md)).
-- The top blueprint's lines: `- Scale:` the size of who uses it, `- Materials:`, `- Decoration:`, `- Reference set:` or none, and `- Captures:` the set of captures each model's page shows, such as by day with its lights off, at night with its lights on, and from the back.
+- A top blueprint's lines: `- Scale:` the size of who uses it, `- Materials:`, `- Decoration:`, `- Reference set:` or none, and `- Captures:` the set of captures each model's page shows, such as by day with its lights off, at night with its lights on, and from the back.
 - A kind may name its own set of captures, in place of its family's.
-- `- Traits:` and `- States:` name what every model below the blueprint can do and the states it has ([Asset Traits](asset-traits.md)). A kind adds its own to its family's, and a model's page never repeats them. A model's variants and animations go with its states.
-- A blueprint answers a point of a config on its chain where the answer holds for every model below it, with its reason, `- Doors: none - nothing of the kind opens`, and its models never repeat it. The blueprint answers in its own list, above its first subsection, where its guidelines and artistic choices follow ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
-- A top blueprint links to where the models are shown together ([Shown Together](game-design-laws-own-style.md#shown-together)).
+- `- Traits:` and `- States:` name what every model below the blueprint can do and the states it has ([Asset Traits](asset-traits.md)). A kind adds its own traits and states to its family's, and a model's page never repeats them. A model's variants and animations go with its states.
+- A blueprint answers a point of a config on its chain where the answer holds for every model below it, with its reason, `- Doors: none - nothing of the kind opens`, and its models never repeat it. A blueprint answers in its own list, above its first subsection, where its guidelines and artistic choices follow ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
+- A top blueprint links to where its models are shown together ([Shown Together](game-design-laws-own-style.md#shown-together)).
 - A type gets its design, its blueprint and its config before its first model is made. Something new that will come more than once, such as a line of parody car brands, is a type of its own: the first question is what every one of it answers.
 
 ## The Config
 
 - A config stands under `## Config`: a line per point, `- Paint`, with a few words after a dash where the name needs them.
 - A type's config starts from its starter, generic and fitted to what the type does, and grows with what the game needs ([Asset List Template: Starter Configs](asset-list-template-starter-configs.md)).
-- A config's points are grouped in four, under a `###` heading each: Identity for what it is called and whose it is, Outside, Inside, and Behavior for what it does.
-- A point of Behavior is answered with what moves and what sounds, `- Hatch: swings up in a second, with a creak`. None is an answer for either, with its reason.
-- A type's top config holds the point Player Sets under Identity: what of the model the player can change, `- Player Sets: the name on the hull`. A part the player sets is built to take its value while the game runs, never drawn into the 3D model or its picture.
+- A config's points are grouped in four, under a `###` heading each: Identity for what a model is called and whose it is, Outside, Inside, and Behavior for what it does.
+- A point of Behavior is answered with what moves and what sounds, `- Hatch: swings up in a second, with a creak`. None is an answer for what moves or what sounds, with its reason.
+- A type's top config holds the point Player Sets under Identity: what of a model the player can change, `- Player Sets: the name on the hull`. A part the player sets is built to take its value while the game runs, never drawn into the 3D model or its picture.
 - A trait or a state only some models have is a config point, `- Traits` or `- States`, each model answering its own.
 - A Traits or States line, a blueprint's or a model's, may carry a note after a dash, which says whom it holds for, `- Traits: Enterable - for one tenant's`.
 - A model's traits are named on its chain, by a blueprint or by its own answer, none included.
@@ -49,7 +49,7 @@ A model stands beside the design it answers, so the two read together. Each leve
 ## The Process
 
 - How an asset is made, its numbers, its sheet and its 3D model, is a page in the workspace docs: a general one per family and a specific one per kind, such as `docs/workspace/vehicle-process.md` and `docs/workspace/car-process.md`.
-- The process page names one rule for where a model's files and its sheet stand, and how its parts are built.
+- A process page names one rule for where a model's files and its sheet stand, and how its parts are built.
 - The design pages state the thing alone ([Docs State Knowledge](../docs/docs-state-knowledge.md#the-product-alone)).
 
 ## Related

@@ -14,7 +14,7 @@ Pure, standalone UI components and their styles, holding all visual presentation
 
 ### app
 
-Feature and domain libs that wire ui components together, hold pages and routes, and orchestrate user-facing behavior (state, app logic). The app layer owns no presentation, with no exceptions and no "acceptable composition residue": its templates only arrange ui components, and it holds no SCSS, no hand-authored presentational markup, no bare `:host {}` rule (even `display:`), no inline `style="..."` attribute and no `[style.x]`/`[ngStyle]` binding. Any of these means a missing or under-built ui component: build it, cover it in the styleguide, then compose it. This is MVC kept strict: app components are wiring, ui components are the view.
+Feature and domain libs that wire ui components together, hold pages and routes, and orchestrate user-facing behavior (state, app logic). The app layer owns no presentation, with no exceptions and no "acceptable composition residue": its templates only arrange ui components, and it holds no SCSS, no hand-authored presentational markup, no bare `:host {}` rule (even `display:`), no inline `style="..."` attribute and no `[style.x]`/`[ngStyle]` binding. Any of these means a missing or under-built ui component: build it, cover it in the styleguide, then compose it. The rule is MVC kept strict: app components are wiring, ui components are the view.
 
 ### data
 
@@ -34,7 +34,7 @@ Environment shape, types, and configuration tokens. Pure types/interfaces and DI
 - data depends on core and config.
 - core depends on config.
 - ui is standalone - depends only on design-system packages, nothing else in the workspace.
-- The styles split between ui and the app: the shared token layer and partials sit with ui, and an app's own theme, such as its palette and global styles, sits in its shell. The app's feature libs hold no SCSS.
+- The styles split between ui and the app: the shared token layer and partials sit with ui, and an app's own theme, such as its palette and global styles, sits in its shell. An app's feature libs hold no SCSS.
 - Never reach upwards (e.g. core importing from app).
 
 ## How To Apply
@@ -50,7 +50,7 @@ Before creating a new file, ask "which layer does this belong to?":
 
 If a new shared concept appears that doesn't fit, surface it before scattering it. Do not bypass the boundary by static-importing across lazy-loaded edges.
 
-Misplacing a file (e.g. putting a guard in a lazy-loaded route lib) creates circular deps, breaks lazy-loading boundaries, and forces static imports across edges that should stay decoupled. In Nx workspaces this is enforced mechanically. Without Nx, the same discipline applies by convention.
+Misplacing a file (e.g. putting a guard in a lazy-loaded route lib) creates circular deps, breaks lazy-loading boundaries, and forces static imports across edges that should stay decoupled. In Nx workspaces the layering is enforced mechanically, and without Nx the same discipline applies by convention.
 
 ## Related
 

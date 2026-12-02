@@ -43,17 +43,17 @@ With `update` on `automatic`, the director's setting in `coentrify.json`, the se
 - Run the update script from the installed package for the plan, `node node_modules/coentrify/src/tools/scripts/coentrify-update.mjs`, and read the [changelog](changelog/overview.md) from the project's version on. The script fetches the project's version from npm to compare with.
 - A project from before 0.1.0 sets coentrify up again, the way the [onboarding](onboarding.md#an-earlier-coentrify) says for an earlier coentrify.
 - Read `standards/decisions.md` for the reasoning behind the earlier choices.
-- With `update` on `review`, show the director a changed rule in a tracked standard before it is replaced. With `automatic`, it is replaced at once, and the report names it.
+- With `update` on `review`, show the director a changed rule in a tracked standard before it is replaced. With `automatic`, the changed rule is replaced at once, and the report names it.
 - A standard whose update the director declines is set to `customized` first, with the reason in the decisions.
-- Run it again with `--apply`, which replaces the tracked standards, their overview lines and their entries in each module's budget list, and writes the new version.
+- Run the update script again with `--apply`, which replaces the tracked standards, their overview lines and their entries in each module's budget list, and writes the new version.
 - Run the unlink script again, since a replaced standard brings its links back.
 - Rebuild each check or helper whose spec the plan names as changed.
 - Apply each setup change the changelog names since the project's version, the way the onboarding now reads.
 - Report the changes for a customized standard, and a standard renamed, moved or removed at the source.
 - Adopt the new standards the plan names as required at once, as part of the update, and report them: a tracked standard now rests on each.
 - Suggest the new standards and modules worth adopting, by name, and surface one that has the same name as one of the project's own.
-- Once the update is committed, adopt the ones the director accepts in one call, `node node_modules/coentrify/src/tools/scripts/coentrify-update.mjs --adopt <module>[/<standard>]...`. It copies them in with their budget entries, lists them as `tracked`, and brings the links to them back in the tracked standards.
-- An ok in a later session is adopted the same way, while the project is at the installed version.
+- Once the update is committed, adopt the new standards and modules the director accepts in one call, `node node_modules/coentrify/src/tools/scripts/coentrify-update.mjs --adopt <module>[/<standard>]...`. The script copies the adopted standards in with their budget entries, lists them as `tracked`, and brings the links to them back in the tracked standards.
+- An ok in a later session is adopted with the same `--adopt` call, while the project is at the installed version.
 - Set every adopted standard up in full, the way [Set Up](onboarding.md#set-up) says, and commit the adoption on its own.
 - Update the decisions.
 

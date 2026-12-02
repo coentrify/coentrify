@@ -17,7 +17,7 @@ A goal the player has begun pulls the player back, so a session left in the midd
 
 ## Limits
 
-- It holds for a task already begun. A goal the player has not started yet holds no such pull.
+- The urge to resume holds for a task already begun. A goal the player has not started yet holds no such pull.
 
 ## The Laws On It
 

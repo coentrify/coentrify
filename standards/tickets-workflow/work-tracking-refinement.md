@@ -12,10 +12,10 @@ The refine list and the open questions, where a ticket waits until it is ready. 
 - The list opens with a `## To Refine` section, a story being built or reworked first in it.
 - The rest of To Refine runs in the roadmap's order of epics, under each epic its stories, linked, with their tickets not yet ready, then its tickets still to be put in a story.
 - A story leaves once every ticket of it is ready.
-- A ticket with the workshop mark stands apart from its story, under a `## Workshops` section after To Refine, in the same order.
+- A ticket with the workshop mark stands apart from its story, under a `## Workshops` section after To Refine, in the same order as To Refine.
 - The story of a workshop's ticket still counts it among the tickets to refine.
 - A blocked story's tickets are read again once its blocker is accepted, since what the blocker settled can change them.
-- Every draft for coentrify that waits for the director stands on it too, linked ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
+- Every draft for coentrify that waits for the director stands on the refine list too, linked ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
 - The list ends with a `## Last In Phase` section: every ticket marked `last` until each unmarked ticket of its phase is archived.
 
 ## The Open Questions
@@ -28,7 +28,7 @@ A question lives in the ticket that has the unclarity, under `## Question`: the 
 - Options that are sounds, clips or pictures put the sample beside each one.
 - Every claim in a question is checked, and says how it was checked. The ticket's Source entries are read first, so a question the log already answers is never asked.
 - An answer is logged, moved into the docs or tickets it decides, and the question dropped.
-- A question that blocks a builder, or whose answer changes other tickets, names them and goes to the director at once, through the conductor. It never waits for a refinement.
+- A question that blocks a builder, or whose answer changes other tickets, names them and goes to the director at once, through the conductor: it never waits for a refinement.
 - While a builder is blocked, the conductor can start another builder on ready work.
 
 ## Related

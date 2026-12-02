@@ -16,7 +16,7 @@ A failing test points at the layer that broke.
 
 ## Honor Each Test Type's Implied Principles
 
-Unit, integration, e2e, scenario and styleguide tests each carry implied principles for what they cover and what they leave alone. Stick to those instead of bending a type to plug a coverage gap. An awkward fit signals that the design needs adjusting.
+Unit, integration, e2e, scenario and styleguide tests each carry implied principles for what they cover and what they leave alone. Stick to the implied principles instead of bending a type to plug a coverage gap. An awkward fit signals that the design needs adjusting.
 
 ## Tests Must Be Independent
 

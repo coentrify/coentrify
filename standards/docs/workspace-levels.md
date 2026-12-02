@@ -4,7 +4,7 @@ Place a workspace on a maturity scale, in the spirit of the Kardashev scale, whe
 
 ## Why
 
-A level shows the director where a workspace stands, and from that what has priority. It helps an agent decide what to work on.
+A level shows the director where a workspace stands, and from that what has priority. A level helps an agent decide what to work on.
 
 ## The Levels
 

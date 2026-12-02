@@ -8,11 +8,11 @@ Standards rot if left alone.
 
 ## Recurring Sweep
 
-A sweep analyzes the standards, documents what it finds, and files it as work to pick up, in a batch or as tickets ([Sweeps Enumerate Into Tech-Debt First](sweeps-enumerate-into-tech-debt-first.md)). It looks for:
+A sweep analyzes the standards, documents what it finds, and files it as work to pick up, in a batch or as tickets ([Sweeps Enumerate Into Tech-Debt First](sweeps-enumerate-into-tech-debt-first.md)). A sweep looks for:
 
 - Bloat - sections that yap when one sentence would do.
 - Stale rules - standards that contradict current practice or reference removed concepts. Update or delete.
-- Duplication - two standards saying the same thing. Pick the most correct home, defer from the other.
+- Duplication - two standards saying the same thing. Pick the most correct home, defer from the other standard.
 - Drift - the line in the overview no longer matches the standard's gist. Rewrite the line.
 - Format violations - em dashes, numbered lists, non-Title-Case headers, hard-wrapped lines.
 - Dead cross-links - links to files that have been renamed or deleted.
@@ -34,12 +34,12 @@ Soft caps: a standard at its cap is split before anything is added to it, into a
 - A template: about 1,200 words.
 - A hub, such as a workflow: about 3,000 words.
 - A page where a split makes no sense is kept long: its module's `budget-exceptions.json` lists it with `long: true` and the reason, so its length is a choice.
-- A trim is a change in content. It is shown to the director old beside new, and lands on the director's go.
+- A trim is a change in content: it is shown to the director old beside new, and lands on the director's go.
 
 ## Adding A Standard
 
 - Check first whether another standard owns the rule. A rule with a home is added there.
-- A rule lives on one page. Every other page that needs it links there, and never says it again.
+- A rule lives on one page: every other page that needs it links there, and never says it again.
 - A new standard goes in the module it belongs to. A subject without a module gets a module of its own.
 - The file is named after its title ([File Names](../docs/file-names.md)).
 - The standard follows the template: the rule in one or two sentences, a Why, how to apply it, and its related standards.

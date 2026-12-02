@@ -1,6 +1,6 @@
 # Building A Ticket
 
-The builder's page: how a ticket with its go is built, and when it counts as done. The path around it is in [Work Workflow](work-workflow.md).
+The builder's page: how a ticket with its go is built, and when it counts as done. The path around a ticket is in [Work Workflow](work-workflow.md).
 
 ## Why
 
@@ -19,12 +19,12 @@ The director can trust a ticket that is called done.
 ## A Ticket Lands Right
 
 - A ticket leaves the codebase no worse: no new risk, debt or bad code, and no lower quality or value.
-- Whatever its own work needs to be right is done in it, taking the time it takes: a design risk mitigated by design belongs in the ticket, and so does a small, relevant fix.
+- Whatever a ticket's own work needs to be right is done in it, taking the time it takes: a design risk mitigated by design belongs in the ticket, and so does a small, relevant fix.
 - The right solution is solved now, never pushed out as a follow-up. A follow-up ticket exists only when the work outgrows one ticket, which is a split, named under Veto when the build finds it.
 
 ## Definition Of Done
 
-A ticket is done only when every one of these holds. Until then it stays on the plan.
+A ticket is done only when every one of these holds. Until then the ticket stays on the plan.
 
 - Every acceptance criterion is met and verified, and the spec covers each one.
 - The cases that touch the change, hygiene, types and the development build are green, each by its own exit code ([Gate Commits On Exit Codes](../commits/gate-commits-on-exit-codes.md)).

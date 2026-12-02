@@ -1,6 +1,6 @@
 # Game Design Laws: Quality
 
-Laws about the bar everything in the game meets. The index and the way a game uses them are in [Game Design Laws](game-design-laws.md).
+Laws about the bar everything in the game meets. The index and the way a game uses the laws are in [Game Design Laws](game-design-laws.md).
 
 ## Always Polished
 
@@ -14,10 +14,10 @@ Rests on: [Processing Fluency](../psychology/processing-fluency.md).
 
 ## Every Mechanic Matters
 
-Everything added, mechanics, content and systems alike, adds value to the experience, or it lowers the quality of the game by design. None is added for the sake of having one more. A mechanic gone irrelevant makes the player stop caring.
+Everything added, mechanics, content and systems alike, adds value to the experience, or it lowers the quality of the game by design. No mechanic, content or system is added for the sake of having one more. A mechanic gone irrelevant makes the player stop caring.
 
 - A thing that fits no purpose is considered for cutting.
-- That look ends one of two ways: a purpose nobody had named is found, or the thing was distracting from the main game.
+- A look at cutting a thing ends one of two ways: a purpose nobody had named is found, or the thing was distracting from the main game.
 - An example: a player who can enter every house gets an endless loop of exploring without reward. The houses stay when the game is about feeling free and needing places to hide, or when a house has something to do.
 
 Rests on: [Cognitive Load](../psychology/cognitive-load.md).
