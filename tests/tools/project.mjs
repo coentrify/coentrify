@@ -49,9 +49,15 @@ export class Project {
     return this;
   }
 
-  run(script) {
-    const result = spawnSync(process.execPath, [join(SCRIPTS, script)], { cwd: this.root, encoding: 'utf8' });
+  run(script, ...args) {
+    const result = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { cwd: this.root, encoding: 'utf8' });
     return { status: result.status, output: `${result.stdout}${result.stderr}` };
+  }
+
+  // Writes a commit message to a file, the way git hands it to the commit-msg hook, and runs the script on it.
+  message(script, text) {
+    this.write('.git/COMMIT_EDITMSG', text);
+    return this.run(script, '.git/COMMIT_EDITMSG');
   }
 
   remove() {

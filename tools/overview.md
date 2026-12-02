@@ -14,11 +14,13 @@ The scripts run with Node from the installed package, in `node_modules/coentrify
 
 ## Base Scripts
 
-The checks of the default tracking, run with Node from the installed package like the scripts. A project's hook calls each one, and `checks` in `coentrify.json` marks each `tracked`, or `customized` where the project runs its own ([coentrify.json](../coentrify-json.md)). A check's page holds its spec and its cases.
+The checks of the default tracking, run with Node from the installed package like the scripts. A project's pre-commit or commit-msg hook calls each one, and `checks` in `coentrify.json` marks each `tracked`, or `customized` where the project runs its own ([coentrify.json](../coentrify-json.md)). A check's page holds its spec and its cases.
 
 - [Writing Check](specs/writing-check.md) - holds the shape of what a commit adds to the docs: a link's text or a caption that opens with a pronoun or a pointing word, a sentence or an item that opens with a personal pronoun, a list whose items repeat one label, and a word of the work, an idea not decided or a word that leans on an earlier state on a knowledge page
 - [Image Check](specs/image-check.md) - refuses an image under the docs past the size cap, on what a commit adds or changes, and a reference picture in a repository that is not private
 - [Anchor Check](specs/anchor-check.md) - refuses a link whose anchor names no heading on its page, and a ticket's `go` or `feedback` that names no log entry
+- [Attribution Check](specs/attribution-check.md) - refuses a commit message with a line that opens with attribution
+- [Ticket Id Check](specs/ticket-id-check.md) - refuses a commit of code or tests without a ticket's or a story's id as its scope, in the tickets workflow
 
 ## Specs
 
@@ -30,9 +32,7 @@ A project's agent builds the tools the specs describe in the project's own stack
 - [Landing](specs/landing.md) - a guarded merge of a story, the checks on main and a gated docs commit, for several agents at once, and a pre-push hook that runs the full chain only at a version tag
 - [Changelog Append](specs/changelog-append.md) - one line in a version's changelog, in a fixed shape
 - [Healing Append](specs/healing-append.md) - one entry in the healing log, in a fixed shape
-- [Attribution Check](specs/attribution-check.md) - refuses a commit message with a line that opens with attribution
 - [Coentrify JSON Check](specs/coentrify-json-check.md) - keeps `coentrify.json` true, and refuses a hand edit of a tracked standard
-- [Ticket Id Check](specs/ticket-id-check.md) - refuses a commit of code or tests without a ticket's or a story's id as its scope, in the tickets workflow
 - [Log Append](specs/log-append.md) - adds a message's time heading to the request log, on the page of its DEV day, which turns at 04:00
 - [Quiet Runner](specs/quiet-runner.md) - runs a project's engine for an agent headless or off the screen, muted, one capture at a time, so the director's screen and keyboard stay theirs, with a hook that refuses an engine run outside it
 - [Push Check](specs/push-check.md) - refuses the end of a turn once while main is ahead of its upstream, with `push` on `automatic`

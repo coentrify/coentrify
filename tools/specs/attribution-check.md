@@ -1,6 +1,12 @@
 # Attribution Check
 
-A spec for a hook that refuses a commit message with attribution in it ([No Attribution](../../standards/commits/commits.md#no-attribution)).
+The base script of a hook that refuses a commit message with attribution in it, and its spec ([No Attribution](../../standards/commits/commits.md#no-attribution)).
+
+## The Base Script
+
+- `tools/scripts/attribution-check.mjs` in the installed package is the check. A project's commit-msg hook runs `node node_modules/coentrify/src/tools/scripts/attribution-check.mjs "$1"` with the message file git hands it, so an update brings every change to the check.
+- A project that needs a check of its own marks `attribution-check` as `customized` under `checks` in `coentrify.json` and runs its own script. An update then reports each change to the base script.
+- The cases under The Check run against the base script in coentrify's own tests.
 
 ## Where It Runs
 

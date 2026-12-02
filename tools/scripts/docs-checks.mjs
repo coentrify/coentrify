@@ -26,6 +26,7 @@ export function project() {
     docs: file.folders?.docs ?? DEFAULT_DOCS,
     visibility: file.visibility ?? 'public',
     imageCapKb: file.imageCapKb ?? 300,
+    workflow: file.workflow,
   };
 }
 
