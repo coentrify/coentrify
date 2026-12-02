@@ -42,6 +42,8 @@ A model stands beside the design it answers, so the two read together. Each leve
 - A point of Behavior is answered with what moves and what sounds, `- Hatch: swings up in a second, with a creak`. None is an answer for either, with its reason.
 - A type's top config holds the point Player Sets under Identity: what of the model the player can change, `- Player Sets: the name on the hull`. A part the player sets is built to take its value while the game runs, never drawn into the 3D model or its picture.
 - A trait or a state only some models have is a config point, `- Traits` or `- States`, each model answering its own.
+- A Traits or States line, a blueprint's or a model's, may carry a note after a dash, which says whom it holds for, `- Traits: Enterable - for one tenant's`.
+- A model's traits are named on its chain, by a blueprint or by its own answer, none included.
 - A point is never named after another blueprint line: Family, Style, Scale, Materials, Decoration, Reference set or Captures.
 
 ## The Process

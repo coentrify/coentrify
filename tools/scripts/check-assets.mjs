@@ -16,7 +16,8 @@
 // blueprint, when a type has no config, when a config point is named after a blueprint line, when a kind or a
 // model is not listed in its level's overview, and when a model's page has no ## Config, names a trait that
 // does not exist, misses a state that one of its traits needs, or shows more captures than its set names.
-// Traits and states add up the chain, from each blueprint and the model's own answers, and the nearest
+// Traits and states add up the chain, from each blueprint and the model's own answers, a line read up to a
+// note after a dash, and a model's traits are named somewhere on it, none included. The nearest
 // blueprint that names a set of captures holds it. A picture shown twice counts once. A blueprint answers a point of a config on its chain in its own list,
 // above its first subsection, so a line in a subsection is never an answer. A model answers every point of
 // every config up its chain that no blueprint on the chain answers, under its ## Config, a none with its
@@ -70,6 +71,7 @@ const BARE_NONE = /^none\.?$/i;
 const BRAND_POINTS = ['brand', 'maker'];
 const LINK = /\]\(([^)\s#]+)(#[^)]*)?\)/;
 const NONE_WITH_REASON = /^none\b/i;
+const NOTE = ' - ';
 
 // The sections of a page by their heading, each with its lines.
 function sections(path) {
@@ -124,9 +126,9 @@ function traitsOf(path) {
   return traits;
 }
 
-// The names a line lists, none for a none or an open answer.
+// The names a line lists, read up to a note after a dash, none for a none or an open answer.
 function listed(value) {
-  return !value || NONE_WITH_REASON.test(value) || OPEN.test(value) ? [] : names(value);
+  return !value || NONE_WITH_REASON.test(value) || OPEN.test(value) ? [] : names(value.split(NOTE)[0]);
 }
 
 function missing(found, labels) {
@@ -305,6 +307,7 @@ function checkLevel(folder, chain) {
   const traits = [...(chain.at(-1)?.traits ?? []), ...listed(blueprint.get('traits'))];
   const states = [...(chain.at(-1)?.states ?? []), ...listed(blueprint.get('states'))];
   const captures = blueprint.get('captures') ? listed(blueprint.get('captures')) : chain.at(-1)?.captures;
+  const traitsNamed = Boolean(chain.at(-1)?.traitsNamed) || blueprint.has('traits');
 
   const overview = existsSync(overviewPath) ? sections(overviewPath) : new Map();
   if (!existsSync(overviewPath)) {
@@ -338,16 +341,16 @@ function checkLevel(folder, chain) {
       continue;
     }
     models += 1;
-    checkModel(path, toAnswer, traits, states, captures);
+    checkModel(path, toAnswer, traits, states, captures, traitsNamed);
   }
 
-  const level = { folder, points: own, answered, traits, states, captures };
+  const level = { folder, points: own, answered, traits, states, captures, traitsNamed };
   for (const kind of kinds) {
     checkLevel(join(folder, kind), [...chain, level]);
   }
 }
 
-function checkModel(path, toAnswer, chainTraits, chainStates, captures) {
+function checkModel(path, toAnswer, chainTraits, chainStates, captures, traitsNamed) {
   const old = OLD_MODEL_FIELDS.filter((field) => fields(opening(path)).has(field));
   if (old.length) {
     problems.push(`${path}: opens with fields. Move its answers under ## ${CONFIG}, a ### per group of its config, its role to the summary, its look to its Aesthetics section, and where its files and its sheet stand to the process page`);
@@ -376,6 +379,9 @@ function checkModel(path, toAnswer, chainTraits, chainStates, captures) {
     if (!link || !resolved(link[1], path, docs)) {
       problems.push(`${path}: its ${point} names no brand entry. Link the brand's entry in the content`);
     }
+  }
+  if (!traitsNamed && !model.has('traits')) {
+    problems.push(`${path}: its traits named nowhere. Name them, or none, on a blueprint up its chain, or answer Traits under its ## ${CONFIG}`);
   }
   const named = [...new Set([...chainTraits, ...listed(model.get('traits'))])];
   const states = [...chainStates, ...listed(model.get('states'))].map((state) => state.toLowerCase());
