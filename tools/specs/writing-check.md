@@ -6,7 +6,7 @@ A spec for a check that holds the shape of what an agent writes in the docs, on 
 
 - In the pre-commit hook, beside the hygiene checks, on every commit.
 - It reads only the lines a commit adds, so an older page passes until a line of it is touched. A check of the whole tree would fail at once in a project with older pages.
-- The records and the archive stay out, since nobody edits them.
+- The records and the archive stay out, since nobody edits them apart from a link repointed in the archive, which keeps its text.
 - It refuses with a message that names the page, the line and the text.
 
 ## Pointing Words
