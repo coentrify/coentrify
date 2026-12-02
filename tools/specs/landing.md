@@ -6,14 +6,15 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 
 - The script merges one branch into the main branch with `--no-ff` and the message it is given.
 - The script refuses a branch that does not hold the latest main, so the tree that lands is the one its builder checked.
-- The script refuses a branch with no worktree of its own, and names the fix: its builder rebases it. A builder's branch keeps its worktree until it lands, so only a copy is refused, and the videos always come from the worktree that recorded them.
+- The script refuses a branch with no worktree of its own when a line it adds to a page embeds a video, a retake under a name main holds included, and names the fix: its builder rebases it in its own worktree. A video stands in the worktree that recorded it alone, so the landing could copy none.
+- A branch with no worktree of its own whose added lines embed no video lands, such as a coentrify update's from the main checkout.
 - After the merge the script prints one of two lines: the checks that passed on the landed tree, from the main checks' record, or that the tree is new.
 - The script refuses while a merge is in progress, on a tree with tracked changes, off the main branch, without exactly one branch named, and with a message whose scope is not a story's or a ticket's id.
 - The script takes a lock first, and refuses while another merge holds it, so two merges never run at once.
 - After the merge, each ignored video the main tree lacks is copied from the branch's worktree, and the landing names it.
 - A video the main tree holds with other content is replaced only when the landed pages embed it, since the branch then took it again for its own ticket. Any other video stays the main tree's, named.
 - A copy clones where the disk allows, through the system's own copy, `cp -c` say: a runtime's file copy can write every byte on a disk that clones.
-- The script's last line names the steps that follow, in order: the builder's session ended, its worktree removed where `git worktree list` still names it, and the branch deleted after `git cherry`. The line names the worktree's path and the conditions of its removal, since an agent reads the line as an order: clean, its commit on main, never `--force`, and reported to the director otherwise.
+- The script's last line names the steps that follow, in order: the builder's session ended, its worktree removed where `git worktree list` still names it, and the branch deleted after `git cherry`. The line names the worktree's path and the conditions of its removal, since an agent reads the line as an order: clean, its commit on main, never `--force`, and reported to the director otherwise. For a branch with no worktree of its own, the line names no removal.
 
 ## Main Checks
 
@@ -42,7 +43,8 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 
 - A merge of a branch that holds the latest main lands it in one merge commit, its message's scope the story's id, `feat(STORY-1): description`.
 - A merge of a branch that main has moved past refuses, and main is as it was.
-- A merge of a branch rebased in a scratch worktree, removed before the merge, refuses and names the builder's rebase as the fix.
+- A merge of a branch with no worktree, whose added line embeds `/media/door-opens.mp4`, refuses and names the builder's rebase as the fix, whether main lacks the video or holds an older take of it.
+- A merge of a branch with no worktree, whose added lines embed no video, lands, and its last line names no worktree.
 - A merge on a dirty tree, off main, while the lock is held, or with a message without an id refuses and changes nothing.
 - A merge of a branch with a worktree ends with a line naming the session, the worktree's path with the conditions of its removal, and the branch.
 - Main checks with no check named refuses. With a passing and a failing check, the script prints both codes and exits with the failure.
