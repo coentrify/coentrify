@@ -1,6 +1,12 @@
 # Anchor Check
 
-A spec for a check that holds every link's anchor to a heading on its target page, and a ticket's `go` and `feedback` fields to the log ([Request Log](../../standards/records/request-log.md)).
+The base script of a check that holds every link's anchor to a heading on its target page, and a ticket's `go` and `feedback` fields to the log, and its spec ([Request Log](../../standards/records/request-log.md)).
+
+## The Base Script
+
+- `tools/scripts/anchor-check.mjs` in the installed package is the check. A project's pre-commit hook runs `node node_modules/coentrify/src/tools/scripts/anchor-check.mjs`, so an update brings every change to the check.
+- A project that needs a check of its own marks `anchor-check` as `customized` under `checks` in `coentrify.json` and runs its own script. An update then reports each change to the base script.
+- The cases under The Check run against the base script in coentrify's own tests.
 
 ## Where It Runs
 

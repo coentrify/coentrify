@@ -1,0 +1,92 @@
+// The cases of the Writing Check spec, run against the base script.
+import assert from 'node:assert/strict';
+import { afterEach, test } from 'node:test';
+import { Project } from './project.mjs';
+
+let project;
+afterEach(() => project?.remove());
+
+function check(older, staged) {
+  project = new Project().commit(older).stage(staged);
+  return project.run('writing-check.mjs');
+}
+
+test('a link whose text opens with a pointing word refuses, naming the page, the line and the text', () => {
+  const result = check({}, { 'docs/features/lamp.md': '# Lamp\n\nThe lamp takes [its bulb](/parts/bulbs).\n' });
+  assert.equal(result.status, 1);
+  assert.match(result.output, /docs\/features\/lamp\.md:3/);
+  assert.match(result.output, /"its bulb"/);
+});
+
+test('a link that names its target, a link in code and an untouched older line pass', () => {
+  const result = check(
+    { 'docs/features/lamp.md': '# Lamp\n\nThe lamp takes [its bulb](/parts/bulbs).\n' },
+    { 'docs/features/lamp.md': '# Lamp\n\nThe lamp takes [its bulb](/parts/bulbs).\n\nA lamp takes [Bulbs](/parts/bulbs) and `[its bulb](/parts/bulbs)`.\n' },
+  );
+  assert.equal(result.status, 0, result.output);
+});
+
+test('an item that opens with a personal pronoun refuses, and one that names its thing passes', () => {
+  const refused = check({}, { 'docs/design/cars/config.md': '# Config\n\n- Its points are grouped in four.\n' });
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /"Its"/);
+  project.remove();
+  const passed = check({}, { 'docs/design/cars/config.md': "# Config\n\n- A config's points are grouped in four.\n" });
+  assert.equal(passed.status, 0, passed.output);
+});
+
+test('an older line that opens with It passes', () => {
+  const result = check(
+    { 'docs/features/lamp.md': '# Lamp\n\nIt glows.\n' },
+    { 'docs/features/lamp.md': '# Lamp\n\nIt glows.\n\nA lamp hangs.\n' },
+  );
+  assert.equal(result.status, 0, result.output);
+});
+
+test('a third item with one label refuses, two pass, and an older list with no added line passes', () => {
+  const refused = check(
+    { 'docs/features/plans.md': '# Plans\n\n- Billing: monthly\n- Billing: yearly\n' },
+    { 'docs/features/plans.md': '# Plans\n\n- Billing: monthly\n- Billing: yearly\n- Billing: lifetime\n' },
+  );
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /"Billing:"/);
+  project.remove();
+  const two = check({}, { 'docs/features/plans.md': '# Plans\n\n- Billing: monthly\n- Billing: yearly\n' });
+  assert.equal(two.status, 0, two.output);
+  project.remove();
+  const older = check(
+    { 'docs/features/plans.md': '# Plans\n\n- Billing: monthly\n- Billing: yearly\n- Billing: lifetime\n' },
+    { 'docs/features/plans.md': '# Plans\n\n- Billing: monthly\n- Billing: yearly\n- Billing: lifetime\n\nA plan renews.\n' },
+  );
+  assert.equal(older.status, 0, older.output);
+});
+
+test('a word of the work refuses on a feature doc and passes in the development docs, in code and in an address', () => {
+  const refused = check({}, { 'docs/features/lamp.md': '# Lamp\n\nThe prototype tried this in a mockup.\n' });
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /"prototype"/);
+  project.remove();
+  const passed = check({}, {
+    'docs/development/phases/prototype.md': '# Prototype\n\nThe prototype tried this in a mockup.\n',
+    'docs/features/lamp.md': '# Lamp\n\nA lamp glows, as `prototype` and [Lamps](/development/prototype) show.\n',
+  });
+  assert.equal(passed.status, 0, passed.output);
+});
+
+test('an idea marked not decided refuses on a feature doc and passes on a page of the ideas', () => {
+  const refused = check({}, { 'docs/features/lamp.md': '# Lamp\n\nIdeas, not decided:\n' });
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /"not decided"/);
+  project.remove();
+  const passed = check({}, { 'docs/ideas/lamps.md': '# Lamps\n\nIdeas, not decided:\n' });
+  assert.equal(passed.status, 0, passed.output);
+});
+
+test('a word that leans on an earlier state refuses on a design page and passes in a record', () => {
+  const refused = check({}, { 'docs/design/cars/overview.md': '# Cars\n\nThe car no longer has a spoiler.\n' });
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /"no longer"/);
+  project.remove();
+  const passed = check({}, { 'docs/records/log/2026-12-02.md': '# 2026-12-02\n\nThe car no longer has a spoiler.\n' });
+  assert.equal(passed.status, 0, passed.output);
+});

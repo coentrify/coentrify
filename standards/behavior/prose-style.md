@@ -37,7 +37,7 @@ A text is written for a cold reader: one who lands from a link, a search, a capt
 - A link's text names its target, such as Bulbs, never "its bulb" or "here".
 - A text never points by position: no "as above", "see below", "the former" or "the latter".
 - A word dropped for its context is a qualifier, never the noun a sentence is about.
-- A pre-commit check refuses a link's text or an image's caption that opens with a pronoun or a pointing word, and a list item or a sentence that opens with a personal pronoun, on the lines a commit adds, built from the Writing Check spec in the tools.
+- The Writing Check, a base script in the tools, refuses a link's text or an image's caption that opens with a pronoun or a pointing word, and a list item or a sentence that opens with a personal pronoun, on the lines a commit adds.
 
 ## Related
 

@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { defineConfig } from 'vitepress';
 import { buildSidebar } from './sidebar';
 import { sidebarRefresh } from './sidebar-refresh';
-import { headingSlug } from '../scripts/heading-slug.mjs';
+import { headingSlug } from '../tools/scripts/heading-slug.mjs';
 
 const WIKI_PORT: number = 47219;
 const WIKI_BASE: string = process.env.WIKI_BASE ?? '/';

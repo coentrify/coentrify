@@ -25,7 +25,7 @@ A knowledge page reads as what is true now. The log holds who said what and when
 - No line points back at the spec or the blueprint the page answers. The page answers the spec by its shape.
 - A link to the blueprint stays where a reader needs it, such as for a rule the page takes from it.
 - The link of a part not built yet to its ticket is the one trace of the work on the page.
-- A pre-commit check refuses an added line on a knowledge page that names a demo, a prototype or a greybox, built from the Writing Check spec in the tools. A phase, a build, a playtest and a ticket stay a judgment, since each word also names things a product may hold, such as a support ticket.
+- The Writing Check, a base script in the tools, refuses an added line on a knowledge page that names a demo, a prototype or a greybox. A phase, a build, a playtest and a ticket stay a judgment, since each word also names things a product may hold, such as a support ticket.
 
 ## Decisions Alone
 

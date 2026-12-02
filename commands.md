@@ -48,6 +48,7 @@ With `update` on `automatic`, the director's setting in `coentrify.json`, the se
 - Run the update script again with `--apply`, which replaces the tracked standards, their overview lines and their entries in each module's budget list, and writes the new version.
 - Run the unlink script again, since a replaced standard brings its links back.
 - Rebuild each check or helper whose spec the plan names as changed.
+- Bring each customized check in line with its base script, where the plan names the base script as changed. A tracked check needs nothing, since its base script runs from the installed package.
 - Apply each setup change the changelog names since the project's version, the way the onboarding now reads.
 - Report the changes for a customized standard, and a standard renamed, moved or removed at the source.
 - Adopt the new standards the plan names as required at once, as part of the update, and report them: a tracked standard now rests on each.

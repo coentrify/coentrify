@@ -1,0 +1,60 @@
+// A throwaway project in a git repository, for running a base script the way a pre-commit hook does.
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SCRIPTS = fileURLToPath(new URL('../../tools/scripts/', import.meta.url));
+
+export class Project {
+  constructor(settings = {}) {
+    this.root = mkdtempSync(join(tmpdir(), 'coentrify-check-'));
+    this.git('init', '-q');
+    this.git('config', 'user.email', 'test@example.com');
+    this.git('config', 'user.name', 'Test');
+    this.write('coentrify.json', JSON.stringify({ folders: { docs: 'docs' }, ...settings }));
+  }
+
+  git(...args) {
+    const result = spawnSync('git', args, { cwd: this.root, encoding: 'utf8' });
+    if (result.status !== 0) {
+      throw new Error(`git ${args.join(' ')}: ${result.stderr}`);
+    }
+    return result.stdout;
+  }
+
+  write(path, content) {
+    mkdirSync(dirname(join(this.root, path)), { recursive: true });
+    writeFileSync(join(this.root, path), content);
+    return this;
+  }
+
+  // Writes the files and commits them, as the older state a commit starts from.
+  commit(files) {
+    for (const [path, content] of Object.entries(files)) {
+      this.write(path, content);
+    }
+    this.git('add', '-A');
+    this.git('commit', '-q', '-m', 'older state', '--allow-empty');
+    return this;
+  }
+
+  // Writes the files and stages them, as the commit the check reads.
+  stage(files) {
+    for (const [path, content] of Object.entries(files)) {
+      this.write(path, content);
+    }
+    this.git('add', '-A');
+    return this;
+  }
+
+  run(script) {
+    const result = spawnSync(process.execPath, [join(SCRIPTS, script)], { cwd: this.root, encoding: 'utf8' });
+    return { status: result.status, output: `${result.stdout}${result.stderr}` };
+  }
+
+  remove() {
+    rmSync(this.root, { recursive: true, force: true });
+  }
+}

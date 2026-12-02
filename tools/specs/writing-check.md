@@ -1,6 +1,12 @@
 # Writing Check
 
-A spec for a check that holds the shape of what an agent writes in the docs, on the lines a commit adds ([Prose Style](../../standards/behavior/prose-style.md#references)).
+The base script of a check that holds the shape of what an agent writes in the docs, on the lines a commit adds, and its spec ([Prose Style](../../standards/behavior/prose-style.md#references)).
+
+## The Base Script
+
+- `tools/scripts/writing-check.mjs` in the installed package is the check. A project's pre-commit hook runs `node node_modules/coentrify/src/tools/scripts/writing-check.mjs`, so an update brings every change to the check.
+- A project that needs a check of its own marks `writing-check` as `customized` under `checks` in `coentrify.json` and runs its own script. An update then reports each change to the base script.
+- The cases under The Check run against the base script in coentrify's own tests.
 
 ## Where It Runs
 

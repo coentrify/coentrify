@@ -1,0 +1,133 @@
+#!/usr/bin/env node
+// The Anchor Check: holds every link's anchor to a heading on its target page, and a ticket's go and feedback
+// fields to the request log.
+//
+// usage: anchor-check.mjs
+//
+// Run from the root of the project, as a step of the pre-commit hook. It reads the docs in the working tree,
+// the way the wiki build does, from the docs folder coentrify.json names, which is also the wiki's root.
+//
+// - A link with an anchor to a page of the docs, from the wiki's root, by a relative path or within its own
+//   page, lands on a heading of its target, slugged the way GitHub slugs it, a repeated heading numbered -1,
+//   -2 and on.
+// - A link to a log entry, /records/log/<date>#<hhmm>, needs that day's log and an entry heading that slugs
+//   to the anchor, and its refusal names the read-back, ## 12:57 as #1257.
+// - A ticket's go and feedback fields, <date>#<hhmm>, are held to the log the same way as such a link.
+// - A link without an anchor stays with the wiki's dead link check, and a link outside the docs is read
+//   no further.
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { posix } from 'node:path';
+import { finish, git, isDocsPage, project, proseLines } from './docs-checks.mjs';
+import { headingSlug } from './heading-slug.mjs';
+
+const NAME = 'anchors';
+const LINK = /\]\(([^)\s#]*)#([^)\s]+)\)/g;
+const OUTSIDE = /^[a-z][a-z0-9+.-]*:/i;
+const HEADING = /^#{1,6}\s+(.+?)\s*#*\s*$/;
+const LOG_FOLDER = 'records/log';
+const LOG_LINK = /^\/?records\/log\/(\d{4}-\d{2}-\d{2})(?:\.md)?$/;
+const TICKETS_FOLDER = 'development';
+const TICKET_FIELD = /^(go|feedback):\s*(\d{4}-\d{2}-\d{2})#(\S+)\s*$/;
+const FRONT_MATTER = '---';
+const ENTRY = /^##\s+(\d{1,2}):(\d{2})\b/;
+const MARKDOWN = '.md';
+const FENCE = '```';
+
+const { docs } = project();
+const ids = new Map();
+
+// Every heading's anchor on a page, a repeated one numbered.
+function anchorsOf(page) {
+  if (!ids.has(page)) {
+    const found = new Set();
+    const seen = new Map();
+    let inCode = false;
+    for (const line of readFileSync(page, 'utf8').split('\n')) {
+      if (line.trimStart().startsWith(FENCE)) {
+        inCode = !inCode;
+      }
+      const heading = inCode ? null : line.match(HEADING);
+      if (heading) {
+        const slug = headingSlug(heading[1]);
+        const count = seen.get(slug) ?? 0;
+        found.add(count === 0 ? slug : `${slug}-${count}`);
+        seen.set(slug, count + 1);
+      }
+    }
+    ids.set(page, found);
+  }
+  return ids.get(page);
+}
+
+// The page a link's address names, from the wiki's root with a leading slash, beside the page otherwise,
+// with or without .md, or undefined when no page of the docs has it.
+function target(address, page) {
+  const base = address.startsWith('/') ? posix.join(docs, address) : posix.join(posix.dirname(page), address);
+  return [base, `${base}${MARKDOWN}`, posix.join(base, 'index.md')].find(
+    (path) => existsSync(path) && statSync(path).isFile() && path.endsWith(MARKDOWN),
+  );
+}
+
+// The entries of a day's log, read back the way a link names them, for a refusal that shows the fix.
+function readBack(log) {
+  return proseLines(readFileSync(log, 'utf8'))
+    .map(([, line]) => line.match(ENTRY))
+    .filter(Boolean)
+    .map((entry) => `## ${entry[1]}:${entry[2]} as #${entry[1]}${entry[2]}`);
+}
+
+function checkLogEntry(where, date, anchor) {
+  const log = posix.join(docs, LOG_FOLDER, `${date}${MARKDOWN}`);
+  if (!existsSync(log)) {
+    return `${where}: names the log entry ${date}#${anchor}, and the request log has no page for ${date}. Link a day the log holds (Anchor Check)`;
+  }
+  if (anchorsOf(log).has(anchor)) {
+    return undefined;
+  }
+  const entries = readBack(log);
+  return `${where}: names the log entry ${date}#${anchor}, which no heading of ${log} slugs to. Read the entry's heading back${entries.length ? `: ${entries.join(', ')}` : ''} (Anchor Check)`;
+}
+
+const problems = [];
+const pages = git(['ls-files', '--cached', '--others', '--exclude-standard', '--', docs])
+  .split('\n')
+  .filter((path) => path && isDocsPage(path, docs) && existsSync(path));
+
+for (const page of pages) {
+  const text = readFileSync(page, 'utf8');
+  for (const [number, line] of proseLines(text)) {
+    for (const [, address, anchor] of line.matchAll(LINK)) {
+      if (OUTSIDE.test(address)) {
+        continue;
+      }
+      const where = `${page}:${number}`;
+      const log = address.match(LOG_LINK);
+      if (log) {
+        const problem = checkLogEntry(where, log[1], anchor);
+        if (problem) {
+          problems.push(problem);
+        }
+        continue;
+      }
+      const linked = address === '' ? page : target(address, page);
+      if (linked && !anchorsOf(linked).has(anchor)) {
+        problems.push(`${where}: links ${address}#${anchor}, which names no heading of ${linked}. Link a heading the page has, slugged the way GitHub slugs it (Anchor Check)`);
+      }
+    }
+  }
+  const inTickets = page.startsWith(`${posix.join(docs, TICKETS_FOLDER)}/`);
+  const lines = text.split('\n');
+  if (inTickets && lines[0] === FRONT_MATTER) {
+    for (let index = 1; index < lines.length && lines[index] !== FRONT_MATTER; index += 1) {
+      const field = lines[index].match(TICKET_FIELD);
+      if (field) {
+        const problem = checkLogEntry(`${page}:${index + 1}, ${field[1]}`, field[2], field[3]);
+        if (problem) {
+          problems.push(problem);
+        }
+      }
+    }
+  }
+}
+
+finish(NAME, problems);

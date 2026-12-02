@@ -34,7 +34,7 @@ A hierarchy gives every page the right focus level, for efficient and effective 
 - An abbreviation the project coins is spelled out where a page first uses it, headings included, the short form in brackets after: Single Source Of Truth (SSOT). Common ones, UI or CPU, need no spelling out.
 - One short sentence per list item. Several facts become several items or a short paragraph under a heading, never a long list of long items.
 - Good organization beats both lists and prose: structure first, then in each section a short paragraph or a short list, never one long list across subjects.
-- Items that open with the same label, `- Billing:` say, become a heading of that label with a short list of the items under it, so the page reads in chunks. A pre-commit check refuses three or more such items in a list a commit adds a line to, built from the Writing Check spec in the tools.
+- Items that open with the same label, `- Billing:` say, become a heading of that label with a short list of the items under it, so the page reads in chunks. The Writing Check, a base script in the tools, refuses three or more such items in a list a commit adds a line to.
 - A one-line statement under a heading is a spec that leads to a test.
 - Plans, logs and changelogs keep their own shapes.
 

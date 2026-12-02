@@ -16,7 +16,9 @@
 // - a new standard that a replaced tracked standard now links to, which the project rests on, to adopt
 // - a new standard in a module the project adopted, and a new module, worth considering
 // - the overview line of a customized standard that changed, to show the director
-// - a tool spec that changed, so the project rebuilds what it built from it
+// - a tool spec that changed, so the project rebuilds what it built from it, apart from the spec of a base
+//   script the project runs tracked, which the update itself brings
+// - a base script that changed, for a check the project runs customized, to bring its own in line
 // - the unlink script, once the replaced standards bring their links back
 //
 // With --adopt it adopts the standards and modules the director accepted, once the project is at the
@@ -42,6 +44,9 @@ const SOURCE_FOLDER = 'src';
 const TARBALL_ROOT = 'package';
 const STANDARDS = 'standards';
 const SPECS = 'tools/specs';
+const BASE_SCRIPTS = 'tools/scripts';
+const SCRIPT = '.mjs';
+const CUSTOMIZED = 'customized';
 const INDEX_PAGE = 'overview.md';
 const BUDGET_LIST = 'budget-exceptions.json';
 const MARKDOWN = '.md';
@@ -501,7 +506,14 @@ const budgets = [...modules.keys()]
   .sort()
   .map((module) => [module, mergedBudget(module)])
   .filter(([, list]) => list !== null);
-const specs = changes(old, current, SPECS, '--name-only');
+const checks = config.checks ?? {};
+const runsTracked = (spec) => checks[spec.slice(SPECS.length + 1, -MARKDOWN.length)] === TRACKED;
+const specs = changes(old, current, SPECS, '--name-only').filter((spec) => !runsTracked(spec));
+const changedScripts = new Set(changes(old, current, BASE_SCRIPTS, '--name-only'));
+const ownChecks = Object.keys(checks)
+  .filter((name) => checks[name] === CUSTOMIZED)
+  .map((name) => `${BASE_SCRIPTS}/${name}${SCRIPT}`)
+  .filter((script) => changedScripts.has(script));
 const diff = (path) => `git diff --no-index ${old}/${path} ${current}/${path}`;
 
 console.log(`# Update from ${start} to ${end}\n`);
@@ -550,6 +562,10 @@ for (const [module] of budgets) {
 console.log(`\nSpecs that changed, rebuild what the project built from them: ${specs.length}`);
 for (const spec of specs) {
   console.log(`- ${spec}: ${diff(spec)}`);
+}
+console.log(`\nBase scripts that changed, for a check the project runs customized: ${ownChecks.length}`);
+for (const script of ownChecks) {
+  console.log(`- ${script}: ${diff(script)}`);
 }
 if (ownSource.length) {
   console.log(`\nModules with a source of their own, left out: ${ownSource.join(', ')}`);

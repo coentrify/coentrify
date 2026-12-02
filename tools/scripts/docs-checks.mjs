@@ -1,0 +1,113 @@
+// What the checks on a project's docs share: the project's settings, the staged text and the lines a commit
+// adds, the prose of a page outside code, and which pages are knowledge pages.
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { posix } from 'node:path';
+
+const PROJECT_FILE = 'coentrify.json';
+const DEFAULT_DOCS = 'docs';
+const FENCE = '```';
+const CODE_SPAN = /`[^`]*`/g;
+const LINK_ADDRESS = /\]\([^)]*\)/g;
+const HUNK = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/gm;
+const NO_KNOWLEDGE_FOLDERS = new Set(['development', 'records', 'workspace', 'ideas']);
+const UNREAD_FOLDERS = ['records', 'development/archive'];
+const FRONT_PAGE = 'index.md';
+const MARKDOWN = '.md';
+
+export function git(args) {
+  return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+}
+
+// The project's settings from coentrify.json, each with its default.
+export function project() {
+  const file = existsSync(PROJECT_FILE) ? JSON.parse(readFileSync(PROJECT_FILE, 'utf8')) : {};
+  return {
+    docs: file.folders?.docs ?? DEFAULT_DOCS,
+    visibility: file.visibility ?? 'public',
+    imageCapKb: file.imageCapKb ?? 300,
+  };
+}
+
+// The paths a commit adds, changes or renames with a change, by git's status letter.
+export function stagedChanges() {
+  return git(['diff', '--cached', '--name-status', '-M'])
+    .split('\n')
+    .filter(Boolean)
+    .map((row) => row.split('\t'))
+    .map(([status, ...paths]) => ({ status, path: paths.at(-1) }))
+    .filter(({ status }) => status.startsWith('A') || status.startsWith('M') || (status.startsWith('R') && status !== 'R100'));
+}
+
+export function stagedText(path) {
+  return git(['show', `:${path}`]);
+}
+
+// The numbers of the lines a commit adds to a page, in its staged text.
+export function addedLines(path) {
+  const numbers = new Set();
+  for (const match of git(['diff', '--cached', '--unified=0', '--', path]).matchAll(HUNK)) {
+    const start = Number(match[1]);
+    const count = match[2] === undefined ? 1 : Number(match[2]);
+    for (let number = start; number < start + count; number += 1) {
+      numbers.add(number);
+    }
+  }
+  return numbers;
+}
+
+// Every line outside a code block, by its number, with its code spans taken out.
+export function proseLines(text) {
+  const lines = [];
+  let inCode = false;
+  text.split('\n').forEach((line, index) => {
+    const fence = line.trimStart().startsWith(FENCE);
+    if (fence) {
+      inCode = !inCode;
+    } else if (!inCode) {
+      lines.push([index + 1, line.replace(CODE_SPAN, '``')]);
+    }
+  });
+  return lines;
+}
+
+// A prose line without its link addresses, for a word that only counts in the text a reader sees.
+export function withoutAddresses(line) {
+  return line.replace(LINK_ADDRESS, '](');
+}
+
+function relative(path, docs) {
+  return path.startsWith(`${docs}/`) ? path.slice(docs.length + 1) : undefined;
+}
+
+export function isDocsPage(path, docs) {
+  return path.endsWith(MARKDOWN) && relative(path, docs) !== undefined;
+}
+
+// The records and the archive, which nobody edits, so no check reads them.
+export function isUnread(path, docs) {
+  const inside = relative(path, docs);
+  return inside !== undefined && UNREAD_FOLDERS.some((folder) => inside.startsWith(`${folder}/`));
+}
+
+// A knowledge page: every page of the docs but the development docs, the records, the workspace docs, the
+// ideas and the wiki's front page.
+export function isKnowledgePage(path, docs) {
+  const inside = relative(path, docs);
+  if (inside === undefined || !path.endsWith(MARKDOWN) || inside === FRONT_PAGE) {
+    return false;
+  }
+  return !posix.dirname(inside).split('/').some((folder) => NO_KNOWLEDGE_FOLDERS.has(folder));
+}
+
+// Prints the problems and ends with exit code 1, or ends quietly when there are none.
+export function finish(name, problems) {
+  if (problems.length === 0) {
+    return;
+  }
+  console.error(`${name}: ${problems.length} problem${problems.length === 1 ? '' : 's'}`);
+  for (const problem of problems) {
+    console.error(`- ${problem}`);
+  }
+  process.exit(1);
+}

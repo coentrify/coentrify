@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
-import { headingSlug } from './heading-slug.mjs';
+import { headingSlug } from '../tools/scripts/heading-slug.mjs';
 
 const STANDARDS_FOLDER = 'standards';
 const INDEX_PAGE = 'overview.md';

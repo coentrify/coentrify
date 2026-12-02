@@ -1,6 +1,12 @@
 # Image Check
 
-A spec for a check that holds the size cap on the images a project tracks in its docs, and keeps reference pictures out of a repository that is not private ([Docs Folder Structure](../../standards/docs/docs-folder-structure.md#images), [Asset Layers: Parts And Stand-Ins](../../standards/gamedev/asset-layers-parts-and-stand-ins.md#a-real-world-object)).
+The base script of a check that holds the size cap on the images a project tracks in its docs, and keeps reference pictures out of a repository that is not private, and its spec ([Docs Folder Structure](../../standards/docs/docs-folder-structure.md#images), [Asset Layers: Parts And Stand-Ins](../../standards/gamedev/asset-layers-parts-and-stand-ins.md#a-real-world-object)).
+
+## The Base Script
+
+- `tools/scripts/image-check.mjs` in the installed package is the check. A project's pre-commit hook runs `node node_modules/coentrify/src/tools/scripts/image-check.mjs`, so an update brings every change to the check.
+- A project that needs a check of its own marks `image-check` as `customized` under `checks` in `coentrify.json` and runs its own script. An update then reports each change to the base script.
+- The cases under The Check run against the base script in coentrify's own tests.
 
 ## Where It Runs
 
@@ -10,7 +16,7 @@ A spec for a check that holds the size cap on the images a project tracks in its
 ## The Cap
 
 - The check reads every image file under the docs that a commit adds or changes, at its staged size.
-- The cap is the project's, 300 KB by default, counted as 300,000 bytes.
+- The cap is the project's, `imageCapKb` in `coentrify.json`, 300 by default, counted as 300,000 bytes.
 - An image past the cap refuses.
 - The check reads only what a commit adds or changes, so an older image passes until a commit changes it. A check of the whole tree would fail at once in a project with older images.
 

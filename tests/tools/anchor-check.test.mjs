@@ -1,0 +1,72 @@
+// The cases of the Anchor Check spec, run against the base script.
+import assert from 'node:assert/strict';
+import { afterEach, test } from 'node:test';
+import { Project } from './project.mjs';
+
+let project;
+afterEach(() => project?.remove());
+
+function check(files) {
+  project = new Project().stage(files);
+  return project.run('anchor-check.mjs');
+}
+
+const LOG = 'docs/records/log/2026-10-25.md';
+
+test('a link to a log entry passes against its heading, and refuses against another, naming the read-back', () => {
+  const passed = check({ [LOG]: '# 2026-10-25\n\n## 12:57\n', 'docs/features/lamp.md': '[Asked](/records/log/2026-10-25#1257)\n' });
+  assert.equal(passed.status, 0, passed.output);
+  project.remove();
+  const refused = check({ [LOG]: '# 2026-10-25\n\n## 12:55\n', 'docs/features/lamp.md': '[Asked](/records/log/2026-10-25#1257)\n' });
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /## 12:55 as #1255/);
+});
+
+test('a link to a day with no log refuses', () => {
+  const result = check({ 'docs/features/lamp.md': '[Asked](/records/log/2026-10-25#1257)\n' });
+  assert.equal(result.status, 1);
+  assert.match(result.output, /no page for 2026-10-25/);
+});
+
+test('a link to the second entry of one time passes', () => {
+  const result = check({ [LOG]: '# 2026-10-25\n\n## 12:57\n\n## 12:57\n', 'docs/features/lamp.md': '[Asked](/records/log/2026-10-25#1257-1)\n' });
+  assert.equal(result.status, 0, result.output);
+});
+
+test("a ticket's go and feedback fields are held to the log", () => {
+  const ticket = 'docs/development/features/FEAT-1-lamp.md';
+  const passed = check({
+    'docs/records/log/2026-10-23.md': '# 2026-10-23\n\n## 14:05\n',
+    [ticket]: '---\ngo: 2026-10-23#1405\nfeedback: 2026-10-23#1405\n---\n\n# Lamp\n',
+  });
+  assert.equal(passed.status, 0, passed.output);
+  project.remove();
+  const refused = check({
+    'docs/records/log/2026-10-23.md': '# 2026-10-23\n\n## 14:06\n',
+    [ticket]: '---\ngo: 2026-10-23#1405\n---\n\n# Lamp\n',
+  });
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /FEAT-1-lamp\.md:2, go/);
+});
+
+test('a link to a heading of a page passes, and refuses once the heading is gone', () => {
+  const passed = check({ 'docs/features/upload.md': '# Upload\n\n## Retries\n', 'docs/features/lamp.md': '[Retries](/features/upload#retries)\n' });
+  assert.equal(passed.status, 0, passed.output);
+  project.stage({ 'docs/features/upload.md': '# Upload\n\n## Resumes\n' });
+  const refused = project.run('anchor-check.mjs');
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /names no heading of docs\/features\/upload\.md/);
+});
+
+test('a link within its own page and a relative link are held as well', () => {
+  const result = check({
+    'docs/features/upload.md': '# Upload\n\n## Retries\n\nSee [Retries](#retries) and [Lamp](lamp.md#glow).\n',
+    'docs/features/lamp.md': '# Lamp\n\n## Glow\n',
+  });
+  assert.equal(result.status, 0, result.output);
+});
+
+test('a link to another site with an anchor passes unread', () => {
+  const result = check({ 'docs/features/lamp.md': '[Docs](https://example.com/page#nowhere)\n' });
+  assert.equal(result.status, 0, result.output);
+});
