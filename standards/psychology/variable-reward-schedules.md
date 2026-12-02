@@ -16,7 +16,7 @@ Irregular rewards keep a player exploring, and the line between curiosity and co
 ## Limits
 
 - The evidence on harm covers paid, random rewards. The evidence says nothing against a find that rewards curiosity.
-- What separates the two is not settled research. Real money, a reward detached from the act, and play that runs on after the fun has gone are the warning signs.
+- What separates paid random rewards from a find that rewards curiosity is not settled research. Real money, a reward detached from the act, and play that runs on after the fun has gone are the warning signs.
 
 ## The Laws On It
 

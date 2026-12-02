@@ -50,7 +50,7 @@ The onboarding writes `coentrify.json`, and the director changes it after.
 - `contributor` - left out by default. Set to `true`, the project may file changes at the source.
 - `filing` - for a contributor: `review` by default, where the director looks at an issue before it is filed at the source, or `automatic`, where the subagent files it on its own
 - `agency` - left out by default, which means `manual`. How far the agent goes on its own with a creative choice: `manual`, `assisted`, `guided` or `autonomous` ([Creative Agency](standards/autonomy/creative-agency.md))
-- `libraries` - left out by default. Each library the project contributes to, by name, with its `source` and a `filing` of its own, as above ([Library Feedback](standards/docs/library-feedback.md))
+- `libraries` - left out by default. Each library the project contributes to, by name, with its `source` and a `filing` of its own, which takes the values of the project's `filing` ([Library Feedback](standards/docs/library-feedback.md))
 - `visibility` - `private` or `public`, the director's setting, left out by default, which reads as `public`. Only a private repository keeps reference pictures ([Asset Layers: Parts And Stand-Ins](standards/gamedev/asset-layers-parts-and-stand-ins.md#a-real-world-object)). A repository that turns public publishes its history, the reference pictures in it included.
 - `checks` - every base script the project runs from the installed package, by name, with its state, as a standard has one ([Tools](tools/overview.md#base-scripts))
 - `imageCapKb` - left out by default, which means 300. The size cap of a tracked image in the docs, in KB of 1,000 bytes ([Docs Folder Structure](standards/docs/docs-folder-structure.md#images))

@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Catalogs internal debt: infrastructure friction, tooling gaps, missing abstractions. Things developers trip over but real users never see. Distinct from user-facing bugs and third-party feedback - see the split below.
+Catalogs internal debt: infrastructure friction, tooling gaps, missing abstractions. Things developers trip over but real users never see. Distinct from user-facing bugs and third-party feedback, as [Bug / Debt / Feedback Split](#bug--debt--feedback-split) says.
 
 ## Why
 

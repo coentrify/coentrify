@@ -20,7 +20,7 @@ An agent can reproduce the actual bug and fix it.
 
 - Title: `# Bugs`.
 - Overview list: flat dash list, one bullet per bug, formatted as ``- <description> (`<priority>`)``. Always present, even when there's only one bug. Sorted by priority, highest first.
-- Per bug: `## <title>` subheading, then the bug shape below.
+- Per bug: `## <title>` subheading, then the shape under [Bug Shape](#bug-shape).
 
 ## Bug Shape
 

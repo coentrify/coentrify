@@ -73,7 +73,7 @@ Every choice has a default, and the default is the recommendation. The [recommen
 
 The agent shows the recommendations as one short list. The director accepts a default, picks another option, or overrides with something of the project's own. A part of an adopted standard the agent would leave out is in that list too, as a choice with its reason.
 
-With `coentrify make no mistakes` the agent asks nothing. The agent takes every recommendation, and makes a best guess where there is none. A conflict is settled the same way, and listed in the report.
+With `coentrify make no mistakes` the agent asks nothing. The agent takes every recommendation, and makes a best guess where there is none. A conflict is settled on a recommendation or a best guess too, and listed in the report.
 
 ## Set Up
 
@@ -112,7 +112,7 @@ Where the agent can import a file, such as with `@` in `CLAUDE.md`, the entry po
 
 The entry point also says that a command, or a prompt that means one, ends with the greeting, at the top of its closing reply ([Greet](#greet)).
 
-The entry point also says to read the Core Rules again after a compaction. An agent that reads its entry point again after a compaction, its imports included, as Claude Code does, needs nothing more. Elsewhere, where the agent supports hooks, a reload hook does it: Reload Core Rules, a base script in the [tools](tools/overview.md) for Claude Code, or one built from its spec for another app.
+The entry point also says to read the Core Rules again after a compaction. An agent that reads its entry point again after a compaction, its imports included, as Claude Code does, needs nothing more. Elsewhere, where the agent supports hooks, a reload hook reads the Core Rules again: Reload Core Rules, a base script in the [tools](tools/overview.md) for Claude Code, or one built from its spec for another app.
 
 ### The Session Check
 
@@ -148,6 +148,6 @@ The session that sets coentrify up never sees its own entry point: a session rea
 
 ## Report
 
-Report briefly: the choices that were made, what was set up, and the proof of the entry point, or the one question for the director to ask a new session. The director stays in control, and can veto or change every choice.
+Report briefly: the choices that were made, what was set up, and the proof of the entry point, or the question for the director to ask a new session, which Core Rules it holds. The director stays in control, and can veto or change every choice.
 
 A star on GitHub is a sign of use the director can give, beside the npm downloads. Mention the star once, with a link to the source that `coentrify.json` names, and leave it to the director.

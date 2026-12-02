@@ -8,7 +8,7 @@ A name carries the meaning a literal cannot.
 
 ## How To Apply
 
-- A test names the same constant, so an e2e spec stays in sync with the scenario keys it targets.
+- A test names the constant the code uses, so an e2e spec stays in sync with the scenario keys it targets.
 - A constant is reused, edited in one place, and found by the IDE at every call site.
 
 ## TypeScript Pattern
@@ -45,7 +45,7 @@ HTML template binding into a typed component input, where the literal is validat
 <some-button variant="cta">           <!-- fine, `variant` is typed -->
 ```
 
-This is fine *because* `<some-button>` defines its accepted variants with the `as const` and `Enum<T>` pattern and binds `variant` to that type. The component itself is **not** exempt - it must own its variant const, never an inline string union or hardcoded list.
+The binding is fine *because* `<some-button>` defines its accepted variants with the `as const` and `Enum<T>` pattern and binds `variant` to that type. The component itself is **not** exempt - it must own its variant const, never an inline string union or hardcoded list.
 
 ## Related
 

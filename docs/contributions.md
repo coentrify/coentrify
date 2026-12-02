@@ -33,7 +33,7 @@ An issue takes the shape that [File A Change With Coentrify](../standards/behavi
 
 ## The Conduct
 
-This repository has no `coentrify.json` of its own, so a harness change here is always reviewed, by the steps below.
+This repository has no `coentrify.json` of its own, so a harness change here is always reviewed, by the steps of The Conduct.
 
 
 - Discuss each change with the director one by one before it is applied: what it asks, the context the audit found, an opinion and a recommendation, then the director's go. One change per message, kept brief, and the next only after that go.

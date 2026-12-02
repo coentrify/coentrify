@@ -13,7 +13,7 @@ A change report proves a change and shows how far it spread, so the work is revi
 - The Problem (feature: *Before*) - what the user saw, with a screenshot.
 - Context & Reproduction - conditions, where it appears, steps, expected vs actual.
 - Analysis - root cause in a sentence or two. A bug is smoke, name the fire.
-- The Sweep - grep for siblings of the same pattern. Record what else was affected (screenshots) and what was verified clean. This is what earns trust.
+- The Sweep - grep for siblings of the same pattern. Record what else was affected (screenshots) and what was verified clean. The sweep is what earns trust.
 - The Fix (feature: *After*) - what changed, with before/after images at every location the sweep named.
 - Verification - how the fix was confirmed: test added, e2e, type check, manual. Never an unconfirmed fix.
 - Impact (feature: *Benefit*, led with) - user-facing effect, plus follow-ups linked out.
@@ -23,7 +23,7 @@ Drop sections that don't apply. Screenshots over prose. Videos only when the poi
 
 ## Deliverable
 
-Where a project keeps a changelog per version, that page is the record and this report is not written ([Changelog Per Version](../records/changelog-per-version.md)). Elsewhere the report is a page in the docs wiki, kept so the team can always go back and see what changed: a per-target changelog with a curated newest-first index, entry pages dated and slugged, screenshots stored alongside. A project keeps its own mechanics for this (wiki paths, asset folder, index format) in its docs.
+Where a project keeps a changelog per version, that page is the record and no change report is written ([Changelog Per Version](../records/changelog-per-version.md)). Elsewhere the report is a page in the docs wiki, kept so the team can always go back and see what changed: a per-target changelog with a curated newest-first index, entry pages dated and slugged, screenshots stored alongside. A project keeps its own mechanics for this (wiki paths, asset folder, index format) in its docs.
 
 ## How To Apply
 

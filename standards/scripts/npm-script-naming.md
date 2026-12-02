@@ -24,7 +24,7 @@ A verb names the kind of run, such as these:
 
 ## Contexts (Run By Automation)
 
-Format: `<context>:<thing>`. Each automation context gets its own entry scripts, distinct from the human-run tasks above. The `hooks:` and `ci:` prefixes are examples of the general pattern: one prefix per context.
+Format: `<context>:<thing>`. Each automation context gets its own entry scripts, distinct from the human-run tasks under [Tasks](#tasks-run-by-humans-or-shared). The `hooks:` and `ci:` prefixes are examples of the general pattern: one prefix per context.
 
 An entry script calls a task, such as `"hooks:pre-commit": "npm run lint"`, so a context and a human run one command that cannot drift. When a context needs a command of its own, that command is a task as well, such as `lint:ci`, and the entry script calls it.
 

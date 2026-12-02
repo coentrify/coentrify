@@ -17,7 +17,7 @@ Does a current model still need the rule, or does the model always do this corre
 ## Three Kinds
 
 - Decisions - laws, naming, templates and the workflow. A model cannot know a decision, so these stay. 169 standards, after four moved in from the tool facts.
-- Tool facts - the pitfalls of one tool, such as Angular or Playwright. These stay while the tool behaves that way. 16 standards, after four went and four moved to the decisions.
+- Tool facts - the pitfalls of one tool, such as Angular or Playwright. Tool facts stay while the tool behaves that way. 16 standards, after four went and four moved to the decisions.
 - Corrections of agent behavior - the candidates. 17 standards: 13 of the first 15, ruled, and four added since, not probed yet.
 
 The sort comes from each standard's line in its overview, so a standard can still move.

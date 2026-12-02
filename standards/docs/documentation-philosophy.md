@@ -20,7 +20,7 @@ Each doc has a narrow job. Don't cram specifications into an overview. Don't cra
 
 ## No Meta About The Doc Inside The Doc
 
-Don't open a doc with a paragraph explaining what the doc is for or how to read it ("Known bugs in the current build. Each entry links to..."). That kind of rule lives in the template or standard for the doc type. The doc itself jumps straight to content - readers know what `bugs.md` is from the filename and the H1.
+Don't open a doc with a paragraph explaining what the doc is for or how to read it ("Known bugs in the current build. Each entry links to..."). A rule on what a doc is for, or how to read it, lives in the template or standard for the doc type. The doc itself jumps straight to content - readers know what `bugs.md` is from the filename and the H1.
 
 ## User-Facing Concepts
 

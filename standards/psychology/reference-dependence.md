@@ -15,7 +15,7 @@ What the player sees means something only against what stands beside it, or what
 
 ## Limits
 
-- The reference moves. Steady growth turns into the new normal, and the start keeps its pull only while the game keeps it in view, with a revisit or a before and after.
+- The reference moves. Steady growth turns into the new normal, and the start keeps its pull only while the game keeps the start in view, with a revisit or a before and after.
 - Contrast sharpens an impression and leaves the absolute level counting too.
 
 ## The Laws On It

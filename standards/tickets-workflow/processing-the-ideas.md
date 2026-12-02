@@ -16,7 +16,7 @@ A pile of a hundred ideas stays findable, and nothing fixes a phase or a design 
 ## How To Apply
 
 - Sort: every entry gets the phase that will use it. An entry with several destinations is processed in parts.
-- An entry's phase stands beside it in the dump, as a tag at its end, the phase's name in backticks, such as `Gameplay`. No table of its own holds the phases, and a hygiene check fails an entry without its tag.
+- An entry's phase stands beside it in the dump, as a tag at its end, the phase's name in backticks, such as `Gameplay`. No separate table holds the phases, and a hygiene check fails an entry without its tag.
 - A detail within a topic, such as a single side character, a side quest, a reference or a name in a game, is Content: it waits in the dump until its content is made ([Content Template](../gamedev/content-template.md)).
 - What needs no later phase is processed at once: a law, a rule about the process, a choice about the launch.
 - Everything else waits until its phase is next, or starts earlier where its phase allows it, as a game's lore does ([Work Tracking: Phases](work-tracking-phases.md)). Then the waiting ideas are processed per topic, never per entry, only as deep as the phase's gate needs: every entry of the topic that the gate needs is read, what stands now is kept, and a conflict goes to the director.

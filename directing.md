@@ -49,7 +49,7 @@ Each setting trades your attention for speed. Start from the defaults, and turn 
 
 ## Your Hats
 
-Next to the agents, you are the rest of the team. You wear the product owner's hat when you choose what comes next, the designer's when you decide how it looks and feels, and the tech lead's when you judge a trade-off an agent puts in front of you. Saying which hat you wear helps: "as the designer, the red goes". An agent can argue from each hat's view, and the decision stays yours.
+Next to the agents, you are the rest of the team. You wear the product owner's hat when you choose what comes next, the designer's when you decide how the product looks and feels, and the tech lead's when you judge a trade-off an agent puts in front of you. Saying which hat you wear helps: "as the designer, the red goes". An agent can argue from each hat's view, and the decision stays yours.
 
 ## Tightening And Loosening
 

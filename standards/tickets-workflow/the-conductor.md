@@ -24,7 +24,7 @@ The director has an always open line to all of the work: every thought goes in a
 - A landing is one line: `STORY-2 - User Onboarding - is ready for acceptance`. A debt story's line names its Veto lines: `STORY-5 - Upgrade The Build - merged. Veto: <line>`.
 - A finding is filed first and then named by its id: `Critical bug found - BUG-123 - Fix Draft Loss On Reload`. Nothing is surfaced in the chat alone, since a chat can close at any moment ([Note Issues](../behavior/note-issues.md)).
 - What stands in a ticket is never repeated in the chat: what was built, a builder's decisions, what is unverified. The conductor's own decisions stand in the ticket's Veto section.
-- Past these lines the chat carries only a call the director has to make now, or a failure, each with its ticket's id.
+- Past the lines for filings, landings and findings, the chat carries only a call the director has to make now, or a failure, each with its ticket's id.
 
 ## Before Anything Lands
 

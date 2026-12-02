@@ -59,7 +59,7 @@ Example:
 
 ### Other Rules
 
-- No state-marker tags like `(auth required)` on cases. A case that is about such a state lives in that feature's own spec.
+- No state-marker tags like `(auth required)` on cases. A case about a state such as being signed in lives in the spec of the feature that owns the state.
 - Steps stay brief, succinct, and functional - no selectors, no component names, no implementation language. Literal UI labels in backticks are allowed (e.g. `Save`).
 
 ## Stable IDs

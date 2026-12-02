@@ -51,7 +51,7 @@ The standards are a foundation. A project is meant to pick, override and extend.
 - Override a standard where the project differs.
 - Add standards of the project's own.
 
-Anyone can build a version of coentrify of their own on the same foundation.
+Anyone can build a version of coentrify of their own on coentrify's foundation.
 
 ### Other Sources
 

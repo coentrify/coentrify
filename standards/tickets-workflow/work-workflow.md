@@ -2,7 +2,7 @@
 
 Every piece of work takes one path: the director's words are logged, turned into tickets and refined until ready, given a go, built from the plan, checked against the Definition of Done, accepted and archived. The director's time goes to the creative side, steering, deciding and testing the product. Everything between the director's words and a landed, provable change is the agents' job. Refinement should feel like play: its chores are automated step by step, by code where code can decide and by an agent's judgment where it cannot.
 
-This policy is strict on purpose. The policy starts as a best guess and tightens itself: see Tightening at the end. A ticket's shape is in [Ticket Template](ticket-template.md), its tracking in [Work Tracking](work-tracking.md), the agents' roles in [Agent Roles](agent-roles.md), the main session's in [The Conductor](the-conductor.md), and what changes for a game in [Game Work Workflow](../gamedev/game-work-workflow.md).
+This policy is strict on purpose. The policy starts as a best guess and tightens itself, as [Tightening](#tightening) says. A ticket's shape is in [Ticket Template](ticket-template.md), its tracking in [Work Tracking](work-tracking.md), the agents' roles in [Agent Roles](agent-roles.md), the main session's in [The Conductor](the-conductor.md), and what changes for a game in [Game Work Workflow](../gamedev/game-work-workflow.md).
 
 ## Why
 

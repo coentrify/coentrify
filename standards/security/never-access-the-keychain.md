@@ -1,6 +1,6 @@
 # Never Access The Keychain
 
-Never access the director's macOS keychain. Do not run `security find-internet-password`, `security find-generic-password`, `security dump-keychain`, or any other `security` / keychain query, and do not script around them. This is a hard boundary.
+Never access the director's macOS keychain. Do not run `security find-internet-password`, `security find-generic-password`, `security dump-keychain`, or any other `security` / keychain query, and do not script around them. The keychain is a hard boundary.
 
 ## Why
 

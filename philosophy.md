@@ -26,7 +26,7 @@ The writing lives with the work. The docs sit beside the code, and the standards
 
 Layering is structure in small, dedicated pieces. Layering starts from single responsibility: one piece, one job. A small piece is easier to check and harder to get wrong, and a small piece gives focus.
 
-Every layer rests on the layer below, and is made solid before the next layer goes on top. The same shape repeats at every scale, from a whole project down to a single page.
+Every layer rests on the layer below, and is made solid before the next layer goes on top. Layering repeats at every scale, from a whole project down to a single page.
 
 Two layers can be held against each other. A gap between the two layers shows what is missing.
 
@@ -40,7 +40,7 @@ Two layers can be held against each other. A gap between the two layers shows wh
 
 Harmony is tension held in balance. Two forces pull in opposite directions, and neither wins. A suspension bridge stands because of tension, and so does a project.
 
-The tension lives between standards and inside them: brevity pulls at completeness, and strictness pulls at pragmatism. Creative humans pull toward change, and rigid systems pull toward what was written. Agents do the work in between, held by both.
+The tension lives between standards and inside them: brevity pulls at completeness, and strictness pulls at pragmatism. Creative humans pull toward change, and rigid systems pull toward what was written. Agents do the work in between, held by the humans and the systems alike.
 
 Keep both sides of a tension. Fine-tune the balance between the two sides, and weigh how far the tuning goes. Dropping one side breaks the bridge, and averaging the two produces mush.
 
