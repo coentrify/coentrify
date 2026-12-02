@@ -90,3 +90,20 @@ test('a word that leans on an earlier state refuses on a design page and passes 
   const passed = check({}, { 'docs/records/log/2026-12-02.md': '# 2026-12-02\n\nThe car no longer has a spoiler.\n' });
   assert.equal(passed.status, 0, passed.output);
 });
+
+test('a standards folder inside the docs stays out of the knowledge pages\' rules, and the pronoun rule holds there', () => {
+  project = new Project({ folders: { docs: 'docs', standards: 'docs/standards' } }).commit({}).stage({
+    'docs/standards/gamedev/phases.md': '# Phases\n\nThe demo follows the prototype.\n',
+  });
+  assert.equal(project.run('writing-check.mjs').status, 0, project.run('writing-check.mjs').output);
+  project.remove();
+  project = new Project({ folders: { docs: 'docs', standards: 'docs/standards' } }).commit({}).stage({
+    'docs/features/phases.md': '# Phases\n\nThe demo follows the prototype.\n',
+  });
+  assert.equal(project.run('writing-check.mjs').status, 1);
+  project.remove();
+  project = new Project({ folders: { docs: 'docs', standards: 'docs/standards' } }).commit({}).stage({
+    'docs/standards/gamedev/phases.md': '# Phases\n\n- It opens with the concept.\n',
+  });
+  assert.equal(project.run('writing-check.mjs').status, 1);
+});

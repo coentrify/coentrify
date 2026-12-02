@@ -6,6 +6,7 @@ import { posix } from 'node:path';
 
 const PROJECT_FILE = 'coentrify.json';
 const DEFAULT_DOCS = 'docs';
+const DEFAULT_STANDARDS = 'standards';
 const FENCE = '```';
 const CODE_SPAN = /`[^`]*`/g;
 const LINK_ADDRESS = /\]\([^)]*\)/g;
@@ -24,6 +25,7 @@ export function project() {
   const file = existsSync(PROJECT_FILE) ? JSON.parse(readFileSync(PROJECT_FILE, 'utf8')) : {};
   return {
     docs: file.folders?.docs ?? DEFAULT_DOCS,
+    standards: file.folders?.standards ?? DEFAULT_STANDARDS,
     visibility: file.visibility ?? 'public',
     imageCapKb: file.imageCapKb ?? 300,
     workflow: file.workflow,
@@ -92,10 +94,10 @@ export function isUnread(path, docs) {
 }
 
 // A knowledge page: every page of the docs but the development docs, the records, the workspace docs, the
-// ideas and the wiki's front page.
-export function isKnowledgePage(path, docs) {
+// ideas, the wiki's front page and the standards, wherever coentrify.json keeps them.
+export function isKnowledgePage(path, docs, standards = DEFAULT_STANDARDS) {
   const inside = relative(path, docs);
-  if (inside === undefined || !path.endsWith(MARKDOWN) || inside === FRONT_PAGE) {
+  if (inside === undefined || !path.endsWith(MARKDOWN) || inside === FRONT_PAGE || path.startsWith(`${standards}/`)) {
     return false;
   }
   return !posix.dirname(inside).split('/').some((folder) => NO_KNOWLEDGE_FOLDERS.has(folder));

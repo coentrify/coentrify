@@ -64,7 +64,7 @@ function labelOf(text) {
   return words.length <= MAX_LABEL_WORDS && label[1].trim() !== '' ? label[1].trim() : undefined;
 }
 
-const { docs } = project();
+const { docs, standards } = project();
 const problems = [];
 const pages = stagedChanges()
   .map(({ path }) => path)
@@ -73,7 +73,7 @@ const pages = stagedChanges()
 for (const page of pages) {
   const added = addedLines(page);
   const prose = proseLines(stagedText(page));
-  const knowledge = isKnowledgePage(page, docs);
+  const knowledge = isKnowledgePage(page, docs, standards);
   for (const [number, line] of prose) {
     if (!added.has(number)) {
       continue;

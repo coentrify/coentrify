@@ -36,7 +36,7 @@ The base script of a check that holds the shape of what an agent writes in the d
 ## The Work On A Knowledge Page
 
 - On a knowledge page, the check refuses an added line that names demo, prototype or greybox in any form, outside code and link addresses ([Docs State Knowledge](../../standards/docs/docs-state-knowledge.md#the-product-alone)).
-- The development docs, the records, the workspace docs, the ideas and the wiki's front page are no knowledge pages.
+- The development docs, the records, the workspace docs, the ideas, the wiki's front page and the standards, wherever `coentrify.json` keeps them, are no knowledge pages.
 - A phase, a build, a playtest and a ticket stay a judgment, and pass.
 
 ## An Idea Not Decided
@@ -56,5 +56,6 @@ The base script of a check that holds the shape of what an agent writes in the d
 - An added line "- Its points are grouped in four" refuses, naming the page, the line and the word. "- A config's points are grouped in four" passes, and so does an older line that opens with "It".
 - A commit that adds a third `- Billing:` item to a list refuses, naming the page, the line and the label. A list with two such items passes, and so does an older list no line was added to.
 - An added line "The prototype tried this in a mockup" on a feature doc refuses, naming the page, the line and the word. The same line on a page of the development docs passes, and so does the word inside code or a link's address.
+- With the standards in `docs/standards`, an added line "The demo follows the prototype" on a standard passes, the same line on a feature page refuses, and an added item "- It opens with the concept" on a standard refuses.
 - An added line "Ideas, not decided:" on a feature doc refuses, naming the page, the line and the phrase. The same line on a page of the ideas passes.
 - An added line "The car no longer has a spoiler" on a design page refuses, naming the page, the line and the words. The same line in a record passes.
