@@ -3,21 +3,26 @@
 //
 // usage: check-assets.mjs [assets folder] [design folder]
 //
-// Run from the root of the project. The assets folder defaults to docs/assets and holds a folder per asset
-// type: an overview.md with a line per asset under ## Entries and a line per shared part under ## Parts,
-// and a page per asset and per part. The design folder defaults to docs/design and holds style.md, a page
-// per asset type with its ## Blueprint, and traits.md for the game's own traits, if it has any. The traits
-// come from Asset Traits in the installed package, beside the game's own.
+// Run from the root of the project. The design folder defaults to docs/design and holds style.md, traits.md
+// for the game's own traits, if it has any, and the design of every asset type: a folder per type with
+// overview.md, which lists the type's assets under ## Entries, blueprint.md with its ## Blueprint, and a
+// page per part or base the type's assets share. A simple type keeps a single page, <type>.md, with its
+// ## Blueprint and its ## Entries. The assets folder defaults to docs/assets and holds a folder per type
+// with a page per asset, and nothing else. The traits come from Asset Traits in the installed package,
+// beside the game's own.
 //
-// It fails when the style leaves a field empty, when a type with assets has no design page, when a blueprint
+// It fails when the style leaves a field empty, when a type with assets has no blueprint, when a blueprint
 // does not link the style, leaves a field empty or names a meta spec point after one of its own lines, when
-// a page in a type's folder is not listed in its overview, and when an asset's page leaves a field empty,
-// its sheet included, which is none for an asset without a shape, or names a trait that does not exist, or
-// misses a state that one of its traits needs. A blueprint answers a point in its own list, above its first
-// subsection, so a line in a subsection is never an answer. An asset answers every point of its blueprint's
-// meta spec that the blueprint does not answer itself, a none with its reason, and an asset with a sheet
-// leaves no point open. A Brand or Maker answer links an existing brand entry, relative to the page or from
-// the root of the docs with a leading slash, with or without .md.
+// a page in a type's assets folder is not listed under its ## Entries, and when an asset's page leaves a
+// field empty, its sheet included, which is none for an asset without a shape, or names a trait that does
+// not exist, or misses a state that one of its traits needs. A blueprint answers a point in its own list,
+// above its first subsection, so a line in a subsection is never an answer. An asset answers every point of
+// its blueprint's meta spec that the blueprint does not answer itself, a none with its reason, and an asset
+// with a sheet leaves no point open. A sheet answered none, with or without its reason, is no sheet. A
+// Brand or Maker answer links an existing brand entry, relative to the page or from the root of the docs
+// with a leading slash, with or without .md. A folder under the assets that git ignores, such as the
+// unused folder beside the images, is no asset type.
+import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,11 +34,12 @@ const CATALOG = fileURLToPath(new URL('../../standards/gamedev/asset-traits.md',
 const STYLE = 'style.md';
 const OWN_TRAITS = 'traits.md';
 const OVERVIEW = 'overview.md';
+const BLUEPRINT_PAGE = 'blueprint.md';
+const UNUSED = 'unused';
 const MARKDOWN = '.md';
 const ROOT_MARK = '/';
 const BLUEPRINT = 'Blueprint';
 const ENTRIES = 'Entries';
-const PARTS = 'Parts';
 const STYLE_FIELDS = ['Realism', 'Detail', 'Palette', 'Materials', 'Light', 'References'];
 const BLUEPRINT_FIELDS = ['Style', 'Scale', 'Materials', 'Decoration', 'Reference set', 'Meta spec'];
 const META_SPEC = 'meta spec';
@@ -133,6 +139,19 @@ function linked(lines, page, docs) {
   return { found, dead };
 }
 
+// A folder git ignores, or the unused folder beside the images, which holds no asset type.
+function ignored(path) {
+  return basename(path) === UNUSED || spawnSync('git', ['check-ignore', '-q', path]).status === 0;
+}
+
+function folders(path) {
+  return existsSync(path)
+    ? readdirSync(path, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory() && !ignored(join(path, entry.name)))
+        .map((entry) => entry.name)
+    : [];
+}
+
 const args = process.argv.slice(2);
 if (args.length > 2 || args.some((arg) => arg.startsWith('-'))) {
   console.error(USAGE);
@@ -142,19 +161,15 @@ const assets = args[0] ?? DEFAULT_ASSETS;
 const design = args[1] ?? DEFAULT_DESIGN;
 const docs = dirname(assets);
 const stylePath = join(design, STYLE);
-const types = existsSync(assets)
-  ? readdirSync(assets, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name)
-      .sort()
-  : [];
-const blueprints = existsSync(design)
+// A simple type's single page: one in the design folder that holds a blueprint.
+const simple = existsSync(design)
   ? readdirSync(design)
       .filter((file) => file.endsWith(MARKDOWN) && ![STYLE, OWN_TRAITS].includes(file))
       .filter((file) => sections(join(design, file)).has(BLUEPRINT))
-      .sort()
+      .map((file) => basename(file, MARKDOWN))
   : [];
-if (types.length === 0 && blueprints.length === 0 && !existsSync(stylePath)) {
+const types = [...new Set([...folders(design), ...simple, ...folders(assets)])].sort();
+if (types.length === 0 && !existsSync(stylePath)) {
   console.log(`assets: ${assets} and ${design} hold no assets yet.`);
   process.exit(0);
 }
@@ -177,57 +192,59 @@ if (existsSync(ownTraits)) {
   }
 }
 
-// The points every asset of a type answers: its meta spec, less what its blueprint answers itself.
-const pointsOf = new Map();
-for (const file of blueprints) {
-  const path = join(design, file);
-  const blueprint = fields(ownList(sections(path).get(BLUEPRINT)));
-  const empty = missing(blueprint, BLUEPRINT_FIELDS);
-  if (empty.length) {
-    problems.push(`${path}, ${BLUEPRINT}: no ${empty.join(', ')}`);
-  }
-  if (blueprint.get('style') && !blueprint.get('style').includes(STYLE)) {
-    problems.push(`${path}, ${BLUEPRINT}: the style line does not link ${STYLE}`);
-  }
-  const all = names(blueprint.get(META_SPEC) ?? '');
-  const lines = BLUEPRINT_FIELDS.map((label) => label.toLowerCase());
-  const clashing = all.filter((point) => lines.includes(point.toLowerCase()));
-  if (clashing.length) {
-    problems.push(`${path}, ${BLUEPRINT}: the meta spec names ${clashing.join(', ')}, a line of the blueprint itself. Give the point another name`);
-  }
-  for (const point of all.filter((point) => BARE_NONE.test(blueprint.get(point.toLowerCase()) ?? ''))) {
-    problems.push(`${path}, ${BLUEPRINT}: ${point} is none with no reason. Write it as none - and the reason`);
-  }
-  pointsOf.set(basename(file, MARKDOWN), all.filter((point) => clashing.includes(point) || !blueprint.get(point.toLowerCase())));
-}
-
+let blueprints = 0;
 let count = 0;
 for (const type of types) {
-  const folder = join(assets, type);
-  const overview = join(folder, OVERVIEW);
-  if (!pointsOf.has(type)) {
-    problems.push(`${folder}: no ${join(design, `${type}${MARKDOWN}`)} with a ## ${BLUEPRINT}. A type's blueprint is a design page`);
+  const folder = join(design, type);
+  const single = join(design, `${type}${MARKDOWN}`);
+  const inFolder = existsSync(folder) && statSync(folder).isDirectory();
+  const blueprintPath = inFolder ? join(folder, BLUEPRINT_PAGE) : single;
+  const listPath = inFolder ? join(folder, OVERVIEW) : single;
+  const assetFolder = join(assets, type);
+  const pages = existsSync(assetFolder) ? readdirSync(assetFolder).filter((file) => file.endsWith(MARKDOWN)) : [];
+
+  // The points every asset of the type answers: its meta spec, less what its blueprint answers itself.
+  let points = [];
+  const blueprintLines = existsSync(blueprintPath) ? sections(blueprintPath).get(BLUEPRINT) : undefined;
+  if (!blueprintLines) {
+    problems.push(`${blueprintPath}: no ## ${BLUEPRINT}. A type's blueprint stands in its design, in ${join(folder, BLUEPRINT_PAGE)}, or in ${single} for a simple type`);
+  } else {
+    blueprints += 1;
+    const blueprint = fields(ownList(blueprintLines));
+    const empty = missing(blueprint, BLUEPRINT_FIELDS);
+    if (empty.length) {
+      problems.push(`${blueprintPath}, ${BLUEPRINT}: no ${empty.join(', ')}`);
+    }
+    if (blueprint.get('style') && !blueprint.get('style').includes(STYLE)) {
+      problems.push(`${blueprintPath}, ${BLUEPRINT}: the style line does not link ${STYLE}`);
+    }
+    const all = names(blueprint.get(META_SPEC) ?? '');
+    const lines = BLUEPRINT_FIELDS.map((label) => label.toLowerCase());
+    const clashing = all.filter((point) => lines.includes(point.toLowerCase()));
+    if (clashing.length) {
+      problems.push(`${blueprintPath}, ${BLUEPRINT}: the meta spec names ${clashing.join(', ')}, a line of the blueprint itself. Give the point another name`);
+    }
+    for (const point of all.filter((point) => BARE_NONE.test(blueprint.get(point.toLowerCase()) ?? ''))) {
+      problems.push(`${blueprintPath}, ${BLUEPRINT}: ${point} is none with no reason. Write it as none - and the reason`);
+    }
+    points = all.filter((point) => clashing.includes(point) || !blueprint.get(point.toLowerCase()));
   }
-  if (!existsSync(overview)) {
-    problems.push(`${overview}: missing, the page that lists the type's assets under ## ${ENTRIES}`);
-    continue;
-  }
-  const page = sections(overview);
-  if (!page.has(ENTRIES)) {
-    problems.push(`${overview}: no ## ${ENTRIES}`);
-  }
-  const entries = linked(page.get(ENTRIES) ?? [], overview, docs);
-  const parts = linked(page.get(PARTS) ?? [], overview, docs);
-  for (const target of [...entries.dead, ...parts.dead]) {
-    problems.push(`${overview}: links ${target}, which is no page`);
-  }
-  const listed = [...entries.found, ...parts.found];
-  for (const file of readdirSync(folder).filter((file) => file.endsWith(MARKDOWN) && file !== OVERVIEW)) {
-    if (!listed.includes(join(folder, file))) {
-      problems.push(`${join(folder, file)}: not listed in ${overview}, under ## ${ENTRIES} or ## ${PARTS}`);
+
+  const list = existsSync(listPath) ? sections(listPath) : new Map();
+  if (!list.has(ENTRIES)) {
+    if (pages.length || inFolder) {
+      problems.push(`${listPath}: no ## ${ENTRIES}, the list of the type's assets`);
     }
   }
-  const points = pointsOf.get(type) ?? [];
+  const entries = linked(list.get(ENTRIES) ?? [], listPath, docs);
+  for (const target of entries.dead) {
+    problems.push(`${listPath}: links ${target}, which is no page`);
+  }
+  for (const file of pages) {
+    if (!entries.found.includes(join(assetFolder, file))) {
+      problems.push(`${join(assetFolder, file)}: not listed in ${listPath}, under ## ${ENTRIES}. A type's assets folder holds a page per asset, and nothing else`);
+    }
+  }
   for (const path of entries.found) {
     count += 1;
     const entry = fields(opening(path));
@@ -255,7 +272,7 @@ for (const type of types) {
     }
     const sheet = entry.get('sheet') ?? '';
     const open = points.filter((point) => OPEN.test(entry.get(point.toLowerCase()) ?? ''));
-    if (sheet && !NONE.test(sheet) && open.length) {
+    if (sheet && !NONE_WITH_REASON.test(sheet) && open.length) {
       problems.push(`${path}: has a sheet, and leaves ${open.join(', ')} open. A spec answers its meta spec before its sheet is drawn`);
     }
     const named = NONE.test(entry.get('traits') ?? '') ? [] : names(entry.get('traits') ?? '');
@@ -277,4 +294,4 @@ if (problems.length) {
   console.error(`assets: ${problems.length} problem${problems.length === 1 ? '' : 's'}\n${problems.map((problem) => `- ${problem}`).join('\n')}`);
   process.exit(1);
 }
-console.log(`assets: the style, ${blueprints.length} blueprints and ${count} assets in ${design} and ${assets} hold.`);
+console.log(`assets: the style, ${blueprints} blueprints and ${count} assets in ${design} and ${assets} hold.`);

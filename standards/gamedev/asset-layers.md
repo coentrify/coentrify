@@ -9,7 +9,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 ## The Layers
 
 - The style - the look of the whole game, in `docs/design/style.md`, set by the style sample ([Game Phases: Design](game-phases-design.md#first-playable)) and starting from an Art Style pick ([Game Flavors: Art Style](game-flavors-art-style.md)). Every blueprint links it.
-- The blueprint - what a type adds to the style, on its design page ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
+- The blueprint - what a type adds to the style, in its type's design ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
 - The traits - what the player can do with an asset, picked from a catalog, like the use cases of a feature ([Asset Traits](asset-traits.md)).
 - The spec - an asset's answers to its type's meta spec, given before its sheet is drawn ([Asset List Template](asset-list-template.md)): its states, animations and sounds, which cover what its traits need, and for an asset with a shape its measurements, kept as data.
 - The sheet - for an asset with a shape, its views drawn from those measurements, in a few options where the choice is open, for the director to pick.

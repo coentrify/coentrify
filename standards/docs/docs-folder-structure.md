@@ -20,8 +20,8 @@ Every folder answers one question, so a reader knows where a fact belongs before
 - `docs/workspace/` - the cross-cutting concern docs as flat files: `authentication.md`, `design-system.md`, `testing.md` and the like ([Workspace Template](workspace-template.md)).
 - `docs/lore/` - in a game, the decided lore, the skeleton: the story, its key characters and how its parts connect ([Game Phases: Design](../gamedev/game-phases-design.md#lore)).
 - `docs/world/` - in a game, the decided world: its places, how they connect and how big it is ([Game Phases: Design](../gamedev/game-phases-design.md#world-building)).
-- `docs/design/` - in a game, what it is made of: its laws, its style, and a page per asset type with the type's blueprint ([Asset List Template](../gamedev/asset-list-template.md)).
-- `docs/assets/<type>/` - in a game, the assets of a type: an overview, and a page per asset with its spec and captures, never its files.
+- `docs/design/` - in a game, what it is made of: its laws, its style, and the design of every asset type in `docs/design/<type>/`: its overview, its blueprint and the parts its assets share ([Asset List Template](../gamedev/asset-list-template.md)).
+- `docs/assets/<type>/` - in a game, the assets of a type: a page per asset with its spec and captures, never its files, and nothing else.
 - `docs/content/<kind>/` - in a game, the decided content, a folder per kind such as `characters/` and `questlines/`: an overview with the kind's fields and entries, and a file per entry ([Content Template](../gamedev/content-template.md)).
 
 ## Ideas
