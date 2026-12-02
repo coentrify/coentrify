@@ -13,6 +13,7 @@ const MODULE_LINE = /^- \[([^\]]+)\]\(([^/]+)\/overview\.md\)/;
 const TITLE = /^# (.+)$/m;
 const COUNT_LINE = /^- \S+ standards in \S+ modules: .*$/m;
 const FIRST_SECTION = /^## /m;
+const GENERATED_LINE = /^(## .+|- (Added|Changed|Renamed|Moved|Removed) .+|)$/;
 const LEADING_THE = /^the /i;
 const CHECK_FLAG = '--check';
 const NUMBER_WORDS = [
@@ -170,6 +171,11 @@ const countLine = `- ${standards.reduce((sum, count) => sum + count, 0)} standar
 const text = readFileSync(page, 'utf8');
 const start = text.search(FIRST_SECTION);
 const head = (start === -1 ? text : text.slice(0, start)).trimEnd();
+// A line below the lists of standards would be lost in the rebuild, so the script stops and names it.
+const stray = start === -1 ? undefined : text.slice(start).split('\n').find((row) => !GENERATED_LINE.test(row));
+if (stray !== undefined) {
+  fail(`${page} holds a line below its lists of standards, which the rebuild would drop: "${stray}". Move it up among the summary's items, above the first ## heading`);
+}
 if (!COUNT_LINE.test(head)) {
   fail(`${page} has no line that counts the standards, such as "- 196 standards in 21 modules: one changed"`);
 }

@@ -16,6 +16,7 @@ The checks this repository runs on itself.
 - The pre-commit hook refuses a commit that changes a standard without naming it on the page of the latest version.
 - The pre-commit hook also refuses an added line on a markdown page, the changelog aside, on which a sentence or a list item opens with a personal pronoun: it, its, they, their, them, he, she, his or her. An older line passes until a commit touches it.
 - `npm run changelog:standards` writes that list, and the line that counts it, from what changed since the last tag. With `-- --check` the command only fails when the page does not match.
+- The command stops at a line below the lists of standards, which a rebuild would drop, and names the line, so a summary's item is never lost.
 - A standard that is back at its text in the latest version tag passes without a name: the hook refuses an entry for it, so the entry leaves the changelog in the same commit.
 - Once the latest version is tagged, the hook refuses a change to a standard until the page of the next version is open.
 - A clone without a version tag cannot tell, and the hook says so.
