@@ -23,12 +23,12 @@ A blueprint is a decision about the game, and an asset is a thing made from it. 
 - A type's `overview.md` holds `## Entries`, a line per asset: its link and one line of description. Where the type shares parts, `## Parts` lists them the same way.
 - An asset is a page of its own, named as the game names it.
 - A part that a type shares, such as a sound model or a printed part every asset wears, is a page of its own, and every asset links it.
-- A page states its spec as a short summary, to the point.
+- An asset's page and a part's page each read as a page about one thing ([Docs Are Hierarchical, Explicit And Short](../docs/docs-are-hierarchical-explicit-and-short.md#a-page)): the title, a summary of a line or two, then a section per subject with its captures.
 - The docs hold no asset: a page holds the spec and the captures that prove it, and the files stay with the build.
 
 ## Every Entry
 
-An asset's page opens with its fields, a line each.
+An asset's fields stand between the summary and the first section, a line each, each answer in a few words. A field with more to say links the section that says it.
 
 - `- For:` its role in play, in a sentence.
 - `- Traits:` what the player can do with it, by name, or none ([Asset Traits](asset-traits.md)).
