@@ -28,7 +28,8 @@ A model stands beside the design it answers, so the two read together. Each leve
 
 - A blueprint stands under `## Blueprint`. A type's top blueprint opens with `- Style:`, a link to `style.md`, then what the type adds to the style ([Asset Layers](asset-layers.md)).
 - A top blueprint's lines: `- Scale:` the size of who uses it, `- Materials:`, `- Decoration:`, `- Reference set:` or none, and `- Captures:` the set of captures each model's page shows, such as by day with its lights off, at night with its lights on, and from the back.
-- A kind may name its own set of captures, in place of its family's.
+- A longer set of captures stands in groups under a `### Captures` subsection of the blueprint, in place of the line, a line per group, so no list stands inside a list: `- Car: by day, at night and from the back` and `- Sprite: the reference and the sheet's views`. The set is every group's names together.
+- A kind may name its own set of captures, on the line or in groups, in place of its family's.
 - `- Traits:` and `- States:` name what every model below the blueprint can do and the states it has ([Asset Traits](asset-traits.md)). A kind adds its own traits and states to its family's, and a model's page never repeats them. A model's variants and animations go with its states.
 - A blueprint answers a point of a config on its chain where the answer holds for every model below it, with its reason, `- Doors: none - nothing of the kind opens`, and its models never repeat it. A blueprint answers in its own list, above its first subsection, where its guidelines and artistic choices follow ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
 - A top blueprint links to where its models are shown together ([Shown Together](game-design-laws-own-style.md#shown-together)).

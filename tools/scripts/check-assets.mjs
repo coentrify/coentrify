@@ -18,7 +18,9 @@
 // does not exist, misses a state that one of its traits needs, or shows more captures than its set names.
 // Traits and states add up the chain, from each blueprint and the model's own answers, a line read up to a
 // note after a dash, and a model's traits are named somewhere on it, none included. The nearest
-// blueprint that names a set of captures holds it. A picture shown twice counts once. A blueprint answers a point of a config on its chain in its own list,
+// blueprint that names a set of captures holds it, on its Captures line or under its ### Captures, a line per
+// group, - <Group>: <names>, the set every group's names together, and a blueprint with both fails. A picture
+// shown twice counts once. A blueprint answers a point of a config on its chain in its own list,
 // above its first subsection, so a line in a subsection is never an answer. A model answers every point of
 // every config up its chain that no blueprint on the chain answers, under its ## Config, a none with its
 // reason. A Brand or Maker answer links an existing brand entry, relative to the page or from the root of the docs with a
@@ -52,6 +54,8 @@ const BLUEPRINT_LINES = [FAMILY, ...TOP_FIELDS].map((label) => label.toLowerCase
 const IMAGE = /!\[[^\]]*\]\(([^)\s]+)|<img[^>]*\ssrc="([^"]+)"/g;
 const HEADING = /^## (.+)$/;
 const SUBSECTION = /^### /;
+const CAPTURES_SUBSECTION = /^### Captures\s*$/;
+const CAPTURES = 'Captures';
 const FIELD = /^- ([^:]+): ?(.*)$/;
 const POINT = /^- (.+)$/;
 const IN_PAGE_LINK = /^- \[[^\]]+\]\(#[^)]*\)\s*$/;
@@ -123,6 +127,18 @@ function traitsOf(path) {
 // The names a line lists, read up to a note after a dash, none for a none or an open answer.
 function listed(value) {
   return !value || NONE_WITH_REASON.test(value) || OPEN.test(value) ? [] : names(value.split(NOTE)[0]);
+}
+
+// The set of captures under a blueprint's ### Captures, every group's names together, or undefined without
+// the subsection.
+function captureGroups(lines) {
+  const start = lines.findIndex((line) => CAPTURES_SUBSECTION.test(line));
+  if (start === -1) {
+    return undefined;
+  }
+  const end = lines.findIndex((line, index) => index > start && SUBSECTION.test(line));
+  const groups = lines.slice(start + 1, end === -1 ? lines.length : end).map((line) => line.match(FIELD)).filter(Boolean);
+  return [...new Set(groups.flatMap((group) => listed(group[2].trim())))];
 }
 
 function missing(found, labels) {
@@ -240,12 +256,19 @@ function checkLevel(folder, chain) {
   const answered = new Set(chain.flatMap((level) => [...level.answered]));
   const blueprintLines = existsSync(blueprintPath) ? sections(blueprintPath).get(BLUEPRINT) : undefined;
   const blueprint = blueprintLines ? fields(ownList(blueprintLines)) : new Map();
+  const grouped = blueprintLines ? captureGroups(blueprintLines) : undefined;
   if (!blueprintLines) {
     problems.push(`${blueprintPath}: no ## ${BLUEPRINT}. Every level of a type has its blueprint in ${BLUEPRINT_PAGE}`);
   } else {
     blueprints += 1;
+    if (grouped && blueprint.has(CAPTURES.toLowerCase())) {
+      problems.push(`${blueprintPath}, ${BLUEPRINT}: names its captures on a ${CAPTURES} line and under ### ${CAPTURES}. Keep one: the line for a short set, or a line per group under the subsection`);
+    }
+    if (grouped?.length === 0) {
+      problems.push(`${blueprintPath}, ${BLUEPRINT}: ### ${CAPTURES} holds no group. Give it a line per group, - <Group>: <names>`);
+    }
     if (top) {
-      const empty = missing(blueprint, TOP_FIELDS);
+      const empty = missing(blueprint, TOP_FIELDS.filter((field) => !(grouped && field === CAPTURES)));
       if (empty.length) {
         problems.push(`${blueprintPath}, ${BLUEPRINT}: no ${empty.join(', ')}`);
       }
@@ -274,7 +297,8 @@ function checkLevel(folder, chain) {
   // Traits and states add up the chain, and the nearest set of captures holds.
   const traits = [...(chain.at(-1)?.traits ?? []), ...listed(blueprint.get('traits'))];
   const states = [...(chain.at(-1)?.states ?? []), ...listed(blueprint.get('states'))];
-  const captures = blueprint.get('captures') ? listed(blueprint.get('captures')) : chain.at(-1)?.captures;
+  const onLine = blueprint.get('captures') ? listed(blueprint.get('captures')) : undefined;
+  const captures = grouped ?? onLine ?? chain.at(-1)?.captures;
   const traitsNamed = Boolean(chain.at(-1)?.traitsNamed) || blueprint.has('traits');
 
   const overview = existsSync(overviewPath) ? sections(overviewPath) : new Map();

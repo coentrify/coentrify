@@ -14,11 +14,11 @@ const MODEL = '# Lamp\n\nA lamp, for light at the desk.\n\n## Config\n\n### Iden
 let project;
 afterEach(() => project?.remove());
 
-function props(model = MODEL) {
+function props(model = MODEL, blueprint = BLUEPRINT) {
   project = new Project().stage({
     'docs/design/style.md': STYLE,
     'docs/design/props/overview.md': '# Props\n\n## Models\n\n- [Lamp](models/lamp.md) - the desk lamp\n',
-    'docs/design/props/blueprint.md': BLUEPRINT,
+    'docs/design/props/blueprint.md': blueprint,
     'docs/design/props/config.md': CONFIG,
     'docs/design/props/models/lamp.md': model,
   });
@@ -35,4 +35,45 @@ test('a model that leaves a point of its config unanswered fails, naming the poi
   assert.equal(result.status, 1);
   assert.match(result.output, /the config's Paint unanswered/);
   assert.doesNotMatch(result.output, /Identity|Outside/);
+});
+
+const GROUPS = '\n### Captures\n\n- Lamp: by day, at night and from above\n- Sprite: the reference and the sheet\n';
+const GROUPED = `${BLUEPRINT.replace('- Captures: by day, and from above\n', '')}${GROUPS}`;
+const shots = (count) => `\n## Captures\n\n${Array.from({ length: count }, (_, index) => `![Shot ${index}](lamp-${index}.png)\n`).join('')}`;
+
+test("a blueprint's captures in groups under ### Captures make one set, which a model's page holds to", () => {
+  const passed = props(`${MODEL}${shots(5)}`, GROUPED);
+  assert.equal(passed.status, 0, passed.output);
+  project.remove();
+  const refused = props(`${MODEL}${shots(6)}`, GROUPED);
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /shows 6 captures, past the 5 of its set: by day, at night, from above, the reference, the sheet/);
+});
+
+test('a blueprint that names its captures on a line and in groups fails, naming both', () => {
+  const result = props(MODEL, `${BLUEPRINT}${GROUPS}`);
+  assert.equal(result.status, 1);
+  assert.match(result.output, /names its captures on a Captures line and under ### Captures/);
+});
+
+test("a kind's groups of captures stand in place of its family's set", () => {
+  const kind = (blueprint) => {
+    project = new Project().stage({
+      'docs/design/style.md': STYLE,
+      'docs/design/props/overview.md': '# Props\n\n## Kinds\n\n- [Lamps](lamps/overview.md) - the lamps\n',
+      'docs/design/props/blueprint.md': BLUEPRINT,
+      'docs/design/props/config.md': CONFIG,
+      'docs/design/props/lamps/overview.md': '# Lamps\n\n## Models\n\n- [Lamp](models/lamp.md) - the desk lamp\n',
+      'docs/design/props/lamps/blueprint.md': blueprint,
+      'docs/design/props/lamps/models/lamp.md': `${MODEL}${shots(3)}`,
+    });
+    return project.run('check-assets.mjs');
+  };
+  const family = '# Lamps Blueprint\n\n## Blueprint\n\n- Family: [Props](../blueprint.md)\n';
+  const passed = kind(`${family}\n### Captures\n\n- Lamp: by day and at night\n- Sprite: the sheet\n`);
+  assert.equal(passed.status, 0, passed.output);
+  project.remove();
+  const refused = kind(family);
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /shows 3 captures, past the 2 of its set/);
 });
