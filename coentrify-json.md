@@ -46,6 +46,7 @@ The onboarding writes `coentrify.json`, and the director changes it after.
 - `filing` - for a contributor: `review` by default, where the director looks at an issue before it is filed at the source, or `automatic`, where the subagent files it on its own
 - `agency` - left out by default, which means `manual`. How far the agent goes on its own with a creative choice: `manual`, `assisted`, `guided` or `autonomous` ([Creative Agency](standards/autonomy/creative-agency.md))
 - `libraries` - left out by default. Each library the project contributes to, by name, with its `source` and a `filing` of its own, as above ([Library Feedback](standards/docs/library-feedback.md))
+- `visibility` - `private` or `public`, the director's setting, left out by default, which reads as `public`. Only a private repository keeps reference pictures ([Asset Layers: Parts And Stand-Ins](standards/gamedev/asset-layers-parts-and-stand-ins.md#a-real-world-object)). A repository that turns public publishes its history, the reference pictures in it included.
 
 A module whose standards come from somewhere else can carry a `source` of its own.
 
@@ -75,5 +76,6 @@ A check built from its spec in the [tools](tools/overview.md) keeps the file tru
 - A state is `tracked` or `customized`.
 - `healing`, `filing` and `update` are `automatic` or `review`, and `filing` stands only beside `contributor: true`.
 - `agency` is `manual`, `assisted`, `guided` or `autonomous`.
+- `visibility` is `private` or `public`.
 
 With `--staged`, as a pre-commit step, the check also refuses a commit that changes a tracked standard by hand. The commit passes once the state is `customized`, when the commit changes the version, as an update does, when it adopts a standard, which brings the links to it back, or when the staged file matches its source in the installed coentrify, apart from the links the unlink script removes.

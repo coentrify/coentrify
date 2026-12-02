@@ -13,7 +13,10 @@ A part of an asset starts flat, or from the real object it stands for, and a sta
 - A part that stands for a real-world object, such as a road sign, a bank note or a postage stamp, starts from that object's real measures, layout and lettering, looked up or asked from the director as a reference.
 - The part's spec names the object it stands for and its real measures.
 - The game changes what the part says. A form that is protected gets its spin ([References Stay References](game-design-laws-own-style.md#references-stay-references)).
-- The reference itself stays out of the repository.
+- A picture of the reference stays in the repository only while the repository is private, as `visibility` in `coentrify.json` says.
+- A reference picture stays under the image cap of [Docs Folder Structure](../docs/docs-folder-structure.md#images), and a page shows two at most.
+- A reference picture's file name opens with `reference-`, so the Image Check finds it.
+- A reference picture is no part of the game, and needs no license beside it ([License Beside The File](license-beside-the-file.md)).
 
 ## A Stand-In
 
