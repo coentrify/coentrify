@@ -28,9 +28,15 @@ A spec for a check that holds the shape of what an agent writes in the docs, on 
 - The development docs, the records, the workspace docs, the ideas and the wiki's front page are no knowledge pages.
 - A phase, a build, a playtest and a ticket stay a judgment, and pass.
 
+## An Idea Not Decided
+
+- On a knowledge page, it refuses an added line that says "not decided" or "undecided" in any letter case, outside code and link addresses ([Docs State Knowledge](../../standards/docs/docs-state-knowledge.md#decisions-alone)).
+- Another wording of an idea not decided stays a judgment.
+
 ## The Check
 
 - A link `[its bulb](/parts/bulbs)` on an added line refuses, naming the page, the line and the text.
 - `[Bulbs](/parts/bulbs)` passes, a link in code passes, and an untouched older line passes.
 - A commit that adds a third `- Billing:` item to a list refuses, naming the page, the line and the label. A list with two such items passes, and so does an older list no line was added to.
 - An added line "The prototype tried this in a mockup" on a feature doc refuses, naming the page, the line and the word. The same line on a page of the development docs passes, and so does the word inside code or a link's address.
+- An added line "Ideas, not decided:" on a feature doc refuses, naming the page, the line and the phrase. The same line on a page of the ideas passes.

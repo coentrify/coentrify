@@ -27,6 +27,14 @@ A knowledge page reads as what is true now. The log holds who said what and when
 - The link of a part not built yet to its ticket is the one trace of the work on the page.
 - A pre-commit check refuses an added line on a knowledge page that names a demo, a prototype or a greybox, built from the Writing Check spec in the tools. A phase, a build, a playtest and a ticket stay a judgment, since each word also names things a product may hold, such as a support ticket.
 
+## Decisions Alone
+
+- A knowledge page holds decisions alone.
+- An idea of the director's that reaches a page stands as the current decision, open to change like any other.
+- An idea not decided waits in the ideas dump, or in a ticket's Question ([Work Workflow](../tickets-workflow/work-workflow.md)).
+- A point not decided yet reads open.
+- The Writing Check refuses an added line on a knowledge page that says "not decided" or "undecided".
+
 ## Related
 
 - [Documentation Philosophy](documentation-philosophy.md)
