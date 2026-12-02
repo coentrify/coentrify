@@ -33,7 +33,7 @@ Agents that work at the same time should not conflict.
 
 ## Cleanup
 
-- A builder's branch and worktree go when its story is done: at its verdict, or at its last landing when none is due. Another agent's worktree goes after its final report, never at a landing.
+- Once a story's landing is reported, the conductor ends the builder's session, its worktree going with it, then deletes its branch. Another agent's worktree goes after its final report, never at a landing.
 - A branch is deleted only after `git cherry main <branch>` was read for it and every `+` traced to a landing, never by a wider pattern than the branches checked.
 
 ## Related

@@ -12,6 +12,7 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - After the merge, each ignored video the main tree lacks is copied from the branch's worktree, and the landing names it.
 - A video the main tree holds with other content is replaced only when the landed pages embed it, since the branch then took it again for its own ticket. Any other stays the main tree's, named.
 - A copy clones where the disk allows, through the system's own copy, `cp -c` say: a runtime's file copy can write every byte on a disk that clones.
+- Its last line names the step that follows and the branch: the builder's session ended, then the branch deleted after `git cherry`.
 
 ## Main Checks
 
@@ -41,6 +42,7 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - A merge of a branch that holds the latest main lands it in one merge commit, its message's scope the story's id, `feat(STORY-1): description`.
 - A merge of a branch that main has moved past refuses, and main is as it was.
 - A merge on a dirty tree, off main, while the lock is held, or with a message without an id refuses and changes nothing.
+- A merge that lands ends with a line naming the branch and the step that follows.
 - Main checks with no check named refuses. With a passing and a failing check, it prints both codes and exits with the failure.
 - Main checks end with a line holding the load average and the core count.
 - Main checks that pass on a clean tree in a worktree, and a merge of that branch on main, print the checks as passed on the landed tree.
