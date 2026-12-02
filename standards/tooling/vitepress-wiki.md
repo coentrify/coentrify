@@ -21,6 +21,8 @@ The director reviews the docs, changelogs, captures and reels in the wiki while 
 - A build on a shared tree runs one at a time ([Parallel Agents](parallel-agents.md#landing)).
 - Every image enlarges on a click to the full window width, so the director judges a capture at full size. The arrow keys walk the page's images, Escape or a click closes it, a counter shows the position, and the hidden state has its own display rule.
 - Local search, last updated dates and clean URLs are on.
+- A hosted build clones the full history with its tags, since the wiki reads its dates, its order and its versions from git.
+- The wiki's config fails a build in CI on a shallow clone, and names the fix: `fetch-depth: 0`, or `git fetch --unshallow --tags` before the build.
 - Headings are slugged as GitHub slugs them, set once in the config, so an anchor holds on GitHub, in an editor and the wiki. A log heading `## 12:57` links as `#1257`.
 - The dev server sends `Cache-Control: no-store`, so the director never reviews a stale image.
 - Videos sit in the public folder and embed with a plain video tag.
