@@ -14,7 +14,7 @@ The scripts run with Node from the installed package, in `node_modules/coentrify
 
 ## Base Scripts
 
-The checks and the append scripts of the default tracking, run with Node from the installed package like the scripts. A project's hooks or its agent call each one, and `checks` in `coentrify.json` marks each `tracked`, or `customized` where the project runs its own ([coentrify.json](../coentrify-json.md)). A check's page holds its spec and its cases.
+The checks, the append scripts and the Claude Code hooks of the default tracking, run with Node from the installed package like the scripts. A project's hooks or its agent call each one, and `checks` in `coentrify.json` marks each `tracked`, or `customized` where the project runs its own ([coentrify.json](../coentrify-json.md)). A check's page holds its spec and its cases.
 
 - [Writing Check](specs/writing-check.md) - holds the shape of what a commit adds to the docs: a link's text or a caption that opens with a pronoun or a pointing word, a sentence or an item that opens with a personal pronoun, a list whose items repeat one label, and a word of the work, an idea not decided or a word that leans on an earlier state on a knowledge page
 - [Image Check](specs/image-check.md) - refuses an image under the docs past the size cap, on what a commit adds or changes, and a reference picture in a repository that is not private
@@ -25,14 +25,14 @@ The checks and the append scripts of the default tracking, run with Node from th
 - [Log Append](specs/log-append.md) - adds a message's time heading to the request log, on the page of its DEV day, which turns at 04:00
 - [Changelog Append](specs/changelog-append.md) - one line in a version's changelog, in a fixed shape
 - [Healing Append](specs/healing-append.md) - one entry in the healing log, in a fixed shape
+- [Commit Gate](specs/commit-gate.md) - refuses a commit that does not hang on its check, and one that follows a `git add` in the same command
+- [Push Check](specs/push-check.md) - refuses the end of a turn once while main is ahead of its upstream, with `push` on `automatic`
+- [Reload Core Rules](specs/reload-core-rules.md) - prints the Core Rules after a compaction
 
 ## Specs
 
 A project's agent builds the tools the specs describe in the project's own stack, since each project runs a different app, shell and toolchain. A spec says where the tool runs, what it does, and the cases an implementation has to pass.
 
-- [Commit Gate](specs/commit-gate.md) - refuses a commit that does not hang on its check, and one that follows a `git add` in the same command
-- [Reload Core Rules](specs/reload-core-rules.md) - prints the Core Rules after a compaction
 - [Refuse Wrap-Up Questions](specs/refuse-wrap-up-questions.md) - refuses answer buttons at the end of a turn
 - [Landing](specs/landing.md) - a guarded merge of a story, the checks on main and a gated docs commit, for several agents at once, and a pre-push hook that runs the full chain only at a version tag
 - [Quiet Runner](specs/quiet-runner.md) - runs a project's engine for an agent headless or off the screen, muted, one capture at a time, so the director's screen and keyboard stay theirs, with a hook that refuses an engine run outside it
-- [Push Check](specs/push-check.md) - refuses the end of a turn once while main is ahead of its upstream, with `push` on `automatic`

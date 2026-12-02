@@ -112,7 +112,7 @@ Where the agent can import a file, such as with `@` in `CLAUDE.md`, the entry po
 
 The entry point also says that a command, or a prompt that means one, ends with the greeting, at the top of its closing reply ([Greet](#greet)).
 
-The entry point also says to read the Core Rules again after a compaction. An agent that reads its entry point again after a compaction, its imports included, as Claude Code does, needs nothing more. Elsewhere, where the agent supports hooks, a reload hook does it, built from its spec in the [tools](tools/overview.md).
+The entry point also says to read the Core Rules again after a compaction. An agent that reads its entry point again after a compaction, its imports included, as Claude Code does, needs nothing more. Elsewhere, where the agent supports hooks, a reload hook does it: Reload Core Rules, a base script in the [tools](tools/overview.md) for Claude Code, or one built from its spec for another app.
 
 ### The Session Check
 

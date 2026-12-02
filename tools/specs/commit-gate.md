@@ -1,6 +1,12 @@
 # Commit Gate
 
-A spec for a hook that refuses a commit an agent did not gate on its check ([Gate Commits On Exit Codes](../../standards/commits/gate-commits-on-exit-codes.md), [Verify Staging Before Committing](../../standards/commits/verify-staging-before-committing.md)).
+The base script of a hook that refuses a commit an agent did not gate on its check, and its spec ([Gate Commits On Exit Codes](../../standards/commits/gate-commits-on-exit-codes.md), [Verify Staging Before Committing](../../standards/commits/verify-staging-before-committing.md)).
+
+## The Base Script
+
+- `tools/scripts/commit-gate.mjs` in the installed package is the hook for Claude Code. A project wires it in `.claude/settings.json` as a `PreToolUse` hook on `Bash` that runs `node node_modules/coentrify/src/tools/scripts/commit-gate.mjs`. The hook reads the JSON Claude Code hands it, and a refusal exits 2 with its reason. An update brings every change to the hook.
+- Another app builds the hook from this spec, and a project that needs a hook of its own marks `commit-gate` as `customized` under `checks` in `coentrify.json` and runs its own. An update then reports each change to the base script.
+- The cases under The Check run against the base script in coentrify's own tests.
 
 ## Where It Runs
 

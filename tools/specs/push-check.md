@@ -1,6 +1,12 @@
 # Push Check
 
-A spec for a hook that keeps main pushed with `push` on `automatic` ([A Turn's Records Land Together](../../standards/commits/a-turns-records-land-together.md)). Each app ends a turn its own way, so a project writes the hook for the app its agents run in.
+The base script of a hook that keeps main pushed with `push` on `automatic`, and its spec ([A Turn's Records Land Together](../../standards/commits/a-turns-records-land-together.md)). Each app ends a turn its own way, so the base script serves Claude Code, and another app gets its hook from this spec.
+
+## The Base Script
+
+- `tools/scripts/push-check.mjs` in the installed package is the hook for Claude Code. A project wires it in `.claude/settings.json` as a `Stop` hook that runs `node node_modules/coentrify/src/tools/scripts/push-check.mjs`. A refusal exits 2 with its reason, and `stop_hook_active` in the JSON Claude Code hands it lets the next end through. An update brings every change to the hook.
+- Another app builds the hook from this spec, and a project that needs a hook of its own marks `push-check` as `customized` under `checks` in `coentrify.json` and runs its own. An update then reports each change to the base script.
+- The cases under The Check run against the base script in coentrify's own tests.
 
 ## Where It Runs
 

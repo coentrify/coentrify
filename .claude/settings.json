@@ -10,7 +10,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/gate-commit-on-exit-codes.py\""
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/scripts/commit-gate.mjs\""
           }
         ]
       }

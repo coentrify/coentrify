@@ -1,0 +1,38 @@
+#!/usr/bin/env node
+// The Push Check: keeps main pushed with push on automatic, as a Claude Code Stop hook.
+//
+// usage: push-check.mjs, with the hook's JSON on standard input
+//
+// It runs only with push on automatic, read the way coentrify.json sets it: left out, push follows agency,
+// review at manual and assisted, automatic at guided and autonomous. In the main checkout, with main checked
+// out, it counts the commits main holds that its upstream lacks, and refuses the end of the turn once when
+// there are any, telling the agent to push main and any tag it added. A turn that goes on because a stop
+// hook refused it is let through, so a failed push never loops. It reads local refs alone, so it costs
+// nothing offline. A linked worktree, another branch and a main without an upstream pass.
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+
+const MAIN = 'main';
+const AUTOMATIC = 'automatic';
+const AUTOMATIC_AGENCIES = new Set(['guided', 'autonomous']);
+
+function git(...args) {
+  const result = spawnSync('git', args, { encoding: 'utf8' });
+  return result.status === 0 ? result.stdout.trim() : undefined;
+}
+
+const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
+const config = existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {};
+const push = config.push ?? (AUTOMATIC_AGENCIES.has(config.agency) ? AUTOMATIC : 'review');
+if (payload.stop_hook_active === true || push !== AUTOMATIC) {
+  process.exit(0);
+}
+const linked = git('rev-parse', '--git-dir') !== git('rev-parse', '--git-common-dir');
+if (linked || git('rev-parse', '--abbrev-ref', 'HEAD') !== MAIN || git('rev-parse', '--abbrev-ref', `${MAIN}@{upstream}`) === undefined) {
+  process.exit(0);
+}
+const ahead = Number(git('rev-list', '--count', `${MAIN}@{upstream}..${MAIN}`) ?? 0);
+if (ahead > 0) {
+  console.error(`main is ${ahead} commit${ahead === 1 ? '' : 's'} ahead of its upstream, and push is automatic. Push main and any tag this turn added, by name: git push origin main <tag> (A Turn's Records Land Together)`);
+  process.exit(2);
+}

@@ -11,7 +11,7 @@ const UTC = 'UTC';
 export class Project {
   constructor(settings = {}) {
     this.root = mkdtempSync(join(tmpdir(), 'coentrify-check-'));
-    this.git('init', '-q');
+    this.git('init', '-q', '-b', 'main');
     this.git('config', 'user.email', 'test@example.com');
     this.git('config', 'user.name', 'Test');
     this.write('coentrify.json', JSON.stringify({ folders: { docs: 'docs' }, ...settings }));
@@ -59,7 +59,12 @@ export class Project {
   }
 
   run(script, ...args) {
-    const result = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { cwd: this.root, encoding: 'utf8', env: { ...process.env, TZ: UTC } });
+    return this.hook(script, '', ...args);
+  }
+
+  // Runs the script with the JSON an agent's hook hands it on standard input.
+  hook(script, input, ...args) {
+    const result = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { cwd: this.root, input, encoding: 'utf8', env: { ...process.env, TZ: UTC } });
     return { status: result.status, output: `${result.stdout}${result.stderr}` };
   }
 
