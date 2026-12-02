@@ -15,6 +15,7 @@ A hierarchy gives every page the right focus level, for efficient and effective 
 - A page about one thing, such as an asset or a part, gives a `##` section per subject in place of items, in a logical order from what the thing is to what it does: Reference, Size, Positioning, Behavior. A picture stands in the section it shows.
 - The look of the thing goes under an `## <Thing> Aesthetics` heading, in prose.
 - A section with subsections opens with a short list of them as in-page links before its own text.
+- A change to a page leaves the whole page in shape. A builder works its change into the section it belongs to, and never appends a line for its ticket. A reviewer reads the page whole after the change, never the diff alone.
 - A page holds only what relates to its own thing and its state. A fact that is always true, or that belongs to another thing, lives on that thing's page.
 - An overview nests its stages by their grouping, never one flat list across groups.
 - A summary or a description of a linked page stays at the focus level of the page it stands on, without details or specs.

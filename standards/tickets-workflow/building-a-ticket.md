@@ -32,7 +32,7 @@ A ticket is done only when every one of these holds. Until then it stays on the 
 - A new hygiene check lands with its implementation, and its builder's report shows the run that failed before the change.
 - The Done part holds proof the director can open and verify ([The Done Part](the-done-part.md), [Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
 - Visual work meets its Visual Quality points and the project's visual checklist.
-- The docs are synced: the feature doc, the spec, and every reference to a changed name ([Sync The Docs After Every Change](../behavior/sync-the-docs-after-every-change.md)).
+- The docs are synced: the feature doc, the spec, and every reference to a changed name ([Sync The Docs After Every Change](../behavior/sync-the-docs-after-every-change.md)). A change is worked into its page, which stays in shape as a whole ([Docs Are Hierarchical, Explicit And Short](../docs/docs-are-hierarchical-explicit-and-short.md#a-page)).
 - No new tech debt: what the change made unused or duplicated is cleaned in the same commit.
 - The agent's own decisions stand under Veto ([Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md)).
 - The change is squashed into one commit on the story's branch, its landing commit, which reaches main with the story's merge ([Verify Staging Before Committing](../commits/verify-staging-before-committing.md)).
