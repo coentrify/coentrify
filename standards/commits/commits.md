@@ -14,7 +14,8 @@ Name what changed, specifically, so the subject tells the change at a glance wit
 - In the tickets workflow, a commit made for a ticket takes the ticket's id as its scope: `feat(FEAT-123): the upload retries after a dropped connection`.
 - Every other scope is freeform, such as an area or a kind of change: `feat(upload)`, `chore(deps)`, `docs(log)`.
 - The description starts with a lowercase letter. A project's commitlint enforces the form.
-- Commitlint also enforces `body-max-line-length` 100. Each `-m` of `git commit -m` becomes one unwrapped body line, so split a long body across several `-m` flags. The commit-msg hook rejects the whole commit otherwise, after lint-staged has already run.
+- A commit needs no body most of the time. Where a reviewer needs the why, a body adds a paragraph per `-m`, each one line of any length.
+- A project's commitlint turns off `body-max-line-length`, so a paragraph is never wrapped by hand.
 
 ## Ticket Scope
 
