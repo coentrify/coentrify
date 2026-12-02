@@ -34,7 +34,11 @@ Agents that work at the same time should not conflict.
 
 ## Cleanup
 
-- Once a story's landing is reported, the conductor ends the builder's session, its worktree going with it, then deletes its branch. Another agent's worktree goes after its final report, never at a landing.
+- Once a story's landing is reported, the conductor ends the builder's session, confirms its worktree is gone, then deletes its branch. Another agent's worktree goes after its final report, never at a landing.
+- Ending a session can leave its worktree on disk, so the conductor reads `git worktree list` afterward.
+- A builder's worktree still listed goes with `git worktree remove` once it is clean and its commit is on main, never with `--force`.
+- `git merge-base --is-ancestor <commit> main` is read before a removal, since git removes a detached worktree whose commit main lacks without a word.
+- A worktree that holds a change, or a commit main lacks, is reported to the director and never removed.
 - A branch is deleted only after `git cherry main <branch>` was read for it and every `+` traced to a landing, never by a wider pattern than the branches checked.
 
 ## Related
