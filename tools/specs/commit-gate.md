@@ -36,3 +36,4 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 - `ls; git tag | sort` passes.
 - `ls; git tag --sort=-v:refname` passes.
 - `ls; git tag v1` refuses.
+- Run through a linked folder, as a worktree's linked `node_modules` reaches it, the hook refuses `npm test; git commit -m x`.

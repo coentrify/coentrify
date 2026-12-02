@@ -10,7 +10,7 @@
 // sentence that names the phrase passes. It stops reading at git's scissors line, since the diff a verbose
 // commit shows below it never reaches the message.
 import { readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { isEntryPoint } from './docs-checks.mjs';
 
 const SCISSORS = /^# -+ >8 -+$/;
 const COMMENT = /^#/;
@@ -30,7 +30,7 @@ export function attributedLine(lines) {
   return lines.find((line) => ATTRIBUTION.test(line.replace(LINK, '$1').replace(LEADING_MARKS, '').toLowerCase()));
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isEntryPoint(import.meta.url)) {
   const [file] = process.argv.slice(2);
   if (file === undefined) {
     console.error('attribution: name the file that holds the message, as the commit-msg hook hands it');

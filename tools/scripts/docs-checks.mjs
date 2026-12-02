@@ -1,8 +1,9 @@
 // What the checks on a project's docs share: the project's settings, the staged text and the lines a commit
 // adds, the prose of a page outside code, and which pages are knowledge pages.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { posix } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const PROJECT_FILE = 'coentrify.json';
 const DEFAULT_DOCS = 'docs';
@@ -15,6 +16,12 @@ const NO_KNOWLEDGE_FOLDERS = new Set(['development', 'records', 'workspace', 'id
 const UNREAD_FOLDERS = ['records', 'development/archive'];
 const FRONT_PAGE = 'index.md';
 const MARKDOWN = '.md';
+
+// Whether a script runs as the program itself, read through real paths, so a script reached through a linked
+// node_modules still runs its check.
+export function isEntryPoint(url) {
+  return process.argv[1] !== undefined && realpathSync(fileURLToPath(url)) === realpathSync(process.argv[1]);
+}
 
 export function git(args) {
   return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });

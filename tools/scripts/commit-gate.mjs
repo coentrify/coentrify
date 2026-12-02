@@ -11,7 +11,7 @@
 // message with a ; in it passes. A git tag that only lists tags passes. A refusal exits 2 with its reason,
 // which Claude Code hands back to the agent.
 import { readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { isEntryPoint } from './docs-checks.mjs';
 
 const REFUSAL =
   "Refused: a commit or tag must hang on the check's exit code with &&, nothing in between. " +
@@ -136,7 +136,7 @@ export function refusals(command) {
   return [...(ungated(command) ? [REFUSAL] : []), ...(unread(command) ? [STAGING_REFUSAL] : [])];
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isEntryPoint(import.meta.url)) {
   const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
   const found = refusals(payload.tool_input?.command ?? '');
   if (found.length > 0) {

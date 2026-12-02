@@ -28,3 +28,4 @@ The base script of a hook that refuses a commit message with attribution in it, 
 - A "Generated with Claude Code" line after a robot emoji refuses, and so does its linked form.
 - A body sentence that names the phrase in its middle passes.
 - A `Co-Authored-By:` line in the diff below the scissors line passes.
+- Run through a linked folder, as a worktree's linked `node_modules` reaches it, the hook refuses the same trailer.
