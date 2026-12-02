@@ -13,7 +13,6 @@ The versions on the way to 1.0.
 
 ## Next
 
-- Remove the asset check's messages for the 0.4.8 shape of a type's design at 0.5.0.
 - Probe the standards again at every new model release, on new traps.
 - Check each new game law against the psychology findings as the laws grow, so it ends with the findings it rests on or says it rests on none.
 - Probe the bare word again once coentrify is indexed and linked from other sites, and simplify the first prompt when it passes.

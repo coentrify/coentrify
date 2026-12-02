@@ -24,10 +24,6 @@
 // reason. A Brand or Maker answer links an existing brand entry, relative to the page or from the root of the docs with a
 // leading slash, with or without .md. A folder git ignores, such as the unused folder beside the images, is
 // no type and no kind.
-//
-// The shape before 0.4.9 fails with the move that fixes it: a single page per simple type, a blueprint with
-// a meta spec, an overview with ## Entries, asset pages in docs/assets/<type>/, and a model's page that
-// opens with fields.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
@@ -42,7 +38,6 @@ const OVERVIEW = 'overview.md';
 const BLUEPRINT_PAGE = 'blueprint.md';
 const CONFIG_PAGE = 'config.md';
 const MODELS_FOLDER = 'models';
-const OLD_ASSETS_FOLDER = 'assets';
 const UNUSED = 'unused';
 const MARKDOWN = '.md';
 const ROOT_MARK = '/';
@@ -50,16 +45,12 @@ const BLUEPRINT = 'Blueprint';
 const CONFIG = 'Config';
 const KINDS = 'Kinds';
 const MODELS = 'Models';
-const OLD_ENTRIES = 'Entries';
-const OLD_META_SPEC = 'meta spec';
 const STYLE_FIELDS = ['Realism', 'Detail', 'Palette', 'Materials', 'Light', 'References'];
 const TOP_FIELDS = ['Style', 'Scale', 'Materials', 'Decoration', 'Reference set', 'Captures'];
 const FAMILY = 'Family';
 const BLUEPRINT_LINES = [FAMILY, ...TOP_FIELDS].map((label) => label.toLowerCase());
-const OLD_MODEL_FIELDS = ['for', 'look', 'where', 'sheet', 'files'];
 const IMAGE = /!\[[^\]]*\]\(([^)\s]+)|<img[^>]*\ssrc="([^"]+)"/g;
 const HEADING = /^## (.+)$/;
-const ANY_HEADING = /^##+ /;
 const SUBSECTION = /^### /;
 const FIELD = /^- ([^:]+): ?(.*)$/;
 const POINT = /^- (.+)$/;
@@ -141,13 +132,6 @@ function ownList(lines) {
   return end === -1 ? lines : lines.slice(0, end);
 }
 
-// The lines a page opens with, up to its first section: a model's fields.
-function opening(path) {
-  const lines = readFileSync(path, 'utf8').split('\n');
-  const end = lines.findIndex((line) => ANY_HEADING.test(line));
-  return end === -1 ? lines : lines.slice(0, end);
-}
-
 // A link's file on disk, the way the wiki resolves it: from the root of the docs with a leading slash,
 // beside the page otherwise, and with or without .md.
 function resolved(target, page, docs) {
@@ -191,21 +175,14 @@ function pagesIn(path) {
 
 const args = process.argv.slice(2);
 if (args.length > 1 || args.some((arg) => arg.startsWith('-'))) {
-  const moved = args.length === 2 ? '. The assets folder is gone: a model\'s page stands in its kind\'s design (Asset List Template)' : '';
-  console.error(`${USAGE}${moved}`);
+  console.error(USAGE);
   process.exit(2);
 }
 const design = args[0] ?? DEFAULT_DESIGN;
 const docs = dirname(design);
-const oldAssets = join(docs, OLD_ASSETS_FOLDER);
 const stylePath = join(design, STYLE);
 const types = folders(design);
-// A simple type's single page from before 0.4.9: one in the design folder that holds a blueprint.
-const singles = pagesIn(design)
-  .filter((file) => ![STYLE, OWN_TRAITS].includes(file))
-  .filter((file) => sections(join(design, file)).has(BLUEPRINT));
-const oldPages = folders(oldAssets).flatMap((type) => pagesIn(join(oldAssets, type)).map((file) => join(oldAssets, type, file)));
-if (types.length === 0 && singles.length === 0 && oldPages.length === 0 && !existsSync(stylePath)) {
+if (types.length === 0 && !existsSync(stylePath)) {
   console.log(`assets: ${design} holds no assets yet.`);
   process.exit(0);
 }
@@ -218,15 +195,6 @@ if (existsSync(stylePath)) {
   }
 } else {
   problems.push(`${stylePath}: missing, the style every blueprint takes`);
-}
-
-for (const file of singles) {
-  const type = basename(file, MARKDOWN);
-  problems.push(`${join(design, file)}: a type is a folder. Move it to ${join(design, type)}/ with ${OVERVIEW}, ${BLUEPRINT_PAGE} and ${CONFIG_PAGE}, and its models to ${join(design, type, MODELS_FOLDER)}/`);
-}
-for (const path of oldPages) {
-  const type = basename(dirname(path));
-  problems.push(`${path}: a model's page stands in its kind's design. Move it to ${join(design, type, MODELS_FOLDER)}/ or the models folder of its kind, and list it under ## ${MODELS} in that level's ${OVERVIEW}`);
 }
 
 const traits = traitsOf(CATALOG);
@@ -273,9 +241,6 @@ function checkLevel(folder, chain) {
     problems.push(`${blueprintPath}: no ## ${BLUEPRINT}. Every level of a type has its blueprint in ${BLUEPRINT_PAGE}`);
   } else {
     blueprints += 1;
-    if (blueprint.has(OLD_META_SPEC)) {
-      problems.push(`${blueprintPath}, ${BLUEPRINT}: holds a meta spec. Move its points to ${configPath}, a line each under ## ${CONFIG}`);
-    }
     if (top) {
       const empty = missing(blueprint, TOP_FIELDS);
       if (empty.length) {
@@ -312,8 +277,6 @@ function checkLevel(folder, chain) {
   const overview = existsSync(overviewPath) ? sections(overviewPath) : new Map();
   if (!existsSync(overviewPath)) {
     problems.push(`${overviewPath}: missing, what ${basename(folder)} is, with its kinds and its models`);
-  } else if (overview.has(OLD_ENTRIES) && !overview.has(MODELS)) {
-    problems.push(`${overviewPath}: lists its assets under ## ${OLD_ENTRIES}. Name the section ## ${MODELS}, and move the pages it links to ${join(folder, MODELS_FOLDER)}/`);
   }
 
   const kinds = folders(folder).filter((name) => name !== MODELS_FOLDER);
@@ -351,11 +314,6 @@ function checkLevel(folder, chain) {
 }
 
 function checkModel(path, toAnswer, chainTraits, chainStates, captures, traitsNamed) {
-  const old = OLD_MODEL_FIELDS.filter((field) => fields(opening(path)).has(field));
-  if (old.length) {
-    problems.push(`${path}: opens with fields. Move its answers under ## ${CONFIG}, a ### per group of its config, its role to the summary, its look to its Aesthetics section, and where its files and its sheet stand to the process page`);
-    return;
-  }
   const configLines = sections(path).get(CONFIG);
   if (!configLines) {
     problems.push(`${path}: no ## ${CONFIG}, its answers by the groups of its config`);
