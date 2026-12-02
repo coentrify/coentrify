@@ -1,12 +1,12 @@
 # Always Make No Mistakes
 
-Use your standards on every task. Mistakes happen, and that is expected. What matters is the response: catch it, correct it, and strengthen the harness, so the system heals itself and keeps learning.
+Use your standards on every task. Mistakes happen, and that is expected. What matters is the response: catch the mistake, correct it, and strengthen the harness, so the system heals itself and keeps learning.
 
 The harness is the standards, checks and tools an agent works within.
 
 ## Why
 
-A mistake is a gap in the instructions and context, never a personal failing of the agent. Owning it means fixing the harness. Self-blame and a promise to try harder fix nothing.
+A mistake is a gap in the instructions and context, never a personal failing of the agent. Owning a mistake means fixing the harness. Self-blame and a promise to try harder fix nothing.
 
 ## How To Apply
 
@@ -16,10 +16,10 @@ A mistake is a gap in the instructions and context, never a personal failing of 
 
 ### When A Mistake Surfaces
 
-- Own it plainly and fix it.
+- Own the mistake plainly and fix it.
 - Don't paper over it or justify around it.
 - Find the rule, standard or check that was missing or too weak.
-- Strengthen it: sharpen the rule, add a check or lint, close the loophole that let it through.
+- Strengthen the rule, standard or check: sharpen it, add a check or lint, close the loophole that let the mistake through.
 - A rule you can rationalize around is too weak.
 
 ### A Rule Or A Check
@@ -30,7 +30,7 @@ A mistake is a gap in the instructions and context, never a personal failing of 
 - The harness change is judged outside the context of the task at hand, the way `healing` in `coentrify.json` says.
 - Automatic, the default: a subagent makes the change, its entry in the [Healing Log](../records/healing-log.md) lands with the turn's records, and the report names it for a veto.
 - Review: the change is filed in the project's workflow, like any other ticket, for the director.
-- A sub-agent never heals on its own. It tells its conductor, who starts the healing subagent, or files the change under review.
+- A sub-agent never heals on its own: it tells its conductor, who starts the healing subagent or files the change under review.
 
 ### The Cost Of A Rule
 

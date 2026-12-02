@@ -16,7 +16,7 @@ A knowledge page reads as what is true now. The log holds who said what and when
 - A part not built yet keeps the link to its ticket ([Feature Template](feature-template.md)).
 - Organize a page by topic, broad to specific, the way an encyclopedia article is. Never a running list in the order things were decided.
 - Briefs tell agents the same. A brief never asks an agent to mark what it quotes.
-- The project's hygiene suite can enforce it: no attribution markers and no dated attribution outside the log and the process records. It also fails a link to the ideas dump on a knowledge page, and a link to a ticket apart from a line marked `(Not Yet Implemented)`.
+- A project's hygiene suite can enforce the rule: no attribution markers and no dated attribution outside the log and the process records. The suite also fails a link to the ideas dump on a knowledge page, and a link to a ticket apart from a line marked `(Not Yet Implemented)`.
 
 ## The Product Alone
 
