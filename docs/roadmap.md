@@ -13,6 +13,7 @@ The versions on the way to 1.0.
 
 ## Next
 
+- Give every base script a test case for each statement of the standard it holds, beyond its spec's cases.
 - Probe the standards again at every new model release, on new traps.
 - Check each new game law against the psychology findings as the laws grow, so it ends with the findings it rests on or says it rests on none.
 - Probe the bare word again once coentrify is indexed and linked from other sites, and simplify the first prompt when it passes.
@@ -22,3 +23,7 @@ The versions on the way to 1.0.
 - Pilot sessions on `autonomous` and `guided`, once 0.3.0 is released, with the template in [Pilots](pilots.md).
 - Run `coentrify extract flavors` on the projects at work and on a few public games, once 0.3.0 is released, to grow the flavors.
 - Dissect famous, typical games against the system: how each fits the layers, the laws and the patterns, so what the system misses comes to light.
+
+## After 1.0
+
+- A release candidate on npm's `next` tag for a version that changes a base script or asks for a migration, which a project updates to on a branch before the release.
