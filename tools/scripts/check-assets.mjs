@@ -54,6 +54,7 @@ const HEADING = /^## (.+)$/;
 const SUBSECTION = /^### /;
 const FIELD = /^- ([^:]+): ?(.*)$/;
 const POINT = /^- (.+)$/;
+const IN_PAGE_LINK = /^- \[[^\]]+\]\(#[^)]*\)\s*$/;
 const POINT_NAME_END = / - |:/;
 const NEEDS = /^Needs: (.+?)\.?$/;
 const NAMES = /, | and /;
@@ -96,9 +97,11 @@ function names(value) {
   return value.replace(/\.$/, '').split(NAMES).map((name) => name.trim()).filter(Boolean);
 }
 
-// The points of a config, a line each, its name before a dash or a colon.
+// The points of a config, a line each, its name before a dash or a colon. An item that is only a link to a
+// heading of the page, the list of the config's groups, is no point.
 function points(lines) {
   return lines
+    .filter((line) => !IN_PAGE_LINK.test(line))
     .map((line) => line.match(POINT))
     .filter(Boolean)
     .map((match) => match[1].split(POINT_NAME_END)[0].trim().replace(/\.$/, ''))
