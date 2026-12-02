@@ -52,8 +52,9 @@ Every ticket, every story and every epic carries an id of its own, kept for life
 - An id never changes: archiving keeps it, and a list's position never stands for it.
 - Every list line starts with its ticket's id, and the director names a ticket by its id: `FEAT-214 go`, `FEAT-214 accepted`.
 - A link never depends on where a file lives, so archiving is a `git mv` and nothing else: a ticket, a story or an epic is linked through its id, `[DEBT-81](/tickets/DEBT-81)`, which the wiki resolves wherever the file is, and any other page from the wiki's root, `/records/log/2026-10-25#1257`.
+- An image embeds by its path from the wiki's source root, which can differ from the root a page link takes, such as `/docs/assets/x.png` where the wiki builds from the repository.
 - The wiki and the hygiene check share one list of the id folders, the archive's included.
-- A hygiene check fails two pages sharing an id, a prefix that does not match the page's folder, a file name that does not lead with its id, a link to a page with an id by its file path, and a relative link on such a page.
+- A hygiene check fails two pages sharing an id, a prefix that does not match the page's folder, a file name that does not lead with its id, a link to a page with an id by its file path, and a relative link on such a page. It also fails an embedded image on such a page whose path the wiki's build cannot resolve, a relative one included, with a message that names the path that builds.
 
 ## The Ticket
 
