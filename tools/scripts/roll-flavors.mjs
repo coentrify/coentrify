@@ -5,14 +5,16 @@
 //        roll-flavors.mjs roll <layer> [doc]
 //        roll-flavors.mjs weigh [doc]
 //
-// Run from the root of the project. The doc defaults to docs/flavors.md, and holds one line per pick, and
-// a line per flavor it rules out or favors:
-//   - Naming: Parody Names
-//   - Naming: own - the game's own strategy
-//   - Naming: never Parody Names - the reason
-//   - Naming: favor Serious Names - the reason
-//   - Death: Respawn - what the pick covers, where a layer holds several
-//   - Naming: [Parody Names](game-flavors-naming.md#parody-names) - a flavor may link its section, in any of these lines
+// Run from the root of the project. The doc defaults to docs/flavors.md, and holds a ## heading per layer
+// with its picks as a short list under it, and an item per flavor it rules out or favors:
+//   ## Naming
+//   - [Parody Names](game-flavors-naming.md#parody-names) - what the pick covers, where a layer holds several
+//   - own - the game's own strategy
+//   - never Parody Names - the reason
+//   - favor Serious Names - the reason
+// A flavor may stand bare or link its section. A deeper item under a pick is a note, and is not read.
+// The older shape, a line per pick that opens with its layer, - Naming: Parody Names, is read as well,
+// so a project moves its doc when it likes.
 //
 // check fails on a doc that is not there, on a flavor that Game Flavors does not hold, on a link to anything
 // but the flavor's own section, by its page's file name and its anchor, on two picks that conflict, on a pick whose need
@@ -38,6 +40,8 @@ const EXAMPLE = /^Example: /;
 const RELATION = /^(Conflicts|Needs): (.+?)\.?$/;
 const NAMES = /, | and /;
 const PICK = /^- ([^:]+): (.+)$/;
+const LAYER_HEADING = /^## (.+)$/;
+const ITEM = /^- (.+)$/;
 const OWN = /^own\b/i;
 const OWN_STRATEGY = /^own - \S/i;
 const STANCE = /^(never|favor) (.+?) - (\S.*)$/i;
@@ -113,15 +117,24 @@ function picks(doc, all, stances, newLayers) {
     return [];
   }
   const result = [];
+  // The layer of the heading the lines stand under, once the doc has one.
+  let heading = null;
   for (const line of readFileSync(doc, 'utf8').split('\n')) {
-    const match = line.match(PICK);
+    const opened = line.match(LAYER_HEADING);
+    if (opened) {
+      heading = opened[1].trim();
+      continue;
+    }
+    const match = heading === null ? line.match(PICK) : line.match(ITEM);
     if (!match) {
       continue;
     }
-    const [, layer, written] = match;
+    const [layer, written] = heading === null ? [match[1], match[2]] : [heading, match[1]];
+    // How a line of this doc is written, for a message that shows the fix.
+    const shown = (text, rest) => (heading === null ? `- ${layer}: ${text}${rest}` : `- ${text}${rest}, under ## ${layer}`);
     const value = all.has(layer) ? unlinked(doc, layer, written) : written;
     if (RENAMED.has(layer) && !all.has(layer)) {
-      fail(`${doc} picks for ${layer}, which is now ${RENAMED.get(layer)}. Rename the line to - ${RENAMED.get(layer)}: ${value}`);
+      fail(`${doc} picks for ${layer}, which is now ${RENAMED.get(layer)}. Rename it to ${RENAMED.get(layer)}.`);
     }
     if (!all.has(layer)) {
       if (OWN_STRATEGY.test(value)) {
@@ -129,7 +142,7 @@ function picks(doc, all, stances, newLayers) {
         result.push([layer, null, value]);
         continue;
       }
-      fail(`${doc} picks for a layer Game Flavors does not hold: ${layer}. The layers: ${[...all.keys()].join(', ')}. A strategy of the game's own at a new layer is written as - ${layer}: own - and the strategy.`);
+      fail(`${doc} picks for a layer Game Flavors does not hold: ${layer}. The layers: ${[...all.keys()].join(', ')}. A strategy of the game's own at a new layer is written as ${shown('own - ', 'and the strategy')}.`);
     }
     // A flavor's own name comes first, so a flavor that starts with never, such as Never Confirmed, stays a pick.
     const named = value.split(NOTE)[0].trim();
@@ -140,7 +153,7 @@ function picks(doc, all, stances, newLayers) {
     const stance = value.match(STANCE);
     if (/^(never|favor)\b/i.test(value)) {
       if (!stance) {
-        fail(`${doc} gives no reason for its ${value}. Write it as - ${layer}: ${value} - and the reason.`);
+        fail(`${doc} gives no reason for its ${value}. Write it as ${shown(`${value} - `, 'and the reason')}.`);
       }
       const [, kind, name, reason] = stance;
       if (!all.get(layer).has(name)) {
@@ -149,7 +162,7 @@ function picks(doc, all, stances, newLayers) {
       stances[kind.toLowerCase()].set(name, reason);
     } else if (OWN.test(value)) {
       if (!OWN_STRATEGY.test(value)) {
-        fail(`${doc} names no strategy for its own ${layer}. Write it as - ${layer}: own - and the strategy.`);
+        fail(`${doc} names no strategy for its own ${layer}. Write it as ${shown('own - ', 'and the strategy')}.`);
       }
       result.push([layer, null, value]);
     } else {
@@ -291,8 +304,8 @@ if (fits.length === 0) {
   fail(`no flavor of ${layer} fits the picks in ${doc}.`);
 }
 const rolled = fits[randomInt(fits.length)];
-console.log(`- ${layer}: ${rolled}`);
-console.log(`Rolled from the ${fits.length} that fit. Add the line to ${doc}${existsSync(doc) ? '' : ', which is not there yet, so it starts the doc'}, and run check.`);
+console.log(`## ${layer}\n\n- ${rolled}`);
+console.log(`Rolled from the ${fits.length} that fit. Add the item under the layer's heading in ${doc}${existsSync(doc) ? '' : ', which is not there yet, so it starts the doc'}, and run check.`);
 const favored = fits.filter((name) => stances.favor.has(name));
 if (favored.length) {
   console.log('Favored, to consider strongly before taking the draw:');
