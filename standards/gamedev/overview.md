@@ -6,6 +6,7 @@ The Gamedev standards: game development.
 - [Asset Layers](asset-layers.md) - assets decided in layers like a feature: the style, the blueprint of a type, the traits of an asset, its spec, its sheet and its files, one dimension at a time. One style connects every list, and every asset is checked in a test world before it is placed
 - [Asset Layers: Parts And Stand-Ins](asset-layers-parts-and-stand-ins.md) - a flat part in named options, a real-world part from its real measures, and a stand-in that stays rough
 - [Asset List Template](asset-list-template.md) - the design of an asset type in a folder: its overview, blueprint and config, the parts its assets share and a page per model, a family nesting its kinds, and how an asset is made in the workspace docs
+- [Asset List Template: Models](asset-list-template-models.md) - a model's page: its role in the summary, its answers under Config by the config's groups, its look under Aesthetics, and the captures its set names
 - [Asset List Template: Starter Configs](asset-list-template-starter-configs.md) - the config a type starts from, per kind of type: character, building, vehicle, machine, outfit, decor and prop
 - [Asset Traits](asset-traits.md) - what the player can do with an asset, picked from a catalog, each with the states it needs and the law it serves
 - [Audience Profile Template](audience-profile-template.md) - who a game is for, by what binds them and how broad or niche they are, never a persona. It rules flavors out and favors others

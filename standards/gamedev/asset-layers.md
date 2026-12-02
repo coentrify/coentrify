@@ -38,7 +38,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 - The instruction that makes an asset, a prompt or a brief, is written from its layers: the style, the blueprint, the traits, and the qualities and characteristics it aims for, focused on that one asset.
 - A layer can be picked from flavors, where flavors for it exist ([Game Flavors](game-flavors.md)).
 - A blueprint can draw on a reference set, such as the buildings of one real town ([References Stay References](game-design-laws-own-style.md#references-stay-references)).
-- `node node_modules/coentrify/src/tools/scripts/check-assets.mjs` checks the chain: the style fills its fields, every top blueprint links it and fills its lines, every kind's blueprint links its family's, every trait exists, every model answers the configs up its chain, its states cover its traits, and it names its sheet or none.
+- `node node_modules/coentrify/src/tools/scripts/check-assets.mjs` checks the chain: the style fills its fields, every top blueprint links it and fills its lines, every kind's blueprint links its family's, every trait exists, every model answers the configs up its chain under its `## Config`, its states cover its traits, and its page shows no more captures than its set names.
 
 ## Related
 

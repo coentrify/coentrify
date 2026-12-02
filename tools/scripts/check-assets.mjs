@@ -14,18 +14,19 @@
 // It fails when the style leaves a field empty, when a level has no blueprint, when a type's top blueprint
 // does not link the style or leaves a line empty, when a kind's blueprint does not link its family's
 // blueprint, when a type has no config, when a config point is named after a blueprint line, when a kind or a
-// model is not listed in its level's overview, and when a model's page leaves a field empty, its sheet
-// included, which is none for an asset without a shape, or names a trait that does not exist, or misses a
-// state that one of its traits needs. A blueprint answers a point of a config on its chain in its own list,
+// model is not listed in its level's overview, and when a model's page has no ## Config, names a trait that
+// does not exist, misses a state that one of its traits needs, or shows more captures than its set names.
+// Traits and states add up the chain, from each blueprint and the model's own answers, and the nearest
+// blueprint that names a set of captures holds it. A picture shown twice counts once. A blueprint answers a point of a config on its chain in its own list,
 // above its first subsection, so a line in a subsection is never an answer. A model answers every point of
-// every config up its chain that no blueprint on the chain answers, a none with its reason, and a model with
-// a sheet leaves no point open. A sheet answered none, with or without its reason, is no sheet. A Brand or
-// Maker answer links an existing brand entry, relative to the page or from the root of the docs with a
+// every config up its chain that no blueprint on the chain answers, under its ## Config, a none with its
+// reason. A Brand or Maker answer links an existing brand entry, relative to the page or from the root of the docs with a
 // leading slash, with or without .md. A folder git ignores, such as the unused folder beside the images, is
 // no type and no kind.
 //
 // The shape before 0.4.9 fails with the move that fixes it: a single page per simple type, a blueprint with
-// a meta spec, an overview with ## Entries, and asset pages in docs/assets/<type>/.
+// a meta spec, an overview with ## Entries, asset pages in docs/assets/<type>/, and a model's page that
+// opens with fields.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
@@ -51,10 +52,11 @@ const MODELS = 'Models';
 const OLD_ENTRIES = 'Entries';
 const OLD_META_SPEC = 'meta spec';
 const STYLE_FIELDS = ['Realism', 'Detail', 'Palette', 'Materials', 'Light', 'References'];
-const TOP_FIELDS = ['Style', 'Scale', 'Materials', 'Decoration', 'Reference set'];
+const TOP_FIELDS = ['Style', 'Scale', 'Materials', 'Decoration', 'Reference set', 'Captures'];
 const FAMILY = 'Family';
 const BLUEPRINT_LINES = [FAMILY, ...TOP_FIELDS].map((label) => label.toLowerCase());
-const MODEL_FIELDS = ['For', 'Traits', 'Look', 'Where', 'States', 'Sheet', 'Files'];
+const OLD_MODEL_FIELDS = ['for', 'look', 'where', 'sheet', 'files'];
+const IMAGE = /!\[[^\]]*\]\(([^)\s]+)|<img[^>]*\ssrc="([^"]+)"/g;
 const HEADING = /^## (.+)$/;
 const ANY_HEADING = /^##+ /;
 const SUBSECTION = /^### /;
@@ -63,7 +65,6 @@ const POINT = /^- (.+)$/;
 const POINT_NAME_END = / - |:/;
 const NEEDS = /^Needs: (.+?)\.?$/;
 const NAMES = /, | and /;
-const NONE = /^none\.?$/i;
 const OPEN = /^open\.?$/i;
 const BARE_NONE = /^none\.?$/i;
 const BRAND_POINTS = ['brand', 'maker'];
@@ -121,6 +122,11 @@ function traitsOf(path) {
     }
   }
   return traits;
+}
+
+// The names a line lists, none for a none or an open answer.
+function listed(value) {
+  return !value || NONE_WITH_REASON.test(value) || OPEN.test(value) ? [] : names(value);
 }
 
 function missing(found, labels) {
@@ -260,11 +266,11 @@ function checkLevel(folder, chain) {
   // What the blueprints on the chain answer for every model below them.
   const answered = new Set(chain.flatMap((level) => [...level.answered]));
   const blueprintLines = existsSync(blueprintPath) ? sections(blueprintPath).get(BLUEPRINT) : undefined;
+  const blueprint = blueprintLines ? fields(ownList(blueprintLines)) : new Map();
   if (!blueprintLines) {
     problems.push(`${blueprintPath}: no ## ${BLUEPRINT}. Every level of a type has its blueprint in ${BLUEPRINT_PAGE}`);
   } else {
     blueprints += 1;
-    const blueprint = fields(ownList(blueprintLines));
     if (blueprint.has(OLD_META_SPEC)) {
       problems.push(`${blueprintPath}, ${BLUEPRINT}: holds a meta spec. Move its points to ${configPath}, a line each under ## ${CONFIG}`);
     }
@@ -295,6 +301,10 @@ function checkLevel(folder, chain) {
     }
   }
   const toAnswer = all.filter((point) => !answered.has(point));
+  // Traits and states add up the chain, and the nearest set of captures holds.
+  const traits = [...(chain.at(-1)?.traits ?? []), ...listed(blueprint.get('traits'))];
+  const states = [...(chain.at(-1)?.states ?? []), ...listed(blueprint.get('states'))];
+  const captures = blueprint.get('captures') ? listed(blueprint.get('captures')) : chain.at(-1)?.captures;
 
   const overview = existsSync(overviewPath) ? sections(overviewPath) : new Map();
   if (!existsSync(overviewPath)) {
@@ -328,21 +338,27 @@ function checkLevel(folder, chain) {
       continue;
     }
     models += 1;
-    checkModel(path, toAnswer);
+    checkModel(path, toAnswer, traits, states, captures);
   }
 
-  const level = { folder, points: own, answered };
+  const level = { folder, points: own, answered, traits, states, captures };
   for (const kind of kinds) {
     checkLevel(join(folder, kind), [...chain, level]);
   }
 }
 
-function checkModel(path, toAnswer) {
-  const model = fields(opening(path));
-  const empty = missing(model, MODEL_FIELDS);
-  if (empty.length) {
-    problems.push(`${path}: no ${empty.join(', ')}`);
+function checkModel(path, toAnswer, chainTraits, chainStates, captures) {
+  const old = OLD_MODEL_FIELDS.filter((field) => fields(opening(path)).has(field));
+  if (old.length) {
+    problems.push(`${path}: opens with fields. Move its answers under ## ${CONFIG}, a ### per group of its config, its role to the summary, its look to its Aesthetics section, and where its files and its sheet stand to the process page`);
+    return;
   }
+  const configLines = sections(path).get(CONFIG);
+  if (!configLines) {
+    problems.push(`${path}: no ## ${CONFIG}, its answers by the groups of its config`);
+    return;
+  }
+  const model = fields(configLines);
   const unanswered = missing(model, toAnswer);
   if (unanswered.length) {
     problems.push(`${path}: the config's ${unanswered.join(', ')} unanswered. Answer each, none or open while undecided`);
@@ -361,13 +377,8 @@ function checkModel(path, toAnswer) {
       problems.push(`${path}: its ${point} names no brand entry. Link the brand's entry in the content`);
     }
   }
-  const sheet = model.get('sheet') ?? '';
-  const open = toAnswer.filter((point) => OPEN.test(model.get(point.toLowerCase()) ?? ''));
-  if (sheet && !NONE_WITH_REASON.test(sheet) && open.length) {
-    problems.push(`${path}: has a sheet, and leaves ${open.join(', ')} open. A spec answers its config before its sheet is drawn`);
-  }
-  const named = NONE.test(model.get('traits') ?? '') ? [] : names(model.get('traits') ?? '');
-  const states = names(model.get('states') ?? '').map((state) => state.toLowerCase());
+  const named = [...new Set([...chainTraits, ...listed(model.get('traits'))])];
+  const states = [...chainStates, ...listed(model.get('states'))].map((state) => state.toLowerCase());
   for (const trait of named) {
     if (!traits.has(trait)) {
       problems.push(`${path}: no trait ${trait}. The traits: ${[...traits.keys()].join(', ')}`);
@@ -376,6 +387,12 @@ function checkModel(path, toAnswer) {
     const lacking = traits.get(trait).filter((need) => !states.includes(need.toLowerCase()));
     if (lacking.length) {
       problems.push(`${path}: ${trait} needs the state ${lacking.join(', ')}`);
+    }
+  }
+  if (captures) {
+    const shown = new Set([...readFileSync(path, 'utf8').matchAll(IMAGE)].map((match) => match[1] ?? match[2]));
+    if (shown.size > captures.length) {
+      problems.push(`${path}: shows ${shown.size} captures, past the ${captures.length} of its set: ${captures.join(', ')}. A ticket's proof stays in its Done part`);
     }
   }
 }

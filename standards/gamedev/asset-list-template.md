@@ -12,7 +12,7 @@ A model stands beside the design it answers, so the two read together. Each leve
 - `overview.md` says what the level is, and lists its kinds under `## Kinds` and its models under `## Models`, a line each: its link and one line of description.
 - `blueprint.md` holds the blueprint: what every one of the level is and does by default, like a class.
 - `config.md` holds the config: the choices each model of the level makes, answered on the model's own page.
-- `models/` holds a page per model.
+- `models/` holds a page per model ([Asset List Template: Models](asset-list-template-models.md)).
 - A part every model of the level shares, such as a sound set or a printed part every model wears, is a page beside them, and every model links it. A shared part can be an asset in code as well, and stays with the design.
 - A base that every model of the level is made from, such as the one body of a character type, is design too, and stands there as a page.
 
@@ -27,7 +27,9 @@ A model stands beside the design it answers, so the two read together. Each leve
 ## The Blueprint
 
 - A blueprint stands under `## Blueprint`. A type's top blueprint opens with `- Style:`, a link to `style.md`, then what the type adds to the style ([Asset Layers](asset-layers.md)).
-- The top blueprint's lines: `- Scale:` the size of who uses it, `- Materials:`, `- Decoration:` and `- Reference set:` or none.
+- The top blueprint's lines: `- Scale:` the size of who uses it, `- Materials:`, `- Decoration:`, `- Reference set:` or none, and `- Captures:` the set of captures each model's page shows, such as by day with its lights off, at night with its lights on, and from the back.
+- A kind may name its own set of captures, in place of its family's.
+- `- Traits:` and `- States:` name what every model below the blueprint can do and the states it has ([Asset Traits](asset-traits.md)). A kind adds its own to its family's, and a model's page never repeats them. A model's variants and animations go with its states.
 - A blueprint answers a point of a config on its chain where the answer holds for every model below it, with its reason, `- Doors: none - nothing of the kind opens`, and its models never repeat it. The blueprint answers in its own list, above its first subsection, where its guidelines and artistic choices follow ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
 - A top blueprint links to where the models are shown together ([Shown Together](game-design-laws-own-style.md#shown-together)).
 - A type gets its design, its blueprint and its config before its first model is made. Something new that will come more than once, such as a line of parody car brands, is a type of its own: the first question is what every one of it answers.
@@ -39,36 +41,18 @@ A model stands beside the design it answers, so the two read together. Each leve
 - A config's points are grouped in four, under a `###` heading each: Identity for what it is called and whose it is, Outside, Inside, and Behavior for what it does.
 - A point of Behavior is answered with what moves and what sounds, `- Hatch: swings up in a second, with a creak`. None is an answer for either, with its reason.
 - A type's top config holds the point Player Sets under Identity: what of the model the player can change, `- Player Sets: the name on the hull`. A part the player sets is built to take its value while the game runs, never drawn into the 3D model or its picture.
-- A point is never named after a blueprint line: Family, Style, Scale, Materials, Decoration or Reference set.
-
-## The Models
-
-- A model's page stands in its level's `models/`, named as the game names it.
-- A model's page and a part's page each read as a page about one thing ([Docs Are Hierarchical, Explicit And Short](../docs/docs-are-hierarchical-explicit-and-short.md#a-page)): the title, a summary of a line or two, then a section per subject with its captures.
-- The docs hold no asset: a page holds the spec and the captures that prove it, and the files stay with the build.
-- `check-assets.mjs` checks every blueprint and config, and every model against its chain and its traits ([Asset Layers](asset-layers.md#how-to-apply)).
-
-## Every Model
-
-A model's fields stand between the summary and the first section, a line each, each answer in a few words. A field with more to say links the section that says it.
-
-- `- For:` its role in play, in a sentence.
-- `- Traits:` what the player can do with it, by name, or none ([Asset Traits](asset-traits.md)).
-- `- Look:` what sets it apart within its kind, its silhouette first.
-- `- Where:` the scenes or the areas.
-- `- States:` its states by name, the ones its traits need included. A model's variants and animations go with them.
-- `- Sheet:` the sheet the director picked it from, for an asset with a shape, or none ([Asset Layers](asset-layers.md#the-layers)).
-- `- Files:` where the source and the exported asset stand in the build.
-- A line per point of every config up its chain that no blueprint on the chain answers, `- Brand: Rook Motors`. A point left out on purpose reads as none with its reason in a few words, `- Interior: none - seen only from outside`, so it is never taken for a gap. A point still undecided reads as open, and a model with a sheet leaves no point open.
-- A `Brand` or `Maker` answer links its brand's entry, beside the page or from the root of the docs, and the model takes its emblem from there ([Content Template](content-template.md#the-kinds)).
+- A trait or a state only some models have is a config point, `- Traits` or `- States`, each model answering its own.
+- A point is never named after another blueprint line: Family, Style, Scale, Materials, Decoration, Reference set or Captures.
 
 ## The Process
 
 - How an asset is made, its numbers, its sheet and its 3D model, is a page in the workspace docs: a general one per family and a specific one per kind, such as `docs/workspace/vehicle-process.md` and `docs/workspace/car-process.md`.
+- The process page names one rule for where a model's files and its sheet stand, and how its parts are built.
 - The design pages state the thing alone ([Docs State Knowledge](../docs/docs-state-knowledge.md#the-product-alone)).
 
 ## Related
 
+- [Asset List Template: Models](asset-list-template-models.md)
 - [Asset List Template: Starter Configs](asset-list-template-starter-configs.md)
 - [Asset Layers](asset-layers.md)
 - [Asset Traits](asset-traits.md)
