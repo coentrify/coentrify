@@ -9,11 +9,11 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 ## The Layers
 
 - The style - the look of the whole game, in `docs/design/style.md`, set by the style sample ([Game Phases: Design](game-phases-design.md#first-playable)) and starting from an Art Style pick ([Game Flavors: Art Style](game-flavors-art-style.md)). Every blueprint links it.
-- The blueprint - what a type adds to the style, in its type's design ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
+- The blueprint - what a type adds to the style, in its type's design, with its config beside it, the choices each of its models makes ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
 - The traits - what the player can do with an asset, picked from a catalog, like the use cases of a feature ([Asset Traits](asset-traits.md)).
-- The spec - an asset's answers to its type's meta spec, given before its sheet is drawn ([Asset List Template](asset-list-template.md)): its states, animations and sounds, which cover what its traits need, and for an asset with a shape its measurements, kept as data.
+- The spec - a model's answers to every config up its chain, given before its sheet is drawn ([Asset List Template](asset-list-template.md)): its states, animations and sounds, which cover what its traits need, and for an asset with a shape its measurements, kept as data.
 - The sheet - for an asset with a shape, its views drawn from those measurements, in a few options where the choice is open, for the director to pick.
-- The files - the asset itself, made from all of the above. A model is built from its sheet's measurements, and its build fails when the two drift apart.
+- The files - the asset itself, made from all of the above. A 3D model is built from its sheet's measurements, and its build fails when the two drift apart.
 
 ## The Style
 
@@ -33,12 +33,12 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 
 ## How To Apply
 
-- A choice belongs on the highest layer it holds for. A blueprint never repeats the style, and an entry never repeats its blueprint.
-- An asset grows one dimension at a time: its spec's numbers, its sheet's flat views, then the model, each picked before the next.
+- A choice belongs on the highest layer it holds for. A blueprint never repeats the style or one above it, and a model never repeats a blueprint on its chain.
+- An asset grows one dimension at a time: its spec's numbers, its sheet's flat views, then the 3D model, each picked before the next.
 - The instruction that makes an asset, a prompt or a brief, is written from its layers: the style, the blueprint, the traits, and the qualities and characteristics it aims for, focused on that one asset.
 - A layer can be picked from flavors, where flavors for it exist ([Game Flavors](game-flavors.md)).
 - A blueprint can draw on a reference set, such as the buildings of one real town ([References Stay References](game-design-laws-own-style.md#references-stay-references)).
-- `node node_modules/coentrify/src/tools/scripts/check-assets.mjs` checks the chain: the style fills its fields, every blueprint links it and fills its lines, every trait exists, every entry's states cover its traits, and every entry names its sheet or none.
+- `node node_modules/coentrify/src/tools/scripts/check-assets.mjs` checks the chain: the style fills its fields, every top blueprint links it and fills its lines, every kind's blueprint links its family's, every trait exists, every model answers the configs up its chain, its states cover its traits, and it names its sheet or none.
 
 ## Related
 

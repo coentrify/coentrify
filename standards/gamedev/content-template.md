@@ -14,7 +14,7 @@ The lore stays the full story, readable in one go, and fifty side characters sti
 
 ## The Overview
 
-- A kind's `overview.md` opens with `## Fields`, its meta spec: the fields every entry answers, such as role, home, trait and voice for a character, or giver, goal, steps and reward for a questline.
+- A kind's `overview.md` opens with `## Fields`: the fields every entry answers, such as role, home, trait and voice for a character, or giver, goal, steps and reward for a questline.
 - `## Entries` follows, a line per entry: its link and one line of description.
 
 ## An Entry
