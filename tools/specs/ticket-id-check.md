@@ -18,7 +18,8 @@ The base script of a hook that refuses a commit of code or tests without a ticke
 - The hook refuses a commit that stages code or tests unless the scope of its subject is a ticket's or a story's id.
 - An id is a prefix the project's tickets use, a dash and a number.
 - A commit of docs alone passes with a freeform scope, as a request log entry does.
-- How the project tells code and tests from docs is its own, such as by folder or by file extension. The base script counts every staged file outside the docs folder as code or tests, a markdown file anywhere aside.
+- How the project tells code and tests from docs is its own, such as by folder or by file extension. The base script counts every staged file outside the docs folder as code or tests, a markdown file anywhere aside, and every file of the wiki's own folders inside the docs, `.vitepress` and `public`.
+- A commit that adds a page to the archive takes the id of a page it archives as its scope, read from the file's name, such as FEAT-12 from `feat-12-the-hall.md`. A story's verdict that archives several pages takes the id of any of them. A page renamed inside the archive asks nothing.
 - A subject git writes for a merge passes, and a project on another workflow passes.
 
 ## The Check
@@ -28,3 +29,7 @@ The base script of a hook that refuses a commit of code or tests without a ticke
 - A commit of code with `feat(upload): the upload retries` refuses.
 - A commit of code with `FEAT-123: the upload retries` refuses, since the id stands where the type goes.
 - A commit of docs alone with `docs(log): the request of the day` passes.
+- A commit of `docs/.vitepress/theme/lists.mjs` with `docs(wiki): the lists move` refuses.
+- A commit that adds `docs/development/archive/features/feat-12-the-hall.md` with `docs(tickets): the hall lands` refuses, and passes with `docs(FEAT-12): the hall lands`.
+- A commit that archives a story and its tickets passes with the story's id.
+- A page renamed inside the archive passes with a freeform scope.

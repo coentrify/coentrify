@@ -6,10 +6,12 @@
 //
 // Run as the commit-msg hook, beside the commitlint, on every commit, with the message file git hands the
 // hook. It reads the message and the staged files. Code and tests are every staged file outside the docs
-// folder that coentrify.json names, a markdown file anywhere aside. A commit that stages any refuses unless
-// the scope of its subject is an id: the prefix of a ticket's type, a dash and a number, such as FEAT-123 or
-// STORY-1. A commit of docs alone passes with a freeform scope, a subject git writes for a merge passes, and
-// a project on another workflow passes.
+// folder that coentrify.json names, a markdown file anywhere aside, and every file of the wiki's own folders
+// inside the docs, .vitepress and public. A commit that stages any refuses unless the scope of its subject is
+// an id: the prefix of a ticket's type, a dash and a number, such as FEAT-123 or STORY-1. A commit that adds
+// a page to the archive takes the id of a page it archives as its scope, read from the file's name, and a
+// page renamed inside the archive asks nothing. A commit of docs alone passes with a freeform scope, a subject
+// git writes for a merge passes, and a project on another workflow passes.
 import { readFileSync } from 'node:fs';
 import { messageLines } from './attribution-check.mjs';
 import { git, project } from './docs-checks.mjs';
@@ -20,6 +22,9 @@ const MERGE_SUBJECT = /^Merge /;
 const SCOPE = /^[a-z]+\(([^()]+)\)!?: /;
 const ID = /^[A-Z][A-Z0-9]*-\d+$/;
 const SHOWN_FILES = 3;
+const WIKI_FOLDERS = ['.vitepress', 'public'];
+const ARCHIVE = 'development/archive';
+const FILE_ID = /^([a-z][a-z0-9]*-\d+)-/;
 
 const [file] = process.argv.slice(2);
 if (file === undefined) {
@@ -30,11 +35,27 @@ const { docs, workflow } = project();
 if (workflow !== TICKETS) {
   process.exit(0);
 }
-const code = git(['diff', '--cached', '--name-only'])
+const staged = git(['diff', '--cached', '--name-status', '-M'])
   .split('\n')
-  .filter((path) => path && !path.startsWith(`${docs}/`) && !path.endsWith(MARKDOWN));
+  .filter(Boolean)
+  .map((row) => row.split('\t'))
+  .map(([status, ...paths]) => ({ status, from: paths[0], path: paths.at(-1) }));
+const isWikiTooling = (path) => WIKI_FOLDERS.some((folder) => path.startsWith(`${docs}/${folder}/`));
+const code = staged
+  .map(({ path }) => path)
+  .filter((path) => (!path.startsWith(`${docs}/`) && !path.endsWith(MARKDOWN)) || isWikiTooling(path));
+const archive = `${docs}/${ARCHIVE}/`;
+// The ids of the pages a commit brings into the archive, a rename inside it aside.
+const archived = staged
+  .filter(({ status, from, path }) => path.startsWith(archive) && path.endsWith(MARKDOWN) && !(status.startsWith('R') && from.startsWith(archive)) && !status.startsWith('D'))
+  .map(({ path }) => path.split('/').at(-1).match(FILE_ID)?.[1]?.toUpperCase())
+  .filter(Boolean);
 const subject = messageLines(readFileSync(file, 'utf8')).find((line) => line.trim() !== '') ?? '';
 const scope = subject.match(SCOPE)?.[1];
+if (archived.length > 0 && !MERGE_SUBJECT.test(subject) && !archived.includes(scope)) {
+  console.error(`ticket-id: "${subject}" brings ${archived.join(', ')} into the archive without its id as its scope. Write it as docs(${archived[0]}): description (Commits, Ticket Scope)`);
+  process.exit(1);
+}
 if (code.length > 0 && !MERGE_SUBJECT.test(subject) && !(scope && ID.test(scope))) {
   const shown = code.slice(0, SHOWN_FILES).join(', ') + (code.length > SHOWN_FILES ? ' and more' : '');
   console.error(`ticket-id: "${subject}" commits code or tests, ${shown}, without a ticket's or a story's id as its scope. Write it as feat(FEAT-123): description (Commits, Ticket Scope)`);
