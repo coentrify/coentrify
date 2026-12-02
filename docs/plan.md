@@ -2,8 +2,7 @@
 
 Version 0.4.8: a round of filings, each brought to the director one by one.
 
-- A brief reads like a page, #177 (active)
-- Every reference resolves inside its own sentence, #171
+- Every reference resolves inside its own sentence, #171 (active)
 - A page about one thing gives a section per subject, #172, and items with one label become a heading, #178
 - A knowledge page states the product alone, #175
 - The flavors doc gives each layer a heading, #179

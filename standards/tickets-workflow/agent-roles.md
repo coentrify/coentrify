@@ -37,7 +37,8 @@ Every message from the director is handled at once, while the work keeps landing
 
 ## Every Brief Says
 
-- The ticket it works, linked. Its acceptance criteria are the target ([Work Workflow](work-workflow.md)).
+- A brief reads like a page ([Docs Are Hierarchical, Explicit And Short](../docs/docs-are-hierarchical-explicit-and-short.md#a-page)): a title, a summary of a line, then a `##` section per subject, such as Setup, Change and Report, each a short paragraph or a short list. A brief in one long list sets the example for the pages its agent writes.
+- The ticket it works, linked and never retyped. Its acceptance criteria are the target ([Work Workflow](work-workflow.md)).
 - The setup commands, exact and with absolute paths.
 - Never a list of standards to read in full, and never a summary of them: the Core Rules and the index load by themselves, and the agent opens the standards its work touches, [The Builder](the-builder.md) and [Building A Ticket](building-a-ticket.md) among them.
 - An agent adding use cases to a spec gets a fixed id range of its own, written in the brief and read from the specs' own ids per prefix across every spec file.
