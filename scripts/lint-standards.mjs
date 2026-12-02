@@ -49,6 +49,8 @@ const HUBS = new Set([
   'gamedev/game-phases.md',
   'simple-workflow/the-simple-workflow.md',
 ]);
+const HUNK = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/gm;
+const PRONOUN_OPENER = /(?:^\s*(?:[-*]|\d+\.)\s+|^|[.!?]\s+)(It|Its|They|Their|Them|He|She|His|Her)\b/;
 const STANDARD_PATH = new RegExp(`^${STANDARDS_FOLDER}/[^/]+/[^/]+\\${MARKDOWN_EXTENSION}$`);
 const OBJECT_ID = /^[0-9a-f]{40,64}$/;
 const ENTRY_LINK = new RegExp(
@@ -307,6 +309,38 @@ function proseErrors() {
   return errors;
 }
 
+// The lines a commit adds to a page, by their number in the staged text.
+function addedLineNumbers(page) {
+  const numbers = new Set();
+  for (const match of git(['diff', '--cached', '--unified=0', '--', page]).matchAll(HUNK)) {
+    const start = Number(match[1]);
+    const count = match[2] === undefined ? 1 : Number(match[2]);
+    for (let number = start; number < start + count; number += 1) {
+      numbers.add(number);
+    }
+  }
+  return numbers;
+}
+
+// A sentence, a list item or a line that opens with a personal pronoun, on the lines a commit adds. An
+// older line passes until a commit touches it, and the changelog, a record, stays out.
+function pronounErrors() {
+  const errors = [];
+  const pages = git(['diff', '--cached', '--name-only', '--diff-filter=ACMR', '--', `*${MARKDOWN_EXTENSION}`])
+    .split('\n')
+    .filter((page) => page !== '' && !page.startsWith(`${CHANGELOG_FOLDER}/`));
+  for (const page of pages) {
+    const added = addedLineNumbers(page);
+    for (const [number, line] of proseLines(git(['show', `:${page}`]))) {
+      const opener = added.has(number) ? line.match(PRONOUN_OPENER) : null;
+      if (opener) {
+        errors.push(`${page}:${number} opens a sentence or an item with "${opener[1]}". Name the thing it stands for (Prose Style, References)`);
+      }
+    }
+  }
+  return errors;
+}
+
 function sections(text) {
   return proseLines(text)
     .map(([, line]) => line)
@@ -457,7 +491,7 @@ const errors = [
   ...proseErrors(),
   ...anchorErrors(),
   ...shapeErrors(),
-  ...(process.argv.includes(STAGED_FLAG) ? stagedErrors() : []),
+  ...(process.argv.includes(STAGED_FLAG) ? [...stagedErrors(), ...pronounErrors()] : []),
 ];
 
 const notes = moduleLinkNotes();

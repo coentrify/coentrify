@@ -34,7 +34,7 @@ A reader who lands on a section from a link, or sees a caption alone, has lost t
 - A link's text names its target, such as Bulbs, never "its bulb" or "here".
 - A text never points by position: no "as above", "see below", "the former" or "the latter".
 - A word dropped for its context is a qualifier, never the noun a sentence is about.
-- A pre-commit check refuses a link's text or an image's caption that opens with a pronoun or a pointing word, on the lines a commit adds, built from the Writing Check spec in the tools.
+- A pre-commit check refuses a link's text or an image's caption that opens with a pronoun or a pointing word, and a list item or a sentence that opens with a personal pronoun, on the lines a commit adds, built from the Writing Check spec in the tools.
 
 ## Related
 

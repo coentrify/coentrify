@@ -15,6 +15,12 @@ A spec for a check that holds the shape of what an agent writes in the docs, on 
 - A link in code passes.
 - A pronoun inside a sentence is a judgment, and stays with the rule.
 
+## Pronoun Openers
+
+- The check refuses an added line on which a list item, a caption or a sentence opens with it, its, they, their, them, he, she, his or her, outside code ([Prose Style](../../standards/behavior/prose-style.md#references)).
+- This, that, these and those stay a judgment, since "this repository" can name its own subject.
+- A pronoun inside a sentence passes.
+
 ## Repeated Labels
 
 - It refuses a list in which three or more items at one indent open with the same label: one to four words and a colon, outside code and links ([Docs Are Hierarchical, Explicit And Short](../../standards/docs/docs-are-hierarchical-explicit-and-short.md#writing)).
@@ -36,6 +42,7 @@ A spec for a check that holds the shape of what an agent writes in the docs, on 
 
 - A link `[its bulb](/parts/bulbs)` on an added line refuses, naming the page, the line and the text.
 - `[Bulbs](/parts/bulbs)` passes, a link in code passes, and an untouched older line passes.
+- An added line "- Its points are grouped in four" refuses, naming the page, the line and the word. "- A config's points are grouped in four" passes, and so does an older line that opens with "It".
 - A commit that adds a third `- Billing:` item to a list refuses, naming the page, the line and the label. A list with two such items passes, and so does an older list no line was added to.
 - An added line "The prototype tried this in a mockup" on a feature doc refuses, naming the page, the line and the word. The same line on a page of the development docs passes, and so does the word inside code or a link's address.
 - An added line "Ideas, not decided:" on a feature doc refuses, naming the page, the line and the phrase. The same line on a page of the ideas passes.

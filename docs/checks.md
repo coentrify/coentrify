@@ -14,6 +14,7 @@ The checks this repository runs on itself.
 - `npm run lint:standards -- --budget` prints every standard past its word budget: 600 for a standard, 1,200 for a template and 3,000 for a hub. A page that a module's `budget-exceptions.json` lists with `long: true` and its reason is kept long, and passes at any length. Its message names the fix: split the standard into a part page or mark it long, and never cut its wording to make room.
 - Every version has a page in `changelog/`, and `npm run lint:standards` fails when the overview there does not list it.
 - The pre-commit hook refuses a commit that changes a standard without naming it on the page of the latest version.
+- The pre-commit hook also refuses an added line on a markdown page, the changelog aside, on which a sentence or a list item opens with a personal pronoun: it, its, they, their, them, he, she, his or her. An older line passes until a commit touches it.
 - `npm run changelog:standards` writes that list, and the line that counts it, from what changed since the last tag. With `-- --check` it only fails when the page does not match.
 - A standard that is back at its text in the latest version tag passes without a name. The hook refuses an entry for it, so the entry leaves the changelog in the same commit.
 - Once the latest version is tagged, the hook refuses a change to a standard until the page of the next version is open.
