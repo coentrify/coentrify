@@ -70,3 +70,22 @@ test('a link to another site with an anchor passes unread', () => {
   const result = check({ 'docs/features/lamp.md': '[Docs](https://example.com/page#nowhere)\n' });
   assert.equal(result.status, 0, result.output);
 });
+
+test('a link to a ticket by its id lands on a heading of the page that carries the id, open or archived', () => {
+  const heal = 'docs/development/archive/healing/heal-17-a-gate.md';
+  const passed = check({
+    [heal]: '---\nid: HEAL-17\n---\n\n# A Gate\n\n## Issue For Coentrify\n',
+    'docs/development/features/feat-1-lamp.md': '# Lamp\n\nSee [HEAL-17](/tickets/HEAL-17#issue-for-coentrify).\n',
+  });
+  assert.equal(passed.status, 0, passed.output);
+  project.stage({ [heal]: '---\nid: HEAL-17\n---\n\n# A Gate\n\n## Filed\n' });
+  const refused = project.run('anchor-check.mjs');
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /names no heading of docs\/development\/archive\/healing\/heal-17-a-gate\.md/);
+});
+
+test('a link to an id no page carries refuses, naming the id', () => {
+  const result = check({ 'docs/features/lamp.md': '# Lamp\n\nSee [HEAL-999](/tickets/HEAL-999#done).\n' });
+  assert.equal(result.status, 1);
+  assert.match(result.output, /carries the id HEAL-999/);
+});

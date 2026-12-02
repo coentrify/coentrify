@@ -18,6 +18,7 @@ The base script of a check that holds every link's anchor to a heading on its ta
 - A link with an anchor to a page of the docs, from the wiki's root, by a relative path, or within its own page, lands on a heading of its target: one heading slugs to the anchor the way GitHub slugs it, lower case, punctuation dropped and spaces as dashes, with a repeated heading numbered `-1`, `-2` and on.
 - A link to a log entry, `/records/log/<date>#<hhmm>`, needs that day's log, and an entry heading that slugs to the anchor. The check's refusal names the fix: read the entry's heading back, `## 12:57` as `#1257`.
 - A ticket's `go` and `feedback` fields, `<date>#<hhmm>`, are held to the log the same way as a link to a log entry.
+- A link to a ticket by its id, `/tickets/<ID>#<anchor>`, lands on a heading of the page whose front matter carries the id, open or archived, the way the wiki resolves it. A link to an id no page carries refuses, naming the id.
 - A link without an anchor stays with the wiki's dead link check, and a link outside the docs is left alone.
 
 ## The Check
@@ -28,4 +29,6 @@ The base script of a check that holds every link's anchor to a heading on its ta
 - A link to the second `## 12:57` of a day, `#1257-1`, passes.
 - A `go: 2026-10-23#1405` passes against `## 14:05`, and refuses against a log without it. A `feedback` field holds the same.
 - A link to `/features/upload#retries` passes against a page with `## Retries`, and refuses once the heading is gone.
+- A link to `/tickets/HEAL-17#issue-for-coentrify` passes against an archived page of HEAL-17 with `## Issue For Coentrify`, and refuses once the heading is gone.
+- A link to `/tickets/HEAL-999#done`, an id no page carries, refuses, naming the id.
 - A link to another site with an anchor passes unread.

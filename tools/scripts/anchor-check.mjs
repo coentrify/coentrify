@@ -13,6 +13,8 @@
 // - A link to a log entry, /records/log/<date>#<hhmm>, needs that day's log and an entry heading that slugs
 //   to the anchor, and its refusal names the read-back, ## 12:57 as #1257.
 // - A ticket's go and feedback fields, <date>#<hhmm>, are held to the log the same way as such a link.
+// - A link to a ticket by its id, /tickets/<ID>#<anchor>, lands on a heading of the page whose front matter
+//   carries the id, open or archived, the way the wiki resolves it, and a link to an id no page carries refuses.
 // - A link without an anchor stays with the wiki's dead link check, and a link outside the docs is read
 //   no further.
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -27,6 +29,8 @@ const HEADING = /^#{1,6}\s+(.+?)\s*#*\s*$/;
 const LOG_FOLDER = 'records/log';
 const LOG_LINK = /^\/?records\/log\/(\d{4}-\d{2}-\d{2})(?:\.md)?$/;
 const TICKETS_FOLDER = 'development';
+const TICKET_LINK = /^\/tickets\/([A-Z][A-Z0-9]*-\d+)$/;
+const ID_FIELD = /^id:\s*([A-Z][A-Z0-9]*-\d+)\s*$/m;
 const TICKET_FIELD = /^(go|feedback):\s*(\d{4}-\d{2}-\d{2})#(\S+)\s*$/;
 const FRONT_MATTER = '---';
 const ENTRY = /^##\s+(\d{1,2}):(\d{2})\b/;
@@ -88,10 +92,27 @@ function checkLogEntry(where, date, anchor) {
   return `${where}: names the log entry ${date}#${anchor}, which no heading of ${log} slugs to. Read the entry's heading back${entries.length ? `: ${entries.join(', ')}` : ''} (Anchor Check)`;
 }
 
+// The page of every id the development docs carry in a front matter, open or archived.
+function ticketPages(pages) {
+  const found = new Map();
+  for (const page of pages.filter((path) => path.startsWith(`${posix.join(docs, TICKETS_FOLDER)}/`))) {
+    const text = readFileSync(page, 'utf8');
+    if (text.startsWith(`${FRONT_MATTER}\n`)) {
+      const front = text.slice(FRONT_MATTER.length + 1, text.indexOf(`\n${FRONT_MATTER}`, FRONT_MATTER.length));
+      const id = front.match(ID_FIELD)?.[1];
+      if (id) {
+        found.set(id, page);
+      }
+    }
+  }
+  return found;
+}
+
 const problems = [];
 const pages = git(['ls-files', '--cached', '--others', '--exclude-standard', '--', docs])
   .split('\n')
   .filter((path) => path && isDocsPage(path, docs) && existsSync(path));
+const tickets = ticketPages(pages);
 
 for (const page of pages) {
   const text = readFileSync(page, 'utf8');
@@ -106,6 +127,16 @@ for (const page of pages) {
         const problem = checkLogEntry(where, log[1], anchor);
         if (problem) {
           problems.push(problem);
+        }
+        continue;
+      }
+      const ticket = address.match(TICKET_LINK);
+      if (ticket) {
+        const ticketPage = tickets.get(ticket[1]);
+        if (!ticketPage) {
+          problems.push(`${where}: links ${address}#${anchor}, and no page of the tickets carries the id ${ticket[1]}. Link an id a ticket, a story or an epic carries (Anchor Check)`);
+        } else if (!anchorsOf(ticketPage).has(anchor)) {
+          problems.push(`${where}: links ${address}#${anchor}, which names no heading of ${ticketPage}. Link a heading the page has, slugged the way GitHub slugs it (Anchor Check)`);
         }
         continue;
       }
