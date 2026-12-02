@@ -45,6 +45,8 @@ Every section of a type's set stands in every ticket of that type, `` `-` `` whe
 
 `## Question` and `## To Refine` stand only while one is open, so their presence keeps a ticket on the refine list.
 
+`## Done` is a ticket's last section, after Source, and a hygiene check fails a section after it ([The Done Part](the-done-part.md)).
+
 ```
 ---
 id: BUG-31
