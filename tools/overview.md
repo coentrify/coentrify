@@ -26,6 +26,7 @@ A project's agent builds these in the project's own stack, since each project ru
 - [Coentrify JSON Check](specs/coentrify-json-check.md) - keeps `coentrify.json` true, and refuses a hand edit of a tracked standard
 - [Ticket Id Check](specs/ticket-id-check.md) - refuses a commit of code or tests without a ticket's or a story's id as its scope, in the tickets workflow
 - [Log Append](specs/log-append.md) - adds a message's time heading to the request log, on the page of its DEV day, which turns at 04:00
+- [Image Check](specs/image-check.md) - refuses an image under the docs past the size cap, on what a commit adds or changes
 - [Writing Check](specs/writing-check.md) - holds the shape of what a commit adds to the docs: a link's text or a caption that opens with a pronoun or a pointing word, a list whose items repeat one label, and a word of the work or an idea not decided on a knowledge page
 - [Quiet Runner](specs/quiet-runner.md) - runs a project's engine for an agent headless or off the screen, muted, one capture at a time, so the director's screen and keyboard stay theirs, with a hook that refuses an engine run outside it
 - [Push Check](specs/push-check.md) - refuses the end of a turn once while main is ahead of its upstream, with `push` on `automatic`

@@ -51,7 +51,10 @@ All records sit together under `docs/records/`, one group in the wiki with an `o
 
 - Only an image or a video a page shows is tracked. The rest go to an ignored `unused` folder beside it, on the local disk.
 - A hygiene check fails a tracked image or video that no page shows, and a link to an image that no page embeds, since the built wiki carries only an embedded image.
-- A tracked image is saved at the size a page shows it, never larger, and compressed, such as WebP or an optimized PNG, under a cap the project sets, 300 KB by default, which the hygiene check holds. Every version stays in git's history, so each one costs little.
+- A tracked image is saved at the size a page shows it, never larger, and compressed, such as WebP or an optimized PNG, under a cap the project sets, 300 KB by default. Every version stays in git's history, so each one costs little.
+- The Image Check, built from its spec in the tools, holds the cap on each image a commit adds or changes. An image from before the check passes until a commit changes it.
+- A technical drawing, such as an asset's sheet, is saved at its full size and never compressed with loss, whatever size a page shows it at.
+- A drawing past the cap is split into a file per view, such as the side, the front, the rear and above, so each file stays under the cap.
 
 ## Related
 
