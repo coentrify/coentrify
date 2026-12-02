@@ -9,13 +9,15 @@ The lore stays the full story, readable in one go, and fifty side characters sti
 ## The Kinds
 
 - The kinds are the game's own, such as characters, questlines, places and references. Something new that will come more than once is a kind of its own, and its fields are asked before its first entry is made ([Asset List Template](asset-list-template.md)).
-- The main questline and its key people are skeleton, and stay in the lore. Side questlines and side characters are content ([Game Phases: Design](game-phases-design.md#lore)).
+- The main questline is skeleton, and stays in the lore. Side questlines and side characters are content ([Game Phases: Design](game-phases-design.md#lore)).
+- A key person is skeleton too, and stays in the lore's story as a line and a link. The key person also has an entry of its kind, so every person stands in one list.
+- An entry of a key person answers the fields of its kind, and a field the lore does not answer reads open.
 - Brands are a kind as soon as the world has a maker's name on anything. A brand's fields: its origin story, what it makes, its emblem, its lettering, and who in the world owns or uses it. A brand's emblem is drawn once, as the brand's, and every asset that wears it takes that drawing.
 
 ## The Overview
 
 - A kind's `overview.md` opens with `## Fields`: the fields every entry answers, such as role, home, trait and voice for a character, or giver, goal, steps and reward for a questline.
-- `## Entries` follows, a line per entry: its link and one line of description.
+- `## Entries` follows, a line per entry: its link and one line of description. The key people stand apart from the others, in a group of their own.
 
 ## An Entry
 
