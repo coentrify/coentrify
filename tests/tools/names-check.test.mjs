@@ -1,0 +1,118 @@
+// The cases of the Names Check spec, run against the base script.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterEach, test } from 'node:test';
+import { Project } from './project.mjs';
+
+let project;
+afterEach(() => {
+  project?.remove();
+  project = undefined;
+});
+
+const BRAM = '/content/characters/old-bram';
+const WORLD = {
+  'docs/content/characters/overview.md': `# Characters\n\n## Fields\n\n- Role\n\n## Entries\n\n- [Old Bram](${BRAM}) - the ferryman\n- [Wren](/content/characters/wren) - a fisher\n`,
+  'docs/content/characters/old-bram.md': '# Old Bram\n\n- Role: ferryman\n- Also called: Bram and the Ferryman\n- Not: Bram Street\n\nOld Bram rows the river.\n',
+  'docs/content/characters/wren.md': '# Wren\n\n- Role: fisher\n\nWren fishes off the pier.\n',
+};
+
+function check(files, world = WORLD) {
+  project = new Project().commit(world).stage(files);
+  return project.run('names-check.mjs');
+}
+
+test('a first mention without a link refuses in each section, naming the page, the line and the link to add', () => {
+  const result = check({ 'docs/features/ferry.md': `# Ferry\n\nThe ferry waits for Bram.\n\n## Crossing\n\nBram rows. [Old Bram](${BRAM}) rests.\n` });
+  assert.equal(result.status, 1);
+  assert.match(result.output, /docs\/features\/ferry\.md:3: names Bram unlinked at its first mention in the page's opening/);
+  assert.match(result.output, /ferry\.md:7: names Bram unlinked at its first mention in the section Crossing\. Link it to its entry, \[Bram\]\(\/content\/characters\/old-bram\)/);
+});
+
+test('a linked first mention passes, a later mention in its section passes, and the article of a name is read in either case', () => {
+  const passed = check({ 'docs/features/ferry.md': `# Ferry\n\nThe ferry waits for [Bram](${BRAM}), and Bram rows.\n\n## Crossing\n\nAt dusk [the Ferryman](${BRAM}#voice) sings, and the Ferryman rests.\n` });
+  assert.equal(passed.status, 0, passed.output);
+  project.remove();
+  const refused = check({ 'docs/features/ferry.md': '# Ferry\n\nAt dusk the Ferryman sings.\n' });
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /\[the Ferryman\]\(\/content\/characters\/old-bram\)/);
+});
+
+test('a Not phrase, a heading, code, a front matter, a bare address, the text of a link to another page and a development page pass', () => {
+  const result = check({
+    'docs/features/ferry.md': '---\ntitle: Bram\n---\n\n# Bram\n\n## Bram\n\nThe ferry leaves from Bram Street, as `Bram`, <https://example.com/Bram>, https://example.com/Bram and [a guide to Bram\'s crossing](/features/guide) say.\n\n```\nBram\n```\n',
+    'docs/development/features/feat-1-ferry.md': '# Ferry\n\nBram rows.\n',
+  });
+  assert.equal(result.status, 0, result.output);
+});
+
+test("an entry's names pass on its own page, and another entry's name there is held", () => {
+  const passed = check({ 'docs/content/characters/old-bram.md': '# Old Bram\n\n- Also called: Bram\n\nBram rows, and Old Bram sings.\n' });
+  assert.equal(passed.status, 0, passed.output);
+  project.remove();
+  const refused = check({ 'docs/content/characters/old-bram.md': '# Old Bram\n\n- Also called: Bram\n\nBram rows past Wren.\n' });
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /names Wren unlinked/);
+});
+
+test('a link whose whole text is a name and whose address is another page refuses', () => {
+  const result = check({ 'docs/features/ferry.md': '# Ferry\n\nAsk [Bram](/features/guide).\n' });
+  assert.equal(result.status, 1);
+  assert.match(result.output, /ferry\.md:3: links the name Bram to \/features\/guide, and Bram names the entry \/content\/characters\/old-bram/);
+});
+
+test('a longer name is read whole, so a place named Wren Lane is no mention of Wren', () => {
+  const world = {
+    ...WORLD,
+    'docs/content/places/overview.md': '# Places\n\n## Entries\n\n- [Wren Lane](/content/places/wren-lane) - a street\n',
+    'docs/content/places/wren-lane.md': '# Wren Lane\n',
+  };
+  const result = check({ 'docs/features/town.md': '# Town\n\n[Wren Lane](/content/places/wren-lane) runs to the pier.\n' }, world);
+  assert.equal(result.status, 0, result.output);
+});
+
+test('a name two entries hold refuses, naming both', () => {
+  const world = {
+    ...WORLD,
+    'docs/content/places/overview.md': '# Places\n\n## Entries\n\n- [Bram](/content/places/bram) - a village\n',
+    'docs/content/places/bram.md': '# Bram\n',
+  };
+  const result = check({}, world);
+  assert.equal(result.status, 1);
+  assert.match(result.output, /docs\/content\/characters\/old-bram\.md and docs\/content\/places\/bram\.md both hold the name Bram/);
+});
+
+test("an entry its kind's overview leaves out refuses, and so does a kind with no overview", () => {
+  const result = check({
+    'docs/content/characters/mira.md': '# Mira\n',
+    'docs/content/places/pier.md': '# The Pier\n',
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.output, /docs\/content\/characters\/overview\.md leaves out the entry docs\/content\/characters\/mira\.md/);
+  assert.match(result.output, /docs\/content\/places has no overview\.md/);
+});
+
+test('--fix links every first mention in the working tree, the check reads the staged text, and passes once the fix is staged', () => {
+  const page = 'docs/features/ferry.md';
+  project = new Project().commit(WORLD).stage({ [page]: '# Ferry\n\nThe ferry waits for Bram, and Bram rows.\n\n## Crossing\n\nAt dusk the Ferryman sings to Wren.\n' });
+  const fixed = project.run('names-check.mjs', '--fix');
+  assert.equal(fixed.status, 0, fixed.output);
+  assert.match(fixed.output, /linked 3 first mentions on 1 page/);
+  assert.equal(
+    readFileSync(join(project.root, page), 'utf8'),
+    `# Ferry\n\nThe ferry waits for [Bram](${BRAM}), and Bram rows.\n\n## Crossing\n\nAt dusk [the Ferryman](${BRAM}) sings to [Wren](/content/characters/wren).\n`,
+  );
+  assert.equal(project.run('names-check.mjs').status, 1);
+  project.stage({});
+  const result = project.run('names-check.mjs');
+  assert.equal(result.status, 0, result.output);
+});
+
+test('a project without content passes, and an unknown argument refuses, changing nothing', () => {
+  const passed = check({ 'docs/features/ferry.md': '# Ferry\n\nBram rows.\n' }, {});
+  assert.equal(passed.status, 0, passed.output);
+  const refused = project.run('names-check.mjs', '--fx');
+  assert.equal(refused.status, 2);
+  assert.match(refused.output, /usage: names-check\.mjs \[--fix\]/);
+});

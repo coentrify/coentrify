@@ -24,6 +24,16 @@ The lore stays the full story, readable in one go, and fifty side characters sti
 - An entry is a file of its own, named after it, such as `characters/the-ferryman.md`.
 - An entry opens with its fields, a line each, then what it is in a few lines.
 - `- Hangs on:` names where its entry hangs on the skeleton: which part of the main questline, which place, which key person.
+- `- Also called:` lists the entry's other names, such as Bram for Old Bram.
+- `- Not:` lists the phrases that hold one of the entry's names and mean something else, such as Bram Street.
+
+## Names Are Linked
+
+- A name an entry holds links to the entry at its first mention in each section of every knowledge page, so a reader reaches the entry from any page that names it.
+- A section opens at each `##` heading, and the page's opening is a section of its own.
+- An entry's names are its title and its Also called line, read in their own case and whole.
+- A heading, code, the text of a link to another page and an entry's names on its own page stay plain.
+- The Names Check, a base script in the tools, refuses a first mention without a link, a name linked to another page, a name two entries hold and an entry its overview leaves out. The check's `--fix` writes the missing links.
 
 ## How To Apply
 

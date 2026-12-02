@@ -18,6 +18,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 
 - [Writing Check](specs/writing-check.md) - holds the shape of what a commit adds to the docs: a link's text or a caption that opens with a pronoun or a pointing word, a sentence or an item that opens with a personal pronoun, a list whose items repeat one label, and a word of the work, an idea not decided or a word that leans on an earlier state on a knowledge page
 - [Image Check](specs/image-check.md) - refuses an image under the docs past the size cap, on what a commit adds or changes, and a reference picture in a repository that is not private
+- [Names Check](specs/names-check.md) - links every name a content entry holds to its entry, at its first mention in each section of a knowledge page, with a `--fix` that writes the links
 - [Anchor Check](specs/anchor-check.md) - refuses a link whose anchor names no heading on its page, and a ticket's `go` or `feedback` that names no log entry
 - [Attribution Check](specs/attribution-check.md) - refuses a commit message with a line that opens with attribution
 - [Ticket Id Check](specs/ticket-id-check.md) - refuses a commit of code or tests without a ticket's or a story's id as its scope, in the tickets workflow

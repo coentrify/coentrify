@@ -1,0 +1,60 @@
+# Names Check
+
+The base script of a check that holds every name a content entry holds linked to its entry, at its first mention in each section of every knowledge page, and its spec ([Content Template](../../standards/gamedev/content-template.md#names-are-linked)).
+
+## The Base Script
+
+- `tools/scripts/names-check.mjs` in the installed package is the check. A project's pre-commit hook runs `node node_modules/coentrify/src/tools/scripts/names-check.mjs`, so an update brings every change to the check.
+- A project that needs a check of its own marks `names-check` as `customized` under `checks` in `coentrify.json` and runs its own script. An update then reports each change to the base script.
+- The cases under The Check run against the base script in coentrify's own tests.
+
+## Where It Runs
+
+- In the pre-commit hook, beside the hygiene checks, on every commit of a project that keeps content.
+- The check reads every knowledge page whole, as the commit holds it, so the commit that brings an entry links its names on every page.
+- A project that takes the check on runs `--fix` once, and commits the links it writes.
+- A project without a content folder passes at once.
+- The check refuses with a message that names the page, the line and the link to add.
+
+## Names
+
+- The entries stand in `content/<kind>/` under the docs, a file each beside the kind's `overview.md`.
+- An entry's names are its H1 and its `- Also called:` line.
+- An entry's `- Not:` line lists the phrases that hold a name and mean something else, such as Bram Street.
+- Each line is split on commas and "and".
+- A name is read in its own case and whole, the longest first, so a place named Wren Lane is no mention of a character named Wren.
+- A name that opens with The is read with "the" as well, so "the Ferryman" mentions The Ferryman.
+- A name two entries hold refuses, naming both pages, and is read as no name until one entry keeps it.
+
+## Mentions
+
+- A section opens at each `##` heading, and the page's opening is a section of its own.
+- In each section, the first mention of an entry is a link to the entry, with any text, an anchor included.
+- A link at a later mention leaves the first unlinked, and the check refuses it.
+- A link whose whole text is a name and whose address is another page refuses.
+- A heading, code, a front matter, an image's text, the text of a link to another page, a bare address, an HTML tag, a Not phrase and an entry's names on its own page pass.
+
+## The Overview
+
+- The check refuses an entry that its kind's overview does not link.
+- The check refuses a kind with no overview.
+
+## The Fix
+
+- `--fix` links each first mention in the working tree, the page's own words as the link's text and the entry's address from the wiki's root, such as `/content/characters/old-bram`.
+- The fix prints how many mentions it linked, on how many pages, and the agent reads the diff and stages the pages it changed.
+- A link to another page, a name two entries hold and an overview stay with the agent, and the fix still refuses on them.
+- Any other argument refuses, changing nothing.
+
+## The Check
+
+- With an entry Old Bram, also called Bram and the Ferryman, a feature page whose opening says "The ferry waits for Bram" refuses, naming the page, the line and the link to add. A section Crossing whose first "Bram" stands before a link to Old Bram refuses as well.
+- A linked first mention, a later mention in its section and "the Ferryman" linked with an anchor pass. An unlinked "the Ferryman" refuses.
+- "Bram Street" on Old Bram's Not line, a heading, code, a front matter, a bare address, a link to a guide whose text holds Bram and a page of the development docs pass.
+- Old Bram's own page names Bram freely, and refuses an unlinked Wren.
+- `[Bram](/features/guide)` refuses, naming the address and the entry.
+- With a place named Wren Lane, a linked Wren Lane passes as no mention of Wren.
+- A place named Bram beside Old Bram refuses, naming both pages.
+- An entry the characters' overview leaves out refuses, and so does a kind of places with no overview.
+- `--fix` links Bram, the Ferryman and Wren at their first mentions in the working tree. The check refuses until the fix is staged, and passes after.
+- A project without content passes, and `--fx` refuses with the usage.
