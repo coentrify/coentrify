@@ -26,8 +26,11 @@ Patterned prose reads as machine output and annoys the reader. The writing shoul
 
 ## References
 
-A reader who lands on a section from a link, or sees a caption alone, has lost the noun a pronoun leaned on.
+A text is written for a cold reader: one who lands from a link, a search, a caption alone or another session, months later, with none of the writer's context, the noun a pronoun leaned on included.
 
+- A text stays generic wherever it holds for any of its kind: "when a car drives", never "when the car drives".
+- A specific thing is named outright: the Rook Sedan, never "the car".
+- A text never leans on when it was written: no "recently", "no longer", "for now" or "as discussed". What is true stands without a date.
 - A pronoun, or a word like "the same" or "the one", refers only to a noun in its own sentence, such as "its" in "The lamp keeps its own light".
 - A sentence, a list item, a caption and a section each open by naming their thing, never with "its", "the same" or "the smaller one".
 - A heading names its subject without a pronoun: Shade, never Its Shade.

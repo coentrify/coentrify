@@ -38,6 +38,11 @@ A spec for a check that holds the shape of what an agent writes in the docs, on 
 - On a knowledge page, it refuses an added line that says "not decided" or "undecided" in any letter case, outside code and link addresses ([Docs State Knowledge](../../standards/docs/docs-state-knowledge.md#decisions-alone)).
 - Another wording of an idea not decided stays a judgment.
 
+## Time Words
+
+- On a knowledge page, the check refuses an added line that says "recently", "no longer", "anymore", "for now" or "as discussed", outside code and link addresses ([Prose Style](../../standards/behavior/prose-style.md#references)).
+- Each of the words leans on an earlier state, which a knowledge page never holds ([Docs State Knowledge](../../standards/docs/docs-state-knowledge.md)).
+
 ## The Check
 
 - A link `[its bulb](/parts/bulbs)` on an added line refuses, naming the page, the line and the text.
@@ -46,3 +51,4 @@ A spec for a check that holds the shape of what an agent writes in the docs, on 
 - A commit that adds a third `- Billing:` item to a list refuses, naming the page, the line and the label. A list with two such items passes, and so does an older list no line was added to.
 - An added line "The prototype tried this in a mockup" on a feature doc refuses, naming the page, the line and the word. The same line on a page of the development docs passes, and so does the word inside code or a link's address.
 - An added line "Ideas, not decided:" on a feature doc refuses, naming the page, the line and the phrase. The same line on a page of the ideas passes.
+- An added line "The car no longer has a spoiler" on a design page refuses, naming the page, the line and the words. The same line in a record passes.
