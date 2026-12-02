@@ -1,14 +1,18 @@
 {
   "building-a-ticket.md": {
-    "words": 604,
+    "long": true,
     "reason": "the Definition of Done is one list, and its lines hold together"
   },
   "the-conductor.md": {
-    "words": 620,
+    "long": true,
     "reason": "the conductor's whole role on one page, from what it does to what it says and how it lands"
   },
   "work-tracking-the-lists.md": {
-    "words": 756,
+    "long": true,
     "reason": "every generated list with its condition, and the rules the lists share, moved whole out of Work Tracking"
+  },
+  "writing-a-ticket.md": {
+    "long": true,
+    "reason": "how every section of a ticket is filled, in one list a builder reads once"
   }
 }

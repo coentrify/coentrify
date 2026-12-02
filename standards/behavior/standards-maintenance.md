@@ -27,13 +27,14 @@ A sweep analyzes the standards, documents what it finds, and files it as work to
 
 ## Budget
 
-Soft caps: past a cap, a standard is trimmed or split before anything is added to it.
+Soft caps: a standard at its cap is split before anything is added to it, into a part page with its own subject. Wording is never cut to make room, since a cut that reads as tightening often removes an instruction.
 
 - The count is the body: the Related list stays out of it.
 - A standard: about 600 words.
 - A template: about 1,200 words.
 - A hub, such as a workflow: about 3,000 words.
-- A page accepted past its budget is listed in its module's `budget-exceptions.json`, with the words accepted and the reason. It surfaces again once it grows past them.
+- A page where a split makes no sense is kept long: its module's `budget-exceptions.json` lists it with `long: true` and the reason, so its length is a choice.
+- A trim is a change in content. It is shown to the director old beside new, and lands on the director's go.
 
 ## Adding A Standard
 

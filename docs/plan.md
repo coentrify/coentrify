@@ -2,8 +2,7 @@
 
 Version 0.4.8: a round of filings, each brought to the director one by one.
 
-- A landing brings a worktree's ignored videos to the main tree, #169 (active)
-- An image on a page with an id embeds from the wiki's source root, #174
+- An image on a page with an id embeds from the wiki's source root, #174 (active)
 - A brief reads like a page, #177
 - Every reference resolves inside its own sentence, #171
 - A page about one thing gives a section per subject, #172, and items with one label become a heading, #178

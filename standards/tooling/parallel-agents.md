@@ -8,8 +8,8 @@ Agents that work at the same time should not conflict.
 
 ## Worktrees
 
-- A worktree has the main tree's node modules linked, its own e2e port by argument, its own scratchpad folder for logs and captures, and a second port of its own for any second run.
-- A fresh worktree lacks what git ignores, which the tool that needs it brings in: an Electron shell's node modules ([Electron Shell Shape](../electron/electron-shell-shape.md)), the wiki's videos ([Landing](../../tools/specs/landing.md)) and an engine's import ([Quiet Runner](../../tools/specs/quiet-runner.md)).
+- Each agent works in a git worktree of its own, with the main tree's node modules linked, its own e2e port by argument, its own scratchpad folder for logs and captures, and a second port of its own for any second run.
+- A fresh worktree lacks what git ignores, and the tool that needs it brings it in: an Electron shell's node modules ([Electron Shell Shape](../electron/electron-shell-shape.md)), the wiki's videos ([Landing](../../tools/specs/landing.md)) and an engine's import ([Quiet Runner](../../tools/specs/quiet-runner.md)).
 - Every brief starts with `git reset --hard main` on the new branch, before any code is read: the worktree branches from origin's main, which lags the local one.
 - A check against old code goes through a scratch branch of its own.
 - Agents commit per item and rebase onto main right after each commit, so main's latest is under the next item. A rebase refuses a dirty tree and git stash is shared by every worktree, so the commit comes first.
@@ -22,7 +22,7 @@ Agents that work at the same time should not conflict.
 
 ## Landing
 
-- A story lands on main whole, once its tickets are done, and again after rework: the simplified release workflow. A live product runs the [Advanced Release Workflow](../tickets-workflow/advanced-release-workflow.md). Its branch goes through the project's merge script, in a command of its own. The merge commit takes the story's id as its scope ([Commits](../commits/commits.md#ticket-scope)).
+- A story lands on main whole, once its tickets are done, and again after rework: the simplified release workflow. A live product runs the [Advanced Release Workflow](../tickets-workflow/advanced-release-workflow.md). Its branch goes through the project's merge script, in a command of its own, never beside anything else. The merge commit takes the story's id as its scope ([Commits](../commits/commits.md#ticket-scope)).
 - The main checks go through the project's main checks script with the checks named as npm scripts, such as the hygiene, types, unit and wiki checks and the development build. A docs landing names hygiene and the wiki at least.
 - A docs commit outside a landing goes through the project's docs commit script, hygiene among its checks, which commits only when every check exits 0.
 - An agent builds only in its own worktree. A build on the main tree runs one at a time through a build lock, so the wiki served from it is never overwritten halfway ([Landing](../../tools/specs/landing.md)).

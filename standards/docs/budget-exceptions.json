@@ -1,0 +1,6 @@
+{
+  "docs-folder-structure.md": {
+    "long": true,
+    "reason": "every folder of the docs with its one job, in one place"
+  }
+}

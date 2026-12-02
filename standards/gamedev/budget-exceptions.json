@@ -1,38 +1,42 @@
 {
   "asset-layers.md": {
-    "words": 612,
+    "long": true,
     "reason": "every layer an asset grows through, one dimension at a time, and the test world it is checked in"
   },
   "captures-and-reels.md": {
-    "words": 636,
+    "long": true,
     "reason": "every kind of proof from code in one place: captures, clips, reels, and how each is kept"
   },
   "game-design-laws-companions.md": {
-    "words": 643,
+    "long": true,
     "reason": "nine laws of one theme in one part, each with the findings it rests on"
   },
   "game-design-laws-experience.md": {
-    "words": 1017,
+    "long": true,
     "reason": "twelve laws of one theme in one part, each with the findings it rests on"
   },
   "game-design-laws-guidance.md": {
-    "words": 779,
+    "long": true,
     "reason": "four laws of one theme in one part, each with the findings it rests on"
   },
   "game-design-laws-progress.md": {
-    "words": 1027,
+    "long": true,
     "reason": "twelve laws of one theme in one part, each with the findings it rests on"
   },
   "game-design-laws-ui.md": {
-    "words": 711,
+    "long": true,
     "reason": "nine laws of one theme in one part, each with the findings it rests on"
   },
   "game-design-laws-world.md": {
-    "words": 830,
+    "long": true,
     "reason": "six laws of one theme in one part, each with the findings it rests on"
   },
+  "game-phases-design.md": {
+    "long": true,
+    "reason": "the six phases of one stage on one page, each with its gate"
+  },
   "gate-check-questions.md": {
-    "words": 699,
+    "long": true,
     "reason": "the check questions of every gate in one list, each tied to its law, and the rules that hold the phase pages to them"
   }
 }

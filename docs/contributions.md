@@ -39,7 +39,7 @@ This repository has no `coentrify.json` of its own, so a harness change here is 
 - Discuss each change with the director one by one before it is applied: what it asks, the context the audit found, an opinion and a recommendation, then the director's go. One change per message, kept brief, and the next only after that go.
 - Changes that overlap, contradict or conflict are settled together, as one change.
 - Weigh each change for the harmony of the whole system and flag what it strains: the session that filed it saw only its own work.
-- Tightening applies to format and filler only, not to the rule itself.
+- Tightening applies to format and filler only, not to the rule itself. Every trim is shown to the director old beside new before it lands, and a phrase that guards a rule, such as "never beside anything else", is no filler.
 - A shift in content is the director's call, so surface it first, a rule it drops or loosens included, never only after it is applied.
 - Apply format conventions mechanically.
 - Surface improvement opportunities before acting, not as justification after.
@@ -54,6 +54,6 @@ Each change is weighed against these questions.
 - Is it easy to get wrong? Then a check that catches it is the fix, and the rule shrinks to a line pointing at it. A simple, obvious rule stays an instruction.
 - Does another standard own it already, or contradict it? Then it merges there, and the conflict is settled once.
 - Is it local to one standard, or structural across several? A structural change is weighed against the whole before any file is touched.
-- Does it fit the budget? A standard over its budget is trimmed before anything is added.
+- Does it fit the budget? A standard at its budget is split into a part page before anything is added, or kept long with `long: true` and its reason where a split makes no sense. Wording is never cut to make room.
 - Does it hold everywhere? A project specific stays in that project, in the examples as much as in the rule: no names, labels, words in another language, numbers or setups from one project.
 - For a game law: which finding about people does it rest on? A law with none known is weighed again, or kept with that said.

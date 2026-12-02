@@ -9,6 +9,9 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - After the merge it prints one of two lines: the checks that passed on the landed tree, from the main checks' record, or that the tree is new.
 - It refuses while a merge is in progress, on a tree with tracked changes, off the main branch, without exactly one branch named, and with a message whose scope is not a story's or a ticket's id.
 - It takes a lock first, and refuses while another merge holds it, so two merges never run at once.
+- After the merge, each ignored video the main tree lacks is copied from the branch's worktree, and the landing names it.
+- A video the main tree holds with other content is replaced only when the landed pages embed it, since the branch then took it again for its own ticket. Any other stays the main tree's, named.
+- A copy clones where the disk allows, through the system's own copy, `cp -c` say: a runtime's file copy can write every byte on a disk that clones.
 
 ## Main Checks
 
@@ -46,5 +49,6 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - A docs commit given a renamed page's old and new path commits the rename.
 - A docs commit with another agent's files staged commits its own paths alone, and leaves the others staged.
 - A push of main without a tag passes at once, with uncommitted work in the tree. A push with a version tag runs only the checks the record lacks for that tree.
+- Given a branch whose page embeds `/media/door-opens.mp4`, recorded in its worktree, the landing copies it and names it, and the main tree's wiki build passes. A take of another video the branch never embedded leaves the main tree's own in place.
 - Given a page that embeds a video from an ignored folder, a wiki build in a fresh worktree copies the file and passes, and the main tree's folder is as it was.
 - Two runs that build on one tree, started together, both pass: the second waits for the first's build. A lock left by a killed run never stops the next.
