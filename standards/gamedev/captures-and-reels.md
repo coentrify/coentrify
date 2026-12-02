@@ -36,6 +36,9 @@ The director can reproduce every state a capture shows.
 
 - Suites and capture runs are muted ([Silent Runs](silent-runs.md)).
 - Only the reel records sound.
+- A recording, a reel's segment or a clip, knows its length, and fails when its video is shorter, or when more than 1 in 100 of its steps stall: a step that barely changes between steps that move.
+- A 10-second segment at 30 frames a second that stalls every third step fails with its count of stalls, and saves nothing. The same segment moving every step saves, and so does one that stands still for a second.
+- A recording is measured from its saved picture, never from the engine's count of frames drawn: a movie writer saves a frame for every step, drawn or not.
 - The videos stay untracked in git, the reels and the changelog's copies alike: they are heavy, and generated from the code, like a build. Ignore the video folders on day one.
 - A video of a state that can no longer be made, such as a reel of a retired build, is a historical reference, worth having when looking back. A project may track it, or a store page's video, as an explicit choice, linked from a page such as the retired prototype's phase page. Git stays small, so each one is chosen.
 - A still or a video is tracked only while a page shows it ([Docs Folder Structure](../docs/docs-folder-structure.md#images)).
