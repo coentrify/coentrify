@@ -77,3 +77,25 @@ test("a kind's groups of captures stand in place of its family's set", () => {
   assert.equal(refused.status, 1);
   assert.match(refused.output, /shows 3 captures, past the 2 of its set/);
 });
+
+test('a folder that holds only a file git ignores is no type, and the same folder with a page is read as one', () => {
+  const ignoredOnly = (files) => {
+    project = new Project().stage({
+      '.gitignore': '.DS_Store\n',
+      'docs/design/style.md': STYLE,
+      'docs/design/props/overview.md': '# Props\n\n## Models\n\n- [Lamp](models/lamp.md) - the desk lamp\n',
+      'docs/design/props/blueprint.md': BLUEPRINT,
+      'docs/design/props/config.md': CONFIG,
+      'docs/design/props/models/lamp.md': MODEL,
+      'docs/design/images/.DS_Store': 'stray',
+      ...files,
+    });
+    return project.run('check-assets.mjs');
+  };
+  const passed = ignoredOnly({});
+  assert.equal(passed.status, 0, passed.output);
+  project.remove();
+  const refused = ignoredOnly({ 'docs/design/images/notes.md': '# Notes\n' });
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /docs\/design\/images\/blueprint\.md: no ## Blueprint/);
+});

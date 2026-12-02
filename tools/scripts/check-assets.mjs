@@ -24,8 +24,8 @@
 // above its first subsection, so a line in a subsection is never an answer. A model answers every point of
 // every config up its chain that no blueprint on the chain answers, under its ## Config, a none with its
 // reason. A Brand or Maker answer links an existing brand entry, relative to the page or from the root of the docs with a
-// leading slash, with or without .md. A folder git ignores, such as the unused folder beside the images, is
-// no type and no kind.
+// leading slash, with or without .md. A folder git ignores, one that holds no file but ones git ignores, and
+// the unused folder beside the images are no type and no kind.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
@@ -172,9 +172,14 @@ function linked(lines, page, docs) {
   return { found, dead };
 }
 
-// A folder git ignores, or the unused folder beside the images, which holds no type and no kind.
+// A folder git ignores, a folder that holds no file but ones git ignores, such as a stray .DS_Store left by a
+// move, or the unused folder beside the images, which holds no type and no kind.
 function ignored(path) {
-  return basename(path) === UNUSED || spawnSync('git', ['check-ignore', '-q', path]).status === 0;
+  if (basename(path) === UNUSED || spawnSync('git', ['check-ignore', '-q', path]).status === 0) {
+    return true;
+  }
+  const listed = spawnSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '--', path], { encoding: 'utf8' });
+  return listed.status === 0 && listed.stdout.trim() === '';
 }
 
 function folders(path) {
