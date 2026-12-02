@@ -37,7 +37,10 @@ The lore stays the full story, readable in one go, and fifty side characters sti
 
 ## How To Apply
 
-- Content waits in the dump through Lore, World Building and Gameplay, and is made from Game Design on, as the levels take it ([Processing The Ideas](../tickets-workflow/processing-the-ideas.md)).
+- Content is processed into its entries as soon as the skeleton it hangs on is decided: an entry the lore names, or a kind the first assets need ([Processing The Ideas](../tickets-workflow/processing-the-ideas.md)).
+- Content about a part the skeleton has not decided yet waits in the dump.
+- Content is processed per topic under a Lore ticket of its own, such as one for the key people's details. What stands now lands under Veto, as the content rule has it, and a conflict with a decided doc goes to the director.
+- An asset's ticket makes the entries of a kind its asset needs.
 - An entry changes freely under the content rule, the agent's recommendation under Veto ([Game Work Workflow](game-work-workflow.md#content)), while the skeleton stays stable.
 - An entry never changes the skeleton. A detail that would change the skeleton goes to the director as a change to the lore.
 - An entry whose details still wait in the dump keeps its line on its category page, with details waiting and the dump entries ([Processing The Ideas](../tickets-workflow/processing-the-ideas.md#the-ideas-folder)).

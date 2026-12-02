@@ -4,7 +4,7 @@ The second stage of a game ([Game Phases](game-phases.md)). Design is convergent
 
 ## Lore
 
-The skeleton of the lore, the red thread of the world: how the story starts, how it ends and how its parts connect, with the main questline, its key people, its secret, and the side lines the main one cannot do without. The main parts are there and fit. Not every dialog and every person: side characters, side quests and references are Content, made later ([Content Template](content-template.md)). Done When: the lore holds its skeleton and the director has approved it. Lore's work is Lore tickets, which may start from Concept on ([Game Work Workflow](game-work-workflow.md#design-ticket-types)). Gate: do the main parts fit together?
+The skeleton of the lore, the red thread of the world: how the story starts, how it ends and how its parts connect, with the main questline, its key people, its secret, and the side lines the main one cannot do without. The main parts are there and fit. Not every dialog and every person: side characters, side quests and references are Content, made as the skeleton they hang on stands ([Content Template](content-template.md)). Done When: the lore holds its skeleton and the director has approved it. Lore's work is Lore tickets, which may start from Concept on ([Game Work Workflow](game-work-workflow.md#design-ticket-types)). Gate: do the main parts fit together?
 
 ## World Building
 
