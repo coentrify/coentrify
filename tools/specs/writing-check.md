@@ -24,7 +24,6 @@ A spec for a check that holds the shape of what an agent writes in the docs, on 
 ## The Work On A Knowledge Page
 
 - On a knowledge page, it refuses an added line that names demo, prototype or greybox in any form, outside code and link addresses ([Docs State Knowledge](../../standards/docs/docs-state-knowledge.md#the-product-alone)).
-- In a game, it also refuses "meta spec", a word the config replaced.
 - The development docs, the records, the workspace docs, the ideas and the wiki's front page are no knowledge pages.
 - A phase, a build, a playtest and a ticket stay a judgment, and pass.
 
