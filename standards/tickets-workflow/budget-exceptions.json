@@ -7,6 +7,10 @@
     "long": true,
     "reason": "the conductor's whole role on one page, from what it does to what it says and how it lands"
   },
+  "the-done-part.md": {
+    "long": true,
+    "reason": "every line a Done part holds, in one list a builder reads once"
+  },
   "work-tracking-the-lists.md": {
     "long": true,
     "reason": "every generated list with its condition, and the rules the lists share, moved whole out of Work Tracking"

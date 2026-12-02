@@ -353,7 +353,9 @@ function budgetNotes() {
     const accepted = exception?.long === true ? Infinity : (exception?.words ?? BUDGET[kind]);
     if (words > accepted) {
       const limit = accepted === BUDGET[kind] ? `the ${BUDGET[kind]} of a ${kind}` : `the ${accepted} accepted in ${BUDGET_EXCEPTIONS}`;
-      notes.push(`${STANDARDS_FOLDER}/${standard} holds ${words} words, past ${limit}`);
+      notes.push(
+        `${STANDARDS_FOLDER}/${standard} holds ${words} words, past ${limit}: split it into a part page, or mark it long with its reason in ${BUDGET_EXCEPTIONS}, and never cut its wording to make room (Standards Maintenance)`,
+      );
     }
   }
   return notes;
@@ -480,7 +482,10 @@ if (process.argv.includes(BUDGET_FLAG)) {
     console.log(`standards: ${note}`);
   }
 }
-console.log(`standards: ${budget.length} over their word budget`);
+const budgetFix = budget.length && !process.argv.includes(BUDGET_FLAG)
+  ? `, listed with ${BUDGET_FLAG}: split each into a part page, or mark it long with its reason in ${BUDGET_EXCEPTIONS}, and never cut its wording to make room (Standards Maintenance)`
+  : '';
+console.log(`standards: ${budget.length} over their word budget${budgetFix}`);
 for (const error of errors) {
   console.error(`standards: ${error}`);
 }

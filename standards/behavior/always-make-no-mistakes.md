@@ -26,6 +26,7 @@ A mistake is a gap in the instructions and context, never a personal failing of 
 
 - An instruction is preferred over a check: prevention is cheaper.
 - An instruction that is easy to get wrong gets a check beside it.
+- A check's failure names its standard and the fix the standard asks for, never the limit alone. An agent reads a failure as an order, and takes the quickest way to pass.
 - The harness change is judged outside the context of the task at hand, the way `healing` in `coentrify.json` says.
 - Automatic, the default: a subagent makes the change, its entry in the [Healing Log](../records/healing-log.md) lands with the turn's records, and the report names it for a veto.
 - Review: the change is filed in the project's workflow, like any other ticket, for the director.

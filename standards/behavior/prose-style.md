@@ -17,6 +17,13 @@ Patterned prose reads as machine output and annoys the reader. The writing shoul
 - A word the context already gives is dropped: the module, the title or the heading above. A law in the game laws never says game.
 - Reports to the director are brief, a helicopter view: what changed, what needs the director's call. Detail only on request.
 
+## Length
+
+- A text is trimmed of its fluff, its bloat and its repetition.
+- Fuzzy wording is made exact.
+- A trim never cuts a point, its meaning or its intent.
+- A text that is long because every point is needed stays long.
+
 ## References
 
 A reader who lands on a section from a link, or sees a caption alone, has lost the noun a pronoun leaned on.
