@@ -19,6 +19,7 @@ The director can reproduce every state a capture shows.
 
 - A ticket that changes how something moves records a clip with the clip command, built once, which steps the scene a frame at a time. A clip goes into an ignored clips folder the local wiki serves, and its ticket's Done part embeds it from there, which a hygiene check holds.
 - Git carries no ignored video. A wiki build in a worktree copies the videos it lacks from the main tree, and a landing brings a worktree's new ones back ([Landing](../../tools/specs/landing.md)).
+- A video retaken under its name, such as a model's capture that moves, is embedded in the Done part of the ticket that retakes it, since a landing replaces the main tree's take only when the landed pages embed it.
 
 ## Reels
 
