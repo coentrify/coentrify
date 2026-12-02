@@ -21,8 +21,16 @@ A spec for a check that holds the shape of what an agent writes in the docs, on 
 - A blank line, a heading or a line of text ends a list, and a deeper item opens a list of its own.
 - It reads only the lists a commit adds a line to. Two items with the same label pass.
 
+## The Work On A Knowledge Page
+
+- On a knowledge page, it refuses an added line that names demo, prototype or greybox in any form, outside code and link addresses ([Docs State Knowledge](../../standards/docs/docs-state-knowledge.md#the-product-alone)).
+- In a game, it also refuses "meta spec" outside the design pages, where the meta specs stand.
+- The development docs, the records, the workspace docs, the ideas and the wiki's front page are no knowledge pages.
+- A phase, a build, a playtest and a ticket stay a judgment, and pass.
+
 ## The Check
 
 - A link `[its bulb](/parts/bulbs)` on an added line refuses, naming the page, the line and the text.
 - `[Bulbs](/parts/bulbs)` passes, a link in code passes, and an untouched older line passes.
 - A commit that adds a third `- Billing:` item to a list refuses, naming the page, the line and the label. A list with two such items passes, and so does an older list no line was added to.
+- An added line "The prototype tried this in a mockup" on a feature doc refuses, naming the page, the line and the word. The same line on a page of the development docs passes, and so does the word inside code or a link's address.
