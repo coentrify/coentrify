@@ -173,3 +173,39 @@ test("a page's own title, another page's link and the everyday word pass", () =>
   });
   assert.equal(result.status, 0, result.output);
 });
+
+test('a file path on a knowledge page refuses, in code or prose, naming the path and the standard', () => {
+  const coded = check({}, { 'docs/design/style.md': '# Style\n\nThe palette comes from `assets/palette.gpl`.\n' });
+  assert.equal(coded.status, 1);
+  assert.match(coded.output, /style\.md:3: a knowledge page names the file path "assets\/palette\.gpl"\. Keep what the thing does on the page/);
+  assert.match(coded.output, /\(Docs Describe Behavior, Not Wiring\)/);
+  project.remove();
+  const bare = check({}, { 'docs/content/characters/bram.md': '# Bram\n\n- Model: /models/bram.glb\n' });
+  assert.equal(bare.status, 1);
+  assert.match(bare.output, /names the file path "\/models\/bram\.glb"/);
+});
+
+test('a command on a knowledge page refuses: a flag, a runner and a shell block', () => {
+  const flagged = check({}, { 'docs/design/style.md': '# Style\n\nThe sheet is baked with `blender --background`.\n' });
+  assert.equal(flagged.status, 1);
+  assert.match(flagged.output, /holds the command "blender --background"/);
+  project.remove();
+  const runner = check({}, { 'docs/design/style.md': '# Style\n\nThe cars build with `npm run build:cars`.\n' });
+  assert.match(runner.output, /holds the command "npm run build:cars"/);
+  project.remove();
+  const block = check({}, { 'docs/design/style.md': '# Style\n\n```bash\nmake cars\n```\n' });
+  assert.equal(block.status, 1);
+  assert.match(block.output, /style\.md:3: a knowledge page holds a bash block/);
+});
+
+test('a link, an embed, a video tag, a web address, a name without a slash, a workspace page and an older line pass', () => {
+  const result = check(
+    { 'docs/design/old.md': '# Old\n\nBuilt by `scripts/make.py`.\n' },
+    {
+      'docs/design/old.md': '# Old\n\nBuilt by `scripts/make.py`.\n\nA car is drawn in the style.\n',
+      'docs/design/cars/overview.md': '# Cars\n\nA car takes the [Style](../style.md) and its `style.md`, as ![A car](/media/car.png), <video src="/media/car.mp4"></video> and https://example.com/a.html show, in `ui`.\n\n```json\n{ "a": 1 }\n```\n',
+      'docs/workspace/assets.md': '# Assets\n\nRun `blender --background --python scripts/make.py`.\n\n```bash\nnpm run build:cars\n```\n',
+    },
+  );
+  assert.equal(result.status, 0, result.output);
+});

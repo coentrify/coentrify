@@ -55,6 +55,15 @@ The base script of a check that holds the shape of what an agent writes in the d
 - On a knowledge page, the check refuses an added line that says "recently", "no longer", "anymore", "for now" or "as discussed", outside code and link addresses ([Prose Style](../../standards/behavior/prose-style.md#references)).
 - Each of the words leans on an earlier state, which a knowledge page never holds ([Docs State Knowledge](../../standards/docs/docs-state-knowledge.md)).
 
+## Wiring On A Knowledge Page
+
+- On a knowledge page, the check refuses an added line that names a file path: a token with a slash and a file extension, such as `assets/palette.gpl` or `/models/bram.glb`, in code or prose ([Docs Describe Behavior, Not Wiring](../../standards/docs/docs-describe-behavior-not-wiring.md)).
+- A link's address, an HTML tag such as a video's and a web address pass, so a link and an embedded capture stay.
+- A name without a slash, such as `style.md` or the folder `ui`, passes.
+- The check also refuses a command: a fenced block in a shell language, such as bash, sh or powershell, and a code span that holds a word and a flag, such as `blender --background`, or opens with npm, npx, node, git or `./`.
+- Another command stays a judgment.
+- The failure names the fix: keep what the thing does on the page, and move what a build runs and reads to a concern doc under the workspace docs, or leave it to the code.
+
 ## The Check
 
 - A link `[its bulb](/parts/bulbs)` on an added line refuses, naming the page, the line and the text.
@@ -69,3 +78,6 @@ The base script of a check that holds the shape of what an agent writes in the d
 - A page titled Release, a link titled Release Checklist and a link's text broken over two lines pass, and so does an older line that names a phase.
 - An added line "Ideas, not decided:" on a feature doc refuses, naming the page, the line and the phrase. The same line on a page of the ideas passes.
 - An added line "The car no longer has a spoiler" on a design page refuses, naming the page, the line and the words. The same line in a record passes.
+- An added line on a design page that names `assets/palette.gpl` refuses, naming the path and the standard, and so does `/models/bram.glb` in the prose of a content entry.
+- `blender --background`, `npm run build:cars` and a bash block on a design page refuse.
+- A link, an embedded image, a video tag, a web address, `style.md`, `ui` and a json block pass, and so do the same commands on a workspace page and an older line that names a path.

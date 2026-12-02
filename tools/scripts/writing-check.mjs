@@ -14,6 +14,9 @@
 // - on a knowledge page, one of the project's phases by its name, the H1 of each page under
 //   development/phases, read in its own case, or a link to a phase's page. A page's own H1 and the text of a
 //   link to any other page pass
+// - on a knowledge page, a file path, a token with a slash and a file extension, in code or prose, outside link
+//   addresses, HTML tags and web addresses, and a command: a fenced block in a shell language, or a code span
+//   that holds a word and a flag or opens with npm, npx, node, git or ./
 import { posix } from 'node:path';
 import { addedLines, finish, git, isDocsPage, isKnowledgePage, isUnread, project, proseLines, stagedChanges, stagedText, withoutAddresses } from './docs-checks.mjs';
 
@@ -38,6 +41,13 @@ const MARKDOWN = '.md';
 const DRAFT_HEADING = /^#{1,6}\s+Issue For Coentrify\s*$/;
 const SECTION_END = /^#{1,3}\s/;
 const FILED = /^\W*Filed\b/;
+const FILE_PATH = /(?<![\w/.-])\/?(?:[\w.-]+\/)+[\w-]+\.[A-Za-z][A-Za-z0-9]{0,5}(?![\w/-])/;
+const NOT_A_PATH = /<[^>\n]*>|[a-z][a-z0-9+.-]*:\/\/\S+/gi;
+const CODE = /`([^`]+)`/g;
+const FLAGGED = /^[\w./-]+\s+(?:.*\s)?--?[A-Za-z]/;
+const RUNNER = /^(?:(?:npm|npx|node|git)(?:\s|$)|\.\/)/;
+const SHELL_FENCE = /^\s*```\s*(bash|sh|shell|zsh|fish|console|powershell|ps1|pwsh|cmd|bat)\b/i;
+const WIRING = '(Docs Describe Behavior, Not Wiring)';
 
 // The lines of a draft for coentrify whose state reads Filed: its issue's link has taken its place.
 function filedDrafts(text) {
@@ -55,6 +65,33 @@ function filedDrafts(text) {
     }
   });
   return numbers;
+}
+
+// The lines that open a fenced block in a shell language, by their number.
+function shellFences(text) {
+  const found = new Map();
+  let inCode = false;
+  text.split('\n').forEach((line, index) => {
+    if (!line.trimStart().startsWith('```')) {
+      return;
+    }
+    const shell = inCode ? null : line.match(SHELL_FENCE);
+    if (shell) {
+      found.set(index + 1, shell[1]);
+    }
+    inCode = !inCode;
+  });
+  return found;
+}
+
+// The wiring a line of a knowledge page names: a command in a code span, or else a file path, in code or prose.
+function wiringOf(raw) {
+  const command = [...raw.matchAll(CODE)].map((span) => span[1].trim()).find((span) => FLAGGED.test(span) || RUNNER.test(span));
+  if (command) {
+    return `holds the command "${command}"`;
+  }
+  const path = withoutAddresses(raw).replace(NOT_A_PATH, ' ').match(FILE_PATH);
+  return path ? `names the file path "${path[0]}"` : undefined;
 }
 
 // The lists of a page: items at one indent, ended by a blank line, a heading or a line of text. A deeper
@@ -147,6 +184,14 @@ for (const page of pages) {
   const added = new Set([...addedLines(page)].filter((number) => !filed.has(number)));
   const prose = proseLines(text);
   const knowledge = isKnowledgePage(page, docs, standards);
+  const raw = text.split('\n');
+  if (knowledge) {
+    for (const [number, language] of shellFences(text)) {
+      if (added.has(number)) {
+        problems.push(`${page}:${number}: a knowledge page holds a ${language} block. Keep what the thing does on the page, and move the commands a build runs to a concern doc under the workspace docs, or leave them to the code ${WIRING}`);
+      }
+    }
+  }
   for (const [number, line] of prose) {
     if (!added.has(number)) {
       continue;
@@ -174,6 +219,10 @@ for (const page of pages) {
     const time = seen.match(TIME_WORDS);
     if (time) {
       problems.push(`${page}:${number}: a knowledge page says "${time[1]}", which leans on an earlier state. State what is true, without a date (Prose Style, References)`);
+    }
+    const wiring = wiringOf(raw[number - 1]);
+    if (wiring) {
+      problems.push(`${page}:${number}: a knowledge page ${wiring}. Keep what the thing does on the page, and move what a build runs and reads to a concern doc under the workspace docs, or leave it to the code ${WIRING}`);
     }
   }
   if (knowledge && phaseList.length > 0) {

@@ -16,7 +16,7 @@ The scripts run with Node from the installed package, in `node_modules/coentrify
 
 The checks, the append scripts and the Claude Code hooks of the default tracking, run with Node from the installed package like the scripts. A project's hooks or its agent call each one, and `checks` in `coentrify.json` marks each `tracked`, or `customized` where the project runs its own ([coentrify.json](../coentrify-json.md)). A check's page holds its spec and its cases.
 
-- [Writing Check](specs/writing-check.md) - holds the shape of what a commit adds to the docs: a link's text or a caption that opens with a pronoun or a pointing word, a sentence or an item that opens with a personal pronoun, a list whose items repeat one label, and a word of the work, an idea not decided or a word that leans on an earlier state on a knowledge page
+- [Writing Check](specs/writing-check.md) - holds the shape of what a commit adds to the docs: a link's text or a caption that opens with a pronoun or a pointing word, a sentence or an item that opens with a personal pronoun, a list whose items repeat one label, and on a knowledge page a word of the work, a phase, an idea not decided, a word that leans on an earlier state, a file path or a command
 - [Image Check](specs/image-check.md) - refuses an image under the docs past the size cap, on what a commit adds or changes, and a reference picture in a repository that is not private
 - [Names Check](specs/names-check.md) - links every name a content entry holds to its entry, at its first mention in each section of a knowledge page, with a `--fix` that writes the links
 - [Anchor Check](specs/anchor-check.md) - refuses a link whose anchor names no heading on its page, and a ticket's `go` or `feedback` that names no log entry
