@@ -17,6 +17,8 @@ After a compaction, read the Core Rules again.
 @standards/behavior/always-make-no-mistakes.md
 @standards/behavior/always-verify-before-reporting-done.md
 @standards/behavior/always-work-from-a-plan.md
+@standards/docs/docs-are-hierarchical-explicit-and-short.md
+@standards/docs/docs-state-knowledge.md
 @standards/behavior/general-working-rules.md
 @standards/behavior/normal-dashes.md
 @standards/behavior/prose-style.md
