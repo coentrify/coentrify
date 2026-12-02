@@ -17,6 +17,9 @@
 //   carries the id, open or archived, the way the wiki resolves it, and a link to an id no page carries refuses.
 // - A link without an anchor stays with the wiki's dead link check, and a link outside the docs is read
 //   no further.
+// - The project's own pages under the standards are read as well: the decisions, every standard coentrify.json
+//   marks customized, and every standard of the project's own. A tracked standard stays out, since coentrify
+//   checks its source.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { posix } from 'node:path';
 import { finish, git, isDocsPage, project, proseLines } from './docs-checks.mjs';
@@ -37,7 +40,24 @@ const ENTRY = /^##\s+(\d{1,2}):(\d{2})\b/;
 const MARKDOWN = '.md';
 const FENCE = '```';
 
-const { docs } = project();
+const { docs, standards, modules } = project();
+const DECISIONS = 'decisions.md';
+const INDEX_PAGE = 'overview.md';
+const CUSTOMIZED = 'customized';
+
+// A page under the standards the project writes: the decisions, a customized standard or one of its own.
+function isOwnStandard(path) {
+  const inside = path.slice(standards.length + 1);
+  if (inside === DECISIONS) {
+    return true;
+  }
+  const [module, file, ...rest] = inside.split('/');
+  if (rest.length > 0 || file === undefined || file === INDEX_PAGE) {
+    return false;
+  }
+  const state = modules[module]?.[file.slice(0, -MARKDOWN.length)];
+  return state === undefined || state === CUSTOMIZED;
+}
 const ids = new Map();
 
 // Every heading's anchor on a page, a repeated one numbered.
@@ -109,9 +129,10 @@ function ticketPages(pages) {
 }
 
 const problems = [];
-const pages = git(['ls-files', '--cached', '--others', '--exclude-standard', '--', docs])
-  .split('\n')
-  .filter((path) => path && isDocsPage(path, docs) && existsSync(path));
+const inStandards = (path) => path.startsWith(`${standards}/`);
+const pages = [...new Set(git(['ls-files', '--cached', '--others', '--exclude-standard', '--', docs, standards]).split('\n'))]
+  .filter((path) => path && path.endsWith(MARKDOWN) && existsSync(path))
+  .filter((path) => (inStandards(path) ? isOwnStandard(path) : isDocsPage(path, docs)));
 const tickets = ticketPages(pages);
 
 for (const page of pages) {

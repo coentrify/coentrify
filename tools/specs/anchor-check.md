@@ -12,6 +12,7 @@ The base script of a check that holds every link's anchor to a heading on its ta
 
 - In the pre-commit hook, beside the hygiene checks, on every commit.
 - The check reads the docs in the working tree, the way the wiki build does, and refuses with a message that names the file, the line, the link and the fix.
+- The check also reads the project's own pages under the standards: the decisions, every standard `coentrify.json` marks customized, and every standard of the project's own. A tracked standard stays out, since coentrify checks its source.
 
 ## What It Does
 
@@ -31,4 +32,5 @@ The base script of a check that holds every link's anchor to a heading on its ta
 - A link to `/features/upload#retries` passes against a page with `## Retries`, and refuses once the heading is gone.
 - A link to `/tickets/HEAL-17#issue-for-coentrify` passes against an archived page of HEAL-17 with `## Issue For Coentrify`, and refuses once the heading is gone.
 - A link to `/tickets/HEAL-999#done`, an id no page carries, refuses, naming the id.
+- A link from `standards/decisions.md` to a heading that does not exist refuses, and so does one from a customized standard or one of the project's own, while a tracked standard with the same link passes.
 - A link to another site with an anchor passes unread.

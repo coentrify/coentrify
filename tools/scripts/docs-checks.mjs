@@ -36,6 +36,7 @@ export function project() {
     visibility: file.visibility ?? 'public',
     imageCapKb: file.imageCapKb ?? 300,
     workflow: file.workflow,
+    modules: file.modules ?? {},
   };
 }
 

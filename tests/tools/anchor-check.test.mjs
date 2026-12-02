@@ -89,3 +89,26 @@ test('a link to an id no page carries refuses, naming the id', () => {
   assert.equal(result.status, 1);
   assert.match(result.output, /carries the id HEAL-999/);
 });
+
+test("the project's own pages under the standards are held, and a tracked standard stays out", () => {
+  const settings = { modules: { behavior: { tracked: 'tracked', changed: 'customized' } } };
+  const dead = '[Lamp](../docs/features/lamp.md#gone)\n';
+  const files = {
+    'docs/features/lamp.md': '# Lamp\n\n## Glow\n',
+    'standards/behavior/tracked.md': `# Tracked\n\n${dead.replace('../docs', '../../docs')}`,
+  };
+  project = new Project(settings).stage({ ...files, 'standards/decisions.md': `# Decisions\n\n${dead}` });
+  const decisions = project.run('anchor-check.mjs');
+  assert.equal(decisions.status, 1);
+  assert.match(decisions.output, /standards\/decisions\.md:3/);
+  assert.doesNotMatch(decisions.output, /tracked\.md/);
+  project.remove();
+  project = new Project(settings).stage({ ...files, 'standards/behavior/changed.md': `# Changed\n\n${dead.replace('../docs', '../../docs')}` });
+  assert.equal(project.run('anchor-check.mjs').status, 1);
+  project.remove();
+  project = new Project(settings).stage({ ...files, 'standards/behavior/own.md': `# Own\n\n${dead.replace('../docs', '../../docs')}` });
+  assert.equal(project.run('anchor-check.mjs').status, 1);
+  project.remove();
+  project = new Project(settings).stage(files);
+  assert.equal(project.run('anchor-check.mjs').status, 0, project.run('anchor-check.mjs').output);
+});
