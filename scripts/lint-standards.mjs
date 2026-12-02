@@ -350,11 +350,9 @@ function budgetNotes() {
     const title = text.match(TITLE)?.[1] ?? '';
     const kind = HUBS.has(standard) ? 'hub' : TEMPLATE_TITLE.test(title) ? 'template' : 'standard';
     const exception = budgetExceptions(module)[file];
-    const accepted = exception?.long === true ? Infinity : (exception?.words ?? BUDGET[kind]);
-    if (words > accepted) {
-      const limit = accepted === BUDGET[kind] ? `the ${BUDGET[kind]} of a ${kind}` : `the ${accepted} accepted in ${BUDGET_EXCEPTIONS}`;
+    if (exception?.long !== true && words > BUDGET[kind]) {
       notes.push(
-        `${STANDARDS_FOLDER}/${standard} holds ${words} words, past ${limit}: split it into a part page, or mark it long with its reason in ${BUDGET_EXCEPTIONS}, and never cut its wording to make room (Standards Maintenance)`,
+        `${STANDARDS_FOLDER}/${standard} holds ${words} words, past the ${BUDGET[kind]} of a ${kind}: split it into a part page, or mark it long with its reason in ${BUDGET_EXCEPTIONS}, and never cut its wording to make room (Standards Maintenance)`,
       );
     }
   }

@@ -57,8 +57,7 @@ The layers run from the top down, and a layer is picked within what the layers a
 - A flavor is named by its name, never copied, the way a laws doc adopts a law.
 - A flavor named in the doc links its section on its layer's page, `- [Parody Names](game-flavors-naming.md#parody-names)`, in a pick and in an item that rules one out or favors one, so the director opens what it means. The check reads an item with or without its link, and fails a link to anything but the flavor's own section.
 - The doc can rule a flavor out, `- never Parody Names - ` and the reason under the layer's heading, often from the audience profile ([Audience Profile Template](audience-profile-template.md)). A roll skips it.
-- The doc can favor a flavor, `- favor Serious Names - ` and the reason.
-- The check reads the older shape as well, a line per pick that opens with its layer, `- Naming: Parody Names`, so a project moves its doc when it likes. A roll names the favored flavors that fit, and the agent considers them strongly before it takes the draw.
+- The doc can favor a flavor, `- favor Serious Names - ` and the reason. A roll names the favored flavors that fit, and the agent considers them strongly before it takes the draw.
 - A layer is picked by the director, or rolled. A roll is drawn by code, since a model's random pick drifts to the most likely one: `node node_modules/coentrify/src/tools/scripts/roll-flavors.mjs roll <layer>`.
 - A roll draws among the flavors that fit the picks so far. `roll-flavors.mjs check` holds the picks to their conflicts and needs, after every change to the doc.
 - The picks are weighed as a whole, at the Game Design gate and before Release ([Weighing A Game](weighing-a-game.md)).

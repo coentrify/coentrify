@@ -13,8 +13,6 @@
 //   - never Parody Names - the reason
 //   - favor Serious Names - the reason
 // A flavor may stand bare or link its section. A deeper item under a pick is a note, and is not read.
-// The older shape, a line per pick that opens with its layer, - Naming: Parody Names, is read as well,
-// so a project moves its doc when it likes.
 //
 // check fails on a doc that is not there, on a flavor that Game Flavors does not hold, on a link to anything
 // but the flavor's own section, by its page's file name and its anchor, on two picks that conflict, on a pick whose need
@@ -52,8 +50,6 @@ const PATH_SEPARATOR = '/';
 const PAGE_EXTENSION = /\.md$/;
 const NOT_IN_SLUG = /[^\p{L}\p{M}\p{N}\p{Pc} -]/gu;
 const SPACE = / /g;
-// Layers renamed at the source, by their old name, so a pick left under the old name hears the new one.
-const RENAMED = new Map([['Plot', 'Basic Plot']]);
 const pages = new Map();
 
 function fail(message) {
@@ -125,17 +121,21 @@ function picks(doc, all, stances, newLayers) {
       heading = opened[1].trim();
       continue;
     }
-    const match = heading === null ? line.match(PICK) : line.match(ITEM);
+    if (heading === null) {
+      const old = line.match(PICK);
+      if (old) {
+        fail(`${doc} writes a pick as a line that opens with its layer, ${line}. Give the layer a heading, ## ${old[1]}, with its picks as a short list under it (Game Flavors).`);
+      }
+      continue;
+    }
+    const match = line.match(ITEM);
     if (!match) {
       continue;
     }
-    const [layer, written] = heading === null ? [match[1], match[2]] : [heading, match[1]];
+    const layer = heading;
     // How a line of this doc is written, for a message that shows the fix.
-    const shown = (text, rest) => (heading === null ? `- ${layer}: ${text}${rest}` : `- ${text}${rest}, under ## ${layer}`);
-    const value = all.has(layer) ? unlinked(doc, layer, written) : written;
-    if (RENAMED.has(layer) && !all.has(layer)) {
-      fail(`${doc} picks for ${layer}, which is now ${RENAMED.get(layer)}. Rename it to ${RENAMED.get(layer)}.`);
-    }
+    const shown = (text, rest) => `- ${text}${rest}, under ## ${layer}`;
+    const value = all.has(layer) ? unlinked(doc, layer, match[1]) : match[1];
     if (!all.has(layer)) {
       if (OWN_STRATEGY.test(value)) {
         newLayers.add(layer);
