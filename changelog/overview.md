@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.5.2](0.5.2.md) - a round of filings
+- [0.5.2](0.5.2.md) - a round of filings from using 0.5.1: aliases for every name an entry goes by, a code span split over lines read as code, a Wait Gate, a verdict line on the main checks, a landing that asks for its tickets' Done parts, and a review point that becomes a rule
 - [0.5.1](0.5.1.md) - a round of filings from installing 0.5.0: the base scripts fixed on real projects, a Names Check that links every entry's name, a phase, a path or a command refused on a knowledge page, a dead link refused before the push, and content processed once its skeleton stands
 - [0.5.0](0.5.0.md) - base scripts for the checks: the checks, the appends and the Claude Code hooks run from the installed package, each tracked or customized under `checks` in `coentrify.json`
 - [0.4.9](0.4.9.md) - a round of filings and a sweep for the cold reader: every page written for a reader with no context, decisions alone on a knowledge page, a check's failure that names its fix, a type's design as blueprint, config and models, a builder that ends at its landing, and an image check
