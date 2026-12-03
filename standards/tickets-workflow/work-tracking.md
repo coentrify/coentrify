@@ -76,6 +76,8 @@ A ticket is one file in its type's folder. A ticket's sections and front matter 
 - Archived tickets are never edited again. More work on an archived ticket's topic, a rework included, is a new ticket.
 - A link in the archive, or in a landed ticket outside the archive, is repointed when the page or the heading it names moves or is renamed, since a dead link fails the wiki's build or the anchor check.
 - Nothing on an archived page or a landed ticket changes but a repointed link's address and the draft for coentrify, which its filed issue's link replaces ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
+- A check set up after pages were archived holds every ticket from its landing on. Each page archived before the check that the check would fail stays as written, listed by its id in a file the check reads, and the check never asks for a change to it.
+- The project lists those pages when it sets the check up.
 
 ## Related
 
