@@ -28,6 +28,7 @@ An action answered at once feels like the player's own, and a wait the player ca
 - [Mouse First](../gamedev/game-design-laws-ui.md#mouse-first) - a click in play acts on the press, and one that cannot be undone keeps a way out
 - [Juice](../gamedev/game-design-patterns.md#juice) - the feedback lands at once, around an action that stays instant
 - [Hitstop And Impact Frame](../gamedev/game-design-patterns.md#hitstop-and-impact-frame) - a hold of a few frames after a hit lands, short enough to stay instant, with input buffered through it
+- [Smooth At Any Frame Rate](../gamedev/game-design-laws-quality.md#smooth-at-any-frame-rate) - every frame within its budget
 
 ## Related
 

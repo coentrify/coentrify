@@ -48,6 +48,7 @@ The full text is in [Game Design Laws: Quality](game-design-laws-quality.md).
 
 - [Always Polished](game-design-laws-quality.md#always-polished) - what goes out is polished, and whatever gets made is good at what it does
 - [Every Mechanic Matters](game-design-laws-quality.md#every-mechanic-matters) - everything added adds value, or it goes
+- [Smooth At Any Frame Rate](game-design-laws-quality.md#smooth-at-any-frame-rate) - the same game at any frame rate, within its frame budget in its heaviest scene
 
 ### UI
 

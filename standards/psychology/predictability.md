@@ -24,6 +24,7 @@ A risk the player can read leaves the rest of the world safe, and a risk that ca
 - [Contrast](../gamedev/game-design-laws-world.md#contrast) - danger keeps to its area, so the safe haven feels safe
 - [A Loss Is Grieved](../gamedev/game-design-laws-companions.md#a-loss-is-grieved) - a companion is lost only to a risk the player could see coming
 - [Cadence](../gamedev/game-design-laws-progress.md#cadence) - a steady groove sets the expectation
+- [Easing](../gamedev/game-design-patterns.md#easing) - a motion's curve shows where it is going
 
 ## Related
 

@@ -50,6 +50,8 @@ Every action gets generous feedback across the senses at once: a squash and stre
 - Every input answers at once, and the feedback plays around the action, never in front of it, so the action stays instant ([Alive World, Static Actions](game-design-laws-ui.md#alive-world-static-actions)).
 - The feedback's strength follows what matters: a small action gets a small answer, a big one a big answer.
 - The feedback follows the tone and stays in harmony with the rest, so it never turns a serious or a calm game into a circus ([In Harmony](game-design-laws-own-style.md#in-harmony), [Game Flavors: Tone](game-flavors-tone.md)).
+- A nudge of the screen moves a visual offset of the camera alone, never the aim, the collision or the camera's follow.
+- One trauma value drives the nudge: each hit raises it, and it fades back to nothing within about a second.
 - A setting tones down shake and flashes for the players who need it.
 
 Rests on: [Rewards And Feedback](../psychology/rewards-and-feedback.md), [Response Time Limits](../psychology/response-time-limits.md).
@@ -73,10 +75,54 @@ Small, invisible windows of forgiveness, so the game does what the player meant 
 - Coyote time: for a moment after running off a ledge, a jump still counts.
 - An input buffer: a press a moment too early is remembered, and acted on as soon as it can be.
 - The windows' relatives: a jump that clips a corner is nudged over it, and the player's hitbox is generous while an enemy's stays exact.
-- The windows stay invisible, sized by playtest, and identical for every player in a competitive game.
+- The windows stay invisible, and identical for every player in a competitive game. The windows are sized by playtest, from a start of about 0.1 to 0.15 s for coyote time and about 0.1 s for the buffer.
+- A window is used once: a jump uses up its coyote time, and a buffered press is acted on once.
 - The player can still fail. Forgiveness that never lets a move miss plays the game for the player, and a game beaten with the controller down is a film ([Full Control](game-design-laws-experience.md#full-control)).
 
 Rests on: [Controllability](../psychology/controllability.md), [Fitts's Law](../psychology/fitts-law.md).
+
+## Invincibility Frames
+
+A brief safety after a hit, so one danger costs one hit, and the player gets a moment to recover ([Coyote Time And Input Buffer](#coyote-time-and-input-buffer)).
+
+- After a hit, the character ignores further damage for a short window, often half a second to a second, sized by playtest.
+- The protection is shown, such as a blink or a tint, and the damage system enforces it on its own. A blink alone protects nothing.
+- A single attack lands once on each target, apart from the target's window, so one swing never hits twice.
+- The game decides which damage the window ignores, such as a fall into a pit that still counts.
+
+Rests on: [Controllability](../psychology/controllability.md), [Loss Aversion](../psychology/loss-aversion.md).
+
+## Acceleration And Friction
+
+Speed builds up and bleeds off over a moment, so a character's movement has weight, and the player still steers it precisely.
+
+- The velocity moves toward the input's speed by a set amount per second, with its own rates on the ground, in the air and for a reversal, which together are the character's movement feel.
+- The response starts on the frame the input arrives, and only its speed builds, so the input still feels instant ([Alive World, Static Actions](game-design-laws-ui.md#alive-world-static-actions)).
+- The rates are tuned by playtest, on reversals, in the air and on slopes, at several frame rates ([Smooth At Any Frame Rate](game-design-laws-quality.md#smooth-at-any-frame-rate)).
+
+Rests on: [Controllability](../psychology/controllability.md), [Presence](../psychology/presence.md).
+
+## Easing
+
+A motion the world makes, with a known start, end and length, follows a curve: it eases out of its start, into its end, or overshoots and settles, so it reads as natural ([Alive World, Static Actions](game-design-laws-ui.md#alive-world-static-actions)).
+
+- The curve follows the motion's character: a panel eases into place, a reward pops with an overshoot, and a heavy door starts slowly.
+- An action the player makes stays instant, and only what the world does around it eases.
+- A target that keeps moving takes a follow that reacts to it, in place of a fixed curve.
+- A value with a hard bound, such as a health bar, never overshoots it.
+
+Rests on: [Processing Fluency](../psychology/processing-fluency.md), [Predictability](../psychology/predictability.md).
+
+## Camera Deadzone
+
+The player moves first, and the camera follows. Inside a box in the middle of the screen the camera stands still, and it moves only as far as the player pushes past the box's edge.
+
+- Small movements leave the view calm, and a run carries the camera along.
+- A small look-ahead in the direction of movement shows more of where the player is going.
+- The camera stays within the level's bounds, and never shows past its edges.
+- A camera that smooths its follow keeps its target apart from its lagging position, so it never swings back and forth at the box's edge.
+
+Rests on: [Cognitive Load](../psychology/cognitive-load.md), [Controllability](../psychology/controllability.md).
 
 ## Pity Timer
 
