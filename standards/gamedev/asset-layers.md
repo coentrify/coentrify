@@ -31,6 +31,13 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 - Light - how the world is lit.
 - References - what the style draws on, and the style sample.
 
+## The Taste
+
+- The game's taste is the director's, recorded so the agent picks the way the director would: per kind, what fits and what does not, each with its reference and its reason, in `docs/design/taste.md` beside the style.
+- A pick the director keeps, overturns or gives joins the taste under its kind, with its reason.
+- Before it picks references for an asset, the agent reads the taste for the asset's kind ([Design By Decomposition](../behavior/design-by-decomposition.md#references)).
+- A taste point that holds for a whole type or the whole game moves up to the blueprint or the style, the highest layer it holds for.
+
 ## The Test World
 
 - An asset is made and checked in the test world first: a flat, neutral level with the game's camera, light and style, where the assets of a type stand in a row beside a human-sized reference. In a 2D game the test world is a test scene.
