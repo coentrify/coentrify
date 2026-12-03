@@ -26,6 +26,7 @@ Agents that work at the same time should not conflict.
 - The main checks go through the project's main checks script with the checks named as npm scripts, such as the hygiene, types, unit and wiki checks and the development build. A docs landing names hygiene and the wiki at least.
 - A docs commit outside a landing goes through the project's docs commit script, hygiene among its checks, which commits only when every check exits 0.
 - An agent builds only in its own worktree. A build on the main tree runs one at a time through a build lock, so the wiki served from it is never overwritten halfway ([Landing](../../tools/specs/landing.md)).
+- Before a landing, the conductor reads the exit status of every check it ran, the game's checks included, and the closing line of the main checks, never a piped or counted output ([Gate Commits On Exit Codes](../commits/gate-commits-on-exit-codes.md)).
 - After any `git merge --abort`, `git cherry main <branch>` runs before a landing is reported.
 - Before its story merges, the builder rebases the branch onto main and runs the main checks green on its last commit, with nothing beside it, the development build's warnings read. The merge script refuses a branch that main has moved past, and names the checks that passed on the tree it lands.
 - A branch main has moved past goes back to its builder, which rebases it in its own worktree. The conductor never lands a copy, since the ignored videos stand in the builder's worktree alone.

@@ -24,7 +24,8 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - The script records each check that exited 0 against the tree it ran on, only where the working tree held nothing past its commit, untracked files included, at the run's start and at its end. The record stands in the repository's shared git folder, so a run in a builder's worktree is read where the branch lands.
 - A check that builds into the tree, such as the wiki's build, takes the build lock first, in the repository's shared git folder, and waits while another build holds it. A lock whose process is gone holds nothing.
 - A wiki build in a tree without the ignored media a page embeds, a fresh worktree say, first copies each file it lacks from the main tree, cloned where the disk allows. A wiki build copies and never links, since a link would write the worktree's own new take into the main tree's folder.
-- The script prints the five-minute load average and the core count last, for the conductor's next agent ([Agent Roles](../../standards/tickets-workflow/agent-roles.md#how-many)).
+- The script prints the five-minute load average and the core count, for the conductor's next agent ([Agent Roles](../../standards/tickets-workflow/agent-roles.md#how-many)).
+- The script's last line follows the load line: `failed: <checks>`, naming every check that failed, or `passed: all <n> checks`, so even the tail of a run shows its verdict ([Gate Commits On Exit Codes](../../standards/commits/gate-commits-on-exit-codes.md)).
 
 ## Docs Commit
 
@@ -37,6 +38,7 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 
 - A push without a version tag passes at once: the main checks gated every landing it carries, so a routine push costs nothing.
 - A push that carries a version tag runs the project's full chain on the tagged commit, and skips each check the main checks' record holds as passed on that tree, so the run at a version's close is never repeated.
+- A run of the chain closes on the same last line as the main checks, `failed: <checks>` or `passed: all <n> checks`.
 - The hook never reads the working tree, so another agent's unfinished work never fails it.
 
 ## The Check
@@ -48,13 +50,13 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - A merge on a dirty tree, off main, while the lock is held, or with a message without an id refuses and changes nothing.
 - A merge of a branch with a worktree ends with a line naming the session, the worktree's path with the conditions of its removal, and the branch.
 - Main checks with no check named refuses. With a passing and a failing check, the script prints both codes and exits with the failure.
-- Main checks end with a line holding the load average and the core count.
+- Main checks print a line holding the load average and the core count, then the last line. With one failing check, the last line is `failed: <that check>` and the run exits with its code. With every check passing, it is `passed: all <n> checks` and the run exits 0.
 - Main checks that pass on a clean tree in a worktree, and a merge of that branch on main, print the checks as passed on the landed tree.
 - Main checks on a tree with a change or an untracked file record nothing, and a merge after them prints the tree as new.
 - A docs commit with a failing check commits nothing.
 - A docs commit given a renamed page's old and new path commits the rename.
 - A docs commit with another agent's files staged commits its own paths alone, and leaves the others staged.
-- A push of main without a tag passes at once, with uncommitted work in the tree. A push with a version tag runs only the checks the record lacks for that tree.
+- A push of main without a tag passes at once, with uncommitted work in the tree. A push with a version tag runs only the checks the record lacks for that tree, and closes on `passed: all <n> checks` or `failed: <checks>`.
 - Given a branch whose page embeds `/media/door-opens.mp4`, recorded in its worktree, the landing copies it and names it, and the main tree's wiki build passes. A take of another video the branch never embedded leaves the main tree's own in place.
 - Given a page that embeds a video from an ignored folder, a wiki build in a fresh worktree copies the file and passes, and the main tree's folder is as it was.
 - Two runs that build on one tree, started together, both pass: the second waits for the first's build. A lock left by a killed run never stops the next.
