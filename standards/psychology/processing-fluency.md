@@ -30,6 +30,7 @@ Consistency and familiar conventions make a game easy to take in, and too much s
 - [No Looping Lines](../gamedev/game-design-laws-companions.md#no-looping-lines) - a line heard too often wears out its welcome
 - [In Harmony](../gamedev/game-design-laws-own-style.md#in-harmony) - the senses carry one message
 - [Easing](../gamedev/game-design-patterns.md#easing) - a motion that eases reads as natural
+- [Recurring Props](../gamedev/game-design-laws-world.md#recurring-props) - the same props in every area grow familiar, and the world reads as one
 
 ## Related
 

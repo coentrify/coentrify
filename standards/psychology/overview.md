@@ -43,5 +43,6 @@ The Psychology standards: findings about people that the game laws rest on, each
 - [Spatial Memory](spatial-memory.md) - people learn where controls are and go there from memory, so a layout keeps its places
 - [The Goal Gradient](the-goal-gradient.md) - effort rises as a goal comes near
 - [The Peak-End Rule](the-peak-end-rule.md) - a short experience is remembered by its peak and its end
+- [Unity In Variety](unity-in-variety.md) - a design pleases most with unity and variety at once, and unity weighs more. Moderate evidence
 - [Variable Reward Schedules](variable-reward-schedules.md) - unpredictable rewards keep behavior up, and drive compulsion when paid and random
 - [Wanting Apart From Liking](wanting-apart-from-liking.md) - wanting and liking run on separate systems

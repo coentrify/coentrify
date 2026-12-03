@@ -108,6 +108,7 @@ The full text is in [Game Design Laws: World](game-design-laws-world.md).
 - [No Artificial Gates](game-design-laws-world.md#no-artificial-gates) - out of reach for a reason the world gives, never an arbitrary one
 - [Contrast](game-design-laws-world.md#contrast) - dense and sparse, danger and safety, set each other off in space and through time
 - [No Dead Ends](game-design-laws-world.md#no-dead-ends) - every route is part of a loop, and a dead end stays only on purpose
+- [Recurring Props](game-design-laws-world.md#recurring-props) - a set of props recurs in every area, and each area keeps its own character against it
 
 ### Own Style
 

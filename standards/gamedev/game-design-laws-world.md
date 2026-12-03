@@ -64,6 +64,20 @@ Every route is part of a loop, so movement and a chase can always go on, and the
 
 Rests on: [Flow](../psychology/flow.md), [Cognitive Maps](../psychology/cognitive-maps.md).
 
+## Recurring Props
+
+Relevant for: a world of several areas.
+
+A set of props recurs in every area of the world, such as its bins, its signs, its cash machines and its vending machines, so the areas read as one world. Each area keeps its own character against that ground ([Contrast](#contrast)).
+
+- The game decides its recurring set: what every area holds, the same everywhere.
+- Each area decides what it holds of its own, which the recurring set throws into relief.
+- A recurring prop the player uses, such as a cash machine or a vending machine, works the same in every area, so it is learned once.
+- The game's own brands ride on the recurring props, such as a soda on every vending machine, and carry the game's voice into every area ([Content Template](content-template.md)).
+- A recurring prop varies per copy within its look ([Dequantization](game-design-laws-own-style.md#dequantization)).
+
+Rests on: [Unity In Variety](../psychology/unity-in-variety.md), [Processing Fluency](../psychology/processing-fluency.md), [Predictability](../psychology/predictability.md).
+
 ## Related
 
 - [Game Design Laws: Experience](game-design-laws-experience.md)
