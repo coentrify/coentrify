@@ -10,6 +10,7 @@ A spec for the script that runs a project's engine for an agent without reaching
 - Every run is muted.
 - A run in a checkout without the engine's import, a fresh worktree say, imports the project first, headless, and says so. A run imports only when the import is missing: an import before every run costs each run seconds, and writes into the main tree's import while the director's editor holds it.
 - A capture run takes the capture lock first, in the repository's shared git folder, and waits while another holds it, so two captures never share the graphics card with the director's window at once. A lock whose process is gone holds nothing.
+- A run whose output holds a line that marks a failed requirement fails with exit code 1, whatever the engine's own exit code, so the exit code stays true to the output. The marker is the project's own, such as `FAIL` at the start of a line, and the testing doc names it. The runner lists each failed line and names the fix: fix the product, or the check where the check is wrong, and never hide the line ([Gate Commits On Exit Codes](../../standards/commits/gate-commits-on-exit-codes.md)).
 - A run reads the engine's output as it comes, and ends the engine at its first load error, headless or not. An engine prints a load error and runs on, and the code that would move its window away can stand in the script that failed to load.
 - A run that prints nothing for its idle time ends as hung, with exit code 1. The idle time is about twice the longest silent stretch of its kind, rounded up to the minute, so a hung run ends soon, however long the run.
 - A run that never stops printing ends at its cap, with exit code 1. The cap is about twice the longest run of its kind, rounded up to the minute.
@@ -36,6 +37,7 @@ A spec for the script that runs a project's engine for an agent without reaching
 - The first run in a fresh worktree says it imports first, then runs and passes. A second run skips the import, and a run in the main tree is as it was.
 - Two capture runs started together run one after the other.
 - A lock left by a killed run never stops the next.
+- A check whose output holds one `FAIL` line among its passes fails with exit code 1 and lists that line, while the engine exits 0. A check whose lines all pass exits 0.
 - Given a scene whose script does not parse, a headless run and a capture run each end within a second, the error printed and exit code 1.
 - A scene that prints once and never quits ends at its idle time with exit code 1, and no window stays on the screen.
 - A scene that keeps printing past its idle time runs on, and ends with its own exit code.

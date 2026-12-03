@@ -12,6 +12,7 @@ Only the exit code tells whether a check passed.
 - Never pipe a check into `grep`, `tail` or `head` before deciding on it, background runs included. Redirect to a file, save `$?`, then read the file. The shape that works: `npm run test:hygiene >check.log 2>&1; rc=$?; [ $rc -eq 0 ] && git commit ...` (never `status` as the variable, zsh holds it read only).
 - A filtered check that prints nothing is not a pass. Read the check's exit code or its raw tail first.
 - A run is never judged by counting the lines of its output, its failure lines included. A run can fail with no failure line, from an error an engine prints at its exit, say.
+- A runner keeps a check's exit code true to its output: a run whose output holds a failed requirement's line fails, whatever the engine's own exit code, so the exit code stays the one thing read.
 - Re-read the last check's output before committing, even when it was green by construction.
 - Where a rule keeps being broken by hand, the check moves into a hook or a script that refuses on its own, a project's commit hook running the hygiene suite on every commit, say ([Parallel Agents](../tooling/parallel-agents.md) lists the scripts).
 - A pipe returns the exit code of its last command, so `build | grep ERROR && git commit` and `suite | tail -30` report green while the check failed. A `;` or an `echo $?` between test and commit runs the commit whatever happened. Each of these shapes has landed broken work, even with this rule loaded.
