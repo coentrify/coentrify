@@ -112,6 +112,8 @@ Where the agent can import a file, such as with `@` in `CLAUDE.md`, the entry po
 
 The entry point also says that a command, or a prompt that means one, ends with the greeting at the top of its closing reply: the banner under Greet in `node_modules/coentrify/src/onboarding.md`, shown as it is ([Greet](#greet)). A prompt that means no command ends with no greeting. The line names the banner's place, since a compaction can take the greeting's text away while the entry point stays.
 
+In the tickets workflow, the entry point also states the chat rule in one line, since a compaction can take The Conductor's page away: the chat points to a ticket by its id, and never repeats what the ticket holds, a question's options above all ([The Conductor](standards/tickets-workflow/the-conductor.md#what-it-says)).
+
 The entry point also says to read the Core Rules again after a compaction. An agent that reads its entry point again after a compaction, its imports included, as Claude Code does, needs nothing more. Elsewhere, where the agent supports hooks, a reload hook reads the Core Rules again: Reload Core Rules, a base script in the [tools](tools/overview.md) for Claude Code, or one built from its spec for another app.
 
 ### The Session Check
