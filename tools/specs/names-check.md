@@ -23,7 +23,7 @@ The base script of a check that holds every name a content entry holds linked to
 - An entry's `- Not:` line lists the phrases that hold a name and mean something else, such as Bram Street.
 - Each line is split on commas and "and", and a note in brackets is set aside, such as `Bram the Man (his name as the spy)`.
 - A title is read in its own case and whole, and a title that opens with The is read with "the" as well, so "the Ferryman" mentions The Ferryman and "a wren" mentions no Wren.
-- An alias is read in any case and whole, without its leading "the", so "the FERRYMAN" and "ferryman" mention an entry whose alias is the Ferryman.
+- An alias is read whole, without its leading "the". An alias written in lower case is read in any case, so "the FERRYMAN" and "Ferryman" mention an entry whose alias is the ferryman. An alias with a capital, a proper name or a title, is read in its own case, "The" or "the" before it included, so "the Director" mentions its entry and "the director" mentions nothing.
 - A Not phrase is read in any case.
 - The longest name is read first, so a place named Wren Lane is no mention of a character named Wren.
 - A name two entries hold, read in any case and without its leading "the", refuses, naming both pages, and is read as no name until one entry keeps it.
@@ -64,7 +64,8 @@ The base script of a check that holds every name a content entry holds linked to
 - `--fix` links Bram, the Ferryman and Wren at their first mentions in the working tree. The check refuses until the fix is staged, and passes after.
 - A project without content passes, and `--fx` refuses with the usage.
 - Bram and Wren inside a code span split over two lines pass.
-- With Old Bram also called `Bram, the Ferryman and Bram the Man (his name as the spy, from the second act)`, "the FERRYMAN", "Bram the Man" and "a ferryman" each refuse unlinked in their sections, and the note's words mention nothing. "A wren sings on bram street" passes.
-- An inn titled The Ferryman beside Old Bram's alias the Ferryman refuses, naming both pages.
+- With Old Bram also called `Bram, the ferryman and Bram the Man (his name as the spy, from the second act)`, "the FERRYMAN", "Bram the Man" and "a ferryman" each refuse unlinked in their sections, and the note's words mention nothing. "A wren sings on bram street" passes.
+- An inn titled The Ferryman beside Old Bram's alias the ferryman refuses, naming both pages.
+- With Mara also called `the Director`, "The director approves the plan" and a link `[director](/features/guide)` pass, and "The Director waits" refuses unlinked.
 - With The Wanderer, also called the traveler and linked once per page, "The traveler meets Bram" in a page's opening refuses for both, and "The Wanderer rests, and Bram sings" in a later section refuses for Bram alone. `--fix` links the traveler once and Bram in each section.
 - `- Linked: never` refuses, and an overview that leaves The Wanderer out still refuses.

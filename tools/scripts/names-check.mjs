@@ -9,8 +9,9 @@
 // An entry's names are its H1 and its aliases on its "- Also called:" line, and its "- Not:" line lists the
 // phrases that hold a name and mean something else, each line split on commas and "and", a note in brackets
 // set aside. A title is read in its own case and whole, a title that opens with The read with the as well. An
-// alias is read in any case and whole, without its leading the, and a Not phrase in any case. The longest name
-// is read first. The check reads the
+// alias is read whole, without its leading the: in any case when it is written in lower case, and in its own case
+// when it holds a capital, a proper name or a title such as the Director. A Not phrase is read in any case. The
+// longest name is read first. The check reads the
 // staged text of every knowledge page, and refuses, naming the page, the line and the link to add:
 // - a section whose first mention of an entry is no link to the entry, the page's opening a section of its own,
 //   or a page whose first mention is no link, for an entry whose "- Linked: once per page" line marks a key
@@ -81,8 +82,11 @@ const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const anyCase = (text) => text.replace(/[A-Za-z]/g, (letter) => `[${letter.toUpperCase()}${letter.toLowerCase()}]`);
 // A title as a pattern, read in its own case and whole, The read as the too.
 const titlePattern = (title) => escape(title).replace(ARTICLE, '[Tt]he ');
-// An alias as a pattern, read in any case and whole, with or without a the before it.
-const aliasPattern = (alias) => `(?:[Tt]he )?${anyCase(escape(alias))}`;
+// Whether an alias keeps its own case: one written with a capital is a proper name or a title.
+const ownCase = (alias) => /[A-Z]/.test(alias);
+// An alias as a pattern, read whole, with or without a the before it, in any case when it is written in lower
+// case, and in its own case when it holds a capital.
+const aliasPattern = (alias) => `(?:[Tt]he )?${ownCase(alias) ? escape(alias) : anyCase(escape(alias))}`;
 const key = (text) => text.trim().replace(/^the /, 'The ');
 // A name as two entries could share it: in lower case, without its leading the.
 const plain = (text) => text.trim().replace(LEADING_THE, '').toLowerCase();
@@ -151,11 +155,15 @@ for (const entry of entries.values()) {
     titles.set(key(entry.title), entry);
   }
   for (const alias of entry.aliases.filter((name) => !shared.has(plain(name)))) {
-    aliases.set(plain(alias), entry);
+    aliases.set(plain(alias), { entry, alias });
   }
 }
-// The entry a name names: a title in its own case, or else an alias in any case.
-const lookup = (text) => titles.get(key(text)) ?? aliases.get(plain(text));
+// The entry a name names: a title in its own case, or else an alias, in its own case where it holds a capital.
+function lookup(text) {
+  const found = aliases.get(plain(text));
+  const asWritten = found && (!ownCase(found.alias) || text.trim().replace(LEADING_THE, '') === found.alias);
+  return titles.get(key(text)) ?? (asWritten ? found.entry : undefined);
+}
 
 // Every entry its kind's overview links.
 for (const [kind, holding] of Object.entries(Object.groupBy(entries.values(), (entry) => entry.kind))) {
@@ -212,7 +220,7 @@ function readByTarget(address, page) {
 const byLength = (first, second) => second.length - first.length;
 const patterns = [
   ...[...titles.keys()].map((title) => [title, titlePattern(title)]),
-  ...[...aliases.keys()].map((alias) => [alias, aliasPattern(alias)]),
+  ...[...aliases.values()].map(({ alias }) => [alias, aliasPattern(alias)]),
 ]
   .sort(([first], [second]) => byLength(first, second))
   .map(([, pattern]) => pattern)

@@ -143,7 +143,7 @@ test('a name linked to a page or a heading that reads another name refuses', () 
 
 const SPY = {
   ...WORLD,
-  'docs/content/characters/old-bram.md': '# Old Bram\n\n- Role: ferryman\n- Also called: Bram, the Ferryman and Bram the Man (his name as the spy, from the second act)\n- Not: Bram Street\n',
+  'docs/content/characters/old-bram.md': '# Old Bram\n\n- Role: ferryman\n- Also called: Bram, the ferryman and Bram the Man (his name as the spy, from the second act)\n- Not: Bram Street\n',
 };
 
 test('an alias is read in any case and without its the, and its note in brackets is no part of it', () => {
@@ -200,4 +200,18 @@ test('a Linked line with another value refuses, and an overview that leaves the 
   assert.equal(result.status, 1);
   assert.match(result.output, /its Linked line reads "never", and the line takes once per page alone/);
   assert.match(result.output, /leaves out the entry docs\/content\/characters\/the-wanderer\.md/);
+});
+
+test('an alias with a capital is read in its own case, so the Director stays apart from the director', () => {
+  const world = {
+    ...WORLD,
+    'docs/content/characters/overview.md': `# Characters\n\n## Entries\n\n- [Old Bram](${BRAM}) - the ferryman\n- [Wren](/content/characters/wren) - a fisher\n- [Mara](/content/characters/mara) - the boss\n`,
+    'docs/content/characters/mara.md': '# Mara\n\n- Also called: the Director\n',
+  };
+  const plain = check({ 'docs/features/plan.md': '# Plan\n\nThe director approves the plan.\n\n## Review\n\nA [director](/features/guide) reads it.\n' }, world);
+  assert.equal(plain.status, 0, plain.output);
+  project.remove();
+  const named = check({ 'docs/features/plan.md': '# Plan\n\nThe Director waits in her office.\n' }, world);
+  assert.equal(named.status, 1);
+  assert.match(named.output, /names The Director unlinked/);
 });
