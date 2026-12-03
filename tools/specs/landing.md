@@ -1,6 +1,6 @@
 # Landing
 
-A spec for the three scripts and the pre-push hook that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default.
+A spec for the three scripts and the pre-push hook that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default, and so are the names of the project's hygiene check and wiki build.
 
 ## Merge
 
@@ -33,6 +33,9 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - The script runs every check it is given, then stages the paths it is given and commits them with the message, only when every check exits 0.
 - A listed path that is gone, such as a renamed page's old path, is staged as its deletion.
 - The commit holds the listed paths alone, `git commit -- <paths>`, whatever else is staged, so another agent's staged files stay as they were ([Verify Staging Before Committing](../../standards/commits/verify-staging-before-committing.md)).
+- `--check` takes every word after it up to the next flag or `--`, the way the usage line reads, `--check <check>...`, and a second `--check` adds its own.
+- The script refuses an argument it does not read, such as a stray word before `--`, naming it and the fix, so no check is dropped without a word.
+- The script refuses a check list that lacks the hygiene check or the wiki build, naming Parallel Agents and each check to add, since a dead link a commit makes fails only the wiki's build.
 - The script refuses without a check, without a path, off the main branch, and while a merge is in progress. A check that builds takes the build lock, as in the main checks.
 
 ## Pre-Push
@@ -57,6 +60,9 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - Main checks that pass on a clean tree in a worktree, and a merge of that branch on main, print the checks as passed on the landed tree.
 - Main checks on a tree with a change or an untracked file record nothing, and a merge after them prints the tree as new.
 - A docs commit with a failing check commits nothing.
+- `docs-commit -m x --check hygiene build:wiki -- p` and `docs-commit -m x --check hygiene --check build:wiki -- p` each run both checks.
+- `docs-commit -m x stray --check hygiene build:wiki -- p` refuses before any check runs, naming `stray`.
+- `docs-commit -m x --check hygiene -- p` refuses, naming Parallel Agents and the wiki build.
 - A docs commit given a renamed page's old and new path commits the rename.
 - A docs commit with another agent's files staged commits its own paths alone, and leaves the others staged.
 - A push of main without a tag passes at once, with uncommitted work in the tree. A push with a version tag runs only the checks the record lacks for that tree, and closes on `passed: all <n> checks` or `failed: <checks>`.

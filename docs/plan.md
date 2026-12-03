@@ -2,9 +2,7 @@
 
 Version 0.5.2: a round of filings from using 0.5.1, each brought to the director one by one, the fixes to the base scripts first. The clear fixes, #240 and #241, are taken on the director's go and reported for a veto.
 
-- The docs commit runs every check `--check` names, #240 (active)
-- The docs commit refuses a list without the hygiene and wiki checks, #241
-- A merge regenerates the ignored data its changed inputs feed, #242
+- A merge regenerates the ignored data its changed inputs feed, #242 (active)
 - The entry point names where the greeting's banner stands, #238
 - Design By Decomposition: a part tree from references, #245
 - Reload Core Rules keeps each output under a hook's cap, #244
