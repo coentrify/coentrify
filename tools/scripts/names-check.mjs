@@ -11,7 +11,8 @@
 // whole, the longest first, and a name that opens with The is read with the as well. The check reads the
 // staged text of every knowledge page, and refuses, naming the page, the line and the link to add:
 // - a section whose first mention of an entry is no link to the entry, the page's opening a section of its own
-// - a link whose whole text is a name and whose address is another page
+// - a link whose whole text is a name and whose target reads no name of its entry: the heading its anchor
+//   names, or else its page's title. A link whose target reads a name counts as the first mention
 // - a name two entries hold
 // - an entry its kind's overview does not link, and a kind with no overview
 // Headings, code, a front matter, an image's text, the text of a link to another page, a bare address, an HTML
@@ -20,6 +21,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { finish, git, isKnowledgePage, project, proseLines, stagedText } from './docs-checks.mjs';
+import { headingSlug } from './heading-slug.mjs';
 
 const NAME = 'names';
 const FIX_FLAG = '--fix';
@@ -32,6 +34,7 @@ const ALSO_CALLED = /^[-*]\s+Also called:\s*(.+?)\s*$/m;
 const NOT = /^[-*]\s+Not:\s*(.+?)\s*$/m;
 const NAMES = /, | and /;
 const SECTION = /^##\s+(.+?)\s*#*\s*$/;
+const ANY_HEADING = /^(#{1,6})\s+(.+?)\s*#*\s*$/;
 const HEADING = /^#{1,6}\s/;
 const FENCE = '```';
 const FRONT_MATTER = '---';
@@ -82,6 +85,7 @@ function linkedPage(address, page) {
 }
 
 const { paths, read } = source();
+const tracked = new Set(paths);
 const problems = [];
 
 // The entries of every kind, content/<kind>/<entry>.md, and the overview of each kind.
@@ -134,6 +138,45 @@ for (const [kind, holding] of Object.entries(Object.groupBy(entries.values(), (e
   }
 }
 
+// The headings of a page by their anchors, slugged the way GitHub slugs them, a repeated one numbered, and its
+// H1 as its title.
+const headings = new Map();
+function headingsOf(path) {
+  if (!headings.has(path)) {
+    const anchors = new Map();
+    const counts = new Map();
+    let title;
+    let inCode = false;
+    for (const line of (tracked.has(path) ? read(path) : '').split('\n')) {
+      if (line.trimStart().startsWith(FENCE)) {
+        inCode = !inCode;
+      }
+      const heading = inCode ? null : line.match(ANY_HEADING);
+      if (heading) {
+        title ??= heading[1] === '#' ? heading[2] : undefined;
+        const slug = headingSlug(heading[2]);
+        const count = counts.get(slug) ?? 0;
+        anchors.set(count === 0 ? slug : `${slug}-${count}`, heading[2]);
+        counts.set(slug, count + 1);
+      }
+    }
+    headings.set(path, { anchors, title });
+  }
+  return headings.get(path);
+}
+
+// The entry whose name a link's target reads: the heading its anchor names, or else its page's title.
+function readByTarget(address, page) {
+  const [path, anchor] = address.split('#');
+  const linked = path ? linkedPage(path, page) : page;
+  if (!linked) {
+    return undefined;
+  }
+  const { anchors, title } = headingsOf(linked);
+  const text = anchor === undefined ? title : anchors.get(anchor);
+  return text ? named.get(key(text.trim())) : undefined;
+}
+
 const byLength = (first, second) => second.length - first.length;
 const nameRegex = named.size > 0 ? new RegExp(`(?<![\\w-])(?:${[...named.keys()].sort(byLength).map(namePattern).join('|')})(?![\\w-])`, 'g') : undefined;
 const wholeName = named.size > 0 ? new RegExp(`^(?:${[...named.keys()].sort(byLength).map(namePattern).join('|')})$`) : undefined;
@@ -178,7 +221,7 @@ for (const page of pages) {
       if (!image) {
         const target = entries.get(linkedPage(address, page));
         const holder = wholeName?.test(text.trim()) ? named.get(key(text.trim())) : undefined;
-        events.push({ offset, target, holder, text: text.trim(), address });
+        events.push({ offset, target, reads: readByTarget(address, page), holder, text: text.trim(), address });
       }
       return blank(whole);
     });
@@ -192,11 +235,12 @@ for (const page of pages) {
     events.sort((first, second) => first.offset - second.offset);
     for (const event of events) {
       if (!event.mention) {
-        if (event.holder && event.holder !== event.target && event.holder !== own) {
+        if (event.holder && event.holder !== event.target && event.holder !== event.reads && event.holder !== own) {
           problems.push(`${where}: links the name ${event.text} to ${event.address}, and ${event.text} names the entry ${event.holder.address}. Link the name to its entry, or give the link a text of its own (Content Template, Names Are Linked)`);
         }
-        if (event.target && event.target !== own) {
-          seen.add(event.target);
+        const reached = event.target ?? event.reads;
+        if (reached && reached !== own) {
+          seen.add(reached);
         }
         continue;
       }

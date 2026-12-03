@@ -19,7 +19,7 @@ The base script of a check that holds every name a content entry holds linked to
 ## Names
 
 - The entries stand in `content/<kind>/` under the docs, a file each beside the kind's `overview.md`.
-- An entry's names are its H1 and its `- Also called:` line.
+- An entry's names are its H1 and its aliases on its `- Also called:` line.
 - An entry's `- Not:` line lists the phrases that hold a name and mean something else, such as Bram Street.
 - Each line is split on commas and "and".
 - A name is read in its own case and whole, the longest first, so a place named Wren Lane is no mention of a character named Wren.
@@ -31,7 +31,8 @@ The base script of a check that holds every name a content entry holds linked to
 - A section opens at each `##` heading, and the page's opening is a section of its own.
 - In each section, the first mention of an entry is a link to the entry, with any text, an anchor included.
 - A link at a later mention leaves the first unlinked, and the check refuses it.
-- A link whose whole text is a name and whose address is another page refuses.
+- A link whose target reads one of an entry's names counts as the first mention of the entry, the target being the heading its anchor names, on its own page or another, or else its page's title.
+- A link whose whole text is a name and whose target reads no name of its entry refuses.
 - A heading, code, a code span that a line break splits inside a paragraph included, a front matter, an image's text, the text of a link to another page, a bare address, an HTML tag, a Not phrase and an entry's names on its own page pass.
 
 ## The Overview
@@ -53,6 +54,7 @@ The base script of a check that holds every name a content entry holds linked to
 - "Bram Street" on Old Bram's Not line, a heading, code, a front matter, a bare address, a link to a guide whose text holds Bram and a page of the development docs pass.
 - Old Bram's own page names Bram freely, and refuses an unlinked Wren.
 - `[Bram](/features/guide)` refuses, naming the address and the entry.
+- `- [Old Bram](#old-bram)` above `## Old Bram`, `[Bram](models/old-bram.md)` to a page titled Old Bram and `[the Ferryman](/world/people#old-bram)` pass, and a later Bram in the section passes as mentioned. `[Old Bram](/features/guide)`, a page titled Guide, and `[Old Bram](#crossing)`, a heading named Crossing, refuse.
 - With a place named Wren Lane, a linked Wren Lane passes as no mention of Wren.
 - A place named Bram beside Old Bram refuses, naming both pages.
 - An entry the characters' overview leaves out refuses, and so does a kind of places with no overview.

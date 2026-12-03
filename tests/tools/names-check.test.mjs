@@ -121,3 +121,22 @@ test('a name inside a code span a line break splits passes as code', () => {
   const result = check({ 'docs/features/ferry.md': '# Ferry\n\n- An example, `Bram rows\n  past Wren`, as written.\n' });
   assert.equal(result.status, 0, result.output);
 });
+
+test("a link whose target reads one of an entry's names passes and counts as the first mention, an alias included", () => {
+  const result = check({
+    'docs/features/ferry.md': `# Ferry\n\n- [Old Bram](#old-bram) - the ferryman\n- [Bram](models/old-bram.md) - his model\n- [the Ferryman](/world/people#old-bram) - in the world\n\nBram waits.\n\n## Old Bram\n\n[Bram](${BRAM}) rows.\n`,
+    'docs/features/models/old-bram.md': '# Old Bram\n',
+    'docs/world/people.md': '# People\n\n## Old Bram\n\n[The Ferryman](/content/characters/old-bram) rows.\n',
+  });
+  assert.equal(result.status, 0, result.output);
+});
+
+test('a name linked to a page or a heading that reads another name refuses', () => {
+  const result = check({
+    'docs/features/ferry.md': '# Ferry\n\n[Old Bram](/features/guide) and [Old Bram](#crossing).\n\n## Crossing\n',
+    'docs/features/guide.md': '# Guide\n',
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.output, /links the name Old Bram to \/features\/guide/);
+  assert.match(result.output, /links the name Old Bram to #crossing/);
+});
