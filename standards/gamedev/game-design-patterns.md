@@ -54,6 +54,18 @@ Every action gets generous feedback across the senses at once: a squash and stre
 
 Rests on: [Rewards And Feedback](../psychology/rewards-and-feedback.md), [Response Time Limits](../psychology/response-time-limits.md).
 
+## Hitstop And Impact Frame
+
+A hit that lands is held for a beat, so its weight reads in time as well as in sight ([Juice](#juice)).
+
+- Hitstop: as a hit lands, the attacker and the target freeze for a few frames, while the sound and the screen's nudge play on.
+- Impact frame: the frame of contact is drawn apart for a frame or two, such as a flash, a stark silhouette, a smear or a burst, so the eye catches the moment.
+- The hold follows the hit: a light jab gets a frame or two, a finishing blow a longer hold, and a miss gets none.
+- The hold comes after the hit lands, so the action itself stays instant, and an input during the hold is buffered and acted on as the game moves again ([Coyote Time And Input Buffer](#coyote-time-and-input-buffer)).
+- A setting tones down the flashes of an impact frame for the players who need it, as with Juice.
+
+Rests on: [Rewards And Feedback](../psychology/rewards-and-feedback.md), [Response Time Limits](../psychology/response-time-limits.md).
+
 ## Coyote Time And Input Buffer
 
 Small, invisible windows of forgiveness, so the game does what the player meant ([Bands, Not Bullseyes](game-design-laws-progress.md#bands-not-bullseyes)).
