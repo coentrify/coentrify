@@ -209,3 +209,8 @@ test('a link, an embed, a video tag, a web address, a name without a slash, a wo
   );
   assert.equal(result.status, 0, result.output);
 });
+
+test('a pointing link inside a code span a line break splits passes as code', () => {
+  const result = check({}, { 'docs/features/lamp.md': '# Lamp\n\n- An example, `The lamp takes\n  [its bulb](/parts/bulbs)`, as written.\n' });
+  assert.equal(result.status, 0, result.output);
+});

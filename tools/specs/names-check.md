@@ -32,7 +32,7 @@ The base script of a check that holds every name a content entry holds linked to
 - In each section, the first mention of an entry is a link to the entry, with any text, an anchor included.
 - A link at a later mention leaves the first unlinked, and the check refuses it.
 - A link whose whole text is a name and whose address is another page refuses.
-- A heading, code, a front matter, an image's text, the text of a link to another page, a bare address, an HTML tag, a Not phrase and an entry's names on its own page pass.
+- A heading, code, a code span that a line break splits inside a paragraph included, a front matter, an image's text, the text of a link to another page, a bare address, an HTML tag, a Not phrase and an entry's names on its own page pass.
 
 ## The Overview
 
@@ -58,3 +58,4 @@ The base script of a check that holds every name a content entry holds linked to
 - An entry the characters' overview leaves out refuses, and so does a kind of places with no overview.
 - `--fix` links Bram, the Ferryman and Wren at their first mentions in the working tree. The check refuses until the fix is staged, and passes after.
 - A project without content passes, and `--fx` refuses with the usage.
+- Bram and Wren inside a code span split over two lines pass.

@@ -20,7 +20,7 @@ The base script of a check that holds the shape of what an agent writes in the d
 ## Pointing Words
 
 - The check refuses a link's text or an image's caption that opens with a pronoun or a pointing word: its, his, her, their, this, that, these, those, it, here, there, above or below.
-- A link in code passes.
+- A link in code passes, in a code span that a line break splits inside a paragraph included, as markdown reads it.
 - A pronoun inside a sentence is a judgment, and stays with the rule.
 
 ## Pronoun Openers
@@ -67,7 +67,7 @@ The base script of a check that holds the shape of what an agent writes in the d
 ## The Check
 
 - A link `[its bulb](/parts/bulbs)` on an added line refuses, naming the page, the line and the text.
-- `[Bulbs](/parts/bulbs)` passes, a link in code passes, and an untouched older line passes.
+- `[Bulbs](/parts/bulbs)` passes, a link in code passes, a link in a code span split over two lines passes, and an untouched older line passes.
 - An added line "- Its points are grouped in four" refuses, naming the page, the line and the word. "- A config's points are grouped in four" passes, and so does an older line that opens with "It".
 - A commit that adds a third `- Billing:` item to a list refuses, naming the page, the line and the label. A list with two such items passes, and so does an older list no line was added to.
 - An added line "The prototype tried this in a mockup" on a feature doc refuses, naming the page, the line and the word. The same line on a page of the development docs passes, and so does the word inside code or a link's address.

@@ -19,7 +19,7 @@
 // for the agent. Any other argument refuses, changing nothing.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { posix } from 'node:path';
-import { finish, git, isKnowledgePage, project, stagedText } from './docs-checks.mjs';
+import { finish, git, isKnowledgePage, project, proseLines, stagedText } from './docs-checks.mjs';
 
 const NAME = 'names';
 const FIX_FLAG = '--fix';
@@ -35,7 +35,6 @@ const SECTION = /^##\s+(.+?)\s*#*\s*$/;
 const HEADING = /^#{1,6}\s/;
 const FENCE = '```';
 const FRONT_MATTER = '---';
-const CODE_SPAN = /`[^`]*`/g;
 const BARE = /<[^>\n]*>|[a-z][a-z0-9+.-]*:\/\/\S+/gi;
 const LINK = /(!?)\[([^\]]*)\]\(([^)\s]*)[^)]*\)/g;
 const OUTSIDE = /^[a-z][a-z0-9+.-]*:/i;
@@ -147,7 +146,9 @@ let fixedPages = 0;
 const pages = nameRegex ? paths.filter((path) => isKnowledgePage(path, docs, standards)) : [];
 for (const page of pages) {
   const own = entries.get(page);
-  const lines = read(page).split('\n');
+  const text = read(page);
+  const lines = text.split('\n');
+  const prose = new Map(proseLines(text));
   const edits = [];
   let section = "the page's opening";
   let seen = new Set();
@@ -172,7 +173,7 @@ for (const page of pages) {
     }
     const where = `${page}:${index + 1}`;
     const events = [];
-    let masked = line.replace(CODE_SPAN, blank);
+    let masked = prose.get(index + 1) ?? line;
     masked = masked.replace(LINK, (whole, image, text, address, offset) => {
       if (!image) {
         const target = entries.get(linkedPage(address, page));

@@ -116,3 +116,8 @@ test('a project without content passes, and an unknown argument refuses, changin
   assert.equal(refused.status, 2);
   assert.match(refused.output, /usage: names-check\.mjs \[--fix\]/);
 });
+
+test('a name inside a code span a line break splits passes as code', () => {
+  const result = check({ 'docs/features/ferry.md': '# Ferry\n\n- An example, `Bram rows\n  past Wren`, as written.\n' });
+  assert.equal(result.status, 0, result.output);
+});

@@ -142,3 +142,17 @@ test('a link to a ticket by an id no page carries refuses without an anchor too'
   assert.equal(result.status, 1);
   assert.match(result.output, /links \/tickets\/HEAL-999, and no page of the tickets carries the id HEAL-999/);
 });
+
+test('a code span a line break splits is read as code, a link after it is read, and a lone backtick before a blank line opens no span', () => {
+  const split = check({ 'docs/features/lamp.md': '# Lamp\n\n- An example, `Feature: [Add A\n  Search Box](/features/gone)`, as written.\n' });
+  assert.equal(split.status, 0, split.output);
+  project.remove();
+  const after = check({ 'docs/features/lamp.md': '# Lamp\n\n- An example, `Feature: [Add A\n  Search Box](/features/gone)` and [Missing](/features/missing).\n' });
+  assert.equal(after.status, 1);
+  assert.match(after.output, /lamp\.md:4: links \/features\/missing/);
+  assert.doesNotMatch(after.output, /features\/gone/);
+  project.remove();
+  const lone = check({ 'docs/features/lamp.md': '# Lamp\n\nA lone ` backtick.\n\n[Gone](/features/gone) and a `closing one`.\n' });
+  assert.equal(lone.status, 1);
+  assert.match(lone.output, /lamp\.md:5: links \/features\/gone/);
+});

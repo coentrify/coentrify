@@ -9,7 +9,8 @@ const PROJECT_FILE = 'coentrify.json';
 const DEFAULT_DOCS = 'docs';
 const DEFAULT_STANDARDS = 'standards';
 const FENCE = '```';
-const CODE_SPAN = /`[^`]*`/g;
+const CODE_SPAN = /(`+)([\s\S]*?[^`])\1(?!`)/g;
+const BLOCK_START = /^\s*(?:$|#{1,6}\s|[-*+]\s|\d+[.)]\s|>|\|)/;
 const LINK_ADDRESS = /\]\([^)]*\)/g;
 const HUNK_HEAD = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/;
 const NO_KNOWLEDGE_FOLDERS = new Set(['development', 'records', 'workspace', 'ideas']);
@@ -89,19 +90,39 @@ export function addedLines(path) {
   return numbers;
 }
 
-// Every line outside a code block, by its number, with its code spans taken out.
+// Every line outside a code block, by its number, with its code spans blanked to spaces, so a line keeps its
+// length. A code span runs over a line break inside a block, as markdown reads it, and a blank line, a heading,
+// a list item, a quote or a table row ends a block, so a lone backtick before one opens no span.
 export function proseLines(text) {
-  const lines = [];
+  const lines = text.split('\n');
+  const prose = [];
+  let block = [];
   let inCode = false;
-  text.split('\n').forEach((line, index) => {
-    const fence = line.trimStart().startsWith(FENCE);
-    if (fence) {
+  const settle = () => {
+    const blanked = block.map((index) => lines[index]).join('\n').replace(CODE_SPAN, (span) => span.replace(/[^\n]/g, ' '));
+    blanked.split('\n').forEach((line, offset) => {
+      if (block.length > 0) {
+        prose.push([block[offset] + 1, line]);
+      }
+    });
+    block = [];
+  };
+  lines.forEach((line, index) => {
+    if (line.trimStart().startsWith(FENCE)) {
+      settle();
       inCode = !inCode;
-    } else if (!inCode) {
-      lines.push([index + 1, line.replace(CODE_SPAN, '``')]);
+      return;
     }
+    if (inCode) {
+      return;
+    }
+    if (BLOCK_START.test(line)) {
+      settle();
+    }
+    block.push(index);
   });
-  return lines;
+  settle();
+  return prose;
 }
 
 // A prose line without its link addresses, for a word that only counts in the text a reader sees.

@@ -23,6 +23,7 @@ The base script of a check that holds every link to a page of the docs and its a
 - A link to a page of the docs, with or without an anchor, needs its page, resolved the way the wiki resolves it: by its path, with `.md` or `.html`, or as a folder's `index.md` or `overview.md`. A dead link is refused in the commit that makes it, before the wiki build after the push.
 - The refusal names the file, the line, the link, the page it looked for and the fix: point the link at a page that exists, or create the page.
 - A link to a file other than a page, such as an image or a video, passes unread, and so do a link to another site and a link that leaves the docs.
+- A link in code is read as code, in a code span that a line break splits inside a paragraph included, as markdown reads it. A blank line, a heading, a list item, a quote or a table row ends the paragraph, so a lone backtick before one opens no span.
 - A link from the wiki's root whose first folder names nothing under the docs passes unread, since the wiki serves it from elsewhere. A typo in that folder stays with the wiki's dead link check.
 
 ## The Check
@@ -41,3 +42,4 @@ The base script of a check that holds every link to a page of the docs and its a
 - A link to an existing page passes by its path, its `.md` and `.html` names, its folder's `overview.md` or `index.md`, and an escaped name.
 - An image, a video in the public folder, another site, a link out of the docs and `/standards/behavior/prose-style`, whose first folder names nothing under the docs, pass unread.
 - A link to `/tickets/HEAL-999` without an anchor, an id no page carries, refuses.
+- A list item whose code span opens with `` `Feature: [Add A`` on one line and closes after `` Search Box](/features/gone)` `` on the next passes. A link to a missing page after the closing backtick refuses, and so does one after a lone backtick and a blank line.
