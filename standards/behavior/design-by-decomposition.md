@@ -22,7 +22,7 @@ A thing designed as one whole leaves its small parts undecided: a surface withou
 
 ## How To Apply
 
-- An asset's ticket holds its part tree in its Solution before the build, each part with its why and its qualities, and each leaf with its material and texture ([Asset Layers](../gamedev/asset-layers.md#how-to-apply)).
+- An asset's ticket holds its part tree in its Solution before the build, each part with its why, its qualities and what varies from copy to copy, and each leaf with its material and texture ([Asset Layers](../gamedev/asset-layers.md#how-to-apply), [Dequantization](../gamedev/game-design-laws-own-style.md#dequantization)).
 - Asset Layers stays the chain from the style to the files, between assets. Decomposition works inside one asset, between its spec and its files.
 - A screen's design walks its tree the same way, from the page to the parts of its components ([Walk The User's Journey](../ui/walk-the-users-journey.md)).
 - A builder's self-review walks the tree, one part at a time, and reads each part's material back against its why.

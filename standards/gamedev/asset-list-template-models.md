@@ -8,6 +8,7 @@ A model is an asset of a kind, with a page of its own in its level's `models/`. 
 - A model's page and a part's page each read as a page about one thing ([Docs Are Hierarchical, Explicit And Short](../docs/docs-are-hierarchical-explicit-and-short.md#a-page)).
 - A model's page opens with its title and a summary of a line or two, which says its role in play.
 - A model's config answers follow under `## Config`, then a section per subject, its look under `## <Model> Aesthetics`: what sets it apart within its kind, its silhouette first.
+- A model the world holds in copies names under its Config what varies from copy to copy, its wear and tear above all, and its blueprint's set of captures holds several copies side by side, no two alike ([Dequantization](game-design-laws-own-style.md#dequantization)).
 - A model's page shows the captures its set names, and no more. A ticket's proof stays in the ticket's Done part.
 - A model's captures keep one name each, and are retaken in the same work as every change to the model. A retaken capture that moves is embedded in its ticket's Done part as well, so the landing brings the new take ([Captures And Reels](captures-and-reels.md#clips)).
 - A capture that moves shows a model's main features in about 20 seconds.

@@ -26,6 +26,17 @@ Making an asset is a commodity now. Generate your own, and never reuse a pack. A
 
 Rests on: [Presence](../psychology/presence.md), [Processing Fluency](../psychology/processing-fluency.md).
 
+## Dequantization
+
+Every copy of an asset varies organically within its own look, so the world reads as made and lived in. Dequantization is the variance added to what would otherwise be exact copies or exact values.
+
+- Wear and tear varies above all: each chair carries scratches of its own, and each crate its own dents and tint.
+- The variance stays within the asset's look: a copy is the same chair, worn its own way.
+- A repeated sound varies the same way ([Soft Sound](game-design-laws-experience.md#soft-sound)).
+- A look that wants exact copies, such as the pieces of a board game, is a rule broken on purpose ([Rules Broken On Purpose](#rules-broken-on-purpose)).
+
+Rests on: [Habituation](../psychology/habituation.md), [Presence](../psychology/presence.md).
+
 ## Unique Where It Counts
 
 The game is unique in what makes it that game, and the rest follows best practice ([Unique Where It Counts](../architecture/unique-where-it-counts.md)). A narrative game never reinvents the inventory, unless the inventory is a core element.
