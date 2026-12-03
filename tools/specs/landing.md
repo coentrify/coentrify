@@ -6,6 +6,7 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 
 - The script merges one branch into the main branch with `--no-ff` and the message it is given.
 - The script refuses a branch that does not hold the latest main, so the tree that lands is the one its builder checked.
+- The script refuses a branch when a ticket built on it, named by its commits' scopes, has no `## Done` with a `### Proof`, and names The Done Part and the fix: the builder writes the Done part, its proof under Proof and its picks under its Veto. The script finds each ticket's page by the id in its front matter, open or archived. A story and an epic carry no Done part, and are skipped ([The Done Part](../../standards/tickets-workflow/the-done-part.md)).
 - The script refuses a branch with no worktree of its own when a line it adds to a page embeds a video, a retake under a name main holds included, and names the fix: its builder rebases it in its own worktree. A video stands in the worktree that recorded it alone, so the landing could copy none.
 - A branch with no worktree of its own whose added lines embed no video lands, such as a coentrify update's from the main checkout.
 - After the merge the script prints one of two lines: the checks that passed on the landed tree, from the main checks' record, or that the tree is new.
@@ -45,6 +46,8 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 
 - A merge of a branch that holds the latest main lands it in one merge commit, its message's scope the story's id, `feat(STORY-1): description`.
 - A merge of a branch that main has moved past refuses, and main is as it was.
+- A merge of a branch whose ticket has a Done part with a Proof lands, a debt ticket archived in its landing commit included.
+- A merge of a branch whose ticket has no Done part, or a Done part with no Proof, refuses, naming The Done Part and the fix, and main is as it was. A commit scoped to a story's id asks for no Done part.
 - A merge of a branch with no worktree, whose added line embeds `/media/door-opens.mp4`, refuses and names the builder's rebase as the fix, whether main lacks the video or holds an older take of it.
 - A merge of a branch with no worktree, whose added lines embed no video, lands, and its last line names no worktree.
 - A merge on a dirty tree, off main, while the lock is held, or with a message without an id refuses and changes nothing.

@@ -13,7 +13,7 @@ The director can trust a ticket that is called done.
 - Every word and number a change shows, configuration data included, is weighed along the ticket's entry points by what it means to the user at that moment ([Walk The User's Journey](../ui/walk-the-users-journey.md)). A text the user reads speaks the product's own words, never the workspace's internal terms.
 - A feature runs the feature workflow inside its ticket ([Feature Workflow](../behavior/feature-workflow.md)).
 - Per ticket, only what the change affects runs: the cases of every feature that uses what it touched, and the reels and captures that cross it. The whole touched suites run at the end of the story, and the full suites at the version's close. Runs keep to [Playwright Parallel Runs](../tooling/playwright-parallel-runs.md).
-- Easy-to-change choices are made and written under Veto.
+- Easy-to-change choices are made and written under the Done part's Veto ([The Done Part](the-done-part.md)).
 - Only costly-to-undo choices wait, as a question in their ticket.
 
 ## A Ticket Lands Right
@@ -34,7 +34,7 @@ A ticket is done only when every one of these holds. Until then the ticket stays
 - Visual work meets its Visual Quality points and the project's visual checklist.
 - The docs are synced: the feature doc, the spec, and every reference to a changed name ([Sync The Docs After Every Change](../behavior/sync-the-docs-after-every-change.md)). A change is worked into its page, which stays in shape as a whole ([Docs Are Hierarchical, Explicit And Short](../docs/docs-are-hierarchical-explicit-and-short.md#a-page)).
 - No new tech debt: what the change made unused or duplicated is cleaned in the same commit.
-- The agent's own decisions stand under Veto ([Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md)).
+- The agent's own decisions stand under the Done part's Veto ([Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md)).
 - The change is squashed into one commit on the story's branch, its landing commit, which reaches main with the story's merge ([Verify Staging Before Committing](../commits/verify-staging-before-committing.md)).
 - Captures and archive moves are never batched for later. The version's changelog lists the ticket by itself ([Changelog Per Version](../records/changelog-per-version.md)).
 - A debt ticket is archived in its landing commit ([Work Tracking](work-tracking.md#the-archive)).

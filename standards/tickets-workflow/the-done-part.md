@@ -9,6 +9,8 @@ The director can tell quickly whether the work is really done.
 ## How To Apply
 
 - The Done part is the ticket's last section, after Source, so the word counts before it and of it each read their own text. A hygiene check fails a ticket with a `##` section after `## Done`, and its failure names this standard and the fix: move the Done part whole to the end, after Source. A page archived before the check stays as written, listed for the check to leave ([Work Tracking](work-tracking.md#the-archive)).
+- The sections before Done, Solution and the planning `## Veto` included, hold what was planned before the build. What the build did stands in the Done part: its proof under `### Proof`, and a builder's picks under its `### Veto`, never in the planning `## Veto`, which holds the decisions of refinement.
+- The landing script refuses a branch whose ticket has no Done part with a Proof ([Landing](../../tools/specs/landing.md)).
 - Proof holds a bullet per thing the user can now do, see or hear, a few words each, with its proof beside it.
 - A proof is something the director opens or does: a capture, a video, a link to a page changed, or where to try it and the scenario that starts it. Words about tests or spec cases are never proof. "Search added to the user list", linked, is a whole bullet.
 - A change in how something looks or moves always shows a capture, a before and after pair for a change in what is seen, a video where it moves. A capture is where the director looks closest.
