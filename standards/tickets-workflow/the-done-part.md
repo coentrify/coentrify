@@ -27,6 +27,7 @@ The director can tell quickly whether the work is really done.
 - Code details stay in the commit messages.
 - A spike's Proof holds its findings, a line per criterion with how it was checked.
 - A rework's Proof holds a Try it line per route of its Entry Points, the director's route first. A hygiene check fails a rework without the route or its lines.
+- A rework's Done part holds `### Learned`: each rule the round's points became, with its page, or why a point stays on its ticket, such as a point for its asset alone, a choice the director made, or a mistake no rule is worth ([Always Make No Mistakes](../behavior/always-make-no-mistakes.md#the-cost-of-a-rule)). A hygiene check fails a rework without its Learned section.
 - Commits are never listed in a ticket: every commit made for it takes its id as the scope ([Commits](../commits/commits.md#ticket-scope)), so `git log --grep FEAT-214` finds them.
 
 ## Related

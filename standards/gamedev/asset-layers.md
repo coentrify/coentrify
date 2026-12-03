@@ -37,6 +37,9 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 ## How To Apply
 
 - A choice belongs on the highest layer it holds for. A blueprint never repeats the style or one above it, and a model never repeats a blueprint on its chain.
+- Each point the director makes in a review round shows where a result missed the director's intent. A point that would come back on other assets becomes a rule on the highest layer it holds for, such as the style, a type's blueprint or a process, weighed the way a rule is ([Always Make No Mistakes](../behavior/always-make-no-mistakes.md#the-cost-of-a-rule)).
+- A point that holds for one asset alone stays on its ticket. A choice or a conflict a point raises goes to the director, and a mistake no rule is worth stays an incident.
+- Before it reports, a builder checks an asset against the rules of every layer above it.
 - An asset grows one dimension at a time: its spec's numbers, its sheet's flat views, then the 3D model, each picked before the next.
 - The instruction that makes an asset, a prompt or a brief, is written from its layers: the style, the blueprint, the traits, and the qualities and characteristics it aims for, focused on that one asset.
 - A layer can be picked from flavors, where flavors for it exist ([Game Flavors](game-flavors.md)).

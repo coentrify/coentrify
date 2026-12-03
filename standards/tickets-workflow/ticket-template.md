@@ -88,6 +88,7 @@ What should change, in one or two plain sentences.
 ## Done                     (written when it lands)
 ### Proof
 ### Veto
+### Learned                (a rework's)
 ### Issue For Coentrify    (when its change holds beyond the project)
 ```
 
