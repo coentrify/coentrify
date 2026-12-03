@@ -71,3 +71,15 @@ test('--help prints the usage and an unknown argument refuses, both leaving the 
   assert.equal(append('2026-09-14T11:00').status, 0);
   assert.match(read(`${LOG}/2026-09-14.md`), /## 11:00\n$/);
 });
+
+test('a minute the last heading carries gets no second heading, and the next minute gets its own', () => {
+  const page = `${LOG}/2026-09-14.md`;
+  const text = '# 2026-09-14 - DEV day 1\n\n## 15:21\n\nA request.\n';
+  project = new Project().commitAt('2026-09-14T10:00', { [page]: text });
+  const same = append('2026-09-14T15:21');
+  assert.equal(same.status, 0, same.output);
+  assert.match(same.output, /2026-09-14\.md/);
+  assert.equal(read(page), text);
+  append('2026-09-14T15:22');
+  assert.match(read(page), /A request\.\n\n## 15:22\n$/);
+});

@@ -10,7 +10,8 @@
 // day is counted from git, from the date of the page that carries DEV day 1: the days with a commit since,
 // each turning at 04:00, with the new day counted. A log without such a page starts at DEV day 1. The script
 // appends the time heading from the clock, ## HH:MM, and prints the page, for the agent to write the entry
-// under it. --at stands in for the clock. --help prints the usage, and any other argument refuses, both
+// under it. When the page's last time heading already carries the minute, it appends nothing, so one minute
+// stays one entry with one anchor, and the agent writes the next message under that entry. --at stands in for the clock. --help prints the usage, and any other argument refuses, both
 // changing nothing.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -25,6 +26,7 @@ const HOUR = 60 * 60 * 1000;
 const PAGE = /^(\d{4}-\d{2}-\d{2})\.md$/;
 const FIRST_DAY = /^# (\d{4}-\d{2}-\d{2}) - DEV day 1\s*$/m;
 const MARKDOWN = '.md';
+const TIME_HEADING = /^## \d{2}:\d{2}\s*$/gm;
 
 const pad = (number) => String(number).padStart(2, '0');
 const dateOf = (moment) => `${moment.getFullYear()}-${pad(moment.getMonth() + 1)}-${pad(moment.getDate())}`;
@@ -81,7 +83,9 @@ const page = join(folder, `${today}${MARKDOWN}`);
 const heading = `## ${pad(moment.getHours())}:${pad(moment.getMinutes())}`;
 if (existsSync(page)) {
   const text = readFileSync(page, 'utf8').replace(/\n*$/, '');
-  writeFileSync(page, `${text}\n\n${heading}\n`);
+  if (text.match(TIME_HEADING)?.at(-1)?.trim() !== heading) {
+    writeFileSync(page, `${text}\n\n${heading}\n`);
+  }
 } else {
   mkdirSync(folder, { recursive: true });
   writeFileSync(page, `# ${today} - DEV day ${devDay(folder, today)}\n\n${heading}\n`);
