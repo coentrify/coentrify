@@ -26,6 +26,7 @@ The lore stays the full story, readable in one go, and fifty side characters sti
 - `- Hangs on:` names where its entry hangs on the skeleton: which part of the main questline, which place, which key person.
 - `- Also called:` lists the entry's aliases ([Aliases](#aliases)).
 - `- Not:` lists the phrases that hold one of the entry's names and mean something else, such as Bram Street.
+- `- Linked: once per page` marks a key person named on most pages, such as the player's own character ([Names Are Linked](#names-are-linked)).
 
 ## Aliases
 
@@ -40,6 +41,7 @@ The lore stays the full story, readable in one go, and fifty side characters sti
 
 - A name an entry holds links to the entry at its first mention in each section of every knowledge page, so a reader reaches the entry from any page that names it.
 - A section opens at each `##` heading, and the page's opening is a section of its own.
+- An entry marked `- Linked: once per page` links at its first mention on each page alone, so every page that names the main character leads to the entry once, and its sections stay clean.
 - An entry's names are its title and its aliases, each read whole ([Aliases](#aliases)).
 - A link whose target reads one of the entry's names counts as the first mention, such as `[Old Bram](#old-bram)` in a page's contents, or a link to a model's page titled Old Bram, an alias in the link's text included.
 - A heading, code, the text of a link to another page and an entry's names on its own page stay plain.

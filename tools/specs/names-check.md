@@ -32,6 +32,7 @@ The base script of a check that holds every name a content entry holds linked to
 
 - A section opens at each `##` heading, and the page's opening is a section of its own.
 - In each section, the first mention of an entry is a link to the entry, with any text, an anchor included.
+- An entry whose `- Linked: once per page` line marks a key person named on most pages is linked at its first mention on each page alone, and its later mentions pass in every section. A Linked line with another value refuses, naming the one value it takes.
 - A link at a later mention leaves the first unlinked, and the check refuses it.
 - A link whose target reads one of an entry's names counts as the first mention of the entry, the target being the heading its anchor names, on its own page or another, or else its page's title.
 - A link whose whole text is a name and whose target reads no name of its entry refuses.
@@ -65,3 +66,5 @@ The base script of a check that holds every name a content entry holds linked to
 - Bram and Wren inside a code span split over two lines pass.
 - With Old Bram also called `Bram, the Ferryman and Bram the Man (his name as the spy, from the second act)`, "the FERRYMAN", "Bram the Man" and "a ferryman" each refuse unlinked in their sections, and the note's words mention nothing. "A wren sings on bram street" passes.
 - An inn titled The Ferryman beside Old Bram's alias the Ferryman refuses, naming both pages.
+- With The Wanderer, also called the traveler and linked once per page, "The traveler meets Bram" in a page's opening refuses for both, and "The Wanderer rests, and Bram sings" in a later section refuses for Bram alone. `--fix` links the traveler once and Bram in each section.
+- `- Linked: never` refuses, and an overview that leaves The Wanderer out still refuses.

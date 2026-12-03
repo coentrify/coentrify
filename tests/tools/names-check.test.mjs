@@ -170,3 +170,34 @@ test('a name two entries hold in different cases refuses, naming both', () => {
   assert.equal(result.status, 1);
   assert.match(result.output, /old-bram\.md and docs\/content\/places\/the-ferryman\.md both hold the name/);
 });
+
+const WANDERER = {
+  ...WORLD,
+  'docs/content/characters/overview.md': `# Characters\n\n## Entries\n\n- [Old Bram](${BRAM}) - the ferryman\n- [Wren](/content/characters/wren) - a fisher\n- [The Wanderer](/content/characters/the-wanderer) - the player's own character\n`,
+  'docs/content/characters/the-wanderer.md': "# The Wanderer\n\n- Also called: the traveler\n- Linked: once per page\n\nThe player's own character.\n",
+};
+
+test('an entry linked once per page refuses only its first mention on the page, and --fix links that one alone', () => {
+  const page = 'docs/features/road.md';
+  const text = '# Road\n\nThe traveler meets Bram.\n\n## Camp\n\nThe Wanderer rests, and Bram sings.\n';
+  const refused = check({ [page]: text }, WANDERER);
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /road\.md:3: names The traveler unlinked at its first mention on the page/);
+  assert.match(refused.output, /road\.md:7: names Bram unlinked at its first mention in the section Camp/);
+  assert.doesNotMatch(refused.output, /road\.md:7: names The Wanderer/);
+  assert.equal(project.run('names-check.mjs', '--fix').status, 0);
+  assert.equal(
+    readFileSync(join(project.root, page), 'utf8'),
+    `# Road\n\n[The traveler](/content/characters/the-wanderer) meets [Bram](${BRAM}).\n\n## Camp\n\nThe Wanderer rests, and [Bram](${BRAM}) sings.\n`,
+  );
+});
+
+test('a Linked line with another value refuses, and an overview that leaves the entry out still refuses', () => {
+  const result = check({
+    'docs/content/characters/the-wanderer.md': '# The Wanderer\n\n- Linked: never\n',
+    'docs/content/characters/overview.md': `# Characters\n\n## Entries\n\n- [Old Bram](${BRAM}) - the ferryman\n- [Wren](/content/characters/wren) - a fisher\n`,
+  }, WANDERER);
+  assert.equal(result.status, 1);
+  assert.match(result.output, /its Linked line reads "never", and the line takes once per page alone/);
+  assert.match(result.output, /leaves out the entry docs\/content\/characters\/the-wanderer\.md/);
+});

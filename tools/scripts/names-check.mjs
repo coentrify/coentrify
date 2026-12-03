@@ -12,7 +12,9 @@
 // alias is read in any case and whole, without its leading the, and a Not phrase in any case. The longest name
 // is read first. The check reads the
 // staged text of every knowledge page, and refuses, naming the page, the line and the link to add:
-// - a section whose first mention of an entry is no link to the entry, the page's opening a section of its own
+// - a section whose first mention of an entry is no link to the entry, the page's opening a section of its own,
+//   or a page whose first mention is no link, for an entry whose "- Linked: once per page" line marks a key
+//   person named on most pages
 // - a link whose whole text is a name and whose target reads no name of its entry: the heading its anchor
 //   names, or else its page's title. A link whose target reads a name counts as the first mention
 // - a name two entries hold
@@ -34,6 +36,8 @@ const MARKDOWN = '.md';
 const TITLE = /^# (.+?)\s*$/m;
 const ALSO_CALLED = /^[-*]\s+Also called:\s*(.+?)\s*$/m;
 const NOT = /^[-*]\s+Not:\s*(.+?)\s*$/m;
+const LINKED = /^[-*]\s+Linked:\s*(.+?)\s*$/m;
+const ONCE_PER_PAGE = /^once per page\.?$/i;
 const NAMES = /, | and /;
 const SECTION = /^##\s+(.+?)\s*#*\s*$/;
 const ANY_HEADING = /^(#{1,6})\s+(.+?)\s*#*\s*$/;
@@ -116,7 +120,11 @@ for (const path of paths.filter((candidate) => candidate.startsWith(`${content}/
   if (title) {
     const address = `/${posix.join(CONTENT_FOLDER, kind, file.slice(0, -MARKDOWN.length))}`;
     const aliases = split(text.match(ALSO_CALLED)?.[1]).map((alias) => alias.replace(LEADING_THE, ''));
-    entries.set(path, { path, kind, address, title, aliases, not: split(text.match(NOT)?.[1]) });
+    const linked = text.match(LINKED)?.[1];
+    if (linked !== undefined && !ONCE_PER_PAGE.test(linked)) {
+      problems.push(`${path}: its Linked line reads "${linked}", and the line takes once per page alone, for a key person named on most pages (Content Template, An Entry)`);
+    }
+    entries.set(path, { path, kind, address, title, aliases, not: split(text.match(NOT)?.[1]), oncePerPage: ONCE_PER_PAGE.test(linked ?? '') });
   }
 }
 
@@ -226,6 +234,9 @@ for (const page of pages) {
   const edits = [];
   let section = "the page's opening";
   let seen = new Set();
+  // An entry linked once per page counts as seen for the whole page.
+  const pageSeen = new Set();
+  const seenFor = (entry) => (entry.oncePerPage ? pageSeen : seen);
   let inCode = false;
   let inFront = lines[0] === FRONT_MATTER;
   lines.forEach((line, index) => {
@@ -271,18 +282,18 @@ for (const page of pages) {
         }
         const reached = event.target ?? event.reads;
         if (reached && reached !== own) {
-          seen.add(reached);
+          seenFor(reached).add(reached);
         }
         continue;
       }
-      if (event.mention === own || seen.has(event.mention)) {
+      if (event.mention === own || seenFor(event.mention).has(event.mention)) {
         continue;
       }
-      seen.add(event.mention);
+      seenFor(event.mention).add(event.mention);
       if (fix) {
         edits.push({ index, ...event });
       } else {
-        problems.push(`${where}: names ${event.text} unlinked at its first mention in ${section}. Link it to its entry, [${event.text}](${event.mention.address}), or run names-check.mjs --fix and stage the pages it changes (Content Template, Names Are Linked)`);
+        problems.push(`${where}: names ${event.text} unlinked at its first mention ${event.mention.oncePerPage ? 'on the page' : `in ${section}`}. Link it to its entry, [${event.text}](${event.mention.address}), or run names-check.mjs --fix and stage the pages it changes (Content Template, Names Are Linked)`);
       }
     }
   });
