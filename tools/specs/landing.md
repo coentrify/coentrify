@@ -5,6 +5,7 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 ## Merge
 
 - The script merges one branch into the main branch with `--no-ff` and the message it is given.
+- A merge commit that a hook refuses is aborted with `git merge --abort`, so main is as it was, and the script refuses, naming the hook and its output.
 - The script refuses a branch that does not hold the latest main, so the tree that lands is the one its builder checked.
 - The script refuses a branch when a ticket built on it, named by its commits' scopes, has no `## Done` with a `### Proof`, and names The Done Part and the fix: the builder writes the Done part, its proof under Proof and its picks under its Veto. The script finds each ticket's page by the id in its front matter, open or archived. A story and an epic carry no Done part, and are skipped ([The Done Part](../../standards/tickets-workflow/the-done-part.md)).
 - The script refuses a branch with no worktree of its own when a line it adds to a page embeds a video, a retake under a name main holds included, and names the fix: its builder rebases it in its own worktree. A video stands in the worktree that recorded it alone, so the landing could copy none.
@@ -17,6 +18,7 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - A generation step writes git-ignored data from tracked inputs, such as a terrain generator that writes heights from a world file, or the engine's import of its assets. The settings name each step: its command, its folder and the tracked inputs it reads.
 - After the merge, each step whose inputs the merge changed runs in the main checkout, and the landing prints a line naming it, so the main checkout never keeps data older than its code. A merge that changes no input runs no step.
 - A step that exits with an error makes the landing exit with an error and print the step's output. The merge stays on main, and the step's fix is the next work.
+- A step the commit's hooks need runs before the merge commit: the merge runs with `--no-commit`, the step runs in the main checkout, and the commit follows. Installing the packages when `package-lock.json` changes is such a step in every project, so the hooks run on the packages the branch names, a newer coentrify included.
 - A copy clones where the disk allows, through the system's own copy, `cp -c` say: a runtime's file copy can write every byte on a disk that clones.
 - The script's last line names the steps that follow, in order: the builder's session ended, its worktree removed where `git worktree list` still names it, and the branch deleted after `git cherry`. The line names the worktree's path and the conditions of its removal, since an agent reads the line as an order: clean, its commit on main, never `--force`, and reported to the director otherwise. For a branch with no worktree of its own, the line names no removal.
 
@@ -57,6 +59,7 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - A merge of a branch with no worktree, whose added line embeds `/media/door-opens.mp4`, refuses and names the builder's rebase as the fix, whether main lacks the video or holds an older take of it.
 - A merge of a branch with no worktree, whose added lines embed no video, lands, and its last line names no worktree.
 - A merge on a dirty tree, off main, while the lock is held, or with a message without an id refuses and changes nothing.
+- A merge of a branch whose package scripts exist only in a newer package installs the packages before its commit, and lands. A merge whose commit a hook refuses leaves main clean, with the hook's output in the refusal.
 - A merge that changes a listed input runs its step in the main checkout, and a line names it. A merge that changes no listed input runs no step. A step that exits with an error makes the landing exit with an error and print the step's output.
 - A merge of a branch with a worktree ends with a line naming the session, the worktree's path with the conditions of its removal, and the branch.
 - Main checks with no check named refuses. With a passing and a failing check, the script prints both codes and exits with the failure.
