@@ -1,6 +1,6 @@
 # Own Ports, Own Processes
 
-Every server the agent starts (dev server, preview, e2e web server) runs on a port of its own, and the agent only ever stops what it started.
+Every server the agent starts (dev server, preview, e2e web server) runs on a port of its own, and the agent only ever stops what it started, and waits on it by its own signal.
 
 ## Why
 
@@ -24,6 +24,12 @@ More worktrees could be using the same machine.
 ### Why
 
 A pattern kill that looks local can hit a process of the director's that runs the same script, such as a server a desktop app forks behind an open window. The kill happens during cleanup, after attention has moved on, and the damage shows up where the terminal is not looking.
+
+## Wait On Your Own
+
+- A background run is waited for by the notice the agent's app gives when its command exits, or by a loop on the run's output file, such as `until [ -s run.log ]; do sleep 5; done`.
+- A loop never polls a process by pattern, with `pgrep -f` or `ps | grep`. The agent's app runs the loop in a shell whose command line holds the pattern, so the pattern matches the loop's own shell, and the loop never ends.
+- The Wait Gate, a base script in the tools, refuses such a loop before it runs.
 
 ## Stop What You Started
 
