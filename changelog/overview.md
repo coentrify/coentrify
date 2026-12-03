@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.5.4](0.5.4.md) - a round of filings
 - [0.5.3](0.5.3.md) - Design By Decomposition and a round of filings: a part tree with a why for each part, Dequantization, Hitstop And Impact Frame, a main character linked once per page, the Core Rules under a hook's cap, and a Chat Options Check
 - [0.5.2](0.5.2.md) - a round of filings from using 0.5.1: aliases for every name an entry goes by, a code span split over lines read as code, a Wait Gate, a verdict line on the main checks, a landing that asks for its tickets' Done parts, and a review point that becomes a rule
 - [0.5.1](0.5.1.md) - a round of filings from installing 0.5.0: the base scripts fixed on real projects, a Names Check that links every entry's name, a phase, a path or a command refused on a knowledge page, a dead link refused before the push, and content processed once its skeleton stands

@@ -12,15 +12,22 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 - The blueprint - what a type adds to the style, in its type's design, with its config beside it, the choices each of its models makes ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
 - The traits - what the player can do with an asset, picked from a catalog, like the use cases of a feature ([Asset Traits](asset-traits.md)).
 - The spec - a model's answers to every config up its chain, given before its sheet is drawn ([Asset List Template](asset-list-template.md)): its states, animations and sounds, which cover what its traits need, and for an asset with a shape its measurements, kept as data.
-- The sheet - for an asset with a shape, its views drawn from its spec's measurements, in a few options where the choice is open, for the director to pick.
+- The sheet - for an asset with a shape, its views drawn from its spec's measurements, front, side and back, in a few options where the choice is open, for the director to pick.
 - The files - the asset itself, made from every layer above. A 3D model is built from its sheet's measurements, and its build fails when the two drift apart.
+
+## One Dimension At A Time
+
+- An asset grows one dimension at a time: its spec's numbers, its sheet's flat views, then its model, each picked and checked before the next.
+- The sheet draws the asset's front, side and back as technical drawings, measured from its spec, so a proportion or a part that does not fit shows on paper before the model is built.
+- Each step is a stair. A flaw found on a step goes back to the step that made it, where it costs least to fix.
+- A 2D asset climbs the same stairs to its flat views, and its drawing is made from them.
 
 ## The Style
 
 - Realism - from cartoony to realistic.
 - Detail - from low poly or few pixels to high detail.
 - Palette - the colors, from bright to muted.
-- Materials - the material language the assets share.
+- Materials - the material language the assets share, and the library of the materials and textures the game has made.
 - Light - how the world is lit.
 - References - what the style draws on, and the style sample.
 
@@ -32,6 +39,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 - A part laid on a face, such as a chevron on a sign, stands a small offset off that face or is cut into it, never in the same plane.
 - The ticket's Done part shows a close-up of each join that changed.
 - An asset is placed in the world once it passes in the test world, and a capture from there stands as the proof in its ticket's Done part ([Captures And Reels](captures-and-reels.md)).
+- The Done part shows the made asset beside its references, so the check against its source is seen.
 - The test world stands from the style sample on, and serves every asset type.
 
 ## How To Apply
@@ -40,8 +48,8 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 - Each point the director makes in a review round shows where a result missed the director's intent. A point that would come back on other assets becomes a rule on the highest layer it holds for, such as the style, a type's blueprint or a process, weighed the way a rule is ([Always Make No Mistakes](../behavior/always-make-no-mistakes.md#the-cost-of-a-rule)).
 - A point that holds for one asset alone stays on its ticket. A choice or a conflict a point raises goes to the director, and a mistake no rule is worth stays an incident.
 - Before it reports, a builder checks an asset against the rules of every layer above it.
-- An asset grows one dimension at a time: its spec's numbers, its sheet's flat views, then the 3D model, each picked before the next.
-- An asset is designed as a tree of parts from its references, each part decided against its parent and its children ([Design By Decomposition](../behavior/design-by-decomposition.md)). The asset's ticket holds its part tree in its Solution before the build, each part with its why and its qualities, and each leaf with its material and texture, and a hygiene check fails a ticket that builds or reworks an asset without its part tree.
+- An asset is designed as a tree of parts from its approach and its references, each part decided against its parent and its children ([Design By Decomposition](../behavior/design-by-decomposition.md)). The asset's ticket holds its approach, its references and its part tree in its Solution before the build, each part with its why and its qualities, and each leaf with its material and texture, and a hygiene check fails a ticket that builds or reworks an asset without its part tree.
+- A part takes a material or a texture the style's library holds first, and a new one joins the library.
 - The instruction that makes an asset, a prompt or a brief, is written from its layers: the style, the blueprint, the traits, and the qualities and characteristics it aims for, focused on that one asset.
 - A layer can be picked from flavors, where flavors for it exist ([Game Flavors](game-flavors.md)).
 - A blueprint can draw on a reference set, such as the buildings of one real town ([References Stay References](game-design-laws-own-style.md#references-stay-references)).

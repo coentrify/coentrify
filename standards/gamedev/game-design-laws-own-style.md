@@ -22,7 +22,7 @@ Rests on: [Reference Dependence](../psychology/reference-dependence.md).
 
 ## Generate, Never Reuse
 
-Making an asset is a commodity now. Generate your own, and never reuse a pack. Assets generated from one origin are exclusive to the game and more harmonic: they share a coherent vibe, which deepens immersion. Music is the exception: a track may come from a library, licensed for the game, unless the music is where the game is unique ([Unique Where It Counts](#unique-where-it-counts)).
+Making an asset is a commodity now. Generate your own, and never reuse a pack. Assets generated from one origin are exclusive to the game and more harmonic: they share a coherent vibe, which deepens immersion. Music is the exception: a track may come from a library, licensed for the game, unless the music is where the game is unique ([Unique Where It Counts](#unique-where-it-counts)). A material, a texture or a part the game made is reused across its assets, which keeps them in one style ([Design By Decomposition](../behavior/design-by-decomposition.md#part-2-make)).
 
 Rests on: [Presence](../psychology/presence.md), [Processing Fluency](../psychology/processing-fluency.md).
 
