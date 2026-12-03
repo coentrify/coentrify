@@ -1,5 +1,8 @@
 // The cases of the Reload Core Rules spec, run against the base script.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterEach, test } from 'node:test';
 import { Project } from './project.mjs';
 
@@ -36,4 +39,39 @@ test('without an index, the hook prints nothing and exits 0', () => {
   const result = project.run('reload-core-rules.mjs');
   assert.equal(result.status, 0);
   assert.equal(result.output, '');
+});
+
+test('a short index prints every Core Rule with no list of paths', () => {
+  project = new Project().stage({ 'standards/overview.md': INDEX, ...RULES });
+  assert.doesNotMatch(project.run('reload-core-rules.mjs').output, /not printed here/);
+});
+
+test("coentrify's own Core Rules stay under the cap, each printed whole or named by its path", () => {
+  const root = fileURLToPath(new URL('../../', import.meta.url));
+  const index = readFileSync(join(root, 'standards/overview.md'), 'utf8');
+  const core = index.slice(index.indexOf('## Core Rules'), index.indexOf('## Modules'));
+  const paths = [...core.matchAll(/\]\(([^)]+\.md)\)/g)].map((link) => `standards/${link[1]}`);
+  const files = Object.fromEntries(paths.map((path) => [path, readFileSync(join(root, path), 'utf8')]));
+  project = new Project().stage({ 'standards/overview.md': index, ...files });
+  const result = project.run('reload-core-rules.mjs');
+  assert.equal(result.status, 0);
+  assert.ok(result.output.length <= 10_000, `${result.output.length} characters`);
+  for (const path of paths) {
+    const printed = result.output.includes(files[path].trimEnd());
+    const named = result.output.includes(`- ${path}\n`);
+    assert.ok(printed !== named, `${path} is ${printed ? 'printed and named' : 'neither printed nor named'}`);
+  }
+});
+
+test('a Core Rule past the cap is named by its path, never printed cut', () => {
+  const big = `# Big\n\n${'A long rule. '.repeat(1_000)}\n`;
+  project = new Project().stage({
+    'standards/overview.md': '# Overview\n\n## Core Rules\n\n- [Big](behavior/big.md)\n- [One](behavior/one.md)\n',
+    'standards/behavior/big.md': big,
+    'standards/behavior/one.md': '# One\n\nThe first rule.\n',
+  });
+  const result = project.run('reload-core-rules.mjs');
+  assert.ok(result.output.length <= 10_000);
+  assert.doesNotMatch(result.output, /# Big/);
+  assert.match(result.output, /- standards\/behavior\/big\.md\n- standards\/behavior\/one\.md\n/);
 });

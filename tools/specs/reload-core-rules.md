@@ -15,12 +15,16 @@ The base script of a hook that puts the Core Rules back in context after a compa
 ## What It Does
 
 - The hook reads the index, `standards/overview.md` unless the project keeps it elsewhere.
-- The hook prints every standard that the Core Rules section of the index links to, in full and in order.
+- The hook prints the standards that the Core Rules section of the index links to, in full and in order, while they fit under the 10,000 characters of a hook's output that Claude Code adds to the context. A longer output reaches the agent as a preview of its start, and nothing asks the agent to open the rest.
+- The hook then names every Core Rule it did not print by its path, with the order to read each in full now, in order, before going on, so a rule is never printed cut and never lost silently.
+- The whole output, its list of paths included, stays under the cap, so one hook carries any number of Core Rules.
 - The hook skips a link to a file that is not on disk.
 - The hook prints nothing, and still succeeds, when the project has no index.
 
 ## The Check
 
-- With an index that links three Core Rules, the hook prints all three in order.
+- With an index that links three Core Rules, the hook prints all three in order, and no list of paths.
+- With coentrify's own Core Rules, the output stays under 10,000 characters, and each rule is either printed whole or named by its path.
+- With a first Core Rule past the cap, the hook prints neither rule and names both by their paths, in order.
 - With one of three linked Core Rules missing on disk, the hook prints the other two.
 - Without an index, the hook prints nothing and exits 0.

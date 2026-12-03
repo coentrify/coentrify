@@ -4,13 +4,17 @@
 //
 // usage: reload-core-rules.mjs
 //
-// It reads the index, overview.md in the standards folder coentrify.json names, and prints every standard the
-// Core Rules section of the index links to, in full and in order. It skips a link to a file that is not on
-// disk, and prints nothing, and still succeeds, when the project has no index.
+// It reads the index, overview.md in the standards folder coentrify.json names, and prints the standards the
+// Core Rules section of the index links to, in full and in order, while they fit under the 10,000 characters of
+// a hook's output that Claude Code adds to the context. It then names the rest by path, with the order to read
+// each in full before going on, so a rule is never printed cut and never lost silently. The whole output stays
+// under the cap. It skips a link to a file that is not on disk, and prints nothing, and still succeeds, when the
+// project has no index.
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const INDEX_PAGE = 'overview.md';
+const CAP = 10_000;
 const CORE_RULES = /^## Core Rules\s*$/;
 const SECTION = /^## /;
 const LINK = /^\s*-\s*\[[^\]]+\]\(([^)\s#]+\.md)(?:#[^)]*)?\)/;
@@ -32,7 +36,16 @@ for (const line of readFileSync(index, 'utf8').split('\n')) {
     pages.push(join(dirname(index), link[1]));
   }
 }
-for (const page of pages.filter((path) => existsSync(path))) {
-  console.log(readFileSync(page, 'utf8').trimEnd());
-  console.log();
+const rules = pages.filter((path) => existsSync(path)).map((path) => ({ path, text: `${readFileSync(path, 'utf8').trimEnd()}\n\n` }));
+// The paths of the rules not printed, with the order to read each in full.
+const footer = (rest) =>
+  rest.length === 0
+    ? ''
+    : `Core Rules not printed here, past the ${CAP.toLocaleString('en-US')} characters a hook's output may hold, each to read in full now, in order, before going on:\n${rest.map(({ path }) => `- ${path}`).join('\n')}\n`;
+let printed = 0;
+let length = 0;
+while (printed < rules.length && length + rules[printed].text.length + footer(rules.slice(printed + 1)).length <= CAP) {
+  length += rules[printed].text.length;
+  printed += 1;
 }
+process.stdout.write(`${rules.slice(0, printed).map(({ text }) => text).join('')}${footer(rules.slice(printed))}`);
