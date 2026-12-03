@@ -6,9 +6,11 @@
 //
 // Run from the root of the project, as a step of the pre-commit hook. The docs folder comes from
 // coentrify.json, and the entries stand in content/<kind>/ under it, a file each beside the kind's overview.md.
-// An entry's names are its H1 and its "- Also called:" line, and its "- Not:" line lists the phrases that hold
-// a name and mean something else, each line split on commas and "and". A name is read in its own case and
-// whole, the longest first, and a name that opens with The is read with the as well. The check reads the
+// An entry's names are its H1 and its aliases on its "- Also called:" line, and its "- Not:" line lists the
+// phrases that hold a name and mean something else, each line split on commas and "and", a note in brackets
+// set aside. A title is read in its own case and whole, a title that opens with The read with the as well. An
+// alias is read in any case and whole, without its leading the, and a Not phrase in any case. The longest name
+// is read first. The check reads the
 // staged text of every knowledge page, and refuses, naming the page, the line and the link to add:
 // - a section whose first mention of an entry is no link to the entry, the page's opening a section of its own
 // - a link whose whole text is a name and whose target reads no name of its entry: the heading its anchor
@@ -42,6 +44,8 @@ const BARE = /<[^>\n]*>|[a-z][a-z0-9+.-]*:\/\/\S+/gi;
 const LINK = /(!?)\[([^\]]*)\]\(([^)\s]*)[^)]*\)/g;
 const OUTSIDE = /^[a-z][a-z0-9+.-]*:/i;
 const ARTICLE = /^The /;
+const LEADING_THE = /^the\s+/i;
+const NOTE = /\s*\([^)]*\)/g;
 const SEPARATOR = '\0';
 
 const args = process.argv.slice(2);
@@ -67,11 +71,17 @@ function source() {
   return { paths, read: (path) => (changed.has(path) || !existsSync(path) ? stagedText(path) : readFileSync(path, 'utf8')) };
 }
 
-const split = (value) => (value ? value.replace(/\.$/, '').split(NAMES).map((name) => name.trim()).filter(Boolean) : []);
+const split = (value) => (value ? value.replace(NOTE, '').replace(/\.$/, '').split(NAMES).map((name) => name.trim()).filter(Boolean) : []);
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-// A name as a pattern, read whole, The read as the too.
-const namePattern = (name) => escape(name).replace(ARTICLE, '[Tt]he ');
-const key = (text) => text.replace(/^the /, 'The ');
+// Every letter read in either case.
+const anyCase = (text) => text.replace(/[A-Za-z]/g, (letter) => `[${letter.toUpperCase()}${letter.toLowerCase()}]`);
+// A title as a pattern, read in its own case and whole, The read as the too.
+const titlePattern = (title) => escape(title).replace(ARTICLE, '[Tt]he ');
+// An alias as a pattern, read in any case and whole, with or without a the before it.
+const aliasPattern = (alias) => `(?:[Tt]he )?${anyCase(escape(alias))}`;
+const key = (text) => text.trim().replace(/^the /, 'The ');
+// A name as two entries could share it: in lower case, without its leading the.
+const plain = (text) => text.trim().replace(LEADING_THE, '').toLowerCase();
 
 // The page a link's address names, from the wiki's root or beside the page, with or without .md, its anchor
 // set aside.
@@ -105,25 +115,39 @@ for (const path of paths.filter((candidate) => candidate.startsWith(`${content}/
   const title = text.match(TITLE)?.[1];
   if (title) {
     const address = `/${posix.join(CONTENT_FOLDER, kind, file.slice(0, -MARKDOWN.length))}`;
-    entries.set(path, { path, kind, address, names: [title, ...split(text.match(ALSO_CALLED)?.[1])], not: split(text.match(NOT)?.[1]) });
+    const aliases = split(text.match(ALSO_CALLED)?.[1]).map((alias) => alias.replace(LEADING_THE, ''));
+    entries.set(path, { path, kind, address, title, aliases, not: split(text.match(NOT)?.[1]) });
   }
 }
 
-// Every name, by the entry that holds it. A name two entries hold refuses, and is read as no name.
+// Every name, by the entry that holds it, in lower case and without its leading the. A name two entries hold
+// refuses, and is read as no name.
 const holders = new Map();
 for (const entry of entries.values()) {
-  for (const name of new Set(entry.names.map(key))) {
-    holders.set(name, [...(holders.get(name) ?? []), entry]);
+  for (const name of [entry.title, ...entry.aliases]) {
+    const found = holders.get(plain(name)) ?? { name, holding: new Set() };
+    holders.set(plain(name), { ...found, holding: found.holding.add(entry) });
   }
 }
-const named = new Map();
-for (const [name, holding] of holders) {
-  if (holding.length > 1) {
-    problems.push(`${holding.map((entry) => entry.path).join(' and ')} ${holding.length === 2 ? 'both' : 'all'} hold the name ${name}. Keep the name on one entry alone, and give the others a name of their own (Content Template, Names Are Linked)`);
-  } else {
-    named.set(name, holding[0]);
+const shared = new Set();
+for (const [name, { name: written, holding }] of holders) {
+  if (holding.size > 1) {
+    shared.add(name);
+    problems.push(`${[...holding].map((entry) => entry.path).join(' and ')} ${holding.size === 2 ? 'both' : 'all'} hold the name ${written}, read in any case. Keep the name on one entry alone, and give the others a name of their own (Content Template, Names Are Linked)`);
   }
 }
+const titles = new Map();
+const aliases = new Map();
+for (const entry of entries.values()) {
+  if (!shared.has(plain(entry.title))) {
+    titles.set(key(entry.title), entry);
+  }
+  for (const alias of entry.aliases.filter((name) => !shared.has(plain(name)))) {
+    aliases.set(plain(alias), entry);
+  }
+}
+// The entry a name names: a title in its own case, or else an alias in any case.
+const lookup = (text) => titles.get(key(text)) ?? aliases.get(plain(text));
 
 // Every entry its kind's overview links.
 for (const [kind, holding] of Object.entries(Object.groupBy(entries.values(), (entry) => entry.kind))) {
@@ -174,14 +198,21 @@ function readByTarget(address, page) {
   }
   const { anchors, title } = headingsOf(linked);
   const text = anchor === undefined ? title : anchors.get(anchor);
-  return text ? named.get(key(text.trim())) : undefined;
+  return text ? lookup(text) : undefined;
 }
 
 const byLength = (first, second) => second.length - first.length;
-const nameRegex = named.size > 0 ? new RegExp(`(?<![\\w-])(?:${[...named.keys()].sort(byLength).map(namePattern).join('|')})(?![\\w-])`, 'g') : undefined;
-const wholeName = named.size > 0 ? new RegExp(`^(?:${[...named.keys()].sort(byLength).map(namePattern).join('|')})$`) : undefined;
+const patterns = [
+  ...[...titles.keys()].map((title) => [title, titlePattern(title)]),
+  ...[...aliases.keys()].map((alias) => [alias, aliasPattern(alias)]),
+]
+  .sort(([first], [second]) => byLength(first, second))
+  .map(([, pattern]) => pattern)
+  .join('|');
+const nameRegex = patterns ? new RegExp(`(?<![\\w-])(?:${patterns})(?![\\w-])`, 'g') : undefined;
+const wholeName = patterns ? new RegExp(`^(?:${patterns})$`) : undefined;
 const notPhrases = [...new Set([...entries.values()].flatMap((entry) => entry.not))].sort(byLength);
-const notRegex = notPhrases.length > 0 ? new RegExp(`(?<![\\w-])(?:${notPhrases.map(namePattern).join('|')})(?![\\w-])`, 'g') : undefined;
+const notRegex = notPhrases.length > 0 ? new RegExp(`(?<![\\w-])(?:${notPhrases.map((phrase) => anyCase(escape(phrase))).join('|')})(?![\\w-])`, 'g') : undefined;
 const blank = (text) => ' '.repeat(text.length);
 
 let fixedMentions = 0;
@@ -220,7 +251,7 @@ for (const page of pages) {
     masked = masked.replace(LINK, (whole, image, text, address, offset) => {
       if (!image) {
         const target = entries.get(linkedPage(address, page));
-        const holder = wholeName?.test(text.trim()) ? named.get(key(text.trim())) : undefined;
+        const holder = wholeName?.test(text.trim()) ? lookup(text) : undefined;
         events.push({ offset, target, reads: readByTarget(address, page), holder, text: text.trim(), address });
       }
       return blank(whole);
@@ -230,7 +261,7 @@ for (const page of pages) {
       masked = masked.replace(notRegex, blank);
     }
     for (const match of masked.matchAll(nameRegex)) {
-      events.push({ offset: match.index, mention: named.get(key(match[0])), text: match[0] });
+      events.push({ offset: match.index, mention: lookup(match[0]), text: match[0] });
     }
     events.sort((first, second) => first.offset - second.offset);
     for (const event of events) {

@@ -140,3 +140,33 @@ test('a name linked to a page or a heading that reads another name refuses', () 
   assert.match(result.output, /links the name Old Bram to \/features\/guide/);
   assert.match(result.output, /links the name Old Bram to #crossing/);
 });
+
+const SPY = {
+  ...WORLD,
+  'docs/content/characters/old-bram.md': '# Old Bram\n\n- Role: ferryman\n- Also called: Bram, the Ferryman and Bram the Man (his name as the spy, from the second act)\n- Not: Bram Street\n',
+};
+
+test('an alias is read in any case and without its the, and its note in brackets is no part of it', () => {
+  const result = check({ 'docs/features/ferry.md': '# Ferry\n\nAt dusk the FERRYMAN sings.\n\n## Spy\n\nBram the Man waits, as the spy, from the second act.\n\n## Boats\n\nA ferryman rows.\n' }, SPY);
+  assert.equal(result.status, 1);
+  assert.match(result.output, /ferry\.md:3: names the FERRYMAN unlinked.*\[the FERRYMAN\]\(\/content\/characters\/old-bram\)/);
+  assert.match(result.output, /ferry\.md:7: names Bram the Man unlinked/);
+  assert.match(result.output, /ferry\.md:11: names ferryman unlinked/);
+  assert.doesNotMatch(result.output, /his name|second act/);
+});
+
+test('a title is read in its own case, and a Not phrase in any case', () => {
+  const result = check({ 'docs/features/ferry.md': '# Ferry\n\nA wren sings on bram street.\n' }, SPY);
+  assert.equal(result.status, 0, result.output);
+});
+
+test('a name two entries hold in different cases refuses, naming both', () => {
+  const world = {
+    ...SPY,
+    'docs/content/places/overview.md': '# Places\n\n## Entries\n\n- [The Ferryman](/content/places/the-ferryman) - an inn\n',
+    'docs/content/places/the-ferryman.md': '# The Ferryman\n',
+  };
+  const result = check({}, world);
+  assert.equal(result.status, 1);
+  assert.match(result.output, /old-bram\.md and docs\/content\/places\/the-ferryman\.md both hold the name/);
+});

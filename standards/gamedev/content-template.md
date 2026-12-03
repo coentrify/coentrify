@@ -21,17 +21,26 @@ The lore stays the full story, readable in one go, and fifty side characters sti
 
 ## An Entry
 
-- An entry is a file of its own, named after it, such as `characters/the-ferryman.md`.
+- An entry is a file of its own, named after it, such as `characters/old-bram.md`.
 - An entry opens with its fields, a line each, then what it is in a few lines.
 - `- Hangs on:` names where its entry hangs on the skeleton: which part of the main questline, which place, which key person.
-- `- Also called:` lists the entry's aliases, the other names it goes by, such as Bram and the Ferryman for Old Bram.
+- `- Also called:` lists the entry's aliases ([Aliases](#aliases)).
 - `- Not:` lists the phrases that hold one of the entry's names and mean something else, such as Bram Street.
+
+## Aliases
+
+- An entry goes by every name the world gives it: a nickname, a title, a disguise, or a name it takes later in the story.
+- Every alias stands on the entry's `- Also called:` line, so each name resolves to the one entry. Old Bram, who turns out to be the spy Bram the Man, holds `- Also called: Bram, the Ferryman and Bram the Man (his name as the spy)`.
+- An alias may carry a note in brackets, such as when or by whom it is used. The note is no part of the name.
+- An alias is read in any case and without its leading the, so the Ferryman, the ferryman and Ferryman all name Old Bram. A title is read in its own case.
+- A phrase that holds an alias and means something else stands on the Not line, read in any case as well.
+- A name stands on one entry alone.
 
 ## Names Are Linked
 
 - A name an entry holds links to the entry at its first mention in each section of every knowledge page, so a reader reaches the entry from any page that names it.
 - A section opens at each `##` heading, and the page's opening is a section of its own.
-- An entry's names are its title and its aliases on its Also called line, read in their own case and whole.
+- An entry's names are its title and its aliases, each read whole ([Aliases](#aliases)).
 - A link whose target reads one of the entry's names counts as the first mention, such as `[Old Bram](#old-bram)` in a page's contents, or a link to a model's page titled Old Bram, an alias in the link's text included.
 - A heading, code, the text of a link to another page and an entry's names on its own page stay plain.
 - The Names Check, a base script in the tools, refuses a first mention without a link, a name linked to another page, a name two entries hold and an entry its overview leaves out. The check's `--fix` writes the missing links.
