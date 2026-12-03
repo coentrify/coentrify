@@ -1,6 +1,6 @@
 # Landing
 
-A spec for the three scripts and the pre-push hook that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default, and so are the names of the project's hygiene check and wiki build.
+A spec for the three scripts and the pre-push hook that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default, and so are the names of the project's hygiene check and wiki build, and the project's generation steps.
 
 ## Merge
 
@@ -14,6 +14,9 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - The script takes a lock first, and refuses while another merge holds it, so two merges never run at once.
 - After the merge, each ignored video the main tree lacks is copied from the branch's worktree, and the landing names it.
 - A video the main tree holds with other content is replaced only when the landed pages embed it, since the branch then took it again for its own ticket. Any other video stays the main tree's, named.
+- A generation step writes git-ignored data from tracked inputs, such as a terrain generator that writes heights from a world file, or the engine's import of its assets. The settings name each step: its command, its folder and the tracked inputs it reads.
+- After the merge, each step whose inputs the merge changed runs in the main checkout, and the landing prints a line naming it, so the main checkout never keeps data older than its code. A merge that changes no input runs no step.
+- A step that exits with an error makes the landing exit with an error and print the step's output. The merge stays on main, and the step's fix is the next work.
 - A copy clones where the disk allows, through the system's own copy, `cp -c` say: a runtime's file copy can write every byte on a disk that clones.
 - The script's last line names the steps that follow, in order: the builder's session ended, its worktree removed where `git worktree list` still names it, and the branch deleted after `git cherry`. The line names the worktree's path and the conditions of its removal, since an agent reads the line as an order: clean, its commit on main, never `--force`, and reported to the director otherwise. For a branch with no worktree of its own, the line names no removal.
 
@@ -54,6 +57,7 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - A merge of a branch with no worktree, whose added line embeds `/media/door-opens.mp4`, refuses and names the builder's rebase as the fix, whether main lacks the video or holds an older take of it.
 - A merge of a branch with no worktree, whose added lines embed no video, lands, and its last line names no worktree.
 - A merge on a dirty tree, off main, while the lock is held, or with a message without an id refuses and changes nothing.
+- A merge that changes a listed input runs its step in the main checkout, and a line names it. A merge that changes no listed input runs no step. A step that exits with an error makes the landing exit with an error and print the step's output.
 - A merge of a branch with a worktree ends with a line naming the session, the worktree's path with the conditions of its removal, and the branch.
 - Main checks with no check named refuses. With a passing and a failing check, the script prints both codes and exits with the failure.
 - Main checks print a line holding the load average and the core count, then the last line. With one failing check, the last line is `failed: <that check>` and the run exits with its code. With every check passing, it is `passed: all <n> checks` and the run exits 0.
