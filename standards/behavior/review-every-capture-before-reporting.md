@@ -15,6 +15,11 @@ A capture is proof, so it is checked before the director sees it.
 - A proof is reviewed in the file the director is given. Another run's capture, such as a clip stepped a frame at a time, says nothing of the proof.
 - A motion is reviewed in every frame from its start to its end. Frames seconds apart show no motion.
 - A build warning at the close, such as a crossed size budget, counts as a finding of the capture pass: it is fixed or filed before the release, never carried as "clean".
+- Every oddity a capture shows is written down before it is judged.
+- An oddity passes only on a reason checked against its reference, and the review names the check. Every other oddity goes back to its builder, or to the director as a doubt with its still.
+- A review calls no part fine that it did not check.
+- A detail agreed at an earlier stage, such as a sheet, is checked again against its original reference, never passed on the agreement. The stage in between is itself one reading of the reference, and its flaws show more in a later stage's closer views ([Design By Decomposition](design-by-decomposition.md#part-2-make)).
+- A 3D model is reviewed by the sweeps of [3D Model Review](../gamedev/3d-model-review.md).
 - Keep the list of states the captures cover next to the captures.
 
 ## Related
