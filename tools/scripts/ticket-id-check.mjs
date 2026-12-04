@@ -9,12 +9,14 @@
 // folder that coentrify.json names, a markdown file anywhere aside, and every file of the wiki's own folders
 // inside the docs, .vitepress and public. A commit that stages any refuses unless the scope of its subject is
 // an id: the prefix of a ticket's type, a dash and a number, such as FEAT-123 or STORY-1. A commit that adds
-// a page to the archive takes the id of a page it archives as its scope, read from the file's name, and a
-// page renamed inside the archive asks nothing. A commit of docs alone passes with a freeform scope, a subject
+// a page to the archive, or renames one into it from outside, takes the id of a page it archives as its scope,
+// read from the file's name, or the id of the story every page it archives names in its story field, as a
+// story's merge archives its tickets. An edit of a page already in the archive, and a page renamed inside it,
+// ask nothing. A commit of docs alone passes with a freeform scope, a subject
 // git writes for a merge passes, and a project on another workflow passes.
 import { readFileSync } from 'node:fs';
 import { messageLines } from './attribution-check.mjs';
-import { git, project } from './docs-checks.mjs';
+import { git, project, stagedText } from './docs-checks.mjs';
 
 const TICKETS = 'tickets';
 const MARKDOWN = '.md';
@@ -25,6 +27,7 @@ const SHOWN_FILES = 3;
 const WIKI_FOLDERS = ['.vitepress', 'public'];
 const ARCHIVE = 'development/archive';
 const FILE_ID = /^([a-z][a-z0-9]*-\d+)-/;
+const STORY_FIELD = /^story:\s*([A-Z][A-Z0-9]*-\d+)\s*$/m;
 
 const [file] = process.argv.slice(2);
 if (file === undefined) {
@@ -45,14 +48,18 @@ const code = staged
   .map(({ path }) => path)
   .filter((path) => (!path.startsWith(`${docs}/`) && !path.endsWith(MARKDOWN)) || isWikiTooling(path));
 const archive = `${docs}/${ARCHIVE}/`;
-// The ids of the pages a commit brings into the archive, a rename inside it aside.
-const archived = staged
-  .filter(({ status, from, path }) => path.startsWith(archive) && path.endsWith(MARKDOWN) && !(status.startsWith('R') && from.startsWith(archive)) && !status.startsWith('D'))
-  .map(({ path }) => path.split('/').at(-1).match(FILE_ID)?.[1]?.toUpperCase())
-  .filter(Boolean);
+// The pages a commit brings into the archive: added there, or renamed into it from outside. An edit of a page
+// already there, and a rename inside it, bring nothing in.
+const comesIn = ({ status, from, path }) =>
+  path.startsWith(archive) && path.endsWith(MARKDOWN) && (status.startsWith('A') || (status.startsWith('R') && !from.startsWith(archive)));
+const broughtIn = staged.filter(comesIn).map(({ path }) => ({ path, id: path.split('/').at(-1).match(FILE_ID)?.[1]?.toUpperCase() }));
+const archived = broughtIn.map(({ id }) => id).filter(Boolean);
+// The story every page a commit archives names in its story field, or nothing when they differ or one names none.
+const stories = new Set(broughtIn.map(({ path }) => stagedText(path).match(STORY_FIELD)?.[1]));
+const story = stories.size === 1 ? [...stories][0] : undefined;
 const subject = messageLines(readFileSync(file, 'utf8')).find((line) => line.trim() !== '') ?? '';
 const scope = subject.match(SCOPE)?.[1];
-if (archived.length > 0 && !MERGE_SUBJECT.test(subject) && !archived.includes(scope)) {
+if (archived.length > 0 && !MERGE_SUBJECT.test(subject) && !archived.includes(scope) && !(story !== undefined && scope === story)) {
   console.error(`ticket-id: "${subject}" brings ${archived.join(', ')} into the archive without its id as its scope. Write it as docs(${archived[0]}): description (Commits, Ticket Scope)`);
   process.exit(1);
 }

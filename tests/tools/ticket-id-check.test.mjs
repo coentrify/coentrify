@@ -75,3 +75,27 @@ test('a page renamed inside the archive passes with a freeform scope', () => {
   project.git('mv', archived, 'docs/development/archive/features/feat-12-the-great-hall.md');
   assert.equal(project.message('ticket-id-check.mjs', 'docs(tickets): a name fits the hall\n').status, 0);
 });
+
+test("a story's merge that archives several of its tickets passes under the story's id, and another story's id refuses", () => {
+  const open = (id) => `docs/development/debt/${id}-a-fix.md`;
+  const page = (id) => `---\nid: ${id.toUpperCase()}\nstory: STORY-84\n---\n\n# A Fix\n`;
+  project = new Project({ workflow: 'tickets' }).commit({ [open('debt-56')]: page('debt-56'), [open('debt-57')]: page('debt-57') });
+  mkdirSync(join(project.root, 'docs/development/archive/debt'), { recursive: true });
+  project.git('mv', open('debt-56'), 'docs/development/archive/debt/debt-56-a-fix.md');
+  project.git('mv', open('debt-57'), 'docs/development/archive/debt/debt-57-a-fix.md');
+  assert.equal(project.message('ticket-id-check.mjs', 'merge(STORY-84): the fixes land\n').status, 0);
+  const refused = project.message('ticket-id-check.mjs', 'merge(STORY-85): the fixes land\n');
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /DEBT-56, DEBT-57/);
+});
+
+test('an edit of a page already in the archive asks nothing of the scope, and a page added there still does', () => {
+  const archived = 'docs/development/archive/docs/docs-23-the-guide.md';
+  project = new Project({ workflow: 'tickets' }).commit({ [archived]: '# The Guide\n\n[Map](/old/map)\n' });
+  project.stage({ [archived]: '# The Guide\n\n[Map](/new/map)\n' });
+  assert.equal(project.message('ticket-id-check.mjs', 'merge(STORY-87): the map moves\n').status, 0);
+  project.stage({ 'docs/development/archive/docs/docs-24-the-index.md': '# The Index\n' });
+  const refused = project.message('ticket-id-check.mjs', 'merge(STORY-87): the map moves\n');
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /DOCS-24/);
+});

@@ -19,7 +19,9 @@ The base script of a hook that refuses a commit of code or tests without a ticke
 - An id is a prefix the project's tickets use, a dash and a number.
 - A commit of docs alone passes with a freeform scope, as a request log entry does.
 - How the project tells code and tests from docs is its own, such as by folder or by file extension. The base script counts every staged file outside the docs folder as code or tests, a markdown file anywhere aside, and every file of the wiki's own folders inside the docs, `.vitepress` and `public`.
-- A commit that adds a page to the archive takes the id of a page it archives as its scope, read from the file's name, such as FEAT-12 from `feat-12-the-hall.md`. A story's verdict that archives several pages takes the id of any of them. A page renamed inside the archive asks nothing.
+- A commit brings a page into the archive when it adds the page there, or renames it into the archive from outside. Such a commit takes the id of a page it archives as its scope, read from the file's name, such as FEAT-12 from `feat-12-the-hall.md`. A story's verdict that archives several pages takes the id of any of them.
+- A commit whose archived pages all name one story in their `story` field passes under that story's id, so a story's merge that archives several of its tickets lands under the story.
+- An edit of a page already in the archive, such as a repointed link, and a page renamed inside the archive ask nothing of the scope.
 - A subject git writes for a merge passes, and a project on another workflow passes.
 
 ## The Check
@@ -33,3 +35,5 @@ The base script of a hook that refuses a commit of code or tests without a ticke
 - A commit that adds `docs/development/archive/features/feat-12-the-hall.md` with `docs(tickets): the hall lands` refuses, and passes with `docs(FEAT-12): the hall lands`.
 - A commit that archives a story and its tickets passes with the story's id.
 - A page renamed inside the archive passes with a freeform scope.
+- A merge that archives DEBT-56 and DEBT-57, both of STORY-84, passes with `merge(STORY-84): ...`, and refuses with `merge(STORY-85): ...`, naming both.
+- A merge that edits a line of an archived page passes with any scope, and a page it adds to the archive under another id still refuses.
