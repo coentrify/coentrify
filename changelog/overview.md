@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.5.8](0.5.8.md) - a round of filings
+- [0.5.8](0.5.8.md) - how a claim is known: checked, seen, known or argued on every claim in a report, and the spine of a design
 - [0.5.7](0.5.7.md) - a round of filings on landing and on the conductor's pace: the archive read right by the Ticket Id Check, every builder slot kept full, and the director's four words to stop
 - [0.5.6](0.5.6.md) - a round of filings on review: every oddity written down before it is judged, an agreed stage checked against its reference again, and 3D Model Review
 - [0.5.5](0.5.5.md) - a round of filings from using 0.5.4: a clean docs commit, reference pictures as files, a story blocked only for code and started at its blocker's landing, iconic references taken whole, and No Signal Read In A Pipeline
