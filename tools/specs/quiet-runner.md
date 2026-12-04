@@ -14,7 +14,8 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A run reads the engine's output as it comes, and ends the engine at its first load error, headless or not. An engine prints a load error and runs on, and the code that would move its window away can stand in the script that failed to load.
 - A run that prints nothing for its idle time ends as hung, with exit code 1. The idle time is about twice the longest silent stretch of its kind, rounded up to the minute, so a hung run ends soon, however long the run.
 - A run that never stops printing ends at its cap, with exit code 1. The cap is about twice the longest run of its kind, rounded up to the minute.
-- Once a run passes three quarters of its cap, the runner prints a warning that names the cap and the fix: time the run again and raise the cap, never trim the run to fit.
+- Once a run passes three quarters of its cap, the runner prints a warning that names the cap the run uses and where it lives, the runner's default or the kind's own in its script, with the testing doc's timed run beside it.
+- The warning names the fix: time the run again, raise the cap where it lives and update the testing doc's timed run, never trim the run to fit. The environment variable sets the cap for one run alone, so the warning says setting it is no fix.
 - The longest run and the longest silent stretch of a kind are timed once, on a quiet machine, before its idle time and its cap are set.
 - The idle time and the cap each have a default, and an environment variable the testing doc names sets each for a run. A kind of run that comes close to a default, an import or a long capture say, names its own in its script.
 - The testing doc states each idle time and each cap beside the timed run it rests on.
@@ -42,6 +43,7 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A scene that prints once and never quits ends at its idle time with exit code 1, and no window stays on the screen.
 - A scene that keeps printing past its idle time runs on, and ends with its own exit code.
 - A scene that never stops printing ends at its cap with exit code 1, after a warning at three quarters of the cap that names the fix.
+- The warning's words name the cap's home, the runner's default or the kind's script, and the testing doc, and say that the environment variable is no fix.
 - The environment variable of the idle time ends a quiet scene at the time it sets.
 - A capture of ten seconds prints a line for each second, and never ends as idle.
 - The testing doc states the default idle time and cap beside their timed runs, and each kind's own beside its own.

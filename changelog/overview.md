@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.5.11](0.5.11.md) - a round of filings
 - [0.5.10](0.5.10.md) - the feel of aiming, fighting and driving: Aim Feel, Combat Feel, Driving Feel and the Hidden Mercy pattern
 - [0.5.9](0.5.9.md) - Jump Feel: the corrections around a plain jump, in 2D and 3D, with starting numbers
 - [0.5.8](0.5.8.md) - how a claim is known: checked, seen, known or argued on every claim in a report, and the spine of a design
