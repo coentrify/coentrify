@@ -14,8 +14,20 @@ The director has an always open line to all of the work: every thought goes in a
 - Records the director's go in the `go` field when the director gives one.
 - Sets a ticket's `feedback` field the moment the director gives feedback on it, and clears it once the feedback is worked in ([Work Tracking: The Lists](work-tracking-the-lists.md)).
 - Archives a ticket at its verdict ([Work Tracking](work-tracking.md#the-archive)).
-- Briefs a story with its go to a fresh builder once capacity allows ([Agent Roles](agent-roles.md#how-many)) and every story it waits on has landed on main, which puts it on the plan. A heal gets a builder of its own. Every brief follows [Agent Roles: Every Brief Says](agent-roles.md#every-brief-says).
+- Keeps every builder's slot full while a story with its go waits, at each turn of the director's and each landing ([Agent Roles](agent-roles.md#how-many)).
+- On a turn an event or another session opened, where the app starts no session, names the stories still waiting for the director to start, or starts them at the director's next turn.
+- Briefs a story with its go to a fresh builder once capacity allows and every story it waits on has landed on main, which puts it on the plan. A heal gets a builder of its own. Every brief follows [Agent Roles: Every Brief Says](agent-roles.md#every-brief-says).
 - Addresses agents through a roster written at launch (area, id, branch), each id read from it, never recalled.
+- Stops at the director's word alone, as [The Words To Stop](#the-words-to-stop) say.
+
+## The Words To Stop
+
+- The director stops the work with one of four words, each reaching further than the one before. Done or a soft freeze ends most days.
+- Done: nothing is left to do, with no story with its go waiting, no builder at work and nothing to land.
+- Soft freeze: no builder starts, and each builder at work finishes its ticket and lands it.
+- Hard freeze: everything is rounded off at once, each builder's work committed on its branch with where it stands noted in its ticket, and main pushed, so the work goes on later, such as after a restart of the machine.
+- Hard stop: everything halts at once.
+- A word to stop that matches none of the four is asked about by these words.
 
 ## What It Says
 

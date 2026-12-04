@@ -29,7 +29,8 @@ Every message from the director is handled at once, while the work keeps landing
 ## How Many
 
 - The number of agents running at once follows the machine's load and the budget. A cap the director names, on agents or on tokens, holds over the load.
-- At each landing the conductor reads the five-minute load average, and adds one agent while it stays below the core count, a few landings apart.
+- The conductor keeps every builder's slot full while a story with its go waits. At each turn of the director's and each landing, it reads the five-minute load average and starts a builder for each waiting story the free capacity allows.
+- The free capacity is the core count less the load, divided by the load one builder adds, read from the builders already running. Until a builder runs, the conductor starts one at a time, since the load average lags a burst of starts.
 - One builder per story. Stories run side by side only where the files they touch are disjoint.
 - A large job, a hundred tickets say, goes to one docs agent with the whole queue, in the background.
 - Read-only lookups the conductor can do itself are done there, without an agent.
