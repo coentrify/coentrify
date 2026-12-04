@@ -14,7 +14,7 @@ The refine list and the open questions, where a ticket waits until it is ready. 
 - A story leaves once every ticket of it is ready.
 - A ticket with the workshop mark stands apart from its story, under a `## Workshops` section after To Refine, in the same order as To Refine.
 - The story of a workshop's ticket still counts it among the tickets to refine.
-- A blocked story's tickets are read again once its blocker is accepted, since what the blocker settled can change them.
+- A blocked story's tickets are read again once its blocker lands, since what the blocker built can change them.
 - Every draft for coentrify that waits for the director stands on the refine list too, linked ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
 - The list ends with a `## Last In Phase` section: every ticket marked `last` until each unmarked ticket of its phase is archived.
 

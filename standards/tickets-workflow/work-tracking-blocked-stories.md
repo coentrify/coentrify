@@ -10,7 +10,11 @@ A story waits on another story only for code it builds on, and names that code. 
 - A story that reads data another story writes defines the field when it builds first, a scenario seeding the field until the other story writes it.
 - A blocked story's page names under Depends On each story it waits on, with the code it waits for after the link: `- [The Map](/tickets/STORY-9), for the roads its towns are built along`.
 - A hygiene check fails a story's link under Depends On with no code named after it, and its failure names this page and the fix: name the code, or drop the wait where a scenario can seed what the story needs.
-- A blocked story is refined and given its go like any other. A blocked story gets no builder until its blocker is accepted, or merged where a debt story gets no verdict.
+- A blocked story is refined and given its go like any other.
+- A blocked story gets its builder once every story it waits on has landed on main, without waiting for a verdict, since the code it builds on stands on main from the landing.
+- A blocker has landed once each of its tickets has a Done part, a rework ticket apart, as the accept list reads it ([Work Tracking: The Lists](work-tracking-the-lists.md)).
+- A rework of a story it waits on never holds a blocked story back.
+- A rework that changes the code a blocked story builds on is named to that story's builder by the conductor once it lands, so the builder rebases onto it.
 
 ## Related
 
