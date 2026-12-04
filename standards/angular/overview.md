@@ -6,6 +6,7 @@ The Angular standards: rules for Angular.
 - [Interface, Not Abstract Class, For Mock Swap](interface-not-abstract-class-for-mock-swap.md) - real and mock services share an interface, swapped via useClass
 - [No `$any` In Templates](no-any-in-templates.md) - no casts or logic in templates
 - [No Inline Templates](no-inline-templates.md) - templates in sibling .html files
+- [No Signal Read In A Pipeline](no-signal-read-in-a-pipeline.md) - a function an observable's pipeline runs reads no signal, since a pipeline run inside an effect makes the read its dependency
 - [One Component Per Folder, Flat](one-component-per-folder-flat.md) - one component per folder, siblings flat
 - [One Projected Node Per Control-Flow Block](one-projected-node-per-control-flow-block.md) - the build fails on NG8011, and a visibility check does not prove projection
 - [Prefer Content Projection Over Props (Angular)](prefer-content-projection-over-props-angular.md) - ng-content slots over data props
