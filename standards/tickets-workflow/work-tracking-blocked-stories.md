@@ -1,0 +1,19 @@
+# Work Tracking: Blocked Stories
+
+A story waits on another story only for code it builds on, and names that code. The stories themselves are in [Work Tracking: Stories](work-tracking-stories.md).
+
+## Blocked On A Story
+
+- A story can be blocked on a story, the level the go is given at, only for code it builds on: a mechanic, a view or a system the other story builds.
+- A block is avoided first: the order is made irrelevant, each story started by itself from a skeleton or a seeded scenario, or the shared piece is extracted into a small story of its own that unblocks both.
+- A state a story needs, such as a choice the player made or a stage reached, is seeded by a scenario and is never a wait.
+- A story that reads data another story writes defines the field when it builds first, a scenario seeding the field until the other story writes it.
+- A blocked story's page names under Depends On each story it waits on, with the code it waits for after the link: `- [The Map](/tickets/STORY-9), for the roads its towns are built along`.
+- A hygiene check fails a story's link under Depends On with no code named after it, and its failure names this page and the fix: name the code, or drop the wait where a scenario can seed what the story needs.
+- A blocked story is refined and given its go like any other. A blocked story gets no builder until its blocker is accepted, or merged where a debt story gets no verdict.
+
+## Related
+
+- [Work Tracking: Stories](work-tracking-stories.md)
+- [Work Tracking: The Lists](work-tracking-the-lists.md)
+- [Work Tracking: Refinement](work-tracking-refinement.md)

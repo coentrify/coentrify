@@ -13,6 +13,7 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [Ticket Template](ticket-template.md) - a ticket is one file of sections that each answer one question. The sections each type carries, the front matter fields, the file layout
 - [Work Item Names](work-item-names.md) - work names show type, topic and direction, in Title Case. A changed behavior is named by its end state, subject first
 - [Work Tracking](work-tracking.md) - docs/development: phases and areas over epics over stories over tickets, an id per ticket kept for life, a type that never changes, every list generated from the tickets, archive at the verdict, no status field
+- [Work Tracking: Blocked Stories](work-tracking-blocked-stories.md) - a story waits on a story only for code it builds on, named on its Depends On line, and a state it needs is seeded
 - [Work Tracking: Phases](work-tracking-phases.md) - a phase is one goal and the phase gate that closes it, an area a category of the product, both one layer above the epic
 - [Work Tracking: Refinement](work-tracking-refinement.md) - the refine list checks the Definition of Ready by code, and the open questions stand in their tickets, shaped for the director
 - [Work Tracking: Stories](work-tracking-stories.md) - the story is the unit the director refines, gives a go and accepts, one builder's context, and every ticket of the current phase stands in one

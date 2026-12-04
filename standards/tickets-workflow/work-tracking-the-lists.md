@@ -15,7 +15,7 @@ The unit of a list is the story. Each story of the current phase stands on exact
 - A list line is one line: the ticket's id and a link, never a description, a status or history. The one exception is the landing stamp on a story's done list.
 - A list page holds its title, its list and its hand-kept sections, never a text on how the list works: the rules stand in the standards, once.
 - A hygiene check fails a current-phase ticket whose story stands on no list, or that stands on none by itself, prose on a list page that explains its list, and a passed phase on the roadmap, read from the `Passed:` line of its page ([Work Tracking: Phases](work-tracking-phases.md)).
-- A hygiene check fails a ticket whose Depends On names a ticket outside its story, and a story whose Depends On names anything but a story.
+- A hygiene check fails a ticket whose Depends On names a ticket outside its story, a story whose Depends On names anything but a story, and a story's link under Depends On with no code it waits for after it ([Work Tracking: Blocked Stories](work-tracking-blocked-stories.md)).
 - The plan's logic lives in one module that the wiki's loader and a command-line script share, so an agent reads the plan without the wiki.
 - An agent finds tickets with `ls` and a grep on the front matter, never by reading a whole folder.
 - Continuous activities ("Resolve bugs", "Add tests") are never items. A testing push is an epic with a name of its own.

@@ -1,4 +1,8 @@
 {
+  "agent-roles.md": {
+    "long": true,
+    "reason": "every role and what every brief says, the conductor's one checklist before a brief"
+  },
   "building-a-ticket.md": {
     "long": true,
     "reason": "the Definition of Done is one list, and its lines hold together"
