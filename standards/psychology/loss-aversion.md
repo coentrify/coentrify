@@ -26,6 +26,7 @@ A player who expects to lose something while away dreads coming back, and may no
 - [The Fall](../gamedev/game-design-patterns.md#the-fall) - the loss is felt, so the rebuild has to be quicker and cheaper
 - [Pity Timer](../gamedev/game-design-patterns.md#pity-timer) - a streak of misses weighs more than the same run of hits
 - [Invincibility Frames](../gamedev/game-design-patterns.md#invincibility-frames) - a chain of hits from one danger feels like an unfair loss
+- [Hidden Mercy](../gamedev/game-design-patterns.md#hidden-mercy) - a death by a hair weighs more than the win, so the hair is tilted
 
 ## Related
 

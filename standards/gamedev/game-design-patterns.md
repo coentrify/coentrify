@@ -74,7 +74,7 @@ Small, invisible windows of forgiveness, so the game does what the player meant 
 
 - Coyote time: for a moment after running off a ledge, a jump still counts.
 - An input buffer: a press a moment too early is remembered, and acted on as soon as it can be.
-- The windows' relatives: a jump that clips a corner is nudged over it, and the player's hitbox is generous while an enemy's stays exact. A jump's full set of corrections, with its numbers, is in [Jump Feel](jump-feel.md).
+- The windows' relatives: a jump that clips a corner is nudged over it, and the player's hitbox is generous while an enemy's stays exact. A jump's full set of corrections, with its numbers, is in [Jump Feel](jump-feel.md), and an aim's in [Aim Feel](aim-feel.md).
 - The windows stay invisible, and identical for every player in a competitive game. The windows are sized by playtest, from a start of about 0.1 to 0.15 s for coyote time and about 0.1 s for the buffer.
 - A window is used once: a jump uses up its coyote time, and a buffered press is acted on once.
 - The player can still fail. Forgiveness that never lets a move miss plays the game for the player, and a game beaten with the controller down is a film ([Full Control](game-design-laws-experience.md#full-control)).
@@ -123,6 +123,20 @@ The player moves first, and the camera follows. Inside a box in the middle of th
 - A camera that smooths its follow keeps its target apart from its lagging position, so it never swings back and forth at the box's edge.
 
 Rests on: [Cognitive Load](../psychology/cognitive-load.md), [Controllability](../psychology/controllability.md).
+
+## Hidden Mercy
+
+Small hidden tricks tilt a tense moment toward the player, so a narrow escape feels earned. The mercy stays unseen, since a trick the player sees feels like cheating.
+
+- The last part of the health bar holds more than it shows, such as 30% of the health behind the last 15% of the bar.
+- A hit that would kill a player on very low health grants a moment of invulnerability instead.
+- An enemy's first shot misses, so the player gets a moment to react, and an enemy close by aims and hits less.
+- An enemy off screen, or behind the player's back, holds or slows its attack.
+- The player's last bullet in a fight does extra damage, so a fight is more often won by a hair.
+- A chase eases after deaths in a row: the pursuers lose a sense at each respawn, and grow fewer if the player keeps dying.
+- In a competitive game, mercy holds the same for every player.
+
+Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Loss Aversion](../psychology/loss-aversion.md).
 
 ## Pity Timer
 

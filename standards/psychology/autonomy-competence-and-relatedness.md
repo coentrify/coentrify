@@ -35,6 +35,7 @@ The three needs are the best supported account of why people play at all, so mos
 - [Helps, Never Takes Over](../gamedev/game-design-laws-companions.md#helps-never-takes-over) - the player solves what they can alone
 - [Tracks, Never Instructs](../gamedev/game-design-laws-guidance.md#tracks-never-instructs) - a task comes with a reason the player cares about
 - [Compulsion Is Considered](../gamedev/game-design-laws-values.md#compulsion-is-considered) - compulsion only from blocked paths, always on purpose
+- [Hidden Mercy](../gamedev/game-design-patterns.md#hidden-mercy) - a narrow escape, tilted unseen, feels like the player's own skill
 
 ## Related
 
