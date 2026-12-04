@@ -74,7 +74,7 @@ Small, invisible windows of forgiveness, so the game does what the player meant 
 
 - Coyote time: for a moment after running off a ledge, a jump still counts.
 - An input buffer: a press a moment too early is remembered, and acted on as soon as it can be.
-- The windows' relatives: a jump that clips a corner is nudged over it, and the player's hitbox is generous while an enemy's stays exact.
+- The windows' relatives: a jump that clips a corner is nudged over it, and the player's hitbox is generous while an enemy's stays exact. A jump's full set of corrections, with its numbers, is in [Jump Feel](jump-feel.md).
 - The windows stay invisible, and identical for every player in a competitive game. The windows are sized by playtest, from a start of about 0.1 to 0.15 s for coyote time and about 0.1 s for the buffer.
 - A window is used once: a jump uses up its coyote time, and a buffered press is acted on once.
 - The player can still fail. Forgiveness that never lets a move miss plays the game for the player, and a game beaten with the controller down is a film ([Full Control](game-design-laws-experience.md#full-control)).

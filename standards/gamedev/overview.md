@@ -64,6 +64,7 @@ The Gamedev standards: game development.
 - [Gamedev Working Cadence](gamedev-working-cadence.md) - the game day loop, feedback on an open version is a cutoff, full pre-push hook before the tag, nothing new after a wind-down
 - [Gate Check Questions](gate-check-questions.md) - a few questions per phase gate, each tied to a law, answered with reasoning. The questions prepare the director's call, and make it at `autonomous`
 - [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration
+- [Jump Feel](jump-feel.md) - for a game with a jump: the corrections around a plain gravity jump, in 2D and 3D: variable height, fast fall, apex hang, forgiveness at corners, ledges and walls, and squash and dust, with starting numbers
 - [Launch Strategy](launch-strategy.md) - how a game goes out: the quiet launch by default, the other choices, what to weigh, and who sees a demo
 - [License Beside The File](license-beside-the-file.md) - an outside file, such as a font or a music track, taken on the director's word only, with its maker's license text kept beside it
 - [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, where the director hears it, never guessed
