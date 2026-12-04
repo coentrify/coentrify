@@ -12,6 +12,12 @@ Done means it works, and only the matching check shows that.
 - Run the check before declaring done. "I read the diff" never substitutes for "I ran the check" when a check exists.
 - If no automated check exists for the change, name what is being skipped and why, so the director can decide whether to verify manually.
 - Never frame the absence of a browser preview as a reason to skip verification.
+- Each claim in a report says how it is known, in one word:
+  - checked: a test or a check ran and passed
+  - seen: a capture or a run was looked at
+  - known: a page or a standard says it
+  - argued: reasoned alone, with nothing run or looked at
+- A claim argued alone is named so, never folded into a line such as "the rest holds up".
 
 ## Related
 
