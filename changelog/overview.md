@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.5.7](0.5.7.md) - a round of filings
 - [0.5.6](0.5.6.md) - a round of filings on review: every oddity written down before it is judged, an agreed stage checked against its reference again, and 3D Model Review
 - [0.5.5](0.5.5.md) - a round of filings from using 0.5.4: a clean docs commit, reference pictures as files, a story blocked only for code and started at its blocker's landing, iconic references taken whole, and No Signal Read In A Pipeline
 - [0.5.4](0.5.4.md) - design in two parts, game feel and a round of filings: an approach per part, the taste and the library, stairs beyond shape, game-feel patterns, Smooth At Any Frame Rate, and Unity In Variety with Recurring Props
