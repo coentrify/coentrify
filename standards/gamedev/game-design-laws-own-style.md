@@ -56,6 +56,19 @@ A reference stays a reference: a parody, a spin or a nod, never a copy that infr
 
 Rests on: [Benign Violations](../psychology/benign-violations.md).
 
+## Iconic Elements Whole
+
+Relevant for: a design drawn from iconic references.
+
+A design drawn from iconic references, such as famous cars, takes each one's iconic elements: the parts a player knows it by. Each element comes whole from one reference, and the base from one, so each reads at a glance ([Recognizable With Tension](game-design-laws-story.md#recognizable-with-tension)).
+
+- No element is an average of two iconic references. A shape between two famous ones belongs to neither, so the reference is lost while its cost stays.
+- Options on a sheet vary which reference gives which element, never how far between two references a shape sits.
+- Each element is redrawn in the game's style, so the mix is a spin and never a copy ([References Stay References](#references-stay-references)).
+- References that show one common idea, such as two chairs of a kind, are averaged instead, keeping what they share ([Design By Decomposition](../behavior/design-by-decomposition.md#references)).
+
+Rests on: [Processing Fluency](../psychology/processing-fluency.md).
+
 ## In Harmony
 
 The senses form one whole: music, picture, story and feel carry the same message together, and the game is never one of them alone. The senses may be slightly misaligned, one cue stronger than another, as long as the pattern correlates, and a clash between them is a deliberate contrast. A moment may be all chill, or any other vibe, and the game as a whole balances chill and excitement. The senses are never overloaded or underloaded, unless the level is built for it.

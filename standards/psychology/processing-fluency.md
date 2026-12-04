@@ -31,6 +31,7 @@ Consistency and familiar conventions make a game easy to take in, and too much s
 - [In Harmony](../gamedev/game-design-laws-own-style.md#in-harmony) - the senses carry one message
 - [Easing](../gamedev/game-design-patterns.md#easing) - a motion that eases reads as natural
 - [Recurring Props](../gamedev/game-design-laws-world.md#recurring-props) - the same props in every area grow familiar, and the world reads as one
+- [Iconic Elements Whole](../gamedev/game-design-laws-own-style.md#iconic-elements-whole) - an element taken whole is known at a glance, and an average is known by no one
 
 ## Related
 

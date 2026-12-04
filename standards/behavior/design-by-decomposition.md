@@ -27,7 +27,9 @@ A thing designed as one whole leaves its small parts undecided: a surface withou
 - Any other thing takes references the agent picks from its context, such as a chair for a luxury hotel suite or a couch for an office, named for a veto ([Flag Every Addition Of Your Own](flag-every-addition-of-your-own.md)).
 - The agent picks from the project's taste first: what fits and what does not, per kind, each with its reference and its reason, kept with the project's style ([Asset Layers](../gamedev/asset-layers.md#the-taste)).
 - Each pick the director keeps, overturns or gives joins the taste with its reason, so the agent's next picks move toward the director's.
-- Where the kind varies widely, several references are analyzed together as a compound reference. The spec takes what they share, and names where they differ and which way it goes.
+- Where the kind varies widely, several references are analyzed together as a compound reference, and the spec names which of two kinds it is.
+- References that show one idea, such as two chairs of the kind a room wants, are averaged: the spec takes what they share, and drops what is odd to one of them.
+- References picked for what makes each one iconic, such as two famous cars, give their iconic elements whole: each element and the base come from one reference, never an average of two, which keeps the iconic part of neither ([Iconic Elements Whole](../gamedev/game-design-laws-own-style.md#iconic-elements-whole)).
 
 ### The Part Tree
 
