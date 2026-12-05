@@ -1,6 +1,6 @@
 # Wait Gate
 
-The base script of a hook that refuses a loop that polls a process by pattern, and its spec ([Own Ports, Own Processes](../../standards/behavior/own-ports-own-processes.md#wait-on-your-own)).
+The base script of a hook that refuses a wait that never ends, a loop that polls a process by pattern or waits on a file with no cap, and its spec ([Own Ports, Own Processes](../../standards/behavior/own-ports-own-processes.md#wait-on-your-own)).
 
 ## The Base Script
 
@@ -17,8 +17,10 @@ The base script of a hook that refuses a loop that polls a process by pattern, a
 
 - The hook refuses a `while` or `until` loop that runs `pgrep` with `-f` or `--full`, or `ps` piped into `grep`, in its condition or its body.
 - The agent's app runs a command in a shell whose command line holds the whole command, so the pattern matches the loop's own shell, and the loop never ends.
-- The refusal names Own Ports, Own Processes and the fix: wait for the notice the agent's app gives when the run's command exits, or loop on the run's output file, `until [ -s run.log ]; do sleep 5; done`.
-- A single `pgrep -f` outside a loop passes, and so does a loop on a file test or on its input.
+- The refusal names Own Ports, Own Processes and the fix: wait for the notice the agent's app gives when the run's command exits, or loop on the run's output file with a cap, `timeout 600 sh -c 'until [ -s run.log ]; do sleep 5; done'`.
+- The hook also refuses a `while` or `until` loop that waits on a file, with `grep -q` or a test such as `[ -s run.log ]`, and holds no cap: a `timeout`, a counter or a deadline. A line the run never prints keeps such a loop waiting for hours.
+- The refusal names the fix: give the wait a cap, `timeout 600 sh -c 'until [ -s run.log ]; do sleep 5; done'`, or wait for the notice the agent's app gives when the run's command exits.
+- A single `pgrep -f` outside a loop passes, and so do a capped wait on a file and a loop on its input.
 - A commit message that names both a loop and `pgrep -f` is refused as well, since the hook reads what is quoted. A reworded message passes.
 
 ## The Check
@@ -28,5 +30,6 @@ The base script of a hook that refuses a loop that polls a process by pattern, a
 - `while ps aux | grep -q run-suite; do sleep 5; done` refuses.
 - The same loop in `zsh -c '...'`, in `eval "..."` and in a command substitution refuses.
 - `pgrep -f vitepress`, `ps -o pid=,args= -p "$(pgrep -d, -f marker)"` and `ps aux | grep vitepress` pass.
-- `until [ -s run.log ]; do sleep 5; done` and `while read -r line; do echo "$line"; done < runs.txt` pass.
+- `until grep -q "scene done" run.log; do sleep 5; done`, `until [ -s run.log ]; do sleep 5; done` and the same wait in `zsh -c '...'` refuse, naming the cap.
+- `timeout 600 sh -c 'until [ -s run.log ]; do sleep 5; done'`, a wait with a counter, `[ $i -ge 120 ]`, a wait with a deadline on `$SECONDS`, and `while read -r line; do echo "$line"; done < runs.txt` pass.
 - `git commit -m "fix: a while loop"` passes.

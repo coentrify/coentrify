@@ -24,10 +24,17 @@ const REFUSES = [
   'eval "while pgrep --full run-suite; do sleep 1; done"',
   'echo "$(until ! pgrep -f run-suite; do sleep 1; done)"',
 ];
+const UNCAPPED = [
+  'until grep -q "scene done" run.log; do sleep 5; done',
+  'until [ -s run.log ]; do sleep 5; done',
+  "zsh -c 'while ! test -s run.log; do sleep 2; done'",
+];
 const PASSES = [
   'pgrep -f vitepress',
   'ps -o pid=,args= -p "$(pgrep -d, -f marker)"',
-  'until [ -s run.log ]; do sleep 5; done',
+  "timeout 600 sh -c 'until [ -s run.log ]; do sleep 5; done'",
+  'i=0; until grep -q "scene done" run.log || [ $i -ge 120 ]; do i=$((i+1)); sleep 5; done',
+  'end=$((SECONDS+600)); until grep -q done run.log || [ $SECONDS -ge $end ]; do sleep 5; done',
   'while read -r line; do echo "$line"; done < runs.txt',
   'ps aux | grep vitepress',
   'git commit -m "fix: a while loop"',
@@ -38,7 +45,7 @@ for (const command of REFUSES) {
     const result = gate(command);
     assert.equal(result.status, 2);
     assert.match(result.output, /\(Own Ports, Own Processes\)/);
-    assert.match(result.output, /until \[ -s run\.log \]/);
+    assert.match(result.output, /timeout 600 sh -c/);
   });
 }
 
@@ -46,5 +53,14 @@ for (const command of PASSES) {
   test(`passes ${command}`, () => {
     const result = gate(command);
     assert.equal(result.status, 0, result.output);
+  });
+}
+
+for (const command of UNCAPPED) {
+  test(`refuses an uncapped wait: ${command}`, () => {
+    const result = gate(command);
+    assert.equal(result.status, 2);
+    assert.match(result.output, /waits on a file with no cap/);
+    assert.match(result.output, /\(Own Ports, Own Processes\)/);
   });
 }
