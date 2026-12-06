@@ -18,6 +18,7 @@ The director has an always open line to all of the work: every thought goes in a
 - On a turn an event or another session opened, where the app starts no session, names the stories still waiting for the director to start, or starts them at the director's next turn.
 - Briefs a story with its go to a fresh builder once capacity allows, every story it waits on has landed on main and its page holds no `## To Refine`, which puts it on the plan. A story is held back on its page, never on its tickets. A heal gets a builder of its own. A small item goes to the builder of the open story of small items ([Work Workflow](work-workflow.md#intake)), and a new such story with its builder opens once the last one lands. Every brief follows [Agent Roles: Every Brief Says](agent-roles.md#every-brief-says).
 - Launches each agent itself, never as a card or a suggestion the director has to start, since a card waits on a click and nothing shows that it waits.
+- Names a new agent by the lowest number of its role that no live session holds ([Agent Roles](agent-roles.md#numbers)).
 - Writes a ticket's `agent` field once the launch's result says the agent started. A launch the harness refuses leaves its ticket with no agent.
 - Addresses agents through a roster written at launch (area, id, branch), each id read from it, never recalled.
 - Stops at the director's word alone, as [The Words To Stop](#the-words-to-stop) say.

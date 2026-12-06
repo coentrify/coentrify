@@ -26,6 +26,13 @@ Every message from the director is handled at once, while the work keeps landing
 - Works the spikes: how something is now, found by runs, measurements and reproductions, so the grooming stays fast.
 - Writes its findings into the spike's Done part, a line per question with how it was checked.
 
+## Numbers
+
+- An agent's name is its role and a number, such as `builder-3`, which the conductor gives as it starts the agent.
+- A new builder, docs agent or scout takes the lowest number of its role that no live session holds, so the number of an archived agent serves again and names stay short.
+- A ticket's `agent` field holds the name the agent had while it worked the ticket, and the ticket tells a name used again apart.
+- An agent's session takes the agent's name as its topic ([Name The Session After Its Project](../behavior/name-the-session-after-its-project.md)).
+
 ## How Many
 
 - The number of agents running at once follows the machine's load and the budget. A cap the director names, on agents or on tokens, holds over the load.
