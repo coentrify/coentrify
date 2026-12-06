@@ -14,7 +14,7 @@
     "changelog:standards": "node scripts/changelog-standards.mjs",
     "check:specifics": "node scripts/check-specifics.mjs",
     "test:scripts": "node --test 'tests/tools/*.test.mjs'",
-    "hooks:pre-commit": "npm run lint:standards -- --staged",
+    "hooks:pre-commit": "npm run lint:standards -- --staged && node tools/scripts/wiki-page-check.mjs",
     "hooks:commit-msg": "npm run lint:commit-message --",
     "ci:test": "npm run test:scripts",
     "ci:wiki": "npm run build:wiki",

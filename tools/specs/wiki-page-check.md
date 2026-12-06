@@ -25,9 +25,19 @@ The base script of a check that compiles every page a commit stages the way the 
 ## The Check
 
 - A page with `A <name> stands here.` refuses, naming the page, `Element is missing end tag` and the text from `<name>` on.
-- A page with ``Inline `{{ open` here.`` refuses once, naming `Interpolation end sign was not found`, since inline code compiles its braces.
-- A page with `Two {{ a b }} words.` refuses, naming the expression that does not parse.
 - A page with `<name>` in code marks, braces in a code block, front matter and closed html passes.
 - A page under a folder the wiki excludes passes, and so does a commit that stages code alone while a broken page waits unstaged.
 - A page broken in its staged text and fixed in the working tree refuses, since the staged text is what lands.
 - A project with no `.vitepress` passes.
+
+### Braces
+
+A page holding either of these lines refuses:
+
+```md
+Inline `{{ open` here.
+Two {{ a b }} words.
+```
+
+- The line of inline code refuses once, naming `Interpolation end sign was not found`, since inline code compiles its braces.
+- The line of words refuses, naming the expression that does not parse.
