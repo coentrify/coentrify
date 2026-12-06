@@ -35,15 +35,17 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 
 ## Docs Commit
 
+- The script refuses every call it can tell wrong before its first check runs, so a wrong call costs no check's time.
 - The script runs every check it is given, then stages the paths it is given and commits them with the message, only when every check exits 0.
-- A listed path that is gone, such as a renamed page's old path, is staged as its deletion.
+- A listed path that is gone, such as a renamed page's old path, is staged as its deletion. A path that is not there and git does not know refuses.
 - The commit holds the listed paths alone, `git commit -- <paths>`, whatever else is staged, so another agent's staged files stay as they were ([Verify Staging Before Committing](../../standards/commits/verify-staging-before-committing.md)).
 - `--check` takes every word after it up to the next flag or `--`, the way the usage line reads, `--check <check>...`, and a second `--check` adds its own.
 - The script refuses an argument it does not read, such as a stray word before `--`, naming it and the fix, so no check is dropped without a word.
-- The script refuses a check list that lacks the hygiene check or the wiki build, naming Parallel Agents and each check to add, since a dead link a commit makes fails only the wiki's build.
+- The script refuses a check list that lacks the hygiene check, naming Parallel Agents. The pre-commit hook's Anchor Check and Wiki Page Check hold every link and every page the commit stages, so the wiki keeps working.
+- A docs commit whose paths are all pages refuses the wiki build, naming Parallel Agents: the next landing's main checks run it.
 - A failing check's output is printed before the line naming the check, and nothing is committed, as in the main checks, so the cause of the failure stays in sight.
 - A commit a hook refuses ends in a refusal that names the hook and its output, never a stack trace, and the listed paths the run staged are unstaged again, so the tree is as it was before the run.
-- The script refuses without a check, without a path, off the main branch, and while a merge is in progress. A check that builds takes the build lock, as in the main checks.
+- The script refuses without a check, without a path, off the main branch, while a merge is in progress, and with a message out of the form [Commits](../../standards/commits/commits.md) gives. A check that builds takes the build lock, as in the main checks.
 
 ## Pre-Push
 
@@ -70,9 +72,11 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - Main checks on a tree with a change or an untracked file record nothing, and a merge after them prints the tree as new.
 - A docs commit with a failing check prints the check's output, then the line naming it, and commits nothing.
 - A docs commit whose commit a hook refuses names the hook and its output, prints no stack trace, and leaves its listed paths unstaged.
-- `docs-commit -m x --check hygiene build:wiki -- p` and `docs-commit -m x --check hygiene --check build:wiki -- p` each run both checks.
-- `docs-commit -m x stray --check hygiene build:wiki -- p` refuses before any check runs, naming `stray`.
-- `docs-commit -m x --check hygiene -- p` refuses, naming Parallel Agents and the wiki build.
+- `docs-commit -m 'docs: x' --check hygiene build:wiki -- p` and `docs-commit -m 'docs: x' --check hygiene --check build:wiki -- p` each run both checks, where `p` is not a page.
+- `docs-commit -m 'docs: x' stray --check hygiene build:wiki -- p` refuses before any check runs, naming `stray`.
+- `docs-commit -m 'docs: x' --check build:wiki -- p` refuses, naming Parallel Agents and the hygiene check.
+- A docs commit of pages alone that names the wiki build refuses before any check runs, naming Parallel Agents, and one that names the hygiene check alone commits.
+- A docs commit of a path git never knew, and one with a message out of the commit form, each refuse with no check run.
 - A docs commit given a renamed page's old and new path commits the rename.
 - A docs commit with another agent's files staged commits its own paths alone, and leaves the others staged.
 - A push of main without a tag passes at once, with uncommitted work in the tree. A push with a version tag runs only the checks the record lacks for that tree, and closes on `passed: all <n> checks` or `failed: <checks>`.

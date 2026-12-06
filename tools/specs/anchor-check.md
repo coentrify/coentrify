@@ -20,11 +20,11 @@ The base script of a check that holds every link to a page of the docs and its a
 - A link to a log entry, `/records/log/<date>#<hhmm>`, needs that day's log, and an entry heading that slugs to the anchor. The check's refusal names the fix: read the entry's heading back, `## 12:57` as `#1257`.
 - A ticket's `go` and `feedback` fields, `<date>#<hhmm>`, are held to the log the same way as a link to a log entry.
 - A link to a ticket by its id, `/tickets/<ID>#<anchor>`, lands on a heading of the page whose front matter carries the id, open or archived, the way the wiki resolves it. A link to an id no page carries refuses, naming the id, with or without an anchor.
-- A link to a page of the docs, with or without an anchor, needs its page, resolved the way the wiki resolves it: by its path, with `.md` or `.html`, or as a folder's `index.md` or `overview.md`. A dead link is refused in the commit that makes it, before the wiki build after the push.
+- A link to a page, with or without an anchor, needs its page, resolved the way the wiki resolves it: by its path, with `.md` or `.html`, or as a folder's `index.md` or `overview.md`. A dead link is refused in the commit that makes it, so a docs commit needs no wiki build for its links.
+- A link from the wiki's root resolves under the docs first, then under the project's root, where the wiki serves the standards and any other root page, with `/` as the front page. A link with no page in either place refuses.
 - The refusal names the file, the line, the link, the page it looked for and the fix: point the link at a page that exists, or create the page.
-- A link to a file other than a page, such as an image or a video, passes unread, and so do a link to another site and a link that leaves the docs.
+- A link to a file other than a page, such as an image or a video, passes unread, and so do a link to another site and a relative link that leaves the project.
 - A link in code is read as code, in a code span that a line break splits inside a paragraph included, as markdown reads it. A blank line, a heading, a list item, a quote or a table row ends the paragraph, so a lone backtick before one opens no span.
-- A link from the wiki's root whose first folder names nothing under the docs passes unread, since the wiki serves it from elsewhere. A typo in that folder stays with the wiki's dead link check.
 
 ## The Check
 
@@ -40,6 +40,7 @@ The base script of a check that holds every link to a page of the docs and its a
 - A link to another site with an anchor passes unread.
 - A link to `/features/upload` with no page there refuses, naming `docs/features/upload` and the fix, and so does `upload.md#retries`.
 - A link to an existing page passes by its path, its `.md` and `.html` names, its folder's `overview.md` or `index.md`, and an escaped name.
-- An image, a video in the public folder, another site, a link out of the docs and `/standards/behavior/prose-style`, whose first folder names nothing under the docs, pass unread.
+- An image, a video in the public folder, another site and a relative link out of the project pass unread.
+- A link to `/standards/commits/gone` with no page there refuses, naming `docs/standards/commits/gone` and `standards/commits/gone`. `/standards/commits/commits` and its `#size` pass against `standards/commits/commits.md` with `## Size`, and `/` passes against the docs' `index.md`.
 - A link to `/tickets/HEAL-999` without an anchor, an id no page carries, refuses.
 - A list item whose code span opens with `` `Feature: [Add A`` on one line and closes after `` Search Box](/features/gone)` `` on the next passes. A link to a missing page after the closing backtick refuses, and so does one after a lone backtick and a blank line.

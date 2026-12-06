@@ -49,7 +49,7 @@ The director has an always open line to all of the work: every thought goes in a
 
 ## Landing
 
-- After every commit of its own, a landing included, the conductor runs the main checks not yet passed on its tree. What else a landing asks for is in [Parallel Agents](../tooling/parallel-agents.md#landing).
+- After a landing, the conductor runs the main checks not yet passed on its tree. A docs commit stands on its own checks, so none follow it. What else a landing asks for is in [Parallel Agents](../tooling/parallel-agents.md#landing).
 
 ## Related
 

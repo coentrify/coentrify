@@ -18,9 +18,10 @@
 // - A link to a page of the docs, with or without an anchor, needs its page, resolved the way the wiki
 //   resolves it: by its path, with .md or .html, or as a folder's index.md or overview.md. A link to an id no
 //   page carries refuses as well.
-// - A link to a file other than a page, such as an image, a link to another site, a link that leaves the docs
-//   and a link from the wiki's root whose first folder names nothing under the docs, a page the wiki serves
-//   from elsewhere, pass unread.
+// - A link from the wiki's root resolves the way the wiki resolves it: under the docs first, then under the
+//   project's root, where the wiki serves the standards and any other root page, with / as the front page.
+// - A link to a file other than a page, such as an image, a link to another site and a relative link that
+//   leaves the project pass unread.
 // - The project's own pages under the standards are read as well: the decisions, every standard coentrify.json
 //   marks customized, and every standard of the project's own. A tracked standard stays out, since coentrify
 //   checks its source.
@@ -99,32 +100,34 @@ function decoded(address) {
   }
 }
 
-// The path a link's address names, from the wiki's root with a leading slash, beside the page otherwise.
-function base(address, page) {
-  return address.startsWith('/') ? posix.join(docs, address) : posix.join(posix.dirname(page), address);
+// The paths a link's address may name, in the order the wiki resolves them: from the wiki's root, the docs
+// first and then the project's root, where the wiki serves the standards and any other root page; beside the
+// page otherwise.
+function bases(address, page) {
+  return address.startsWith('/') ? [posix.join(docs, address), posix.join('.', address)] : [posix.join(posix.dirname(page), address)];
 }
 
 // The page a link's address names, with or without .md, by its .html name, or as a folder's index or overview,
 // or undefined when no page has it.
 function target(address, page) {
-  const path = base(address, page);
-  const stem = path.endsWith(HTML) ? path.slice(0, -HTML.length) : path;
-  return [stem, `${stem}${MARKDOWN}`, ...FOLDER_PAGES.map((file) => posix.join(stem, file))].find(
-    (candidate) => existsSync(candidate) && statSync(candidate).isFile() && candidate.endsWith(MARKDOWN),
-  );
+  for (const path of bases(address, page)) {
+    const stem = path.endsWith(HTML) ? path.slice(0, -HTML.length) : path;
+    const found = [stem, `${stem}${MARKDOWN}`, ...FOLDER_PAGES.map((file) => posix.join(stem, file))].find(
+      (candidate) => existsSync(candidate) && statSync(candidate).isFile() && candidate.endsWith(MARKDOWN),
+    );
+    if (found) {
+      return found;
+    }
+  }
+  return undefined;
 }
 
-// A link the check reads no further when its page is missing: a file other than a page, a link that leaves
-// the docs, and a link from the wiki's root whose first folder names nothing under the docs, which the wiki
-// serves from elsewhere.
+// A link the check reads no further when its page is missing: a file other than a page, and a relative link
+// that leaves the project.
 function unread(address, page) {
-  const path = base(address, page);
+  const [path] = bases(address, page);
   const extension = path.match(EXTENSION)?.[0];
-  if ((extension && extension !== MARKDOWN && extension !== HTML) || !path.startsWith(`${docs}/`)) {
-    return true;
-  }
-  const first = address.split('/').filter(Boolean)[0];
-  return address.startsWith('/') && first !== undefined && !existsSync(posix.join(docs, first)) && !existsSync(posix.join(docs, `${first}${MARKDOWN}`));
+  return (extension !== undefined && extension !== MARKDOWN && extension !== HTML) || path === '..' || path.startsWith('../');
 }
 
 // The entries of a day's log, read back the way a link names them, for a refusal that shows the fix.
@@ -201,7 +204,7 @@ for (const page of pages) {
       const linked = address === '' ? page : target(address, page);
       if (!linked) {
         if (!unread(address, page)) {
-          problems.push(`${where}: links ${shown}, and no page stands at ${base(address, page)}. Point the link at a page that exists, or create the page (Anchor Check)`);
+          problems.push(`${where}: links ${shown}, and no page stands at ${bases(address, page).join(' or ')}. Point the link at a page that exists, or create the page (Anchor Check)`);
         }
       } else if (anchor !== undefined && !anchorsOf(linked).has(anchor)) {
         problems.push(`${where}: links ${shown}, which names no heading of ${linked}. Link a heading the page has, slugged the way GitHub slugs it (Anchor Check)`);

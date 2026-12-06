@@ -1,6 +1,6 @@
 # VitePress Wiki
 
-The project docs are served as a VitePress wiki on a fixed non-default port, started by one npm script and open from the first minute of a session. The sidebar is generated from the docs folder, the pages hot reload, every image opens in a lightbox, and the wiki builds in the pre-push hook so a broken page never lands.
+The project docs are served as a VitePress wiki on a fixed non-default port, started by one npm script and open from the first minute of a session. The sidebar is generated from the docs folder, the pages hot reload, every image opens in a lightbox, and every page is compiled as the build compiles it at its commit, so a broken page never lands.
 
 ## Why
 
@@ -27,6 +27,8 @@ The director reviews the docs, changelogs, captures and reels in the wiki while 
 - The dev server sends `Cache-Control: no-store`, so the director never reviews a stale image.
 - Videos sit in the public folder and embed with a plain video tag.
 - A bare word in angle brackets in a page, `<name>`, reads as an html tag and fails the build. A bare word in angle brackets goes in code marks.
+- Braces in a page, inline code included, read as a Vue expression and fail the build unless they parse. Braces go in a code block or under `v-pre`.
+- The Wiki Page Check, a base script in the tools, compiles each page a commit stages and refuses one the build would fail on.
 - A hosts-file domain is a stopgap not worth keeping.
 - The URL with the port is the bookmark.
 

@@ -116,7 +116,7 @@ test("the project's own pages under the standards are held, and a tracked standa
 test('a link to a missing page refuses, with and without an anchor, naming the page it looked for and the fix', () => {
   const result = check({ 'docs/features/lamp.md': '# Lamp\n\nSee [Upload](/features/upload) and [Retries](upload.md#retries).\n' });
   assert.equal(result.status, 1);
-  assert.match(result.output, /lamp\.md:3: links \/features\/upload, and no page stands at docs\/features\/upload\. Point the link at a page that exists, or create the page/);
+  assert.match(result.output, /lamp\.md:3: links \/features\/upload, and no page stands at docs\/features\/upload or features\/upload\. Point the link at a page that exists, or create the page/);
   assert.match(result.output, /links upload\.md#retries, and no page stands at docs\/features\/upload\.md/);
 });
 
@@ -130,11 +130,25 @@ test('a link to an existing page passes by its path, its .md and .html names, an
   assert.equal(result.status, 0, result.output);
 });
 
-test('a media file, another site, a link out of the docs and a root folder that names nothing under the docs pass unread', () => {
+test('a media file, another site and a relative link out of the project pass unread', () => {
   const result = check({
-    'docs/features/lamp.md': '# Lamp\n\n![Lamp](/media/lamp.png), [Clip](../public/lamp.mp4), [Site](https://example.com/gone), [Rule](../../standards/behavior/prose-style.md) and [Standard](/standards/behavior/prose-style).\n',
+    'docs/features/lamp.md': '# Lamp\n\n![Lamp](/media/lamp.png), [Clip](../public/lamp.mp4), [Site](https://example.com/gone) and [Elsewhere](../../../elsewhere/page.md).\n',
   });
   assert.equal(result.status, 0, result.output);
+});
+
+test('a link from the root to a page the wiki serves outside the docs, such as a standard, is held to its page', () => {
+  const standard = { 'standards/commits/commits.md': '# Commits\n\n## Size\n', 'docs/index.md': '# Home\n' };
+  const passed = check({
+    ...standard,
+    'docs/features/lamp.md': '# Lamp\n\n[Commits](/standards/commits/commits), [Size](/standards/commits/commits#size), [Rule](../../standards/commits/commits.md) and [Home](/).\n',
+  });
+  assert.equal(passed.status, 0, passed.output);
+  project.remove();
+  const refused = check({ ...standard, 'docs/features/lamp.md': '# Lamp\n\n[Gone](/standards/commits/gone) and [Rule](../../standards/commits/gone.md).\n' });
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /links \/standards\/commits\/gone, and no page stands at docs\/standards\/commits\/gone or standards\/commits\/gone\./);
+  assert.match(refused.output, /links \.\.\/\.\.\/standards\/commits\/gone\.md, and no page stands at standards\/commits\/gone\.md\./);
 });
 
 test('a link to a ticket by an id no page carries refuses without an anchor too', () => {
