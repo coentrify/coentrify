@@ -32,6 +32,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Chat Options Check](specs/chat-options-check.md) - refuses the end of a turn whose reply lays out a ticket's options, which stand in the ticket
 - [Push Check](specs/push-check.md) - refuses the end of a turn once while main is ahead of its upstream, with `push` on `automatic`
 - [Wiki Start](specs/wiki-start.md) - brings up the wiki at the start of a session wherever nothing answers on its port, and serves it at the project's `.local` name where `wikiDomain` asks for it
+- [Wiki Address Gate](specs/wiki-address-gate.md) - refuses a browser tool's call that would open the wiki by its `.local` name, and names its localhost address
 - [Reload Core Rules](specs/reload-core-rules.md) - prints the Core Rules after a compaction, whole and under a hook's cap, and names the rest by path
 
 ## Specs

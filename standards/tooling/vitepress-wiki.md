@@ -39,6 +39,7 @@ The director reviews the docs, changelogs, captures and reels in the wiki while 
 - The name is announced over multicast DNS, and one Caddy per machine serves every project's wiki on port 80, each on its own name, while the wiki keeps its own port behind it.
 - The dev server listens on the network and allows the name: `server.host` and `server.allowedHosts` in the wiki's config.
 - A device that does not resolve `.local`, such as an older Android phone, opens the wiki by the machine's network address and the port.
+- An agent opens the wiki by its localhost address and the port, never by the name, since the agent's browser asks the director to allow every site but localhost. The Wiki Address Gate, a base script in the tools, refuses a browser tool's call on the name.
 - A hosts-file domain is never the way, since it reaches this machine alone and is kept by hand.
 
 ## How To Apply
