@@ -14,14 +14,14 @@ Every doc and ticket can be checked against the words that produced it.
 
 ## How To Apply
 
-- Log first, in the same turn, then file the work.
+- Write the entry first, in the same turn, then file the work at once.
 - A message that lands mid-turn is logged like any other message, with its own time, before the work goes on.
 - A question the director asks is logged too, since the answer shapes the project.
 - A secret in a message is left out ([Keep Secrets Away From Agents](../security/keep-secrets-away-from-agents.md)).
 - A link to an entry, and a ticket's `go` and `feedback`, is written from the entry's heading read back, never from memory. The Anchor Check, a base script in the tools, holds the rule.
 - Past entries only get typo fixes.
 - New understanding gets a new entry.
-- A log entry is committed with the turn's other records, in the same pass as what was parsed from it ([A Turn's Records Land Together](../commits/a-turns-records-land-together.md)). Never left uncommitted waiting for a go.
+- A log entry is committed once, with the turn's other records at the turn's end, in the same pass as what was parsed from it, never ahead of a brief or a reply ([A Turn's Records Land Together](../commits/a-turns-records-land-together.md)). Never left uncommitted waiting for a go.
 - The raw chat transcripts stay where the tool keeps them, on disk and uncommitted. The log is the curated record. Now and then a debt ticket schedules a gap analysis of the raw transcripts against the log and the docs, looking for interpretation errors.
 
 ## Related
