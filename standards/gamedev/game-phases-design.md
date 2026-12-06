@@ -28,6 +28,7 @@ The first build of the real game, once the gameplay is decided: one of everythin
 
 - The first playable shows that the core holds up when played, and that the project builds end to end.
 - Beside the first playable stands a style sample, or the demo's: a few assets at target quality, made in the test world, which set the look and show what a part costs ([Asset Layers](asset-layers.md#the-test-world)). The look is written into the game's style, which every blueprint takes ([Asset Layers](asset-layers.md)).
+- The first playable is built fast by design, and the frame budget is split per system once its systems stand ([Fast By Design](fast-by-design.md), [Frame Budget](frame-budget.md)).
 - Nothing else is polished, since polish waits for Alpha.
 
 ## Game Design

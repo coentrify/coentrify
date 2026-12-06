@@ -17,6 +17,7 @@ The Gamedev standards: game development.
 - [Content Template](content-template.md) - a game's decided content in `docs/content/`, a folder per kind such as characters and questlines: an overview with the kind's fields, and a file per entry that names where it hangs on the skeleton
 - [Devbox](devbox.md) - a one-key devbox on every scene, on the shared seeded scenarios
 - [Driving Feel](driving-feel.md) - for a game with vehicles the player drives: steering that narrows with speed, assists that read intent, and simple collisions
+- [Fast By Design](fast-by-design.md) - from the First Playable on, a game is built fast by design: no allocation in the frame loop, data laid out as it is walked, bitmasks for flag sets, a spatial partition, work only on what changed, batched drawing and nothing loaded during play
 - [Game Design Laws](game-design-laws.md) - the generic game design laws as an index. A game's laws doc adopts, leaves out or overrides the generic laws by name
 - [Game Design Laws: Companions](game-design-laws-companions.md) - the characters who stand with the player
 - [Game Design Laws: Experience](game-design-laws-experience.md) - what the player lives moment to moment
@@ -57,6 +58,7 @@ The Gamedev standards: game development.
 - [Game Flavors: Together](game-flavors-together.md) - who the player plays with, from solo to asynchronous traces
 - [Game Flavors: Tone](game-flavors-tone.md) - the emotional register the game speaks in, a main tone with accents
 - [Game Flavors: World Structure](game-flavors-world-structure.md) - how the world is laid out and opens up, from linear to generated each run
+- [Frame Budget](frame-budget.md) - the slowest target device sets the budget, split per system, measured on a benchmark scene at each gate from the First Playable on, and in every landing of runtime code from Alpha on
 - [Game Onboarding](game-onboarding.md) - `coentrify game` asks for the mode first, sets the project up, and runs the phases: a jam entry in one sitting, a full game over many sessions with playtests
 - [Game Phases](game-phases.md) - a game's phases in four stages, each phase but Post-Release ending at a phase gate, with the greybox and outside playtests
 - [Game Phases: Concept](game-phases-concept.md) - the divergent stage: Idea, Gathering, Outline and Prototype, loose inside and without tickets
@@ -72,6 +74,7 @@ The Gamedev standards: game development.
 - [License Beside The File](license-beside-the-file.md) - an outside file, such as a font or a music track, taken on the director's word only, with its maker's license text kept beside it
 - [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, where the director hears it, never guessed
 - [Own Icons](own-icons.md) - own icon sprite, named by concept, with a wiki index page
+- [Profile Before Optimizing](profile-before-optimizing.md) - an optimization, from Alpha on, starts from the profiler's hot spot, one change at a time, with the numbers before and after in the Done part
 - [Prototype Phase Template](prototype-phase-template.md) - the Prototype phase page: what it tries, the round, the loop mechanism and its balance, what it needs, the questions with the law each tests, and what comes out of it
 - [Silent Runs](silent-runs.md) - an agent's runs of a game make no sound and stay off the director's screen and keyboard: muted captures, headless or off-screen runs, one capture at a time, never the browser pane on a game with sound
 - [Sprite Sheet Frames](sprite-sheet-frames.md) - read frame size and row order from the sheet's pixels

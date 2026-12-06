@@ -29,7 +29,8 @@ The game plays the same at 30 frames a second and at 240, and holds its frame ra
 - Movement, timers and cooldowns run per second, never per frame.
 - Physics runs on a fixed step, and a fast object is checked along its path, so it never passes through a wall between two frames.
 - A frame keeps within its budget, 16.67 milliseconds at 60 frames a second, in the heaviest scene the game has, measured by its slowest frames, never by the average of an empty level.
-- A frame that misses its budget is found by its timing per system, and fixed where the time goes.
+- A frame that misses its budget is found by its timing per system, and fixed where the time goes ([Frame Budget](frame-budget.md)).
+- The game is built fast by design, so the budget holds without a profiler while gameplay is found ([Fast By Design](fast-by-design.md)).
 
 Rests on: [Controllability](../psychology/controllability.md), [Response Time Limits](../psychology/response-time-limits.md).
 

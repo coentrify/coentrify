@@ -1,0 +1,33 @@
+# Frame Budget
+
+The time a frame may take, set by the slowest device the game targets and split per system, measured on a benchmark scene at the stages where measuring pays.
+
+## Why
+
+A budget per system names where a slow frame went, and measuring only at its stages keeps the work fast while gameplay is still found.
+
+## The Budget
+
+- The slowest device the game targets sets the budget, 16.67 milliseconds a frame at 60 frames a second, and the target devices are named in the workspace docs.
+- The budget is split per system, such as update, physics, drawing, the interface and audio, in milliseconds, with a margin left free, and the split stands in the workspace docs.
+- A system's share is set at the First Playable, when the systems stand, and moves only by the director's call.
+
+## The Benchmark Scene
+
+- A game has a benchmark scene: its heaviest scene, seeded, such as the most enemies, effects and props at once, run headless through the Quiet Runner ([Quiet Runner](../../tools/specs/quiet-runner.md)).
+- A run is judged by its slowest frames, the 99th percentile and the worst frame, never by the average ([Smooth At Any Frame Rate](game-design-laws-quality.md#smooth-at-any-frame-rate)).
+- A run reports the time each system took, so an overrun names its system.
+
+## When It Is Measured
+
+- Before Alpha, the benchmark scene runs once at each phase gate from the First Playable on, as a reading for the gate, never in a landing's checks.
+- From Alpha on, where a pass is fine-tuning across the game, the Frame Time Check runs in the main checks of every landing that changes the game's runtime code ([Frame Time Check](../../tools/specs/frame-time-check.md)).
+- A frame so slow that it blocks play is a bug in any phase, filed and fixed where the time goes ([Dev Tiers](../behavior/dev-tiers.md)).
+- An overrun found at a gate before Alpha is filed for Alpha, unless it hurts the current phase's goal.
+
+## Related
+
+- [Fast By Design](fast-by-design.md)
+- [Profile Before Optimizing](profile-before-optimizing.md)
+- [Game Phases: Development](game-phases-development.md)
+- [Response Time Limits](../psychology/response-time-limits.md)

@@ -18,7 +18,7 @@ Functionally complete: the full game playable from start to finish, perhaps badl
 
 ## Alpha
 
-Completeness: everything implemented properly everywhere and looking good, its passes done. A pass is an epic of checks and fine-tuning across every level, never new mechanics, so it belongs to Alpha. Gate: is every part right?
+Completeness: everything implemented properly everywhere and looking good, its passes done. A pass is an epic of checks and fine-tuning across every level, never new mechanics, so it belongs to Alpha. The performance pass holds the frame budget, and from Alpha on the Frame Time Check runs in every landing of runtime code ([Frame Budget](frame-budget.md)). Gate: is every part right?
 
 ## Beta
 
