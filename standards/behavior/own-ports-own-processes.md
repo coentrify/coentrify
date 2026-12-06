@@ -11,6 +11,7 @@ More worktrees could be using the same machine.
 - Each project gets a fixed, random 5-digit port (e.g. `41737`) for the agent's servers, stable so launch configs and tooling can rely on it, and different per project so parallel agents never collide.
 - The framework's default port stays free for the director, who tests the build by hand with a separate `npm start`.
 - Never fall back to the default port, and never reuse a server that already listens on a port: it may be the director's app, another project, or stale code.
+- The project's wiki is the one server reused where it answers on its own port, since it runs from the main checkout for the whole day ([VitePress Wiki](../tooling/vitepress-wiki.md)).
 - A session in a worktree can find the launch config's port taken by another session's server. The session adds an entry of its own on a free port for the run and leaves that entry out of the commit.
 
 ## Kill Only Your Own

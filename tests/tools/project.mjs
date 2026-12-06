@@ -64,7 +64,18 @@ export class Project {
 
   // Runs the script with the JSON an agent's hook hands it on standard input.
   hook(script, input, ...args) {
-    const result = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { cwd: this.root, input, encoding: 'utf8', env: { ...process.env, TZ: UTC } });
+    return this.within({}, script, input, ...args);
+  }
+
+  // Runs the script under the environment's variables and the given ones, a value of undefined leaving one out.
+  within(variables, script, input, ...args) {
+    const env = { ...process.env, TZ: UTC, ...variables };
+    for (const [name, value] of Object.entries(env)) {
+      if (value === undefined) {
+        delete env[name];
+      }
+    }
+    const result = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { cwd: this.root, input, encoding: 'utf8', env });
     return { status: result.status, output: `${result.stdout}${result.stderr}` };
   }
 

@@ -53,6 +53,7 @@ The onboarding writes `coentrify.json`, and the director changes it after.
 - `libraries` - left out by default. Each library the project contributes to, by name, with its `source` and a `filing` of its own, which takes the values of the project's `filing` ([Library Feedback](standards/docs/library-feedback.md))
 - `visibility` - `private` or `public`, the director's setting, left out by default, which reads as `public`. Only a private repository keeps reference pictures ([Asset Layers: Parts And Stand-Ins](standards/gamedev/asset-layers-parts-and-stand-ins.md#a-real-world-object)). A repository that turns public publishes its history, the reference pictures in it included.
 - `checks` - every base script the project runs from the installed package, by name, with its state, as a standard has one ([Tools](tools/overview.md#base-scripts))
+- `wikiDomain` - left out by default. Set to a name of lowercase letters, digits and hyphens, such as `lamp`, the wiki is also served at `http://lamp.local` on the local network, phones included ([VitePress Wiki](standards/tooling/vitepress-wiki.md#the-domain))
 - `imageCapKb` - left out by default, which means 300. The size cap of a tracked image in the docs, in KB of 1,000 bytes ([Docs Folder Structure](standards/docs/docs-folder-structure.md#images))
 
 A module whose standards come from somewhere else can carry a `source` of its own.

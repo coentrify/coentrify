@@ -29,6 +29,11 @@ test('a file that names its folders and lists standards on disk passes', () => {
   assert.equal(run().status, 0, run().output);
 });
 
+test('a wikiDomain of lowercase letters, digits and hyphens passes', () => {
+  setUp({ ...BASE, wikiDomain: 'lamp-2' });
+  assert.equal(run().status, 0, run().output);
+});
+
 test('every value the file does not take fails', () => {
   const cases = [
     { folders: { docs: 'docs', standards: 'standards', wiki: 'wiki' } },
@@ -41,6 +46,7 @@ test('every value the file does not take fails', () => {
     { visibility: 'internal' },
     { checks: { 'writing-check': 'on' } },
     { imageCapKb: -1 },
+    { wikiDomain: 'My Wiki' },
   ];
   for (const change of cases) {
     setUp({ ...BASE, ...change });

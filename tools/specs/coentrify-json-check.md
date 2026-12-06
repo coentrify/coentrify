@@ -16,7 +16,7 @@ The base script of the check that keeps a project's `coentrify.json` true, and i
 - The check fails on a `healing`, `filing`, `update` or `push` other than `automatic` or `review`, and on `filing` without `contributor: true`.
 - The check fails on an `agency` other than `manual`, `assisted`, `guided` or `autonomous`.
 - The check fails on a `visibility` other than `private` or `public`.
-- The check fails on a check under `checks` whose state is not `tracked` or `customized`, or whose name is no base script in the installed package, and on an `imageCapKb` that is not a positive number.
+- The check fails on a check under `checks` whose state is not `tracked` or `customized`, or whose name is no base script in the installed package, on an `imageCapKb` that is not a positive number, and on a `wikiDomain` that is not lowercase letters, digits and hyphens.
 - The check fails on a library under `libraries` without a `source`, or with a `filing` other than `automatic` or `review`.
 - As a pre-commit step the check also refuses a commit that changes a tracked standard by hand. The commit passes once the state is `customized`, or when the commit changes the version, as an update does.
 - A commit that adopts a standard passes the same way: the staged file lists a standard that the last commit's does not, a module's `source` key aside, since an adoption brings the links to it back in the tracked standards.
@@ -25,8 +25,9 @@ The base script of the check that keeps a project's `coentrify.json` true, and i
 ## The Check
 
 - A file that names its folders and lists standards on disk passes.
+- A `wikiDomain` of `lamp-2` passes.
 - A staged check on a commit of code passes with a value the file does not take, a plain run of the same file fails, and a staged check on a commit of `package.json` fails.
-- A missing folder, a missing standard, a state of `draft`, a `healing` of `sometimes`, an `update` of `daily`, a `push` of `always`, an `agency` of `wild`, a `visibility` of `internal`, a check of `on` or an `imageCapKb` of `-1` fails.
+- A missing folder, a missing standard, a state of `draft`, a `healing` of `sometimes`, an `update` of `daily`, a `push` of `always`, an `agency` of `wild`, a `visibility` of `internal`, a check of `on` an `imageCapKb` of `-1` or a `wikiDomain` of `My Wiki` fails.
 - A check under `checks` named `spell-check`, which the installed package does not hold, fails.
 - `filing` without `contributor: true` fails.
 - A library with a `source` and a `filing` passes, and one without a `source` fails.

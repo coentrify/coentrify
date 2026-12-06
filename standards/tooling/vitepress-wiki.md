@@ -1,6 +1,6 @@
 # VitePress Wiki
 
-The project docs are served as a VitePress wiki on a fixed non-default port, started by one npm script and open from the first minute of a session. The sidebar is generated from the docs folder, the pages hot reload, every image opens in a lightbox, and every page is compiled as the build compiles it at its commit, so a broken page never lands.
+The project docs are served as a VitePress wiki on a fixed non-default port, started by one npm script, `start:wiki`, and brought up by a hook at the start of every session. The sidebar is generated from the docs folder, the pages hot reload, every image opens in a lightbox, and every page is compiled as the build compiles it at its commit, so a broken page never lands.
 
 ## Why
 
@@ -31,13 +31,21 @@ The director reviews the docs, changelogs, captures and reels in the wiki while 
 - A bare word in angle brackets in a page, `<name>`, reads as an html tag and fails the build. A bare word in angle brackets goes in code marks.
 - Braces in a page, inline code included, read as a Vue expression and fail the build unless they parse. Braces go in a code block or under `v-pre`.
 - The Wiki Page Check, a base script in the tools, compiles each page a commit stages and refuses one the build would fail on.
-- A hosts-file domain is a stopgap not worth keeping.
-- The URL with the port is the bookmark.
+- The URL with the port is the bookmark, or the project's `.local` name where `wikiDomain` asks for it.
+
+## The Domain
+
+- With `wikiDomain` in `coentrify.json`, such as `lamp`, the wiki is also served at `http://lamp.local`, on this machine and on every device of the local network, phones included. The setting is the director's, since it opens the wiki to the network.
+- The name is announced over multicast DNS, and one Caddy per machine serves every project's wiki on port 80, each on its own name, while the wiki keeps its own port behind it.
+- The dev server listens on the network and allows the name: `server.host` and `server.allowedHosts` in the wiki's config.
+- A device that does not resolve `.local`, such as an older Android phone, opens the wiki by the machine's network address and the port.
+- A hosts-file domain is never the way, since it reaches this machine alone and is kept by hand.
 
 ## How To Apply
 
 - Set the wiki up on day one with the docs skeleton, before any feature.
-- At session start, run the wiki when the project has one and hand over its URL. The wiki keeps running after the session when the director asked for it ([Own Ports, Own Processes](../behavior/own-ports-own-processes.md)).
+- The Wiki Start hook, a base script in the tools, starts the wiki at the start of a session from the main checkout, detached, wherever nothing answers on its port, and sets up the domain. A cloud session starts nothing, since its wiki is never reachable.
+- At session start, hand over the wiki's address the hook names. The wiki keeps running after the session ([Own Ports, Own Processes](../behavior/own-ports-own-processes.md)).
 - Keep the config generic, with no hand-kept page lists.
 - A full wiki cleanup check against the product as it is is filed as work at each version's close: stale names, drifted references, duplicated facts, the reconstructed history checked against the changelogs.
 - Verify a theme change on a fresh navigation, with a page at rest and one with the feature in use, by what is painted ([Hidden Attribute Loses To Display](../web/hidden-attribute-loses-to-display.md)). A hot reload replaces a page's images without the lightbox listeners, so a stale page reads as a broken lightbox.

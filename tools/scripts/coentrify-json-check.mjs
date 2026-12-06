@@ -31,6 +31,7 @@ const CHOICE_KEYS = ['healing', 'filing', 'update', 'push'];
 const AGENCIES = ['manual', 'assisted', 'guided', 'autonomous'];
 const VISIBILITIES = ['private', 'public'];
 const SOURCE_KEY = 'source';
+const DOMAIN = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
 const DEFAULT_PACKAGE = 'coentrify';
 const DEFAULT_STANDARDS = 'standards';
 const MARKDOWN = '.md';
@@ -102,6 +103,9 @@ function validate(config) {
     if (!existsSync(join(HERE, `${check}${SCRIPT}`))) {
       problems.push(`the check ${check} names no base script of the installed package. Name one of tools/scripts, or take it out ${READ_IT}`);
     }
+  }
+  if ('wikiDomain' in config && !(typeof config.wikiDomain === 'string' && DOMAIN.test(config.wikiDomain))) {
+    problems.push(`wikiDomain is ${config.wikiDomain}. It takes a name of lowercase letters, digits and hyphens, such as lamp ${READ_IT}`);
   }
   if ('imageCapKb' in config && !(typeof config.imageCapKb === 'number' && config.imageCapKb > 0)) {
     problems.push(`imageCapKb is ${config.imageCapKb}. It takes a positive number of KB ${READ_IT}`);
