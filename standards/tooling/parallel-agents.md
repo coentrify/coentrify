@@ -9,6 +9,7 @@ Agents that work at the same time should not conflict.
 ## Worktrees
 
 - Each agent works in a git worktree of its own, with the main tree's node modules linked, its own e2e port by argument, its own scratchpad folder for logs and captures, and a second port of its own for any second run.
+- The linked node modules are ignored as `node_modules`, with no trailing slash, since `node_modules/` matches a folder alone and leaves the link untracked, a dirty tree the main checks record nothing on.
 - A fresh worktree lacks what git ignores, and the tool that needs it brings it in: an Electron shell's node modules ([Electron Shell Shape](../electron/electron-shell-shape.md)), the wiki's videos ([Landing](../../tools/specs/landing.md)) and an engine's import ([Quiet Runner](../../tools/specs/quiet-runner.md)).
 - A merge brings the main checkout's git-ignored generated data up to date: each generation step whose tracked inputs the merge changed runs there, the engine's import included ([Landing](../../tools/specs/landing.md)).
 - Every brief starts with `git reset --hard main` on the new branch, before any code is read: the worktree branches from origin's main, which lags the local one.
@@ -24,13 +25,14 @@ Agents that work at the same time should not conflict.
 ## Landing
 
 - A story lands on main whole, once its tickets are done, and again after rework: the simplified release workflow. A live product runs the [Advanced Release Workflow](../tickets-workflow/advanced-release-workflow.md). A story's branch goes through the project's merge script, in a command of its own, never beside anything else. The merge commit takes the story's id as its scope ([Commits](../commits/commits.md#ticket-scope)).
+- A check runs once on a tree: the main checks, a docs commit and the pre-commit hook each read the record of the checks that passed, and skip them ([Landing](../../tools/specs/landing.md)).
 - The main checks go through the project's main checks script with the checks named as npm scripts, such as the hygiene, types, unit and wiki checks and the development build. A docs landing names hygiene and the wiki at least.
 - A docs commit outside a landing goes through the project's docs commit script with the hygiene check, which commits only when every check exits 0. A commit of pages alone runs the hygiene check and never the wiki build, which the next landing's main checks run, since the pre-commit hook holds every link and page it stages ([Landing](../../tools/specs/landing.md#docs-commit)).
 - An agent builds only in its own worktree. A build on the main tree runs one at a time through a build lock, so the wiki served from it is never overwritten halfway ([Landing](../../tools/specs/landing.md)).
 - Before a landing, the conductor reads the exit status of every check it ran, the game's checks included, and the closing line of the main checks, never a piped or counted output ([Gate Commits On Exit Codes](../commits/gate-commits-on-exit-codes.md)).
 - After any `git merge --abort`, `git cherry main <branch>` runs before a landing is reported.
-- Before its story merges, the builder rebases the branch onto main and runs the main checks green on its last commit, with nothing beside it, the development build's warnings read. The merge script refuses a branch that main has moved past, and names the checks that passed on the tree it lands.
-- A branch main has moved past goes back to its builder, which rebases it in its own worktree. The conductor never lands a copy, since the ignored videos stand in the builder's worktree alone.
+- Before its story merges, the builder rebases the branch onto main and runs the main checks green on its last commit, with nothing beside it, the development build's warnings read. The merge script refuses a branch that main has moved past by more than pages the branch leaves alone, and names the checks that passed on the tree it lands.
+- A branch main has moved past by more than pages the branch leaves alone goes back to its builder, which rebases it in its own worktree. The conductor never lands a copy, since the ignored videos stand in the builder's worktree alone.
 - A landing that changes the app's shell, its routes, how screens load or what boots first gets the whole browser suite in its builder's worktree before it merges.
 - A docs commit that adds spec cases lands together with the commit tagging their tests.
 

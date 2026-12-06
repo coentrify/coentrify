@@ -1,12 +1,15 @@
 # Landing
 
-A spec for the three scripts and the pre-push hook that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default, and so are the names of the project's hygiene check and wiki build, and the project's generation steps.
+A spec for the three scripts, the pre-commit hook and the pre-push hook that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default, and so are the names of the project's hygiene check and wiki build, the checks that read no page, such as the unit tests and the types, and the project's generation steps.
+
+A check runs once on a tree: every step reads the record of the checks that passed, and adds to it.
 
 ## Merge
 
 - The script merges one branch into the main branch with `--no-ff` and the message it is given.
 - A merge commit that a hook refuses is aborted with `git merge --abort`, so main is as it was, and the script refuses, naming the hook and its output.
-- The script refuses a branch that does not hold the latest main, so the tree that lands is the one its builder checked.
+- The script refuses a branch that does not hold the latest main, unless main moved past it by pages alone, none of them a page the branch changes. Such a branch lands without a rebase, and the landing names how many pages it took in.
+- Any other change on main since the branch, a page the branch changes included, refuses the branch, so it goes back to its builder for a rebase and a full run.
 - The script refuses a branch when a ticket built on it, named by its commits' scopes, has no `## Done` with a `### Proof`, and names The Done Part and the fix: the builder writes the Done part, its proof under Proof and its picks under its Veto. The script finds each ticket's page by the id in its front matter, open or archived. A story and an epic carry no Done part, and are skipped ([The Done Part](../../standards/tickets-workflow/the-done-part.md)).
 - The script refuses a branch with no worktree of its own when a line it adds to a page embeds a video, a retake under a name main holds included, and names the fix: its builder rebases it in its own worktree. A video stands in the worktree that recorded it alone, so the landing could copy none.
 - A branch with no worktree of its own whose added lines embed no video lands, such as a coentrify update's from the main checkout.
@@ -28,6 +31,9 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - The script refuses with no check named, while a merge is in progress, and while a merge holds the lock.
 - A failed check leaves its output in a log and the script prints where. The script exits with the failure.
 - The script records each check that exited 0 against the tree it ran on, only where the working tree held nothing past its commit, untracked files included, at the run's start and at its end. The record stands in the repository's shared git folder, so a run in a builder's worktree is read where the branch lands.
+- A run that records nothing names what the tree held past its commit, and the fix: commit it, or ignore it, a linked `node_modules` as `node_modules` with no trailing slash.
+- The script skips each check the record holds as passed on the tree it runs on, and names it. `--rerun` runs every check named, recorded or not.
+- On a tree whose commit changed pages alone against its first parent, the script carries the pass of each check that reads no page from the parent tree, naming it, and runs every other check, the wiki build included.
 - A check that builds into the tree, such as the wiki's build, takes the build lock first, in the repository's shared git folder, and waits while another build holds it. A lock whose process is gone holds nothing.
 - A wiki build in a tree without the ignored media a page embeds, a fresh worktree say, first copies each file it lacks from the main tree, cloned where the disk allows. A wiki build copies and never links, since a link would write the worktree's own new take into the main tree's folder.
 - The script prints the five-minute load average and the core count, for the conductor's next agent ([Agent Roles](../../standards/tickets-workflow/agent-roles.md#how-many)).
@@ -38,6 +44,7 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - The script refuses every call it can tell wrong before its first check runs, so a wrong call costs no check's time.
 - The script runs every check it is given, then stages the paths it is given and commits them with the message, only when every check exits 0.
 - A listed path that is gone, such as a renamed page's old path, is staged as its deletion. A path that is not there and git does not know refuses.
+- With nothing beside its paths in the tree, the script records each check that passed against the tree it commits, as the main checks do.
 - The commit holds the listed paths alone, `git commit -- <paths>`, whatever else is staged, so another agent's staged files stay as they were ([Verify Staging Before Committing](../../standards/commits/verify-staging-before-committing.md)).
 - `--check` takes every word after it up to the next flag or `--`, the way the usage line reads, `--check <check>...`, and a second `--check` adds its own.
 - The script refuses an argument it does not read, such as a stray word before `--`, naming it and the fix, so no check is dropped without a word.
@@ -46,6 +53,13 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - A failing check's output is printed before the line naming the check, and nothing is committed, as in the main checks, so the cause of the failure stays in sight.
 - A commit a hook refuses ends in a refusal that names the hook and its output, never a stack trace, and the listed paths the run staged are unstaged again, so the tree is as it was before the run.
 - The script refuses without a check, without a path, off the main branch, while a merge is in progress, and with a message out of the form [Commits](../../standards/commits/commits.md) gives. A check that builds takes the build lock, as in the main checks.
+
+## Pre-Commit
+
+- The pre-commit hook runs its checks through the landing script, which skips each check the record holds as passed on the staged tree, read with `git write-tree`, and names it.
+- A staged variant of a check, such as `lint --staged`, is read as its check.
+- The hook records its passes against the staged tree when the working tree holds nothing past the index.
+- A merge commit of a branch whose main checks passed on its tree runs none of those checks again. Each commit of the branch passed the checks that read a commit's added lines, so the merge's sum of them passes too.
 
 ## Pre-Push
 
@@ -57,7 +71,8 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 ## The Check
 
 - A merge of a branch that holds the latest main lands it in one merge commit, its message's scope the story's id, `feat(STORY-1): description`.
-- A merge of a branch that main has moved past refuses, and main is as it was.
+- A merge of a branch that main moved past by a page the branch leaves alone lands, and names one page taken in.
+- A merge of a branch that main moved past by a page the branch changes, or by any file other than a page, refuses, and main is as it was.
 - A merge of a branch whose ticket has a Done part with a Proof lands, a debt ticket archived in its landing commit included.
 - A merge of a branch whose ticket has no Done part, or a Done part with no Proof, refuses, naming The Done Part and the fix, and main is as it was. A commit scoped to a story's id asks for no Done part.
 - A merge of a branch with no worktree, whose added line embeds `/media/door-opens.mp4`, refuses and names the builder's rebase as the fix, whether main lacks the video or holds an older take of it.
@@ -69,7 +84,12 @@ A spec for the three scripts and the pre-push hook that land work on the main br
 - Main checks with no check named refuses. With a passing and a failing check, the script prints both codes and exits with the failure.
 - Main checks print a line holding the load average and the core count, then the last line. With one failing check, the last line is `failed: <that check>` and the run exits with its code. With every check passing, it is `passed: all <n> checks` and the run exits 0.
 - Main checks that pass on a clean tree in a worktree, and a merge of that branch on main, print the checks as passed on the landed tree.
-- Main checks on a tree with a change or an untracked file record nothing, and a merge after them prints the tree as new.
+- Main checks on a tree with a change or an untracked file record nothing, name the file and the fix, and a merge after them prints the tree as new.
+- Main checks in a worktree with a linked `node_modules`, ignored as `node_modules`, record their passes.
+- Main checks run twice on a clean tree run each check once, and the second run names each check it skips. With `--rerun`, the second run runs every check.
+- Main checks after a commit of pages alone skip a check that reads no page and passed on the parent tree, naming it, and run every page check. After any other commit, they run it.
+- A docs commit followed by the main checks on its tree runs each check once.
+- A merge commit runs none of the pre-commit checks its branch's main checks passed on its tree.
 - A docs commit with a failing check prints the check's output, then the line naming it, and commits nothing.
 - A docs commit whose commit a hook refuses names the hook and its output, prints no stack trace, and leaves its listed paths unstaged.
 - `docs-commit -m 'docs: x' --check hygiene build:wiki -- p` and `docs-commit -m 'docs: x' --check hygiene --check build:wiki -- p` each run both checks, where `p` is not a page.

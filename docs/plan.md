@@ -4,8 +4,7 @@ Version 0.6.0: speed, of the work above all and of the product beside it, each c
 
 ## The Work
 
-- A check run once on a tree: the record kept and read at every step, a linked node_modules ignored, and a branch behind main by pages alone landed, #278, #280, #282 (active)
-- The pre-commit checks run only on the staged files they read, and the Image Check read through one git process, #279, #281
+- The pre-commit checks run only on the staged files they read, and the Image Check read through one git process, #279, #281 (active)
 - A timed audit of every base check and hook, and of the agent's own pace, for what the filings missed
 
 ## Flexibility
