@@ -44,6 +44,7 @@ Agents that work at the same time should not conflict.
 - A builder's worktree still listed goes with `git worktree remove` once it is clean and its commit is on main, never with `--force`.
 - `git merge-base --is-ancestor <commit> main` is read before a removal, since git removes a detached worktree whose commit main lacks without a word.
 - A worktree that holds a change, or a commit main lacks, is reported to the director and never removed.
+- A lock an agent's harness set on its worktree is no doubt on its own: the cleanup unlocks a clean, landed worktree before removing it, and leaves the lock on any other.
 - A branch is deleted only after `git cherry main <branch>` was read for it and every `+` traced to a landing, never by a wider pattern than the branches checked.
 
 ## Related

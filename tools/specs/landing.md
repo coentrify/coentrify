@@ -61,6 +61,8 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - The script takes a landed branch and runs the cleanup [Parallel Agents](../../standards/tooling/parallel-agents.md#cleanup) asks for, in one command, once the conductor has ended the builder's session.
 - The script removes the branch's worktree where `git worktree list` still names it, only when the worktree is clean and its commit is on main, read with `git merge-base --is-ancestor`, and never with `--force`.
 - The script deletes the branch only when `git cherry main <branch>` lists no commit main lacks.
+- A worktree an agent's harness locked with `git worktree lock` is unlocked with `git worktree unlock` once every condition holds: the worktree is clean, its commit is on main, and `git cherry main <branch>` lists no `+`. The script then removes it without `--force`, and its line names the unlock.
+- A cleanup with a doubt unlocks nothing, so the lock stays with what it kept.
 - On any doubt, a change in the worktree or a commit main lacks, the script removes nothing, names what it kept and why, and exits with an error, for the conductor to report to the director.
 
 ## Pre-Commit
@@ -91,6 +93,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A merge that changes a listed input runs its step in the main checkout, and a line names it. A merge that changes no listed input runs no step. A step that exits with an error makes the landing exit with an error and print the step's output.
 - A merge of a branch with a worktree ends with a line naming the session to end and the cleanup command for the branch.
 - A cleanup of a landed branch with a clean worktree removes the worktree and deletes the branch. A cleanup whose worktree holds a change, or whose branch holds a commit main lacks, removes nothing, names what it kept and exits with an error.
+- A cleanup of a landed branch whose clean worktree is locked unlocks it, removes it and deletes the branch, naming the unlock. A cleanup whose locked worktree holds a change removes nothing and leaves the lock in place.
 - Main checks with no check named refuses. With a passing and a failing check, the script prints both codes and exits with the failure.
 - Main checks print a line holding the load average and the core count, then the last line. With one failing check, the last line is `failed: <that check>` and the run exits with its code. With every check passing, it is `passed: all <n> checks` and the run exits 0.
 - Main checks that pass on a clean tree in a worktree, and a merge of that branch on main, print the checks as passed on the landed tree.
