@@ -99,9 +99,20 @@ The director steers, decides and accepts. The agents groom.
 - The template keeps changing, so a ticket is checked against the latest template the moment it goes on the planning page, never in a sweep. A ticket written before a change keeps its shape until it comes up.
 - Once its builder meets the Definition of Done, a ticket is done on its story's branch with its Done part. A story lands on main once every ticket in it is done, in one merge, and reaches the accept list. A heal lands on its own. The director accepts a story, never a ticket of one: on main, by using it through from its page with the Done parts beside it, and never checks out a branch. A story's builder and branch go at its landing, as [Parallel Agents](../tooling/parallel-agents.md#cleanup) says.
 - A debt ticket never waits on the accept list: the workspace's own code and tooling cannot be checked by using the product, so a verdict adds a step and no check. Work that changes what the user sees or hears is a feature or a bug by its nature, and is filed as one ([Work Tracking](work-tracking.md#types)). A tool or a page the director uses is a feature, with the director as its user, so it reaches the accept list.
+- A story's acceptance follows its phase, as [Acceptance](#acceptance) says.
 - The archive of an accepted story follows [Work Tracking](work-tracking.md#the-archive). The director writes findings in the chat as they come, and the conductor sorts them into new tickets in the story, each with `priority: high` and a `rework` field. Once done with findings, the director gives the story's go, which starts the rework with a fresh builder. The story returns to the accept list once it lands, and the cycle repeats until the story is accepted. A landed ticket is never reopened, and nothing in it changes but a link whose page moves and the draft for coentrify once its issue is filed ([Work Tracking](work-tracking.md#the-archive)).
 - Work that comes back a second time gets an investigation into why its refinement missed: a spike, or a change to the standards when the cause is the workflow.
 - The director's work comes down to three inboxes: the refine, the planning and the accept lists. The inboxes' order runs right to left, finishing before starting: accept what landed, then plan enough work to keep the builders working, and only then refine and brainstorm. A session to braindump or prototype has a normal priority.
+
+## Acceptance
+
+- A story is accepted at its landing or by the director's verdict, as its phase's `Accept:` line says ([Work Tracking: Phases](work-tracking-phases.md)).
+- By verdict, a landed story waits on the accept list until the director accepts it.
+- At landing, a story is archived as it lands, the way debt is. What the director says on what is seen files new tickets, as findings on an accepted story do.
+- An iterative phase accepts at landing, since a piece changes round by round, and a verdict on each round would pile up and go stale.
+- A story marked `accept: at landing`, such as a workshop, a prototype or a trial, lands accepted in any phase.
+- A story accepted at landing still waits on the accept list while a Done part holds `### For The Director`: what the director must still see or hear before it counts, such as an approval asked for or a sound unheard ([The Done Part](the-done-part.md)).
+- A hygiene check fails a story accepted at landing that stands on the accept list with no such section.
 
 ## Spikes, Workshops And Experiments
 

@@ -19,13 +19,14 @@ The game grows in steady steps, and a mistake is caught while it is still cheap.
 | Stage | What It Is | Phases |
 |---|---|---|
 | [Concept](game-phases-concept.md) | divergent: everything can change and nothing is wrong | Idea, Gathering, Outline, Prototype |
-| [Design](game-phases-design.md) | convergent: the game is decided, on paper and in a first playable | Lore, World Building, Demo (optional), Gameplay, First Playable, Game Design |
+| [Design](game-phases-design.md) | convergent: the game is decided, on paper and in a first playable | Lore, World Building, Shaping and Demo (optional), Gameplay, First Playable, Game Design |
 | [Development](game-phases-development.md) | the designed game is built | Pre-Alpha, Alpha, Beta |
 | [Live](game-phases-live.md) | the game is out | Release, Aftercare, Post-Release |
 
 ## How To Apply
 
 - Concept is loose inside: its phases may overlap and loop back.
+- Concept's phases and Shaping accept at landing, and every other phase by verdict ([Work Workflow](../tickets-workflow/work-workflow.md#acceptance)).
 - For every rule about the current phase, Concept counts as one phase.
 - From Design on, a game is in one phase at a time.
 - Every phase holds for every game, even when it is short: Pong's world is a black void, and its story can be a single line. Demo is the one exception, taken where the look is the bigger unknown.

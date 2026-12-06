@@ -13,7 +13,7 @@ The director has an always open line to all of the work: every thought goes in a
 - Settles the small things itself: a recommended answer taken, a builder assigned, a drop or a promotion.
 - Records the director's go in the `go` field when the director gives one.
 - Sets a ticket's `feedback` field the moment the director gives feedback on it, and clears it once the feedback is worked in ([Work Tracking: The Lists](work-tracking-the-lists.md)).
-- Archives a ticket at its verdict ([Work Tracking](work-tracking.md#the-archive)).
+- Archives a ticket at its verdict, or a story accepted at landing as it lands ([Work Tracking](work-tracking.md#the-archive)).
 - Keeps every builder's slot full while a story with its go waits, at each turn of the director's and each landing ([Agent Roles](agent-roles.md#how-many)).
 - On a turn an event or another session opened, where the app starts no session, names the stories still waiting for the director to start, or starts them at the director's next turn.
 - Briefs a story with its go to a fresh builder once capacity allows and every story it waits on has landed on main, which puts it on the plan. A heal gets a builder of its own. Every brief follows [Agent Roles: Every Brief Says](agent-roles.md#every-brief-says).

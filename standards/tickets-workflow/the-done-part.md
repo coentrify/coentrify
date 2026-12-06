@@ -23,6 +23,7 @@ The director can tell quickly whether the work is really done.
 - What the director asked is a criterion, written in the ticket or not. Doing part of what the director asked, such as keeping some of what was asked removed, is an unmet criterion, and no choice of the build. The whole ask is built, and a reason to keep a part reaches the director as one push back. A go on a ticket makes none of its criteria the director's ask.
 - An unmet criterion the director asked for keeps the ticket open until the director answers. A Veto line then records the director's call.
 - An unmet criterion that a standard, a check or the conductor set is the conductor's call, weighed against the standards as they stand. A Veto line records the call and its reason, the conductor's report names it for the director's veto, and the ticket lands on it.
+- `### For The Director` names what the director must still see or hear before the work counts, such as an approval asked for or a sound unheard, and keeps a story accepted at landing on the accept list until then ([Work Workflow](work-workflow.md#acceptance)).
 - A ticket whose change holds beyond the project carries its draft for coentrify under `### Issue For Coentrify` ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
 - Code details stay in the commit messages.
 - A spike's Proof holds its findings, a line per criterion with how it was checked.

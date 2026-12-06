@@ -4,7 +4,7 @@ A story is one layer between the epic and the ticket: the unit the director refi
 
 - A story of product work is a stretch of the product the director uses from start to end.
 - A story of debt or docs is a group of tickets of one epic that share an area and the load of their checks.
-- A debt story gets a go and no verdict: it ends when its last ticket lands. A docs story gets the director's verdict, like a feature, since the director decides what the docs say.
+- A debt story gets a go and no verdict: it ends when its last ticket lands. A story accepted at landing gets a go and ends the same way ([Work Workflow](work-workflow.md#acceptance)). A docs story gets the director's verdict, like a feature, since the director decides what the docs say.
 - A debt story is cut in refinement to be light, with no browser suite, or heavy, never mixed.
 - A ticket names its story in its `story` field. Every ticket of the current phase stands in a story, a heal and an epic apart, so the planning page holds stories alone. A ticket not yet in a story waits on the refine list, marked to be put in one. A hygiene check fails a ticket of the current phase with neither a story nor that mark, and where the project files tickets through a script of its own, the script refuses to file such a ticket.
 - A story is a page in `stories` with an id of its own, `STORY-8`, and its epic in its `epic` field: what to use, and how to reach and test it: a seeded scenario, a level, an editor, or the wiki page for docs.

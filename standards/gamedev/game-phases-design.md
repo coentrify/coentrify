@@ -10,9 +10,13 @@ The skeleton of the lore, the red thread of the world: how the story starts, how
 
 The world itself: its places, how they connect and how big it is. A world the player finds the way in is built for it ([Wayfinding](wayfinding.md)). World Building's work is Lore tickets. Gate: does the world hold what the lore and the gameplay need?
 
+## Shaping
+
+Optional, with the Demo, right before it: every piece the demo needs takes its shape, round by round, the look, the assets and the layout. Every story of Shaping is refined and given a go, and accepted at landing ([Work Workflow](../tickets-workflow/work-workflow.md#acceptance)). Gate: are the shapes ready to finish?
+
 ## Demo
 
-Optional, for a game whose look is the bigger unknown: a prototype at a higher level, built before the gameplay is decided. A demo is one small part of the world that looks, feels and plays the way the game should, with the style sample, a machine or a minigame, and the core loop in it. Only what a demo holds is specced, so the rest stays open to try out, and what it teaches feeds Gameplay and the style. The industry also calls a demo a vertical slice. Gate: does the demo look, feel and play the way the game should?
+Optional, for a game whose look is the bigger unknown: a prototype at a higher level, built before the gameplay is decided. A demo is one small part of the world that looks, feels and plays the way the game should, with the style sample, a machine or a minigame, and the core loop in it. Only what a demo holds is specced, so the rest stays open to try out, and what it teaches feeds Gameplay and the style. The industry also calls a demo a vertical slice. The Demo completes and exports the demo from the shapes, and the director accepts each story. Done When lists the topics the demo needs, such as three vehicles, checked at the Demo's end. Gate: does the demo look, feel and play the way the game should?
 
 ## Gameplay
 
@@ -33,7 +37,7 @@ The world translated into the game's levels and features, represented by docs an
 ## The Order
 
 - Lore, World Building and Gameplay lean on each other.
-- When Design starts, the agent asks which is the bigger unknown, the look or the gameplay, and recommends a Demo where it is the look.
+- When Design starts, the agent asks which is the bigger unknown, the look or the gameplay, and recommends Shaping and a Demo where it is the look.
 - Each phase goes only as deep as its gate needs, and leaves the details as Content ([Processing The Ideas](../tickets-workflow/processing-the-ideas.md)).
 - The skeleton they decide is the frame: decided once and kept stable, so content fills its gaps later.
 - The order on this page is the default, and a phase gate may send the game back a phase.
