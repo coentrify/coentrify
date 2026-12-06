@@ -19,7 +19,7 @@ Every message from the director is handled at once, while the work keeps landing
 - Runs only for a docs sweep or to process a queue of tickets.
 - A docs sweep is docs work, with its go and its plan section.
 - The docs agent grooms under a docs ticket of its own, and the tickets it edits while doing so stay unassigned.
-- The docs agent's commit passes hygiene and the wiki build, since hygiene misses a dead link.
+- The docs agent's commit goes through the docs commit script with the hygiene check, the pre-commit hook holding every link and page it stages ([Parallel Agents](../tooling/parallel-agents.md#landing)).
 
 ## The Scout
 
