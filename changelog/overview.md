@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.6.2](0.6.2.md) - a round of four filings
+- [0.6.2](0.6.2.md) - a round of five filings: the wiki opened by its localhost address, acceptance at landing on every page, overviews in order, scripts that end as their event loop drains, and a cleanup that unlocks
 - [0.6.1](0.6.1.md) - a round of four filings: the story named on a wait, the lowest free agent number, an epic open until its gate, and the Wiki Start hook with an opt-in local domain
 - [0.6.0](0.6.0.md) - speed, of the work and of the product
 - [0.5.12](0.5.12.md) - every wait holds a cap, and the Wait Gate refuses a wait on a file with none
