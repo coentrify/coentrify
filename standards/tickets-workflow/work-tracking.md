@@ -73,6 +73,7 @@ A ticket is one file in its type's folder. A ticket's sections and front matter 
 - A version's changelog lists the tickets that landed in it, generated ([Changelog Per Version](../records/changelog-per-version.md)).
 - A story page is archived with its last ticket, at its verdict, or a debt story's or a story's accepted at landing at its last landing, to `archive/stories/`.
 - A dropped ticket is archived at once, and a workshop's ticket once its outcome is ready tickets, so no id is used twice. An epic is archived with its last ticket.
+- An epic of a phase that accepts at landing stays open until its phase's `Passed:` line is written, since its area takes its shape round by round, and is archived then if it holds no open ticket ([Work Tracking: Phases](work-tracking-phases.md)). A hygiene check fails an epic with no open ticket that stands open past its phase's `Passed:` line.
 - Archived tickets are never edited again. More work on an archived ticket's topic, a rework included, is a new ticket.
 - A link in the archive, or in a landed ticket outside the archive, is repointed when the page or the heading it names moves or is renamed, since a dead link fails the wiki's build or the anchor check.
 - Nothing on an archived page or a landed ticket changes but a repointed link's address and the draft for coentrify, which its filed issue's link replaces ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
