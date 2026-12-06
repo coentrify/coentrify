@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.6.0](0.6.0.md) - speed, of the work and of the product
 - [0.5.12](0.5.12.md) - every wait holds a cap, and the Wait Gate refuses a wait on a file with none
 - [0.5.11](0.5.11.md) - the Quiet Runner's cap warning names where the cap lives, and the environment variable as no fix
 - [0.5.10](0.5.10.md) - the feel of aiming, fighting and driving: Aim Feel, Combat Feel, Driving Feel and the Hidden Mercy pattern
