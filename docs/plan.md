@@ -4,8 +4,7 @@ Version 0.6.0: speed, of the work above all and of the product beside it, each c
 
 ## The Work
 
-- A docs commit that runs the commit-msg hook before any check, #283 (active)
-- The wiki's watcher ignoring the agents' worktrees by their path in the checkout, #284
+- The wiki's watcher ignoring the agents' worktrees by their path in the checkout, #284 (active)
 - The timed audit's findings on the agent's own pace: hooks cost about 25 milliseconds each, and twelve rules cost round trips, such as a small change taking the whole ticket path, suites on one worker, and staging apart from committing
 
 ## Flexibility

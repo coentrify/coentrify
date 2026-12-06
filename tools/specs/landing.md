@@ -42,6 +42,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 ## Docs Commit
 
 - The script refuses every call it can tell wrong before its first check runs, so a wrong call costs no check's time.
+- Before its first check, the script runs the commit-msg hook on its message, against a temporary index of the last commit with the listed paths staged, the way the commit stages them, through `GIT_INDEX_FILE`, so the real index stays as it was. A refusal names the hook's output and says no check ran. A repository with no commit-msg hook runs none.
 - The script runs every check it is given, then stages the paths it is given and commits them with the message, only when every check exits 0.
 - A listed path that is gone, such as a renamed page's old path, is staged as its deletion. A path that is not there and git does not know refuses.
 - With nothing beside its paths in the tree, the script records each check that passed against the tree it commits, as the main checks do.
@@ -97,6 +98,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - `docs-commit -m 'docs: x' --check build:wiki -- p` refuses, naming Parallel Agents and the hygiene check.
 - A docs commit of pages alone that names the wiki build refuses before any check runs, naming Parallel Agents, and one that names the hygiene check alone commits.
 - A docs commit of a path git never knew, and one with a message out of the commit form, each refuse with no check run.
+- A docs commit whose commit-msg hook refuses the message for its listed paths, such as a scope the archived ticket's id should hold, refuses with no check run and nothing staged, and one the hook passes commits.
 - A docs commit given a renamed page's old and new path commits the rename.
 - A docs commit with another agent's files staged commits its own paths alone, and leaves the others staged.
 - A push of main without a tag passes at once, with uncommitted work in the tree. A push with a version tag runs only the checks the record lacks for that tree, and closes on `passed: all <n> checks` or `failed: <checks>`.
