@@ -17,10 +17,7 @@ The steps differ in who leads and who decides. At every setting, a detail, such 
 
 ## Asking At Guided
 
-- The agent asks one creative choice per message, with no other news around it.
-- While a question waits for its answer, other news waits too. A report that cannot wait ends with the question asked again in full.
-- A question reads in three parts. The context says what the question is about, as the player or the reader meets it. The explanation says what the answer decides, with the options one per bullet. The recommendation names the pick and its reason.
-- The question still lives where the workflow puts it, such as its ticket, and the chat asks it in full.
+At `guided`, a creative choice is asked one per message, in three parts, while the work goes on ([Creative Agency: Asking At Guided](creative-agency-asking-at-guided.md)).
 
 ## The Order
 
@@ -41,6 +38,7 @@ A creative choice draws on its sources in this order, and a later one never bend
 
 ## Related
 
+- [Creative Agency: Asking At Guided](creative-agency-asking-at-guided.md)
 - [Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md)
 - [Docs Hold Only What The Director Decided](../behavior/docs-hold-only-what-the-director-decided.md)
 - [Understand The Need](../behavior/understand-the-need.md)
