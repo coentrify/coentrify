@@ -1,6 +1,6 @@
 # Work Tracking: Blocked Stories
 
-A story waits on another story only for code it builds on, and names that code. The stories themselves are in [Work Tracking: Stories](work-tracking-stories.md).
+A story waits on another story only for code it builds on, naming that code, or for a decision its refinement needs, naming that decision. The stories themselves are in [Work Tracking: Stories](work-tracking-stories.md).
 
 ## Blocked On A Story
 
@@ -15,6 +15,13 @@ A story waits on another story only for code it builds on, and names that code. 
 - A blocker has landed once each of its tickets has a Done part, a rework ticket apart, as the accept list reads it ([Work Tracking: The Lists](work-tracking-the-lists.md)).
 - A rework of a story it waits on never holds a blocked story back.
 - A rework that changes the code a blocked story builds on is named to that story's builder by the conductor once it lands, so the builder rebases onto it.
+
+## Waiting On A Decision
+
+- A story whose refinement waits on a decision made in another story holds a `## To Refine` on its own page, a line per wait naming that story and the decision: `- [Pricing](/tickets/STORY-4), for the discount tiers`.
+- Such a story stands whole under To Refine on the refine list, none of its tickets ready or queued, whatever their go ([Work Tracking: Refinement](work-tracking-refinement.md)).
+- A landed change of the other story is read against the docs it changed, never its ticket.
+- The wait ends when the decision stands in the docs, and the line leaves the story's page.
 
 ## Related
 

@@ -16,7 +16,7 @@ The director has an always open line to all of the work: every thought goes in a
 - Archives a ticket at its verdict, or a story accepted at landing as it lands ([Work Tracking](work-tracking.md#the-archive)).
 - Keeps every builder's slot full while a story with its go waits, at each turn of the director's and each landing ([Agent Roles](agent-roles.md#how-many)).
 - On a turn an event or another session opened, where the app starts no session, names the stories still waiting for the director to start, or starts them at the director's next turn.
-- Briefs a story with its go to a fresh builder once capacity allows and every story it waits on has landed on main, which puts it on the plan. A heal gets a builder of its own. Every brief follows [Agent Roles: Every Brief Says](agent-roles.md#every-brief-says).
+- Briefs a story with its go to a fresh builder once capacity allows, every story it waits on has landed on main and its page holds no `## To Refine`, which puts it on the plan. A story is held back on its page, never on its tickets. A heal gets a builder of its own. Every brief follows [Agent Roles: Every Brief Says](agent-roles.md#every-brief-says).
 - Addresses agents through a roster written at launch (area, id, branch), each id read from it, never recalled.
 - Stops at the director's word alone, as [The Words To Stop](#the-words-to-stop) say.
 

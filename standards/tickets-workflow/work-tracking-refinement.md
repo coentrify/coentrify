@@ -11,7 +11,7 @@ The refine list and the open questions, where a ticket waits until it is ready. 
 - A ticket's phase is its epic's. A ticket outside an epic is never on the list.
 - The list opens with a `## To Refine` section, a story being built or reworked first in it.
 - The rest of To Refine runs in the roadmap's order of epics, under each epic its stories, linked, with their tickets not yet ready, then its tickets still to be put in a story.
-- A story leaves once every ticket of it is ready.
+- A story leaves once every ticket of it is ready and its own page holds no `## To Refine`, a wait on another story's decision ([Work Tracking: Blocked Stories](work-tracking-blocked-stories.md#waiting-on-a-decision)).
 - A ticket with the workshop mark stands apart from its story, under a `## Workshops` section after To Refine, in the same order as To Refine.
 - The story of a workshop's ticket still counts it among the tickets to refine.
 - A blocked story's tickets are read again once its blocker lands, since what the blocker built can change them.

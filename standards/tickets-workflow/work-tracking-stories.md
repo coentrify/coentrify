@@ -12,7 +12,8 @@ A story is one layer between the epic and the ticket: the unit the director refi
 - A story's done list runs newest first, and each line ends with the date and time its ticket was done, read from its landing commit: `` `2026-12-31` `11:23` ``.
 - The director gives a story's go and verdict by its id: `STORY-8 go`, `STORY-8 accepted`.
 - A story is sized to fit one builder's context. A story that does not fit is split in refinement.
-- A ticket waits only inside its story: its Depends On names tickets of its own story, the builder's order.
+- A ticket waits only inside its story: its Depends On and its To Refine name tickets of its own story alone, the builder's order. A wait on another story stands on the story's page ([Work Tracking: Blocked Stories](work-tracking-blocked-stories.md)).
+- A hygiene check fails an open ticket whose To Refine or Depends On links an open ticket of another story, and its failure names the fix: the wait moves to the story's page.
 - A story can be blocked on a story, the level the go is given at, for code it builds on alone ([Work Tracking: Blocked Stories](work-tracking-blocked-stories.md)).
 - The director's findings on a story become new tickets in it, each tagged with the landed ticket it redoes in its `rework` field, so rework is counted and its causes are found. A landed ticket is never reopened, and nothing in it changes but a link whose page moves and the draft for coentrify once its issue is filed ([Work Tracking](work-tracking.md#the-archive)).
 
