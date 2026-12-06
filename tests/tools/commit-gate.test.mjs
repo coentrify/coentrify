@@ -23,12 +23,22 @@ const PASSES = [
   'ls; git tag -l',
   'ls; git tag | sort',
   'ls; git tag --sort=-v:refname',
+  'git add -- docs/a.md b.md && git diff --cached --name-status && git commit -m "docs: a" -- b.md docs/a.md',
+  'git add -- docs/a.md && git commit -m x -- docs/a.md',
 ];
 const REFUSES = [
   'npm test; git commit -m x',
   'npm test | tail -3 && git commit -m x',
   'npm test | tail -3; rc=$?; [ $rc -eq 0 ] && git commit -m x',
   'git add a && git commit -m x',
+  'git add -- a && git commit -m x',
+  'git add -- a b && git commit -m x -- a',
+  'git add -- docs/ && git commit -m x -- docs/',
+  'git add -- "*.md" && git commit -m x -- "*.md"',
+  'git add -- . && git commit -m x -- .',
+  'git add -A -- a && git commit -m x -- a',
+  'git add -- a; git commit -m x -- a',
+  'git add -- a || true && git commit -m x -- a',
   'ls; git tag v1',
 ];
 

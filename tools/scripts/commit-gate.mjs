@@ -7,7 +7,8 @@
 // It reads the command and nothing else. It refuses a git commit or a git tag that runs right after a ;, or
 // follows a check piped into grep, tail or head anywhere before it, since the pipe hides the check's exit
 // code. It refuses a git commit that follows a git add in the same command, since the staged list was not
-// read in between. What is quoted, a heredoc body, a command substitution and a comment are ignored, so a
+// read in between, apart from one form: git add -- <paths> && ... && git commit ... -- <paths>, the same plain
+// paths in both, joined by && alone, which commits only what it stages and stops at a bad pathspec. What is quoted, a heredoc body, a command substitution and a comment are ignored, so a
 // message with a ; in it passes. A git tag that only lists tags passes. A refusal exits 2 with its reason,
 // which Claude Code hands back to the agent.
 import { readFileSync } from 'node:fs';
@@ -19,16 +20,21 @@ const REFUSAL =
   'Save the output and the code instead, and read the output: ' +
   '`check >check.log 2>&1; rc=$?; [ $rc -eq 0 ] && git commit ...` (Gate Commits On Exit Codes).';
 const STAGING_REFUSAL =
-  'Refused: a commit must not follow a git add in the same command. ' +
-  'Stage in one command, read the staged list with `git diff --cached --name-status`, ' +
+  'Refused: a commit follows a git add in the same command, outside the one form that commits only what it stages. ' +
+  'Name the same plain paths after -- in both, joined by &&: ' +
+  '`git add -- a b && git diff --cached --name-status && git commit -m ... -- a b`. ' +
+  'Or stage in one command, read the staged list with `git diff --cached --name-status`, ' +
   'and commit in the next (Verify Staging Before Committing).';
 const HEREDOC = /^<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/;
 const COMMIT = /^\s*(?:\w+=\S+\s+)*git(?:\s+-[cC]\s+\S+)*\s+(commit|tag)\b([\s\S]*)$/;
 const ADD = /^\s*(?:\w+=\S+\s+)*git(?:\s+-[cC]\s+\S+)*\s+add\b/;
+const PLAIN_ADD = /^\s*git\s+add\s+--\s+(.+?)\s*$/;
+const AFTER_DASHES = /\s--\s+(.+?)\s*$/;
+const PLAIN_PATH = /^[\w@+.-][\w@+./-]*$/;
 const TAG_LISTING = /^\s*(?:$|\||-l\b|--list\b|-n\d*\b|--(?:sort|contains|no-contains|merged|no-merged|points-at|format|column)\b)/;
 const FILTER_PIPE = /\|\s*(?:grep|egrep|fgrep|tail|head)\b/;
 const OPERATORS = /(&&|\|\||;|\n)/;
-const QUOTED = 'Q';
+const QUOTED = '"Q"';
 
 function skipDoubleQuoted(text, start) {
   let index = start;
@@ -119,13 +125,40 @@ function ungated(command) {
   });
 }
 
+// The plain paths a segment names after its --, or undefined where one is quoted, a glob, a folder or a dot,
+// which could stage more than its name says.
+function plainPaths(list) {
+  const paths = list.split(/\s+/);
+  const plain = paths.every((path) => PLAIN_PATH.test(path) && !path.endsWith('/') && path !== '.' && path !== '..' && !path.includes('..'));
+  return plain ? paths : undefined;
+}
+
+// Whether a commit names after its -- exactly the plain paths its add named, so it commits only what it
+// staged, whatever else stands in the index.
+function samePaths(added, commit) {
+  const list = commit.match(AFTER_DASHES)?.[1];
+  const committed = list === undefined ? undefined : plainPaths(list);
+  return added !== undefined && committed !== undefined && added.length === committed.length && added.every((path) => committed.includes(path));
+}
+
 function unread(command) {
+  const parts = scan(command, 0, false)[0].split(OPERATORS);
   let added = false;
-  for (const segment of scan(command, 0, false)[0].split(OPERATORS)) {
-    if (ADD.test(segment)) {
+  let addedPaths;
+  for (let index = 0; index < parts.length; index += 1) {
+    const part = parts[index];
+    if (index % 2 === 1) {
+      if (part !== '&&') {
+        addedPaths = undefined;
+      }
+    } else if (ADD.test(part)) {
+      const list = added ? undefined : part.match(PLAIN_ADD)?.[1];
+      addedPaths = list === undefined ? undefined : plainPaths(list);
       added = true;
-    } else if (added && segment.match(COMMIT)?.[1] === 'commit') {
-      return true;
+    } else if (added && part.match(COMMIT)?.[1] === 'commit') {
+      if (!samePaths(addedPaths, part)) {
+        return true;
+      }
     }
   }
   return false;
