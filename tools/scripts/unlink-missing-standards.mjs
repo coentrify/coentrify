@@ -18,6 +18,7 @@
 // page rests on, so the agent offers that standard to the director.
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
+import { Exit } from './exit.mjs';
 
 const DEFAULT_FOLDER = 'standards';
 const MARKDOWN_EXTENSION = '.md';
@@ -183,7 +184,7 @@ try {
 }
 if (!isFolder) {
   console.error(`unlink: the folder ${folder} does not exist`);
-  process.exit(1);
+  throw new Exit(1);
 }
 let total = 0;
 let changedPages = 0;

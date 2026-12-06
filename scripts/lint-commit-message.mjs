@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { attributedLine, messageLines } from '../tools/scripts/attribution-check.mjs';
+import { Exit } from '../tools/scripts/exit.mjs';
 
 const TYPES = ['feat', 'fix', 'chore', 'docs', 'refactor', 'revert'];
 const SUBJECT = new RegExp(`^(${TYPES.join('|')})(\\([^()]+\\))?: [a-z]`);
@@ -10,7 +11,7 @@ const ATTRIBUTION_RULE = 'No Attribution in Commits';
 
 function fail(message) {
   console.error(`commit: ${message}`);
-  process.exit(1);
+  throw new Exit(1);
 }
 
 const [file] = process.argv.slice(2);

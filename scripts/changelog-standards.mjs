@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
+import { Exit } from '../tools/scripts/exit.mjs';
 
 const STANDARDS_FOLDER = 'standards';
 const CHANGELOG_FOLDER = 'changelog';
@@ -28,7 +29,7 @@ function git(args) {
 
 function fail(message) {
   console.error(`changelog: ${message}`);
-  process.exit(1);
+  throw new Exit(1);
 }
 
 function number(count) {
@@ -185,7 +186,7 @@ if (process.argv.includes(CHECK_FLAG)) {
   if (rebuilt !== text) {
     fail(`${page} does not match what changed since ${tag}: run npm run changelog:standards`);
   }
-  process.exit(0);
+  throw new Exit(0);
 }
 writeFileSync(page, rebuilt);
 console.log(`changelog: ${page} lists ${entries.length} standards changed since ${tag}`);

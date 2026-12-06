@@ -23,6 +23,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A step that exits with an error makes the landing exit with an error and print the step's output. The merge stays on main, and the step's fix is the next work.
 - A step the commit's hooks need runs before the merge commit: the merge runs with `--no-commit`, the step runs in the main checkout, and the commit follows. Installing the packages when `package-lock.json` changes is such a step in every project, so the hooks run on the packages the branch names, a newer coentrify included.
 - A copy clones where the disk allows, through the system's own copy, `cp -c` say: a runtime's file copy can write every byte on a disk that clones.
+- Each script ends with its exit code as soon as it prints its last line, its event loop drained, never by `process.exit()` ([A Script Ends As Its Event Loop Drains](../../standards/scripts/a-script-ends-as-its-event-loop-drains.md)).
 - The script's last line names the steps that follow, in order: the builder's session ended, then the cleanup script's command for the branch ([Cleanup](#cleanup)). For a branch with no worktree of its own, the cleanup deletes the branch alone.
 
 ## Main Checks

@@ -20,6 +20,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { finish, git, project, stagedPaths } from './docs-checks.mjs';
+import { Exit } from './exit.mjs';
 
 const NAME = 'coentrify.json';
 const FILE = 'coentrify.json';
@@ -176,7 +177,7 @@ const staged = process.argv.includes(STAGED_FLAG);
 const READS = [FILE, 'package.json', 'package-lock.json'];
 const standardsRoot = `${project().standards}/`;
 if (staged && !stagedPaths().some((path) => READS.includes(path) || path.startsWith(standardsRoot))) {
-  process.exit(0);
+  throw new Exit(0);
 }
 const inIndex = staged && spawnSync('git', ['cat-file', '-e', `:${FILE}`]).status === 0;
 if (!inIndex && !existsSync(FILE)) {

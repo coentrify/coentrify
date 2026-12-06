@@ -12,6 +12,7 @@
 // project has no index.
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { Exit } from './exit.mjs';
 
 const INDEX_PAGE = 'overview.md';
 const CAP = 10_000;
@@ -22,7 +23,7 @@ const LINK = /^\s*-\s*\[[^\]]+\]\(([^)\s#]+\.md)(?:#[^)]*)?\)/;
 const config = existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {};
 const index = join(config.folders?.standards ?? 'standards', INDEX_PAGE);
 if (!existsSync(index)) {
-  process.exit(0);
+  throw new Exit(0);
 }
 let inside = false;
 const pages = [];

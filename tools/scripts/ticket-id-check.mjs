@@ -17,6 +17,7 @@
 import { readFileSync } from 'node:fs';
 import { messageLines } from './attribution-check.mjs';
 import { git, project, stagedText } from './docs-checks.mjs';
+import { Exit } from './exit.mjs';
 
 const TICKETS = 'tickets';
 const MARKDOWN = '.md';
@@ -32,11 +33,11 @@ const STORY_FIELD = /^story:\s*([A-Z][A-Z0-9]*-\d+)\s*$/m;
 const [file] = process.argv.slice(2);
 if (file === undefined) {
   console.error('ticket-id: name the file that holds the message, as the commit-msg hook hands it');
-  process.exit(2);
+  throw new Exit(2);
 }
 const { docs, workflow } = project();
 if (workflow !== TICKETS) {
-  process.exit(0);
+  throw new Exit(0);
 }
 const staged = git(['diff', '--cached', '--name-status', '-M'])
   .split('\n')
@@ -61,10 +62,10 @@ const subject = messageLines(readFileSync(file, 'utf8')).find((line) => line.tri
 const scope = subject.match(SCOPE)?.[1];
 if (archived.length > 0 && !MERGE_SUBJECT.test(subject) && !archived.includes(scope) && !(story !== undefined && scope === story)) {
   console.error(`ticket-id: "${subject}" brings ${archived.join(', ')} into the archive without its id as its scope. Write it as docs(${archived[0]}): description (Commits, Ticket Scope)`);
-  process.exit(1);
+  throw new Exit(1);
 }
 if (code.length > 0 && !MERGE_SUBJECT.test(subject) && !(scope && ID.test(scope))) {
   const shown = code.slice(0, SHOWN_FILES).join(', ') + (code.length > SHOWN_FILES ? ' and more' : '');
   console.error(`ticket-id: "${subject}" commits code or tests, ${shown}, without a ticket's or a story's id as its scope. Write it as feat(FEAT-123): description (Commits, Ticket Scope)`);
-  process.exit(1);
+  throw new Exit(1);
 }

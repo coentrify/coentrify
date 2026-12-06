@@ -9,6 +9,7 @@
 // copies it whole into its reply, and a warning goes on stderr. The link always ends in a letter, a digit
 // or an escape, so a chat that drops trailing punctuation from a bare link keeps it whole.
 import { existsSync, readFileSync } from 'node:fs';
+import { Exit } from './exit.mjs';
 
 const USAGE = 'usage: issue-link.mjs <draft> [source]';
 const CONFIG = 'coentrify.json';
@@ -30,13 +31,13 @@ function encode(text) {
 
 function fail(message) {
   console.error(`issue-link: ${message}`);
-  process.exit(1);
+  throw new Exit(1);
 }
 
 const args = process.argv.slice(2);
 if (args.length < 1 || args.length > 2 || args.some((arg) => arg.startsWith('-'))) {
   console.error(USAGE);
-  process.exit(2);
+  throw new Exit(2);
 }
 const [draft, given] = args;
 if (!existsSync(draft)) {

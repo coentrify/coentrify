@@ -13,6 +13,7 @@
 // which Claude Code hands back to the agent.
 import { readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
+import { Exit } from './exit.mjs';
 
 const REFUSAL =
   "Refused: a commit or tag must hang on the check's exit code with &&, nothing in between. " +
@@ -174,6 +175,6 @@ if (isEntryPoint(import.meta.url)) {
   const found = refusals(payload.tool_input?.command ?? '');
   if (found.length > 0) {
     console.error(found.join('\n'));
-    process.exit(2);
+    throw new Exit(2);
   }
 }

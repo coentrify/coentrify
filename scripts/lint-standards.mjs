@@ -545,4 +545,4 @@ console.log(`standards: ${budget.length} over their word budget${budgetFix}`);
 for (const error of errors) {
   console.error(`standards: ${error}`);
 }
-process.exit(errors.length > 0 ? 1 : 0);
+process.exitCode = errors.length > 0 ? 1 : 0;

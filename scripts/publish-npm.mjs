@@ -3,6 +3,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { latestVersion } from './latest-version.mjs';
+import { Exit } from '../tools/scripts/exit.mjs';
 
 const PACKAGE_FOLDER = 'npm';
 const PACKAGE_FILES = ['package.json', 'README.md', 'bin'];
@@ -22,7 +23,7 @@ function run(command, args, options = {}) {
 
 function fail(message) {
   console.error(`publish: ${message}`);
-  process.exit(1);
+  throw new Exit(1);
 }
 
 function isPublished(name, version) {

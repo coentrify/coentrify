@@ -13,6 +13,7 @@
 // on a file, pass. A refusal exits 2 with its reason, which Claude Code hands back to the agent.
 import { readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
+import { Exit } from './exit.mjs';
 
 const CAPPED_WAIT = "`timeout 600 sh -c 'until [ -s run.log ]; do sleep 5; done'`";
 const REFUSAL =
@@ -54,6 +55,6 @@ if (isEntryPoint(import.meta.url)) {
   const found = refusals(payload.tool_input?.command ?? '');
   if (found.length > 0) {
     console.error(found.join('\n'));
-    process.exit(2);
+    throw new Exit(2);
   }
 }

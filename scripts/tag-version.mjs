@@ -3,6 +3,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { latestVersion, versionPage } from './latest-version.mjs';
+import { Exit } from '../tools/scripts/exit.mjs';
 
 const CHANGELOG_FOLDER = 'changelog';
 const REMOTE = 'origin';
@@ -18,7 +19,7 @@ function run(command, args) {
 
 function fail(message) {
   console.error(`tag: ${message}`);
-  process.exit(1);
+  throw new Exit(1);
 }
 
 function hasRelease(tag) {
@@ -47,7 +48,7 @@ const notes = `${summary}\n\nEvery standard that changed in this version is name
 
 if (process.argv.includes(NOTES_FLAG)) {
   process.stdout.write(notes);
-  process.exit(0);
+  throw new Exit(0);
 }
 
 const tagged = run('git', ['ls-remote', '--tags', REMOTE, `refs/tags/${tag}`]) !== '';

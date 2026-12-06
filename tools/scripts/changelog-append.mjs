@@ -11,6 +11,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { Exit } from './exit.mjs';
 
 const CHANGED = 'Changed';
 const SECTION = /^## (.+)$/gm;
@@ -23,13 +24,13 @@ const RULE = '(Changelog Per Version, Without Tickets)';
 
 function refuse(message) {
   console.error(`changelog: ${message} ${RULE}`);
-  process.exit(1);
+  throw new Exit(1);
 }
 
 const [page, entry] = process.argv.slice(2);
 if (page === undefined || entry === undefined) {
   console.error(`changelog: usage: changelog-append.mjs <page> <entry>, the entry one bullet, ${SHAPE}`);
-  process.exit(2);
+  throw new Exit(2);
 }
 if (!existsSync(page)) {
   refuse(`${page} does not exist. Name the version's page, which holds one ## ${CHANGED} list.`);

@@ -28,6 +28,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { finish, git, isKnowledgePage, project, proseLines, stagedText, stagesAny } from './docs-checks.mjs';
 import { headingSlug } from './heading-slug.mjs';
+import { Exit } from './exit.mjs';
 
 const NAME = 'names';
 const FIX_FLAG = '--fix';
@@ -58,12 +59,12 @@ const args = process.argv.slice(2);
 const fix = args.includes(FIX_FLAG);
 if (args.some((arg) => arg !== FIX_FLAG)) {
   console.error(`${NAME}: ${args.join(' ')} is no argument the script takes, and nothing changed. ${USAGE}`);
-  process.exit(2);
+  throw new Exit(2);
 }
 
 const { docs, standards } = project();
 if (!fix && !stagesAny({ folders: [docs], files: ['coentrify.json'] })) {
-  process.exit(0);
+  throw new Exit(0);
 }
 const content = posix.join(docs, CONTENT_FOLDER);
 const listed = (output) => output.split(SEPARATOR).filter(Boolean);

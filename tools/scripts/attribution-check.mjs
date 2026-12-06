@@ -11,6 +11,7 @@
 // commit shows below it never reaches the message.
 import { readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
+import { Exit } from './exit.mjs';
 
 const SCISSORS = /^# -+ >8 -+$/;
 const COMMENT = /^#/;
@@ -34,11 +35,11 @@ if (isEntryPoint(import.meta.url)) {
   const [file] = process.argv.slice(2);
   if (file === undefined) {
     console.error('attribution: name the file that holds the message, as the commit-msg hook hands it');
-    process.exit(2);
+    throw new Exit(2);
   }
   const attributed = attributedLine(messageLines(readFileSync(file, 'utf8')));
   if (attributed !== undefined) {
     console.error(`attribution: "${attributed.trim()}" is attribution. A commit message holds only the message, so take the line out (Commits, No Attribution)`);
-    process.exit(1);
+    throw new Exit(1);
   }
 }

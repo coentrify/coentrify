@@ -16,6 +16,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { git, project } from './docs-checks.mjs';
+import { Exit } from './exit.mjs';
 
 const LOG_FOLDER = 'records/log';
 const AT_FLAG = '--at';
@@ -37,13 +38,13 @@ function clock() {
   const args = process.argv.slice(2);
   if (args.includes(HELP_FLAG)) {
     console.log(USAGE);
-    process.exit(0);
+    throw new Exit(0);
   }
   const index = args.indexOf(AT_FLAG);
   const known = args.length === 0 || (args.length === 2 && index === 0);
   if (!known) {
     console.error(`log: ${args.join(' ')} is no argument the script takes, and nothing was appended. ${USAGE}`);
-    process.exit(2);
+    throw new Exit(2);
   }
   if (index === -1) {
     return new Date();
@@ -51,7 +52,7 @@ function clock() {
   const at = new Date(args[index + 1] ?? '');
   if (Number.isNaN(at.getTime())) {
     console.error(`log: ${AT_FLAG} takes a local date and time, such as 2026-09-14T21:00`);
-    process.exit(2);
+    throw new Exit(2);
   }
   return at;
 }

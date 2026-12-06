@@ -12,6 +12,7 @@
 // a creative choice in full. A refusal exits 2 with its reason, which Claude Code hands back to the agent.
 import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint, proseLines } from './docs-checks.mjs';
+import { Exit } from './exit.mjs';
 
 const GUIDED = 'guided';
 const REFUSAL =
@@ -71,6 +72,6 @@ if (isEntryPoint(import.meta.url)) {
   const config = existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {};
   if (payload.stop_hook_active !== true && config.agency !== GUIDED && laysOutOptions(lastReply(payload))) {
     console.error(REFUSAL);
-    process.exit(2);
+    throw new Exit(2);
   }
 }

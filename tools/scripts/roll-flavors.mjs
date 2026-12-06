@@ -25,6 +25,7 @@
 import { randomInt } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { Exit } from './exit.mjs';
 
 const USAGE = 'usage: roll-flavors.mjs check [doc], roll-flavors.mjs roll <layer> [doc], or roll-flavors.mjs weigh [doc]';
 const DEFAULT_DOC = 'docs/flavors.md';
@@ -54,7 +55,7 @@ const pages = new Map();
 
 function fail(message) {
   console.error(`flavors: ${message}`);
-  process.exit(1);
+  throw new Exit(1);
 }
 
 // Every layer of Game Flavors, top down, with its flavors by name.
@@ -239,7 +240,7 @@ const [command, ...rest] = process.argv.slice(2);
 const takesDoc = (command === 'check' || command === 'weigh') && rest.length <= 1;
 if (!takesDoc && !(command === 'roll' && rest.length >= 1 && rest.length <= 2)) {
   console.error(USAGE);
-  process.exit(2);
+  throw new Exit(2);
 }
 const all = layers();
 const layer = command === 'roll' ? rest[0] : null;
@@ -261,7 +262,7 @@ if (command === 'check') {
   if (newLayers.size) {
     console.log(`Layers the catalog lacks, to file with coentrify: ${[...newLayers].join(', ')}.`);
   }
-  process.exit(0);
+  throw new Exit(0);
 }
 
 if (command === 'weigh') {
@@ -288,7 +289,7 @@ if (command === 'weigh') {
       console.log(`\n${label}:\n${list([...stances[kind]].map(([flavorName, reason]) => `${flavorName} - ${reason}`))}`);
     }
   }
-  process.exit(0);
+  throw new Exit(0);
 }
 
 if (!all.has(layer)) {

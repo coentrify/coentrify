@@ -30,6 +30,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { posix } from 'node:path';
 import { finish, git, isDocsPage, project, proseLines, stagesAny } from './docs-checks.mjs';
 import { headingSlug } from './heading-slug.mjs';
+import { Exit } from './exit.mjs';
 
 const NAME = 'anchors';
 const LINK = /\]\(([^)\s#]*)(?:#([^)\s]+))?\)/g;
@@ -51,7 +52,7 @@ const FENCE = '```';
 
 const { docs, standards, modules } = project();
 if (!stagesAny({ folders: [docs, standards], files: ['coentrify.json'] })) {
-  process.exit(0);
+  throw new Exit(0);
 }
 const DECISIONS = 'decisions.md';
 const INDEX_PAGE = 'overview.md';

@@ -13,6 +13,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { git } from './docs-checks.mjs';
+import { Exit } from './exit.mjs';
 
 const TITLE = '# Healing Log';
 const SEPARATOR = ' - ';
@@ -21,13 +22,13 @@ const RULE = '(Healing Log)';
 
 function refuse(message) {
   console.error(`healing: ${message} ${RULE}`);
-  process.exit(1);
+  throw new Exit(1);
 }
 
 const [log, wrong, changed, named] = process.argv.slice(2);
 if (log === undefined) {
   console.error('healing: usage: healing-append.mjs <log> <what went wrong> <what changed> [commit]');
-  process.exit(2);
+  throw new Exit(2);
 }
 let commit = named ?? git(['rev-parse', '--short', 'HEAD']).trim();
 if (named !== undefined && named.trim() !== '') {

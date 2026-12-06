@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Exit } from './exit.mjs';
 
 const PROJECT_FILE = 'coentrify.json';
 const DEFAULT_DOCS = 'docs';
@@ -180,5 +181,5 @@ export function finish(name, problems) {
   for (const problem of problems) {
     console.error(`- ${problem}`);
   }
-  process.exit(1);
+  throw new Exit(1);
 }

@@ -1,4 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
+import { Exit } from '../tools/scripts/exit.mjs';
 
 const STANDARDS_FOLDER = 'standards';
 const INDEX_PAGE = 'overview.md';
@@ -26,7 +27,7 @@ const pages = (
 
 if (pages.length === 0) {
   console.log(`specifics: no standard changed since ${tag}`);
-  process.exit(0);
+  throw new Exit(0);
 }
 
 const prompt = `You check the standards of coentrify for content left over from one project. Coentrify is a set of generic standards that any project adopts, so every line has to make sense to a reader in a project they have never seen.
@@ -59,13 +60,13 @@ const run = spawnSync(
 );
 if (run.status !== 0) {
   console.error(`specifics: the agent did not finish: ${run.stderr.trim()}`);
-  process.exit(2);
+  throw new Exit(2);
 }
 const output = run.stdout.trim();
 console.log(output);
 const count = output.match(COUNT_LINE);
 if (!count) {
   console.error('specifics: the agent gave no FINDINGS line, so the check did not pass');
-  process.exit(2);
+  throw new Exit(2);
 }
-process.exit(Number(count[1]) === 0 ? 0 : 1);
+throw new Exit(Number(count[1]) === 0 ? 0 : 1);

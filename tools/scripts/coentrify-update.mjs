@@ -33,6 +33,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
+import { Exit } from './exit.mjs';
 
 const FILE = 'coentrify.json';
 const APPLY_FLAG = '--apply';
@@ -71,7 +72,7 @@ const ON_WINDOWS = process.platform === 'win32';
 
 function fail(message) {
   console.error(message);
-  process.exit(1);
+  throw new Exit(1);
 }
 
 function versionKey(version) {
@@ -419,7 +420,7 @@ const adopting = args[0] === ADOPT_FLAG;
 const targets = adopting ? args.slice(1) : [];
 if (adopting ? targets.length === 0 || targets.some((arg) => arg.startsWith('-')) : args.some((arg) => arg !== APPLY_FLAG)) {
   console.error(USAGE);
-  process.exit(2);
+  throw new Exit(2);
 }
 const apply = args.includes(APPLY_FLAG);
 const config = JSON.parse(readFileSync(FILE, 'utf8'));
@@ -434,11 +435,11 @@ const current = `${NODE_MODULES}/${packageName}/${SOURCE_FOLDER}`;
 const folder = config.folders[STANDARDS];
 if (adopting) {
   adopt(targets);
-  process.exit(0);
+  throw new Exit(0);
 }
 if (compareVersions(end, start) <= 0) {
   console.log(`update: the project is at ${start}, and the installed ${packageName} ${end} is no newer. Raise it first: npm install --save-dev ${packageName}@latest`);
-  process.exit(0);
+  throw new Exit(0);
 }
 if (compareVersions(start, FIRST_VERSION_ON_NPM) < 0) {
   fail(`update: the project is at ${start}, from before ${FIRST_VERSION_ON_NPM}. It sets coentrify up again, the way the onboarding says for an earlier coentrify.`);

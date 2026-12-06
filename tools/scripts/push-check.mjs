@@ -11,6 +11,7 @@
 // nothing offline. A linked worktree, another branch and a main without an upstream pass.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
+import { Exit } from './exit.mjs';
 
 const MAIN = 'main';
 const AUTOMATIC = 'automatic';
@@ -25,14 +26,14 @@ const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
 const config = existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {};
 const push = config.push ?? (AUTOMATIC_AGENCIES.has(config.agency) ? AUTOMATIC : 'review');
 if (payload.stop_hook_active === true || push !== AUTOMATIC) {
-  process.exit(0);
+  throw new Exit(0);
 }
 const linked = git('rev-parse', '--git-dir') !== git('rev-parse', '--git-common-dir');
 if (linked || git('rev-parse', '--abbrev-ref', 'HEAD') !== MAIN || git('rev-parse', '--abbrev-ref', `${MAIN}@{upstream}`) === undefined) {
-  process.exit(0);
+  throw new Exit(0);
 }
 const ahead = Number(git('rev-list', '--count', `${MAIN}@{upstream}..${MAIN}`) ?? 0);
 if (ahead > 0) {
   console.error(`main is ${ahead} commit${ahead === 1 ? '' : 's'} ahead of its upstream, and push is automatic. Push main and any tag this turn added, by name: git push origin main <tag> (A Turn's Records Land Together)`);
-  process.exit(2);
+  throw new Exit(2);
 }

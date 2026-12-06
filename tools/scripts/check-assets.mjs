@@ -30,6 +30,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Exit } from './exit.mjs';
 
 const USAGE = 'usage: check-assets.mjs [design folder]';
 const DEFAULT_DESIGN = 'docs/design';
@@ -200,7 +201,7 @@ function pagesIn(path) {
 const args = process.argv.slice(2);
 if (args.length > 1 || args.some((arg) => arg.startsWith('-'))) {
   console.error(USAGE);
-  process.exit(2);
+  throw new Exit(2);
 }
 const design = args[0] ?? DEFAULT_DESIGN;
 const docs = dirname(design);
@@ -208,7 +209,7 @@ const stylePath = join(design, STYLE);
 const types = folders(design);
 if (types.length === 0 && !existsSync(stylePath)) {
   console.log(`assets: ${design} holds no assets yet.`);
-  process.exit(0);
+  throw new Exit(0);
 }
 
 const problems = [];
@@ -399,6 +400,6 @@ for (const type of types) {
 
 if (problems.length) {
   console.error(`assets: ${problems.length} problem${problems.length === 1 ? '' : 's'}\n${problems.map((problem) => `- ${problem}`).join('\n')}`);
-  process.exit(1);
+  throw new Exit(1);
 }
 console.log(`assets: the style, ${blueprints} blueprints and ${models} models in ${design} hold.`);

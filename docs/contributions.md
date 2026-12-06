@@ -18,6 +18,11 @@ An issue takes the shape that [File A Change With Coentrify](../standards/behavi
 
 - Work toward a version happens on a branch named after that version, such as `version-0.0.5`.
 
+## Calling A Version
+
+- Before the director is asked to call a version, the open issues are listed again, and each one filed since the version's plan was written is brought to the director first, one by one.
+- A version is called only when no new issue waits.
+
 ## The Changelog
 
 - Every standard a commit changes is named on the page of the version in progress, a link fixed in a rename included.
