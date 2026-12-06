@@ -20,6 +20,7 @@ The Psychology standards: findings about people that the game laws rest on, each
 - [Hedonic Adaptation](hedonic-adaptation.md) - the feeling of a gain fades, and a break restores it
 - [Loss Aversion](loss-aversion.md) - a loss weighs about twice a gain, on average
 - [Luminance Contrast](luminance-contrast.md) - text is legible by its difference in brightness from what lies behind it
+- [Memory Reconsolidation](memory-reconsolidation.md) - a recall reopens a memory when what happens differs a little from what was expected, and it is stored again, stronger. A large difference starts a new memory
 - [Motion Onset](motion-onset.md) - a movement that starts draws the eye, and steady motion does not
 - [Narrative Transportation](narrative-transportation.md) - absorption into a story, fiction as much as fact
 - [Optimal Arousal](optimal-arousal.md) - too little stimulation bores and too much repels, with a peak that differs per person
@@ -33,7 +34,6 @@ The Psychology standards: findings about people that the game laws rest on, each
 - [Reference Dependence](reference-dependence.md) - judgment against a reference that drifts
 - [Response Time Limits](response-time-limits.md) - a tenth of a second feels direct, a second keeps the thought, ten seconds lose it
 - [Resuming An Interrupted Task](resuming-an-interrupted-task.md) - a begun task pulls a person back, and the memory claim does not hold
-- [Memory Reconsolidation](memory-reconsolidation.md) - a recall reopens a memory when what happens differs a little from what was expected, and it is stored again, stronger. A large difference starts a new memory
 - [Retrieval Practice](retrieval-practice.md) - recalling unprompted, after a delay, beats studying again
 - [Reward Prediction Error](reward-prediction-error.md) - a reward better than expected stirs dopamine, and one as expected stirs nothing new
 - [Rewards And Feedback](rewards-and-feedback.md) - expected rewards and controlling feedback lower intrinsic motivation, and feedback that informs raises it

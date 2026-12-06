@@ -18,6 +18,7 @@ The Gamedev standards: game development.
 - [Devbox](devbox.md) - a one-key devbox on every scene, on the shared seeded scenarios
 - [Driving Feel](driving-feel.md) - for a game with vehicles the player drives: steering that narrows with speed, assists that read intent, and simple collisions
 - [Fast By Design](fast-by-design.md) - from the First Playable on, a game is built fast by design: no allocation in the frame loop, data laid out as it is walked, bitmasks for flag sets, a spatial partition, work only on what changed, batched drawing and nothing loaded during play
+- [Frame Budget](frame-budget.md) - the slowest target device sets the budget, split per system, measured on a benchmark scene at each gate from the First Playable on, and in every landing of runtime code from Alpha on
 - [Game Design Laws](game-design-laws.md) - the generic game design laws as an index. A game's laws doc adopts, leaves out or overrides the generic laws by name
 - [Game Design Laws: Companions](game-design-laws-companions.md) - the characters who stand with the player
 - [Game Design Laws: Experience](game-design-laws-experience.md) - what the player lives moment to moment
@@ -27,8 +28,8 @@ The Gamedev standards: game development.
 - [Game Design Laws: Quality](game-design-laws-quality.md) - the bar everything in the game meets
 - [Game Design Laws: Story](game-design-laws-story.md) - what the game says
 - [Game Design Laws: UI](game-design-laws-ui.md) - the screen and the controls
-- [Game Design Laws: World](game-design-laws-world.md) - the world the player moves through
 - [Game Design Laws: Values](game-design-laws-values.md) - what a game does to the person playing it
+- [Game Design Laws: World](game-design-laws-world.md) - the world the player moves through
 - [Game Design Patterns](game-design-patterns.md) - named patterns a game uses where they fit, such as the No-Gear level, The Fall, the Kishōtenketsu level, Juice, Hitstop And Impact Frame, Coyote Time And Input Buffer, Invincibility Frames, Hidden Mercy, Acceleration And Friction, Easing, Camera Deadzone, the Pity Timer, Chekhov's Gun, Breadcrumbs, The Body Tells The Story and Ma
 - [Game Flavors](game-flavors.md) - ready-made strategies per layer of a game, picked, rolled by code, or the game's own, and extracted from a project or a public game. No default taste
 - [Game Flavors: Art Style](game-flavors-art-style.md) - the look of the game at its base, which the style in Asset Layers starts from
@@ -58,7 +59,6 @@ The Gamedev standards: game development.
 - [Game Flavors: Together](game-flavors-together.md) - who the player plays with, from solo to asynchronous traces
 - [Game Flavors: Tone](game-flavors-tone.md) - the emotional register the game speaks in, a main tone with accents
 - [Game Flavors: World Structure](game-flavors-world-structure.md) - how the world is laid out and opens up, from linear to generated each run
-- [Frame Budget](frame-budget.md) - the slowest target device sets the budget, split per system, measured on a benchmark scene at each gate from the First Playable on, and in every landing of runtime code from Alpha on
 - [Game Onboarding](game-onboarding.md) - `coentrify game` asks for the mode first, sets the project up, and runs the phases: a jam entry in one sitting, a full game over many sessions with playtests
 - [Game Phases](game-phases.md) - a game's phases in four stages, each phase but Post-Release ending at a phase gate, with the greybox and outside playtests
 - [Game Phases: Concept](game-phases-concept.md) - the divergent stage: Idea, Gathering, Outline and Prototype, loose inside and without tickets

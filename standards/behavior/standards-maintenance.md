@@ -38,13 +38,7 @@ Soft caps: a standard at its cap is split before anything is added to it, into a
 
 ## Adding A Standard
 
-- Check first whether another standard owns the rule. A rule with a home is added there.
-- A rule lives on one page: every other page that needs it links there, and never says it again.
-- A new standard goes in the module it belongs to. A subject without a module gets a module of its own.
-- The file is named after its title ([File Names](../docs/file-names.md)).
-- The standard follows the template: the rule in one or two sentences, a Why, how to apply it, and its related standards.
-- A Why says why the rule is needed, in a line or two.
-- The overview of the module gets one line for the standard.
+A rule with a home is added there, and a new standard follows the template and gets its line in its module's overview ([Standards Maintenance: Adding A Standard](standards-maintenance-adding-a-standard.md)).
 
 ## When To Sweep
 

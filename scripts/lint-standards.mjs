@@ -9,6 +9,7 @@ const CHANGELOG_FOLDER = 'changelog';
 const MARKDOWN_EXTENSION = '.md';
 const VERSION_PAGE = new RegExp(`^${CHANGELOG_FOLDER}/(\\d+)\\.(\\d+)\\.(\\d+)\\${MARKDOWN_EXTENSION}$`);
 const STAGED_FLAG = '--staged';
+const OVERVIEW_LINE = /^- \[([^\]]+)\]\([^)]*\.md\)/;
 const LINKS_FLAG = '--links';
 const WHY_FLAG = '--why';
 const VERSION_TAG_PATTERN = 'v[0-9]*';
@@ -100,6 +101,28 @@ function indexErrors() {
     const index = readFileSync(join(STANDARDS_FOLDER, module, INDEX_PAGE), 'utf8');
     if (!index.includes(`(${file})`)) {
       errors.push(`${STANDARDS_FOLDER}/${standard} is not listed in ${STANDARDS_FOLDER}/${module}/${INDEX_PAGE}`);
+    }
+  }
+  return errors;
+}
+
+// A line of a module's overview out of alphabetical order by its title, as written, within its list.
+function orderErrors() {
+  const errors = [];
+  const modules = new Set(standardsOnDisk().map((standard) => standard.split('/')[0]));
+  for (const module of modules) {
+    const page = join(STANDARDS_FOLDER, module, INDEX_PAGE);
+    let before;
+    for (const line of readFileSync(page, 'utf8').split('\n')) {
+      const title = line.match(OVERVIEW_LINE)?.[1];
+      if (title === undefined) {
+        before = undefined;
+        continue;
+      }
+      if (before !== undefined && title.toLowerCase() < before.toLowerCase()) {
+        errors.push(`${page}: ${title} stands after ${before}, out of alphabetical order by title. Move its line to its place (Standards Maintenance: Adding A Standard)`);
+      }
+      before = title;
     }
   }
   return errors;
@@ -485,6 +508,7 @@ function stagedErrors() {
 
 const errors = [
   ...indexErrors(),
+  ...orderErrors(),
   ...changelogErrors(),
   ...formatErrors(),
   ...relevantForErrors(),
