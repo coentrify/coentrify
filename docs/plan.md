@@ -10,8 +10,7 @@ Version 0.6.0: speed, of the work above all and of the product beside it, each c
 
 ## Flexibility
 
-- A session named after its project and its day, such as coentrify - dec 6 (active)
-- A wait on another story's decision on the story's page, #271
+- A wait on another story's decision on the story's page, #271 (active)
 - A ticket's agent written once its launch has started, and a refused launch as a failure line, #272
 
 ## The Product
