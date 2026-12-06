@@ -37,7 +37,7 @@ for (const [shape, reply] of Object.entries(REFUSES)) {
     const result = stop(reply);
     assert.equal(result.status, 2);
     assert.match(result.output, /\(The Conductor, What It Says\)/);
-    assert.match(result.output, /names the ticket by its id/);
+    assert.match(result.output, /names the ticket's story by its id and title, and the ticket by its id/);
   });
 }
 

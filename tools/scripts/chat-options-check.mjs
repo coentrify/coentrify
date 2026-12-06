@@ -7,7 +7,7 @@
 // the transcript the JSON names. It refuses the end of the turn once when the reply lays out options: a first
 // option's label followed by a second's, such as a) then b), (a) then (b), a. then b. opening a line, or
 // Option A then Option B, outside code blocks and code spans. The refusal asks for the options in the ticket's
-// Question and one line that names the ticket by its id. A turn that goes on because a stop hook refused it is
+// Question and one line that names the ticket's story and the ticket. A turn that goes on because a stop hook refused it is
 // let through, so the pointer always gets out, and the hook stands aside at guided agency, where the chat asks
 // a creative choice in full. A refusal exits 2 with its reason, which Claude Code hands back to the agent.
 import { existsSync, readFileSync } from 'node:fs';
@@ -17,7 +17,8 @@ const GUIDED = 'guided';
 const REFUSAL =
   "Refused: the reply lays out a question's options, which stand in its ticket, never in the chat. " +
   "Write the options into the ticket's Question where it lacks them, " +
-  'then answer with one line that names the ticket by its id (The Conductor, What It Says).';
+  'then answer with one line that names the ticket\'s story by its id and title, and the ticket by its id, ' +
+  'such as STORY-2 - User Onboarding - waits on your answer in FEAT-123 (The Conductor, What It Says).';
 
 // The patterns of an option's label, for a letter or, after Option, a number.
 function labels(letter, number) {

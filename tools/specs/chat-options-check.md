@@ -18,7 +18,7 @@ The base script of a hook that keeps a ticket's options out of the chat, and its
 
 - The hook refuses the end of a turn once when the reply lays out options: a first option's label followed by a second's, outside code blocks and code spans.
 - A label is a letter in brackets, `(a)`, a letter and a closing bracket, `a)`, a letter and a point opening a line, `a.`, bold or in a list item included, or `Option A` and `Option 1`.
-- The refusal names The Conductor and the fix: write the options into the ticket's Question where it lacks them, then answer with one line that names the ticket by its id.
+- The refusal names The Conductor and the fix: write the options into the ticket's Question where it lacks them, then answer with one line that names the ticket's story by its id and title, and the ticket by its id.
 - A turn that goes on because a stop hook refused it is let through, so the pointer always gets out.
 - At `guided` agency the chat asks a creative choice in full, and the hook stands aside ([Creative Agency](../../standards/autonomy/creative-agency.md)).
 
