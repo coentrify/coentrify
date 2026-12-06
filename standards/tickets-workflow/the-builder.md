@@ -15,7 +15,7 @@ A story is built whole by one agent, whose context holds that story alone. A bui
 - Never judges its own context: a story is sized in refinement to fit one. A builder that stops anyway is replaced by a fresh one on the same worktree, the commits and the Done parts its handover.
 - While one of its tickets waits on a question ([Building A Ticket](building-a-ticket.md#building)), the builder reports the question to its conductor and builds the story's ready tickets on.
 - Builds the story's tickets on one branch, each next ticket on its own last finished one, keeps going and reports every ticket it finishes. Once the story is built, the builder rebases onto main and runs the main checks green, and the conductor only merges ([Parallel Agents](../tooling/parallel-agents.md#landing)).
-- The stack never falls far behind main: it is rebased onto main after each commit, so a conflict stays small ([Parallel Agents](../tooling/parallel-agents.md)).
+- The stack never falls far behind main: it is rebased onto main after each ticket's landing commit, never after a checkpoint, so a conflict stays small ([Parallel Agents](../tooling/parallel-agents.md)).
 - Never merges into main itself.
 - A criterion is measured once and proved from that run. A measure that cannot hold goes back to the conductor, who restates it under Veto or asks the director.
 - A fact about the product's content is grepped in the docs and the log first, never recalled.

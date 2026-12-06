@@ -8,7 +8,8 @@ Tests should run in a stable environment.
 
 ## How To Apply
 
-- While a suite runs, work on what the server does not watch: docs, standards, the plan, reading code.
+- A suite runs by default against a prebuilt development build served statically, which no edit reaches, so the work goes on while it runs ([E2E Runs On The Development Build](../e2e/e2e-runs-on-the-development-build.md)). The rules on this page hold for a run against a watching dev server.
+- While a suite runs against a watching dev server, work on what the server does not watch: docs, standards, the plan, reading code.
 - Start the next code edit after the result is in.
 - A run that overlapped with edits is invalid: rerun it before reading anything into it.
 - With a conductor, a suite may run on a copy of the tree while the real one is edited. The copy is cleaned up after.

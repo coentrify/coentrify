@@ -21,7 +21,7 @@ Small steps keep the focus.
 
 Doc, spec and e2e steps are observation only - no production-code edits ([Non-Destructive Documenting And Test Automation](non-destructive-documenting-and-test-automation.md)).
 
-Commit at each step boundary on the work's branch ([Commits](../commits/commits.md)). Never blend steps. The steps land on main together, green ([Main Stays Green, Work Stays Clean](../commits/main-stays-green-work-stays-clean.md)). If a prerequisite is missing, park and recurse ([Backward-Trace Missing Prerequisites](backward-trace-missing-prerequisites.md)).
+Commit at each step boundary on the work's branch ([Commits](../commits/commits.md)). In the tickets workflow a ticket's steps are squashed into its one landing commit, so a step commit there is a checkpoint at the builder's will, and no rebase follows it ([Building A Ticket](../tickets-workflow/building-a-ticket.md#building)). Never blend steps. The steps land on main together, green ([Main Stays Green, Work Stays Clean](../commits/main-stays-green-work-stays-clean.md)). If a prerequisite is missing, park and recurse ([Backward-Trace Missing Prerequisites](backward-trace-missing-prerequisites.md)).
 
 ## Related
 

@@ -1,6 +1,6 @@
 # Landing
 
-A spec for the three scripts, the pre-commit hook and the pre-push hook that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default, and so are the names of the project's hygiene check and wiki build, the checks that read no page, such as the unit tests and the types, and the project's generation steps.
+A spec for the four scripts, the pre-commit hook and the pre-push hook that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default, and so are the names of the project's hygiene check and wiki build, the checks that read no page, such as the unit tests and the types, and the project's generation steps.
 
 A check runs once on a tree: every step reads the record of the checks that passed, and adds to it.
 
@@ -23,7 +23,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A step that exits with an error makes the landing exit with an error and print the step's output. The merge stays on main, and the step's fix is the next work.
 - A step the commit's hooks need runs before the merge commit: the merge runs with `--no-commit`, the step runs in the main checkout, and the commit follows. Installing the packages when `package-lock.json` changes is such a step in every project, so the hooks run on the packages the branch names, a newer coentrify included.
 - A copy clones where the disk allows, through the system's own copy, `cp -c` say: a runtime's file copy can write every byte on a disk that clones.
-- The script's last line names the steps that follow, in order: the builder's session ended, its worktree removed where `git worktree list` still names it, and the branch deleted after `git cherry`. The line names the worktree's path and the conditions of its removal, since an agent reads the line as an order: clean, its commit on main, never `--force`, and reported to the director otherwise. For a branch with no worktree of its own, the line names no removal.
+- The script's last line names the steps that follow, in order: the builder's session ended, then the cleanup script's command for the branch ([Cleanup](#cleanup)). For a branch with no worktree of its own, the cleanup deletes the branch alone.
 
 ## Main Checks
 
@@ -55,6 +55,13 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A commit a hook refuses ends in a refusal that names the hook and its output, never a stack trace, and the listed paths the run staged are unstaged again, so the tree is as it was before the run.
 - The script refuses without a check, without a path, off the main branch, while a merge is in progress, and with a message out of the form [Commits](../../standards/commits/commits.md) gives. A check that builds takes the build lock, as in the main checks.
 
+## Cleanup
+
+- The script takes a landed branch and runs the cleanup [Parallel Agents](../../standards/tooling/parallel-agents.md#cleanup) asks for, in one command, once the conductor has ended the builder's session.
+- The script removes the branch's worktree where `git worktree list` still names it, only when the worktree is clean and its commit is on main, read with `git merge-base --is-ancestor`, and never with `--force`.
+- The script deletes the branch only when `git cherry main <branch>` lists no commit main lacks.
+- On any doubt, a change in the worktree or a commit main lacks, the script removes nothing, names what it kept and why, and exits with an error, for the conductor to report to the director.
+
 ## Pre-Commit
 
 - The pre-commit hook runs its checks through the landing script, which skips each check the record holds as passed on the staged tree, read with `git write-tree`, and names it.
@@ -81,7 +88,8 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A merge on a dirty tree, off main, while the lock is held, or with a message without an id refuses and changes nothing.
 - A merge of a branch whose package scripts exist only in a newer package installs the packages before its commit, and lands. A merge whose commit a hook refuses leaves main clean, with the hook's output in the refusal.
 - A merge that changes a listed input runs its step in the main checkout, and a line names it. A merge that changes no listed input runs no step. A step that exits with an error makes the landing exit with an error and print the step's output.
-- A merge of a branch with a worktree ends with a line naming the session, the worktree's path with the conditions of its removal, and the branch.
+- A merge of a branch with a worktree ends with a line naming the session to end and the cleanup command for the branch.
+- A cleanup of a landed branch with a clean worktree removes the worktree and deletes the branch. A cleanup whose worktree holds a change, or whose branch holds a commit main lacks, removes nothing, names what it kept and exits with an error.
 - Main checks with no check named refuses. With a passing and a failing check, the script prints both codes and exits with the failure.
 - Main checks print a line holding the load average and the core count, then the last line. With one failing check, the last line is `failed: <that check>` and the run exits with its code. With every check passing, it is `passed: all <n> checks` and the run exits 0.
 - Main checks that pass on a clean tree in a worktree, and a merge of that branch on main, print the checks as passed on the landed tree.

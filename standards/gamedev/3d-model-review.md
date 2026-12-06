@@ -23,7 +23,7 @@ A model's finish lives in its joints, its round parts and its small parts, which
 
 ## How To Apply
 
-- The builder runs the sweeps before it reports, and the conductor runs them again in review ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
+- The builder runs the sweeps before it reports, and a review subagent runs them again, so the conductor's time and context stay on the director's line. The conductor itself reviews the captures the Done part shows the director ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
 - A stand-in stays rough, so the sweeps hold for a model past its stand-in stage ([Asset Layers: Parts And Stand-Ins](asset-layers-parts-and-stand-ins.md#a-stand-in)).
 - The ticket's Done part shows a close-up of each joint that changed.
 

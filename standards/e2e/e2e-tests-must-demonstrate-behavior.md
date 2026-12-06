@@ -12,6 +12,7 @@ A green test shows the feature working, to anyone who watches the recording.
 - Cover the opposite cases. Lookups: hit and no hit. Mutations: success and the matching error variant (4xx, 5xx). Toggles: enabled and disabled, visible in the rendered UI, in one bracketed test ([Bracket State Changes With Contrast Assertions](../tests/bracket-state-changes-with-contrast-assertions.md)).
 - Wait for tick completions after an action: rely on the test runner's auto-wait (`expect(...).toBeVisible()`, `toHaveCount()`, `waitForRequest()`) over instant assertions.
 - When a trigger needs an explicit confirm (search button, save button), drive that gesture. Rely on auto-submit only when the component documents it.
+- The stills of a spec file's new tests are taken in one run and checked as a batch.
 - Check the stills. If the stills don't show the change, the test is wrong however green it is, often asserting a network contract instead of the behavior. Reshape the assertions toward the visible behavior.
 
 ## Bug Found Behind Green Tests

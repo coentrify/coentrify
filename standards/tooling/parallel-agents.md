@@ -14,7 +14,7 @@ Agents that work at the same time should not conflict.
 - A merge brings the main checkout's git-ignored generated data up to date: each generation step whose tracked inputs the merge changed runs there, the engine's import included ([Landing](../../tools/specs/landing.md)).
 - Every brief starts with `git reset --hard main` on the new branch, before any code is read: the worktree branches from origin's main, which lags the local one.
 - A check against old code goes through a scratch branch of its own.
-- Agents commit per item and rebase onto main right after each commit, so main's latest is under the next item. A rebase refuses a dirty tree and git stash is shared by every worktree, so the commit comes first.
+- Agents commit per item and rebase onto main right after each item's commit, a ticket's landing commit in the tickets workflow and never a checkpoint before it, so main's latest is under the next item. A rebase refuses a dirty tree and git stash is shared by every worktree, so the commit comes first.
 - Builders run on the cheaper model.
 
 ## Watching Agents
@@ -39,7 +39,8 @@ Agents that work at the same time should not conflict.
 ## Cleanup
 
 - Once a story's landing is reported, the conductor ends the builder's session, confirms its worktree is gone, then deletes its branch. Another agent's worktree goes after its final report, never at a landing.
-- Ending a session can leave its worktree on disk, so the conductor reads `git worktree list` afterward.
+- Once the session ends, the worktree's removal and the branch's deletion run in one command through the landing's cleanup script, which removes the worktree and deletes the branch under the conditions below, and refuses on any doubt, naming what it kept and why ([Landing](../../tools/specs/landing.md#cleanup)).
+- Ending a session can leave its worktree on disk, so the cleanup reads `git worktree list` afterward.
 - A builder's worktree still listed goes with `git worktree remove` once it is clean and its commit is on main, never with `--force`.
 - `git merge-base --is-ancestor <commit> main` is read before a removal, since git removes a detached worktree whose commit main lacks without a word.
 - A worktree that holds a change, or a commit main lacks, is reported to the director and never removed.

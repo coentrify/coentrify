@@ -4,7 +4,7 @@ Version 0.6.0: speed, of the work above all and of the product beside it, each c
 
 ## The Work
 
-- The timed audit's findings on the agent's own pace: hooks cost about 25 milliseconds each, and twelve rules cost round trips, such as a small change taking the whole ticket path, suites on one worker, and staging apart from committing (active)
+- The audit's finding left for the director: a batch of creative choices at guided agency in one message, where they do not depend on each other
 
 ## Flexibility
 

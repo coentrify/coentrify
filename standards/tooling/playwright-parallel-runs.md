@@ -8,7 +8,7 @@ Runs on a shared machine should not get in each other's way, and each should end
 
 ## On A Shared Machine
 
-- Every agent's Playwright run uses `--workers=1` and only the touched spec. No more agents run suites at once than the machine carries without lag. Agents on default workers overload the machine and lag the director's typing.
+- While builders work side by side, every agent's Playwright run uses `--workers=1` and only the touched spec. No more agents run suites at once than the machine carries without lag. Agents on default workers overload the machine and lag the director's typing.
 - When the machine is loaded, the agents on debt pause first.
 - An agent never adds load of its own making, busy loops or CPU burners, to reproduce or steady a flaky case ([Main Stays Green, Work Stays Clean](../commits/main-stays-green-work-stays-clean.md)).
 
@@ -16,7 +16,9 @@ Runs on a shared machine should not get in each other's way, and each should end
 
 A full browser suite runs as one background command with a time limit above the suite's length, gated on its exit code. A killed run proves nothing.
 
-Where a suite outlasts the longest a background command may run, split it in two:
+A full suite that runs while no builder works, such as at a version's close, takes its workers from the free capacity: the core count less the load, from the load line the main checks print, and one at least ([Landing](../../tools/specs/landing.md#main-checks)). A suite that still outlasts the limit is split.
+
+Where a suite outlasts the longest a background command may run, it splits in two:
 
 - Two halves, on two ports, in two background commands at once, each under the limit and each gated on its own exit code.
 - Each half gets its own output folder (`--output`) and its own html report folder (`PLAYWRIGHT_HTML_OUTPUT_DIR`). Two runs sharing Playwright's artifact folder delete each other's traces.
