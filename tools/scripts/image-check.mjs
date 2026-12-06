@@ -9,12 +9,14 @@
 // KB, and visibility, public when it is left out.
 //
 // It refuses an image under the docs that a commit adds or changes past the cap, read at its staged size, so
-// an older image passes until a commit changes it, and a rename that keeps every byte passes. Over the whole
-// tree, it refuses every tracked reference picture, an image whose file name opens with reference-, while
-// the visibility is not private, and a page that shows more than two reference pictures. A link to a picture
+// an older image passes until a commit changes it, and a rename that keeps every byte passes. On a commit that
+// touches an image under the docs or coentrify.json, it refuses every tracked reference picture over the whole
+// tree, an image whose file name opens with reference-, while the visibility is not private. It refuses a page
+// the commit adds or changes that shows more than two reference pictures, since only a staged page changes its
+// count. A link to a picture
 // shows none, and a picture shown twice on a page counts once.
 import { posix } from 'node:path';
-import { finish, git, isDocsPage, project, proseLines, stagedChanges, stagedText } from './docs-checks.mjs';
+import { finish, git, isDocsPage, project, proseLines, stagedChanges, stagedPaths, stagedText } from './docs-checks.mjs';
 
 const NAME = 'images';
 const IMAGE = /\.(png|jpe?g|gif|webp|avif|svg|bmp|tiff?)$/i;
@@ -27,11 +29,15 @@ function isUnder(path, docs) {
   return path.startsWith(`${docs}/`);
 }
 
+const PROJECT_FILE = 'coentrify.json';
 const { docs, visibility, imageCapKb } = project();
 const cap = imageCapKb * BYTES_PER_KB;
 const problems = [];
+const touched = stagedPaths();
+const touchesImage = touched.some((path) => path === PROJECT_FILE || (isUnder(path, docs) && IMAGE.test(path)));
+const changed = stagedChanges();
 
-for (const { path } of stagedChanges()) {
+for (const { path } of changed) {
   if (!isUnder(path, docs) || !IMAGE.test(path)) {
     continue;
   }
@@ -41,13 +47,13 @@ for (const { path } of stagedChanges()) {
   }
 }
 
-const tracked = git(['ls-files', '--', docs]).split('\n').filter(Boolean);
-if (visibility !== 'private') {
+if (touchesImage && visibility !== 'private') {
+  const tracked = git(['ls-files', '--', docs]).split('\n').filter(Boolean);
   for (const path of tracked.filter((file) => IMAGE.test(file) && posix.basename(file).startsWith(REFERENCE))) {
     problems.push(`${path}: a reference picture in a repository whose visibility is ${visibility}. Keep it out of the repository, or set visibility to private in coentrify.json where the repository is (Asset Layers: Parts And Stand-Ins)`);
   }
 }
-for (const page of tracked.filter((file) => isDocsPage(file, docs))) {
+for (const page of changed.map(({ path }) => path).filter((file) => isDocsPage(file, docs))) {
   const shown = new Set();
   for (const [, line] of proseLines(stagedText(page))) {
     for (const match of line.matchAll(EMBED)) {

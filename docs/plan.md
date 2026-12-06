@@ -4,8 +4,7 @@ Version 0.6.0: speed, of the work above all and of the product beside it, each c
 
 ## The Work
 
-- The pre-commit checks run only on the staged files they read, and the Image Check read through one git process, #279, #281 (active)
-- A timed audit of every base check and hook, and of the agent's own pace, for what the filings missed
+- A timed audit of every base check and hook, and of the agent's own pace, for what the filings missed (active)
 
 ## Flexibility
 

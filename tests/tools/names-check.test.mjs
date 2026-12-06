@@ -76,9 +76,8 @@ test('a name two entries hold refuses, naming both', () => {
   const world = {
     ...WORLD,
     'docs/content/places/overview.md': '# Places\n\n## Entries\n\n- [Bram](/content/places/bram) - a village\n',
-    'docs/content/places/bram.md': '# Bram\n',
   };
-  const result = check({}, world);
+  const result = check({ 'docs/content/places/bram.md': '# Bram\n' }, world);
   assert.equal(result.status, 1);
   assert.match(result.output, /docs\/content\/characters\/old-bram\.md and docs\/content\/places\/bram\.md both hold the name Bram/);
 });
@@ -160,13 +159,22 @@ test('a title is read in its own case, and a Not phrase in any case', () => {
   assert.equal(result.status, 0, result.output);
 });
 
+test('a commit that touches no page and not coentrify.json reads nothing, whatever the tree holds', () => {
+  const world = {
+    ...WORLD,
+    'docs/content/places/overview.md': '# Places\n\n## Entries\n\n- [Bram](/content/places/bram) - a village\n',
+    'docs/content/places/bram.md': '# Bram\n',
+  };
+  const result = check({ 'src/ferry.ts': 'export const ferry = 1;\n' }, world);
+  assert.equal(result.status, 0, result.output);
+});
+
 test('a name two entries hold in different cases refuses, naming both', () => {
   const world = {
     ...SPY,
     'docs/content/places/overview.md': '# Places\n\n## Entries\n\n- [The Ferryman](/content/places/the-ferryman) - an inn\n',
-    'docs/content/places/the-ferryman.md': '# The Ferryman\n',
   };
-  const result = check({}, world);
+  const result = check({ 'docs/content/places/the-ferryman.md': '# The Ferryman\n' }, world);
   assert.equal(result.status, 1);
   assert.match(result.output, /old-bram\.md and docs\/content\/places\/the-ferryman\.md both hold the name/);
 });

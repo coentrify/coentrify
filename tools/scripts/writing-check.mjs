@@ -18,7 +18,7 @@
 //   addresses, HTML tags and web addresses, and a command: a fenced block in a shell language, or a code span
 //   that holds a word and a flag or opens with npm, npx, node, git or ./
 import { posix } from 'node:path';
-import { addedLines, finish, git, isDocsPage, isKnowledgePage, isUnread, project, proseLines, stagedChanges, stagedText, withoutAddresses } from './docs-checks.mjs';
+import { addedLines, finish, git, isDocsPage, isKnowledgePage, isUnread, project, proseLines, stagedChanges, stagedText, stagesAny, withoutAddresses } from './docs-checks.mjs';
 
 const NAME = 'writing';
 const POINTING_LINK = /!?\[((?:its|his|her|their|this|that|these|those|it|here|there|above|below)\b[^\]]*)\]\(/i;
@@ -133,6 +133,9 @@ function labelOf(text) {
 }
 
 const { docs, standards } = project();
+if (!stagesAny({ folders: [docs] })) {
+  process.exit(0);
+}
 
 // The project's phases, by the H1 of each page under development/phases, the longest name first, so a name
 // such as Pre-Alpha is read whole.

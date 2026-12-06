@@ -51,6 +51,23 @@ export function stagedChanges() {
     .filter(({ status }) => status.startsWith('A') || status.startsWith('M') || (status.startsWith('R') && status !== 'R100'));
 }
 
+// Every path a commit touches, a deleted path and a renamed path's old one included, so a check can tell
+// whether the commit stages a file it reads.
+export function stagedPaths() {
+  return git(['diff', '--cached', '--name-status', '-M'])
+    .split('\n')
+    .filter(Boolean)
+    .flatMap((row) => row.split('\t').slice(1));
+}
+
+// Whether a commit touches a page under one of the folders or one of the files, for a check that reads
+// nothing else and ends at once without one.
+export function stagesAny({ folders = [], files = [], extension = MARKDOWN }) {
+  return stagedPaths().some(
+    (path) => files.includes(path) || (path.endsWith(extension) && folders.some((folder) => path.startsWith(`${folder}/`))),
+  );
+}
+
 export function stagedText(path) {
   return git(['show', `:${path}`]);
 }

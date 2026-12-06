@@ -10,7 +10,7 @@ The base script of a check that holds every link to a page of the docs and its a
 
 ## Where It Runs
 
-- In the pre-commit hook, beside the hygiene checks, on every commit.
+- In the pre-commit hook, beside the hygiene checks, on every commit that stages a file it reads: a page under the docs or the standards, a deleted one included, or `coentrify.json`. Any other commit ends the check at once.
 - The check reads the docs in the working tree, the way the wiki build does, and refuses with a message that names the file, the line, the link and the fix.
 - The check also reads the project's own pages under the standards: the decisions, every standard `coentrify.json` marks customized, and every standard of the project's own. A tracked standard stays out, since coentrify checks its source.
 
@@ -43,4 +43,5 @@ The base script of a check that holds every link to a page of the docs and its a
 - An image, a video in the public folder, another site and a relative link out of the project pass unread.
 - A link to `/standards/commits/gone` with no page there refuses, naming `docs/standards/commits/gone` and `standards/commits/gone`. `/standards/commits/commits` and its `#size` pass against `standards/commits/commits.md` with `## Size`, and `/` passes against the docs' `index.md`.
 - A link to `/tickets/HEAL-999` without an anchor, an id no page carries, refuses.
+- A commit of code passes with a dead link already on a page, and a commit that deletes a linked page refuses.
 - A list item whose code span opens with `` `Feature: [Add A`` on one line and closes after `` Search Box](/features/gone)` `` on the next passes. A link to a missing page after the closing backtick refuses, and so does one after a lone backtick and a blank line.

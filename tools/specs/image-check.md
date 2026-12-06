@@ -10,7 +10,7 @@ The base script of a check that holds the size cap on the images a project track
 
 ## Where It Runs
 
-- In the pre-commit hook, beside the hygiene checks, on every commit.
+- In the pre-commit hook, beside the hygiene checks, on every commit that stages a file it reads: an image or a page under the docs, or `coentrify.json`. Any other commit ends the check at once.
 - The check refuses with a message that names the image or the page, and what it breaks.
 
 ## The Cap
@@ -25,7 +25,8 @@ The base script of a check that holds the size cap on the images a project track
 - A reference picture is an image whose file name opens with `reference-`.
 - The check refuses every tracked reference picture while `visibility` in `coentrify.json` is not `private`, left out included.
 - The check refuses a page that shows more than two reference pictures. A link to a picture shows none, and a picture shown twice on a page counts once.
-- The check reads the whole tree for both refusals, so a project that turns public finds every reference picture at once.
+- The check reads the whole tree for reference pictures on a commit that touches an image under the docs or `coentrify.json`, so a project that turns public finds every reference picture at once.
+- The check reads only the pages a commit adds or changes for the pictures a page shows, since only a staged page changes its count, so the check costs no time per page of the project.
 
 ## The Check
 
@@ -34,3 +35,5 @@ The base script of a check that holds the size cap on the images a project track
 - A rename that keeps every byte passes.
 - A reference picture passes with `visibility` set to `private`, and refuses with `public` or with no `visibility`.
 - A page that shows three reference pictures refuses. A page that shows two, links a third, and shows one of the two twice passes.
+- An older page that shows three reference pictures passes on a commit of another page or of code.
+- In a public repository, an older reference picture passes on a commit of a page alone, and refuses on a commit that touches an image.

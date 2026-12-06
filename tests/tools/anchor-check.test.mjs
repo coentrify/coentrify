@@ -170,3 +170,14 @@ test('a code span a line break splits is read as code, a link after it is read, 
   assert.equal(lone.status, 1);
   assert.match(lone.output, /lamp\.md:5: links \/features\/gone/);
 });
+
+test('a commit that touches no page under the docs or the standards, and not coentrify.json, reads nothing, and a deleted page is read', () => {
+  project = new Project().commit({ 'docs/features/lamp.md': '# Lamp\n\n[Gone](/features/gone)\n' }).stage({ 'src/lamp.ts': 'export const lamp = 1;\n' });
+  assert.equal(project.run('anchor-check.mjs').status, 0);
+  project.remove();
+  project = new Project().commit({ 'docs/features/upload.md': '# Upload\n', 'docs/features/lamp.md': '# Lamp\n\n[Upload](/features/upload)\n' });
+  project.git('rm', '-q', 'docs/features/upload.md');
+  const refused = project.run('anchor-check.mjs');
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /links \/features\/upload/);
+});

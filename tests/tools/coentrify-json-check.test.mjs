@@ -111,3 +111,11 @@ test('a customized standard turns tracked when it matches its source apart from 
   project.stage({ 'standards/behavior/rule.md': `${RULE}\nA line of the project's own, still.\n` });
   assert.equal(run(true).status, 1);
 });
+
+test('the staged check on a commit that touches neither coentrify.json, the package files nor the standards reads nothing, and a plain run reads the file', () => {
+  setUp({ ...BASE, push: 'sometimes' }).stage({ 'src/rule.ts': 'export const rule = 1;\n' });
+  assert.equal(run(true).status, 0, run(true).output);
+  assert.equal(run().status, 1);
+  project.stage({ 'package.json': '{}\n' });
+  assert.equal(run(true).status, 1);
+});

@@ -22,12 +22,13 @@
 //   project's root, where the wiki serves the standards and any other root page, with / as the front page.
 // - A link to a file other than a page, such as an image, a link to another site and a relative link that
 //   leaves the project pass unread.
+// - A commit that touches no page under the docs or the standards, and not coentrify.json, ends the check at once.
 // - The project's own pages under the standards are read as well: the decisions, every standard coentrify.json
 //   marks customized, and every standard of the project's own. A tracked standard stays out, since coentrify
 //   checks its source.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { posix } from 'node:path';
-import { finish, git, isDocsPage, project, proseLines } from './docs-checks.mjs';
+import { finish, git, isDocsPage, project, proseLines, stagesAny } from './docs-checks.mjs';
 import { headingSlug } from './heading-slug.mjs';
 
 const NAME = 'anchors';
@@ -49,6 +50,9 @@ const FOLDER_PAGES = ['index.md', 'overview.md'];
 const FENCE = '```';
 
 const { docs, standards, modules } = project();
+if (!stagesAny({ folders: [docs, standards], files: ['coentrify.json'] })) {
+  process.exit(0);
+}
 const DECISIONS = 'decisions.md';
 const INDEX_PAGE = 'overview.md';
 const CUSTOMIZED = 'customized';

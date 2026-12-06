@@ -10,7 +10,7 @@ The base script of a check that holds the shape of what an agent writes in the d
 
 ## Where It Runs
 
-- In the pre-commit hook, beside the hygiene checks, on every commit.
+- In the pre-commit hook, beside the hygiene checks, on every commit that stages a page under the docs. Any other commit ends the check at once.
 - The check reads only the lines a commit adds, so an older page passes until a line of it is touched. A check of the whole tree would fail at once in a project with older pages.
 - The records and the archive stay out, since nobody edits them apart from a link repointed in the archive, which keeps its text, and a draft for coentrify that its filed issue's link replaces.
 - On any page, an added line whose only change is a link's address passes, since its words stand as they were: the check reads it as a line its hunk removes once each link's address is set aside.
@@ -67,6 +67,7 @@ The base script of a check that holds the shape of what an agent writes in the d
 ## The Check
 
 - A link `[its bulb](/parts/bulbs)` on an added line refuses, naming the page, the line and the text.
+- A commit of code alone passes without reading a page.
 - `[Bulbs](/parts/bulbs)` passes, a link in code passes, a link in a code span split over two lines passes, and an untouched older line passes.
 - An added line "- Its points are grouped in four" refuses, naming the page, the line and the word. "- A config's points are grouped in four" passes, and so does an older line that opens with "It".
 - A commit that adds a third `- Billing:` item to a list refuses, naming the page, the line and the label. A list with two such items passes, and so does an older list no line was added to.

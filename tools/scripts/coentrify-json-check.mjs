@@ -12,13 +12,14 @@
 // changes a tracked standard by hand. The commit passes once the standard's state is customized, when the
 // commit changes the version, as an update does, when it adopts a standard, which brings the links to it
 // back, or when the staged file matches its source in the installed coentrify, apart from the links the
-// unlink script removes.
+// unlink script removes. A commit that touches neither coentrify.json, the package files nor the standards
+// ends the staged check at once.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { finish, git } from './docs-checks.mjs';
+import { finish, git, project, stagedPaths } from './docs-checks.mjs';
 
 const NAME = 'coentrify.json';
 const FILE = 'coentrify.json';
@@ -168,6 +169,11 @@ function stagedProblems(config) {
 }
 
 const staged = process.argv.includes(STAGED_FLAG);
+const READS = [FILE, 'package.json', 'package-lock.json'];
+const standardsRoot = `${project().standards}/`;
+if (staged && !stagedPaths().some((path) => READS.includes(path) || path.startsWith(standardsRoot))) {
+  process.exit(0);
+}
 const inIndex = staged && spawnSync('git', ['cat-file', '-e', `:${FILE}`]).status === 0;
 if (!inIndex && !existsSync(FILE)) {
   finish(NAME, [`there is no ${FILE} at the root of the project. Write it as the onboarding does ${READ_IT}`]);

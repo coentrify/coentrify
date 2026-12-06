@@ -22,10 +22,11 @@
 // - an entry its kind's overview does not link, and a kind with no overview
 // Headings, code, a front matter, an image's text, the text of a link to another page, a bare address, an HTML
 // tag, a Not phrase and an entry's names on its own page pass. --fix links each first mention in the working tree, and leaves the rest
-// for the agent. Any other argument refuses, changing nothing.
+// for the agent. Any other argument refuses, changing nothing. A check on a commit that touches no page under
+// the docs, and not coentrify.json, ends at once.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { posix } from 'node:path';
-import { finish, git, isKnowledgePage, project, proseLines, stagedText } from './docs-checks.mjs';
+import { finish, git, isKnowledgePage, project, proseLines, stagedText, stagesAny } from './docs-checks.mjs';
 import { headingSlug } from './heading-slug.mjs';
 
 const NAME = 'names';
@@ -61,6 +62,9 @@ if (args.some((arg) => arg !== FIX_FLAG)) {
 }
 
 const { docs, standards } = project();
+if (!fix && !stagesAny({ folders: [docs], files: ['coentrify.json'] })) {
+  process.exit(0);
+}
 const content = posix.join(docs, CONTENT_FOLDER);
 const listed = (output) => output.split(SEPARATOR).filter(Boolean);
 

@@ -10,7 +10,7 @@ The base script of a check that holds every name a content entry holds linked to
 
 ## Where It Runs
 
-- In the pre-commit hook, beside the hygiene checks, on every commit of a project that keeps content.
+- In the pre-commit hook, beside the hygiene checks, on every commit of a project that keeps content that stages a file it reads: a page under the docs, or `coentrify.json`. Any other commit ends the check at once.
 - The check reads every knowledge page whole, as the commit holds it, so the commit that brings an entry links its names on every page.
 - A project that takes the check on runs `--fix` once, and commits the links it writes.
 - A project without a content folder passes at once.
@@ -52,6 +52,7 @@ The base script of a check that holds every name a content entry holds linked to
 
 ## The Check
 
+- A commit of code alone passes, whatever the pages hold.
 - With an entry Old Bram, also called Bram and the Ferryman, a feature page whose opening says "The ferry waits for Bram" refuses, naming the page, the line and the link to add. A section Crossing whose first "Bram" stands before a link to Old Bram refuses as well.
 - A linked first mention, a later mention in its section and "the Ferryman" linked with an anchor pass. An unlinked "the Ferryman" refuses.
 - "Bram Street" on Old Bram's Not line, a heading, code, a front matter, a bare address, a link to a guide whose text holds Bram and a page of the development docs pass.

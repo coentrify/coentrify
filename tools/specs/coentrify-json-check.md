@@ -5,6 +5,7 @@ The base script of the check that keeps a project's `coentrify.json` true, and i
 ## The Base Script
 
 - `tools/scripts/coentrify-json-check.mjs` in the installed package is the check. A project's pre-commit hook runs `node node_modules/coentrify/src/tools/scripts/coentrify-json-check.mjs --staged`, so an update brings every change to the check. Without `--staged`, the check reads the file on disk and holds only its values.
+- With `--staged`, the check runs on a commit that stages a file it reads: `coentrify.json`, `package.json`, `package-lock.json` or a file under the standards. Any other commit ends the check at once.
 - A project that needs a check of its own marks `coentrify-json-check` as `customized` under `checks` in `coentrify.json` and runs its own script. An update then reports each change to the base script.
 - The cases under The Check run against the base script in coentrify's own tests.
 
@@ -24,6 +25,7 @@ The base script of the check that keeps a project's `coentrify.json` true, and i
 ## The Check
 
 - A file that names its folders and lists standards on disk passes.
+- A staged check on a commit of code passes with a value the file does not take, a plain run of the same file fails, and a staged check on a commit of `package.json` fails.
 - A missing folder, a missing standard, a state of `draft`, a `healing` of `sometimes`, an `update` of `daily`, a `push` of `always`, an `agency` of `wild`, a `visibility` of `internal`, a check of `on` or an `imageCapKb` of `-1` fails.
 - A check under `checks` named `spell-check`, which the installed package does not hold, fails.
 - `filing` without `contributor: true` fails.
