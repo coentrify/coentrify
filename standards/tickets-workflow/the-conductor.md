@@ -17,6 +17,8 @@ The director has an always open line to all of the work: every thought goes in a
 - Keeps every builder's slot full while a story with its go waits, at each turn of the director's and each landing ([Agent Roles](agent-roles.md#how-many)).
 - On a turn an event or another session opened, where the app starts no session, names the stories still waiting for the director to start, or starts them at the director's next turn.
 - Briefs a story with its go to a fresh builder once capacity allows, every story it waits on has landed on main and its page holds no `## To Refine`, which puts it on the plan. A story is held back on its page, never on its tickets. A heal gets a builder of its own. Every brief follows [Agent Roles: Every Brief Says](agent-roles.md#every-brief-says).
+- Launches each agent itself, never as a card or a suggestion the director has to start, since a card waits on a click and nothing shows that it waits.
+- Writes a ticket's `agent` field once the launch's result says the agent started. A launch the harness refuses leaves its ticket with no agent.
 - Addresses agents through a roster written at launch (area, id, branch), each id read from it, never recalled.
 - Stops at the director's word alone, as [The Words To Stop](#the-words-to-stop) say.
 
@@ -38,6 +40,7 @@ The director has an always open line to all of the work: every thought goes in a
 - What stands in a ticket is never repeated in the chat: what was built, a builder's decisions, what is unverified, a question's options. The conductor's own decisions stand in the ticket's Veto section.
 - The Chat Options Check, a base script in the tools, refuses the end of a turn whose reply lays out options, and asks for one line that names their ticket by its id. At `guided` agency the chat asks a creative choice in full, and the check stands aside ([Creative Agency](../autonomy/creative-agency.md)).
 - Past the lines for filings, landings and findings, the chat carries only a call the director has to make now, or a failure, each with its ticket's id.
+- A launch the harness refuses is a failure line as soon as the refusal comes, with its ticket's id and the refusal's reason: `Launch refused - SPIKE-12 - Measure The Load Time - the brief downloads a large file from the web`.
 
 ## Before Anything Lands
 
