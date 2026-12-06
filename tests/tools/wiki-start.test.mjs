@@ -1,17 +1,34 @@
 // The cases of the Wiki Start spec, run against the base script.
 import assert from 'node:assert/strict';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { createServer } from 'node:net';
+import { execFileSync } from 'node:child_process';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { connect, createServer } from 'node:net';
 import { networkInterfaces, tmpdir } from 'node:os';
-import { delimiter, join } from 'node:path';
+import { delimiter, dirname, join } from 'node:path';
 import { afterEach, test } from 'node:test';
+import { republish, routeText } from '../../tools/scripts/wiki-start.mjs';
 import { Project } from './project.mjs';
+
+const LOCAL = { CLAUDE_CODE_REMOTE: undefined };
+const STARTS = 'starts';
+const PID = 'node_modules/.cache/coentrify/wiki-keeper.pid';
+// A stand-in dev server: listens on its --port and records its process id at each start.
+const SERVER = `import { appendFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+const port = Number(process.argv[process.argv.indexOf('--port') + 1]);
+appendFileSync('${STARTS}', process.pid + '\\n');
+createServer((request, response) => response.end('wiki')).listen(port, '127.0.0.1');
+`;
 
 let project;
 let server;
 let home;
+let environment = LOCAL;
 afterEach(() => {
-  project?.remove();
+  if (project) {
+    project.within(environment, 'wiki-start.mjs', '', '--stop');
+    project.remove();
+  }
   server?.close();
   if (home) {
     rmSync(home, { recursive: true, force: true });
@@ -19,16 +36,15 @@ afterEach(() => {
   project = undefined;
   server = undefined;
   home = undefined;
+  environment = LOCAL;
 });
 
-const LOCAL = { CLAUDE_CODE_REMOTE: undefined };
-const STARTED = 'started';
-
-// A project with a wiki whose start script leaves a mark where it starts, on the port given.
-function wiki(port, settings = {}, script = `node -e "require('fs').writeFileSync('${STARTED}','')" -- --port ${port}`) {
+// A project with a wiki whose start script runs the stand-in dev server on the port given.
+function wiki(port, settings = {}, script = `node server.mjs --port ${port}`) {
   project = new Project(settings).commit({
     'docs/.vitepress/config.mjs': 'export default {};\n',
     'package.json': JSON.stringify({ scripts: { 'start:wiki': script } }),
+    'server.mjs': SERVER,
   });
   return project;
 }
@@ -42,43 +58,83 @@ async function freePort() {
   return port;
 }
 
-// Waits for a file to appear, up to a deadline.
-async function appears(path, deadline = Date.now() + 10_000) {
-  while (!existsSync(path) && Date.now() < deadline) {
-    await new Promise((done) => setTimeout(done, 100));
-  }
-  return existsSync(path);
+function answers(port) {
+  return new Promise((done) => {
+    const socket = connect({ host: '127.0.0.1', port });
+    socket.once('connect', () => {
+      socket.destroy();
+      done(true);
+    });
+    socket.once('error', () => done(false));
+  });
 }
 
-test('a session with nothing on the port starts the wiki from its start script, detached, and names its address', async () => {
+// Waits for a condition to hold, up to a deadline.
+async function until(condition, deadline = Date.now() + 15_000) {
+  while (!(await condition()) && Date.now() < deadline) {
+    await new Promise((done) => setTimeout(done, 200));
+  }
+  return condition();
+}
+
+function starts(root = project.root) {
+  return existsSync(join(root, STARTS)) ? readFileSync(join(root, STARTS), 'utf8').trim().split('\n') : [];
+}
+
+test('a session starts the keeper, which brings up the dev server, and the stop script ends both', async () => {
   const port = await freePort();
   const result = wiki(port).within(LOCAL, 'wiki-start.mjs', '');
   assert.equal(result.status, 0, result.output);
-  assert.match(result.output, new RegExp(`wiki: started at http://localhost:${port}, its output in node_modules/.cache/coentrify/wiki.log`));
-  assert.ok(await appears(join(project.root, STARTED)), 'the start script never ran');
+  assert.match(result.output, new RegExp(`wiki: at http://localhost:${port}, kept up by its keeper, its output in node_modules/.cache/coentrify/wiki.log`));
+  assert.ok(await until(() => answers(port)), 'the dev server never answered');
+  const stopped = project.within(LOCAL, 'wiki-start.mjs', '', '--stop');
+  assert.match(stopped.output, /the keeper \d+ and its parts are stopped/);
+  assert.ok(await until(async () => !(await answers(port))), 'the dev server outlived its keeper');
+  assert.ok(await until(() => !existsSync(join(project.root, PID))), 'the pid file outlived its keeper');
 });
 
-test('a session where something answers on the port starts nothing, and names the address', async () => {
+test('a dev server that stops answers again within seconds', async () => {
+  const port = await freePort();
+  wiki(port).within(LOCAL, 'wiki-start.mjs', '');
+  assert.ok(await until(() => answers(port)));
+  process.kill(Number(starts()[0]), 'SIGKILL');
+  assert.ok(await until(() => starts().length === 2 && answers(port)), 'the dev server was never started again');
+});
+
+test('a second session starts no second keeper', async () => {
+  const port = await freePort();
+  wiki(port).within(LOCAL, 'wiki-start.mjs', '');
+  assert.ok(await until(() => answers(port)));
+  const keeper = readFileSync(join(project.root, PID), 'utf8');
+  const again = project.within(LOCAL, 'wiki-start.mjs', '');
+  assert.equal(again.status, 0, again.output);
+  assert.equal(readFileSync(join(project.root, PID), 'utf8'), keeper);
+  await new Promise((done) => setTimeout(done, 2_500));
+  assert.equal(starts().length, 1);
+});
+
+test('a keeper where something answers on the port starts no dev server', async () => {
   server = createServer();
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
   const { port } = server.address();
   const result = wiki(port).within(LOCAL, 'wiki-start.mjs', '');
   assert.equal(result.status, 0, result.output);
-  assert.match(result.output, new RegExp(`wiki: answers at http://localhost:${port}`));
-  await new Promise((done) => setTimeout(done, 500));
-  assert.equal(existsSync(join(project.root, STARTED)), false);
+  await new Promise((done) => setTimeout(done, 2_500));
+  assert.equal(starts().length, 0);
 });
 
 test('a cloud session starts nothing and says nothing', async () => {
   const port = await freePort();
-  const result = wiki(port).within({ CLAUDE_CODE_REMOTE: 'true' }, 'wiki-start.mjs', '');
+  environment = { CLAUDE_CODE_REMOTE: 'true' };
+  const result = wiki(port).within(environment, 'wiki-start.mjs', '');
   assert.equal(result.status, 0);
   assert.equal(result.output, '');
-  await new Promise((done) => setTimeout(done, 500));
-  assert.equal(existsSync(join(project.root, STARTED)), false);
+  await new Promise((done) => setTimeout(done, 1_000));
+  assert.equal(existsSync(join(project.root, PID)), false);
+  assert.equal(await answers(port), false);
 });
 
-test('a worktree session starts the wiki from the main checkout', async () => {
+test('a worktree session keeps the wiki from the main checkout', async () => {
   const port = await freePort();
   wiki(port);
   const tree = join(project.root, '.claude', 'worktrees', 'builder-1');
@@ -86,20 +142,21 @@ test('a worktree session starts the wiki from the main checkout', async () => {
   const worktree = Object.assign(Object.create(Project.prototype), { root: tree });
   const output = worktree.within(LOCAL, 'wiki-start.mjs', '');
   assert.equal(output.status, 0, output.output);
-  assert.ok(await appears(join(project.root, STARTED)), 'the main checkout never started the wiki');
-  assert.equal(existsSync(join(tree, STARTED)), false);
+  assert.ok(await until(() => answers(port)), 'the main checkout never started the wiki');
+  assert.ok(existsSync(join(project.root, PID)));
+  assert.equal(existsSync(join(tree, STARTS)), false);
 });
 
 test('the port comes from the wiki config when the start script names none', async () => {
   const port = await freePort();
-  wiki(port, {}, `node -e "require('fs').writeFileSync('${STARTED}','')"`);
+  wiki(port, {}, 'node server.mjs --port-from-config');
   project.commit({ 'docs/.vitepress/config.mjs': `export default { vite: { server: { port: ${port} } } };\n` });
   const result = project.within(LOCAL, 'wiki-start.mjs', '');
   assert.equal(result.status, 0, result.output);
-  assert.match(result.output, new RegExp(`started at http://localhost:${port}`));
+  assert.match(result.output, new RegExp(`at http://localhost:${port}, kept up`));
 });
 
-test('a project with no wiki passes silently, and one with no start script or port is named with the fix', async () => {
+test('a project with no wiki passes silently, and one with no start script or port is named with the fix', () => {
   project = new Project();
   assert.deepEqual(project.within(LOCAL, 'wiki-start.mjs', ''), { status: 0, output: '' });
   project.remove();
@@ -113,53 +170,61 @@ test('a project with no wiki passes silently, and one with no start script or po
   assert.match(portless.output, /the wiki names no port\. Give start:wiki its --port \(VitePress Wiki\)/);
 });
 
-test('with wikiDomain, the name is announced over mDNS and routed by Caddy, and the network address named', { skip: process.platform !== 'linux' }, async () => {
-  const address = Object.values(networkInterfaces()).flat().find((entry) => entry && entry.family === 'IPv4' && !entry.internal)?.address;
-  const port = await freePort();
+const address = Object.values(networkInterfaces()).flat().find((entry) => entry && entry.family === 'IPv4' && !entry.internal)?.address;
+
+// Stand-ins for the mDNS publisher and Caddy, which record their calls, the publisher running until stopped.
+function tools(withCaddy = true) {
   home = mkdtempSync(join(tmpdir(), 'coentrify-home-'));
   const bin = join(home, 'bin');
-  const calls = join(home, 'calls');
   mkdirSync(bin);
-  for (const tool of ['avahi-publish', 'caddy']) {
-    writeFileSync(join(bin, tool), `#!/bin/sh\necho "${tool} $*" >> "${calls}"\n`);
+  const calls = join(home, 'calls');
+  writeFileSync(join(bin, 'avahi-publish'), `#!/bin/sh\n[ "$1" = --version ] && exit 0\necho "avahi-publish $*" >> "${calls}"\nexec sleep 300\n`);
+  if (withCaddy) {
+    writeFileSync(join(bin, 'caddy'), `#!/bin/sh\necho "caddy $*" >> "${calls}"\n`);
+  }
+  for (const tool of withCaddy ? ['avahi-publish', 'caddy'] : ['avahi-publish']) {
     chmodSync(join(bin, tool), 0o755);
   }
-  const result = wiki(port, { wikiDomain: 'lamp' }).within(
-    { ...LOCAL, HOME: home, PATH: `${bin}${delimiter}${process.env.PATH}` },
-    'wiki-start.mjs',
-    '',
-  );
-  assert.equal(result.status, 0, result.output);
-  if (address === undefined) {
-    assert.match(result.output, /lamp\.local needs a network/);
-    return;
+  // The hook reads git and ps, and nothing else from the machine, so Caddy is found only where the case puts it.
+  for (const tool of ['git', 'ps']) {
+    symlinkSync(execFileSync('sh', ['-c', `command -v ${tool}`], { encoding: 'utf8' }).trim(), join(bin, tool));
   }
+  environment = { ...LOCAL, HOME: home, PATH: [bin, dirname(process.execPath)].join(delimiter) };
+  return calls;
+}
+
+test('with wikiDomain, the keeper publishes the name and routes it by Caddy, and the hook names both addresses', { skip: process.platform !== 'linux' || address === undefined }, async () => {
+  const calls = tools();
+  const port = await freePort();
+  const result = wiki(port, { wikiDomain: 'lamp' }).within(environment, 'wiki-start.mjs', '');
+  assert.equal(result.status, 0, result.output);
+  assert.match(result.output, new RegExp(`wiki: at http://lamp\\.local, and at http://${address.replaceAll('.', '\\.')}:${port} for a device that does not resolve \\.local`));
+  assert.ok(await until(() => existsSync(calls) && /avahi-publish/.test(readFileSync(calls, 'utf8')) && /caddy start/.test(readFileSync(calls, 'utf8'))), 'the keeper never published or routed');
   const called = readFileSync(calls, 'utf8');
   assert.match(called, new RegExp(`avahi-publish -a -R lamp\\.local ${address.replaceAll('.', '\\.')}`));
   assert.match(called, /caddy start --config .*Caddyfile --adapter caddyfile/);
-  assert.equal(readFileSync(join(home, '.config/coentrify/caddy/sites/lamp.local.caddy'), 'utf8'), `http://lamp.local {\n\treverse_proxy localhost:${port}\n}\n`);
+  assert.equal(readFileSync(join(home, '.config/coentrify/caddy/sites/lamp.local.caddy'), 'utf8'), routeText('lamp.local', port));
   assert.equal(readFileSync(join(home, '.config/coentrify/caddy/Caddyfile'), 'utf8'), 'import sites/*.caddy\n');
-  assert.match(result.output, new RegExp(`wiki: at http://lamp\\.local, and at http://${address.replaceAll('.', '\\.')}:${port} for a device that does not resolve \\.local`));
 });
 
-test('with wikiDomain and no Caddy, the fix is named and the network address stands in', { skip: process.platform !== 'linux' }, async () => {
-  const address = Object.values(networkInterfaces()).flat().find((entry) => entry && entry.family === 'IPv4' && !entry.internal)?.address;
+test('with wikiDomain and no Caddy, the fix is named and the network address stands in', { skip: process.platform !== 'linux' || address === undefined }, async () => {
+  tools(false);
   const port = await freePort();
-  home = mkdtempSync(join(tmpdir(), 'coentrify-home-'));
-  const bin = join(home, 'bin');
-  mkdirSync(bin);
-  writeFileSync(join(bin, 'avahi-publish'), '#!/bin/sh\n');
-  chmodSync(join(bin, 'avahi-publish'), 0o755);
-  const node = process.execPath.replace(/\/node$/, '');
-  const result = wiki(port, { wikiDomain: 'lamp' }).within(
-    { ...LOCAL, HOME: home, PATH: [bin, node, '/usr/bin', '/bin'].join(delimiter) },
-    'wiki-start.mjs',
-    '',
-  );
+  const result = wiki(port, { wikiDomain: 'lamp' }).within(environment, 'wiki-start.mjs', '');
   assert.equal(result.status, 0, result.output);
-  if (address === undefined) {
-    return;
-  }
   assert.match(result.output, /lamp\.local has no route, since Caddy is not installed\. Install Caddy/);
   assert.match(result.output, new RegExp(`wiki: at http://${address.replaceAll('.', '\\.')}:${port} on the network`));
+});
+
+test('the route answers the starting page with status 503 while the dev server is down', () => {
+  const text = routeText('lamp.local', 41737);
+  assert.match(text, /^http:\/\/lamp\.local \{\n\treverse_proxy localhost:41737\n\thandle_errors \{/);
+  assert.match(text, /respond `<!doctype html><meta http-equiv="refresh" content="2"><title>The wiki is starting<\/title>.*` 503/);
+});
+
+test('the name is published again where none is published or the address changed', () => {
+  assert.equal(republish(undefined, '192.168.1.5'), true);
+  assert.equal(republish('192.168.1.5', '192.168.1.5'), false);
+  assert.equal(republish('192.168.1.5', '192.168.1.9'), true);
+  assert.equal(republish('192.168.1.5', undefined), false);
 });

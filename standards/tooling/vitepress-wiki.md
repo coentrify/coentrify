@@ -37,6 +37,7 @@ The director reviews the docs, changelogs, captures and reels in the wiki while 
 
 - With `wikiDomain` in `coentrify.json`, such as `lamp`, the wiki is also served at `http://lamp.local`, on this machine and on every device of the local network, phones included. The setting is the director's, since it opens the wiki to the network.
 - The name is announced over multicast DNS, and one Caddy per machine serves every project's wiki on port 80, each on its own name, while the wiki keeps its own port behind it.
+- While the dev server restarts, the name answers a page that says the wiki is starting, which reloads into the wiki once it answers.
 - The dev server listens on the network and allows the name: `server.host` and `server.allowedHosts` in the wiki's config.
 - A device that does not resolve `.local`, such as an older Android phone, opens the wiki by the machine's network address and the port.
 - An agent opens the wiki by its localhost address and the port, never by the name, since the agent's browser asks the director to allow every site but localhost. The Wiki Address Gate, a base script in the tools, refuses a browser tool's call on the name.
@@ -45,7 +46,7 @@ The director reviews the docs, changelogs, captures and reels in the wiki while 
 ## How To Apply
 
 - Set the wiki up on day one with the docs skeleton, before any feature.
-- The Wiki Start hook, a base script in the tools, starts the wiki at the start of a session from the main checkout, detached, wherever nothing answers on its port, and sets up the domain. A cloud session starts nothing, since its wiki is never reachable.
+- The Wiki Start hook, a base script in the tools, starts a keeper at the start of a session, where none runs, which keeps the dev server and the domain up from the main checkout between session starts, restarting any part that stops. The `stop:wiki` script ends the keeper. A cloud session starts nothing, since its wiki is never reachable.
 - At session start, hand over the wiki's address the hook names. The wiki keeps running after the session ([Own Ports, Own Processes](../behavior/own-ports-own-processes.md)).
 - Keep the config generic, with no hand-kept page lists.
 - A full wiki cleanup check against the product as it is is filed as work at each version's close: stale names, drifted references, duplicated facts, the reconstructed history checked against the changelogs.
