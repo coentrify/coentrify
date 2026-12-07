@@ -4,6 +4,14 @@ A spec for the four scripts, the pre-commit hook and the tag gate that land work
 
 A check runs once on a tree: every step reads the record of the checks that passed, and adds to it.
 
+## Output
+
+- A passing check prints one line: its name, its time and its count of cases.
+- A failing check prints its failures alone, each with its file, its case and its error, then its exit code.
+- Every check's full output stays in a log, in a folder the run names once.
+- A landing prints a line per step, and the files its merge changed by count, the merge's own output in a log it names.
+- An agent reads one line for a pass, and the failure alone for a failure, so a long pass costs no tokens and buries nothing.
+
 ## Merge
 
 - The script merges one branch into the main branch with `--no-ff` and the message it is given.
@@ -33,7 +41,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A landing's browser run takes the specs whose cases pass through a screen the branch changed, by a list per spec of the screens it passes through.
 - A change to a file every case rests on, such as the app's shell, its routes, a shared helper or the runner's config, runs the whole suite. A browser spec missing from the lists runs on every landing.
 - The script refuses with no check named, while a merge is in progress, and while a merge holds the lock.
-- A failed check leaves its output in a log and the script prints where. The script exits with the failure.
+- A failed check prints its failures alone, its full output in a log whose place the script prints ([Output](#output)). The script exits with the failure.
 - The script records each check that exited 0 against the tree it ran on, only where the working tree held nothing past its commit, untracked files included, at the run's start and at its end. The record stands in the repository's shared git folder, so a run in a builder's worktree is read where the branch lands.
 - A run that records nothing names what the tree held past its commit, and the fix: commit it, or ignore it, a linked `node_modules` as `node_modules` with no trailing slash.
 - The script skips each check the record holds as passed on the tree it runs on, and names it. `--rerun` runs every check named, recorded or not.
@@ -55,7 +63,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - The script refuses an argument it does not read, such as a stray word before `--`, naming it and the fix, so no check is dropped without a word.
 - The script refuses a check list that lacks the hygiene check, naming Parallel Agents. The pre-commit hook's Anchor Check and Wiki Page Check hold every link and every page the commit stages, so the wiki keeps working.
 - A docs commit whose paths are all pages refuses the wiki build, naming Parallel Agents: the next landing's main checks run it.
-- A failing check's output is printed before the line naming the check, and nothing is committed, as in the main checks, so the cause of the failure stays in sight.
+- A failing check's failures are printed before the line naming the check, and nothing is committed, as in the main checks, so the cause of the failure stays in sight ([Output](#output)).
 - A commit a hook refuses ends in a refusal that names the hook and its output, never a stack trace, and the listed paths the run staged are unstaged again, so the tree is as it was before the run.
 - The script refuses without a check, without a path, off the main branch, while a merge is in progress, and with a message out of the form [Commits](../../standards/commits/commits.md) gives. A check that builds takes the build lock, as in the main checks.
 
@@ -104,6 +112,8 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A cleanup of a landed branch with a clean worktree removes the worktree and deletes the branch. A cleanup whose worktree holds a change, or whose branch holds a commit main lacks, removes nothing, names what it kept and exits with an error.
 - A cleanup of a landed branch whose clean worktree is locked unlocks it, removes it and deletes the branch, naming the unlock. A cleanup whose locked worktree holds a change removes nothing and leaves the lock in place.
 - Main checks with no check named refuses. With a passing and a failing check, the script prints both codes and exits with the failure.
+- A passing check prints one line, with its name, its time and its count of cases. A failing check's lines hold its failure and no passing case, and the run names the log of its full output.
+- A landing's output holds a line per step and the count of files its merge changed, never a line per file.
 - Main checks print a line holding the load average and the core count, then the last line. With one failing check, the last line is `failed: <that check>` and the run exits with its code. With every check passing, it is `passed: all <n> checks` and the run exits 0.
 - Main checks that pass on a clean tree in a worktree, and a merge of that branch on main, print the checks as passed on the landed tree.
 - Main checks on a tree with a change or an untracked file record nothing, name the file and the fix, and a merge after them prints the tree as new.
