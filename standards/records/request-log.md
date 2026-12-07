@@ -21,7 +21,7 @@ Every doc and ticket can be checked against the words that produced it.
 - A link to an entry, and a ticket's `go` and `feedback`, is written from the entry's heading read back, never from memory. The Anchor Check, a base script in the tools, holds the rule.
 - Past entries only get typo fixes.
 - New understanding gets a new entry.
-- A log entry is committed once, with the turn's other records at the turn's end, in the same pass as what was parsed from it, never ahead of a brief or a reply ([A Turn's Records Land Together](../commits/a-turns-records-land-together.md)). Never left uncommitted waiting for a go.
+- A log entry is committed once, with the other open records, in the same commit as what was parsed from it, never ahead of a brief or a reply ([A Turn's Records Land Together](../commits/a-turns-records-land-together.md)).
 - The raw chat transcripts stay where the tool keeps them, on disk and uncommitted. The log is the curated record. Now and then a debt ticket schedules a gap analysis of the raw transcripts against the log and the docs, looking for interpretation errors.
 
 ## Related

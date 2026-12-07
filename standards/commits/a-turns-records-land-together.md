@@ -1,6 +1,6 @@
 # A Turn's Records Land Together
 
-The records a turn produces are committed together, once, before the turn ends: the log entry, with the tickets, gos, assignments, moves, playtest notes and healing-log entries that came from it.
+The records turns produce are committed together, after a landing and before the director's word to stop: the log entries, with the tickets, gos, assignments, moves, playtest notes and healing-log entries that came from them.
 
 ## Why
 
@@ -9,8 +9,10 @@ A commit per record buries the work in bookkeeping. One commit per turn keeps ev
 ## How To Apply
 
 - The records take a scope of their own, such as `docs(records)`. A commit that holds the log alone keeps `docs(log)` ([Verify Staging Before Committing](verify-staging-before-committing.md)).
-- A record is never left uncommitted waiting for a go.
-- A turn that lands a branch commits its records before the landing, since a merge wants a clean tree, and what follows from the landing in one commit after it: two commits at most.
+- A turn that writes only records ends with them open in the main checkout, staged by nothing, since every commit runs its checks and nothing reads the records before the next landing.
+- A landing lands with the records open and leaves them untouched ([Landing](../../tools/specs/landing.md#merge)).
+- The open records, with what follows from the landing, are committed in one commit right after it, before the main checks, so the checks run on a clean tree and record their passes.
+- The open records are committed before a builder starts, so the builder's worktree holds its story's tickets.
 - The work itself keeps its own commits, grouped by review interest ([Commits](commits.md#size)).
 - With `push` on `automatic`, a turn that committed to main ends with main pushed, once its records have landed: a plain `git push origin main`. A push runs no check, since the main checks gated every landing, and the full chain runs once, in the tag gate at a version's close ([Landing](../../tools/specs/landing.md#tag-gate)). The Push Check, a base script in the tools, holds the rule.
 - With `push` on `automatic`, a tag is pushed by name the moment it is added, `git push origin main <tag>`, since `--follow-tags` leaves a lightweight tag behind.

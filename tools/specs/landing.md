@@ -22,7 +22,8 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - The script refuses a branch with no worktree of its own when a line it adds to a page embeds a video, a retake under a name main holds included, and names the fix: its builder rebases it in its own worktree. A video stands in the worktree that recorded it alone, so the landing could copy none.
 - A branch with no worktree of its own whose added lines embed no video lands, such as a coentrify update's from the main checkout.
 - After the merge the script prints one of two lines: the checks that passed on the landed tree, from the main checks' record, or that the tree is new.
-- The script refuses while a merge is in progress, on a tree with tracked changes, off the main branch, without exactly one branch named, and with a message whose scope is not a story's or a ticket's id.
+- The records are the files under `docs/records/` and `docs/tickets/`. The script lands with the records open in the main checkout, and leaves them untouched.
+- The script refuses while a merge is in progress, with a staged change, with a tracked change outside the records, with an open record the branch changes too, off the main branch, without exactly one branch named, and with a message whose scope is not a story's or a ticket's id.
 - The script takes a lock first, and refuses while another merge holds it, so two merges never run at once.
 - After the merge, each ignored video the main tree lacks is copied from the branch's worktree, and the landing names it.
 - A video the main tree holds with other content is replaced only when the landed pages embed it, since the branch then took it again for its own ticket. Any other video stays the main tree's, named.
@@ -106,6 +107,8 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A merge of a branch with no worktree, whose added line embeds `/media/door-opens.mp4`, refuses and names the builder's rebase as the fix, whether main lacks the video or holds an older take of it.
 - A merge of a branch with no worktree, whose added lines embed no video, lands, and its last line names no worktree.
 - A merge on a dirty tree, off main, while the lock is held, or with a message without an id refuses and changes nothing.
+- A merge with a log entry open lands, the entry still open and in no commit.
+- A merge with a staged record, or with an open record its branch changes too, refuses and changes nothing.
 - A merge of a branch whose package scripts exist only in a newer package installs the packages before its commit, and lands. A merge whose commit a hook refuses leaves main clean, with the hook's output in the refusal.
 - A merge that changes a listed input runs its step in the main checkout, and a line names it. A merge that changes no listed input runs no step. A step that exits with an error makes the landing exit with an error and print the step's output.
 - A merge of a branch with a worktree ends with a line naming the session to end and the cleanup command for the branch.
