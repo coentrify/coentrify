@@ -27,7 +27,7 @@ Every message from the director runs through these steps before any work on it s
 - A feature, a bug, a piece of debt, a piece of docs work, a spike or an epic is work.
 - An undecided idea becomes a ticket in its epic, its open point under Question, unless it is a maybe to investigate now ([A Maybe Is A Trigger To Investigate](../behavior/a-maybe-is-a-trigger-to-investigate.md)). An idea for the next phase gets its ticket with the director's words and little more, refined once its phase comes. An idea for a phase beyond the next waits in the dump ([Processing The Ideas](processing-the-ideas.md)).
 - A question for the director goes into the ticket it is about, under Question, which puts the ticket on the refine list.
-- An answer to an open question goes where [Work Tracking: Refinement](work-tracking-refinement.md#the-open-questions) says.
+- An answer to an open question goes where [Work Tracking: Open Questions](work-tracking-open-questions.md) says.
 - Feedback from someone outside the project waits for the director's review before it becomes work.
 - An instruction about how to work goes to the project's docs, or into the project's standards once the director says it holds everywhere.
 
@@ -37,7 +37,7 @@ A finding in the middle of other work is filed by its kind ([Note Issues](../beh
 
 - Technical (smell, suppression, deprecated pattern, missing test, missing tool or process) -> a debt ticket.
 - A clear bug, where the build does not do what its feature doc or spec says -> a bug ticket.
-- A functional doubt, where the intended behavior itself is unclear -> a question in the ticket it is about, which the refine list shows ([Work Tracking: Refinement](work-tracking-refinement.md#the-open-questions)), never a bug ticket and never a fix.
+- A functional doubt, where the intended behavior itself is unclear -> a question in the ticket it is about, which the refine list shows ([Work Tracking: Open Questions](work-tracking-open-questions.md)), never a bug ticket and never a fix.
 - A functional doc out of date or wrong (feature doc, spec) -> a small fix rides on the current ticket's go as a Veto line. A larger gap is a docs ticket.
 - A missing prerequisite -> a ticket of its own, named in the current ticket's Depends On, so the builder takes it first once it has its go ([Backward-Trace Missing Prerequisites](../behavior/backward-trace-missing-prerequisites.md)).
 - A sweep -> one debt ticket that lists every instance, or an epic when the sweep is too big for one item ([Sweeps Enumerate Into Tech-Debt First](../behavior/sweeps-enumerate-into-tech-debt-first.md)).
@@ -80,9 +80,9 @@ A ticket with its go is built from the plan and checked against the Definition o
 
 A refinement makes the current phase's tickets ready, one story from the refine list at a time, its tickets' questions together. Only the current phase is refined: the director's attention goes to what this phase needs, and a later phase refined now is refined again once things change.
 
-- The refine list carries links alone, and the chat points to it without repeating what a ticket holds, except a creative choice at `guided`, which the chat asks in full ([Creative Agency: Asking At Guided](../autonomy/creative-agency-asking-at-guided.md)). The director works from the ticket, its questions shaped as [Work Tracking: Refinement](work-tracking-refinement.md#the-open-questions) says.
+- The refine list carries links alone, and the chat points to it without repeating what a ticket holds, except a creative choice at `guided`, which the chat asks in full ([Creative Agency: Asking At Guided](../autonomy/creative-agency-asking-at-guided.md)). The director works from the ticket, its questions shaped as [Work Tracking: Open Questions](work-tracking-open-questions.md) says.
 - A scheme, a mechanic or an idea grown big enough to discuss gets a ticket of its own, so a ticket never carries several at once.
-- Answers go where [Work Tracking: Refinement](work-tracking-refinement.md#the-open-questions) says, and a ticket that passes leaves the refine list by itself.
+- Answers go where [Work Tracking: Open Questions](work-tracking-open-questions.md) says, and a ticket that passes leaves the refine list by itself.
 - Unblock as much as possible: a question goes into a ticket only when its choice is costly to undo or the director's words leave it open. A point whose recommended answer follows from the docs and is cheap to change is decided by the agent and written under Veto, so the ticket stays ready.
 - Every Veto line is checked for what it implies: a decision that grows the work or reaches into another feature becomes a question, or a ticket of its own.
 - Whatever has to be found out about how things are now is a spike for the scout, so refinement itself stays fast.
