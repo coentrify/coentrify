@@ -12,7 +12,7 @@ Version 0.6.7: a round of filings, each change brought to the director one by on
 - A tool test takes the suite lock of a scratch repository, #318
 - A browser case waits on no fixed time, #319
 - Every model build runs a planes audit, #314
-- The accept list shows the stories accepted at landing of the last seven days, #323
+- A done list shows the stories archived in the last seven days, #323
 
 ## The Release
 
