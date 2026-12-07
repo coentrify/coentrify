@@ -8,7 +8,8 @@ A separate, tiny config runs in milliseconds and stays independent of the app bu
 
 ## How To Apply
 
-- Put the checks in `hygiene/` with a `vitest.hygiene.config.ts`, script `test:hygiene`, and add it to the pre-push chain.
+- Put the checks in `hygiene/` with a `vitest.hygiene.config.ts`, script `test:hygiene`, run on every commit by the specs that read a staged file and in full by the tag gate ([Landing](../../tools/specs/landing.md#pre-commit)).
+- Each spec names the files it reads in its list, so a commit runs it only when it stages one of them.
 - Resolve relative imports against the file's directory before judging a layer crossing. A subfolder named like a layer (`ui/core`) otherwise triggers false positives.
 - Each rule sweeps the whole tree and reports offenders as a list, so a failure names every file to fix.
 

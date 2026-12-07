@@ -12,7 +12,7 @@ A commit per record buries the work in bookkeeping. One commit per turn keeps ev
 - A record is never left uncommitted waiting for a go.
 - A turn that lands a branch commits its records before the landing, since a merge wants a clean tree, and what follows from the landing in one commit after it: two commits at most.
 - The work itself keeps its own commits, grouped by review interest ([Commits](commits.md#size)).
-- With `push` on `automatic`, a turn that committed to main ends with main pushed, once its records have landed: a plain `git push origin main`. The pre-push hook runs nothing for the push, since the main checks gated every landing, and the full chain runs once, at a version's close ([Landing](../../tools/specs/landing.md)). The Push Check, a base script in the tools, holds the rule.
+- With `push` on `automatic`, a turn that committed to main ends with main pushed, once its records have landed: a plain `git push origin main`. A push runs no check, since the main checks gated every landing, and the full chain runs once, in the tag gate at a version's close ([Landing](../../tools/specs/landing.md#tag-gate)). The Push Check, a base script in the tools, holds the rule.
 - With `push` on `automatic`, a tag is pushed by name the moment it is added, `git push origin main <tag>`, since `--follow-tags` leaves a lightweight tag behind.
 - In a tickets project the conductor commits the records. A builder or a healer hands its words to the conductor in its report ([The Conductor](../tickets-workflow/the-conductor.md)).
 

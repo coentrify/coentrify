@@ -28,7 +28,7 @@ Format: `<context>:<thing>`. Each automation context gets its own entry scripts,
 
 An entry script calls a task, such as `"hooks:pre-commit": "npm run lint"`, so a context and a human run one command that cannot drift. When a context needs a command of its own, that command is a task as well, such as `lint:ci`, and the entry script calls it.
 
-- `hooks:pre-commit`, `hooks:pre-push` - called by git hooks.
+- `hooks:pre-commit`, `hooks:commit-msg` - called by git hooks.
 - `ci:lint`, `ci:test` - called by CI workflow steps.
 
 ## Wrappers

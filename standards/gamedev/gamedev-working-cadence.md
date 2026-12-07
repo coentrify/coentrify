@@ -30,7 +30,7 @@ Every playtest plays a named version, and knows what changed in it.
 
 ## In A Browser
 
-- Green at the close includes the whole pre-push hook (`npm run hooks:pre-push`, the project's full pre-push chain) by its exit code, run before the tag, so the tag's push finds it passed.
+- Green at the close is the tag gate's pass: every suite in full on the main branch's last commit, by its exit code, which tags the version only once every check passes ([Landing](../../tools/specs/landing.md#tag-gate)).
 - The full browser suite runs as two halves when it outlasts the background cap ([Playwright Parallel Runs](../tooling/playwright-parallel-runs.md)).
 
 ## Wind-Down

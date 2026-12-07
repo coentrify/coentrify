@@ -1,6 +1,6 @@
 # Landing
 
-A spec for the four scripts, the pre-commit hook and the pre-push hook that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default, and so are the names of the project's hygiene check and wiki build, the checks that read no page, such as the unit tests and the types, and the project's generation steps.
+A spec for the four scripts, the pre-commit hook and the tag gate that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default, and so are the names of the project's hygiene check and wiki build, the checks that read no page, such as the unit tests and the types, and the project's generation steps.
 
 A check runs once on a tree: every step reads the record of the checks that passed, and adds to it.
 
@@ -29,6 +29,9 @@ A check runs once on a tree: every step reads the record of the checks that pass
 ## Main Checks
 
 - The script runs every check it is given, as the project's own scripts, and prints each one's exit code.
+- A landing's unit run takes the specs its branch's change reaches, found by the runner's import graph, such as `vitest related` on the files the branch changed.
+- A landing's browser run takes the specs whose cases pass through a screen the branch changed, by a list per spec of the screens it passes through.
+- A change to a file every case rests on, such as the app's shell, its routes, a shared helper or the runner's config, runs the whole suite. A browser spec missing from the lists runs on every landing.
 - The script refuses with no check named, while a merge is in progress, and while a merge holds the lock.
 - A failed check leaves its output in a log and the script prints where. The script exits with the failure.
 - The script records each check that exited 0 against the tree it ran on, only where the working tree held nothing past its commit, untracked files included, at the run's start and at its end. The record stands in the repository's shared git folder, so a run in a builder's worktree is read where the branch lands.
@@ -68,16 +71,22 @@ A check runs once on a tree: every step reads the record of the checks that pass
 ## Pre-Commit
 
 - The pre-commit hook runs its checks through the landing script, which skips each check the record holds as passed on the staged tree, read with `git write-tree`, and names it.
+- Each check runs on the staged files, the way lint-staged runs a check. A suite of the repository's own checks, such as the hygiene suite, runs the specs that read a staged file, by a list per spec of the files it reads, and every spec on a change to a file all of them rest on.
+- A spec the lists lack runs on every commit, and a hygiene check fails it, naming the list to add it to.
 - A staged variant of a check, such as `lint --staged`, is read as its check.
 - The hook records its passes against the staged tree when the working tree holds nothing past the index.
 - A merge commit of a branch whose main checks passed on its tree runs none of those checks again. Each commit of the branch passed the checks that read a commit's added lines, so the merge's sum of them passes too.
 
-## Pre-Push
+## Push
 
-- A push without a version tag passes at once: the main checks gated every landing it carries, so a routine push costs nothing.
-- A push that carries a version tag runs the project's full chain on the tagged commit, and skips each check the main checks' record holds as passed on that tree, so the run at a version's close is never repeated.
-- A run of the chain closes on the same last line as the main checks, `failed: <checks>` or `passed: all <n> checks`.
-- The hook never reads the working tree, so another agent's unfinished work never fails it.
+- A push runs no check and passes at once, a version's tag included, so the remote stays as current as the main checkout. The main checks gate every landing, and the tag gate the version.
+- A project keeps no pre-push hook.
+
+## Tag Gate
+
+- A script runs the whole of every suite on the main branch's last commit, in a working tree of that commit alone, so no agent's unfinished work reaches it, and tags the version only once every check passes.
+- The gate skips each check the record holds as passed on that tree, naming it, so the run at a version's close is never repeated.
+- A run closes on the same last line as the main checks, `failed: <checks>` or `passed: all <n> checks`, and a failing run tags nothing.
 
 ## The Check
 
@@ -113,7 +122,10 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A docs commit whose commit-msg hook refuses the message for its listed paths, such as a scope the archived ticket's id should hold, refuses with no check run and nothing staged, and one the hook passes commits.
 - A docs commit given a renamed page's old and new path commits the rename.
 - A docs commit with another agent's files staged commits its own paths alone, and leaves the others staged.
-- A push of main without a tag passes at once, with uncommitted work in the tree. A push with a version tag runs only the checks the record lacks for that tree, and closes on `passed: all <n> checks` or `failed: <checks>`.
+- A push of main, or of a tag, runs no check and passes at once, with uncommitted work in the tree, and no pre-push hook stands in the hooks' folder.
+- A commit of a log entry runs only the hygiene specs that read the records, and a hygiene check fails a spec the lists lack.
+- A landing that changes one screen runs the browser specs that pass through it, and one that changes a shared helper runs every spec.
+- A tag gate whose chain fails tags nothing, and one whose chain passes tags the commit, skipping each check the record holds for its tree.
 - Given a branch whose page embeds `/media/door-opens.mp4`, recorded in its worktree, the landing copies it and names it, and the main tree's wiki build passes. A take of another video the branch never embedded leaves the main tree's own in place.
 - Given a page that embeds a video from an ignored folder, a wiki build in a fresh worktree copies the file and passes, and the main tree's folder is as it was.
 - Two runs that build on one tree, started together, both pass: the second waits for the first's build. A lock left by a killed run never stops the next.
