@@ -29,6 +29,11 @@ import { fileURLToPath } from 'node:url';
 const SCRIPT = 'start:wiki';
 const CONFIG_FOLDER = '.vitepress';
 const PORT_FLAG = /--port[= ](\d+)/;
+const HOST_FLAG = /--host\b/;
+const LOOPBACK = ['localhost', '127.0.0.1', '::1'];
+// A network port, Ethernet or Wi-Fi: en* on macOS, eth* and wl* on Linux. A VPN or a tunnel is none.
+const NETWORK_PORT = /^(en|eth|wl)/;
+const SELF_ASSIGNED = '169.254.';
 const LOCAL = '127.0.0.1';
 const WAIT_MS = 500;
 const CACHE = join('node_modules', '.cache', 'coentrify');
@@ -70,27 +75,37 @@ function mainCheckout() {
   return result.status === 0 ? dirname(result.stdout.trim()) : process.cwd();
 }
 
-// The wiki's port: the --port of its start script, or else the port its config names.
-async function wikiPort(root, wiki, script) {
-  const flag = script.match(PORT_FLAG);
-  if (flag) {
-    return Number(flag[1]);
-  }
+// The dev server settings the wiki's config names, or none where the config does not load.
+async function serverConfig(root, wiki) {
   try {
     const require = createRequire(import.meta.url);
     const vitepress = await import(require.resolve('vitepress', { paths: [root, import.meta.dirname] }));
     const config = await vitepress.resolveConfig(resolve(root, wiki), 'serve', 'development');
-    return config.vite?.server?.port;
+    return config.vite?.server ?? {};
   } catch {
-    return undefined;
+    return {};
   }
 }
 
-// The machine's first address on the network.
-function networkAddress() {
-  return Object.values(networkInterfaces())
-    .flat()
-    .find((entry) => entry && entry.family === 'IPv4' && !entry.internal)?.address;
+// The wiki's port, the --port of its start script or else its config's, and whether the dev server listens
+// beyond the loopback, by --host in its start script or a host in its config.
+async function wikiServer(root, wiki, script) {
+  const flag = script.match(PORT_FLAG);
+  const flagged = HOST_FLAG.test(script);
+  const config = flag && flagged ? {} : await serverConfig(root, wiki);
+  const host = config.host;
+  return {
+    port: flag ? Number(flag[1]) : config.port,
+    onNetwork: flagged || host === true || (typeof host === 'string' && !LOOPBACK.includes(host)),
+  };
+}
+
+// The address of the machine's network port, Ethernet or Wi-Fi, never a tunnel's or a self-assigned one.
+export function networkAddress(interfaces = networkInterfaces()) {
+  return Object.entries(interfaces)
+    .filter(([name]) => NETWORK_PORT.test(name))
+    .flatMap(([, entries]) => entries ?? [])
+    .find((entry) => entry.family === 'IPv4' && !entry.internal && !entry.address.startsWith(SELF_ASSIGNED))?.address;
 }
 
 function installed(command, probe) {
@@ -110,12 +125,12 @@ async function readProject() {
   if (script === undefined) {
     return { root, wiki, lack: `package.json has no ${SCRIPT} script to start the wiki. Add one with its port ${FIX}` };
   }
-  const port = await wikiPort(root, wiki, script);
+  const { port, onNetwork } = await wikiServer(root, wiki, script);
   if (port === undefined) {
     return { root, wiki, lack: `the wiki names no port. Give ${SCRIPT} its --port ${FIX}` };
   }
   const host = settings.wikiDomain === undefined ? undefined : `${settings.wikiDomain}.local`;
-  return { root, wiki, port, host };
+  return { root, wiki, port, host, onNetwork };
 }
 
 // The keeper the pid file names, where it still runs as the keeper.
@@ -129,10 +144,11 @@ function runningKeeper(root) {
   return args.includes(fileURLToPath(import.meta.url)) && args.includes(KEEP_FLAG) ? pid : undefined;
 }
 
-// The route's text: the name to the port, and the starting page while the dev server is down.
+// The route's text: the name to the port, the Host rewritten to the dev server's own, since a dev server that
+// checks its hosts refuses the name, and the starting page while the dev server is down.
 export function routeText(host, port) {
   return (
-    `http://${host} {\n\treverse_proxy localhost:${port}\n\thandle_errors {\n` +
+    `http://${host} {\n\treverse_proxy localhost:${port} {\n\t\theader_up Host localhost:${port}\n\t}\n\thandle_errors {\n` +
     `\t\theader Content-Type text/html\n\t\trespond \`${STARTING_PAGE}\` 503\n\t}\n}\n`
   );
 }
@@ -277,7 +293,7 @@ async function hook() {
     say(project.lack);
     return;
   }
-  const { root, port, host } = project;
+  const { root, port, host, onNetwork } = project;
   if (runningKeeper(root) === undefined) {
     mkdirSync(join(root, CACHE), { recursive: true });
     const log = openSync(join(root, LOG), 'a');
@@ -291,18 +307,23 @@ async function hook() {
   }
   const address = networkAddress();
   if (address === undefined) {
-    say(`${host} needs a network, and this machine has no address on one`);
+    say(`${host} is not published, since this machine has no address on an Ethernet or Wi-Fi network`);
     return;
   }
+  const direct = onNetwork ? `http://${address}:${port}` : undefined;
   const publisher = platform() === 'darwin' ? 'dns-sd' : 'avahi-publish';
   if (!['darwin', 'linux'].includes(platform()) || !installed(publisher, ['--version'])) {
     say(`${host} is not announced, since this system has no mDNS publisher: dns-sd on macOS or avahi-publish on Linux ${FIX}`);
   }
   if (installed('caddy', ['version'])) {
-    say(`at http://${host}, and at http://${address}:${port} for a device that does not resolve .local`);
+    say(direct === undefined ? `at http://${host}` : `at http://${host}, and at ${direct} for a device that does not resolve .local`);
   } else {
     say(`${host} has no route, since Caddy is not installed. Install Caddy to serve the wiki on port 80 ${FIX}`);
-    say(`at http://${address}:${port} on the network`);
+  }
+  if (direct === undefined) {
+    say(`the dev server listens on this machine alone, so a device that does not resolve .local has no address. Give ${SCRIPT} its --host ${FIX}`);
+  } else if (!installed('caddy', ['version'])) {
+    say(`at ${direct} on the network`);
   }
 }
 

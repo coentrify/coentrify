@@ -37,9 +37,13 @@ The base script of a hook that keeps the project's wiki up, through a keeper tha
 
 - With `wikiDomain` in `coentrify.json`, such as `lamp`, the wiki is also served at `http://lamp.local`, on this machine and on every device of the network.
 - The keeper publishes the name over multicast DNS (mDNS), with `dns-sd` on macOS and `avahi-publish` on Linux, and publishes it again when the machine's address changes or the publisher stops.
+- The address is that of a network port, Ethernet or Wi-Fi: `en*` on macOS, `eth*` and `wl*` on Linux. A VPN's or a tunnel's address is never published, nor a self-assigned one in 169.254.
+- With no such address, nothing is published, and the hook says so.
 - The machine's Caddy serves every project's wiki on port 80. The keeper writes the project's route, `~/.config/coentrify/caddy/sites/lamp.local.caddy`, under a Caddyfile that imports every site, and starts Caddy or reloads it when the route is new or Caddy is down.
+- The route rewrites the Host to `localhost:<port>`, since a dev server that checks its hosts, as Vite does, refuses the name.
 - While the dev server is down, the route answers a page that says the wiki is starting, with status 503, which reloads into the wiki once it answers.
 - The hook names the address with the machine's network IP and the port as well, for a device that does not resolve `.local`, such as an older Android phone.
+- The hook names that address only where the dev server listens beyond the loopback, by `--host` in `start:wiki` or a host in the wiki's config. Elsewhere the hook names `--host` as the fix.
 - A missing publisher or Caddy is named with its fix, and the network address stands in.
 
 ## The Check
@@ -54,5 +58,7 @@ The base script of a hook that keeps the project's wiki up, through a keeper tha
 - A project with no wiki prints nothing. One with no `start:wiki`, or no port, is named with the fix and ends with exit code 0.
 - With `wikiDomain` on Linux, the keeper runs `avahi-publish -a -R lamp.local <address>` and `caddy start`, the route and the Caddyfile are written, and the hook names both addresses.
 - With `wikiDomain` and no Caddy, the fix is named and the network address stands in.
-- The route sends the name to the port, and answers the starting page with status 503 on an error.
+- The route sends the name to the port with the Host rewritten to `localhost:<port>`, and answers the starting page with status 503 on an error.
+- A dev server on the loopback alone gets no network address, and the hook names `--host`.
+- The address comes from a network port, never from a tunnel listed first, and a self-assigned address alone publishes nothing.
 - The name is published again where none is published or the address changed, and never with no address.

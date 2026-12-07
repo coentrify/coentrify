@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { connect, createServer } from 'node:net';
-import { networkInterfaces, tmpdir } from 'node:os';
+import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { afterEach, test } from 'node:test';
-import { republish, routeText } from '../../tools/scripts/wiki-start.mjs';
+import { networkAddress, republish, routeText } from '../../tools/scripts/wiki-start.mjs';
 import { Project } from './project.mjs';
 
 const LOCAL = { CLAUDE_CODE_REMOTE: undefined };
@@ -170,7 +170,7 @@ test('a project with no wiki passes silently, and one with no start script or po
   assert.match(portless.output, /the wiki names no port\. Give start:wiki its --port \(VitePress Wiki\)/);
 });
 
-const address = Object.values(networkInterfaces()).flat().find((entry) => entry && entry.family === 'IPv4' && !entry.internal)?.address;
+const address = networkAddress();
 
 // Stand-ins for the mDNS publisher and Caddy, which record their calls, the publisher running until stopped.
 function tools(withCaddy = true) {
@@ -196,7 +196,7 @@ function tools(withCaddy = true) {
 test('with wikiDomain, the keeper publishes the name and routes it by Caddy, and the hook names both addresses', { skip: process.platform !== 'linux' || address === undefined }, async () => {
   const calls = tools();
   const port = await freePort();
-  const result = wiki(port, { wikiDomain: 'lamp' }).within(environment, 'wiki-start.mjs', '');
+  const result = wiki(port, { wikiDomain: 'lamp' }, `node server.mjs --port ${port} --host`).within(environment, 'wiki-start.mjs', '');
   assert.equal(result.status, 0, result.output);
   assert.match(result.output, new RegExp(`wiki: at http://lamp\\.local, and at http://${address.replaceAll('.', '\\.')}:${port} for a device that does not resolve \\.local`));
   assert.ok(await until(() => existsSync(calls) && /avahi-publish/.test(readFileSync(calls, 'utf8')) && /caddy start/.test(readFileSync(calls, 'utf8'))), 'the keeper never published or routed');
@@ -210,15 +210,37 @@ test('with wikiDomain, the keeper publishes the name and routes it by Caddy, and
 test('with wikiDomain and no Caddy, the fix is named and the network address stands in', { skip: process.platform !== 'linux' || address === undefined }, async () => {
   tools(false);
   const port = await freePort();
-  const result = wiki(port, { wikiDomain: 'lamp' }).within(environment, 'wiki-start.mjs', '');
+  const result = wiki(port, { wikiDomain: 'lamp' }, `node server.mjs --port ${port} --host`).within(environment, 'wiki-start.mjs', '');
   assert.equal(result.status, 0, result.output);
   assert.match(result.output, /lamp\.local has no route, since Caddy is not installed\. Install Caddy/);
   assert.match(result.output, new RegExp(`wiki: at http://${address.replaceAll('.', '\\.')}:${port} on the network`));
 });
 
+test('a dev server on the loopback alone gets no network address, and the hook names --host as the fix', { skip: process.platform !== 'linux' || address === undefined }, async () => {
+  tools();
+  const port = await freePort();
+  const result = wiki(port, { wikiDomain: 'lamp' }).within(environment, 'wiki-start.mjs', '');
+  assert.equal(result.status, 0, result.output);
+  assert.match(result.output, /wiki: at http:\/\/lamp\.local\n/);
+  assert.doesNotMatch(result.output, new RegExp(`${address.replaceAll('.', '\\.')}:${port}`));
+  assert.match(result.output, /listens on this machine alone.*Give start:wiki its --host/);
+});
+
+test('the route rewrites the Host to localhost and the port, since a dev server that checks its hosts refuses the name', () => {
+  assert.match(routeText('lamp.local', 41737), /\treverse_proxy localhost:41737 \{\n\t\theader_up Host localhost:41737\n\t\}\n/);
+});
+
+test('the name takes the address of a network port, never a tunnel or a self-assigned one', () => {
+  const entry = (address, internal = false) => ({ address, family: 'IPv4', internal });
+  const interfaces = { lo: [entry('127.0.0.1', true)], utun3: [entry('10.8.0.2')], en0: [{ address: 'fe80::1', family: 'IPv6', internal: false }, entry('192.168.1.5')] };
+  assert.equal(networkAddress(interfaces), '192.168.1.5');
+  assert.equal(networkAddress({ eth0: [entry('169.254.10.3')], tun0: [entry('10.8.0.2')] }), undefined);
+  assert.equal(networkAddress({ wlp2s0: [entry('192.168.1.9')] }), '192.168.1.9');
+});
+
 test('the route answers the starting page with status 503 while the dev server is down', () => {
   const text = routeText('lamp.local', 41737);
-  assert.match(text, /^http:\/\/lamp\.local \{\n\treverse_proxy localhost:41737\n\thandle_errors \{/);
+  assert.match(text, /^http:\/\/lamp\.local \{\n\treverse_proxy localhost:41737 \{[\s\S]*\n\thandle_errors \{/);
   assert.match(text, /respond `<!doctype html><meta http-equiv="refresh" content="2"><title>The wiki is starting<\/title>.*` 503/);
 });
 
