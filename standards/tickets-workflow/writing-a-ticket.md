@@ -13,6 +13,10 @@ A builder can build from the ticket alone.
 - The summary says what should change, with should, since a ticket is a change. The end state in the present tense belongs to the criteria. The summary keeps its articles and reads cold to a human, never like an agent's footnote.
 - Elsewhere articles and filler words go. A concept goes by its name in words, never by a session's or a doc's shorthand.
 - An empty section is the dash in backticks, `` `-` ``, since a bare dash renders as an empty bullet.
+- A ticket holds every section of its type's set from its filing, so a gap never drops it to the refine list without a word.
+- A hygiene check fails an open ticket that lacks a section of its type's set and holds no `## Question`, no `## To Refine`, its own or its story's, and no workshop mark. A ticket with its Done part passes.
+- The check reads the sections from the list per type that the refine list's readiness reads, so the two never drift, and a ticket filed before a template change is held to the sections of its own time.
+- The check's failure names the ticket, the missing sections and the fix: each section added, with `` `-` `` where it has nothing to say, or a `## Question` where the ticket cannot be made ready yet.
 - The summary, Why, Current Situation, Acceptance Criteria and Source always hold a real answer.
 - History stays behind the Source link.
 - Every check runs on every ticket. An answer is never skipped because the tickets before it had the same one.

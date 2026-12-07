@@ -5,6 +5,7 @@ The refine list, where a story waits until its tickets are ready. The questions 
 ## The Refine List
 
 - Per ticket, the generated list checks what code can of the Definition of Ready: every section of its type's set present, a criterion at least, a Source, no `## Question`, no `## To Refine`, and no workshop mark.
+- A ticket filed without a section its type needs fails a hygiene check at filing ([Writing A Ticket](writing-a-ticket.md#style)).
 - A ticket's readiness never looks at another ticket.
 - A ticket written before a template change passes on the sections of its own time.
 - A ticket an agent judges not ready for any other reason gets a `## To Refine` section naming what is still to spec, so the list catches it too.
