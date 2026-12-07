@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.6.6](0.6.6.md) - a round of four filings: the session's name, and the wiki's `.local` name on a current dev server and a machine with a tunnel
+- [0.6.6](0.6.6.md) - a round of six filings: the session's name, the wiki's `.local` name, and docs commits that run only the hygiene specs they reach
 - [0.6.5](0.6.5.md) - a round of two filings on code that holds its own shape
 - [0.6.4](0.6.4.md) - a round of six filings on the pace of checks
 - [0.6.3](0.6.3.md) - a round of one filing: a keeper holds the wiki and its local name up between session starts

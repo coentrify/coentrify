@@ -1,6 +1,6 @@
 # Plan
 
-Version 0.6.6: a round of filings on the session's name and the wiki's `.local` name, each change brought to the director one by one.
+Version 0.6.6: a round of filings on the session's name, the wiki's `.local` name and quick records, each change brought to the director one by one.
 
 ## The Session's Name
 
@@ -11,6 +11,10 @@ Version 0.6.6: a round of filings on the session's name and the wiki's `.local` 
 ## The Wiki's Name
 
 - The route rewrites the Host, the name takes a network port's address, and the network address is named only where the dev server listens on it, #305, #306, #307
+
+## Quick Records
+
+- A docs commit runs only the hygiene specs its files reach, and records commit after a landing, before a builder starts and when the day closes, #308, #313
 
 ## The Release
 

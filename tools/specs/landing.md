@@ -62,11 +62,13 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - The commit holds the listed paths alone, `git commit -- <paths>`, whatever else is staged, so another agent's staged files stay as they were ([Verify Staging Before Committing](../../standards/commits/verify-staging-before-committing.md)).
 - `--check` takes every word after it up to the next flag or `--`, the way the usage line reads, `--check <check>...`, and a second `--check` adds its own.
 - The script refuses an argument it does not read, such as a stray word before `--`, naming it and the fix, so no check is dropped without a word.
-- The script refuses a check list that lacks the hygiene check, naming Parallel Agents. The pre-commit hook's Anchor Check and Wiki Page Check hold every link and every page the commit stages, so the wiki keeps working.
+- A docs commit runs no hygiene check of its own. The pre-commit hook runs the hygiene specs its staged files reach, so a commit of one page runs only the specs that read it ([Pre-Commit](#pre-commit)).
+- The script refuses a check list that names the hygiene check, naming Parallel Agents: the whole suite runs at the next landing's main checks and at the tag gate.
+- The pre-commit hook's Anchor Check and Wiki Page Check hold every link and every page the commit stages, so the wiki keeps working.
 - A docs commit whose paths are all pages refuses the wiki build, naming Parallel Agents: the next landing's main checks run it.
 - A failing check's failures are printed before the line naming the check, and nothing is committed, as in the main checks, so the cause of the failure stays in sight ([Output](#output)).
 - A commit a hook refuses ends in a refusal that names the hook and its output, never a stack trace, and the listed paths the run staged are unstaged again, so the tree is as it was before the run.
-- The script refuses without a check, without a path, off the main branch, while a merge is in progress, and with a message out of the form [Commits](../../standards/commits/commits.md) gives. A check that builds takes the build lock, as in the main checks.
+- The script runs with no check named, and refuses without a path, off the main branch, while a merge is in progress, and with a message out of the form [Commits](../../standards/commits/commits.md) gives. A check that builds takes the build lock, as in the main checks.
 
 ## Cleanup
 
@@ -127,10 +129,11 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A merge commit runs none of the pre-commit checks its branch's main checks passed on its tree.
 - A docs commit with a failing check prints the check's output, then the line naming it, and commits nothing.
 - A docs commit whose commit a hook refuses names the hook and its output, prints no stack trace, and leaves its listed paths unstaged.
-- `docs-commit -m 'docs: x' --check hygiene build:wiki -- p` and `docs-commit -m 'docs: x' --check hygiene --check build:wiki -- p` each run both checks, where `p` is not a page.
-- `docs-commit -m 'docs: x' stray --check hygiene build:wiki -- p` refuses before any check runs, naming `stray`.
-- `docs-commit -m 'docs: x' --check build:wiki -- p` refuses, naming Parallel Agents and the hygiene check.
-- A docs commit of pages alone that names the wiki build refuses before any check runs, naming Parallel Agents, and one that names the hygiene check alone commits.
+- `docs-commit -m 'docs: x' --check types build:wiki -- p` and `docs-commit -m 'docs: x' --check types --check build:wiki -- p` each run both checks, where `p` is not a page.
+- `docs-commit -m 'docs: x' stray --check types build:wiki -- p` refuses before any check runs, naming `stray`.
+- `docs-commit -m 'docs: x' --check hygiene -- p` refuses before any check runs, naming Parallel Agents.
+- A docs commit of pages alone that names the wiki build refuses before any check runs, naming Parallel Agents, and one with no check named commits.
+- A docs commit of one page runs, in its pre-commit hook, only the hygiene specs that read the page, and a failing one commits nothing.
 - A docs commit of a path git never knew, and one with a message out of the commit form, each refuse with no check run.
 - A docs commit whose commit-msg hook refuses the message for its listed paths, such as a scope the archived ticket's id should hold, refuses with no check run and nothing staged, and one the hook passes commits.
 - A docs commit given a renamed page's old and new path commits the rename.
