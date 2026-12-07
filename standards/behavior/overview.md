@@ -23,7 +23,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Flag Every Addition Of Your Own](flag-every-addition-of-your-own.md) - name a decision of your own that no law, rule or guideline settles, for a veto. An impactful change is discussed first
 - [Free Text Replies, No Buttons](free-text-replies-no-buttons.md) - no answer buttons or wrap-up questions. Ask in prose and keep going. No closing prompts where a dashboard shows the director's inboxes
 - [General Working Rules](general-working-rules.md) - honest assessments, the model only for judgment calls, surface conflicts, read before you write, follow the written conventions
-- [Name The Session After Its Project](name-the-session-after-its-project.md) - a session is named after its project and its day, `coentrify - dec 6`, set by the agent where its app allows
+- [Name The Session After Its Project](name-the-session-after-its-project.md) - a session is named after its project and its day, `Coentrify - dec 6`, set by the agent where its app allows
 - [Non-Destructive Documenting And Test Automation](non-destructive-documenting-and-test-automation.md) - doc, spec and e2e steps never touch production code
 - [Normal Dashes](normal-dashes.md) - always `-`, never em or en dashes
 - [Note Issues](note-issues.md) - write down every finding where the project's workflow says, never only in chat

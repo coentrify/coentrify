@@ -26,6 +26,10 @@ const AUTOMATIC_STEP = `${CONFIG} has update on automatic, the director's settin
 const REVIEW_STEP = `${CONFIG} has update on review, the director's setting, so the update waits for their go. Next step: ask for it, then ${UPDATE_STEP}`;
 const USAGE ='usage: npx coentrify [make-no-mistakes | update | explain | check | game [input] | extract flavors [game] | weigh]';
 const HEADER = `coentrify - spec-driven development, ${WIKI}`;
+const SESSION_NAME_STANDARD = 'name-the-session-after-its-project';
+const AT_FLAG = '--at';
+const DAY_TURNS_AT_HOUR = 4;
+const HOUR = 60 * 60 * 1000;
 const GO = "The director's words carry the go. Where they did not ask for a part of the step, such as the install, ask the director first.";
 
 // The banner, then the instruction from Greet itself, so the two never drift.
@@ -63,17 +67,39 @@ function migrations(from, to) {
     .map((version) => `- ${version}: ${readFileSync(join(CHANGELOG, `${version}.md`), 'utf8').match(SUMMARY)?.[1] ?? ''}`);
 }
 
-function check() {
+// The day a session counts toward, turning at 04:00 local time, as The DEV Day says: `dec 7`.
+function sessionDay(moment) {
+  const day = new Date(moment.getTime() - DAY_TURNS_AT_HOUR * HOUR);
+  return `${day.toLocaleString('en-US', { month: 'short' }).toLowerCase()} ${day.getDate()}`;
+}
+
+// The moment of the check: now, or the local date and time after --at, for a test.
+function clock(args) {
+  const index = args.indexOf(AT_FLAG);
+  return index === -1 ? new Date() : new Date(args[index + 1]);
+}
+
+function check(args) {
   if (!existsSync(CONFIG)) {
     console.log(`coentrify: no ${CONFIG} here. Set the project up with npx coentrify.`);
     return;
   }
+  const config = readJson(CONFIG);
+  checkVersion(config);
+  if (Object.values(config.modules ?? {}).some((standards) => SESSION_NAME_STANDARD in standards)) {
+    console.log(
+      `Name this session: <project> - ${sessionDay(clock(args))}, with the project's display name for <project>, by Name The Session After Its Project, ${SOURCE}/standards/behavior/${SESSION_NAME_STANDARD}.md`,
+    );
+  }
+}
+
+function checkVersion(config) {
   if (!existsSync(INSTALLED_MANIFEST)) {
     const declared = existsSync(PROJECT_MANIFEST) && PACKAGE in (readJson(PROJECT_MANIFEST).devDependencies ?? {});
     console.log(`coentrify: the project uses coentrify, and it is not installed. Install it with ${declared ? DEPENDENCIES_INSTALL : INSTALL}.`);
     return;
   }
-  const { version: project, update = AUTOMATIC } = readJson(CONFIG);
+  const { version: project, update = AUTOMATIC } = config;
   const installed = readJson(INSTALLED_MANIFEST).version;
   if (typeof project !== 'string') {
     console.log(`coentrify: ${CONFIG} has no version. Next step: ${UPDATE_STEP}`);
@@ -112,10 +138,10 @@ const COMMANDS = {
 
 const args = process.argv.slice(2);
 const extracting = args.slice(0, 2).join('-') === EXTRACT_FLAVORS;
-const command = args[0] === GAME ? GAME : extracting ? EXTRACT_FLAVORS : args.join('-') || 'setup';
+const command = args[0] === GAME ? GAME : args[0] === 'check' ? 'check' : extracting ? EXTRACT_FLAVORS : args.join('-') || 'setup';
 const run = COMMANDS[command];
 if (run === undefined) {
   console.error(USAGE);
   process.exit(1);
 }
-run(command === GAME ? args.slice(1).join(' ') : extracting ? args.slice(2).join(' ') : undefined);
+run(command === GAME ? args.slice(1).join(' ') : command === 'check' ? args.slice(1) : extracting ? args.slice(2).join(' ') : undefined);

@@ -8,6 +8,8 @@ The docs about this repository's own development are in `docs/`.
 
 Filed issues and other changes to the standards are processed by The Conduct in [Contributions](docs/contributions.md#the-conduct).
 
+Name the session `Coentrify - <month> <day>` at its first turn, by [Name The Session After Its Project](standards/behavior/name-the-session-after-its-project.md).
+
 Work toward a version on its branch, `version-<version>`, never on the session's own branch.
 
 After a compaction, read the Core Rules again.
