@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.6.7](0.6.7.md) - a round of filings: the refine list holds stories alone, and a landing ends its builder's session
+- [0.6.7](0.6.7.md) - a round of filings: the refine list holds stories alone, a landing ends its builder's session, and a builders setting
 - [0.6.6](0.6.6.md) - a round of six filings: the session's name, the wiki's `.local` name, docs commits that run only the hygiene specs they reach, a plain banner a Stop hook holds, and tickets in the story they change
 - [0.6.5](0.6.5.md) - a round of two filings on code that holds its own shape
 - [0.6.4](0.6.4.md) - a round of six filings on the pace of checks

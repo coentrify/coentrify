@@ -108,6 +108,9 @@ function validate(config) {
   if ('wikiDomain' in config && !(typeof config.wikiDomain === 'string' && DOMAIN.test(config.wikiDomain))) {
     problems.push(`wikiDomain is ${config.wikiDomain}. It takes a name of lowercase letters, digits and hyphens, such as lamp ${READ_IT}`);
   }
+  if ('builders' in config && !(Number.isInteger(config.builders) && config.builders > 0)) {
+    problems.push(`builders is ${config.builders}. It takes a positive whole number of builders ${READ_IT}`);
+  }
   if ('imageCapKb' in config && !(typeof config.imageCapKb === 'number' && config.imageCapKb > 0)) {
     problems.push(`imageCapKb is ${config.imageCapKb}. It takes a positive number of KB ${READ_IT}`);
   }

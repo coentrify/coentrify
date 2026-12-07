@@ -46,6 +46,8 @@ test('every value the file does not take fails', () => {
     { visibility: 'internal' },
     { checks: { 'writing-check': 'on' } },
     { imageCapKb: -1 },
+    { builders: 0 },
+    { builders: 2.5 },
     { wikiDomain: 'My Wiki' },
   ];
   for (const change of cases) {
