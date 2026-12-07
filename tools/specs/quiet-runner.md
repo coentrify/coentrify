@@ -13,6 +13,8 @@ A spec for the script that runs a project's engine for an agent without reaching
 - Every suite run takes the suite lock first, in the repository's shared git folder, and waits while another run holds it, so one suite runs on the machine at a time: a browser suite, an engine's checks, the component stories, the repository's own checks, the unit run and the type check alike.
 - A run that waits names the run that holds the lock: its process, its command and its working tree. A run started under one that holds the lock runs at once under it.
 - A run that ends as hung at its idle time frees the lock with it, and a lock whose process is gone holds nothing.
+- An environment variable the testing doc names sets the repository whose shared git folder holds the locks.
+- A test of the runner, or of a script that takes the suite lock, points the variable at a scratch repository of its own, never the machine's, so it never waits behind a builder's suite. The project's test helper sets it once for every such test.
 - A run whose output holds a line that marks a failed requirement fails with exit code 1, whatever the engine's own exit code, so the exit code stays true to the output. The marker is the project's own, such as `FAIL` at the start of a line, and the testing doc names it. The runner lists each failed line and names the fix: fix the product, or the check where the check is wrong, and never hide the line ([Gate Commits On Exit Codes](../../standards/commits/gate-commits-on-exit-codes.md)).
 - A run reads the engine's output as it comes, and ends the engine at its first load error, headless or not. An engine prints a load error and runs on, and the code that would move its window away can stand in the script that failed to load.
 - A run that prints nothing for its idle time ends as hung, with exit code 1. The idle time is about twice the longest silent stretch of its kind, rounded up to the minute, so a hung run ends soon, however long the run.
@@ -44,6 +46,7 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A run started inside a run that holds the suite lock starts at once.
 - A run that hangs frees the suite lock at its idle time.
 - A lock left by a killed run never stops the next.
+- With a live process holding the project's own suite lock, a run started with the variable on a scratch repository runs at once.
 - A check whose output holds one `FAIL` line among its passes fails with exit code 1 and lists that line, while the engine exits 0. A check whose lines all pass exits 0.
 - Given a scene whose script does not parse, a headless run and a capture run each end within a second, the error printed and exit code 1.
 - A scene that prints once and never quits ends at its idle time with exit code 1, and no window stays on the screen.
