@@ -30,3 +30,5 @@ Code with a single responsibility per piece stays stable.
 
 - [Per-Application Split Over Shared Branching](../architecture/per-application-split-over-shared-branching.md)
 - [App-Shield](../architecture/app-shield.md)
+- [Make Impossible States Unrepresentable](make-impossible-states-unrepresentable.md)
+- [Parse At The Boundary](parse-at-the-boundary.md)

@@ -8,7 +8,7 @@ A human reviewer sees only what needs judgment.
 
 ## How To Apply
 
-- Enforce a convention with a lint rule, and run `lint --fix` where the rule can fix it.
+- Enforce a convention with a lint rule, and run `lint --fix` where the rule can fix it. A convention no lint plugin covers gets a structural rule ([Sweeps Run As Structural Rewrites](../tooling/sweeps-run-as-structural-rewrites.md)).
 - Before defending a review comment as mistaken, verify the claim against the code or the spec.
   - The CSS `@property` case under Examples is a spec requirement worth defending.
   - An empty override defended on an assumed base throw or call is often harmless and deletable, and the reviewer was right.

@@ -14,4 +14,5 @@ The Tooling standards: development tools.
 - [Playwright Video Recording](playwright-video-recording.md) - video options per file, and variants share one flow function
 - [Read Before You Truncate](read-before-you-truncate.md) - read a file into a variable before opening it for write
 - [Start Playwright On A Clean Port](start-playwright-on-a-clean-port.md) - lsof the e2e port before a run, since reuseExistingServer takes anything
+- [Sweeps Run As Structural Rewrites](sweeps-run-as-structural-rewrites.md) - a sweep is an ast-grep rule on the syntax tree, its diff reviewed, then kept as a lint rule
 - [VitePress Wiki](vitepress-wiki.md) - the docs wiki on its own port, open at session start
