@@ -18,5 +18,6 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [Work Tracking: Refinement](work-tracking-refinement.md) - the refine list checks the Definition of Ready by code, and the open questions stand in their tickets, shaped for the director
 - [Work Tracking: Stories](work-tracking-stories.md) - the story is the unit the director refines, gives a go and accepts, one builder's context, and every ticket of the current phase stands in one
 - [Work Tracking: The Lists](work-tracking-the-lists.md) - every list but the roadmap is generated from the tickets, and a story stands on exactly one: processing, accept, plan, planning or refine
+- [Work Tracking: Which Story](work-tracking-which-story.md) - a ticket joins the story whose stretch of the product it changes, wherever its finding was given
 - [Work Workflow](work-workflow.md) - log -> ticket -> grooming -> the director's go -> plan -> Definition of Done -> the director's verdict -> archive, debt excepted. Where a finding goes. Everything needs a go. Strict, self-tightening
 - [Writing A Ticket](writing-a-ticket.md) - how a ticket is written: say each fact once, a summary that says what should change, a small ticket, acceptance criteria as spec lines
