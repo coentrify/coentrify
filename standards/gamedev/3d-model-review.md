@@ -20,6 +20,7 @@ A model's finish lives in its joints, its round parts and its small parts, which
 - The round parts: round and unstretched in a view square to their own surface, with no facet showing at the viewing distance.
 - The small parts: their reference's shape, never a box standing in.
 - The faces: no two faces fighting at one depth, in any light.
+- Every model build runs the Planes Audit and stops on two faces in one plane, since an eye misses a face hidden in a close-up or flush behind another part ([Planes Audit](../../tools/specs/planes-audit.md)).
 
 ## How To Apply
 

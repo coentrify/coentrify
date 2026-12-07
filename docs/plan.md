@@ -11,8 +11,8 @@ Version 0.6.7: a round of filings, each change brought to the director one by on
 - A hygiene check fails a landed ticket left open in a story accepted at landing, #320
 - A tool test takes the suite lock of a scratch repository, #318
 - A browser case waits on no fixed time, #319
-- Every model build runs a planes audit, #314 (active)
+- Every model build runs a planes audit, #314
 
 ## The Release
 
-- Call 0.6.7, once no new issue waits
+- Call 0.6.7, once no new issue waits (active)
