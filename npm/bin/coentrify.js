@@ -13,7 +13,7 @@ const PROJECT_MANIFEST = 'package.json';
 const DEPENDENCIES_INSTALL = 'npm install';
 const README = new URL('../src/readme.md', import.meta.url);
 const ONBOARDING = new URL('../src/onboarding.md', import.meta.url);
-const GREETING = /^## Greet\n\n([\s\S]*?)\n\n```\n([\s\S]*?)^```/m;
+const GREETING = /^## Greet\n\n([\s\S]*?)\n\n```\n([\s\S]*?)^```\n\n[^\n]+\n\n```\n([\s\S]*?)^```/m;
 const VERSION_PAGE = /^(\d+\.\d+\.\d+)\.md$/;
 const SUMMARY = /^# .+\n+([^\n]+)/;
 const INSTALL = `npm install --save-dev ${PACKAGE}`;
@@ -32,15 +32,15 @@ const DAY_TURNS_AT_HOUR = 4;
 const HOUR = 60 * 60 * 1000;
 const GO = "The director's words carry the go. Where they did not ask for a part of the step, such as the install, ask the director first.";
 
-// The banner, then the instruction from Greet itself, so the two never drift.
-function greet() {
-  const [, instruction, banner] = readFileSync(ONBOARDING, 'utf8').match(GREETING);
-  process.stdout.write(banner);
+// The banner, the full one for a first setup, then the instruction from Greet itself, so the two never drift.
+function greet(first = false) {
+  const [, instruction, banner, full] = readFileSync(ONBOARDING, 'utf8').match(GREETING);
+  process.stdout.write(first ? full : banner);
   console.log(instruction);
 }
 
-function next(step) {
-  greet();
+function next(step, first = false) {
+  greet(first);
   console.log(HEADER);
   console.log(`Next step: ${step}`);
   console.log(GO);
@@ -114,12 +114,13 @@ function checkVersion(config) {
 }
 
 const COMMANDS = {
-  setup: () => next(`install coentrify with ${INSTALL}, then set it up in this project by following its onboarding, ${SOURCE}/onboarding.md`),
-  'make-no-mistakes': () => next(`install coentrify with ${INSTALL}, then set it up in this project autonomously by following coentrify make no mistakes, ${SOURCE}/commands.md#coentrify-make-no-mistakes`),
+  setup: () => next(`install coentrify with ${INSTALL}, then set it up in this project by following its onboarding, ${SOURCE}/onboarding.md`, true),
+  'make-no-mistakes': () => next(`install coentrify with ${INSTALL}, then set it up in this project autonomously by following coentrify make no mistakes, ${SOURCE}/commands.md#coentrify-make-no-mistakes`, true),
   update: () => next(`raise coentrify to its latest version with ${RAISE}, then ${UPDATE_STEP}`),
   game: (input) =>
     next(
       `install coentrify with ${INSTALL}, then start the game by following its game onboarding, ${SOURCE}/standards/gamedev/game-onboarding.md. Ask the director for the mode before any other question${input ? `. The director's input, kept for after the mode: ${input}` : ''}`,
+      true,
     ),
   [EXTRACT_FLAVORS]: (game) =>
     next(

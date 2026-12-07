@@ -30,6 +30,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Commit Gate](specs/commit-gate.md) - refuses a commit that does not hang on its check, and one that follows a `git add` in the same command
 - [Wait Gate](specs/wait-gate.md) - refuses a wait that never ends: a loop that polls a process by pattern, with `pgrep -f` or `ps | grep`, or waits on a file with no cap
 - [Chat Options Check](specs/chat-options-check.md) - refuses the end of a turn whose reply lays out a ticket's options, which stand in the ticket
+- [Greet Check](specs/greet-check.md) - refuses the end of a turn once when the prompt named a coentrify command and the closing reply lacks the greeting
 - [Push Check](specs/push-check.md) - refuses the end of a turn once while main is ahead of its upstream, with `push` on `automatic`
 - [Wiki Start](specs/wiki-start.md) - starts a keeper at the start of a session that keeps the wiki up between session starts, and serves it at the project's `.local` name where `wikiDomain` asks for it
 - [Suite Watch](specs/suite-watch.md) - a vitest reporter that ends a suite in which nothing moves for its idle time, with exit code 1, naming the cases running

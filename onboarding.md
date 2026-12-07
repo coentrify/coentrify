@@ -14,6 +14,13 @@ How an agent sets coentrify up in a project. Every step follows one pattern: a d
 End by showing the greeting, once, at the top of the command's closing reply. The banner is a visual signal that coentrify ran the command, so the director sees it worked. Show the banner as it is.
 
 ```
+coentrify
+Humans direct. Systems check. Agents work.
+```
+
+The closing reply of a project's first setup shows the full banner in its place.
+
+```
  ████   ███   █████  █   █  █████  ████   ███  █████  █   █
 █      █   █  █      ██  █    █    █   █   █   █       █ █
 █      █   █  ████   █ █ █    █    ████    █   ████     █
@@ -110,7 +117,9 @@ The entry point is the file an agent reads when a session starts, such as `AGENT
 
 Where the agent can import a file, such as with `@` in `CLAUDE.md`, the entry point imports the index and every standard in the Core Rules, so they load without being asked for, in every agent and subagent.
 
-The entry point also says that a command, or a prompt that means one, ends with the greeting at the top of its closing reply: the banner under Greet in `node_modules/coentrify/src/onboarding.md`, shown as it is ([Greet](#greet)). A prompt that means no command ends with no greeting. The line names the banner's place, since a compaction can take the greeting's text away while the entry point stays.
+The entry point also says that a command, or a prompt that means one, ends with the greeting at the top of its closing reply, shown as it is ([Greet](#greet)). The banner stands in a fenced block under that line, so a session shows it without opening another page, and a compaction leaves it where the entry point stays. A prompt that means no command ends with no greeting.
+
+Where the agent has a stop hook, the Greet Check, a base script in the [tools](tools/overview.md), refuses a command's closing reply without the greeting, wired for Claude Code as a `Stop` hook in `.claude/settings.json`.
 
 In the tickets workflow, the entry point also states the chat rule in one line, since a compaction can take The Conductor's page away: the chat points to a ticket by its id, and never repeats what the ticket holds, a question's options above all ([The Conductor](standards/tickets-workflow/the-conductor.md#what-it-says)).
 

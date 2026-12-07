@@ -1,0 +1,122 @@
+#!/usr/bin/env node
+// The Greet Check: holds the greeting at the top of a command's closing reply, as a Claude Code Stop hook.
+//
+// usage: greet-check.mjs, with the hook's JSON on standard input
+//
+// It reads the turn's prompt, the last message the director wrote in the transcript the JSON names, past tool
+// results, hook feedback, system reminders and messages of other sessions. A prompt names a command when it holds
+// a command of more than one word from the commands page, such as coentrify update, as a whole phrase anywhere,
+// case aside, backticks allowed, or the bare coentrify as a line of its own. The closing reply,
+// last_assistant_message or else the transcript's last reply, holds the greeting when it holds the banner's last
+// line. Where it lacks the line, the hook refuses once with exit 2, and its reason holds the banner, read from the
+// fenced block under the entry point's greeting line, or else from Greet in the onboarding page. A turn a stop hook
+// already refused passes, and so does every other turn, silently. A command matched by intent alone, and a
+// follow-up turn inside a command, cannot be told by code and stay the session's judgment.
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { isEntryPoint } from './docs-checks.mjs';
+import { Exit } from './exit.mjs';
+
+const SOURCE = join('node_modules', 'coentrify', 'src');
+const COMMANDS_PAGE = join(SOURCE, 'commands.md');
+const ONBOARDING = join(SOURCE, 'onboarding.md');
+const ENTRY_POINTS = ['CLAUDE.md', 'AGENTS.md'];
+const COMMAND_HEADING = /^## `(coentrify[a-z ]*)`$/gm;
+const BARE = 'coentrify';
+const FENCE = /```\n([\s\S]*?)\n```/;
+const GREETING_LINE = /^.*\bgreeting\b.*$/im;
+const GREET_SECTION = /^## Greet\n([\s\S]*?)(?=^## )/m;
+const REMINDER = /<system-reminder>[\s\S]*?<\/system-reminder>/g;
+const HOOK_FEEDBACK = /^Stop hook feedback/;
+
+// The commands the commands page names, read at run time.
+export function commands(page) {
+  return [...page.matchAll(COMMAND_HEADING)].map((match) => match[1]);
+}
+
+const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Whether a prompt names a command: a phrase of more than one word anywhere, the bare word as a line of its own.
+export function namesCommand(prompt, names) {
+  return names.some((name) => {
+    if (name === BARE) {
+      return prompt.split('\n').some((line) => line.trim().replace(/^`|`$/g, '').toLowerCase() === BARE);
+    }
+    return new RegExp(`(?<![\\w-])\`?${escape(name).replace(/ /g, '\\s+')}\`?(?![\\w-])`, 'i').test(prompt);
+  });
+}
+
+// The banner: the fenced block under the entry point's greeting line, or else the first under Greet.
+export function banner(entryPoint, onboarding) {
+  const line = entryPoint?.match(GREETING_LINE);
+  const fromEntry = line ? entryPoint.slice(line.index).match(FENCE)?.[1] : undefined;
+  return fromEntry ?? onboarding?.match(GREET_SECTION)?.[1].match(FENCE)?.[1];
+}
+
+// Whether a reply holds the greeting: the banner's last line, the one every banner shares.
+export function greets(reply, text) {
+  const last = text.trim().split('\n').at(-1).trim();
+  return reply.split('\n').some((line) => line.trim() === last);
+}
+
+function entries(path) {
+  if (!path || !existsSync(path)) {
+    return [];
+  }
+  return readFileSync(path, 'utf8')
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => {
+      try {
+        return JSON.parse(line);
+      } catch {
+        return undefined;
+      }
+    })
+    .filter(Boolean);
+}
+
+const textOf = (content) =>
+  typeof content === 'string' ? content : Array.isArray(content) ? content.filter((part) => part.type === 'text').map((part) => part.text).join('\n') : '';
+
+// The last message the director wrote: past tool results, hook feedback, system reminders and other sessions'.
+export function lastPrompt(transcript) {
+  for (const entry of [...transcript].reverse()) {
+    if (entry.type !== 'user' || entry.isMeta === true) {
+      continue;
+    }
+    const text = textOf(entry.message?.content).replace(REMINDER, '').trim();
+    if (text === '' || HOOK_FEEDBACK.test(text) || text.startsWith('<')) {
+      continue;
+    }
+    return text;
+  }
+  return '';
+}
+
+function lastReply(payload, transcript) {
+  if (typeof payload.last_assistant_message === 'string') {
+    return payload.last_assistant_message;
+  }
+  return transcript.filter((entry) => entry.type === 'assistant').map((entry) => textOf(entry.message?.content)).filter(Boolean).at(-1) ?? '';
+}
+
+const read = (path) => (existsSync(path) ? readFileSync(path, 'utf8') : undefined);
+
+if (isEntryPoint(import.meta.url)) {
+  const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
+  const page = read(COMMANDS_PAGE);
+  if (payload.stop_hook_active !== true && page !== undefined) {
+    const transcript = entries(payload.transcript_path);
+    const entryPoint = ENTRY_POINTS.map(read).find((text) => text !== undefined);
+    const text = banner(entryPoint, read(ONBOARDING));
+    if (text !== undefined && namesCommand(lastPrompt(transcript), commands(page)) && !greets(lastReply(payload, transcript), text)) {
+      console.error(
+        "Refused: the prompt named a coentrify command, and the closing reply lacks the greeting. Show the banner once at the top of the command's closing reply, as it is (the entry point's greeting line, Greet in the onboarding):\n\n```\n" +
+          text +
+          '\n```',
+      );
+      throw new Exit(2);
+    }
+  }
+}

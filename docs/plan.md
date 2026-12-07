@@ -1,6 +1,6 @@
 # Plan
 
-Version 0.6.6: a round of filings on the session's name, the wiki's `.local` name and quick records, each change brought to the director one by one.
+Version 0.6.6: a round of filings on the session's name, the wiki's `.local` name, quick records and the greeting, each change brought to the director one by one.
 
 ## The Session's Name
 
@@ -15,6 +15,10 @@ Version 0.6.6: a round of filings on the session's name, the wiki's `.local` nam
 ## Quick Records
 
 - A docs commit runs only the hygiene specs its files reach, and records commit after a landing, before a builder starts and when the day closes, #308, #313
+
+## The Greeting
+
+- A plain banner closes a command, the full one a first setup, and the Greet Check holds it, #310, #311, #312
 
 ## The Release
 
