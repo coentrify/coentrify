@@ -8,7 +8,8 @@ Runs on a shared machine should not get in each other's way, and each should end
 
 ## On A Shared Machine
 
-- While builders work side by side, every agent's Playwright run uses `--workers=1` and only the touched spec. No more agents run suites at once than the machine carries without lag. Agents on default workers overload the machine and lag the director's typing.
+- While builders work side by side, every agent's Playwright run uses `--workers=1` and only the touched spec. Agents on default workers overload the machine and lag the director's typing.
+- One suite runs on the machine at a time, under the suite lock the quiet runner takes, never a count of runs at once, since a case that waits on the clock or a frame fails now and then under another suite's load ([Quiet Runner](../../tools/specs/quiet-runner.md)).
 - When the machine is loaded, the agents on debt pause first.
 - An agent never adds load of its own making, busy loops or CPU burners, to reproduce or steady a flaky case ([Main Stays Green, Work Stays Clean](../commits/main-stays-green-work-stays-clean.md)).
 

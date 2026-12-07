@@ -32,6 +32,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Chat Options Check](specs/chat-options-check.md) - refuses the end of a turn whose reply lays out a ticket's options, which stand in the ticket
 - [Push Check](specs/push-check.md) - refuses the end of a turn once while main is ahead of its upstream, with `push` on `automatic`
 - [Wiki Start](specs/wiki-start.md) - starts a keeper at the start of a session that keeps the wiki up between session starts, and serves it at the project's `.local` name where `wikiDomain` asks for it
+- [Suite Watch](specs/suite-watch.md) - a vitest reporter that ends a suite in which nothing moves for its idle time, with exit code 1, naming the cases running
 - [Wiki Address Gate](specs/wiki-address-gate.md) - refuses a browser tool's call that would open the wiki by its `.local` name, and names its localhost address
 - [Reload Core Rules](specs/reload-core-rules.md) - prints the Core Rules after a compaction, whole and under a hook's cap, and names the rest by path
 
@@ -43,4 +44,4 @@ A project's agent builds the tools the specs describe in the project's own stack
 - [Landing](specs/landing.md) - a guarded merge of a story, the checks on main and a gated docs commit, for several agents at once, and a pre-push hook that runs the full chain only at a version tag
 - [Pipeline Signal Check](specs/pipeline-signal-check.md) - refuses a signal read inside an observable's pipeline in an Angular app, followed through every call into the project's own code
 - [Frame Time Check](specs/frame-time-check.md) - runs a game's benchmark scene and holds its slowest frames to the frame budget, per system, in a landing's main checks from Alpha on
-- [Quiet Runner](specs/quiet-runner.md) - runs a project's engine for an agent headless or off the screen, muted, one capture at a time, so the director's screen and keyboard stay theirs, with a hook that refuses an engine run outside it
+- [Quiet Runner](specs/quiet-runner.md) - runs a project's engine for an agent headless or off the screen, muted, one capture at a time, and every suite one at a time on the machine, so the director's screen and keyboard stay theirs, with a hook that refuses an engine run outside it

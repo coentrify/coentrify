@@ -1,0 +1,69 @@
+// The cases of the Suite Watch spec, run against the base scripts under vitest.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const WATCH = join(ROOT, 'tools/scripts/suite-watch.mjs');
+const SETUP = join(ROOT, 'tools/scripts/suite-watch-setup.mjs');
+const VITEST = join(ROOT, 'node_modules/vitest/vitest.mjs');
+
+let folder;
+afterEach(() => {
+  if (folder) {
+    rmSync(folder, { recursive: true, force: true });
+  }
+  folder = undefined;
+});
+
+// Runs a suite of one file under the watch, with an idle time of the seconds given.
+function suite(cases, idle) {
+  folder = mkdtempSync(join(tmpdir(), 'coentrify-suite-'));
+  symlinkSync(join(ROOT, 'node_modules'), join(folder, 'node_modules'));
+  writeFileSync(
+    join(folder, 'vitest.config.mjs'),
+    `export default { test: { reporters: ['default', ${JSON.stringify(WATCH)}], setupFiles: [${JSON.stringify(SETUP)}], include: ['*.test.mjs'] } };\n`,
+  );
+  writeFileSync(join(folder, 'lamp.test.mjs'), cases);
+  const started = Date.now();
+  const result = spawnSync(process.execPath, [VITEST, 'run'], {
+    cwd: folder,
+    encoding: 'utf8',
+    timeout: 120_000,
+    env: { ...process.env, COENTRIFY_SUITE_IDLE: String(idle), CI: 'true' },
+  });
+  return { status: result.status, output: `${result.stdout}${result.stderr}`, seconds: (Date.now() - started) / 1_000 };
+}
+
+test('a case that blocks in a synchronous call ends the run within seconds, with exit code 1, naming the case', () => {
+  const result = suite(
+    "import { spawnSync } from 'node:child_process';\nimport { describe, test } from 'vitest';\n" +
+      "describe('lamp', () => {\n  test('lights', () => {});\n  test('waits on input', () => { spawnSync('sleep', ['600']); });\n});\n",
+    3,
+  );
+  assert.equal(result.status, 1, result.output);
+  assert.ok(result.seconds < 60, `the run took ${result.seconds} s`);
+  assert.match(result.output, /suite watch: nothing moved for 3 s, so the run ends as hung, with exit code 1\. The cases running:\n- lamp\.test\.mjs > lamp > waits on input/);
+  const left = spawnSync('ps', ['-A', '-o', 'args='], { encoding: 'utf8' }).stdout.split('\n').filter((line) => line === 'sleep 600');
+  assert.deepEqual(left, []);
+});
+
+test('a suite whose cases keep moving passes, however long it runs', () => {
+  const result = suite(
+    "import { test } from 'vitest';\nconst pause = () => new Promise((done) => setTimeout(done, 1_500));\n" +
+      "for (const name of ['one', 'two', 'three', 'four']) test(name, pause);\n",
+    3,
+  );
+  assert.equal(result.status, 0, result.output);
+  assert.doesNotMatch(result.output, /suite watch/);
+});
+
+test('a failing case fails the run as before, with no word from the watch', () => {
+  const result = suite("import { expect, test } from 'vitest';\ntest('lights', () => expect(1).toBe(2));\n", 3);
+  assert.equal(result.status, 1, result.output);
+  assert.doesNotMatch(result.output, /suite watch/);
+});

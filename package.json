@@ -24,6 +24,7 @@
     "ci:publish": "npm run publish:npm"
   },
   "devDependencies": {
-    "vitepress": "1.6.4"
+    "vitepress": "1.6.4",
+    "vitest": "^3.2.7"
   }
 }
