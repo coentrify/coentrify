@@ -55,6 +55,8 @@ The director has an always open line to all of the work: every thought goes in a
 
 ## Landing
 
+- A landing runs in one turn, in the order the merge script's last line gives: the merge, the end of the builder's session, then the cleanup script ([Parallel Agents](../tooling/parallel-agents.md#cleanup)).
+- A builder's session left live holds its number, so the next builder takes a higher one ([Agent Roles](agent-roles.md#numbers)).
 - After a landing, the conductor runs the main checks not yet passed on its tree. A docs commit stands on its own checks, so none follow it. What else a landing asks for is in [Parallel Agents](../tooling/parallel-agents.md#landing).
 
 ## Related
