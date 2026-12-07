@@ -70,6 +70,7 @@ A ticket is one file in its type's folder. A ticket's sections and front matter 
 ## The Archive
 
 - A ticket is archived at the director's verdict on it or on its story, a debt or heal ticket and a ticket of a story accepted at landing at its landing ([Work Workflow](work-workflow.md#acceptance)): a `git mv` to `archive/<type>/`, which is the verdict's whole bookkeeping, since every list follows by itself.
+- A hygiene check fails a ticket with its Done part that stands open in a story accepted at landing with no `### For The Director`. The check's failure names this page and the fix: a `git mv` to `archive/<type>/` in the ticket's own landing commit.
 - A version's changelog lists the tickets that landed in it, generated ([Changelog Per Version](../records/changelog-per-version.md)).
 - A story page is archived with its last ticket, at its verdict, or a debt story's or a story's accepted at landing at its last landing, to `archive/stories/`.
 - A dropped ticket is archived at once, and a workshop's ticket once its outcome is ready tickets, so no id is used twice. An epic is archived with its last ticket.

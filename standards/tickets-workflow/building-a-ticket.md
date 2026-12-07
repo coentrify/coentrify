@@ -37,7 +37,7 @@ A ticket is done only when every one of these holds. Until then the ticket stays
 - The agent's own decisions stand under the Done part's Veto ([Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md)).
 - The change is squashed into one commit on the story's branch, its landing commit, which reaches main with the story's merge ([Verify Staging Before Committing](../commits/verify-staging-before-committing.md)).
 - Captures and archive moves are never batched for later. The version's changelog lists the ticket by itself ([Changelog Per Version](../records/changelog-per-version.md)).
-- A debt ticket is archived in its landing commit, and so is a ticket of a story accepted at landing with no `### For The Director` in its story, its story's page with its last one ([Work Tracking](work-tracking.md#the-archive)).
+- A debt ticket is archived in its landing commit, and so is a ticket of a story accepted at landing with no `### For The Director` in its story, its story's page with its last one. A hygiene check fails such a ticket left open ([Work Tracking](work-tracking.md#the-archive)).
 
 ## Related
 

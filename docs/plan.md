@@ -8,8 +8,8 @@ Version 0.6.7: a round of filings, each change brought to the director one by on
 - A landed builder's session ends in the landing's turn, #321
 - The builders are capped by the machine's load, #322
 - A hygiene check fails an open ticket filed without a section its type needs, #315
-- A hygiene check fails a landed ticket left open in a story accepted at landing, #320 (active)
-- A tool test takes the suite lock of a scratch repository, #318
+- A hygiene check fails a landed ticket left open in a story accepted at landing, #320
+- A tool test takes the suite lock of a scratch repository, #318 (active)
 - A browser case waits on no fixed time, #319
 - Every model build runs a planes audit, #314
 
