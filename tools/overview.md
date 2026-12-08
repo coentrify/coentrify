@@ -46,4 +46,4 @@ A project's agent builds the tools the specs describe in the project's own stack
 - [Pipeline Signal Check](specs/pipeline-signal-check.md) - refuses a signal read inside an observable's pipeline in an Angular app, followed through every call into the project's own code
 - [Frame Time Check](specs/frame-time-check.md) - runs a game's benchmark scene and holds its slowest frames to the frame budget, per system, in a landing's main checks from Alpha on
 - [Planes Audit](specs/planes-audit.md) - stops every model build on two faces in one plane, and names the two parts and the plane
-- [Quiet Runner](specs/quiet-runner.md) - runs a project's engine for an agent headless or off the screen, muted, one capture at a time, and every suite one at a time on the machine, so the director's screen and keyboard stay theirs, with a hook that refuses an engine run outside it
+- [Quiet Runner](specs/quiet-runner.md) - runs a project's engine for an agent headless or with no window, muted, one capture at a time, and every suite one at a time on the machine, so the director's screen and keyboard stay theirs, with a hook that refuses an engine run outside it

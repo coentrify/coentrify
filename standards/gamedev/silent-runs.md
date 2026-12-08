@@ -14,7 +14,7 @@ The director's focus stays unbroken.
 
 ## Off The Screen
 
-- A run of the engine that draws nothing is headless. A run that needs a picture starts in the background, keeps its window off the screen, and hands the front back at once.
+- A run of the engine that draws nothing is headless. A run that needs a picture starts in the background with no window at all, through an embedded or offscreen display, and hands the front back at once. A window placed off the screen can be clamped onto one.
 - Capture runs are few, and one at a time through a lock, since each shares the machine with the director's own window.
 - A project builds a quiet runner for its engine from the Quiet Runner spec in the tools, and names it in its testing doc.
 - A hook refuses a shell command that runs the engine outside the quiet runner, and its message names the runner. An agent knows an engine's own command line and reaches for it by habit, so the rule alone does not hold.
