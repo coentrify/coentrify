@@ -14,7 +14,8 @@ The base scripts of a vitest reporter that ends a run in which nothing moves for
 
 ## What It Does
 
-- Every report from the workers resets the watch: a case's start or end, and a line a case prints.
+- Every report from the workers resets the watch: a file collected, a case's or a hook's start or end, and a line a case prints.
+- The watch hears them through the reporter hooks vitest has held since 3.2, such as `onTestCaseResult` and `onTestRunEnd`, so it works on vitest 3.2 and later.
 - The idle time is the run's case limit or hook limit, the longer, and ten seconds. `COENTRIFY_SUITE_IDLE` sets it in seconds for one run.
 - A blocked worker never reports the start of its case, so the setup file writes the case each worker is about to run to a file of its own, synchronously, before the case's body, in a folder the watch names for the run.
 - At its idle time the watch prints the cases those files hold, each with its file and the groups around it, ends every process under the workers, and ends the run with exit code 1. Whatever still stands under the run a moment later ends too.

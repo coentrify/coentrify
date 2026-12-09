@@ -70,7 +70,25 @@ export default class SuiteWatch {
     this.arm();
   }
 
-  onTaskUpdate() {
+  // Every report from the workers re-arms the watch: a file collected, a case or a hook started or ended, and a
+  // line a case prints.
+  onTestModuleCollected() {
+    this.arm();
+  }
+
+  onTestCaseReady() {
+    this.arm();
+  }
+
+  onTestCaseResult() {
+    this.arm();
+  }
+
+  onHookStart() {
+    this.arm();
+  }
+
+  onHookEnd() {
     this.arm();
   }
 
@@ -78,7 +96,7 @@ export default class SuiteWatch {
     this.arm();
   }
 
-  onFinished() {
+  onTestRunEnd() {
     clearTimeout(this.timer);
     rmSync(this.folder, { recursive: true, force: true });
   }
