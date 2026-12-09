@@ -9,6 +9,7 @@ const CHANGELOG_FOLDER = 'changelog';
 const REMOTE = 'origin';
 const REPOSITORY = 'https://github.com/coentrify/coentrify';
 const OPEN_ISSUES = 'repos/coentrify/coentrify/issues?state=open&per_page=100';
+const LATER = 'later';
 const TAG_PREFIX = 'v';
 const TITLE = /^# .+\n/;
 const NEXT_HEADING = /^## /m;
@@ -52,15 +53,16 @@ if (process.argv.includes(NOTES_FLAG)) {
   throw new Exit(0);
 }
 
-// The open issues, pull requests left out, each as its number and title.
+// The open issues, each as its number and title, pull requests and issues labeled later left out.
 function openIssues() {
-  const listed = run('gh', ['api', OPEN_ISSUES, '--jq', '.[] | select(.pull_request == null) | "#\\(.number) \\(.title)"']);
-  return listed === '' ? [] : listed.split('\n');
+  return JSON.parse(run('gh', ['api', OPEN_ISSUES]))
+    .filter((issue) => issue.pull_request === undefined && !issue.labels.some((label) => label.name === LATER))
+    .map((issue) => `#${issue.number} ${issue.title}`);
 }
 
 const waiting = openIssues();
 if (waiting.length > 0) {
-  fail(`${waiting.length} issue${waiting.length === 1 ? '' : 's'} still open, and a version is called only when no new issue waits. Bring each to the director, or move it to the next version, and run the release again (Contributions, Calling A Version):\n${waiting.join('\n')}`);
+  fail(`${waiting.length} issue${waiting.length === 1 ? '' : 's'} still open, and a version is called only when no new issue waits. Bring each to the director, or label it later, and run the release again (Contributions, Calling A Version):\n${waiting.join('\n')}`);
 }
 
 const tagged = run('git', ['ls-remote', '--tags', REMOTE, `refs/tags/${tag}`]) !== '';

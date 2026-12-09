@@ -21,7 +21,7 @@ An issue takes the shape that [File A Change With Coentrify](../standards/behavi
 ## Calling A Version
 
 - Before the director is asked to call a version, the open issues are listed again, and each one filed since the version's plan was written is brought to the director first, one by one.
-- A version is called only when no new issue waits, and the release refuses to tag while an issue is open.
+- A version is called only when no new issue waits, and the release refuses to tag while an issue is open, apart from one the director deferred, labeled `later`.
 
 ## The Changelog
 

@@ -10,6 +10,7 @@ Version 0.6.13: a round of filings, each change brought to the director one by o
 - A new check fails once on a planted fault, #359
 - Random behavior captured with a fixed seed, #360
 - Body variants from one shared list, #361
+- The release skips an issue labeled later, and the sheet maker, #358, waits labeled later
 
 ## The Release
 
