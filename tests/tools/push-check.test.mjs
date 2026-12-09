@@ -50,6 +50,14 @@ test('in a linked worktree, on another branch, or without an upstream, the end o
   assert.equal(stop(), 0);
 });
 
+test("run from the main checkout, a linked worktree in the input's cwd passes, and a folder of the main checkout refuses", () => {
+  pushed().commit({ 'docs/a.md': '# A\n' });
+  project.git('worktree', 'add', '-q', '-b', 'side', join(project.root, '.side'));
+  const from = (cwd) => project.hook('push-check.mjs', JSON.stringify({ stop_hook_active: false, cwd })).status;
+  assert.equal(from(join(project.root, '.side')), 0);
+  assert.equal(from(join(project.root, 'docs')), 2);
+});
+
 test('with push on review, or left out at manual agency, the end of a turn passes', () => {
   pushed({ push: 'review' }).commit({ 'a.md': '# A\n' });
   assert.equal(stop(), 0);
