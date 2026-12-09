@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.6.9](0.6.9.md) - a round of filings: a recording reads its stalls from a pulse, and lean test cases
+- [0.6.9](0.6.9.md) - a round of filings: a recording reads its stalls from a pulse, lean test cases, and close-ups of a fixed part
 - [0.6.8](0.6.8.md) - a round of two filings: a picture run opens no window, and a crash fails its run
 - [0.6.7](0.6.7.md) - a round of ten filings: the refine list holds stories alone, a landing ends its builder's session, and a builders setting
 - [0.6.6](0.6.6.md) - a round of six filings: the session's name, the wiki's `.local` name, docs commits that run only the hygiene specs they reach, a plain banner a Stop hook holds, and tickets in the story they change
