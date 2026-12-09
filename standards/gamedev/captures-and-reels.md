@@ -45,6 +45,7 @@ The director can reproduce every state a capture shows.
 - A video of a scene that moves 20 times a second at 25 frames a second, its pulse moving every step, saves.
 - A video whose pulse holds on every tenth step fails with its count of stalls, and saves nothing.
 - A video whose pulse never moves fails, saying its stalls cannot be read.
+- Behavior that comes at random, such as an idle quirk, is captured with a fixed seed and a control that starts it at once, so every run shows it the same. Live play keeps its own dice.
 - A recording is measured from its saved picture, never from the engine's count of frames drawn: a movie writer saves a frame for every step, drawn or not.
 - The videos stay untracked in git, the reels and the changelog's copies alike: they are heavy, and generated from the code, like a build. Ignore the video folders on day one.
 - A video of a state that can no longer be made, such as a reel of a retired build, is a historical reference, worth having when looking back. A project may track a historical reference, or a store page's video, as an explicit choice, linked from a page such as the retired prototype's phase page. Git stays small, so each tracked video is chosen.

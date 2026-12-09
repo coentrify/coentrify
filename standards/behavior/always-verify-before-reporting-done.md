@@ -10,6 +10,8 @@ Done means it works, and only the matching check shows that.
 
 - Pick the verification surface that matches the change: browser preview for UI, e2e run for spec edits, type check for type changes, unit run for logic, lint for style-rule fixes, build for tooling.
 - Run the check before declaring done. "I read the diff" never substitutes for "I ran the check" when a check exists.
+- A check written for a task is trusted only once it has failed on a fault planted in a scratch copy, such as the code before the fix or a prop moved into the body, since a check that has only passed may test nothing.
+- The report names the planted fault and the failure it gave.
 - If no automated check exists for the change, name what is being skipped and why, so the director can decide whether to verify manually.
 - Never frame the absence of a browser preview as a reason to skip verification.
 - Each claim in a report says how it is known, in one word:

@@ -17,6 +17,7 @@ A real-time engine skins linearly, which shrinks a bent joint and collapses a tw
 - Each deforming joint has three loops across it, close together, and a support loop on each side, with the weights blended evenly across them.
 - A build step that reasons about skinning, such as a corrective or a collision check, uses the exporter's own limit: the four strongest influences, normalized.
 - Every bone group that counts as part of a limb, twist bones included, is named in the limb's filters, so measures and masks keep seeing it.
+- Every check that poses a body against props reads the body variants from one shared list, so a new variant, such as a new morph, is covered by every such check at once.
 
 ## Corrective Shapes
 

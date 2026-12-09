@@ -7,6 +7,9 @@ Version 0.6.13: a round of filings, each change brought to the director one by o
 - Review Every Capture: each picture of a still named, #356
 - The release refuses to tag while an issue is open
 - Wiki Start hangs on Caddy's start, #357
+- A new check fails once on a planted fault, #359
+- Random behavior captured with a fixed seed, #360
+- Body variants from one shared list, #361
 
 ## The Release
 
