@@ -37,8 +37,14 @@ The director can reproduce every state a capture shows.
 
 - Suites and capture runs are muted ([Silent Runs](silent-runs.md)).
 - Only the reel records sound.
-- A recording, a reel's segment or a clip, knows its length, and fails when its video is shorter, or when more than 1 in 100 of its steps stall: a step that barely changes between steps that move.
-- A 10-second segment at 30 frames a second that stalls every third step fails with its count of stalls, and saves nothing. A 10-second segment at 30 frames a second moving every step saves, and so does one that stands still for a second.
+- A recording, a reel's segment or a clip, knows its length, and fails when its video is shorter, or when more than 1 in 100 of its steps stall: a step with no frame drawn.
+- A recording made in real time draws a pulse while it records, a small corner block that changes on every frame drawn.
+- The pulse is drawn during a capture alone, never in play.
+- The stalls are read from the pulse in the saved picture, so a scene that draws slower than the video, or one with faint motion, stalls only where a frame is lost.
+- The pulse is filled in on the video watched, once its stalls are read.
+- A video of a scene that moves 20 times a second at 25 frames a second, its pulse moving every step, saves.
+- A video whose pulse holds on every tenth step fails with its count of stalls, and saves nothing.
+- A video whose pulse never moves fails, saying its stalls cannot be read.
 - A recording is measured from its saved picture, never from the engine's count of frames drawn: a movie writer saves a frame for every step, drawn or not.
 - The videos stay untracked in git, the reels and the changelog's copies alike: they are heavy, and generated from the code, like a build. Ignore the video folders on day one.
 - A video of a state that can no longer be made, such as a reel of a retired build, is a historical reference, worth having when looking back. A project may track a historical reference, or a store page's video, as an explicit choice, linked from a page such as the retired prototype's phase page. Git stays small, so each tracked video is chosen.
