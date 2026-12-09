@@ -9,8 +9,8 @@ Version 0.6.9: a round of filings, each change brought to the director one by on
 - Review Every Capture: a fix is reviewed in close-ups through the motion, #334
 - Writing A Ticket: a bug's criteria state the need, #333
 - Parallel Agents: a worktree's node_modules nests no second copy, #332
-- Request Log: a log entry a brief cites is committed before the brief, #331 (active)
-- A game's pillars name what the player feels, #330
+- Anchor Check: a worktree finds an open log entry in the main checkout, #331
+- A game's pillars name what the player feels, #330 (active)
 - Wait Gate: the prose of a heredoc is refused as a loop, #329
 - Push Check: a worktree session's turn is stopped for main's commits, #328
 

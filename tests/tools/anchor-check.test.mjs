@@ -28,6 +28,20 @@ test('a link to a day with no log refuses', () => {
   assert.match(result.output, /no page for 2026-10-25/);
 });
 
+test("in a worktree, a link to a log entry open in the main checkout passes, and refuses where neither log holds it", () => {
+  project = new Project().commit({ [LOG]: '# 2026-10-25\n' });
+  project.git('worktree', 'add', '-q', '-b', 'builder', 'tree');
+  project.write(LOG, '# 2026-10-25\n\n## 12:57\n');
+  project.write('tree/docs/features/lamp.md', '[Asked](/records/log/2026-10-25#1257)\n');
+  project.git('-C', 'tree', 'add', '-A');
+  const passed = project.runIn('tree', 'anchor-check.mjs');
+  assert.equal(passed.status, 0, passed.output);
+  project.write(LOG, '# 2026-10-25\n\n## 12:55\n');
+  const refused = project.runIn('tree', 'anchor-check.mjs');
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /## 12:55 as #1255/);
+});
+
 test('a link to the second entry of one time passes', () => {
   const result = check({ [LOG]: '# 2026-10-25\n\n## 12:57\n\n## 12:57\n', 'docs/features/lamp.md': '[Asked](/records/log/2026-10-25#1257-1)\n' });
   assert.equal(result.status, 0, result.output);

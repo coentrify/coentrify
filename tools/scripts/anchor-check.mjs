@@ -12,6 +12,7 @@
 //   -2 and on.
 // - A link to a log entry, /records/log/<date>#<hhmm>, needs that day's log and an entry heading that slugs
 //   to the anchor, and its refusal names the read-back, ## 12:57 as #1257.
+// - In a worktree, a log entry is found in the main checkout's working tree as well, where the open entries are.
 // - A ticket's go and feedback fields, <date>#<hhmm>, are held to the log the same way as such a link.
 // - A link to a ticket by its id, /tickets/<ID>#<anchor>, lands on a heading of the page whose front matter
 //   carries the id, open or archived, the way the wiki resolves it, and a link to an id no page carries refuses.
@@ -26,8 +27,8 @@
 // - The project's own pages under the standards are read as well: the decisions, every standard coentrify.json
 //   marks customized, and every standard of the project's own. A tracked standard stays out, since coentrify
 //   checks its source.
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { posix } from 'node:path';
+import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import { dirname, join, posix } from 'node:path';
 import { finish, git, isDocsPage, project, proseLines, stagesAny } from './docs-checks.mjs';
 import { headingSlug } from './heading-slug.mjs';
 import { Exit } from './exit.mjs';
@@ -135,6 +136,19 @@ function unread(address, page) {
   return (extension !== undefined && extension !== MARKDOWN && extension !== HTML) || path === '..' || path.startsWith('../');
 }
 
+// The root of the main checkout, which a worktree shares its git folder with, or none in the main checkout.
+function mainCheckout() {
+  const root = dirname(git(['rev-parse', '--path-format=absolute', '--git-common-dir']).trim());
+  return realpathSync(root) === realpathSync(process.cwd()) ? undefined : root;
+}
+const MAIN = mainCheckout();
+
+// The day's log in the working tree, and in a worktree the main checkout's as well, where the open entries are.
+function logsOf(date) {
+  const log = posix.join(docs, LOG_FOLDER, `${date}${MARKDOWN}`);
+  return [log, ...(MAIN ? [join(MAIN, log)] : [])].filter((path) => existsSync(path));
+}
+
 // The entries of a day's log, read back the way a link names them, for a refusal that shows the fix.
 function readBack(log) {
   return proseLines(readFileSync(log, 'utf8'))
@@ -144,15 +158,15 @@ function readBack(log) {
 }
 
 function checkLogEntry(where, date, anchor) {
-  const log = posix.join(docs, LOG_FOLDER, `${date}${MARKDOWN}`);
-  if (!existsSync(log)) {
+  const logs = logsOf(date);
+  if (logs.length === 0) {
     return `${where}: names the log entry ${date}#${anchor}, and the request log has no page for ${date}. Link a day the log holds (Anchor Check)`;
   }
-  if (anchorsOf(log).has(anchor)) {
+  if (logs.some((log) => anchorsOf(log).has(anchor))) {
     return undefined;
   }
-  const entries = readBack(log);
-  return `${where}: names the log entry ${date}#${anchor}, which no heading of ${log} slugs to. Read the entry's heading back${entries.length ? `: ${entries.join(', ')}` : ''} (Anchor Check)`;
+  const entries = logs.flatMap(readBack);
+  return `${where}: names the log entry ${date}#${anchor}, which no heading of ${logs.join(' or ')} slugs to. Read the entry's heading back${entries.length ? `: ${entries.join(', ')}` : ''} (Anchor Check)`;
 }
 
 // The page of every id the development docs carry in a front matter, open or archived.

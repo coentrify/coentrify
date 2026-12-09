@@ -18,6 +18,7 @@ The base script of a check that holds every link to a page of the docs and its a
 
 - A link with an anchor to a page of the docs, from the wiki's root, by a relative path, or within its own page, lands on a heading of its target: one heading slugs to the anchor the way GitHub slugs it, lower case, punctuation dropped and spaces as dashes, with a repeated heading numbered `-1`, `-2` and on.
 - A link to a log entry, `/records/log/<date>#<hhmm>`, needs that day's log, and an entry heading that slugs to the anchor. The check's refusal names the fix: read the entry's heading back, `## 12:57` as `#1257`.
+- In a worktree, a log entry is also found in the main checkout's working tree, since the records stay open there until they land ([A Turn's Records Land Together](../../standards/commits/a-turns-records-land-together.md)).
 - A ticket's `go` and `feedback` fields, `<date>#<hhmm>`, are held to the log the same way as a link to a log entry.
 - A link to a ticket by its id, `/tickets/<ID>#<anchor>`, lands on a heading of the page whose front matter carries the id, open or archived, the way the wiki resolves it. A link to an id no page carries refuses, naming the id, with or without an anchor.
 - A link to a page, with or without an anchor, needs its page, resolved the way the wiki resolves it: by its path, with `.md` or `.html`, or as a folder's `index.md` or `overview.md`. A dead link is refused in the commit that makes it, so a docs commit needs no wiki build for its links.
@@ -31,6 +32,7 @@ The base script of a check that holds every link to a page of the docs and its a
 - A link to `/records/log/2026-10-25#1257` passes against a log with `## 12:57`.
 - The same link refuses against a log whose entry is `## 12:55`, and the refusal names the read-back.
 - A link to a day with no log refuses.
+- In a worktree, a link to `/records/log/2026-10-25#1257` passes against `## 12:57` open in the main checkout's log, and refuses where neither log holds it.
 - A link to the second `## 12:57` of a day, `#1257-1`, passes.
 - A `go: 2026-10-23#1405` passes against `## 14:05`, and refuses against a log without it. A `feedback` field holds the same.
 - A link to `/features/upload#retries` passes against a page with `## Retries`, and refuses once the heading is gone.
