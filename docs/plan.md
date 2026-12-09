@@ -12,6 +12,7 @@ Version 0.6.13: a round of filings, each change brought to the director one by o
 - Body variants from one shared list, #361
 - Shape keys diffed by position, #362
 - A widening body shape moves the rest pose, #363
+- A corrective is created empty and kept within its joint's reach, #364
 - The release skips an issue labeled later, and the sheet maker, #358, waits labeled later
 
 ## The Release
