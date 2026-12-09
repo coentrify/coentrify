@@ -180,7 +180,8 @@ function tools(withCaddy = true) {
   const calls = join(home, 'calls');
   writeFileSync(join(bin, 'avahi-publish'), `#!/bin/sh\n[ "$1" = --version ] && exit 0\necho "avahi-publish $*" >> "${calls}"\nexec sleep 300\n`);
   if (withCaddy) {
-    writeFileSync(join(bin, 'caddy'), `#!/bin/sh\necho "caddy $*" >> "${calls}"\n`);
+    // Like caddy start, the stand-in leaves a process behind holding the output it was handed.
+    writeFileSync(join(bin, 'caddy'), `#!/bin/sh\necho "caddy $*" >> "${calls}"\n/bin/sleep 20 &\n`);
   }
   for (const tool of withCaddy ? ['avahi-publish', 'caddy'] : ['avahi-publish']) {
     chmodSync(join(bin, tool), 0o755);

@@ -19,7 +19,7 @@
 // - The hook never fails a session: a missing piece is named with its fix, and the hook ends with exit code 0.
 // - --stop ends only the keeper the pid file names, read by its command line, and the keeper ends its parts.
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { connect } from 'node:net';
 import { homedir, networkInterfaces, platform } from 'node:os';
@@ -173,9 +173,14 @@ async function route(host, port) {
     return;
   }
   writeFileSync(site, text);
-  const result = spawnSync('caddy', [running ? 'reload' : 'start', '--config', caddyfile, '--adapter', 'caddyfile'], { encoding: 'utf8' });
+  // Caddy's output goes to a file, never a pipe: caddy start leaves caddy run behind holding what it was handed,
+  // and a pipe held open keeps the call from returning.
+  const log = join(folder, 'caddy.log');
+  const out = openSync(log, 'w');
+  const result = spawnSync('caddy', [running ? 'reload' : 'start', '--config', caddyfile, '--adapter', 'caddyfile'], { stdio: ['ignore', out, out], detached: true });
+  closeSync(out);
   if (result.status !== 0) {
-    say(`Caddy did not take the route for ${host}: ${(result.stderr || result.stdout).trim().split('\n').at(-1)} ${FIX}`);
+    say(`Caddy did not take the route for ${host}: ${readFileSync(log, 'utf8').trim().split('\n').at(-1)} ${FIX}`);
   }
 }
 

@@ -40,6 +40,7 @@ The base script of a hook that keeps the project's wiki up, through a keeper tha
 - The address is that of a network port, Ethernet or Wi-Fi: `en*` on macOS, `eth*` and `wl*` on Linux. A VPN's or a tunnel's address is never published, nor a self-assigned one in 169.254.
 - With no such address, nothing is published, and the hook says so.
 - The machine's Caddy serves every project's wiki on port 80. The keeper writes the project's route, `~/.config/coentrify/caddy/sites/lamp.local.caddy`, under a Caddyfile that imports every site, and starts Caddy or reloads it when the route is new or Caddy is down.
+- Caddy's output goes to a file, never a pipe, since `caddy start` leaves `caddy run` behind holding what it was handed, and a held pipe keeps the keeper from going on.
 - The route rewrites the Host to `localhost:<port>`, since a dev server that checks its hosts, as Vite does, refuses the name.
 - While the dev server is down, the route answers a page that says the wiki is starting, with status 503, which reloads into the wiki once it answers.
 - The hook names the address with the machine's network IP and the port as well, for a device that does not resolve `.local`, such as an older Android phone.
