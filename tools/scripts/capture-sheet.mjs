@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The Capture Sheet: composes captures and references into one still, each picture named in the picture itself
-// (Review Every Capture Before Reporting).
+// (Review Every Capture: Close-Ups And References).
 //
 // usage: capture-sheet.mjs <sheet.json> <out.svg|out.png>
 //
@@ -25,7 +25,7 @@ import { pathToFileURL } from 'node:url';
 import { Exit } from './exit.mjs';
 
 const USAGE = 'usage: capture-sheet.mjs <sheet.json> <out.svg|out.png>';
-const RULE = 'Review Every Capture Before Reporting';
+const RULE = 'Review Every Capture: Close-Ups And References';
 const CELL = 480;
 const GAP = 16;
 const LABEL = 40;

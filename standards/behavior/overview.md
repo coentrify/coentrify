@@ -35,7 +35,8 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Regular Layered Gap Analysis](regular-layered-gap-analysis.md) - walk the doc, spec, test and code layers both ways. Rules against the code too
 - [Reload The Standards After Compacting](reload-the-standards-after-compacting.md) - after a compaction, read the Core Rules again, by a hook where the agent has one
 - [Review Changes Before Reporting Done](review-changes-before-reporting-done.md) - before claiming done, check the relevant standards and surface changes you did not make
-- [Review Every Capture Before Reporting](review-every-capture-before-reporting.md) - read every capture for regressions, caption match and unintended shapes, a motion in every frame, and a changed part in close-ups beside its neighbors
+- [Review Every Capture Before Reporting](review-every-capture-before-reporting.md) - read every capture for regressions, caption match and unintended shapes, and a motion in every frame
+- [Review Every Capture: Close-Ups And References](review-every-capture-close-ups-and-references.md) - a changed part in close-ups beside its neighbors and its reference, each picture of a still named, and a shading fix probed
 - [Standards Maintenance](standards-maintenance.md) - a periodic sweep for bloat, stale rules, duplicates, drift and dead links, with a word budget per standard. How a standard is added
 - [Standards Maintenance: Adding A Standard](standards-maintenance-adding-a-standard.md) - a rule with a home is added there, a new standard follows the template, and its overview line stands in alphabetical order
 - [Standards Over Skills](standards-over-skills.md) - on conflict with a skill from outside the project, the standard wins. A wrong line goes into a standard, never into the skill
