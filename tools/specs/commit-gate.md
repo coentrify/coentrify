@@ -23,7 +23,8 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 - The hook ignores what is quoted, a heredoc body, a command substitution and a comment, so a message with a `;` in it passes.
 - A `git tag` that only lists tags passes, piped onward or not, a listing option such as `--sort` or `--contains` included.
 - The hook refuses a `git stash`, since a stash takes every uncommitted edit in the tree, another agent's included, and a conflict on its pop loses them. `git stash list` and `git stash show` pass.
-- For the stash the hook reads the command whole, what is quoted included, so a shell's `-c` script, an `eval` and a command substitution are read too, and a git global option such as `-C` is read past. A heredoc's text is left out unless a shell runs it, the way the Wait Gate reads it ([Wait Gate](wait-gate.md)).
+- For the stash the hook reads the simple commands the command runs, a shell's `-c` script, an `eval`, a command substitution and a heredoc a shell runs included, and refuses one whose program is `git`, past its global options and a wrapper such as `env`, with `stash` as its subcommand.
+- A command that only names a stash runs none, so an `echo`, a `grep` pattern, a commit message and a heredoc no shell runs pass.
 - The refusal names Parallel Agents and the fix: `git show <rev>:<path>` for a file, `git worktree add <scratch folder> <rev>` for a whole state, removed after.
 
 ## The Check
@@ -44,5 +45,5 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 - `ls; git tag --sort=-v:refname` passes.
 - `ls; git tag v1` refuses.
 - Run through a linked folder, as a worktree's linked `node_modules` reaches it, the hook refuses `npm test; git commit -m x`.
-- `git stash`, `git stash pop`, `git -C ../tree stash`, `bash -c 'git stash && git stash pop'` and `echo "$(git stash)"` refuse, naming the fix.
-- `git stash list`, `git stash show -p` and a commit message in a heredoc that names `git stash` pass.
+- `git stash`, `git stash pop`, `git -C x stash push`, `bash -c "git stash"`, `eval git stash`, `echo "$(git stash)"`, `env GIT_DIR=.git git stash` and `git stash` in a heredoc `bash` runs refuse, naming the fix.
+- `git stash list`, `git stash show -p`, `echo git stash`, `grep -rn "git stash" docs`, `git commit -m "no git stash"`, a commit message in a heredoc that names it, and `gh issue create --body "$(cat <<'EOF' ... EOF)"` naming it pass.

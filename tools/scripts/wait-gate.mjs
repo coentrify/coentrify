@@ -49,22 +49,38 @@ function arithmeticEnd(command, index) {
   return command.length;
 }
 
-// The command with the text of each heredoc left out, unless the line that opens it names a shell.
+// The command with the text of each heredoc left out, unless the line that opens it names a shell. A command
+// substitution inside double quotes is read unquoted, as the shell reads it, so a heredoc it opens is found.
 export function withoutProse(command) {
   const out = [];
   let quote = null;
+  const outer = [];
+  let depth = 0;
   let lineStart = 0;
   let pending = [];
   let index = 0;
   while (index < command.length) {
     const char = command[index];
-    if (quote) {
+    if (quote === '"' && command.startsWith('$(', index) && !command.startsWith('$((', index)) {
+      outer.push({ quote, depth });
+      quote = null;
+      depth = 0;
+      out.push('$(');
+      index += 2;
+    } else if (quote) {
       if (char === '\\' && quote === '"') {
         out.push(command.slice(index, index + 2));
         index += 2;
         continue;
       }
       quote = char === quote ? null : quote;
+      out.push(char);
+      index += 1;
+    } else if (outer.length > 0 && (char === '(' || char === ')')) {
+      depth += char === '(' ? 1 : -1;
+      if (depth < 0) {
+        ({ quote, depth } = outer.pop());
+      }
       out.push(char);
       index += 1;
     } else if (char === "'" || char === '"' || char === '`') {

@@ -44,6 +44,7 @@ const PASSES = [
   'ps aux | grep vitepress',
   'git commit -m "fix: a while loop"',
   "cat > page.md <<'EOF'\nA lamp glows while the room is dark.\nEOF\ngrep -q lamp page.md && echo found",
+  "gh issue create --body \"$(cat <<'EOF'\nA lamp glows while the room is dark.\nEOF\n)\" && grep -q lamp page.md",
 ];
 
 for (const command of REFUSES) {

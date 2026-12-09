@@ -49,8 +49,25 @@ for (const command of REFUSES) {
   test(`${JSON.stringify(command)} refuses`, () => assert.equal(gate(command), 2));
 }
 
-const STASHES = ['git stash', 'git stash pop', 'git -C ../tree stash', "bash -c 'git stash && git stash pop'", 'echo "$(git stash)"'];
-const STASH_READS = ['git stash list', 'git stash show -p stash@{0}', "git commit -F - <<'EOF'\nfix: never git stash\nEOF"];
+const STASHES = [
+  'git stash',
+  'git stash pop',
+  'git -C x stash push',
+  'bash -c "git stash"',
+  'eval git stash',
+  'echo "$(git stash)"',
+  'env GIT_DIR=.git git stash',
+  "bash <<'EOF'\ngit stash\nEOF",
+];
+const STASH_READS = [
+  'git stash list',
+  'git stash show -p stash@{0}',
+  'echo git stash',
+  'grep -rn "git stash" docs',
+  'git commit -m "no git stash"',
+  "git commit -F - <<'EOF'\nfix: never git stash\nEOF",
+  "gh issue create --body \"$(cat <<'EOF'\nNever run git stash.\nEOF\n)\"",
+];
 
 for (const command of STASHES) {
   test(`${JSON.stringify(command)} refuses as a stash, naming the fix`, () => {
