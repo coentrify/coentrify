@@ -41,6 +41,8 @@ What must be observably true, from the user's side, for the work to count as don
 - At least one criterion shows the change against today.
 - Every fact in the Current Situation and every ask in the Source has its criterion.
 - A bug: the reproduce steps now give the Expected.
+- A bug's criteria state the need the symptom breaks, never only the symptom's opposite, which a fix can meet by breaking the part another way.
+- A fix's criteria name each part beside the changed one that must stay whole.
 - Debt: the state that shows the debt is gone.
 - A spike: the questions it must answer, one per bullet.
 
