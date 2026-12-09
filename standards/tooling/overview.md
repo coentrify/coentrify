@@ -7,6 +7,7 @@ The Tooling standards: development tools.
 - [Defer Tooling Until The Cost Shows Up](defer-tooling-until-the-cost-shows-up.md) - add heavy tooling only once its absence costs something
 - [Develop Against Mocks](develop-against-mocks.md) - develop against a committed, toggleable mock layer
 - [Hygiene Tests Run On Their Own Runner](hygiene-tests-run-on-their-own-runner.md) - hygiene checks run as plain vitest specs on their own runner
+- [Keep Dependencies Current](keep-dependencies-current.md) - current majors, updated in small steps: weekly Dependabot, a major as a change of its own, the outdated list read before a version is called
 - [Lightweight Test Reporting Only](lightweight-test-reporting-only.md) - reporting shows only whether the suite is green
 - [Node Versions](node-versions.md) - a Node major in Long-Term Support
 - [Parallel Agents](parallel-agents.md) - a git worktree, an e2e port and a scratchpad per agent. Reset to main first, never stash a shared tree, commit then rebase, builders on the cheaper model, a story lands whole through the project's merge script, clean up only after git cherry
