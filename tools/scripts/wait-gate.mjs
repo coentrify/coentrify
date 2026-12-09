@@ -10,7 +10,9 @@
 // the loop's own shell and the loop never ends. It also refuses a while or until loop that waits on a file, a
 // grep -q or a test of a file such as [ -s run.log ], with no cap: a timeout, a counter or a deadline, since a
 // line that never comes keeps the loop waiting for hours. A single pgrep -f outside a loop, and a capped wait
-// on a file, pass. A refusal exits 2 with its reason, which Claude Code hands back to the agent.
+// on a file, pass. A heredoc's text is left out, since it is a page's prose, unless the line that opens the
+// heredoc names a shell, which runs the text. Two angle brackets in quotes, a comment or arithmetic open no
+// heredoc. A refusal exits 2 with its reason, which Claude Code hands back to the agent.
 import { readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
@@ -30,7 +32,88 @@ const LOOP_END = /(?:^|[\s;&|'"`])done\b/;
 const PGREP_FULL = /\bpgrep\s+(?:-[\w,]+\s+|--\w[\w-]*\s+)*?(?:-\w*f\w*|--full)\b/;
 const PS_GREP = /\bps\b[^\n;&]*\|\s*(?:e|f)?grep\b/;
 const FILE_WAIT = /\bgrep\s+(?:-\w+\s+)*-\w*q|\[\[?\s+-[sfe]\s|\btest\s+-[sfe]\s/;
+const HEREDOC = /^<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/;
+const SHELL = /(?:^|[\s;&|(])(?:\S*\/)?(?:ba|z|da|k|fi)?sh(?:\s|$)|\beval\b/;
 const CAP = /\btimeout\s+\d|\$\(\(\s*\w+\s*\+|\(\(\s*\w+\s*(?:\+\+|\+=)|\s-(?:lt|le|gt|ge)\s|\$SECONDS\b|\bdate\s+\+%s\b/;
+
+// The end of the arithmetic that opens at the index, $(( or ((, past its closing )).
+function arithmeticEnd(command, index) {
+  let depth = 0;
+  for (let at = index; at < command.length; at += 1) {
+    if (command[at] === '(') {
+      depth += 1;
+    } else if (command[at] === ')' && (depth -= 1) === 0) {
+      return at + 1;
+    }
+  }
+  return command.length;
+}
+
+// The command with the text of each heredoc left out, unless the line that opens it names a shell.
+export function withoutProse(command) {
+  const out = [];
+  let quote = null;
+  let lineStart = 0;
+  let pending = [];
+  let index = 0;
+  while (index < command.length) {
+    const char = command[index];
+    if (quote) {
+      if (char === '\\' && quote === '"') {
+        out.push(command.slice(index, index + 2));
+        index += 2;
+        continue;
+      }
+      quote = char === quote ? null : quote;
+      out.push(char);
+      index += 1;
+    } else if (char === "'" || char === '"' || char === '`') {
+      quote = char;
+      out.push(char);
+      index += 1;
+    } else if (char === '\\') {
+      out.push(command.slice(index, index + 2));
+      index += 2;
+    } else if (char === '#' && (index === 0 || /\s/.test(command[index - 1]))) {
+      const end = command.indexOf('\n', index);
+      const stop = end === -1 ? command.length : end;
+      out.push(command.slice(index, stop));
+      index = stop;
+    } else if (command.startsWith('$((', index) || command.startsWith('((', index)) {
+      const stop = arithmeticEnd(command, index);
+      out.push(command.slice(index, stop));
+      index = stop;
+    } else if (command.startsWith('<<', index) && !command.startsWith('<<<', index) && HEREDOC.test(command.slice(index))) {
+      const match = command.slice(index).match(HEREDOC);
+      pending.push({ delimiter: match[2], run: SHELL.test(command.slice(lineStart, index)) });
+      out.push(match[0]);
+      index += match[0].length;
+    } else if (char === '\n') {
+      out.push(char);
+      index += 1;
+      for (const { delimiter, run } of pending) {
+        while (index < command.length) {
+          const end = command.indexOf('\n', index);
+          const stop = end === -1 ? command.length : end + 1;
+          const line = command.slice(index, end === -1 ? command.length : end);
+          if (run) {
+            out.push(command.slice(index, stop));
+          }
+          index = stop;
+          if (line.trim() === delimiter) {
+            break;
+          }
+        }
+      }
+      pending = [];
+      lineStart = index;
+    } else {
+      out.push(char);
+      index += 1;
+    }
+  }
+  return out.join('');
+}
 
 // Every loop of the command, from its while or until to its done, or to the end where it has none.
 function loops(command) {
@@ -42,7 +125,8 @@ function loops(command) {
 }
 
 // The refusals a command earns, none when no loop polls a process by pattern or waits on a file with no cap.
-export function refusals(command) {
+export function refusals(whole) {
+  const command = withoutProse(whole);
   const found = loops(command);
   if (found.some((loop) => PGREP_FULL.test(loop) || PS_GREP.test(loop))) {
     return [REFUSAL];

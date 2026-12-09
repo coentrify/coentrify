@@ -28,6 +28,11 @@ const UNCAPPED = [
   'until grep -q "scene done" run.log; do sleep 5; done',
   'until [ -s run.log ]; do sleep 5; done',
   "zsh -c 'while ! test -s run.log; do sleep 2; done'",
+  "cat > page.md <<'EOF'\nA lamp glows while the room is dark.\nEOF\nuntil [ -s run.log ]; do sleep 5; done",
+  "bash <<'EOF'\nuntil [ -s run.log ]; do sleep 5; done\nEOF",
+  'echo "a <<EOF"\nuntil [ -s run.log ]; do sleep 5; done',
+  'echo a # <<EOF\nuntil [ -s run.log ]; do sleep 5; done',
+  'x=$((y<<z))\nuntil [ -s run.log ]; do sleep 5; done',
 ];
 const PASSES = [
   'pgrep -f vitepress',
@@ -38,6 +43,7 @@ const PASSES = [
   'while read -r line; do echo "$line"; done < runs.txt',
   'ps aux | grep vitepress',
   'git commit -m "fix: a while loop"',
+  "cat > page.md <<'EOF'\nA lamp glows while the room is dark.\nEOF\ngrep -q lamp page.md && echo found",
 ];
 
 for (const command of REFUSES) {
