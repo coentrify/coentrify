@@ -10,8 +10,8 @@ Version 0.6.9: a round of filings, each change brought to the director one by on
 - Writing A Ticket: a bug's criteria state the need, #333
 - Parallel Agents: a worktree's node_modules nests no second copy, #332
 - Anchor Check: a worktree finds an open log entry in the main checkout, #331
-- A game's pillars name what the player feels, #330 (active)
-- Wait Gate: the prose of a heredoc is refused as a loop, #329
+- A game's pillars name what the player feels, #330
+- Wait Gate: the prose of a heredoc is refused as a loop, #329 (active)
 - Push Check: a worktree session's turn is stopped for main's commits, #328
 
 ## The Release

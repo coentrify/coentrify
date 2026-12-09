@@ -22,6 +22,7 @@ A gate that waits on taste stalls an agent, and a question tied to a law turns t
 
 - Does the line promise something fun to do? ([Fun First](game-design-laws-experience.md#fun-first))
 - Does the game fall without each of its pillars, and is what sets it apart named? ([Unique Where It Counts](game-design-laws-own-style.md#unique-where-it-counts))
+- Does each pillar name what the player feels, the core feeling among them? ([Game Phases: Concept](game-phases-concept.md#idea))
 - Was the engine picked from the game's needs, and below `autonomous`, by the director? ([Game Onboarding](game-onboarding.md#the-set-up))
 
 ### Gathering
