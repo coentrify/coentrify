@@ -24,6 +24,8 @@
     "ci:publish": "npm run publish:npm"
   },
   "devDependencies": {
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "^1.63.0",
     "vitepress": "1.6.4",
     "vitest": "^5.1.2"
   },

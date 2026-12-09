@@ -1,7 +1,7 @@
 // The cases of the Suite Watch spec, run against the base scripts under vitest.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
@@ -20,13 +20,19 @@ afterEach(() => {
   folder = undefined;
 });
 
-// Runs a suite of one file under the watch, with an idle time of the seconds given.
-function suite(cases, idle) {
+const BROWSER =
+  "import { playwright } from '@vitest/browser-playwright';\n" +
+  'const browser = { enabled: true, headless: true, provider: playwright(), instances: [{ browser: "chromium" }] };\n';
+
+// Runs a suite of one file under the watch, with an idle time of the seconds given, in a browser where asked.
+function suite(cases, idle, { inBrowser = false } = {}) {
   folder = mkdtempSync(join(tmpdir(), 'coentrify-suite-'));
   symlinkSync(join(ROOT, 'node_modules'), join(folder, 'node_modules'));
+  // The setup file stands inside the project, as it does under node_modules, since a browser run serves no file outside it.
+  copyFileSync(SETUP, join(folder, 'suite-watch-setup.mjs'));
   writeFileSync(
     join(folder, 'vitest.config.mjs'),
-    `export default { test: { reporters: ['default', ${JSON.stringify(WATCH)}], setupFiles: [${JSON.stringify(SETUP)}], include: ['*.test.mjs'] } };\n`,
+    `${inBrowser ? BROWSER : ''}export default { test: { reporters: ['default', ${JSON.stringify(WATCH)}], setupFiles: ['./suite-watch-setup.mjs'], include: ['*.test.mjs']${inBrowser ? ', browser' : ''} } };\n`,
   );
   writeFileSync(join(folder, 'lamp.test.mjs'), cases);
   const started = Date.now();
@@ -66,4 +72,9 @@ test('a failing case fails the run as before, with no word from the watch', () =
   const result = suite("import { expect, test } from 'vitest';\ntest('lights', () => expect(1).toBe(2));\n", 3);
   assert.equal(result.status, 1, result.output);
   assert.doesNotMatch(result.output, /suite watch/);
+});
+
+test('a run in a browser, the setup file named, passes', () => {
+  const result = suite("import { expect, test } from 'vitest';\ntest('lights', () => expect(document.body).toBeTruthy());\n", 30, { inBrowser: true });
+  assert.equal(result.status, 0, result.output);
 });

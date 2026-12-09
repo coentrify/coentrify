@@ -20,9 +20,11 @@ The base scripts of a vitest reporter that ends a run in which nothing moves for
 - A blocked worker never reports the start of its case, so the setup file writes the case each worker is about to run to a file of its own, synchronously, before the case's body, in a folder the watch names for the run.
 - At its idle time the watch prints the cases those files hold, each with its file and the groups around it, ends every process under the workers, and ends the run with exit code 1. Whatever still stands under the run a moment later ends too.
 - A run that ends on its own leaves no folder behind.
+- In a browser run the setup file does nothing, since node's modules do not load there, so one config line serves node and browser projects alike.
 
 ## The Check
 
 - A case that blocks in `spawnSync('sleep', ['600'])`, with an idle time of 3 seconds, ends the run within seconds, with exit code 1, naming `lamp.test.mjs > lamp > waits on input`, and no `sleep 600` stays.
 - A suite of four cases of a second and a half each, with an idle time of 3 seconds, passes with no word from the watch.
 - A failing case fails the run with exit code 1, with no word from the watch.
+- A run in a browser, the setup file named, passes.
