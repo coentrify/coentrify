@@ -36,11 +36,14 @@ The director has an always open line to all of the work: every thought goes in a
 
 - The director's time is the bottleneck, so the chat is a log: a line per event, holding the ticket's id, its context and a short title.
 - A message of the director's is answered with a line per ticket filed: `Filed BUG-33 - Fix The Login Redirect`, `Filed FEAT-123 - Add The Header in STORY-2: User Onboarding`.
+- A builder's start is one line: `Started builder-2 on FEAT-345 - Edit The User`.
 - A landing is one line: `STORY-2 - User Onboarding - is ready for acceptance`. A debt story's line names its Veto lines: `STORY-5 - Upgrade The Build - merged. Veto: <line>`. So does the line of a story accepted at landing, since its landing is its acceptance, unless a Done part of it holds `### For The Director` ([Work Workflow](work-workflow.md#acceptance)).
 - A finding is filed first and then named by its id: `Critical bug found - BUG-123 - Fix Draft Loss On Reload`. Nothing is surfaced in the chat alone, since a chat can close at any moment ([Note Issues](../behavior/note-issues.md)).
 - What stands in a ticket is never repeated in the chat: what was built, a builder's decisions, what is unverified, a question's options. The conductor's own decisions stand in the ticket's Veto section.
 - The Chat Options Check, a base script in the tools, refuses the end of a turn whose reply lays out options, and asks for one line that names their ticket's story and the ticket. At `guided` agency the chat asks a creative choice in full, and the check stands aside ([Creative Agency](../autonomy/creative-agency.md)).
-- Past the lines for filings, landings and findings, the chat carries only a call the director has to make now, named by its story, or a failure, named by its ticket's id.
+- Past the lines for filings, starts, landings and findings, the chat carries only a call the director has to make now, named by its story, or a failure, named by its ticket's id.
+- A status line, such as a test count, a rebase or a step under way, never stands in the chat.
+- A question stands in the chat only when the director pulls it there, or while the two brainstorm, and then to the point.
 - A line on what waits on the director, such as an answer, a go or an acceptance, names the story by its id and title, since the director refines at the level of the story: `STORY-2 - User Onboarding - waits on your answer in FEAT-123`. A ticket's id alone is never enough there.
 - A wait is named once, in the turn it starts, and again only when the director asks what waits.
 - A ticket outside a story, such as a heal, is named by its own id and title.

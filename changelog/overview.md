@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.6.12](0.6.12.md) - a round of filings: a wait on the director named once
+- [0.6.12](0.6.12.md) - a round of filings: a lean chat log, a wait on the director named once
 - [0.6.11](0.6.11.md) - a round of two filings: the Suite Watch's setup file in a browser run, and a stash refused only where it runs
 - [0.6.10](0.6.10.md) - a round of eleven filings: a layered figure sets its draw order per view, no stash on a shared tree, research after a second rejection, current dependencies, and rigging for animation
 - [0.6.9](0.6.9.md) - a round of eleven filings: a recording reads its stalls from a pulse, lean test cases, a fixed part reviewed with its neighbors against an image, a rig skeleton first, and three checks fixed for worktrees and heredocs
