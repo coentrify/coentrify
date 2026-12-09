@@ -9,6 +9,7 @@ Agents that work at the same time should not conflict.
 ## Worktrees
 
 - Each agent works in a git worktree of its own, with the main tree's node modules linked, its own e2e port by argument, its own scratchpad folder for logs and captures, and a second port of its own for any second run.
+- The main tree's node modules are linked only where the worktree holds no `node_modules` of its own, never inside an existing folder, so a brief tests first: `[ -e node_modules ] || ln -s <main>/node_modules node_modules`.
 - The linked node modules are ignored as `node_modules`, with no trailing slash, since `node_modules/` matches a folder alone and leaves the link untracked, a dirty tree the main checks record nothing on.
 - A fresh worktree lacks what git ignores, and the tool that needs it brings it in: an Electron shell's node modules ([Electron Shell Shape](../electron/electron-shell-shape.md)), the wiki's videos ([Landing](../../tools/specs/landing.md)) and an engine's import ([Quiet Runner](../../tools/specs/quiet-runner.md)).
 - A merge brings the main checkout's git-ignored generated data up to date: each generation step whose tracked inputs the merge changed runs there, the engine's import included ([Landing](../../tools/specs/landing.md)).
