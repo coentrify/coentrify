@@ -14,8 +14,8 @@ Version 0.6.9: a round of filings, each change brought to the director one by on
 - Wait Gate: the prose of a heredoc is refused as a loop, #329
 - Push Check: a worktree session's turn is stopped for main's commits, #328
 - Review Every Capture: a reference is an image beside the capture, #335
-- 3D Model Review: a rigged model is reviewed skeleton first, #336 (active)
+- 3D Model Review: a rigged model is reviewed skeleton first, #336
 
 ## The Release
 
-- Call 0.6.9, once no new issue waits
+- Call 0.6.9, once no new issue waits (active)
