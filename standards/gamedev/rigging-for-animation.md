@@ -18,6 +18,8 @@ A real-time engine skins linearly, which shrinks a bent joint and collapses a tw
 - A build step that reasons about skinning, such as a corrective or a collision check, uses the exporter's own limit: the four strongest influences, normalized.
 - Every bone group that counts as part of a limb, twist bones included, is named in the limb's filters, so measures and masks keep seeing it.
 - Every check that poses a body against props reads the body variants from one shared list, so a new variant, such as a new morph, is covered by every such check at once.
+- A body shape that widens a limb also moves the limb's rest pose, such as an arm hanging farther out, the way character creators adjust joints per morph.
+- A collision check of held props runs at each body shape's extreme.
 
 ## Corrective Shapes
 
