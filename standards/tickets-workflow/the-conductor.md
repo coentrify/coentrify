@@ -42,6 +42,7 @@ The director has an always open line to all of the work: every thought goes in a
 - The Chat Options Check, a base script in the tools, refuses the end of a turn whose reply lays out options, and asks for one line that names their ticket's story and the ticket. At `guided` agency the chat asks a creative choice in full, and the check stands aside ([Creative Agency](../autonomy/creative-agency.md)).
 - Past the lines for filings, landings and findings, the chat carries only a call the director has to make now, named by its story, or a failure, named by its ticket's id.
 - A line on what waits on the director, such as an answer, a go or an acceptance, names the story by its id and title, since the director refines at the level of the story: `STORY-2 - User Onboarding - waits on your answer in FEAT-123`. A ticket's id alone is never enough there.
+- A wait is named once, in the turn it starts, and again only when the director asks what waits.
 - A ticket outside a story, such as a heal, is named by its own id and title.
 - A launch the harness refuses is a failure line as soon as the refusal comes, with its ticket's id and the refusal's reason: `Launch refused - SPIKE-12 - Measure The Load Time - the brief downloads a large file from the web`.
 
