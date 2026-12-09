@@ -48,3 +48,18 @@ for (const command of PASSES) {
 for (const command of REFUSES) {
   test(`${JSON.stringify(command)} refuses`, () => assert.equal(gate(command), 2));
 }
+
+const STASHES = ['git stash', 'git stash pop', 'git -C ../tree stash', "bash -c 'git stash && git stash pop'", 'echo "$(git stash)"'];
+const STASH_READS = ['git stash list', 'git stash show -p stash@{0}', "git commit -F - <<'EOF'\nfix: never git stash\nEOF"];
+
+for (const command of STASHES) {
+  test(`${JSON.stringify(command)} refuses as a stash, naming the fix`, () => {
+    project = new Project();
+    const result = project.hook('commit-gate.mjs', JSON.stringify({ tool_name: 'Bash', tool_input: { command } }));
+    assert.equal(result.status, 2);
+    assert.match(result.output, /git show <rev>:<path>.*git worktree add <scratch folder> <rev>.*\(Parallel Agents\)/);
+  });
+}
+for (const command of STASH_READS) {
+  test(`${JSON.stringify(command)} passes the stash rule`, () => assert.equal(gate(command), 0));
+}

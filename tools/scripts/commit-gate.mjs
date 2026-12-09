@@ -9,11 +9,15 @@
 // code. It refuses a git commit that follows a git add in the same command, since the staged list was not
 // read in between, apart from one form: git add -- <paths> && ... && git commit ... -- <paths>, the same plain
 // paths in both, joined by && alone, which commits only what it stages and stops at a bad pathspec. What is quoted, a heredoc body, a command substitution and a comment are ignored, so a
-// message with a ; in it passes. A git tag that only lists tags passes. A refusal exits 2 with its reason,
-// which Claude Code hands back to the agent.
+// message with a ; in it passes. A git tag that only lists tags passes. It also refuses a git stash, apart from
+// git stash list and git stash show, since a stash takes every uncommitted edit in the tree, another agent's
+// included. For the stash it reads the command whole, what is quoted included, so a shell's -c script, an eval
+// and a command substitution are read too, and only a heredoc's text that no shell runs is left out. A refusal
+// exits 2 with its reason, which Claude Code hands back to the agent.
 import { readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
+import { withoutProse } from './wait-gate.mjs';
 
 const REFUSAL =
   "Refused: a commit or tag must hang on the check's exit code with &&, nothing in between. " +
@@ -26,6 +30,12 @@ const STAGING_REFUSAL =
   '`git add -- a b && git diff --cached --name-status && git commit -m ... -- a b`. ' +
   'Or stage in one command, read the staged list with `git diff --cached --name-status`, ' +
   'and commit in the next (Verify Staging Before Committing).';
+const STASH_REFUSAL =
+  "Refused: git stash takes every uncommitted edit in the tree, another agent's included, and a conflict on its pop loses them. " +
+  'Read a file as a commit holds it with `git show <rev>:<path>`, ' +
+  'or a whole state with `git worktree add <scratch folder> <rev>`, removed after (Parallel Agents).';
+const STASH = /(?:^|[\s;&|(`'"])git(?:\s+(?:-[Cc]\s+\S+|-{1,2}[\w-]+(?:=\S+)?))*\s+stash\b(?:\s+(\S+))?/g;
+const STASH_READS = new Set(['list', 'show']);
 const HEREDOC = /^<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/;
 const COMMIT = /^\s*(?:\w+=\S+\s+)*git(?:\s+-[cC]\s+\S+)*\s+(commit|tag)\b([\s\S]*)$/;
 const ADD = /^\s*(?:\w+=\S+\s+)*git(?:\s+-[cC]\s+\S+)*\s+add\b/;
@@ -165,9 +175,18 @@ function unread(command) {
   return false;
 }
 
+// Whether the command runs a git stash that changes the tree, read whole, a heredoc that no shell runs left out.
+function stashes(command) {
+  return [...withoutProse(command).matchAll(STASH)].some((match) => !STASH_READS.has(match[1]));
+}
+
 // The refusals a command earns, none when it is gated.
 export function refusals(command) {
-  return [...(ungated(command) ? [REFUSAL] : []), ...(unread(command) ? [STAGING_REFUSAL] : [])];
+  return [
+    ...(ungated(command) ? [REFUSAL] : []),
+    ...(unread(command) ? [STAGING_REFUSAL] : []),
+    ...(stashes(command) ? [STASH_REFUSAL] : []),
+  ];
 }
 
 if (isEntryPoint(import.meta.url)) {

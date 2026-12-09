@@ -1,6 +1,6 @@
 # Commit Gate
 
-The base script of a hook that refuses a commit an agent did not gate on its check, and its spec ([Gate Commits On Exit Codes](../../standards/commits/gate-commits-on-exit-codes.md), [Verify Staging Before Committing](../../standards/commits/verify-staging-before-committing.md)).
+The base script of a hook that refuses a commit an agent did not gate on its check, and its spec ([Gate Commits On Exit Codes](../../standards/commits/gate-commits-on-exit-codes.md), [Verify Staging Before Committing](../../standards/commits/verify-staging-before-committing.md), [Parallel Agents](../../standards/tooling/parallel-agents.md#worktrees)).
 
 ## The Base Script
 
@@ -22,6 +22,9 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 - A path in the form is plain: no quote, no glob, no folder ending in `/`, no `.` and no `..`, since each could stage more than its name says.
 - The hook ignores what is quoted, a heredoc body, a command substitution and a comment, so a message with a `;` in it passes.
 - A `git tag` that only lists tags passes, piped onward or not, a listing option such as `--sort` or `--contains` included.
+- The hook refuses a `git stash`, since a stash takes every uncommitted edit in the tree, another agent's included, and a conflict on its pop loses them. `git stash list` and `git stash show` pass.
+- For the stash the hook reads the command whole, what is quoted included, so a shell's `-c` script, an `eval` and a command substitution are read too, and a git global option such as `-C` is read past. A heredoc's text is left out unless a shell runs it, the way the Wait Gate reads it ([Wait Gate](wait-gate.md)).
+- The refusal names Parallel Agents and the fix: `git show <rev>:<path>` for a file, `git worktree add <scratch folder> <rev>` for a whole state, removed after.
 
 ## The Check
 
@@ -41,3 +44,5 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 - `ls; git tag --sort=-v:refname` passes.
 - `ls; git tag v1` refuses.
 - Run through a linked folder, as a worktree's linked `node_modules` reaches it, the hook refuses `npm test; git commit -m x`.
+- `git stash`, `git stash pop`, `git -C ../tree stash`, `bash -c 'git stash && git stash pop'` and `echo "$(git stash)"` refuse, naming the fix.
+- `git stash list`, `git stash show -p` and a commit message in a heredoc that names `git stash` pass.

@@ -14,8 +14,10 @@ Agents that work at the same time should not conflict.
 - A fresh worktree lacks what git ignores, and the tool that needs it brings it in: an Electron shell's node modules ([Electron Shell Shape](../electron/electron-shell-shape.md)), the wiki's videos ([Landing](../../tools/specs/landing.md)) and an engine's import ([Quiet Runner](../../tools/specs/quiet-runner.md)).
 - A merge brings the main checkout's git-ignored generated data up to date: each generation step whose tracked inputs the merge changed runs there, the engine's import included ([Landing](../../tools/specs/landing.md)).
 - Every brief starts with `git reset --hard main` on the new branch, before any code is read: the worktree branches from origin's main, which lags the local one.
-- A check against old code goes through a scratch branch of its own.
-- Agents commit per item and rebase onto main right after each item's commit, a ticket's landing commit in the tickets workflow and never a checkpoint before it, so main's latest is under the next item. A rebase refuses a dirty tree and git stash is shared by every worktree, so the commit comes first.
+- An agent never runs `git stash`, and never resets or checks out files, on a tree another agent edits, since each takes every uncommitted edit in the tree, not only the agent's own.
+- A state to compare against comes from its commit without touching the tree: `git show <rev>:<path>` for a file, and `git worktree add <scratch folder> <rev>` for a whole state, removed after.
+- The Commit Gate, a base script in the tools, refuses a `git stash` ([Commit Gate](../../tools/specs/commit-gate.md)).
+- Agents commit per item and rebase onto main right after each item's commit, a ticket's landing commit in the tickets workflow and never a checkpoint before it, so main's latest is under the next item. A rebase refuses a dirty tree, so the commit comes first.
 - Builders run on the cheaper model.
 
 ## Watching Agents

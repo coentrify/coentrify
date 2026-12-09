@@ -27,7 +27,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Log Append](specs/log-append.md) - adds a message's time heading to the request log, on the page of its DEV day, which turns at 04:00
 - [Changelog Append](specs/changelog-append.md) - one line in a version's changelog, in a fixed shape
 - [Healing Append](specs/healing-append.md) - one entry in the healing log, in a fixed shape
-- [Commit Gate](specs/commit-gate.md) - refuses a commit that does not hang on its check, and one that follows a `git add` in the same command
+- [Commit Gate](specs/commit-gate.md) - refuses a commit that does not hang on its check, one that follows a `git add` in the same command, and a `git stash`
 - [Wait Gate](specs/wait-gate.md) - refuses a wait that never ends: a loop that polls a process by pattern, with `pgrep -f` or `ps | grep`, or waits on a file with no cap
 - [Chat Options Check](specs/chat-options-check.md) - refuses the end of a turn whose reply lays out a ticket's options, which stand in the ticket
 - [Greet Check](specs/greet-check.md) - refuses the end of a turn once when the prompt named a coentrify command and the closing reply lacks the greeting
