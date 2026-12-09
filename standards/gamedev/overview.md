@@ -77,6 +77,7 @@ The Gamedev standards: game development.
 - [Own Icons](own-icons.md) - own icon sprite, named by concept, with a wiki index page
 - [Profile Before Optimizing](profile-before-optimizing.md) - an optimization, from Alpha on, starts from the profiler's hot spot, one change at a time, with the numbers before and after in the Done part
 - [Prototype Phase Template](prototype-phase-template.md) - the Prototype phase page: what it tries, the round, the loop mechanism and its balance, what it needs, the questions with the law each tests, and what comes out of it
+- [Rigging For Animation](rigging-for-animation.md) - a character's skeleton, skinning and corrective shapes keep its joints' volume in a real-time engine: twist bones, the exporter's weight limit, and angle-driven correctives computed from a target
 - [Silent Runs](silent-runs.md) - an agent's runs of a game make no sound and stay off the director's screen and keyboard: muted captures, headless or windowless runs, one capture at a time, never the browser pane on a game with sound
 - [Sprite Sheet Frames](sprite-sheet-frames.md) - read frame size and row order from the sheet's pixels
 - [Wayfinding](wayfinding.md) - for a world the player finds the way in: paths, edges, districts, nodes and landmarks, strong and clear, after Kevin Lynch. A sketch-map test after a playtest checks it
