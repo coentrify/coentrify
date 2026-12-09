@@ -16,6 +16,7 @@ A capture is proof, so it is checked before the director sees it.
 - A motion is reviewed in every frame from its start to its end. Frames seconds apart show no motion.
 - A change to a part is reviewed in close-ups of that part and of each part beside it, through every motion that moves it, beside its reference.
 - Stills of the whole, at moments the builder picked, never stand in for the close-ups of a changed part.
+- A reference is an image, set beside the capture in one still at the same view and scale. A written description or a set of numbers never stands in for it.
 - A build warning at the close, such as a crossed size budget, counts as a finding of the capture pass: it is fixed or filed before the release, never carried as "clean".
 - Every oddity a capture shows is written down before it is judged.
 - An oddity passes only on a reason checked against its reference, and the review names the check. Every other oddity goes back to its builder, or to the director as a doubt with its still.
