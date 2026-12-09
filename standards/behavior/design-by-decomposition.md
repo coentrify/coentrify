@@ -49,6 +49,7 @@ A thing designed as one whole leaves its small parts undecided: a surface withou
 - A part is built from what the project already has first, at every level: a flavor or a pattern for a design choice ([Game Flavors](../gamedev/game-flavors.md), [Game Design Patterns](../gamedev/game-design-patterns.md)), a component for a UI ([UI Components First](../ui/ui-components-first.md)), and a material, a texture or a shared part for an asset. A chair's wooden legs take the wood texture the project already holds.
 - A new building block is made only where none fits, and joins the project's library for the next thing.
 - A thing is made in stairs: the cheapest step first, each checked before the next, so a flaw shows where it costs least. A flaw goes back to the step that made it.
+- A flaw in a generated output is traced to its source data before its generator is changed.
 - An asset climbs from its measures to its front, side and back drawings to its model ([Asset Layers](../gamedev/asset-layers.md#one-dimension-at-a-time)).
 - A level climbs from its blockout to its art pass, a UI from its wireframe to its mockup to its build, and a melody from a sketch to its arrangement and its mix.
 - A game's phases are the same stairs at the scale of the whole game: paper before a prototype, and a prototype before the build ([Game Phases](../gamedev/game-phases.md)).

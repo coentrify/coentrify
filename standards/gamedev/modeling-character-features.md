@@ -16,6 +16,10 @@ A feature extruded from one profile reads as a block from the side and the front
 - A protruding feature's points are laid on a closed version of its surface first, then relaxed into its pockets, such as the nostrils, the sockets and the ear canals.
 - The relax weights each neighbor by its distance plus a constant, so the spacing stays even.
 
+## A Torn Mesh
+
+- A generated mesh that tears or folds is traced to its source data, its profile, its measures or its field, before the mesher, the field probed in slices first.
+
 ## Related
 
 - [3D Model Review](3d-model-review.md)
