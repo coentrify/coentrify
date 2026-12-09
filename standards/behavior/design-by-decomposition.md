@@ -54,6 +54,10 @@ A thing designed as one whole leaves its small parts undecided: a surface withou
 - A game's phases are the same stairs at the scale of the whole game: paper before a prototype, and a prototype before the build ([Game Phases](../gamedev/game-phases.md)).
 - The result is checked against its spec, then against its references side by side, or against its principles where it was invented.
 - A builder's self-review walks the tree, one part at a time, and reads each part's material back against its why.
+- A part that needs craft, rejected a second time, is no longer patched. The part's next round opens with research of professional practice: tutorials, books, talks and open production files.
+- The sources stand on the part's process page, or in its ticket where it has none, each with what it teaches, before the rebuild begins.
+- The rebuild may start from scratch and keep nothing of the rejected build.
+- The report names the sources and what each changed.
 
 ## How To Apply
 

@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.6.10](0.6.10.md) - a round of filings: a layered figure sets its draw order per view, and no stash on a shared tree
+- [0.6.10](0.6.10.md) - a round of filings: a layered figure sets its draw order per view, no stash on a shared tree, and research after a second rejection
 - [0.6.9](0.6.9.md) - a round of eleven filings: a recording reads its stalls from a pulse, lean test cases, a fixed part reviewed with its neighbors against an image, a rig skeleton first, and three checks fixed for worktrees and heredocs
 - [0.6.8](0.6.8.md) - a round of two filings: a picture run opens no window, and a crash fails its run
 - [0.6.7](0.6.7.md) - a round of ten filings: the refine list holds stories alone, a landing ends its builder's session, and a builders setting
