@@ -32,5 +32,6 @@ A real-time engine skins linearly, which shrinks a bent joint and collapses a tw
 ## Related
 
 - [3D Model Review](3d-model-review.md)
+- [Modeling Character Features](modeling-character-features.md)
 - [Asset Layers](asset-layers.md)
 - [Design By Decomposition](../behavior/design-by-decomposition.md)

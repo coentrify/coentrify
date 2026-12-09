@@ -1,0 +1,23 @@
+# Modeling Character Features
+
+How a character's features, such as a nose, an ear or a chin, are built so each reads as its anatomy from every side.
+
+## Why
+
+A feature extruded from one profile reads as a block from the side and the front, and points cast straight onto a pocketed surface fold its quads.
+
+## The Forms
+
+- A feature is built from its anatomical forms, each a simple primitive: for a nose, a wedge for the bridge, a ball for the tip, the wings and the columella.
+- The forms are joined by a smooth union, its blend width set per region: tight at a crease such as the alar crease, soft across a broad plane such as the bridge.
+
+## The Points
+
+- A protruding feature's points are laid on a closed version of its surface first, then relaxed into its pockets, such as the nostrils, the sockets and the ear canals.
+- The relax weights each neighbor by its distance plus a constant, so the spacing stays even.
+
+## Related
+
+- [3D Model Review](3d-model-review.md)
+- [Rigging For Animation](rigging-for-animation.md)
+- [Design By Decomposition](../behavior/design-by-decomposition.md)
