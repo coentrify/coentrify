@@ -15,6 +15,12 @@ A scene lands right the first time, without a round of feedback.
 - A pattern on a floor or a ceiling is foreshortened with its surface.
 - The check before landing: the scene's perspective lines drawn over a capture, every edge tested against them.
 
+## Layered Figures
+
+- A layered drawing sets its draw order per view: front, side, back and top each have their own.
+- A part that wraps the body or hangs from the head, such as hair, a strap or a tie, names in which view it lies over and under which layer.
+- A review of a layered drawing checks the order in every view, never the front's alone.
+
 ## Related
 
 - [Work Tracking](../tickets-workflow/work-tracking.md)
