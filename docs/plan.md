@@ -1,0 +1,13 @@
+# Plan
+
+Version 0.6.13: a round of filings, each change brought to the director one by one.
+
+## The Filings
+
+- Review Every Capture: each picture of a still named, #356
+- The release refuses to tag while an issue is open
+- Wiki Start hangs on Caddy's start, #357 (active)
+
+## The Release
+
+- Call 0.6.13, once no new issue waits
