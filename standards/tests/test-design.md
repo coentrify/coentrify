@@ -4,7 +4,7 @@ Tests are organized along the [App-Shield](../architecture/app-shield.md) layers
 
 ## Why
 
-A failing test points at the layer that broke.
+A failing test points at the layer that broke, and every run pays for what it catches.
 
 ## Test Profile Per Layer
 
@@ -21,6 +21,14 @@ Unit, integration, e2e, scenario and styleguide tests each carry implied princip
 ## Tests Must Be Independent
 
 No test depends on state, fixtures or side effects left behind by another. Each test owns its setup and cleanup, so ordering, parallelism and partial reruns all produce the same result.
+
+## Every Case Earns Its Run
+
+- Each case catches a failure no other case catches.
+- A case another case already covers is merged into it or dropped.
+- Outcomes that differ in result, state or message are distinct, and each keeps a case of its own ([Gestures In Tests](gestures-in-tests.md)).
+- The costlier the run, such as an engine, a browser or a recording, the harder its cases are held to this.
+- The cases a filing's Check proposes are held to it too.
 
 ## One Mock Layer Per Test Type
 

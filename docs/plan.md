@@ -5,8 +5,8 @@ Version 0.6.9: a round of filings, each change brought to the director one by on
 ## The Filings
 
 - A recording reads its stalls from a pulse, #327
-- Every test case catches what no other case does, raised by the director (active)
-- Review Every Capture: a fix is reviewed in close-ups through the motion, #334
+- Every test case catches what no other case does, raised by the director
+- Review Every Capture: a fix is reviewed in close-ups through the motion, #334 (active)
 - Writing A Ticket: a bug's criteria state the need, #333
 - Parallel Agents: a worktree's node_modules nests no second copy, #332
 - Request Log: a log entry a brief cites is committed before the brief, #331
