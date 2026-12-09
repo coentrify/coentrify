@@ -219,3 +219,26 @@ test('a commit that touches no page under the docs reads nothing', () => {
   const result = check({ 'docs/features/lamp.md': '# Lamp\n' }, { 'src/lamp.ts': 'export const lamp = 1;\n' });
   assert.equal(result.status, 0, result.output);
 });
+
+test('with --worktree, an added line and an untracked page refuse unstaged, an older line passes, and the index stays empty', () => {
+  project = new Project()
+    .commit({ 'docs/features/lamp.md': '# Lamp\n\nIt glows.\n' })
+    .write('docs/features/lamp.md', '# Lamp\n\nIt glows.\n\nIts shade is green.\n')
+    .write('docs/features/shade.md', '# Shade\n\nThey fold.\n');
+  const result = project.run('writing-check.mjs', '--worktree');
+  assert.equal(result.status, 1);
+  assert.match(result.output, /lamp\.md:5/);
+  assert.match(result.output, /shade\.md:3/);
+  assert.doesNotMatch(result.output, /lamp\.md:3/);
+  assert.equal(project.git('diff', '--cached', '--name-only'), '');
+  assert.equal(project.git('status', '--porcelain', '--', 'docs/features/shade.md'), '?? docs/features/shade.md\n');
+});
+
+test('with --worktree and paths, a page outside the paths stays unread', () => {
+  project = new Project()
+    .commit({ 'docs/features/lamp.md': '# Lamp\n' })
+    .write('docs/features/lamp.md', '# Lamp\n\nA lamp glows.\n')
+    .write('docs/features/shade.md', '# Shade\n\nThey fold.\n');
+  const result = project.run('writing-check.mjs', '--worktree', 'docs/features/lamp.md');
+  assert.equal(result.status, 0, result.output);
+});

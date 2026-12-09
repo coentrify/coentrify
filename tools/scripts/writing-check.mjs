@@ -2,10 +2,12 @@
 // The Writing Check: holds the shape of what a commit adds to the docs, on the lines it adds alone, so an
 // older page passes until a line of it is touched. The records and the archive stay out.
 //
-// usage: writing-check.mjs
+// usage: writing-check.mjs [--worktree [paths...]]
 //
 // Run from the root of the project, as a step of the pre-commit hook. The docs folder comes from
-// coentrify.json. It refuses, naming the page, the line and the text:
+// coentrify.json. With --worktree, it reads the lines the working tree adds against the last commit, under the
+// paths or the whole docs folder, an untracked page whole, and never reads or touches the index, so a builder
+// that must not stage runs it before handing over. It refuses, naming the page, the line and the text:
 // - a link's text or an image's caption that opens with a pronoun or a pointing word
 // - a list item, a caption or a sentence that opens with a personal pronoun
 // - a list a commit adds a line to, in which three or more items at one indent open with the same label
@@ -18,7 +20,8 @@
 //   addresses, HTML tags and web addresses, and a command: a fenced block in a shell language, or a code span
 //   that holds a word and a flag or opens with npm, npx, node, git or ./
 import { posix } from 'node:path';
-import { addedLines, finish, git, isDocsPage, isKnowledgePage, isUnread, project, proseLines, stagedChanges, stagedText, stagesAny, withoutAddresses } from './docs-checks.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { addedLines, finish, git, isDocsPage, isKnowledgePage, isUnread, project, proseLines, stagedChanges, stagedText, stagesAny, withoutAddresses, worktreeChanges } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 
 const NAME = 'writing';
@@ -133,9 +136,29 @@ function labelOf(text) {
   return words.length <= MAX_LABEL_WORDS && label[1].trim() !== '' ? label[1].trim() : undefined;
 }
 
+const WORKTREE = '--worktree';
+const USAGE = 'usage: writing-check.mjs [--worktree [paths...]]';
+const args = process.argv.slice(2);
+const worktree = args[0] === WORKTREE;
+if ((args.length > 0 && !worktree) || args.slice(1).some((arg) => arg.startsWith('-'))) {
+  console.error(USAGE);
+  throw new Exit(2);
+}
 const { docs, standards } = project();
-if (!stagesAny({ folders: [docs] })) {
+if (!worktree && !stagesAny({ folders: [docs] })) {
   throw new Exit(0);
+}
+
+// The text of a page and the changes to read: the working tree's against the last commit with --worktree, else
+// the index's.
+const textOf = (path) => (worktree ? (existsSync(path) ? readFileSync(path, 'utf8') : '') : stagedText(path));
+const changes = worktree ? worktreeChanges(args.length > 1 ? args.slice(1) : [docs]) : stagedChanges();
+const untracked = new Set(changes.filter((change) => change.untracked).map(({ path }) => path));
+function linesAdded(page, text) {
+  if (untracked.has(page)) {
+    return new Set(text.split('\n').map((_, index) => index + 1));
+  }
+  return addedLines(page, worktree ? 'HEAD' : '--cached');
 }
 
 // The project's phases, by the H1 of each page under development/phases, the longest name first, so a name
@@ -145,7 +168,7 @@ function phases() {
   return git(['ls-files', '--', folder])
     .split('\n')
     .filter((path) => path.endsWith(MARKDOWN) && posix.basename(path) !== INDEX_PAGE)
-    .map((path) => ({ path, name: stagedText(path).match(TITLE)?.[1] }))
+    .map((path) => ({ path, name: textOf(path).match(TITLE)?.[1] }))
     .filter(({ name }) => name)
     .sort((first, second) => second.name.length - first.name.length);
 }
@@ -178,14 +201,14 @@ function phaseReading(text, page) {
   return { blanked, linkedPhases };
 }
 const problems = [];
-const pages = stagedChanges()
+const pages = changes
   .map(({ path }) => path)
   .filter((path) => isDocsPage(path, docs) && !isUnread(path, docs));
 
 for (const page of pages) {
-  const text = stagedText(page);
+  const text = textOf(page);
   const filed = filedDrafts(text);
-  const added = new Set([...addedLines(page)].filter((number) => !filed.has(number)));
+  const added = new Set([...linesAdded(page, text)].filter((number) => !filed.has(number)));
   const prose = proseLines(text);
   const knowledge = isKnowledgePage(page, docs, standards);
   const raw = text.split('\n');

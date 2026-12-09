@@ -16,6 +16,7 @@ The base script of a check that holds the shape of what an agent writes in the d
 - On any page, an added line whose only change is a link's address passes, since its words stand as they were: the check reads it as a line its hunk removes once each link's address is set aside.
 - The lines of a draft for coentrify, under `### Issue For Coentrify`, pass once its state reads Filed.
 - The check refuses with a message that names the page, the line and the text.
+- With `--worktree`, the check reads the lines the working tree adds against the last commit, under the paths given or the whole docs folder, an untracked page whole, and never reads or touches the index. A builder that must not stage runs it before handing over ([Parallel Agents](../../standards/tooling/parallel-agents.md)).
 
 ## Pointing Words
 
@@ -82,3 +83,5 @@ The base script of a check that holds the shape of what an agent writes in the d
 - An added line on a design page that names `assets/palette.gpl` refuses, naming the path and the standard, and so does `/models/bram.glb` in the prose of a content entry.
 - `blender --background`, `npm run build:cars` and a bash block on a design page refuse.
 - A link, an embedded image, a video tag, a web address, `style.md`, `ui` and a json block pass, and so do the same commands on a workspace page and an older line that names a path.
+- With `--worktree` and nothing staged, an added line that opens with "Its" and an untracked page refuse, an older line passes, and the index stays empty.
+- With `--worktree` and a page's path, a page outside the path stays unread.

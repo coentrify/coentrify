@@ -75,9 +75,26 @@ export function stagedText(path) {
 
 const wordsOf = (line) => line.replace(LINK_ADDRESS, '](');
 
-// The numbers of the lines a commit adds to a page, in its staged text, whose words change. A line whose only
-// change is a link's address reads as a line its hunk removes, so it counts as unchanged.
-export function addedLines(path) {
+// The pages under the paths that the working tree adds, changes or renames against the last commit, an
+// untracked one included, by git's status letter, for a check a builder runs without touching the index.
+export function worktreeChanges(paths) {
+  const changed = git(['diff', 'HEAD', '--name-status', '-M', '--', ...paths])
+    .split('\n')
+    .filter(Boolean)
+    .map((row) => row.split('\t'))
+    .map(([status, ...names]) => ({ status, path: names.at(-1) }))
+    .filter(({ status }) => status.startsWith('A') || status.startsWith('M') || (status.startsWith('R') && status !== 'R100'));
+  const untracked = git(['ls-files', '--others', '--exclude-standard', '--', ...paths])
+    .split('\n')
+    .filter(Boolean)
+    .map((path) => ({ status: 'A', path, untracked: true }));
+  return [...changed, ...untracked];
+}
+
+// The numbers of the lines a commit adds to a page, in its staged text, whose words change, or with base HEAD,
+// the lines the working tree adds against the last commit. A line whose only change is a link's address reads
+// as a line its hunk removes, so it counts as unchanged.
+export function addedLines(path, base = '--cached') {
   const numbers = new Set();
   let next = undefined;
   let removed = [];
@@ -92,7 +109,7 @@ export function addedLines(path) {
     removed = [];
     added = [];
   };
-  for (const row of git(['diff', '--cached', '--unified=0', '--', path]).split('\n')) {
+  for (const row of git(['diff', base, '--unified=0', '--', path]).split('\n')) {
     const hunk = row.match(HUNK_HEAD);
     if (hunk) {
       settle();
