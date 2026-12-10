@@ -1,6 +1,6 @@
 # Planes Audit
 
-A spec for the audit that every model build runs before it saves a model, and that stops on two faces in one plane ([3D Model Review](../../standards/gamedev/3d-model-review.md)). Each modeling tool and engine builds a model its own way, so a project builds the audit from this spec in its own stack.
+A spec for the audit that every model build runs before it saves a model, and that stops on two faces in one plane ([3D Model Review: Build Checks](../../standards/gamedev/3d-model-review-build-checks.md)). Each modeling tool and engine builds a model its own way, so a project builds the audit from this spec in its own stack.
 
 ## Parts
 
