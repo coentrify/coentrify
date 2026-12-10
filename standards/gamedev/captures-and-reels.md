@@ -31,6 +31,7 @@ The director can reproduce every state a capture shows.
 ## In A Browser
 
 - Park the mouse in a corner and hide any app frame the game draws, such as a custom title bar, before a still.
+- A capture that runs a list of stills resets every option a still can set before each still, held buttons and actions included, so no still inherits the pose of the one before.
 - A segment records the sound by tapping the audio graph in the page.
 
 ## How To Apply
