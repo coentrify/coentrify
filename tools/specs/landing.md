@@ -41,6 +41,10 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A landing's unit run takes the specs its branch's change reaches, found by the runner's import graph, such as `vitest related` on the files the branch changed.
 - A landing's browser run takes the specs whose cases pass through a screen the branch changed, by a list per spec of the screens it passes through.
 - A change to a file every case rests on, such as the app's shell, its routes, a shared helper or the runner's config, runs the whole suite. A browser spec missing from the lists runs on every landing.
+- A slow domain check, such as a model or asset build that stops on its own assertions, runs at a landing whose branch changes a file on its list of the files it reads. A slow check missing from the lists runs on every landing.
+- A slow check runs on the landed tree in a scratch copy, never over tracked outputs, and prints a heartbeat line within each idle interval, so the idle watch never takes it for hung.
+- A slow check's failure names its error line, its log and the fix, never a looser limit.
+- The project's testing doc lists each slow check with its time.
 - The script refuses with no check named, while a merge is in progress, and while a merge holds the lock.
 - A failed check prints its failures alone, its full output in a log whose place the script prints ([Output](#output)). The script exits with the failure.
 - The script records each check that exited 0 against the tree it ran on, only where the working tree held nothing past its commit, untracked files included, at the run's start and at its end. The record stands in the repository's shared git folder, so a run in a builder's worktree is read where the branch lands.
@@ -113,6 +117,8 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A merge with a staged record, or with an open record its branch changes too, refuses and changes nothing.
 - A merge of a branch whose package scripts exist only in a newer package installs the packages before its commit, and lands. A merge whose commit a hook refuses leaves main clean, with the hook's output in the refusal.
 - A merge that changes a listed input runs its step in the main checkout, and a line names it. A merge that changes no listed input runs no step. A step that exits with an error makes the landing exit with an error and print the step's output.
+- A landing whose branch changes a file a slow check reads runs that check in a scratch copy, prints its heartbeat, and leaves the tracked tree as it was. A landing that changes none of its files runs none.
+- A slow check that fails names its error line, its log and the fix, and the landing refuses.
 - A merge of a branch with a worktree ends with a line naming the session to end and the cleanup command for the branch.
 - A cleanup of a landed branch with a clean worktree removes the worktree and deletes the branch. A cleanup whose worktree holds a change, or whose branch holds a commit main lacks, removes nothing, names what it kept and exits with an error.
 - A cleanup of a landed branch whose clean worktree is locked unlocks it, removes it and deletes the branch, naming the unlock. A cleanup whose locked worktree holds a change removes nothing and leaves the lock in place.
