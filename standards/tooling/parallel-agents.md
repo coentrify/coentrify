@@ -8,6 +8,8 @@ Agents that work at the same time should not conflict.
 
 ## Worktrees
 
+- Agents run in parallel on separate features, whose code does not overlap apart from the core, so no two builders change one function.
+- Where two builders still touch one file, the first lands, and the later one rebases and fixes what conflicts or fails before its own landing.
 - Each agent works in a git worktree of its own, with the main tree's node modules linked, its own e2e port by argument, its own scratchpad folder for logs and captures, and a second port of its own for any second run.
 - The main tree's node modules are linked only where the worktree holds no `node_modules` of its own, never inside an existing folder, so a brief tests first: `[ -e node_modules ] || ln -s <main>/node_modules node_modules`.
 - The linked node modules are ignored as `node_modules`, with no trailing slash, since `node_modules/` matches a folder alone and leaves the link untracked, a dirty tree the main checks record nothing on.

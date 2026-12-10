@@ -5,7 +5,7 @@ Version 0.6.15: a round of filings, each change brought to the director one by o
 ## The Filings
 
 - A shared model diffed against one's own change alone, #367
-- A changed shared signature is announced, #368
+- Parallel builders on separate features, #368
 - A review capture resets every option before each still, #369
 - Slow domain checks run at the commit that stages their domain, #370
 - A builder's checks read untracked files, #371
