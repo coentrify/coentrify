@@ -27,6 +27,7 @@ A model's finish lives in its joints, its round parts and its small parts, which
 - The small parts: their reference's shape, never a box standing in.
 - The faces: no two faces fighting at one depth, in any light.
 - A change to a shared model diffs every existing shape key against the committed one, matching points by position, never by index, since an export can reorder points.
+- Where builders change one model at once, each diffs against a build of the working tree with only its own change taken back, so the diff holds that builder's change alone ([Parallel Agents](../tooling/parallel-agents.md)).
 - Every model build runs the Planes Audit and stops on two faces in one plane, since an eye misses a face hidden in a close-up or flush behind another part ([Planes Audit](../../tools/specs/planes-audit.md)).
 
 ## How To Apply

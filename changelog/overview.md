@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.6.15](0.6.15.md) - a round of filings: a shared model diffed against one's own change alone
 - [0.6.14](0.6.14.md) - a round of three filings: a capture sheet names each picture of a still, and a builder never touches the index
 - [0.6.13](0.6.13.md) - a round of nine filings: each picture of a still named, Caddy's start no longer hangs Wiki Start, and a new check fails once before it is trusted
 - [0.6.12](0.6.12.md) - a round of six filings: a lean chat log, a wait on the director named once, and modeling a character's features
