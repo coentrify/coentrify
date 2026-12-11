@@ -17,6 +17,7 @@ A budget per system names where a slow frame went, and measuring only at its sta
 - A game has a benchmark scene: its heaviest scene, seeded, such as the most enemies, effects and props at once, run headless through the Quiet Runner ([Quiet Runner](../../tools/specs/quiet-runner.md)).
 - A run is judged by its slowest frames, the 99th percentile and the worst frame, never by the average ([Smooth At Any Frame Rate](game-design-laws-quality.md#smooth-at-any-frame-rate)).
 - A run reports the time each system took, so an overrun names its system.
+- A frame under the display's refresh cap reads as the cap, so a setting's cost is timed by drawing the 3D at twice the window's size, as a relative measure only.
 
 ## When It Is Measured
 
