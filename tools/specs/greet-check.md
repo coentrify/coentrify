@@ -18,7 +18,8 @@ The base script of a hook that holds the greeting at the top of a command's clos
 ## Where It Runs
 
 - At the end of a turn, as a stop hook, where the app has one.
-- The hook reads the turn's prompt, the last message the director wrote in the transcript the app names, past tool results, hook feedback, system reminders and messages of other sessions.
+- The hook reads the turn's prompt, the message the director wrote that started the turn, in the transcript the app names, past tool results, hook feedback, system reminders and messages of other sessions.
+- A turn that a task's notification or another session's message started, after the previous turn's last reply, has no prompt and passes, so the greeting is asked once, of the command's own turn.
 - The hook reads the closing reply, `last_assistant_message` in the JSON the app hands it, or else the last reply in the transcript.
 
 ## What It Does
@@ -41,3 +42,4 @@ The base script of a hook that holds the greeting at the top of a command's clos
 - A reply with the plain banner, a reply with the full banner, a turn already refused and a prompt with no command pass with exit 0 and no output.
 - The prompt is read past tool results, hook feedback, system reminders and messages of other sessions.
 - The banner in Greet holds no run of two or more spaces and no line past 50 columns.
+- After a command's turn ends, a turn that a task's notification or another session's message starts passes without the greeting, and a turn the director starts with a command is judged.

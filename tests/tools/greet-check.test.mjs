@@ -97,6 +97,17 @@ test('the prompt is read past tool results, hook feedback, system reminders and 
   assert.equal(stop('coentrify update', DONE, { transcript }).status, 2);
 });
 
+test("a later turn that a task's notification or another session's message started passes, and one the director started is judged", () => {
+  const ended = { type: 'assistant', message: { stop_reason: 'end_turn', content: [{ type: 'text', text: 'Updated.' }] } };
+  for (const started of ['<task-notification>a task finished</task-notification>', '<cross-session-message>a report</cross-session-message>']) {
+    const transcript = [ended, { type: 'user', message: { content: started } }];
+    assert.equal(stop('coentrify update', DONE, { transcript }).status, 0);
+    project.remove();
+  }
+  const transcript = [ended, { type: 'user', message: { content: 'and coentrify update again' } }];
+  assert.equal(stop('any filings', DONE, { transcript }).status, 2);
+});
+
 test('the banner in Greet holds no run of spaces and no line past 50 columns', () => {
   assert.doesNotMatch(PLAIN, / {2}/);
   assert.ok(PLAIN.split('\n').every((line) => line.length <= 50));

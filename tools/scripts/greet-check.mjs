@@ -3,8 +3,9 @@
 //
 // usage: greet-check.mjs, with the hook's JSON on standard input
 //
-// It reads the turn's prompt, the last message the director wrote in the transcript the JSON names, past tool
-// results, hook feedback, system reminders and messages of other sessions. A prompt names a command when it holds
+// It reads the turn's prompt, the message the director wrote that started the turn, in the transcript the JSON
+// names, past tool results, hook feedback, system reminders and messages of other sessions. A turn that a task's
+// notification or another session's message started, after the previous turn's last reply, has no prompt. A prompt names a command when it holds
 // a command of more than one word from the commands page, such as coentrify update, as a whole phrase anywhere,
 // case aside, backticks allowed, or the bare coentrify as a line of its own. The closing reply,
 // last_assistant_message or else the transcript's last reply, holds the greeting when it holds the banner's last
@@ -28,6 +29,7 @@ const GREETING_LINE = /^.*\bgreeting\b.*$/im;
 const GREET_SECTION = /^## Greet\n([\s\S]*?)(?=^## )/m;
 const REMINDER = /<system-reminder>[\s\S]*?<\/system-reminder>/g;
 const HOOK_FEEDBACK = /^Stop hook feedback/;
+const END_TURN = 'end_turn';
 
 // The commands the commands page names, read at run time.
 export function commands(page) {
@@ -79,19 +81,30 @@ function entries(path) {
 const textOf = (content) =>
   typeof content === 'string' ? content : Array.isArray(content) ? content.filter((part) => part.type === 'text').map((part) => part.text).join('\n') : '';
 
-// The last message the director wrote: past tool results, hook feedback, system reminders and other sessions'.
+// The message that started the turn: the earliest one the director wrote after the previous turn's last reply,
+// past tool results, hook feedback, system reminders and messages of other sessions. A turn started by a task's
+// notification or another session's message, with no prompt of the director's, has no prompt, so it passes.
 export function lastPrompt(transcript) {
-  for (const entry of [...transcript].reverse()) {
+  const reversed = [...transcript].reverse();
+  let index = 0;
+  while (index < reversed.length && reversed[index].type === 'assistant') {
+    index += 1;
+  }
+  let started = '';
+  for (const entry of reversed.slice(index)) {
+    if (entry.type === 'assistant' && entry.message?.stop_reason === END_TURN) {
+      break;
+    }
     if (entry.type !== 'user' || entry.isMeta === true) {
       continue;
     }
     const text = textOf(entry.message?.content).replace(REMINDER, '').trim();
-    if (text === '' || HOOK_FEEDBACK.test(text) || text.startsWith('<')) {
+    if (text === '' || HOOK_FEEDBACK.test(text)) {
       continue;
     }
-    return text;
+    started = text;
   }
-  return '';
+  return started.startsWith('<') ? '' : started;
 }
 
 function lastReply(payload, transcript) {
