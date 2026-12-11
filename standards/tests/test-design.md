@@ -29,6 +29,7 @@ No test depends on state, fixtures or side effects left behind by another. Each 
 - Outcomes that differ in result, state or message are distinct, and each keeps a case of its own ([Gestures In Tests](gestures-in-tests.md)).
 - The costlier the run, such as an engine, a browser or a recording, the harder its cases are held to this.
 - The cases a filing's Check proposes are held to it too.
+- A case that reads frames, waits or the clock passes several runs in a row before it lands, since one pass on a branch hides a race that whole runs on main show ([Repeat Runs](../../tools/specs/repeat-runs.md)).
 
 ## One Mock Layer Per Test Type
 

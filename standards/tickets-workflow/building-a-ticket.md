@@ -29,6 +29,7 @@ A ticket is done only when every one of these holds. Until then the ticket stays
 - Every acceptance criterion is met and verified, and the spec covers each one.
 - The cases that touch the change, hygiene, types and the development build are green, each by its own exit code ([Gate Commits On Exit Codes](../commits/gate-commits-on-exit-codes.md)).
 - A bug's test reproduces the director's steps with real input and was seen failing before the fix ([A Bug's Test Reproduces With Real Input](../tests/a-bugs-test-reproduces-with-real-input.md)).
+- A new or changed story or case that reads frames, waits or the clock passes several runs in a row at the machine's own load before its commit, run one after another by the project's repeat runs ([Repeat Runs](../../tools/specs/repeat-runs.md)).
 - A new hygiene check lands with its implementation, and its builder's report shows the run that failed before the change.
 - The Done part holds proof the director can open and verify ([The Done Part](the-done-part.md), [Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
 - Visual work meets its Visual Quality points and the project's visual checklist.
