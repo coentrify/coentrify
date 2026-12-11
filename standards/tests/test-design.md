@@ -33,11 +33,7 @@ No test depends on state, fixtures or side effects left behind by another. Each 
 
 ## The Browser Suite
 
-- A suite is as fast as what it must check allows, and checks only what needs checking.
-- Most checks stand in unit tests, the look in story tests, and the browser suite checks only what needs the running product, such as input, a flow between stages, timing or sound.
-- A browser case reaches its moment by seeded state, and walks there only where the walk is what it checks.
-- A filing's Check that proposes a browser case names what in it needs the running product.
-- The whole browser suite runs within a time budget the project's testing doc names. A suite past it is cut back, and the budget comes down with each cut, never up ([Suite Budget](../../tools/specs/suite-budget.md)).
+The pyramid of a project's suites and the browser suite's time budget are in [Test Design: The Browser Suite](test-design-the-browser-suite.md).
 
 ## One Mock Layer Per Test Type
 
@@ -60,6 +56,7 @@ Each test type mocks the backend at exactly one layer, never at two for the same
 
 ## Related
 
+- [Test Design: The Browser Suite](test-design-the-browser-suite.md)
 - [App-Shield](../architecture/app-shield.md)
 - [Test The System Behind A Mock](test-the-system-behind-a-mock.md)
 - [Lightweight Test Reporting Only](../tooling/lightweight-test-reporting-only.md)

@@ -1,6 +1,6 @@
 # Suite Budget
 
-A spec for a reporter that holds a whole browser run to the time budget the project's testing doc names ([Test Design](../../standards/tests/test-design.md#the-browser-suite)). Each project runs its browser suite its own way, so a project builds the reporter from this spec in its own runner.
+A spec for a reporter that holds a whole browser run to the time budget the project's testing doc names ([Test Design: The Browser Suite](../../standards/tests/test-design-the-browser-suite.md#the-time-budget)). Each project runs its browser suite its own way, so a project builds the reporter from this spec in its own runner.
 
 ## Where It Runs
 
