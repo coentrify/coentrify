@@ -30,6 +30,7 @@ const UNCAPPED = [
   "zsh -c 'while ! test -s run.log; do sleep 2; done'",
   "cat > page.md <<'EOF'\nA lamp glows while the room is dark.\nEOF\nuntil [ -s run.log ]; do sleep 5; done",
   "bash <<'EOF'\nuntil [ -s run.log ]; do sleep 5; done\nEOF",
+  "cat <<'EOF' | sh\nuntil [ -s run.log ]; do sleep 5; done\nEOF",
   'echo "a <<EOF"\nuntil [ -s run.log ]; do sleep 5; done',
   'echo a # <<EOF\nuntil [ -s run.log ]; do sleep 5; done',
   'x=$((y<<z))\nuntil [ -s run.log ]; do sleep 5; done',

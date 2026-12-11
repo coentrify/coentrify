@@ -11,8 +11,9 @@
 // grep -q or a test of a file such as [ -s run.log ], with no cap: a timeout, a counter or a deadline, since a
 // line that never comes keeps the loop waiting for hours. A single pgrep -f outside a loop, and a capped wait
 // on a file, pass. A heredoc's text is left out, since it is a page's prose, unless the line that opens the
-// heredoc names a shell, which runs the text. Two angle brackets in quotes, a comment or arithmetic open no
-// heredoc. A refusal exits 2 with its reason, which Claude Code hands back to the agent.
+// heredoc names a shell, before the heredoc or after it, such as cat <<'EOF' | sh, which runs the text. Two
+// angle brackets in quotes, a comment or arithmetic open no heredoc. A refusal exits 2 with its reason, which
+// Claude Code hands back to the agent.
 import { readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
@@ -101,7 +102,9 @@ export function withoutProse(command) {
       index = stop;
     } else if (command.startsWith('<<', index) && !command.startsWith('<<<', index) && HEREDOC.test(command.slice(index))) {
       const match = command.slice(index).match(HEREDOC);
-      pending.push({ delimiter: match[2], run: SHELL.test(command.slice(lineStart, index)) });
+      const lineEnd = command.indexOf('\n', index);
+      const opening = command.slice(lineStart, lineEnd === -1 ? command.length : lineEnd);
+      pending.push({ delimiter: match[2], run: SHELL.test(opening.replace(match[0], ' ')) });
       out.push(match[0]);
       index += match[0].length;
     } else if (char === '\n') {

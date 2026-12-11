@@ -12,7 +12,7 @@ The base script of a hook that refuses a wait that never ends, a loop that polls
 
 - Before every shell command an agent runs, where the agent's app supports such a hook.
 - The hook reads the command whole, what is quoted included, so a loop in a shell's `-c` script, an `eval` or a command substitution is read too.
-- A heredoc's text is left out, since it is a page's prose, unless the line that opens the heredoc names a shell, which runs the text.
+- A heredoc's text is left out, since it is a page's prose, unless the line that opens the heredoc names a shell, before the heredoc or after it, such as `cat <<'EOF' | sh`, which runs the text.
 - Two angle brackets in quotes, a comment or arithmetic open no heredoc. A command substitution inside double quotes is read unquoted, as the shell reads it, so a heredoc it opens is found.
 
 ## What It Does
@@ -36,4 +36,4 @@ The base script of a hook that refuses a wait that never ends, a loop that polls
 - `timeout 600 sh -c 'until [ -s run.log ]; do sleep 5; done'`, a wait with a counter, `[ $i -ge 120 ]`, a wait with a deadline on `$SECONDS`, and `while read -r line; do echo "$line"; done < runs.txt` pass.
 - `git commit -m "fix: a while loop"` passes.
 - A page's prose through a heredoc, holding `while`, with a `grep -q` after it, passes, and so does the same prose in a heredoc inside `"$(cat <<'EOF' ... EOF)"`.
-- An uncapped wait after a heredoc, in a heredoc `bash` runs, and after `<<EOF` in quotes, in a comment or in arithmetic, refuses.
+- An uncapped wait after a heredoc, in a heredoc `bash` runs, in a heredoc piped into `sh`, and after `<<EOF` in quotes, in a comment or in arithmetic, refuses.
