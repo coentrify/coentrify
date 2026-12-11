@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.6.16](0.6.16.md) - a round of filings: runtime checks of a skinned mesh
+- [0.6.16](0.6.16.md) - a round of eight filings: runtime skinning checks, the Names Check on a working tree, an answered question never asked again, and each capture a titled still of its own
 - [0.6.15](0.6.15.md) - a round of five filings: a shared model diffed against one's own change alone, parallel builders on separate features, and slow domain checks at landing
 - [0.6.14](0.6.14.md) - a round of three filings: a capture sheet names each picture of a still, and a builder never touches the index
 - [0.6.13](0.6.13.md) - a round of nine filings: each picture of a still named, Caddy's start no longer hangs Wiki Start, and a new check fails once before it is trusted
