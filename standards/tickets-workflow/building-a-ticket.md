@@ -29,7 +29,8 @@ A ticket is done only when every one of these holds. Until then the ticket stays
 - Every acceptance criterion is met and verified, and the spec covers each one.
 - The cases that touch the change, hygiene, types and the development build are green, each by its own exit code ([Gate Commits On Exit Codes](../commits/gate-commits-on-exit-codes.md)).
 - A bug's test reproduces the director's steps with real input and was seen failing before the fix ([A Bug's Test Reproduces With Real Input](../tests/a-bugs-test-reproduces-with-real-input.md)).
-- A new or changed story or case that reads frames, waits or the clock passes several runs in a row at the machine's own load before its commit, run one after another by the project's repeat runs ([Repeat Runs](../../tools/specs/repeat-runs.md)).
+- Every case runs once. The builder reads each new or changed story or case for its race sources: a fixed wait, a timed read of an animation or a transition, a wait for frames, a random number left free, real time in place of the page's or the fake clock, and state shared between cases. The Done part names each one found and how it is held still, and the project's hygiene suite refuses those code can find ([Steady Cases Check](../../tools/specs/steady-cases-check.md)).
+- Every spec line the ticket touches has its case, and every case its line ([The Gap Analysis Of Docs, Specs And Cases](../tests/the-gap-analysis-of-docs-specs-and-cases.md)).
 - A new hygiene check lands with its implementation, and its builder's report shows the run that failed before the change.
 - The Done part holds proof the director can open and verify ([The Done Part](the-done-part.md), [Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
 - Visual work meets its Visual Quality points and the project's visual checklist.
@@ -46,3 +47,4 @@ A ticket is done only when every one of these holds. Until then the ticket stays
 - [The Done Part](the-done-part.md)
 - [Work Tracking](work-tracking.md)
 - [Gate Commits On Exit Codes](../commits/gate-commits-on-exit-codes.md)
+- [The Gap Analysis Of Docs, Specs And Cases](../tests/the-gap-analysis-of-docs-specs-and-cases.md)

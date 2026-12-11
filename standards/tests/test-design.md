@@ -29,7 +29,8 @@ No test depends on state, fixtures or side effects left behind by another. Each 
 - Outcomes that differ in result, state or message are distinct, and each keeps a case of its own ([Gestures In Tests](gestures-in-tests.md)).
 - The costlier the run, such as an engine, a browser or a recording, the harder its cases are held to this.
 - The cases a filing's Check proposes are held to it too.
-- A case that reads frames, waits or the clock passes several runs in a row before it lands, since one pass on a branch hides a race that whole runs on main show ([Repeat Runs](../../tools/specs/repeat-runs.md)).
+- Each case runs once, and is shown steady by reasoning over its race sources, since repeated runs cost every branch and still miss a race that comes one run in fifty ([Building A Ticket](../tickets-workflow/building-a-ticket.md#definition-of-done)).
+- Every spec line has one case and every case a line ([The Gap Analysis Of Docs, Specs And Cases](the-gap-analysis-of-docs-specs-and-cases.md)).
 
 ## The Browser Suite
 
@@ -57,6 +58,7 @@ Each test type mocks the backend at exactly one layer, never at two for the same
 ## Related
 
 - [Test Design: The Browser Suite](test-design-the-browser-suite.md)
+- [The Gap Analysis Of Docs, Specs And Cases](the-gap-analysis-of-docs-specs-and-cases.md)
 - [App-Shield](../architecture/app-shield.md)
 - [Test The System Behind A Mock](test-the-system-behind-a-mock.md)
 - [Lightweight Test Reporting Only](../tooling/lightweight-test-reporting-only.md)
