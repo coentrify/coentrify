@@ -73,6 +73,8 @@ A ticket is one file in its type's folder. A ticket's sections and front matter 
 - A hygiene check fails a ticket with its Done part that stands open in a story accepted at landing with no `### For The Director`. The check's failure names this page and the fix: a `git mv` to `archive/<type>/` in the ticket's own landing commit.
 - A version's changelog lists the tickets that landed in it, generated ([Changelog Per Version](../records/changelog-per-version.md)).
 - A story page is archived with its last ticket, at its verdict, or a debt story's or a story's accepted at landing at its last landing, to `archive/stories/`.
+- A story that takes a new ticket after it was archived moves out of `archive/stories/` with the filing, since a story with an open ticket is open.
+- A hygiene check fails an open ticket whose story stands in the archive, by id or by slug, and its failure names this page and the fix: a `git mv` of the story back to `stories/`.
 - A dropped ticket is archived at once, and a workshop's ticket once its outcome is ready tickets, so no id is used twice. An epic is archived with its last ticket.
 - An epic of a phase that accepts at landing stays open until its phase's `Passed:` line is written, since its area takes its shape round by round, and is archived then if it holds no open ticket ([Work Tracking: Phases](work-tracking-phases.md)). A hygiene check fails an epic with no open ticket that stands open past its phase's `Passed:` line.
 - Archived tickets are never edited again. More work on an archived ticket's topic, a rework included, is a new ticket.
