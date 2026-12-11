@@ -4,7 +4,7 @@ The Gamedev standards: game development.
 
 - [2D Visual Design](2d-visual-design.md) - drawn scenes keep one perspective: verticals vertical, edges to the vanishing point, repeats converging, patterns foreshortened. Checked with lines drawn over a capture. A layered figure sets its draw order per view
 - [3D Model Review](3d-model-review.md) - the sweeps a 3D model passes past its stand-in, by its builder and in review: its views, a rigged model's skeleton before its skin, its parts against their references, its joints, its round and small parts, and its faces
-- [3D Model Review: Build Checks](3d-model-review-build-checks.md) - the checks a model build runs by code: a shared model diffed by position against its own change alone, and the Planes Audit
+- [3D Model Review: Build Checks](3d-model-review-build-checks.md) - the checks a model build runs by code: a shared model diffed against its own change alone, the mesh audit with its budget, and the export round trip into the engine
 - [Aim Feel](aim-feel.md) - for a game where the player aims: friction, adhesion and magnetism around the reticle, tuned per weapon and kept subtle
 - [Asset Layers](asset-layers.md) - assets decided in layers like a feature: the style, the blueprint of a type, the traits of an asset, its spec, its sheet and its files, one dimension at a time. One style connects every list, and every asset is checked in a test world before it is placed
 - [Asset Layers: Parts And Stand-Ins](asset-layers-parts-and-stand-ins.md) - a flat part in named options, a real-world part from its real measures, and a stand-in that stays rough
@@ -14,6 +14,7 @@ The Gamedev standards: game development.
 - [Asset Traits](asset-traits.md) - what the player can do with an asset, picked from a catalog, each with the states it needs and the law it serves
 - [Audience Profile Template](audience-profile-template.md) - who a game is for, by what binds them and how broad or niche they are, never a persona. The profile rules flavors out and favors others
 - [Captures And Reels](captures-and-reels.md) - proof from scripted captures per item, never by hand, reels on demand, videos untracked in git
+- [Collision Proxies](collision-proxies.md) - an asset collides through a few simple shapes of its own, never its render mesh, checked by walking into it in the test world
 - [Combat Feel](combat-feel.md) - for a game with close combat: cancels that answer the next press, hits with weight, and a crowd that takes turns
 - [Content Template](content-template.md) - a game's decided content in `docs/content/`, a folder per kind such as characters and questlines: an overview with the kind's fields, and a file per entry that names where it hangs on the skeleton
 - [Devbox](devbox.md) - a one-key devbox on every scene, on the shared seeded scenarios
@@ -73,9 +74,11 @@ The Gamedev standards: game development.
 - [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration
 - [Jump Feel](jump-feel.md) - for a game with a jump: the corrections around a plain gravity jump, in 2D and 3D: variable height, fast fall, apex hang, forgiveness at corners, ledges and walls, and squash and dust, with starting numbers
 - [Launch Strategy](launch-strategy.md) - how a game goes out: the quiet launch by default, the other choices, what to weigh, and who sees a demo
+- [Levels Of Detail](levels-of-detail.md) - each lower level is made from the full one, keeps the silhouette at its switch distance and the same materials, and is captured there
 - [License Beside The File](license-beside-the-file.md) - an outside file, such as a font or a music track, taken on the director's word only, with its maker's license text kept beside it
 - [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, where the director hears it, never guessed
-- [Modeling Character Features](modeling-character-features.md) - a character's features built from their anatomical forms in a smooth union, their points laid on a closed surface and relaxed into the pockets
+- [Model Surfaces](model-surfaces.md) - one texel density per tier, seams on hidden edges, color maps sRGB and data maps linear, no occlusion in the base color, and an animated property on each copy's own material
+- [Modeling Character Features](modeling-character-features.md) - a character's features built from their anatomical forms in a smooth union, their points laid on a closed surface and relaxed into the pockets, and poles kept where nothing deforms
 - [Own Icons](own-icons.md) - own icon sprite, named by concept, with a wiki index page
 - [Profile Before Optimizing](profile-before-optimizing.md) - an optimization, from Alpha on, starts from the profiler's hot spot, one change at a time, with the numbers before and after in the Done part
 - [Prototype Phase Template](prototype-phase-template.md) - the Prototype phase page: what it tries, the round, the loop mechanism and its balance, what it needs, the questions with the law each tests, and what comes out of it

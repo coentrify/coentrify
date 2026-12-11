@@ -32,6 +32,7 @@ A model stands beside the design it answers, so the two read together. Each leve
 - A kind may name its own set of captures, on the line or in groups, in place of its family's.
 - `- Traits:` and `- States:` name what every model below the blueprint can do and the states it has ([Asset Traits](asset-traits.md)). A kind adds its own traits and states to its family's, and a model's page never repeats them. A model's variants and animations go with its states.
 - A blueprint answers a point of a config on its chain where the answer holds for every model below it, with its reason, `- Doors: none - nothing of the kind opens`, and its models never repeat it. A blueprint answers in its own list, above its first subsection, where its guidelines and artistic choices follow ([Blueprint First](game-design-laws-own-style.md#blueprint-first)).
+- `- Budget:` names, for a 3D type, the tier of its models, hero, standard or background, with each tier's triangles, texture size, material count and texel density, which the build checks by code ([3D Model Review: Build Checks](3d-model-review-build-checks.md#the-mesh-audit), [Model Surfaces](model-surfaces.md)).
 - A top blueprint links to where its models are shown together ([Shown Together](game-design-laws-own-style.md#shown-together)).
 - A type gets its design, its blueprint and its config before its first model is made. Something new that will come more than once, such as a line of parody car brands, is a type of its own: the first question is what every one of it answers.
 

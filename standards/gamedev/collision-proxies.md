@@ -1,0 +1,25 @@
+# Collision Proxies
+
+How a 3D asset collides: through a simple shape of its own, never through the mesh the player sees.
+
+## Why
+
+A render mesh is costly to collide against and catches on its own details, so the player snags on a bolt or falls through a seam.
+
+## The Shape
+
+- An asset collides as a few primitives, such as boxes, spheres and capsules, or a few convex pieces, never as its render mesh.
+- The proxy follows the asset's silhouette closely where the player touches it, and loosely elsewhere.
+- The proxy has no holes and no gaps between its pieces.
+- A vehicle's body collides as one simple box ([Driving Feel](driving-feel.md#collisions)).
+
+## The Check
+
+- The proxy is checked in the test world: the player walks along the asset and into it, and nothing falls through, catches or stops at an invisible wall ([Asset Layers](asset-layers.md#the-test-world)).
+- The proxy is shown in a capture of its own, drawn over the asset.
+
+## Related
+
+- [Asset Layers](asset-layers.md)
+- [Driving Feel](driving-feel.md)
+- [Fast By Design](fast-by-design.md)

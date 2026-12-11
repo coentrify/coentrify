@@ -35,7 +35,7 @@ Most slowness is designed in, and a design choice made early keeps the work free
 
 - Draw calls are batched, and many copies of one mesh are instanced.
 - Sprites and small textures share an atlas, so a scene changes texture rarely.
-- What the camera cannot see is culled, and a far object takes a lower level of detail.
+- What the camera cannot see is culled, and a far object takes a lower level of detail ([Levels Of Detail](levels-of-detail.md)).
 - A web game never reads the page's layout in the frame loop, since a read after a write lays the page out again.
 
 ## Loading

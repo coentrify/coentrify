@@ -22,7 +22,7 @@ A faithful simulation is hard to drive and rarely fun. A car built to feel good,
 
 ## Collisions
 
-- The car's body collides as one simple box, since precise collisions make a game feel complicated and random.
+- The car's body collides as one simple box, since precise collisions make a game feel complicated and random ([Collision Proxies](collision-proxies.md)).
 
 ## How To Apply
 

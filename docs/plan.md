@@ -1,0 +1,11 @@
+# Plan
+
+Version 0.7.0: a round of filings, each change brought to the director one by one.
+
+## The Filings
+
+- The model pipeline from export to the engine, #389
+
+## The Release
+
+- Call 0.7.0, once no new issue waits (active)
