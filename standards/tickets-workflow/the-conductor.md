@@ -55,6 +55,9 @@ The director has an always open line to all of the work: every thought goes in a
 - An agent's pick that departs from an existing component or pattern is sent back before landing, never passed on as a Veto line.
 - An agent that did exactly what the director named and asks whether the words reach further gets the status quo, never the conductor's wider reading.
 - An agent's "your call" goes into its ticket as a question only after it is weighed. Small picks are the agents' to make.
+- A question the director answered is never asked again.
+- An answer that pulls against a standard or a law is applied in the reading that honors both, named in the ticket's Veto.
+- Only a conflict no reading resolves goes back to the director, as a conflict that links the earlier answer and names the rule it meets.
 - The conductor itself reviews the captures the director is shown, never trusting a file name, and hands a wider second sweep, such as a 3D model's, to a review subagent ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
 
 ## Landing

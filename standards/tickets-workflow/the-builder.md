@@ -19,6 +19,7 @@ A story is built whole by one agent, whose context holds that story alone. A bui
 - Never merges into main itself.
 - A criterion is measured once and proved from that run. A measure that cannot hold goes back to the conductor, who restates it under Veto or asks the director.
 - A fact about the product's content is grepped in the docs and the log first, never recalled.
+- An answer of the director's that pulls against a standard or a law is built in the reading that honors both, named under Veto. Only a conflict no reading resolves goes back to the conductor, with the earlier answer linked.
 - A builder on debt takes debt that was found, never a mess another agent just made ([Main Stays Green, Work Stays Clean](../commits/main-stays-green-work-stays-clean.md)).
 
 ## Related
