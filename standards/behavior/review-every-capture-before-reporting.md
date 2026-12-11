@@ -14,7 +14,7 @@ A capture is proof, so it is checked before the director sees it.
 - Name in the review what a picture shows (which scenario, which record, which state) before it goes on a page, and check that it matches its caption and line. A conductor reviews the captures the director is shown the same way, never trusting a path name, and hands any wider second sweep to a review subagent.
 - A proof is reviewed in the file the director is given. Another run's capture, such as a clip stepped a frame at a time, says nothing of the proof.
 - A motion is reviewed in every frame from its start to its end. Frames seconds apart show no motion.
-- A changed part, a reference set beside a capture and a shading fix are reviewed by [Review Every Capture: Close-Ups And References](review-every-capture-close-ups-and-references.md).
+- A changed part, a reference compared with a capture and a shading fix are reviewed by [Review Every Capture: Close-Ups And References](review-every-capture-close-ups-and-references.md).
 - A build warning at the close, such as a crossed size budget, counts as a finding of the capture pass: it is fixed or filed before the release, never carried as "clean".
 - Every oddity a capture shows is written down before it is judged.
 - An oddity passes only on a reason checked against its reference, and the review names the check. Every other oddity goes back to its builder, or to the director as a doubt with its still.
