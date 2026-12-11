@@ -1,6 +1,6 @@
 # Combat Feel
 
-Close combat feels crisp and fair through cancels that answer the player's next press, hits that land with weight, and a crowd that takes turns.
+Close combat feels crisp and fair through cancels that answer the player's next press, hits that land with weight and push the target back, and a crowd that takes turns.
 
 Relevant for: a game with close combat.
 
@@ -20,6 +20,9 @@ An attack that must play out before the next press counts feels laggy, a hit tha
 ## The Hit
 
 - A hit lands with a hold and an impact frame ([Hitstop And Impact Frame](game-design-patterns.md#hitstop-and-impact-frame)), a nudge of the screen ([Juice](game-design-patterns.md#juice)), a flash on the target, and a reaction matched to the blow's weight and side.
+- The target is knocked back along the blow, easing out to a stop, the distance by the blow's weight.
+- A swing draws a trail along its arc, so a fast swing reads as a path and never as a jump between two poses.
+- A damage number, where the tone allows numbers, pops up at the hit, hops and blinks out, so the fight never fills with text.
 - An attack's hitbox stands apart from the target's hurtbox, so offense and defense are tuned apart, and one swing lands once on each target ([Invincibility Frames](game-design-patterns.md#invincibility-frames)).
 - A swing turns toward the nearest enemy in the direction the stick points, within a narrow cone, so a blow aimed near an enemy meets it.
 
@@ -31,6 +34,7 @@ An attack that must play out before the next press counts feels laggy, a hit tha
 ## How To Apply
 
 - The cancel windows, the cone of a swing's turn and the number of enemies attacking at once are tuned by playtest.
+- A hit starts from these values at 60 frames a second, scaled to the game's resolution, before its playtest: a hold of 5 frames, a white flash of 2, a knockback of 12 pixels easing out over 8 frames, a nudge of 3 pixels settling over 10, about 10 particles from the point of contact, and a spark of 4 frames.
 - The cancels are Eric Williams's account of God of War's, and the rest is common practice in action games.
 
 ## Related
