@@ -44,7 +44,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 - A character is walked in the test world, and a vehicle driven, so scale and motion are checked before the asset is placed.
 - A 3D asset passes the sweeps of [3D Model Review](3d-model-review.md) in the test world: its views, its parts against their references, its joints, its round and small parts, and its faces.
 - An asset is placed in the world once it passes in the test world, and a capture from there stands as the proof in its ticket's Done part ([Captures And Reels](captures-and-reels.md)).
-- The Done part shows the made asset beside its references, so the check against its source is seen.
+- The made asset's references stand on its page in the docs, where the check against its source is seen. The Done part shows the made asset alone ([The Done Part](../tickets-workflow/the-done-part.md)).
 - The test world stands from the style sample on, and serves every asset type.
 
 ## How To Apply

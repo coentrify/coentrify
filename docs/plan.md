@@ -5,6 +5,7 @@ Version 0.7.0: a round of filings, each change brought to the director one by on
 ## The Filings
 
 - The model pipeline from export to the engine, #389
+- Depth cues, and an asset's references on its page
 
 ## The Release
 

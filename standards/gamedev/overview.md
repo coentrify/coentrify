@@ -17,6 +17,7 @@ The Gamedev standards: game development.
 - [Collision Proxies](collision-proxies.md) - an asset collides through a few simple shapes of its own, never its render mesh, checked by walking into it in the test world
 - [Combat Feel](combat-feel.md) - for a game with close combat: cancels that answer the next press, hits with weight, and a crowd that takes turns
 - [Content Template](content-template.md) - a game's decided content in `docs/content/`, a folder per kind such as characters and questlines: an overview with the kind's fields, and a file per entry that names where it hangs on the skeleton
+- [Depth Cues](depth-cues.md) - parallax shows depth while the camera moves and atmospheric perspective in a still, so a scene uses both, one distance setting each layer's speed and haze
 - [Devbox](devbox.md) - a one-key devbox on every scene, on the shared seeded scenarios
 - [Driving Feel](driving-feel.md) - for a game with vehicles the player drives: steering that narrows with speed, assists that read intent, and simple collisions
 - [Fast By Design](fast-by-design.md) - from the First Playable on, a game is built fast by design: no allocation in the frame loop, data laid out as it is walked, bitmasks for flag sets, a spatial partition, work only on what changed, batched drawing and nothing loaded during play
