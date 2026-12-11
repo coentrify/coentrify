@@ -36,6 +36,7 @@ A real-time engine skins linearly, which shrinks a bent joint and collapses a tw
 
 ## Related
 
+- [Rigging For Animation: Runtime Checks](rigging-for-animation-runtime-checks.md)
 - [3D Model Review](3d-model-review.md)
 - [Modeling Character Features](modeling-character-features.md)
 - [Asset Layers](asset-layers.md)
