@@ -4,7 +4,7 @@
 // usage: unlink-missing-standards.mjs [folder]
 //
 // Run from the root of the project, after the setup and after every update. The
-// folder defaults to standards. A link is removed when it points at a markdown
+// folder defaults to the standards folder coentrify.json names, and to standards where it names none. A link is removed when it points at a markdown
 // file that is not on disk.
 //
 // - A list item that holds only such a link is removed whole, as in a Related list.
@@ -18,9 +18,9 @@
 // page rests on, so the agent offers that standard to the director.
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
+import { project } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 
-const DEFAULT_FOLDER = 'standards';
 const MARKDOWN_EXTENSION = '.md';
 const FENCE = '```';
 const RELATED_HEADING = '## Related';
@@ -175,7 +175,7 @@ function pages(folder) {
   return found.sort(byParts).map((parts) => join(folder, ...parts));
 }
 
-const folder = process.argv[2] ?? DEFAULT_FOLDER;
+const folder = process.argv[2] ?? project().standards;
 let isFolder = false;
 try {
   isFolder = statSync(folder).isDirectory();

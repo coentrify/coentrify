@@ -46,7 +46,7 @@ With `update` on `automatic`, the director's setting in `coentrify.json`, the se
 - With `update` on `review`, show the director a changed rule in a tracked standard before it is replaced. With `automatic`, the changed rule is replaced at once, and the report names it.
 - A standard whose update the director declines is set to `customized` first, with the reason in the decisions.
 - Run the update script again with `--apply`, which replaces the tracked standards, their overview lines and their entries in each module's budget list, and writes the new version.
-- Run the unlink script again, since a replaced standard brings its links back.
+- Run the unlink script again, since a replaced standard brings its links back. The script reads the project's standards folder from `coentrify.json`.
 - Rebuild each check or helper whose spec the plan names as changed.
 - Bring each customized check in line with its base script, where the plan names the base script as changed. A tracked check needs nothing, since its base script runs from the installed package.
 - Apply each setup change the changelog names since the project's version, the way the onboarding now reads.

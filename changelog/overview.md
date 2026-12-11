@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.7.2](0.7.2.md) - a round of filings
 - [0.7.1](0.7.1.md) - the door problem, a fast browser suite, repeat runs, inverse kinematics and visual grouping
 - [0.7.0](0.7.0.md) - the model pipeline from export to the engine, collision proxies, levels of detail, depth cues and a hit's knockback
 - [0.6.16](0.6.16.md) - a round of eight filings: runtime skinning checks, the Names Check on a working tree, an answered question never asked again, and each capture a titled still of its own
