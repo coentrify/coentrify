@@ -36,6 +36,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Wiki Start](specs/wiki-start.md) - starts a keeper at the start of a session that keeps the wiki up between session starts, and serves it at the project's `.local` name where `wikiDomain` asks for it
 - [Suite Watch](specs/suite-watch.md) - a vitest reporter that ends a suite in which nothing moves for its idle time, with exit code 1, naming the cases running
 - [Wiki Address Gate](specs/wiki-address-gate.md) - refuses a browser tool's call that would open the wiki by its `.local` name, and names its localhost address
+- [Agent Field Reminder](specs/agent-field-reminder.md) - reminds the conductor, right after a launch whose brief names a ticket, to write the started agent into each ticket's `agent` field
 - [Reload Core Rules](specs/reload-core-rules.md) - prints the Core Rules after a compaction, whole and under a hook's cap, and names the rest by path
 
 ## Specs

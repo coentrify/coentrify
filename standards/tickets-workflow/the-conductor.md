@@ -20,6 +20,7 @@ The director has an always open line to all of the work: every thought goes in a
 - Launches each agent itself, never as a card or a suggestion the director has to start, since a card waits on a click and nothing shows that it waits.
 - Names a new agent by the lowest number of its role that no live session holds ([Agent Roles](agent-roles.md#numbers)).
 - Writes a ticket's `agent` field once the launch's result says the agent started. A launch the harness refuses leaves its ticket with no agent.
+- The Agent Field Reminder, a base script in the tools, reminds the conductor of the field right after each launch whose brief names a ticket ([Agent Field Reminder](../../tools/specs/agent-field-reminder.md)).
 - Addresses agents through a roster written at launch (area, id, branch), each id read from it, never recalled.
 - Stops at the director's word alone, as [The Words To Stop](#the-words-to-stop) say.
 
