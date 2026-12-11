@@ -20,7 +20,8 @@ Agents that work at the same time should not conflict.
 - A state to compare against comes from its commit without touching the tree: `git show <rev>:<path>` for a file, and `git worktree add <scratch folder> <rev>` for a whole state, removed after.
 - The Commit Gate, a base script in the tools, refuses a `git stash` ([Commit Gate](../../tools/specs/commit-gate.md)).
 - A builder whose conductor commits never touches the index: no `git add` of any kind, `git add -N` included, which marks every untracked file in the shared tree, other agents' included.
-- A check a builder runs before handing over reads the working tree, its untracked files that git does not ignore included, such as the Writing Check with `--worktree` and the builder's paths ([Writing Check](../../tools/specs/writing-check.md#where-it-runs)).
+- A check a builder runs before handing over reads the working tree, its untracked files that git does not ignore included, such as the Writing Check with `--worktree` and the builder's paths, and the Names Check with `--worktree` ([Writing Check](../../tools/specs/writing-check.md#where-it-runs), [Names Check](../../tools/specs/names-check.md#where-it-runs)).
+- A pass in a working-tree mode names the count of pages it read, so a pass never reads as covering files the check never saw.
 - Agents commit per item and rebase onto main right after each item's commit, a ticket's landing commit in the tickets workflow and never a checkpoint before it, so main's latest is under the next item. A rebase refuses a dirty tree, so the commit comes first.
 - Builders run on the cheaper model.
 

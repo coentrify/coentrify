@@ -16,7 +16,7 @@ The base script of a check that holds the shape of what an agent writes in the d
 - On any page, an added line whose only change is a link's address passes, since its words stand as they were: the check reads it as a line its hunk removes once each link's address is set aside.
 - The lines of a draft for coentrify, under `### Issue For Coentrify`, pass once its state reads Filed.
 - The check refuses with a message that names the page, the line and the text.
-- With `--worktree`, the check reads the lines the working tree adds against the last commit, under the paths given or the whole docs folder, an untracked page whole, and never reads or touches the index. A builder that must not stage runs it before handing over ([Parallel Agents](../../standards/tooling/parallel-agents.md)).
+- With `--worktree`, the check reads the lines the working tree adds against the last commit, under the paths given or the whole docs folder, an untracked page whole, and never reads or touches the index. A builder that must not stage runs it before handing over, and a pass names the count of changed pages it read ([Parallel Agents](../../standards/tooling/parallel-agents.md)).
 
 ## Pointing Words
 

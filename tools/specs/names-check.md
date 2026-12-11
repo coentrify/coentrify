@@ -13,6 +13,7 @@ The base script of a check that holds every name a content entry holds linked to
 - In the pre-commit hook, beside the hygiene checks, on every commit of a project that keeps content that stages a file it reads: a page under the docs, or `coentrify.json`. Any other commit ends the check at once.
 - The check reads every knowledge page whole, as the commit holds it, so the commit that brings an entry links its names on every page.
 - A project that takes the check on runs `--fix` once, and commits the links it writes.
+- With `--worktree`, the check reads every page of the working tree, untracked ones that git does not ignore included, writes nothing and never reads the index, so a builder that must not stage runs it before handing over ([Parallel Agents](../../standards/tooling/parallel-agents.md)). A pass names the count of pages it read.
 - A project without a content folder passes at once.
 - The check refuses with a message that names the page, the line and the link to add.
 
@@ -70,3 +71,5 @@ The base script of a check that holds every name a content entry holds linked to
 - With Mara also called `the Director`, "The director approves the plan" and a link `[director](/features/guide)` pass, and "The Director waits" refuses unlinked.
 - With The Wanderer, also called the traveler and linked once per page, "The traveler meets Bram" in a page's opening refuses for both, and "The Wanderer rests, and Bram sings" in a later section refuses for Bram alone. `--fix` links the traveler once and Bram in each section.
 - `- Linked: never` refuses, and an overview that leaves The Wanderer out still refuses.
+- With `--worktree` and nothing staged, an untracked page that names Bram unlinked refuses, and the index stays empty.
+- With `--worktree`, a pass names the count of pages it read, untracked ones included.

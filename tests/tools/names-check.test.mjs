@@ -113,7 +113,7 @@ test('a project without content passes, and an unknown argument refuses, changin
   assert.equal(passed.status, 0, passed.output);
   const refused = project.run('names-check.mjs', '--fx');
   assert.equal(refused.status, 2);
-  assert.match(refused.output, /usage: names-check\.mjs \[--fix\]/);
+  assert.match(refused.output, /usage: names-check\.mjs \[--fix \| --worktree\]/);
 });
 
 test('a name inside a code span a line break splits passes as code', () => {
@@ -222,4 +222,19 @@ test('an alias with a capital is read in its own case, so the Director stays apa
   const named = check({ 'docs/features/plan.md': '# Plan\n\nThe Director waits in her office.\n' }, world);
   assert.equal(named.status, 1);
   assert.match(named.output, /names The Director unlinked/);
+});
+
+test('with --worktree and nothing staged, an untracked page with an unlinked first mention refuses, and the index stays empty', () => {
+  project = new Project().commit(WORLD).write('docs/features/ferry.md', '# Ferry\n\nThe ferry waits for Bram.\n');
+  const result = project.run('names-check.mjs', '--worktree');
+  assert.equal(result.status, 1);
+  assert.match(result.output, /docs\/features\/ferry\.md:3: names Bram unlinked/);
+  assert.equal(project.git('diff', '--cached', '--name-only'), '');
+});
+
+test('with --worktree, a pass names the count of pages it read, untracked ones included', () => {
+  project = new Project().commit(WORLD).write('docs/features/ferry.md', `# Ferry\n\nThe ferry waits for [Bram](${BRAM}).\n`);
+  const result = project.run('names-check.mjs', '--worktree');
+  assert.equal(result.status, 0, result.output);
+  assert.match(result.output, /names: read 4 pages of the working tree, untracked included/);
 });

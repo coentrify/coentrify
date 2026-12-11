@@ -2,7 +2,7 @@
 // The Names Check: holds every name a content entry holds linked to its entry, at its first mention in each
 // section of every knowledge page, so a reader reaches the entry from any page that names it.
 //
-// usage: names-check.mjs [--fix]
+// usage: names-check.mjs [--fix | --worktree]
 //
 // Run from the root of the project, as a step of the pre-commit hook. The docs folder comes from
 // coentrify.json, and the entries stand in content/<kind>/ under it, a file each beside the kind's overview.md.
@@ -22,7 +22,9 @@
 // - an entry its kind's overview does not link, and a kind with no overview
 // Headings, code, a front matter, an image's text, the text of a link to another page, a bare address, an HTML
 // tag, a Not phrase and an entry's names on its own page pass. --fix links each first mention in the working tree, and leaves the rest
-// for the agent. Any other argument refuses, changing nothing. A check on a commit that touches no page under
+// for the agent. --worktree reads the working tree's pages, untracked ones that git does not ignore included, writes
+// nothing and never reads the index, so a builder that must not stage runs it before handing over, and its pass
+// names the count of pages it read. Any other argument refuses, changing nothing. A check on a commit that touches no page under
 // the docs, and not coentrify.json, ends at once.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { posix } from 'node:path';
@@ -32,7 +34,8 @@ import { Exit } from './exit.mjs';
 
 const NAME = 'names';
 const FIX_FLAG = '--fix';
-const USAGE = 'usage: names-check.mjs [--fix], which holds every name a content entry holds linked to its entry';
+const WORKTREE_FLAG = '--worktree';
+const USAGE = 'usage: names-check.mjs [--fix | --worktree], which holds every name a content entry holds linked to its entry';
 const CONTENT_FOLDER = 'content';
 const INDEX_PAGE = 'overview.md';
 const MARKDOWN = '.md';
@@ -57,22 +60,23 @@ const SEPARATOR = '\0';
 
 const args = process.argv.slice(2);
 const fix = args.includes(FIX_FLAG);
-if (args.some((arg) => arg !== FIX_FLAG)) {
+const worktree = args.includes(WORKTREE_FLAG);
+if (args.some((arg) => arg !== FIX_FLAG && arg !== WORKTREE_FLAG) || (fix && worktree)) {
   console.error(`${NAME}: ${args.join(' ')} is no argument the script takes, and nothing changed. ${USAGE}`);
   throw new Exit(2);
 }
 
 const { docs, standards } = project();
-if (!fix && !stagesAny({ folders: [docs], files: ['coentrify.json'] })) {
+if (!fix && !worktree && !stagesAny({ folders: [docs], files: ['coentrify.json'] })) {
   throw new Exit(0);
 }
 const content = posix.join(docs, CONTENT_FOLDER);
 const listed = (output) => output.split(SEPARATOR).filter(Boolean);
 
 // The pages the check reads and how it reads them: the staged text for a check, so the commit is what is held,
-// and the working tree for a fix, which writes there.
+// and the working tree for a fix, which writes there, and for a builder's run with --worktree.
 function source() {
-  if (fix) {
+  if (fix || worktree) {
     const paths = listed(git(['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', docs])).filter((path) => existsSync(path));
     return { paths: [...new Set(paths)], read: (path) => readFileSync(path, 'utf8') };
   }
@@ -325,3 +329,6 @@ if (fix) {
   console.log(`${NAME}: linked ${fixedMentions} first mention${fixedMentions === 1 ? '' : 's'} on ${fixedPages} page${fixedPages === 1 ? '' : 's'}`);
 }
 finish(NAME, problems);
+if (worktree) {
+  console.log(`${NAME}: read ${paths.length} page${paths.length === 1 ? '' : 's'} of the working tree, untracked included`);
+}

@@ -287,3 +287,6 @@ for (const page of pages) {
 }
 
 finish(NAME, problems);
+if (worktree) {
+  console.log(`${NAME}: read ${pages.length} changed page${pages.length === 1 ? '' : 's'} of the working tree, untracked included`);
+}
