@@ -6,6 +6,8 @@ Who the player plays with. Much of [Game Design Laws: Companions](game-design-la
 
 - Playing together mixes by scope: a solo story with co-op side content, say: `- Together: Solo - the story`, `- Together: Co-op - the side quests`.
 - One player's pause cannot stop everyone's world online, so a game that plays live with others sets [Easy Pause](game-design-laws-experience.md#easy-pause) and [AFK Safe](game-design-laws-experience.md#afk-safe) aside where they cannot hold, with its reason.
+- A change of the world that can split the players, such as a door that locks behind them or a part of the level that unloads, names what happens to a player left behind: it waits for every player, holds the others, or brings that one along.
+- Every player sees one state of a shared thing, such as a door, at one moment.
 - An experience shared is felt more strongly ([Shared Experience](../psychology/shared-experience.md)).
 
 ## Solo

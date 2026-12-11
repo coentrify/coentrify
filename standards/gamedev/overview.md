@@ -11,7 +11,7 @@ The Gamedev standards: game development.
 - [Asset List Template](asset-list-template.md) - the design of an asset type in a folder: its overview, blueprint and config, the parts its assets share and a page per model, a family nesting its kinds, and how an asset is made in the workspace docs
 - [Asset List Template: Models](asset-list-template-models.md) - a model's page: its role in the summary, its answers under Config by the config's groups, its look under Aesthetics, and the captures its set names
 - [Asset List Template: Starter Configs](asset-list-template-starter-configs.md) - the config a type starts from, per kind of type: character, building, vehicle, machine, outfit, decor and prop
-- [Asset Traits](asset-traits.md) - what the player can do with an asset, picked from a catalog, each with the states it needs and the law it serves
+- [Asset Traits](asset-traits.md) - what the player can do with an asset, picked from a catalog, each with the states it needs and the law it serves, who else uses it, and its states checked against their edge cases
 - [Audience Profile Template](audience-profile-template.md) - who a game is for, by what binds them and how broad or niche they are, never a persona. The profile rules flavors out and favors others
 - [Captures And Reels](captures-and-reels.md) - proof from scripted captures per item, never by hand, reels on demand, videos untracked in git
 - [Collision Proxies](collision-proxies.md) - an asset collides through a few simple shapes of its own, never its render mesh, checked by walking into it in the test world
