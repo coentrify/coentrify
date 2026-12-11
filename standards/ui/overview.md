@@ -13,4 +13,5 @@ The UI standards: components and styling.
 - [UI Styleguide](ui-styleguide.md) - every workspace with a ui layer gets a styleguide with variants and a testbox
 - [UI Variants By Function, Not By Color](ui-variants-by-function-not-by-color.md) - variant inputs are named by function, not color
 - [Validation Errors Fire On Submit](validation-errors-fire-on-submit.md) - submit reveals validation errors from any gesture
+- [Visual Grouping](visual-grouping.md) - a screen groups by spacing, likeness, regions, lines and shared motion, and what matters stands out as figure
 - [Walk The User's Journey](walk-the-users-journey.md) - design and check every screen as the user's journey: who, experiencing what, wanting what, the next question at each step. Show what means something to the user

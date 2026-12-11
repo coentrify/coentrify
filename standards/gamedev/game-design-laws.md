@@ -59,6 +59,7 @@ The full text is in [Game Design Laws: UI](game-design-laws-ui.md).
 - [Alive World, Static Actions](game-design-laws-ui.md#alive-world-static-actions) - the world always moves, slowly, and actions are instant
 - [No Hard Edges](game-design-laws-ui.md#no-hard-edges) - rounded corners everywhere, and soft edges in the world. Sharp only on purpose
 - [Glow In Contrast](game-design-laws-ui.md#glow-in-contrast) - a glow contrasts the text it wraps
+- [Grouped At A Glance](game-design-laws-ui.md#grouped-at-a-glance) - what belongs together looks together, and what matters stands out as figure
 - [No Layout Shifts](game-design-laws-ui.md#no-layout-shifts) - controls never move while the player acts
 - [Same Trigger Both Ways](game-design-laws-ui.md#same-trigger-both-ways) - what opens an interaction closes it
 - [Say What Is Wrong](game-design-laws-ui.md#say-what-is-wrong) - a warning carries its reason

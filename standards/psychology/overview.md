@@ -25,6 +25,7 @@ The Psychology standards: findings about people that the game laws rest on, each
 - [Narrative Transportation](narrative-transportation.md) - absorption into a story, fiction as much as fact
 - [Optimal Arousal](optimal-arousal.md) - too little stimulation bores and too much repels, with a peak that differs per person
 - [Parasocial Bonds](parasocial-bonds.md) - one-sided bonds with media figures, and with game characters
+- [Perceptual Grouping](perceptual-grouping.md) - the Gestalt principles: near, alike, in one region, joined, on one line or moving together reads as one group, and a figure stands on a ground
 - [Predictability](predictability.md) - a danger with a sign ahead is feared only at the sign, and one without keeps fear up
 - [Presence](presence.md) - the sense of being there, fed by the senses, a world that answers, and attention on it
 - [Processing Fluency](processing-fluency.md) - what is easy to process pleases, until sameness wears it out

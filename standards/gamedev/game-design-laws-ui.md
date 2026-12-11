@@ -32,6 +32,12 @@ A glow always takes a color that contrasts the text it wraps. Light text glows i
 
 Rests on: [Luminance Contrast](../psychology/luminance-contrast.md).
 
+## Grouped At A Glance
+
+What belongs together looks together, and what matters stands out ([Visual Grouping](../ui/visual-grouping.md)). A HUD, a menu and an inventory group by nearness, likeness and a shared panel, and what changes together moves together. In the world, the player, a threat and what can be used stand as figure against the ground, each by a silhouette and a value of its own ([Depth Cues](depth-cues.md)).
+
+Rests on: [Perceptual Grouping](../psychology/perceptual-grouping.md).
+
 ## No Layout Shifts
 
 Controls never move. A button stays where it is while the player acts, so two quick upgrades land where they were aimed. A form keeps every row it can have: a row that does not apply shows grayed out, never left out.
