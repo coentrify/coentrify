@@ -31,6 +31,14 @@ No test depends on state, fixtures or side effects left behind by another. Each 
 - The cases a filing's Check proposes are held to it too.
 - A case that reads frames, waits or the clock passes several runs in a row before it lands, since one pass on a branch hides a race that whole runs on main show ([Repeat Runs](../../tools/specs/repeat-runs.md)).
 
+## The Browser Suite
+
+- A suite is as fast as what it must check allows, and checks only what needs checking.
+- Most checks stand in unit tests, the look in story tests, and the browser suite checks only what needs the running product, such as input, a flow between stages, timing or sound.
+- A browser case reaches its moment by seeded state, and walks there only where the walk is what it checks.
+- A filing's Check that proposes a browser case names what in it needs the running product.
+- The whole browser suite runs within a time budget the project's testing doc names. A suite past it is cut back, and the budget comes down with each cut, never up ([Suite Budget](../../tools/specs/suite-budget.md)).
+
 ## One Mock Layer Per Test Type
 
 Each test type mocks the backend at exactly one layer, never at two for the same flow. Doubling up multiplies setup, hides which mock is answering and makes the test brittle to either layer changing.
