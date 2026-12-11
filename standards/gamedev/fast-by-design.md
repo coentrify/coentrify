@@ -30,6 +30,7 @@ Most slowness is designed in, and a design choice made early keeps the work free
 - Work is done only on what changed: a dirty flag on a transform, a cache on a derived value, an event where a poll would ask every frame.
 - Heavy work, such as pathfinding or a big search, is spread over frames, a slice per frame, or moved off the main thread.
 - Far, hidden or idle things update less often or sleep, and wake on an event.
+- A simulation whose result the player only watches, such as cloth on a still figure or a wall that crumbles the same way each time, is baked to keyframes, shape keys or a flipbook. A simulation runs live only where play changes it.
 - Script in the frame loop, in an engine's own scripting language, is statically typed, so its virtual machine skips boxing values and looking up calls.
 - A pure computation the frame budget finds slow, such as a numeric loop over many values, moves to native code. Script that mostly calls the engine gains little from native code and stays in script.
 
