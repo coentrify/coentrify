@@ -13,6 +13,7 @@ The director can reproduce every state a capture shows.
 - A page that shows a living tool or screen keeps its stills under one name each, retaken as the thing changes, only where that part changed. Git holds the step before.
 - A report that hands a visible change made outside a ticket to the director carries its picture. A ticket's picture stands in its Done part.
 - Wait for the intro to settle before a still. Capture only what changed, plus a sanity check.
+- Every capture, clip, reel and film pins its graphics setting, so a recording never changes with the setting the machine last kept.
 - Every capture is read before it goes on the page ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
 
 ## Clips

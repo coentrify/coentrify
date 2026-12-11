@@ -45,6 +45,7 @@ Each test type mocks the backend at exactly one layer, never at two for the same
 
 - When adding a test, pick the profile from its layer.
 - A check that needs no browser is a unit test, never an e2e case.
+- A test in an engine's scene tree finds its nodes by a tag of their own, such as a group or a meta value, never by name, since an engine renames a second node of one name and a search by name misses it.
 - When behavior spans layers, test it once at the highest layer involved (usually app via e2e).
 - Set coverage thresholds only after the test design has stabilized. Start with critical-path coverage and tighten over time.
 

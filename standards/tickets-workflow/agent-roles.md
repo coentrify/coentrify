@@ -59,6 +59,7 @@ Every message from the director is handled at once, while the work keeps landing
 - The director's reference pictures reach the agent as files, each saved as a reference picture of its asset or at a path the brief names, since a description carries the describer's reading, and its errors, into the work ([Asset Layers: Parts And Stand-Ins](../gamedev/asset-layers-parts-and-stand-ins.md#a-real-world-object)). A description in words stands in for no picture.
 - A picture the chat holds no file of is asked from the director as a file, once.
 - A web reference, such as a font, reaches the agent as a saved capture of what it shows.
+- A healer's brief says who files the healer's issue at the source, by `filing` in `coentrify.json`: under `automatic` the healer files it and sets its draft's state to Filed with the link, and under `review` it saves the draft for the director's look ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)). A rule that a builder files no tickets covers the project's own tickets alone.
 
 ## Related
 
