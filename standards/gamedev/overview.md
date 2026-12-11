@@ -84,6 +84,7 @@ The Gamedev standards: game development.
 - [Profile Before Optimizing](profile-before-optimizing.md) - an optimization, from Alpha on, starts from the profiler's hot spot, one change at a time, with the numbers before and after in the Done part
 - [Prototype Phase Template](prototype-phase-template.md) - the Prototype phase page: what it tries, the round, the loop mechanism and its balance, what it needs, the questions with the law each tests, and what comes out of it
 - [Rigging For Animation](rigging-for-animation.md) - a character's skeleton, skinning and corrective shapes keep its joints' volume in a real-time engine: twist bones, the exporter's weight limit, and angle-driven correctives computed from a target
+- [Rigging For Animation: Inverse Kinematics](rigging-for-animation-inverse-kinematics.md) - a limb is solved in closed form, kept off its straight and folded poses, and smoothed on its goals at a fixed substep
 - [Rigging For Animation: Runtime Checks](rigging-for-animation-runtime-checks.md) - a check in the engine poses a skinned mesh after the modifiers, measures fine detail in millimeters, and binds a skin by bone name
 - [Silent Runs](silent-runs.md) - an agent's runs of a game make no sound and stay off the director's screen and keyboard: muted captures, headless or windowless runs, one capture at a time, never the browser pane on a game with sound
 - [Sprite Sheet Frames](sprite-sheet-frames.md) - read frame size and row order from the sheet's pixels

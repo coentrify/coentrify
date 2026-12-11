@@ -9,7 +9,7 @@ A model's finish lives in its joints, its round parts and its small parts, which
 ## The Views
 
 - The model is captured from its four sides, its four three quarters and above, with a close-up of each joint and of each part taken from a reference.
-- A rigged model is also captured as its bare skeleton, at rest and at each bend.
+- A rigged model is also captured as its bare skeleton, and in a weights view with one color per bone, each at rest and at each bend, the joint's angle shown.
 - A deforming joint is captured at rest, at 90 degrees and at its deepest bend, from the outside, the inside, the front and the side, each capture beside a reference photo at the same view and scale, on every body variant.
 - A pose the game never reaches is reviewed in the modeling tool.
 - The views are saved outside the docs, at a path the builder's report names, since the docs hold only the captures the model's page names ([Asset List Template: Models](asset-list-template-models.md)).
