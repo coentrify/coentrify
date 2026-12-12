@@ -15,6 +15,7 @@ A diff and an audit find what an eye misses in a capture: a point that moved una
 
 - Every model build runs the Planes Audit and stops on two faces in one plane, since an eye misses a face hidden in a close-up or flush behind another part ([Planes Audit](../../tools/specs/planes-audit.md)).
 - The build also stops on an edge or a face that is not part of a closed surface where the part should be closed, on loose or duplicate geometry, on a flipped normal, and on a transform not applied.
+- The mesh is optimized in order, its index, then its vertex cache, then its overdraw where a measure shows a gain, then its vertex fetch, and the audit reports the cache miss ratio, the overfetch and the overdraw.
 - A model's budget, its triangles, its texture size and its material count by its tier, is checked by code at every build ([Asset List Template](asset-list-template.md#the-blueprint)).
 
 ## The Export Round Trip

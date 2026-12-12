@@ -19,9 +19,11 @@ The Gamedev standards: game development.
 - [Combat Feel](combat-feel.md) - for a game with close combat: cancels that answer the next press, hits with weight, and a crowd that takes turns
 - [Content Template](content-template.md) - a game's decided content in `docs/content/`, a folder per kind such as characters and questlines: an overview with the kind's fields, and a file per entry that names where it hangs on the skeleton
 - [Depth Cues](depth-cues.md) - parallax shows depth while the camera moves and atmospheric perspective in a still, so a scene uses both, one distance setting each layer's speed and haze
+- [Deterministic Simulation](deterministic-simulation.md) - the simulation plays the same from one seeded scenario: a fixed step, a fixed order, real units near the origin, and a check that runs it twice
 - [Devbox](devbox.md) - a one-key devbox on every scene, on the shared seeded scenarios
 - [Driving Feel](driving-feel.md) - for a game with vehicles the player drives: steering that narrows with speed, assists that read intent, and simple collisions
 - [Fast By Design](fast-by-design.md) - from the First Playable on, a game is built fast by design: no allocation in the frame loop, data laid out as it is walked, bitmasks for flag sets, a spatial partition, work only on what changed, batched drawing and nothing loaded during play
+- [Fast By Design: Drawing And Loading](fast-by-design-drawing-and-loading.md) - draw calls batched and instanced, the unseen culled, and everything loaded, compiled and converted ahead of play
 - [Frame Budget](frame-budget.md) - the slowest target device sets the budget, split per system, measured on a benchmark scene at each gate from the First Playable on, and in every landing of runtime code from Alpha on
 - [Game Design Laws](game-design-laws.md) - the generic game design laws as an index. A game's laws doc adopts, leaves out or overrides the generic laws by name
 - [Game Design Laws: Companions](game-design-laws-companions.md) - the characters who stand with the player
@@ -73,6 +75,7 @@ The Gamedev standards: game development.
 - [Game Work Workflow: Design Ticket Types](game-work-workflow-design-ticket-types.md) - Lore and Game tickets, each ending in a decided doc
 - [Gamedev Working Cadence](gamedev-working-cadence.md) - the game day loop, feedback on an open version is a cutoff, the tag gate's full run before the tag, nothing new after a wind-down
 - [Gate Check Questions](gate-check-questions.md) - a few questions per phase gate, each tied to a law, answered with reasoning. The questions prepare the director's call, and make it at `autonomous`
+- [Generated Worlds](generated-worlds.md) - a world from one seed, each chunk seeded by its coordinates and meeting its neighbors, saved as the player's changes alone and streamed around the viewer
 - [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration
 - [Jump Feel](jump-feel.md) - for a game with a jump: the corrections around a plain gravity jump, in 2D and 3D: variable height, fast fall, apex hang, forgiveness at corners, ledges and walls, and squash and dust, with starting numbers
 - [Launch Strategy](launch-strategy.md) - how a game goes out: the quiet launch by default, the other choices, what to weigh, and who sees a demo
@@ -82,6 +85,7 @@ The Gamedev standards: game development.
 - [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, where the director hears it, never guessed
 - [Model Surfaces](model-surfaces.md) - one texel density per tier, seams on hidden edges, color maps sRGB and data maps linear, no occlusion in the base color, and an animated property on each copy's own material
 - [Modeling Character Features](modeling-character-features.md) - a character's features built from their anatomical forms in a smooth union, their points laid on a closed surface and relaxed into the pockets, and poles kept where nothing deforms
+- [Navigation](navigation.md) - a navigation mesh per size class, built from the collision, with links for jumps and doors, rebuilt where the level changes
 - [Own Icons](own-icons.md) - own icon sprite, named by concept, with a wiki index page
 - [Profile Before Optimizing](profile-before-optimizing.md) - an optimization, from Alpha on, starts from the profiler's hot spot, one change at a time, with the numbers before and after in the Done part
 - [Prototype Phase Template](prototype-phase-template.md) - the Prototype phase page: what it tries, the round, the loop mechanism and its balance, what it needs, the questions with the law each tests, and what comes out of it

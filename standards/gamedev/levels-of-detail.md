@@ -11,7 +11,17 @@ A far object drawn at full detail costs frames for nothing, and a lower level th
 - The asset at full detail is the source of every lower level, which is made from it and never edited apart.
 - Each lower level keeps the asset's silhouette at the distance it switches in.
 - Small parts and inner parts drop first, the outline last.
+- A lower level is simplified from welded vertices under an error bound relative to the mesh's size, and its switch distance starts where that error covers about one pixel on screen.
 - Every level keeps the same material slots and the attributes the shader reads, so the look holds across a switch.
+
+## Scatter
+
+Scattered copies, such as grass, rocks and trees, are culled and simplified by groups.
+
+- The copies are grouped in cells, about 32 meters across, so a cell is culled whole.
+- Each mesh has its own visibility range, long for a big one and short for a small one.
+- A mesh keeps at most about four levels.
+- Past a set level, a mesh casts no shadow, or casts the shadow of a cheaper level.
 
 ## The Check
 

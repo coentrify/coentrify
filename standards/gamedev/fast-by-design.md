@@ -34,20 +34,13 @@ Most slowness is designed in, and a design choice made early keeps the work free
 - Script in the frame loop, in an engine's own scripting language, is statically typed, so its virtual machine skips boxing values and looking up calls.
 - A pure computation the frame budget finds slow, such as a numeric loop over many values, moves to native code. Script that mostly calls the engine gains little from native code and stays in script.
 
-## Drawing
+## Drawing And Loading
 
-- Draw calls are batched, and many copies of one mesh are instanced.
-- Sprites and small textures share an atlas, so a scene changes texture rarely.
-- What the camera cannot see is culled, and a far object takes a lower level of detail ([Levels Of Detail](levels-of-detail.md)).
-- A web game never reads the page's layout in the frame loop, since a read after a write lays the page out again.
-
-## Loading
-
-- Nothing loads during a frame of play: a level, a sound or a texture loads ahead, streamed in the background.
-- Shaders are compiled and warmed before play starts, so a first effect never hitches.
+Drawing in batches and loading ahead of play are in [Fast By Design: Drawing And Loading](fast-by-design-drawing-and-loading.md).
 
 ## Related
 
+- [Fast By Design: Drawing And Loading](fast-by-design-drawing-and-loading.md)
 - [Frame Budget](frame-budget.md)
 - [Profile Before Optimizing](profile-before-optimizing.md)
 - [Smooth At Any Frame Rate](game-design-laws-quality.md#smooth-at-any-frame-rate)

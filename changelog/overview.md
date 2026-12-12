@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.7.4](0.7.4.md) - generated worlds, deterministic simulation, navigation, scatter and mesh optimization
 - [0.7.3](0.7.3.md) - visual effects, the gap analysis method, removed specs named, and an adoption beside work in flight
 - [0.7.2](0.7.2.md) - a round of four filings: light and shadows, antialiasing in motion, steady cases by reasoning and the gap analysis
 - [0.7.1](0.7.1.md) - the door problem, a fast browser suite, repeat runs, inverse kinematics and visual grouping

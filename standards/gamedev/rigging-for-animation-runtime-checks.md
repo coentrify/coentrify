@@ -13,7 +13,7 @@ An engine answers a check from the wrong moment, at the wrong scale or on the wr
 
 ## The Scale
 
-- Triangle and ray tests on a mesh with millimeter-scale detail run in millimeters, since an engine's tests miss triangles under about a millimeter when measured in meters.
+- A check's triangle and ray tests on a mesh with millimeter-scale detail run in millimeters, apart from the game's own physics, which stays in meters, since an engine's tests miss triangles under about a millimeter when measured in meters.
 
 ## The Binding
 
