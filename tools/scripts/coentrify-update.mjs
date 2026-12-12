@@ -20,14 +20,16 @@
 // - the overview line of a customized standard that changed, to show the director
 // - a tool spec that changed, so the project rebuilds what it built from it, apart from the spec of a base
 //   script the project runs tracked, which the update itself brings
+// - a tool spec removed at the source, named by its old path, so the project removes what it built from it
 // - a base script that changed, for a check the project runs customized, to bring its own in line
 // - the unlink script, once the replaced standards bring their links back
 //
 // With --adopt it adopts the standards and modules the director accepted, once the project is at the
-// installed version and the standards are committed: it copies them in with their budget entries, lists
+// installed version and the files it writes are committed, while other changes may stay: it copies them in with their budget entries, lists
 // them as tracked, adds their overview lines and a new module's line in the index, brings every tracked
 // standard back to the package's text and runs the unlink script, so the links to the adopted standards
-// return and the others stay words.
+// return and the others stay words. It lists each customized standard whose source links an adopted
+// standard that its own text does not, for the agent to add the link where it fits.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join } from 'node:path';
@@ -285,10 +287,6 @@ function adopt(targets) {
   if (compareVersions(start, end) !== 0) {
     fail(`update: the project is at ${start} and the installed ${packageName} is ${end}. Update the project to ${end} first, then adopt.`);
   }
-  const pending = spawnSync('git', ['status', '--porcelain', '--', folder, FILE], { encoding: 'utf8' });
-  if (pending.status === 0 && pending.stdout.trim() !== '') {
-    fail(`update: ${folder} or ${FILE} has changes that are not committed. Commit them first, so the adoption commits on its own and no change is lost.`);
-  }
   const chosen = [];
   const listed = [];
   for (const target of targets) {
@@ -324,6 +322,10 @@ function adopt(targets) {
     console.log('Nothing to adopt.');
     return;
   }
+  const busy = pendingWrites(chosen);
+  if (busy.length) {
+    fail(`update: files the adoption writes have changes that are not committed: ${busy.join(', ')}. Commit them first, so no change is lost. Changes to other files may stay.`);
+  }
 
   const byHand = bringIn(chosen);
 
@@ -352,7 +354,70 @@ function adopt(targets) {
   for (const item of byHand) {
     console.log(`- Add ${item} by hand.`);
   }
-  console.log('Set the adopted standards up in full, and commit the adoption on its own.');
+  const unlinked = customizedLinking(chosen);
+  if (unlinked.length) {
+    console.log('\nCustomized standards whose source links an adopted standard, the link to add by hand where it fits:');
+    for (const [id, target] of unlinked) {
+      console.log(`- ${id} links ${target}`);
+    }
+  }
+  console.log('Set the adopted standards up in full, and commit the adoption on its own: stage the files it wrote by name.');
+}
+
+// The files an adoption writes that have changes not committed: coentrify.json, the index, the adopted
+// standards, their modules' overviews and budget lists, and every tracked standard, set back to its source.
+function pendingWrites(chosen) {
+  const writes = new Set([FILE, join(folder, INDEX_PAGE)]);
+  for (const [module, name] of chosen) {
+    writes.add(join(folder, module, `${name}${MARKDOWN}`));
+    writes.add(join(folder, module, INDEX_PAGE));
+    writes.add(join(folder, module, BUDGET_LIST));
+  }
+  for (const [module, standards] of Object.entries(config.modules)) {
+    for (const [name, state] of Object.entries(standards)) {
+      if (state === TRACKED) {
+        writes.add(join(folder, module, `${name}${MARKDOWN}`));
+      }
+    }
+  }
+  const status = spawnSync('git', ['status', '--porcelain', '-z', '--untracked-files=all', '--', folder, FILE], { encoding: 'utf8' });
+  if (status.status !== 0) {
+    return [];
+  }
+  const paths = status.stdout.split('\0').filter(Boolean).map((entry) => entry.slice(3));
+  return [...new Set(paths.map((path) => join(path)).filter((path) => writes.has(path)))].sort();
+}
+
+// Whether a standard's text, in the given module, links the standard of a module and a name.
+function textLinks(text, fromModule, [module, name]) {
+  const target = fromModule === module ? `${name}${MARKDOWN}` : `../${module}/${name}${MARKDOWN}`;
+  const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\]\\(${escaped}(#[^)]*)?\\)`).test(text);
+}
+
+// The customized standards whose source links an adopted standard that their own text does not link.
+function customizedLinking(chosen) {
+  const found = [];
+  for (const [module, standards] of Object.entries(config.modules)) {
+    if (MODULE_SOURCE in standards) {
+      continue;
+    }
+    for (const [name, state] of Object.entries(standards)) {
+      const source = `${current}/${STANDARDS}/${module}/${name}${MARKDOWN}`;
+      const target = join(folder, module, `${name}${MARKDOWN}`);
+      if (state !== CUSTOMIZED || !existsSync(source) || !existsSync(target)) {
+        continue;
+      }
+      const upstream = readFileSync(source, 'utf8');
+      const own = readFileSync(target, 'utf8');
+      for (const standard of chosen) {
+        if (textLinks(upstream, module, standard) && !textLinks(own, module, standard)) {
+          found.push([`${module}/${name}`, standard.join('/')]);
+        }
+      }
+    }
+  }
+  return found;
 }
 
 // Copies the standards in from the installed package, lists them as tracked, and adds their overview lines,
@@ -489,11 +554,8 @@ const moves = renamed.filter(([before]) => adopted(...before));
 const gone = removed.filter((before) => adopted(...before));
 // A new standard that a replaced tracked standard links to is one the project now rests on, such as a
 // section moved into a standard of its own: it is adopted, never only suggested.
-const linksTo = ([fromModule, fromName], [module, name]) => {
-  const target = fromModule === module ? `${name}${MARKDOWN}` : `../${module}/${name}${MARKDOWN}`;
-  const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`\\]\\(${escaped}(#[^)]*)?\\)`).test(readFileSync(`${current}/${STANDARDS}/${fromModule}/${fromName}${MARKDOWN}`, 'utf8'));
-};
+const linksTo = ([fromModule, fromName], standard) =>
+  textLinks(readFileSync(`${current}/${STANDARDS}/${fromModule}/${fromName}${MARKDOWN}`, 'utf8'), fromModule, standard);
 const newcomers = added.filter(([module]) => modules.has(module));
 const required = newcomers.filter((standard) => replace.some((from) => linksTo(from, standard)));
 const fresh = newcomers.filter((standard) => !required.includes(standard));
@@ -518,7 +580,9 @@ const budgets = [...modules.keys()]
   .filter(([, list]) => list !== null);
 const checks = config.checks ?? {};
 const runsTracked = (spec) => checks[spec.slice(SPECS.length + 1, -MARKDOWN.length)] === TRACKED;
-const specs = changes(old, current, SPECS, '--name-only').filter((spec) => !runsTracked(spec));
+const specRows = changes(old, current, SPECS, '--name-status').map((row) => row.split('\t'));
+const specs = specRows.filter(([status]) => status !== 'D').map(([, path]) => path).filter((spec) => !runsTracked(spec));
+const removedSpecs = specRows.filter(([status]) => status === 'D').map(([, path]) => path);
 const changedScripts = new Set(changes(old, current, BASE_SCRIPTS, '--name-only'));
 const ownChecks = Object.keys(checks)
   .filter((name) => checks[name] === CUSTOMIZED)
@@ -572,6 +636,10 @@ for (const [module] of budgets) {
 console.log(`\nSpecs that changed, rebuild what the project built from them: ${specs.length}`);
 for (const spec of specs) {
   console.log(`- ${spec}: ${diff(spec)}`);
+}
+console.log(`\nSpecs removed, remove what the project built from them: ${removedSpecs.length}`);
+for (const spec of removedSpecs) {
+  console.log(`- ${spec}`);
 }
 console.log(`\nBase scripts that changed, for a check the project runs customized: ${ownChecks.length}`);
 for (const script of ownChecks) {

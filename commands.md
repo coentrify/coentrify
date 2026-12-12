@@ -47,15 +47,16 @@ With `update` on `automatic`, the director's setting in `coentrify.json`, the se
 - A standard whose update the director declines is set to `customized` first, with the reason in the decisions.
 - Run the update script again with `--apply`, which replaces the tracked standards, their overview lines and their entries in each module's budget list, and writes the new version.
 - Run the unlink script again, since a replaced standard brings its links back. The script reads the project's standards folder from `coentrify.json`.
-- Rebuild each check or helper whose spec the plan names as changed.
+- Rebuild each check or helper whose spec the plan names as changed, and remove each one whose spec the plan names as removed.
 - Bring each customized check in line with its base script, where the plan names the base script as changed. A tracked check needs nothing, since its base script runs from the installed package.
 - Apply each setup change the changelog names since the project's version, the way the onboarding now reads.
 - Report the changes for a customized standard, and a standard renamed, moved or removed at the source.
 - `--apply` adopts the new standards the plan names as required, as part of the update, since a tracked standard now rests on each, and the report names them. A required standard that shares its name with one of the project's own is shown to the director.
 - Suggest the new standards and modules worth adopting, by name, and surface one that has the same name as one of the project's own.
 - Once the update is committed, adopt the new standards and modules the director accepts in one call, `node node_modules/coentrify/src/tools/scripts/coentrify-update.mjs --adopt <module>[/<standard>]...`. The script copies the adopted standards in with their budget entries, lists them as `tracked`, and brings the links to them back in the tracked standards.
-- An ok in a later session is adopted with the same `--adopt` call, while the project is at the installed version.
-- Set every adopted standard up in full, the way [Set Up](onboarding.md#set-up) says, and commit the adoption on its own.
+- An ok in a later session is adopted with the same `--adopt` call, while the project is at the installed version. Work in flight may stay, unless it changes a file the adoption writes.
+- Add the link to an adopted standard by hand in each customized standard the script names, where its source links the adopted one.
+- Set every adopted standard up in full, the way [Set Up](onboarding.md#set-up) says, and commit the adoption on its own, its files staged by name.
 - Update the decisions.
 
 ## `coentrify game`

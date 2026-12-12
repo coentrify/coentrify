@@ -1,0 +1,63 @@
+// The removed specs of the update plan, and the adoption beside work in flight, run against the base script.
+import assert from 'node:assert/strict';
+import { afterEach, test } from 'node:test';
+import { Project } from './project.mjs';
+
+const INDEX = '# Standards\n\n- [UI](ui/overview.md) - screens\n';
+const OVERVIEW = '# UI\n\n- [Alpha](alpha.md) - one\n- [Gamma](gamma.md) - three\n';
+const NEW_OVERVIEW = '# UI\n\n- [Alpha](alpha.md) - one\n- [Beta](beta.md) - two\n- [Gamma](gamma.md) - three\n';
+const page = (title, body = '') => `# ${title}\n\nA rule.\n${body}`;
+const SOURCE = 'node_modules/coentrify/src';
+const OLD = 'node_modules/.cache/coentrify/0.1.0/package/src';
+
+// A project at a version, with coentrify 0.2.0 installed and 0.1.0 in the cache.
+function setUp(version) {
+  const files = {
+    'node_modules/coentrify/package.json': JSON.stringify({ name: 'coentrify', version: '0.2.0' }),
+    [`${SOURCE}/standards/overview.md`]: INDEX,
+    [`${SOURCE}/standards/ui/overview.md`]: NEW_OVERVIEW,
+    [`${SOURCE}/standards/ui/alpha.md`]: page('Alpha'),
+    [`${SOURCE}/standards/ui/beta.md`]: page('Beta'),
+    [`${SOURCE}/standards/ui/gamma.md`]: page('Gamma', '\nSee [Beta](beta.md).\n'),
+    [`${SOURCE}/tools/specs/kept.md`]: '# Kept\n\nNew.\n',
+    [`${OLD}/standards/overview.md`]: INDEX,
+    [`${OLD}/standards/ui/overview.md`]: OVERVIEW,
+    [`${OLD}/standards/ui/alpha.md`]: page('Alpha'),
+    [`${OLD}/standards/ui/gamma.md`]: page('Gamma'),
+    [`${OLD}/tools/specs/kept.md`]: '# Kept\n\nOld.\n',
+    [`${OLD}/tools/specs/gone.md`]: '# Gone\n',
+    'standards/overview.md': INDEX,
+    'standards/ui/overview.md': OVERVIEW,
+    'standards/ui/alpha.md': page('Alpha'),
+    'standards/ui/gamma.md': page('Gamma', '\nOur own words.\n'),
+  };
+  return new Project({ version, folders: { docs: 'docs', standards: 'standards' }, modules: { ui: { alpha: 'tracked', gamma: 'customized' } } }).commit(files);
+}
+
+let project;
+afterEach(() => project?.remove());
+
+test('the plan names a removed spec by its old path, under a heading of its own', () => {
+  project = setUp('0.1.0');
+  const result = project.run('coentrify-update.mjs');
+  assert.equal(result.status, 0, result.output);
+  assert.match(result.output, /Specs removed, remove what the project built from them: 1\n- tools\/specs\/gone\.md/);
+  assert.match(result.output, /Specs that changed, rebuild what the project built from them: 1\n- tools\/specs\/kept\.md/);
+  assert.doesNotMatch(result.output, /\/dev\/null/);
+});
+
+test('an adoption runs beside changes to files it does not write, and names a customized standard whose source links it', () => {
+  project = setUp('0.2.0');
+  project.write('docs/notes.md', '# Notes\n').write('standards/ui/gamma.md', page('Gamma', '\nOur own words, in flight.\n'));
+  const result = project.run('coentrify-update.mjs', '--adopt', 'ui/beta');
+  assert.equal(result.status, 0, result.output);
+  assert.match(result.output, /- ui\/gamma links ui\/beta/);
+});
+
+test('an adoption refuses while a file it writes has changes not committed, naming the file', () => {
+  project = setUp('0.2.0');
+  project.write('standards/ui/overview.md', `${OVERVIEW}- [Own](own.md) - mine\n`);
+  const result = project.run('coentrify-update.mjs', '--adopt', 'ui/beta');
+  assert.equal(result.status, 1);
+  assert.match(result.output, /not committed: standards\/ui\/overview\.md\. Commit them first/);
+});
