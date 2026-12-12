@@ -1,0 +1,44 @@
+# Visual Effects
+
+How an effect, such as an explosion, a flame, a spell or a burst of coins, is timed, colored and built, so it reads at a glance and plays the same in every capture.
+
+## Why
+
+An effect that pops on and off reads as a glitch, and one drawn from loose random numbers can never be captured, compared or fixed twice the same.
+
+## The Timing
+
+- An effect plays in phases: an anticipation, a release, a spread, a hold and a decay.
+- The attack is fast and the release slow: the release lands within a frame or two, and the decay takes several times the spread.
+- The release frame is drawn apart, such as a flash with a white core ([Hitstop And Impact Frame](game-design-patterns.md#hitstop-and-impact-frame)).
+- A hit's effect starts at about 0.3 to 0.8 seconds, and a large effect lingers 2 to 4 seconds, before its playtest.
+- An effect tied to an action, such as a swing or a cast, exports its wind-up, its hit times and its holds as data, and the game syncs the hold and the animation from that data, never from times set by eye ([Combat Feel](combat-feel.md#the-hit)).
+
+## The Color
+
+- An effect's colors are one ramp from dark to bright, given as an option, so one effect is recolored for every element.
+- White is kept for the hottest core alone.
+- A ramp starts at about eight steps.
+
+## The Build
+
+- Every random number of an effect comes from its seed, so a capture with the same seed draws the same frames ([Captures And Reels](captures-and-reels.md)).
+- A one-shot effect draws nothing at its end time, and a looping one wraps without a seam.
+- A check plays each effect and refuses one that draws after its end or breaks at its loop's seam.
+- The simulation steps at a fixed rate, whatever the frame rate, so an effect looks the same on every device ([Fast By Design](fast-by-design.md)).
+- One power or size option scales an effect's particle count, its reach and its length together.
+- An effect respects the setting that tones down shake and flashes ([Juice](game-design-patterns.md#juice)).
+
+## In Pixel Art
+
+- Color steps hard along the ramp, and softness lives only in additive light and in translucent smoke.
+- Smoke is never a dithered checkerboard.
+- An effect is built from rims and lines one pixel wide with light, never from flat fills.
+- An effect reads at its native scale, with one focal point.
+
+## Related
+
+- [Combat Feel](combat-feel.md)
+- [Game Design Patterns](game-design-patterns.md)
+- [Captures And Reels](captures-and-reels.md)
+- [Game Flavors: Art Style](game-flavors-art-style.md)

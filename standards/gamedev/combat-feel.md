@@ -39,6 +39,7 @@ An attack that must play out before the next press counts feels laggy, a hit tha
 
 ## Related
 
+- [Visual Effects](visual-effects.md)
 - [Game Design Patterns](game-design-patterns.md)
 - [Aim Feel](aim-feel.md)
 - [Jump Feel](jump-feel.md)

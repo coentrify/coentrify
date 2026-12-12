@@ -91,5 +91,6 @@ The Gamedev standards: game development.
 - [Rigging For Animation: Runtime Checks](rigging-for-animation-runtime-checks.md) - a check in the engine poses a skinned mesh after the modifiers, measures fine detail in millimeters, and binds a skin by bone name
 - [Silent Runs](silent-runs.md) - an agent's runs of a game make no sound and stay off the director's screen and keyboard: muted captures, headless or windowless runs, one capture at a time, never the browser pane on a game with sound
 - [Sprite Sheet Frames](sprite-sheet-frames.md) - read frame size and row order from the sheet's pixels
+- [Visual Effects](visual-effects.md) - an effect plays in phases, fast to release and slow to decay, colored by one ramp, drawn from its seed and stepped at a fixed rate
 - [Wayfinding](wayfinding.md) - for a world the player finds the way in: paths, edges, districts, nodes and landmarks, strong and clear, after Kevin Lynch. A sketch-map test after a playtest checks it
 - [Weighing A Game](weighing-a-game.md) - `coentrify weigh` reads a game's choices as a whole, at the Game Design gate and before Release: a cost nothing answers, choices that pull against each other, choices left unmade

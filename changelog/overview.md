@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.7.3](0.7.3.md) - visual effects
 - [0.7.2](0.7.2.md) - a round of four filings: light and shadows, antialiasing in motion, steady cases by reasoning and the gap analysis
 - [0.7.1](0.7.1.md) - the door problem, a fast browser suite, repeat runs, inverse kinematics and visual grouping
 - [0.7.0](0.7.0.md) - the model pipeline from export to the engine, collision proxies, levels of detail, depth cues and a hit's knockback
