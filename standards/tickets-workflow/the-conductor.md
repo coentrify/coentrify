@@ -60,6 +60,7 @@ The director has an always open line to all of the work: every thought goes in a
 - An answer that pulls against a standard or a law is applied in the reading that honors both, named in the ticket's Veto.
 - Only a conflict no reading resolves goes back to the director, as a conflict that links the earlier answer and names the rule it meets.
 - The conductor itself reviews the captures the director is shown, never trusting a file name, and hands a wider second sweep, such as a 3D model's, to a review subagent ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
+- A risky story, one that touches the user's data, money, a migration or code that runs alongside other code, gets a verdict from a review subagent that did not build it. The subagent is told to break the change, reruns the proof on the real surface, and returns pass, pass with notes or fail, each finding with its command and its output, which the conductor reruns before the story lands.
 
 ## Landing
 

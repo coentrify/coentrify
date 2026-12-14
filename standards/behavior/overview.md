@@ -26,7 +26,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [General Working Rules](general-working-rules.md) - honest assessments, the model only for judgment calls, surface conflicts, read before you write, follow the written conventions
 - [Name The Session After Its Project](name-the-session-after-its-project.md) - a session is named after its project and its day, `Coentrify - dec 6`, set by the agent where its app allows
 - [Non-Destructive Documenting And Test Automation](non-destructive-documenting-and-test-automation.md) - doc, spec and e2e steps never touch production code
-- [Normal Dashes](normal-dashes.md) - always `-`, never em or en dashes
+- [Normal Dashes](normal-dashes.md) - always `-`, never em or en dashes, and an aside in a running sentence takes commas or brackets, never a dash
 - [Note Issues](note-issues.md) - write down every finding where the project's workflow says, never only in chat
 - [Own Ports, Own Processes](own-ports-own-processes.md) - own fixed non-default port per project, kill only your own PIDs, stop what you started
 - [Own Ports, Own Processes: Waits](own-ports-own-processes-waits.md) - every wait on a run of one's own holds a cap, and never polls a process by pattern

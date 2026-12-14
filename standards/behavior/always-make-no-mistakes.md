@@ -24,7 +24,8 @@ A mistake is a gap in the instructions and context, never a personal failing of 
 
 ### A Rule Or A Check
 
-- An instruction is preferred over a check: prevention is cheaper.
+- A judgment call gets an instruction, since prevention is cheaper.
+- A mistake code can detect gets a check first, with the instruction beside it, since nothing fails when an agent skips an instruction ([Use The Model Only For Judgment Calls](general-working-rules.md#use-the-model-only-for-judgment-calls)).
 - An instruction that is easy to get wrong gets a check beside it.
 - A check's failure names its standard and the fix the standard asks for, never the limit alone. An agent reads a failure as an order, and takes the quickest way to pass.
 - The harness change is judged outside the context of the task at hand, the way `healing` in `coentrify.json` says.
