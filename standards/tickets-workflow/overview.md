@@ -21,4 +21,5 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [Work Tracking: The Lists](work-tracking-the-lists.md) - every list but the roadmap is generated from the tickets, and a story stands on exactly one: processing, accept, plan, planning or refine
 - [Work Tracking: Which Story](work-tracking-which-story.md) - a ticket joins the story whose stretch of the product it changes, wherever its finding was given
 - [Work Workflow](work-workflow.md) - log -> ticket -> grooming -> the director's go -> plan -> Definition of Done -> the director's verdict -> archive, debt excepted. Where a finding goes. Everything needs a go. Strict, self-tightening
+- [Work Workflow: Spikes, Workshops And Experiments](work-workflow-spikes-workshops-and-experiments.md) - a spike, a workshop, a proof of concept or an experiment, each named before it starts, ends in tickets
 - [Writing A Ticket](writing-a-ticket.md) - how a ticket is written: say each fact once, a summary that says what should change, a small ticket, acceptance criteria as spec lines

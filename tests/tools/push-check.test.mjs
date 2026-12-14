@@ -71,3 +71,8 @@ test('with push left out at guided agency, a main ahead refuses', () => {
   pushed({ agency: 'guided' }).commit({ 'a.md': '# A\n' });
   assert.equal(stop(), 2);
 });
+
+test('with push left out at streamer agency, a main ahead refuses', () => {
+  pushed({ agency: 'streamer' }).commit({ 'a.md': '# A\n' });
+  assert.equal(stop(), 2);
+});

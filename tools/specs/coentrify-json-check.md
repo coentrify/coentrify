@@ -14,7 +14,7 @@ The base script of the check that keeps a project's `coentrify.json` true, and i
 - The check fails when the file does not parse, when a folder it names is missing, and when a standard it lists is not on disk.
 - The check fails on a state other than `tracked` or `customized`. A module's `source` key is no standard.
 - The check fails on a `healing`, `filing`, `update` or `push` other than `automatic` or `review`, and on `filing` without `contributor: true`.
-- The check fails on an `agency` other than `manual`, `assisted`, `guided` or `autonomous`.
+- The check fails on an `agency` other than `manual`, `assisted`, `guided`, `streamer` or `autonomous`.
 - The check fails on a `visibility` other than `private` or `public`.
 - The check fails on a check under `checks` whose state is not `tracked` or `customized`, or whose name is no base script in the installed package, on a `builders` that is not a positive whole number, on an `imageCapKb` that is not a positive number, and on a `wikiDomain` that is not lowercase letters, digits and hyphens.
 - The check fails on a library under `libraries` without a `source`, or with a `filing` other than `automatic` or `review`.

@@ -4,7 +4,7 @@
 // usage: push-check.mjs, with the hook's JSON on standard input
 //
 // It runs only with push on automatic, read the way coentrify.json sets it: left out, push follows agency,
-// review at manual and assisted, automatic at guided and autonomous. In the main checkout, with main checked
+// review at manual and assisted, automatic at guided, streamer and autonomous. In the main checkout, with main checked
 // out, it counts the commits main holds that its upstream lacks, and refuses the end of the turn once when
 // there are any, telling the agent to push main and any tag it added. A turn that goes on because a stop
 // hook refused it is let through, so a failed push never loops. It reads local refs alone, so it costs
@@ -18,7 +18,7 @@ import { Exit } from './exit.mjs';
 
 const MAIN = 'main';
 const AUTOMATIC = 'automatic';
-const AUTOMATIC_AGENCIES = new Set(['guided', 'autonomous']);
+const AUTOMATIC_AGENCIES = new Set(['guided', 'streamer', 'autonomous']);
 
 const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
 const folder = typeof payload.cwd === 'string' && existsSync(payload.cwd) ? payload.cwd : process.cwd();

@@ -10,7 +10,7 @@ A gate that waits on taste stalls an agent, and a question tied to a law turns t
 
 - The questions stand on the phase page under `## Check Questions`, each with its answer and the reasoning behind it, written before the gate is called.
 - The `Gate:` line stays the gate, and its questions prepare it ([Project Lifecycle](../behavior/project-lifecycle.md)).
-- Below `autonomous`, the director calls the gate. At `autonomous`, the gate passes when its questions do, and the reasoning stands for the director's veto ([Creative Agency](../autonomy/creative-agency.md)).
+- Below `streamer`, the director calls the gate. At `streamer` and `autonomous`, the gate passes when its questions do, and the reasoning stands for the director's veto ([Creative Agency](../autonomy/creative-agency.md)).
 - A game adds questions for its own laws, and leaves one out with a reason, the way its laws doc does ([Game Design Laws](game-design-laws.md)). A question left out stays on the page, with the reason as its answer.
 - The hygiene check that fails a phase page without its `Gate:` line also fails a passed phase, one whose page carries `Passed:`, whose questions have no answer ([Work Tracking: Phases](../tickets-workflow/work-tracking-phases.md)).
 - The hygiene check also fails the page of a phase not yet passed that lacks one of its gate's questions here, the ones under its phase's heading, matched without links or the question mark. A passed phase keeps the questions it was called on.
@@ -23,7 +23,7 @@ A gate that waits on taste stalls an agent, and a question tied to a law turns t
 - Does the line promise something fun to do? ([Fun First](game-design-laws-experience.md#fun-first))
 - Does the game fall without each of its pillars, and is what sets it apart named? ([Unique Where It Counts](game-design-laws-own-style.md#unique-where-it-counts))
 - Does each pillar name what the player feels, the core feeling among them? ([Game Phases: Concept](game-phases-concept.md#idea))
-- Was the engine picked from the game's needs, and below `autonomous`, by the director? ([Game Onboarding](game-onboarding.md#the-set-up))
+- Was the engine picked from the game's needs, and below `streamer`, by the director? ([Game Onboarding](game-onboarding.md#the-set-up))
 
 ### Gathering
 

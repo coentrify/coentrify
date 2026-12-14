@@ -53,6 +53,7 @@ Everything needs the director's go before it is built: a feature, a bug, docs wo
 - An answer to a question on a ticket in flight is its builder's go on. An answer in refinement makes the ticket ready, and its go comes at the planning.
 - An ask is never the go: the ticket written from it goes on the planning page, and only a go and an agent put it on the plan.
 - Once a ticket has its go, it is built and lands without asking again.
+- At `streamer` agency, a ticket carries its go from the words it was written from, and goes on the plan at once ([Creative Agency: Streaming](../autonomy/creative-agency-streaming.md)).
 - Automatic healing files a heal ticket that carries its go, and the report names it for a veto ([Work Tracking](work-tracking.md#types)).
 - A violation found mid-change is fixed or noted as [Don't Introduce Tech Debt](../behavior/dont-introduce-tech-debt.md) says, and a noted one becomes a debt ticket.
 - The one exception sits at the end of the path: a debt ticket needs no acceptance.
@@ -113,18 +114,13 @@ The director steers, decides and accepts. The agents groom.
 - At landing, a story is archived as it lands, the way debt is. What the director says on what is seen files new tickets, as findings on an accepted story do.
 - An iterative phase accepts at landing, since a piece changes round by round, and a verdict on each round would pile up and go stale.
 - A story marked `accept: at landing`, such as a workshop, a prototype or a trial, lands accepted in any phase.
+- At `streamer` agency, every story lands accepted, and what its `### For The Director` would ask is shown in the reply, never held on the accept list.
 - A story accepted at landing still waits on the accept list while a Done part holds `### For The Director`: what the director must still see or hear before it counts, such as an approval asked for or a sound unheard ([The Done Part](the-done-part.md)).
 - A hygiene check fails a story accepted at landing that stands on the accept list with no such section.
 
 ## Spikes, Workshops And Experiments
 
-Sometimes the right first step is to find out or to try something: that is fine, and it is always named as such before it starts.
-
-- A spike finds out how something is now: its criteria are the questions it must answer, the scout works it, and its findings stand in its Done part. A ticket it informs states the facts it needs and links the spike under Source. A ticket that turns out to need finding out first gets a spike of its own under Depends On: it never changes type.
-- A workshop is refinement: it is held with the director from the refine list, never from the plan, and its outcome is ready tickets, after which it is archived. Whatever needs the director's picks is a workshop and stays on the refine list.
-- A proof of concept or an experiment goes on the plan like any ticket, its criteria the learnings it must bring, and stays apart from the product's code ([Prototype Mode Is Speed First](../behavior/prototype-mode-is-speed-first.md)).
-- A spike, a workshop, a proof of concept or an experiment ends with its findings turned into tickets and refined like any other.
-- Unnamed, work follows the full path.
+Finding out or trying something first is fine, and is always named as a spike, a workshop, a proof of concept or an experiment before it starts ([Work Workflow: Spikes, Workshops And Experiments](work-workflow-spikes-workshops-and-experiments.md)).
 
 ## Tightening
 
@@ -132,6 +128,7 @@ This policy is a starting point. Every deviation that happens anyway is a gap in
 
 ## Related
 
+- [Work Workflow: Spikes, Workshops And Experiments](work-workflow-spikes-workshops-and-experiments.md)
 - [Work Tracking](work-tracking.md)
 - [Agent Roles](agent-roles.md)
 - [Building A Ticket](building-a-ticket.md)

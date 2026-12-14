@@ -13,11 +13,16 @@ The steps differ in who leads and who decides. At every setting, a detail, such 
 - `manual` - the default. The director leads and decides. The agent processes what the director gives, suggests only at gates and checks, and runs its own ideas by the director first ([Docs Hold Only What The Director Decided](../behavior/docs-hold-only-what-the-director-decided.md)).
 - `assisted` - the director leads and decides. When a choice comes up, the agent advises: the options that fit, from the flavors where they exist.
 - `guided` - the agent leads, and the director decides. The agent walks the work and asks for each creative choice, with open questions and picks. The director answers, picks one, or leaves the choice to the agent, whose choice lands under veto.
+- `streamer` - the director leads by a stream of loose words, and the agent decides. Each message is read for its intent, reframed and sharpened, and turned into work that builds and lands with no question and no go in between, under veto.
 - `autonomous` - the agent leads and decides, and the director is a stakeholder. The director's input is the brief and the go, in any shape and any length: a theme, a pitch, a list of elements, a book to adapt. The agent fills every gap, and its choices land in the docs at once, under veto.
 
 ## Asking At Guided
 
 At `guided`, a creative choice is asked one per message, in three parts, while the work goes on ([Creative Agency: Asking At Guided](creative-agency-asking-at-guided.md)).
+
+## Streaming
+
+At `streamer`, a message is read through its noise, turned into tickets that carry their go, and built while the stream goes on ([Creative Agency: Streaming](creative-agency-streaming.md)).
 
 ## The Order
 
@@ -38,6 +43,7 @@ A creative choice draws on its sources in this order, and a later one never bend
 
 ## Related
 
+- [Creative Agency: Streaming](creative-agency-streaming.md)
 - [Creative Agency: Asking At Guided](creative-agency-asking-at-guided.md)
 - [Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md)
 - [Docs Hold Only What The Director Decided](../behavior/docs-hold-only-what-the-director-decided.md)

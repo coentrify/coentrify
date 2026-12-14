@@ -29,6 +29,15 @@ test('a file that names its folders and lists standards on disk passes', () => {
   assert.equal(run().status, 0, run().output);
 });
 
+test('every agency the setting names passes', () => {
+  for (const agency of ['manual', 'assisted', 'guided', 'streamer', 'autonomous']) {
+    setUp({ ...BASE, agency });
+    assert.equal(run().status, 0, agency);
+    project.remove();
+  }
+  project = undefined;
+});
+
 test('a wikiDomain of lowercase letters, digits and hyphens passes', () => {
   setUp({ ...BASE, wikiDomain: 'lamp-2' });
   assert.equal(run().status, 0, run().output);

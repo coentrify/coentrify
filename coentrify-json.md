@@ -46,10 +46,10 @@ The onboarding writes `coentrify.json`, and the director changes it after.
 - `modules` - every standard taken from coentrify, by module, with its state
 - `healing` - who makes a harness change: `automatic` by default, where a subagent makes it, logs it in the healing log and the report names it for a veto, or `review`, where it is filed for the director
 - `update` - what a session does when the installed coentrify is newer than `version`: `automatic` by default, where the agent brings the project up to date at once and reports, or `review`, where it says so and waits for the director's go
-- `push` - who pushes main and its tags: `review`, where the director pushes, or `automatic`, where the agent pushes them as they land ([A Turn's Records Land Together](standards/commits/a-turns-records-land-together.md)). Left out, `push` follows `agency`: `review` at `manual` and `assisted`, and `automatic` at `guided` and `autonomous`.
+- `push` - who pushes main and its tags: `review`, where the director pushes, or `automatic`, where the agent pushes them as they land ([A Turn's Records Land Together](standards/commits/a-turns-records-land-together.md)). Left out, `push` follows `agency`: `review` at `manual` and `assisted`, and `automatic` at `guided`, `streamer` and `autonomous`.
 - `contributor` - left out by default. Set to `true`, the project may file changes at the source.
 - `filing` - for a contributor: `review` by default, where the director looks at an issue before it is filed at the source, or `automatic`, where the subagent files it on its own
-- `agency` - left out by default, which means `manual`. How far the agent goes on its own with a creative choice: `manual`, `assisted`, `guided` or `autonomous` ([Creative Agency](standards/autonomy/creative-agency.md))
+- `agency` - left out by default, which means `manual`. How far the agent goes on its own with a creative choice: `manual`, `assisted`, `guided`, `streamer` or `autonomous` ([Creative Agency](standards/autonomy/creative-agency.md))
 - `libraries` - left out by default. Each library the project contributes to, by name, with its `source` and a `filing` of its own, which takes the values of the project's `filing` ([Library Feedback](standards/docs/library-feedback.md))
 - `visibility` - `private` or `public`, the director's setting, left out by default, which reads as `public`. Only a private repository keeps reference pictures ([Asset Layers: Parts And Stand-Ins](standards/gamedev/asset-layers-parts-and-stand-ins.md#a-real-world-object)). A repository that turns public publishes its history, the reference pictures in it included.
 - `checks` - every base script the project runs from the installed package, by name, with its state, as a standard has one ([Tools](tools/overview.md#base-scripts))
@@ -86,7 +86,7 @@ The Coentrify JSON Check, a base script in the [tools](tools/overview.md), keeps
 - A standard the file lists has to be on disk.
 - A state is `tracked` or `customized`.
 - `healing`, `filing` and `update` are `automatic` or `review`, and `filing` stands only beside `contributor: true`.
-- `agency` is `manual`, `assisted`, `guided` or `autonomous`.
+- `agency` is `manual`, `assisted`, `guided`, `streamer` or `autonomous`.
 - `visibility` is `private` or `public`.
 - A check under `checks` is `tracked` or `customized`, and names a base script the installed package holds.
 - `builders` is a positive whole number.
