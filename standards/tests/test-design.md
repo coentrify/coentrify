@@ -24,13 +24,7 @@ No test depends on state, fixtures or side effects left behind by another. Each 
 
 ## Every Case Earns Its Run
 
-- Each case catches a failure no other case catches.
-- A case another case already covers is merged into it or dropped.
-- Outcomes that differ in result, state or message are distinct, and each keeps a case of its own ([Gestures In Tests](gestures-in-tests.md)).
-- The costlier the run, such as an engine, a browser or a recording, the harder its cases are held to this.
-- The cases a filing's Check proposes are held to it too.
-- Each case runs once, and is shown steady by reasoning over its race sources, since repeated runs cost every branch and still miss a race that comes one run in fifty ([Building A Ticket](../tickets-workflow/building-a-ticket.md#definition-of-done)).
-- Every spec line has one case and every case a line ([The Gap Analysis Of Docs, Specs And Cases](the-gap-analysis-of-docs-specs-and-cases.md)).
+Each case catches a failure no other case catches, runs once and checks a spec line ([Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)).
 
 ## The Browser Suite
 
@@ -57,6 +51,7 @@ Each test type mocks the backend at exactly one layer, never at two for the same
 
 ## Related
 
+- [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)
 - [Test Design: The Browser Suite](test-design-the-browser-suite.md)
 - [The Gap Analysis Of Docs, Specs And Cases](the-gap-analysis-of-docs-specs-and-cases.md)
 - [App-Shield](../architecture/app-shield.md)

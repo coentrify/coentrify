@@ -16,11 +16,14 @@ Patterned prose reads as machine output and annoys the reader. The writing shoul
 - A point is made in one sentence, once.
 - A word the context already gives is dropped: the module, the title or the heading above. A law in the game laws never says game.
 - Reports to the director are brief, a helicopter view: what changed, what needs the director's call. Detail only on request.
+- Brevity never cuts a call that waits on the director, and an item that waits never reads as done.
+- In a procedure, the condition or the warning stands before the step it guards.
 
 ## Length
 
 - A text is trimmed of its fluff, its bloat and its repetition.
 - Fuzzy wording is made exact.
+- A sentence of a product's docs that could stand unchanged in another project's docs is cut, or made concrete with its mechanism or its number.
 - A trim never cuts a point, its meaning or its intent.
 - A text that is long because every point is needed stays long.
 

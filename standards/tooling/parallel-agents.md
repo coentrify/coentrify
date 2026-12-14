@@ -24,6 +24,7 @@ Agents that work at the same time should not conflict.
 - A pass in a working-tree mode names the count of pages it read, so a pass never reads as covering files the check never saw.
 - Agents commit per item and rebase onto main right after each item's commit, a ticket's landing commit in the tickets workflow and never a checkpoint before it, so main's latest is under the next item. A rebase refuses a dirty tree, so the commit comes first.
 - Builders run on the cheaper model.
+- A brief that fails its check on two runs of the cheaper model goes to the stronger model, and the report says so. Difficulty alone never moves a brief up.
 
 ## Watching Agents
 

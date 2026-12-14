@@ -23,11 +23,11 @@ const REFUSAL =
   'Refused: a loop that polls a process by pattern, with pgrep -f or ps | grep, never ends, ' +
   "since the pattern also matches the loop's own shell. " +
   "Wait for the notice the agent's app gives when the run's command exits, " +
-  `or loop on the run's output file with a cap: ${CAPPED_WAIT} (Own Ports, Own Processes).`;
+  `or loop on the run's output file with a cap: ${CAPPED_WAIT} (Own Ports, Own Processes: Waits).`;
 const UNCAPPED_REFUSAL =
   'Refused: a loop that waits on a file with no cap waits for hours when the line never comes. ' +
   `Give the wait a cap, a timeout, a counter or a deadline: ${CAPPED_WAIT}, ` +
-  "or wait for the notice the agent's app gives when the run's command exits (Own Ports, Own Processes).";
+  "or wait for the notice the agent's app gives when the run's command exits (Own Ports, Own Processes: Waits).";
 const LOOP = /(?:^|[\s;&|({'"`])(?:while|until)\s/g;
 const LOOP_END = /(?:^|[\s;&|'"`])done\b/;
 const PGREP_FULL = /\bpgrep\s+(?:-[\w,]+\s+|--\w[\w-]*\s+)*?(?:-\w*f\w*|--full)\b/;

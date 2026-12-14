@@ -10,7 +10,7 @@ A story is built whole by one agent, whose context holds that story alone. A bui
 
 - Builds one story in a worktree of its own: the story's tickets in order, one in flight, each ticket squashed into one commit of its own.
 - Ends at its story's landing, every landing, a rework's included, with no wait for the verdict. The builder's session and branch go as [Parallel Agents](../tooling/parallel-agents.md#cleanup) says.
-- A rework gets a fresh builder in a worktree of its own from main, briefed like any story. The commits, the Done parts and the rework's tickets are the fresh builder's handover.
+- A rework gets a fresh builder in a worktree of its own from main, briefed like any story. The commits, the Done parts and the rework's tickets are the fresh builder's handover. The fresh builder redoes nothing, and checks each inherited claim of verified once against the real artifact.
 - Never carries on into a next story and is never compacted: a next story gets a fresh builder, since the code, the docs and the Done parts hold what it needs.
 - Never judges its own context: a story is sized in refinement to fit one. A builder that stops anyway is replaced by a fresh one on the same worktree, the commits and the Done parts its handover.
 - While one of its tickets waits on a question ([Building A Ticket](building-a-ticket.md#building)), the builder reports the question to its conductor and builds the story's ready tickets on.

@@ -11,6 +11,7 @@ More worktrees could be using the same machine.
 - Each project gets a fixed, random 5-digit port (e.g. `41737`) for the agent's servers, stable so launch configs and tooling can rely on it, and different per project so parallel agents never collide.
 - The framework's default port stays free for the director, who tests the build by hand with a separate `npm start`.
 - Never fall back to the default port, and never reuse a server that already listens on a port: it may be the director's app, another project, or stale code.
+- A server of one's own counts as ready once a read-only check shows it serves the right build and is usable, its migrations and its seed done, and never when its port merely answers.
 - The project's wiki is the one server reused where it answers on its own port, since it runs from the main checkout for the whole day ([VitePress Wiki](../tooling/vitepress-wiki.md)).
 - A session in a worktree can find the launch config's port taken by another session's server. The session adds an entry of its own on a free port for the run and leaves that entry out of the commit.
 
@@ -28,10 +29,7 @@ A pattern kill that looks local can hit a process of the director's that runs th
 
 ## Wait On Your Own
 
-- A background run is waited for by the notice the agent's app gives when its command exits, or by a loop on the run's output file with a cap, such as `timeout 600 sh -c 'until [ -s run.log ]; do sleep 5; done'`.
-- Every wait holds a cap, a timeout, a counter or a deadline, so a line the run never prints ends the wait in time.
-- A loop never polls a process by pattern, with `pgrep -f` or `ps | grep`. The agent's app runs the loop in a shell whose command line holds the pattern, so the pattern matches the loop's own shell, and the loop never ends.
-- The Wait Gate, a base script in the tools, refuses a loop that polls a process by pattern, and a loop that waits on a file with no cap, before it runs.
+A wait on a run of one's own holds a cap and never polls a process by pattern ([Own Ports, Own Processes: Waits](own-ports-own-processes-waits.md)).
 
 ## Stop What You Started
 
@@ -40,6 +38,7 @@ A pattern kill that looks local can hit a process of the director's that runs th
 
 ## Related
 
+- [Own Ports, Own Processes: Waits](own-ports-own-processes-waits.md)
 - [Start Playwright On A Clean Port](../tooling/start-playwright-on-a-clean-port.md)
 - [VitePress Wiki](../tooling/vitepress-wiki.md)
 - [General Working Rules](general-working-rules.md)

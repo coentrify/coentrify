@@ -52,7 +52,7 @@ for (const command of REFUSES) {
   test(`refuses ${command}`, () => {
     const result = gate(command);
     assert.equal(result.status, 2);
-    assert.match(result.output, /\(Own Ports, Own Processes\)/);
+    assert.match(result.output, /\(Own Ports, Own Processes: Waits\)/);
     assert.match(result.output, /timeout 600 sh -c/);
   });
 }
@@ -69,6 +69,6 @@ for (const command of UNCAPPED) {
     const result = gate(command);
     assert.equal(result.status, 2);
     assert.match(result.output, /waits on a file with no cap/);
-    assert.match(result.output, /\(Own Ports, Own Processes\)/);
+    assert.match(result.output, /\(Own Ports, Own Processes: Waits\)/);
   });
 }

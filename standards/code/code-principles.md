@@ -26,6 +26,11 @@ Code with a single responsibility per piece stays stable.
   - The source declares what it grants in configuration (`enablesExport: true` on the granting plan), and a mapper of its own resolves it.
 - A target flag that names its source (`isWaitingForX`) is fundamentally bad design. The pattern applies to every modifier, permission and feature flag.
 
+## Reader Load
+
+- A layer that only passes a call on, such as a wrapper with one caller or an adapter with one implementation, is folded into its caller, apart from a seam a standard asks for ([Thin Wrappers In CI And Hooks](../scripts/thin-wrappers-in-ci-and-hooks.md)).
+- State takes the narrowest scope that serves it, so a reader finds where a value comes from and what changes it in one place.
+
 ## Related
 
 - [Per-Application Split Over Shared Branching](../architecture/per-application-split-over-shared-branching.md)

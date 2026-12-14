@@ -8,6 +8,9 @@ A pattern captured once protects the whole codebase and every later session.
 
 ## How To Apply
 
+- A finding from a reviewer, a model or a checker is a claim until a run or the code repeats it.
+- A finding the code does not repeat is dismissed with its disproof, such as the run or the line that shows it wrong.
+- A finding that touches security or the user's data goes to the director, whatever its proof.
 - On any finding, look for sibling instances before treating it as isolated.
 - When a finding is a pattern:
   - The pattern goes to healing, the way `healing` says: a review check so future reviews catch it ([Pre-Empt Recurring Code-Review Nits](../code/pre-empt-recurring-code-review-nits.md)), or a standard on how to do it properly ([Always Make No Mistakes](always-make-no-mistakes.md)). When unsure of the correct approach, the director is asked before it is codified.

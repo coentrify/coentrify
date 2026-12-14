@@ -20,6 +20,7 @@ A thing designed as one whole leaves its small parts undecided: a surface withou
 - Engineering from the need, from first principles, for a thing whose world has rules other than reality's. For a thing that exists, engineering from the need reinvents the wheel.
 - A UI is composed the same way: a page into its regions, a region into its components, a component into its parts.
 - Each part picks its own approach. A car is composed from references, and its signature gadget is invented: Unique Where It Counts decides which parts are invented, and the rest follows best practice ([Unique Where It Counts](../architecture/unique-where-it-counts.md)).
+- A part with no precedent that is costly to undo, such as a data shape or a boundary between modules, is sketched in two different shapes before one is built. The pick is the shape where each piece of state has one owner and a caller needs to know least.
 
 ### References
 

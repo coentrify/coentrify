@@ -19,6 +19,8 @@ Done means it works, and only the matching check shows that.
   - seen: a capture or a run was looked at
   - known: a page or a standard says it
   - argued: reasoned alone, with nothing run or looked at
+  - inconclusive: a run that settled nothing, which is never a pass
+- A proof run in a stand-in, such as the development build for a packaged app, names each step the real target takes that the stand-in skips, and those steps stay unverified.
 - A claim argued alone is named so, never folded into a line such as "the rest holds up".
 
 ## Related

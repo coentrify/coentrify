@@ -12,7 +12,7 @@ A change report proves a change and shows how far it spread, so the work is revi
 - TLDR - what / where / fix, three lines, in a callout.
 - The Problem (feature: *Before*) - what the user saw, with a screenshot.
 - Context & Reproduction - conditions, where it appears, steps, expected vs actual.
-- Analysis - root cause in a sentence or two. A bug is smoke, name the fire.
+- Analysis - root cause in a sentence or two. A bug is smoke, name the fire. A risky change names the one fact it is safe because of, and proves it with a run, or marks it unproven.
 - The Sweep - grep for siblings of the same pattern. Record what else was affected (screenshots) and what was verified clean. The sweep is what earns trust.
 - The Fix (feature: *After*) - what changed, with before/after images at every location the sweep named.
 - Verification - how the fix was confirmed: test added, e2e, type check, manual. Never an unconfirmed fix.
@@ -32,6 +32,7 @@ Where a project keeps a changelog per version, that page is the record and no ch
 - Run the enumerate-first sweep before declaring the pattern closed.
 - Capture proof and verify before reporting.
 - Never soften a state in the proof.
+- A report, a chart or a summary that leaves items out names what it left out, and never leaves out a failure or an open gap ([Don't Filter Data Without A Spec](../behavior/dont-filter-data-without-a-spec.md)).
 
 ## Related
 

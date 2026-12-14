@@ -1,6 +1,6 @@
 # Propagate Renames And Convention Changes Everywhere
 
-When you rename a concept, file, route or label, update every reference in the same change: sibling docs, links, specs, labels. Never fix one reference and wait to be told to "align the others". A changed doc or code convention updates every page that states it in the same change, and its existing occurrences go to a sweep, filed as debt ([Sweeps Enumerate Into Tech-Debt First](sweeps-enumerate-into-tech-debt-first.md)). A new concept, or a change to one, updates in the same change every page that states a rule the concept bends.
+When you rename a concept, file, route or label, update every reference in the same change: sibling docs, links, specs, labels. Never fix one reference and wait to be told to "align the others". A changed doc or code convention updates every page that states it in the same change, and its existing occurrences go to a sweep, filed as debt ([Sweeps Enumerate Into Tech-Debt First](sweeps-enumerate-into-tech-debt-first.md)). A new concept, or a change to one, updates in the same change every page that states a rule the concept bends. A new internal interface moves every caller over and deletes the old one in the same change, with no layer kept for compatibility where nothing outside the codebase depends on it.
 
 ## Why
 

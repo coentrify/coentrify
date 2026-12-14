@@ -35,6 +35,7 @@ A line without a case is a claim no one checks. A case without a line checks wha
 ## A Check That Cannot Fail
 
 - A story that renders a state with no expectation checks nothing, and gets an expectation or goes.
+- A check that still passes after the code it covers changed may describe code that no longer exists. A change to covered code rereads the check against the new code, and a failure is replayed on the real code to tell drift from a bug.
 
 ## The Done Part
 

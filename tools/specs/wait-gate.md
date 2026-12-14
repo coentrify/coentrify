@@ -1,6 +1,6 @@
 # Wait Gate
 
-The base script of a hook that refuses a wait that never ends, a loop that polls a process by pattern or waits on a file with no cap, and its spec ([Own Ports, Own Processes](../../standards/behavior/own-ports-own-processes.md#wait-on-your-own)).
+The base script of a hook that refuses a wait that never ends, a loop that polls a process by pattern or waits on a file with no cap, and its spec ([Own Ports, Own Processes: Waits](../../standards/behavior/own-ports-own-processes-waits.md)).
 
 ## The Base Script
 
@@ -19,7 +19,7 @@ The base script of a hook that refuses a wait that never ends, a loop that polls
 
 - The hook refuses a `while` or `until` loop that runs `pgrep` with `-f` or `--full`, or `ps` piped into `grep`, in its condition or its body.
 - The agent's app runs a command in a shell whose command line holds the whole command, so the pattern matches the loop's own shell, and the loop never ends.
-- The refusal names Own Ports, Own Processes and the fix: wait for the notice the agent's app gives when the run's command exits, or loop on the run's output file with a cap, `timeout 600 sh -c 'until [ -s run.log ]; do sleep 5; done'`.
+- The refusal names Own Ports, Own Processes: Waits and the fix: wait for the notice the agent's app gives when the run's command exits, or loop on the run's output file with a cap, `timeout 600 sh -c 'until [ -s run.log ]; do sleep 5; done'`.
 - The hook also refuses a `while` or `until` loop that waits on a file, with `grep -q` or a test such as `[ -s run.log ]`, and holds no cap: a `timeout`, a counter or a deadline. A line the run never prints keeps such a loop waiting for hours.
 - The refusal names the fix: give the wait a cap, `timeout 600 sh -c 'until [ -s run.log ]; do sleep 5; done'`, or wait for the notice the agent's app gives when the run's command exits.
 - A single `pgrep -f` outside a loop passes, and so do a capped wait on a file and a loop on its input.
