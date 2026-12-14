@@ -1,7 +1,7 @@
 // The session check prints the name to set when the project adopts Name The Session After Its Project.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,4 +34,28 @@ test('the day turns at 04:00, so 03:59 names the day before', () => {
 
 test('a project without the standard gets no name line', () => {
   assert.doesNotMatch(check({ modules: { behavior: {} } }, '2026-12-07T13:00'), /Name this session/);
+});
+
+// The whole output of a check run with coentrify installed at a version, and npm's latest given.
+function checkInstalled(config, installed, latest) {
+  mkdirSync(join(root, 'node_modules', 'coentrify'), { recursive: true });
+  writeFileSync(join(root, 'node_modules', 'coentrify', 'package.json'), JSON.stringify({ name: 'coentrify', version: installed }));
+  writeFileSync(join(root, 'coentrify.json'), JSON.stringify(config));
+  const result = spawnSync(process.execPath, [BIN, 'check', '--latest', latest], { cwd: root, encoding: 'utf8' });
+  assert.equal(result.status, 0);
+  return result.stdout;
+}
+
+test('with update on automatic, a newer version on npm names the raise with no other go', () => {
+  const output = checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.5');
+  assert.match(output, /0\.7\.5 is out, and the project and the installed coentrify are at 0\.7\.0/);
+  assert.match(output, /no other go\. Next step: raise coentrify with npm install --save-dev coentrify@latest/);
+});
+
+test('with update on review, a newer version on npm waits for the go', () => {
+  assert.match(checkInstalled({ version: '0.7.0', update: 'review' }, '0.7.0', '0.7.5'), /waits for their go\. Next step: ask for it, then raise coentrify/);
+});
+
+test('a project at the latest version hears nothing of npm', () => {
+  assert.equal(checkInstalled({ version: '0.7.5' }, '0.7.5', '0.7.5'), '');
 });

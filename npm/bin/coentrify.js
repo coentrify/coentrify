@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -24,10 +25,15 @@ const GAME = 'game';
 const EXTRACT_FLAVORS = 'extract-flavors';
 const AUTOMATIC_STEP = `${CONFIG} has update on automatic, the director's setting, so the update runs with no other go. Next step: ${UPDATE_STEP}. With builders at work, the conductor hands it to an agent of its own, and a builder leaves it to the conductor.`;
 const REVIEW_STEP = `${CONFIG} has update on review, the director's setting, so the update waits for their go. Next step: ask for it, then ${UPDATE_STEP}`;
+const RAISE_STEP = `${CONFIG} has update on automatic, the director's setting, so the update runs with no other go. Next step: raise coentrify with ${RAISE}, then ${UPDATE_STEP}`;
+const RAISE_REVIEW_STEP = `${CONFIG} has update on review, the director's setting, so the update waits for their go. Next step: ask for it, then raise coentrify with ${RAISE} and ${UPDATE_STEP}`;
 const USAGE ='usage: npx coentrify [make-no-mistakes | update | explain | check | game [input] | extract flavors [game] | weigh]';
 const HEADER = `coentrify - spec-driven development, ${WIKI}`;
 const SESSION_NAME_STANDARD = 'name-the-session-after-its-project';
 const AT_FLAG = '--at';
+const LATEST_FLAG = '--latest';
+const LOOKUP_TIMEOUT = 8000;
+const VERSION = /^\d+\.\d+\.\d+$/;
 const DAY_TURNS_AT_HOUR = 4;
 const HOUR = 60 * 60 * 1000;
 const GO = "The director's words carry the go. Where they did not ask for a part of the step, such as the install, ask the director first.";
@@ -73,6 +79,18 @@ function sessionDay(moment) {
   return `${day.toLocaleString('en-US', { month: 'short' }).toLowerCase()} ${day.getDate()}`;
 }
 
+// The latest version on npm: the version after --latest, for a test, or else npm's answer within a few seconds.
+// Offline, or on any error, the answer is none, and the check says nothing of it.
+function latestVersion(args) {
+  const index = args.indexOf(LATEST_FLAG);
+  if (index !== -1) {
+    return args[index + 1];
+  }
+  const result = spawnSync('npm', ['view', PACKAGE, 'version'], { encoding: 'utf8', timeout: LOOKUP_TIMEOUT, shell: process.platform === 'win32' });
+  const version = (result.stdout ?? '').trim();
+  return result.status === 0 && VERSION.test(version) ? version : null;
+}
+
 // The moment of the check: now, or the local date and time after --at, for a test.
 function clock(args) {
   const index = args.indexOf(AT_FLAG);
@@ -85,7 +103,7 @@ function check(args) {
     return;
   }
   const config = readJson(CONFIG);
-  checkVersion(config);
+  checkVersion(config, args);
   if (Object.values(config.modules ?? {}).some((standards) => SESSION_NAME_STANDARD in standards)) {
     console.log(
       `Name this session: <project> - ${sessionDay(clock(args))}, with the project's display name for <project>, by Name The Session After Its Project, ${SOURCE}/standards/behavior/${SESSION_NAME_STANDARD}.md`,
@@ -93,7 +111,7 @@ function check(args) {
   }
 }
 
-function checkVersion(config) {
+function checkVersion(config, args) {
   if (!existsSync(INSTALLED_MANIFEST)) {
     const declared = existsSync(PROJECT_MANIFEST) && PACKAGE in (readJson(PROJECT_MANIFEST).devDependencies ?? {});
     console.log(`coentrify: the project uses coentrify, and it is not installed. Install it with ${declared ? DEPENDENCIES_INSTALL : INSTALL}.`);
@@ -110,6 +128,12 @@ function checkVersion(config) {
     console.log(migrations(project, installed).join('\n'));
   } else if (compare(installed, project) < 0) {
     console.log(`coentrify: ${CONFIG} is at ${project}, ahead of the installed coentrify ${installed}. Install it with ${INSTALL}@${project}.`);
+  } else {
+    const latest = latestVersion(args);
+    if (latest && compare(latest, installed) > 0) {
+      console.log(`coentrify: ${latest} is out, and the project and the installed coentrify are at ${installed}.`);
+      console.log(update === AUTOMATIC ? RAISE_STEP : RAISE_REVIEW_STEP);
+    }
   }
 }
 

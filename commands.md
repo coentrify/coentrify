@@ -36,10 +36,10 @@ Any question about what coentrify is. Explain from the [readme](readme.md), the 
 
 Any request to bring the project up to date. The update script from the [tools](tools/overview.md) works out what changed since the project's version, and the agent handles what needs judgment.
 
-With `update` on `automatic`, the director's setting in `coentrify.json`, the session check starts the update when the installed coentrify is newer than the project, with no other go. Nothing is raised then: the installed version is the one to reach. With builders at work, the conductor hands the update to an agent of its own, and a builder leaves it to the conductor.
+With `update` on `automatic`, the director's setting in `coentrify.json`, the session check starts the update when the installed coentrify is newer than the project, or when npm has a newer coentrify than the one installed, with no other go. Where the installed one is newer, nothing is raised: it is the version to reach. Where npm has a newer one, the update raises coentrify first. With builders at work, the conductor hands the update to an agent of its own, and a builder leaves it to the conductor.
 
 - In the tickets workflow, file a heal ticket first, commit the update under its id, and land it archived like any heal ticket ([Work Tracking](standards/tickets-workflow/work-tracking.md)).
-- Raise coentrify to its latest version, `npm install --save-dev coentrify@latest`, unless the session check started the update.
+- Raise coentrify to its latest version, `npm install --save-dev coentrify@latest`, unless the session check started the update for an installed coentrify newer than the project.
 - Run the update script from the installed package for the plan, `node node_modules/coentrify/src/tools/scripts/coentrify-update.mjs`, and read the [changelog](changelog/overview.md) from the project's version on. The script fetches the project's version from npm to compare with.
 - A project from before 0.1.0 sets coentrify up again, the way the [onboarding](onboarding.md#an-earlier-coentrify) says for an earlier coentrify.
 - Read `standards/decisions.md` for the reasoning behind the earlier choices.

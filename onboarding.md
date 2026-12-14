@@ -29,6 +29,8 @@ The closing reply of a project's first setup shows the full banner in its place.
 Humans direct. Systems check. Agents work.
 ```
 
+An update the session check starts shows the banner once in the session, at the close of the update, and only when the project was out of date. A compaction, a resume and a check that found nothing show none.
+
 ## Analyze
 
 Read the project before asking anything.
@@ -127,9 +129,9 @@ The entry point also says to read the Core Rules again after a compaction. An ag
 
 ### The Session Check
 
-Every session starts with `coentrify check`. The check says when `coentrify.json` is behind the installed coentrify, and what changed in between, and it never blocks. Where the project adopts [Name The Session After Its Project](standards/behavior/name-the-session-after-its-project.md), the check's last line gives the session's name, and the agent sets it. With `update` on `automatic`, the director's setting, the agent then brings the project up to date at once ([Commands](commands.md#coentrify-update)).
+Every session starts with `coentrify check`, once. The check says when `coentrify.json` is behind the installed coentrify, and what changed in between, and when npm has a newer coentrify than the one installed, and it never blocks. Where the project adopts [Name The Session After Its Project](standards/behavior/name-the-session-after-its-project.md), the check's last line gives the session's name, and the agent sets it. With `update` on `automatic`, the director's setting, the agent then raises coentrify where npm has a newer one, and brings the project up to date at once ([Commands](commands.md#coentrify-update)). A project at the latest version hears nothing, and the session goes on.
 
-- Where the agent has a session start hook, such as Claude Code, the hook runs the check through the project's npm scripts ([Thin Wrappers In CI And Hooks](standards/scripts/thin-wrappers-in-ci-and-hooks.md)).
+- Where the agent has a session start hook, such as Claude Code, the hook runs on `startup` alone, never on a compaction or a resume, and runs the check through the project's npm scripts ([Thin Wrappers In CI And Hooks](standards/scripts/thin-wrappers-in-ci-and-hooks.md)).
 - Elsewhere, the entry point asks for the check at the start of a session, and for the session's name it prints.
 - A session that starts without `node_modules`, such as one in a fresh cloud container, runs `npm install` first, and the entry point says so.
 
