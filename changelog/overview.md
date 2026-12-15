@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.7.6](0.7.6.md) - a machine that runs on its own, and a builder that takes its next story where no fresh session starts
 - [0.7.5](0.7.5.md) - what an engineering skills set taught: root causes, unattended runs, vetted numbers and rerunnable scripts
 - [0.7.4](0.7.4.md) - generated worlds, deterministic simulation, navigation, scatter and mesh optimization
 - [0.7.3](0.7.3.md) - visual effects, the gap analysis method, removed specs named, and an adoption beside work in flight
