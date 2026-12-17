@@ -33,9 +33,34 @@ A walk of an imaginary game, Last Ferry, with a default user and no persona: a d
 - Relaying by hand is slow, about a minute a step, and each agent turn costs about 75 thousand tokens of context. A runner in code routes the two agents, with lean prompts.
 - The struggle shows in the trace: three failed searches for the time, a raft that ignored the user. Emotion is derived from it.
 
+### The Player
+
+The walk becomes a player that learns, built from one loop and its memory, never a catalog of needs.
+
+- The loop: what the player knows, a question, the options, an action, the result, a reading of it, and new questions.
+- The primitives are fixed: ask, list the options, look, recall, act, read a result, and judge whether a thing is interesting. Every need emerges from running them.
+- A small local model takes each step, briefed fresh every time with the player's short-term memory.
+- Code holds the memory: short-term with a hard cap, long-term facts, and skills.
+- A skill is a procedure that worked, compiled into a routine that runs with no model call, so a known step is skipped and the player grows fast enough to win a fight.
+- The model wakes on a surprise, a result that breaks a prediction.
+- The persona enters at whether a thing is interesting, which picks the questions worth chasing, through the flavors.
+- One player walks two worlds: the design, answered by the world agent before anything is built, and later the build, through the screen and real inputs.
+
+### The Findings Of The Loop
+
+- A question that stays open with no option left is a missing need.
+- An answer given before its question exists is underwhelm.
+- Open questions past the cap are overwhelm.
+- Uncertainty before an action, such as whether a key talks or hits, is a concern.
+- The tension over time reads as curiosity, frustration, boredom or overwhelm, through Curiosity As An Information Gap, Cognitive Load, Flow and Optimal Arousal.
+- The steps until a skill compiles measure how fast the game is learned, a skill that breaks measures inconsistency, and the rate of surprises measures predictability.
+- A part the player never used is no finding.
+
 ### Next
 
 - A default walk runs with no persona and no context, as the test run did.
+- The runner takes any model behind one interface: a local model on the director's machine, a stand-in here.
+- The Thought Walk is rewritten around the loop, and the player may grow into a module or a tool of its own.
 - Personas as systems of their own, with their spec and layers.
 - Emotion as a result of the struggle in the trace, such as frustration from failed searches and boredom from repetition, driven by the psychology module's findings.
 - The proof from the director's project, folded in as lessons.
