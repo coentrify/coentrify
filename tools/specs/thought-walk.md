@@ -13,7 +13,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 
 - `tools/scripts/thought-walk.mjs` in the installed package runs as `node node_modules/coentrify/src/tools/scripts/thought-walk.mjs --design <file> --model <command> --trace <file>`, with `--design` once per file of the design.
 - A model is a shell command that reads its prompt on standard input and prints its reply, so a project names its own, such as a small local model's runner.
-- `--world <graph.json>` walks a world graph in place of the design, its looks and moves read by code ([World Graph](world-graph.md)).
+- `--world <graph.json>` walks a world graph of one part, a module or a feature, in place of the design, its looks and moves read by code ([World Graph](world-graph.md)).
 - `--world-model` gives the world a model of its own, the player's unless given.
 - `--steps` limits the walk, 40 unless given, and `--cap` the questions on the mind, 4 unless given.
 - Another stack builds the walk from this spec, and a project that needs one of its own marks `thought-walk` as `customized` under `checks` in `coentrify.json`.

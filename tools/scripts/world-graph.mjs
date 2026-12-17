@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// The World Graph: compiles a game's design into a graph a thought walk queries, so what the world holds is read
-// by code and never guessed by a model (The Thought Walk).
+// The World Graph: compiles one part of a game's design, a module or a feature, into a graph a thought walk queries,
+// so what the part holds is read by code and never guessed by a model (The Thought Walk). A whole design walks as
+// text, since a small part compiles and reviews reliably and a person can own its graph.
 //
 // usage: world-graph.mjs --design <file> [--design <file>...] --model <command> [--review-model <command>]
 //        --out <file>

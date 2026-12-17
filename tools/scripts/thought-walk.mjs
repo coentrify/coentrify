@@ -12,7 +12,7 @@
 // what it is trying to do and what it most wants to chase, so a step that chases something else is a distracted
 // one, and a question that once mattered most and slipped from the mind is dropped. The world, a model briefed fresh with the design and the walk so far, answers
 // each action with only what the player perceives, names each part the design leaves open, and ends the game.
-// Given a world graph in place of the design (World Graph), code answers a look or a move from the graph, so a
+// Given a world graph of one part in place of the design (World Graph), code answers a look or a move from the graph, so a
 // thing the design leaves out is never there, and a model only routes the action to a thing within reach and
 // plays the rules of a thing the player acts on.
 // A model is a shell command that reads its prompt on standard input and prints its reply, such as a local

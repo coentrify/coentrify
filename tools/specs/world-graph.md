@@ -1,6 +1,6 @@
 # World Graph
 
-The base script that compiles a game's design into a graph a thought walk queries, and its spec ([The Thought Walk](../../standards/tests/the-thought-walk.md)). What the world holds is read by code, and a model only compiles the graph once and plays the rules of a thing the player acts on.
+The base script that compiles one part of a game's design, a module or a feature, into a graph a thought walk queries, and its spec ([The Thought Walk](../../standards/tests/the-thought-walk.md)). What the world holds is read by code, and a model only compiles the graph once and plays the rules of a thing the player acts on.
 
 ## Parts
 
@@ -13,7 +13,8 @@ The base script that compiles a game's design into a graph a thought walk querie
 
 ## The Base Script
 
-- `tools/scripts/world-graph.mjs` in the installed package runs as `node node_modules/coentrify/src/tools/scripts/world-graph.mjs --design <file> --model <command> --out <graph.json>`, with `--design` once per file of the design.
+- `tools/scripts/world-graph.mjs` in the installed package runs as `node node_modules/coentrify/src/tools/scripts/world-graph.mjs --design <file> --model <command> --out <graph.json>`, with `--design` once per file of the part.
+- A part is a module or a feature, never a whole game: a small part compiles and reviews reliably, and a person can own its graph. A whole design walks as text.
 - A model is a shell command that reads its prompt on standard input and prints its reply, as for the Thought Walk.
 - `--review-model <command>` reviews the compiled graph once with a stronger model.
 - The graph is a JSON file a person can read and correct by hand before a walk.

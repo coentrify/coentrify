@@ -90,6 +90,9 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 
 The world becomes a model to query, the way a game's state is read through an API.
 
+- A walk picks its world: the text of the design by default, a graph of one part, a module or a feature, or the build once it runs.
+- A graph is never compiled for a whole game: a small part compiles and reviews reliably, and a person can own its graph.
+
 - The design is compiled once into a graph: places, what is visible from each, the HUD, controls, items, characters and rules, each node citing the line of the design it comes from.
 - A look is a lookup in code: the HUD lists what the graph gives it, so a missing clock is a fact and never a model's guess.
 - A field the design leaves empty is undefined by code, a finding on the design before any walk runs.
