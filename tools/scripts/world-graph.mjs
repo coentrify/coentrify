@@ -9,9 +9,11 @@
 // anywhere and from where, the values it holds that can change, such as a clock's time, the rules of what happens
 // when the player acts on it, the rules that run on their own as time passes, and a phrase copied from the design
 // as its source. A path leads both ways. A hidden node holds what the rules need and the player cannot perceive, such
-// as the time of day in a game with no clock on screen, and is never within reach. Code then checks the graph: a node whose source does not stand in a line of the design is
-// dropped as made up, and a link to no node is dropped. The graph is written as JSON, and the check prints what it
-// dropped. A node with no rules is no finding here: a part of the design is open only once a player acts on it.
+// as the time of day in a game with no clock on screen, and is never within reach. Code then checks the graph: a
+// node whose source does not stand in a line of the design is sent back to the model once for a phrase copied from
+// the design, and dropped as made up when it still stands in no line, and a link to no node is dropped. The graph is
+// written as JSON, and the check prints what it dropped. A node with no rules is no finding here: a part of the
+// design is open only once a player acts on it.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
@@ -66,6 +68,31 @@ export function parse(reply) {
   }
 }
 
+// Asks the model once more for a source copied from the design, for each node whose source stands in no line.
+export const repair = (nodes, design) =>
+  `The source of each node below is not in the game design. For each node, copy a phrase of at most 12 words word for word from one line of the design, where the node comes from, or reply none for a node the design does not hold. Reply with JSON alone, in this shape:
+[{"id": "<the node's id>", "source": "<the phrase, or none>"}]
+
+The nodes:
+${nodes.map((node) => `- ${node.id}: ${node.name}. ${node.is ?? ''}`).join('\n')}
+
+The design:
+${design}`;
+
+// Puts the sources of a repair reply on the nodes they name.
+export function resourced(raw, reply) {
+  const start = reply.indexOf('[');
+  const end = reply.lastIndexOf(']');
+  let fixes = [];
+  try {
+    fixes = start === -1 || end <= start ? [] : JSON.parse(reply.slice(start, end + 1));
+  } catch {
+    fixes = [];
+  }
+  const sources = new Map((Array.isArray(fixes) ? fixes : []).filter((fix) => typeof fix?.id === 'string' && typeof fix.source === 'string').map((fix) => [fix.id, fix.source]));
+  return { ...raw, nodes: raw.nodes.map((node) => (sources.has(node?.id) ? { ...node, source: sources.get(node.id) } : node)) };
+}
+
 const values = (state) =>
   Object.fromEntries(
     Object.entries(state !== null && typeof state === 'object' && !Array.isArray(state) ? state : {})
@@ -79,7 +106,7 @@ export function check(raw, design) {
   const dropped = [];
   const nodes = [];
   for (const node of Array.isArray(raw?.nodes) ? raw.nodes : []) {
-    if (typeof node?.id !== 'string' || typeof node.name !== 'string' || typeof node.is !== 'string') {
+    if (typeof node?.id !== 'string' || typeof node.name !== 'string' || (typeof node.is !== 'string' && node.hidden !== true)) {
       dropped.push({ id: node?.id ?? null, reason: 'no id, name or perception' });
     } else if (typeof node.source !== 'string' || !sourced(node.source, design)) {
       dropped.push({ id: node.id, reason: `its source is not in the design: ${node.source ?? 'none'}` });
@@ -89,7 +116,7 @@ export function check(raw, design) {
       nodes.push({
         id: node.id,
         name: node.name,
-        is: node.is,
+        is: typeof node.is === 'string' ? node.is : '',
         at: typeof node.at === 'string' ? node.at : null,
         leads: strings(node.leads),
         anywhere: node.anywhere === true,
@@ -206,7 +233,16 @@ if (isEntryPoint(import.meta.url)) {
   if (raw === undefined) {
     refuse(`the model gave no graph as JSON:\n${result.stdout.slice(0, 500)}`, 1);
   }
-  const { graph, dropped } = check(raw, design);
+  const unsourced = (Array.isArray(raw.nodes) ? raw.nodes : []).filter((node) => typeof node?.id === 'string' && (typeof node.source !== 'string' || !sourced(node.source, design)));
+  let fixed = raw;
+  if (unsourced.length > 0) {
+    const again = spawnSync(values.model, { shell: true, input: repair(unsourced, design), encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+    if (again.status !== 0) {
+      refuse(`the model command failed: ${values.model}\n${again.stderr}`, 1);
+    }
+    fixed = resourced(raw, again.stdout);
+  }
+  const { graph, dropped } = check(fixed, design);
   if (graph.start === null) {
     refuse(`the graph names no place to start in that it holds. Compile it again, or name its start by hand in the JSON.`, 1);
   }

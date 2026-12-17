@@ -33,10 +33,12 @@ const GRAPH = {
   ],
 };
 
-// Compiles the design with a fake model that replies the graph given, and returns the result and the graph written.
-function compile(graph = GRAPH, reply = (text) => text) {
+// Compiles the design with a fake model that replies the graph given, and a repair reply when asked for sources
+// again, and returns the result and the graph written.
+function compile(graph = GRAPH, reply = (text) => text, fixes = '[]') {
   project = new Project();
-  project.write('fake-model.mjs', `process.stdin.resume(); process.stdin.on('end', () => console.log(${JSON.stringify(reply(JSON.stringify(graph)))}));`).write('design.md', DESIGN);
+  const fake = `let text = ''; process.stdin.on('data', (chunk) => (text += chunk)); process.stdin.on('end', () => console.log(text.startsWith('The source of each node') ? ${JSON.stringify(fixes)} : ${JSON.stringify(reply(JSON.stringify(graph)))}));`;
+  project.write('fake-model.mjs', fake).write('design.md', DESIGN);
   const result = project.run('world-graph.mjs', '--design', 'design.md', '--model', `${process.execPath} ${join(project.root, 'fake-model.mjs')}`, '--out', 'graph.json');
   let written;
   try {
@@ -52,6 +54,22 @@ test('a compiled graph is written, and a node whose source is not in the design 
   assert.equal(status, 0, output);
   assert.deepEqual(graph.nodes.map((kept) => kept.id), ['beach', 'fork', 'rope', 'goal', 'phone']);
   assert.match(output, /dropped clock: its source is not in the design/);
+});
+
+test('a node whose source is not in the design is sent back once, and kept when its new source stands in the design', () => {
+  const { output, graph } = compile(GRAPH, (text) => text, JSON.stringify([{ id: 'clock', source: 'a health bar at the bottom left' }]));
+  assert.ok(graph.nodes.some((kept) => kept.id === 'clock'));
+  assert.doesNotMatch(output, /dropped clock/);
+});
+
+test('a hidden node keeps without a perception, and a shown one without it is dropped', () => {
+  const extra = [
+    { id: 'time', name: 'the time of day', hidden: true, state: { time: '14:00' }, source: 'The beach where the player starts' },
+    { id: 'ghost', name: 'a ghost', source: 'The beach where the player starts' },
+  ];
+  const { graph, output } = compile({ ...GRAPH, nodes: [...GRAPH.nodes, ...extra] });
+  assert.equal(graph.nodes.find((kept) => kept.id === 'time').is, '');
+  assert.match(output, /dropped ghost: no id, name or perception/);
 });
 
 test('a link to no node is dropped, and a path leads both ways', () => {

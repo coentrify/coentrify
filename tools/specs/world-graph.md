@@ -32,7 +32,8 @@ The base script that compiles a game's design into a graph a thought walk querie
 ## The Source Check
 
 - A node's source is a phrase from the design, and it stands in the design when one line of the design holds four of its five words or more.
-- A node whose source stands in no line is dropped as made up.
+- A node whose source stands in no line is sent back to the model once for a phrase copied from the design, and dropped as made up when its source still stands in no line.
+- A hidden node may leave its perception empty, and a node the player can perceive with no perception is dropped.
 - A link to no node is dropped.
 - The compiler prints each dropped node and link.
 - A reply with no JSON, or a graph whose start is none of its nodes, stops with exit 1.
@@ -53,6 +54,8 @@ The base script that compiles a game's design into a graph a thought walk querie
 ## The Check
 
 - A compiled graph is written, and a node whose source is not in the design is dropped as made up.
+- A node whose source is not in the design is sent back once, and kept when its new source stands in the design.
+- A hidden node keeps without a perception, and a shown one without it is dropped.
 - A link to no node is dropped, and a path leads both ways.
 - A reply with words or a fence around the JSON still compiles.
 - A source copied loosely stands in the design, and a phrase of no line does not.
