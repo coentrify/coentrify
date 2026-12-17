@@ -9,7 +9,14 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A window placed off the screen is never the way, since a system can clamp it onto a screen, and an engine can bring it to the front.
 - A run that needs a picture draws every frame with no window, once the scene has stepped, so a recording moves every step. A system skips drawing what nobody can see, and a draw forced before the step shows the step before.
 - Every run is muted.
-- A run in a checkout without the engine's import, a fresh worktree say, imports the project first, headless, and says so. A run imports only when the import is missing: an import before every run costs each run seconds, and writes into the main tree's import while the director's editor holds it.
+- A run on a stale import imports the project first, headless, and says so, naming each changed asset. A run imports only when the import is stale: an import before every run costs each run seconds, and writes into the main tree's import while the director's editor holds it.
+- An import is stale when it is missing, in a fresh worktree say.
+- An import is stale when a source asset changed after it, such as a model, a texture or a sound exported again. A source asset has changed when its file is newer than the engine's record of its import, and its hash differs from the hash that record holds.
+- A source asset only touched, by a checkout say, hashes the same and imports nothing.
+- An import is stale when an asset the engine imports has no import settings beside it, outside a folder the engine ignores, since the asset was never imported.
+- A run with no changed asset reads file times alone, and hashes only a source newer than its record, so it stays cheap.
+- A parse of scripts alone loads no asset, and imports for no changed asset.
+- In Godot the record is `.godot/imported/<file>-<hash>.md5`, found through the `path` in the asset's `.import` file, and its `source_md5` is the md5 of the source file.
 - A capture run takes the capture lock first, in the repository's shared git folder, and waits while another holds it, so two captures never share the graphics card with the director's window at once. A lock whose process is gone holds nothing.
 - Every suite run takes the suite lock first, in the repository's shared git folder, and waits while another run holds it, so one suite runs on the machine at a time: a browser suite, an engine's checks, the component stories, the repository's own checks, the unit run and the type check alike.
 - A run that waits names the run that holds the lock: its process, its command and its working tree. A run started under one that holds the lock runs at once under it.
@@ -45,6 +52,9 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A capture run records a scene that moves every frame, and every frame of the recording differs from the one before.
 - A headless run opens no window.
 - The first run in a fresh worktree says it imports first, then runs and passes. A second run skips the import, and a run in the main tree is as it was.
+- An asset exported again after the import has the project imported before the next run, and the run names the asset.
+- An asset only touched after the import, or older than it, imports nothing.
+- An asset with no import settings beside it has the project imported before the next run.
 - Two capture runs started together run one after the other.
 - Two suites of different kinds started together run one after the other, the second naming the first while it waits.
 - A run started inside a run that holds the suite lock starts at once.
