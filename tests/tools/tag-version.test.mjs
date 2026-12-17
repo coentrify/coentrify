@@ -1,4 +1,4 @@
-// The release's tag step refuses while an issue is open, run with a stand-in gh that lists one.
+// The release's tag step never reads the issues, run with a stand-in gh that lists an open one.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -23,15 +23,7 @@ function tag(issues) {
   return spawnSync(process.execPath, [SCRIPT], { cwd: folder, encoding: 'utf8', env: { ...process.env, PATH: `${join(folder, 'bin')}:${process.env.PATH}` } });
 }
 
-const LAMP = { number: 9, title: 'A Lamp Flickers', labels: [] };
-
-test('with an issue open, the tag step refuses, naming the issue and the rule', () => {
-  const result = tag([LAMP, { number: 10, title: 'Bump a tool', labels: [], pull_request: {} }]);
-  assert.equal(result.status, 1, result.stdout + result.stderr);
-  assert.match(result.stderr, /1 issue still open.*Calling A Version\)[\s\S]*#9 A Lamp Flickers/);
-});
-
-test('an issue labeled later holds no tag back', () => {
-  const result = tag([{ ...LAMP, labels: [{ name: 'later' }] }]);
-  assert.doesNotMatch(result.stderr, /still open/);
+test('an open issue holds no tag back, since the session holds the rule before the call', () => {
+  const result = tag([{ number: 9, title: 'A Lamp Flickers', labels: [] }]);
+  assert.doesNotMatch(result.stderr, /still open|issue/);
 });
