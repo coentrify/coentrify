@@ -28,7 +28,7 @@ Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competen
 
 ## Your Own Hands
 
-In a first-person view, the player sees their own hands holding what they hold. The hand grips the item and the arm leads off the edge of the screen, so nothing floats low at the side of the view. An empty hand shows nothing, or rests out of view. The hands act out each use, such as a pour, a throw or a hand-over, so every action reads as the player's own. A first-person capture of a held item shows a hand on it, and the capture's review looks for it ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
+In a first-person view, the player sees their own hands holding what they hold. The hand grips the item and the arm leads off the edge of the screen, so nothing floats low at the side of the view. The hand reaches its grip by inverse kinematics, so the arm never snaps or flips ([Rigging For Animation: Inverse Kinematics](rigging-for-animation-inverse-kinematics.md)). An empty hand shows nothing, or rests out of view. The hands act out each use, such as a pour, a throw or a hand-over, so every action reads as the player's own. A first-person capture of a held item shows a hand on it, and the capture's review looks for it ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
 
 Rests on: [Presence](../psychology/presence.md), [Avatar Identification](../psychology/avatar-identification.md).
 
