@@ -53,7 +53,7 @@ function memory(state) {
 }
 
 export const prompts = {
-  ask: (state) => `${PLAYER}\n\n${memory(state)}\n\nWhat is the one question you most want answered right now? Reply with one line, the number of a question on your mind, or a new question of at most 12 words:\nQUESTION: <number or question>`,
+  ask: (state) => `${PLAYER}\n\n${memory(state)}\n\nWhat is the one question you most want answered right now? It can be about what to do, or how something feels or looks. Reply with one line, the number of a question on your mind, or a new question of at most 12 words:\nQUESTION: <number or question>`,
   options: (state, question) =>
     `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}\n\nWhat could you do right now to find out? Only what a player can do: look around, move, use controls and things you have seen. Reply with up to ${MAX_OPTIONS} lines:\nOPTION: <one action of at most 10 words>`,
   pick: (state, question, options) =>

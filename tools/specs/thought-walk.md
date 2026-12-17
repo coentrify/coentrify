@@ -28,7 +28,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 ## A Step
 
 - The first step starts the game, and the world describes the opening.
-- Every later step asks the player for the one question it most wants answered, up to three options, and the pick with what it expects and any concern, the word none read as no concern.
+- Every later step asks the player for the one question it most wants answered, about what to do or how something feels or looks, up to three options, and the pick with what it expects and any concern, the word none read as no concern.
 - The world, briefed with the design and the last twelve steps of the walk, answers the action with what the player perceives, with a line for each part the design leaves open and a line for the game's end.
 - The player reads the result into the facts it learned, the questions it answered by number, at most two new questions and whether it was surprised.
 - A question the step pursued stays on the mind until it is answered.
