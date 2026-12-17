@@ -40,6 +40,7 @@ The director reviews the docs, changelogs, captures and reels in the wiki while 
 - While the dev server restarts, the name answers a page that says the wiki is starting, which reloads into the wiki once it answers.
 - A device that does not resolve `.local`, such as an older Android phone, opens the wiki by the machine's network address and the port. The dev server then listens on the network, by `--host` in `start:wiki` or `server.host` in the wiki's config.
 - An agent opens the wiki by its localhost address and the port, never by the name, since the agent's browser asks the director to allow every site but localhost. The Wiki Address Gate, a base script in the tools, refuses a browser tool's call on the name.
+- A link to a wiki page in a reply to the director uses the name with no port, such as `http://lamp.local/development/refine`, since the director reads from devices where localhost names the device itself. The Wiki Link Check, a base script in the tools, refuses a reply that links the wiki by localhost.
 - A hosts-file domain is never the way, since it reaches this machine alone and is kept by hand.
 
 ## How To Apply
