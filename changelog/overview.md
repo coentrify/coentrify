@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.8.2](0.8.2.md) - the thought walk's player remembers as a person does
 - [0.8.1](0.8.1.md) - the filings of 0.8.0's last days, a story's own findings fixed in it, and the knowledge kept in the repository
 - [0.8.0](0.8.0.md) - the thought walk: a player who knows nothing walks the design in baby steps
 - [0.7.8](0.7.8.md) - a session check after a compaction that names each newer version once, the session's role, and every message logged

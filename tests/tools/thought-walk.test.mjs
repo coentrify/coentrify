@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
+import { recall, settle, similar, words } from '../../tools/scripts/thought-walk.mjs';
 import { Project } from './project.mjs';
 
 let project;
@@ -37,7 +38,7 @@ if (prompt.startsWith('You are the world')) {
   console.log('ACTION: 1' + '\\nEXPECT: ' + script.expect + '\\nCONCERN: ' + script.concern + (script.aim ? '\\nAIM: ' + script.aim : ''));
 } else {
   const n = Number(readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.startsWith('"You play') && line.includes('You did:')).length);
-  console.log('LEARNED: fact ' + n + '\\n' + script.read.map((question) => 'NEW: ' + question + ' ' + n).join('\\n') + (script.answer ? '\\nANSWERED: 1' : '') + '\\nFEEL: ' + script.feel + '\\nSURPRISE: ' + script.surprise);
+  console.log('LEARNED: ' + (script.learned?.[n - 1] ?? 'fact ' + n) + '\\n' + script.read.map((question) => 'NEW: ' + question + ' ' + n).join('\\n') + (script.answer ? '\\nANSWERED: 1' : '') + '\\nFEEL: ' + script.feel + '\\nSURPRISE: ' + script.surprise);
 }
 `;
 
@@ -244,4 +245,60 @@ test('bad arguments refuse with the usage, and a failing model command stops the
   assert.equal(project.run('thought-walk.mjs', '--design', 'design.md', '--trace', 'walk.jsonl').status, 2);
   assert.equal(project.run('thought-walk.mjs', '--design', 'design.md', '--model', 'false', '--trace', 'walk.jsonl', '--cap', '0').status, 2);
   assert.equal(project.run('thought-walk.mjs', '--design', 'design.md', '--model', 'false', '--trace', 'walk.jsonl').status, 1);
+});
+
+test('past the facts cap, the least active fact moves to long-term memory, and a heavier one stays longer', () => {
+  const fact = (text, touched, weight = 1) => ({ text, step: touched, touched, weight });
+  const plain = settle([fact('sand is warm', 1), fact('gulls cry', 2)], [fact('a path runs north', 3)], 2);
+  assert.deepEqual(plain.stored.map((each) => each.text), ['sand is warm']);
+  const heavy = settle([fact('the ferry leaves at dusk', 1, 2), fact('gulls cry', 2)], [fact('a path runs north', 3)], 2);
+  assert.deepEqual(heavy.stored.map((each) => each.text), ['gulls cry']);
+  assert.equal(settle([fact('gulls cry', 1)], [fact('Gulls cry', 5)], 2).short.length, 1);
+});
+
+test('recall brings back the long-term facts that share words with the cue, never a common word alone', () => {
+  const fact = (text, touched) => ({ text, step: touched, touched, weight: 1 });
+  const long = [fact('the ferry leaves at dusk', 1), fact('the sand is warm', 2), fact('ferries are blue', 3), fact('the harbor ferry leaves late', 4)];
+  assert.deepEqual(recall(long, 'when does the ferry leave?').map((each) => each.text), ['the harbor ferry leaves late', 'the ferry leaves at dusk', 'ferries are blue']);
+  assert.deepEqual(recall(long, 'what is this?'), []);
+  assert.deepEqual([...words('The Ferries leave at the glass harbor')], ['ferry', 'leave', 'glass', 'harbor']);
+});
+
+test('a walk keeps the facts on the mind under their cap, stores the rest, and recalls one a question needs', () => {
+  const script = { ...SCRIPT, endAt: 9, question: 'when does the ferry leave?', learned: ['the ferry leaves at dusk', 'sand is warm', 'gulls cry', 'shells lie around'] };
+  const { status, output, trace, prompts } = walk(script, '--facts', '2', '--steps', '4');
+  assert.equal(status, 0, output);
+  assert.deepEqual(trace[2].stored, ['the ferry leaves at dusk']);
+  assert.deepEqual(trace[3].recalled, ['the ferry leaves at dusk']);
+  const asks = prompts.filter((prompt) => prompt.includes('matters most for what you are trying to do'));
+  assert.ok(asks[1].includes('the ferry leaves at dusk'));
+  assert.ok(asks[2].includes('the ferry leaves at dusk'));
+  assert.ok(!asks[2].includes('- sand is warm'));
+});
+
+test('a fact touched at the latest step stays on the mind, however heavy the others', () => {
+  const fact = (text, touched, weight = 1) => ({ text, step: touched, touched, weight });
+  const held = [fact('the ferry leaves at dusk', 1, 3), fact('the bridge lies broken', 2, 3)];
+  const { short, stored } = settle(held, [fact('gulls circle the rocks', 4)], 2);
+  assert.deepEqual(stored.map((each) => each.text), ['the ferry leaves at dusk']);
+  assert.ok(short.some((each) => each.text === 'gulls circle the rocks'));
+});
+
+test('a fact that says the same as a known one touches it, never adds a copy', () => {
+  assert.ok(similar('Beach extends south with tall rocks and tide pools.', 'The southern beach extends quite far, with multiple tide pools among rocks.'));
+  assert.ok(!similar('The ferry departs at 20:00, matching my deadline to reach Kelp Harbor.', 'Must reach Kelp Harbor by 20:00; currently 14:00, so six hours remain.'));
+  assert.ok(!similar('fact 1', 'fact 2'));
+  const fact = (text, touched) => ({ text, step: touched, touched, weight: 1 });
+  const { short } = settle([fact('sand lies warm on the beach', 1)], [fact('the beach sand lies warm', 4)], 3);
+  assert.deepEqual(short, [{ text: 'sand lies warm on the beach', step: 1, touched: 4, weight: 1 }]);
+});
+
+test('a learned fact that says the same as a long-term one brings that one back onto the mind', () => {
+  const script = { ...SCRIPT, endAt: 9, learned: ['the ferry leaves at dusk', 'sand is warm', 'gulls cry', 'the ferry leaves at dusk today'] };
+  const { status, output, trace, prompts } = walk(script, '--facts', '2', '--steps', '5');
+  assert.equal(status, 0, output);
+  assert.deepEqual(trace[2].stored, ['the ferry leaves at dusk']);
+  const asks = prompts.filter((prompt) => prompt.includes('matters most for what you are trying to do'));
+  assert.ok(asks[3].includes('- the ferry leaves at dusk\n'));
+  assert.ok(!asks[3].includes('dusk today'));
 });

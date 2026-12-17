@@ -15,18 +15,25 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A model is a shell command that reads its prompt on standard input and prints its reply, so a project names its own, such as a small local model's runner.
 - `--world <graph.json>` walks a world graph of one part, a module or a feature, in place of the design, its looks and moves read by code ([World Graph](world-graph.md)).
 - `--world-model` gives the world a model of its own, the player's unless given.
-- `--steps` limits the walk, 40 unless given, and `--cap` the questions on the mind, 4 unless given.
+- `--steps` limits the walk, 40 unless given, `--cap` the questions on the mind, 4 unless given, and `--facts` the facts on the mind, 8 unless given.
 - Another stack builds the walk from this spec, and a project that needs one of its own marks `thought-walk` as `customized` under `checks` in `coentrify.json`.
 - The cases under The Check run against the base script in coentrify's own tests, with a scripted fake model.
 
 ## The Memory
 
-- Code holds the facts the player learned, the questions on its mind and what just happened.
+- Code holds the facts on the player's mind, the facts in its long-term memory, the questions on its mind and what just happened.
 - Every prompt is built fresh from that memory alone.
 - The questions on the mind and the options stand numbered, and a reply that names a number points at that item.
 - A new question joins the end of the list, and a question the same as one on the list is not added again.
 - Each question keeps the step it was last touched: asked, chased, named as mattering most or added. Within a step, mattering counts last, then chasing, then a new question.
 - Past the cap, the question touched least recently is forgotten, the first on the list among equals.
+- Each fact keeps the step it was last touched, learned or recalled, and a weight: one, plus one when its step answered a question, plus one when its step surprised the player.
+- A fact's activation is its step plus four steps per point of weight past one, so an important fact stays on the mind longer.
+- Past the facts' cap, the least active fact moves to long-term memory, the first on the list among equals, and a fact touched at the step stays, since what the player just learned or recalled is in focus.
+- A fact says the same as another when at least six in ten of the shorter's words, two or more, stand in the longer.
+- A fact learned that says the same as one on the mind touches that one, never adds a copy, and one that says the same as a long-term fact brings that one back onto the mind.
+- Before each step, code recalls onto the mind up to three long-term facts that share a word with the questions on the mind or the last result, the most words shared first, then the most active.
+- A word is shared in its single form, `ferries` as `ferry` and `leaves` as `leave`, and a common word, such as `the` or `what`, or one of two letters, shares nothing.
 - The pick names whether its action brings the player closer to what matters most, a step on the way included, and a step whose action is a side trip from what matters is marked distracted, and a forgotten question that once mattered most is marked dropped.
 
 ## A Step
@@ -34,6 +41,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - The first step starts the game, and the world describes the opening.
 - Every later step asks the player for the question that matters most, by number or none, and the one question it most wants to chase, up to three options, and the pick with what it expects and any concern, the word none read as no concern.
 - The world from the design, briefed with the design and the last twelve steps of the walk, answers the action with what the player perceives and nothing the design leaves out, with a line for each part the design leaves open and a line for the game's end.
+- Each line of the trace names the facts recalled before the step and the facts moved to long-term memory in it.
 - The player reads the result into the facts it learned, the questions it answered by number, at most two new questions, how it makes the player feel and whether it was surprised.
 - A question the step pursued stays on the mind until it is answered.
 - Each step is a line of the trace, written as it goes, and printed in short.
@@ -46,6 +54,12 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A fact learned at an earlier step stands in a later step's prompt, and not in one before it.
 - The questions on the mind stay under the cap, and the one touched least recently is forgotten.
 - A step that chases something other than what matters most is distracted, and the opening step is not.
+- Past the facts' cap, the least active fact moves to long-term memory, and a heavier fact stays while a lighter, fresher one goes.
+- Recall brings back the long-term facts that share the most words with the cue, `ferries` with `ferry` included, and a cue of common words alone brings back none.
+- A fact touched at the latest step stays on the mind while a heavier, older one moves out.
+- Two facts of a southern beach with tide pools say the same, two facts of a ferry's time and a deadline do not, and `fact 1` and `fact 2` do not.
+- A fact learned that says the same as a long-term one brings the long-term one back, its own words, and adds no copy.
+- With `--facts 2`, the first fact moves to long-term memory at the third step, the trace names it stored, and a question about it recalls it at the fourth, where it stands in the prompt again.
 - A step that chases another question by an action on the way to what matters most is not distracted.
 - A question that keeps mattering is kept past the cap, and one named once and then left alone is dropped.
 - The world's undefined part, the concern, the feeling and the surprise land in the trace.

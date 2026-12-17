@@ -3,10 +3,13 @@
 // writes the trace the Walk Tally reads (The Thought Walk).
 //
 // usage: thought-walk.mjs (--design <file> [--design <file>...] | --world <graph>) --model <command>
-//        [--world-model <command>] --trace <file> [--steps <n>] [--cap <n>]
+//        [--world-model <command>] --trace <file> [--steps <n>] [--cap <n>] [--facts <n>]
 //
-// The player's memory is code: the facts it knows, the questions on its mind, capped at --cap (4 unless given),
-// and what just happened. Every step briefs the model fresh with that memory alone, in baby steps: the one
+// The player's memory is code: the facts on its mind, capped at --facts (8 unless given), the facts in long-term
+// memory, the questions on its mind, capped at --cap (4 unless given), and what just happened. Past the facts' cap,
+// the lightest and stalest fact moves to long-term memory, a fact weighing more when its step answered a question or
+// surprised the player. Before each step, code recalls onto the mind up to three long-term facts that share words
+// with the questions on the mind or the last result. Every step briefs the model fresh with that memory alone, in baby steps: the one
 // question most wanted, up to three options to answer it, the pick with what the player expects and any concern,
 // and the reading of the result, with how it makes the player feel. The player names apart what matters most for
 // what it is trying to do and what it most wants to chase, so a step that chases something else is a distracted
@@ -25,9 +28,16 @@ import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 import { apply, initial, look, reach } from './world-graph.mjs';
 
-const USAGE = 'usage: thought-walk.mjs (--design <file> [--design <file>...] | --world <graph>) --model <command> [--world-model <command>] --trace <file> [--steps <n>] [--cap <n>]';
+const USAGE = 'usage: thought-walk.mjs (--design <file> [--design <file>...] | --world <graph>) --model <command> [--world-model <command>] --trace <file> [--steps <n>] [--cap <n>] [--facts <n>]';
 const DEFAULT_STEPS = 40;
 const DEFAULT_CAP = 4;
+const DEFAULT_FACTS = 8;
+const RECALL = 3;
+// A point of a fact's weight keeps it on the mind as long as this many steps of freshness.
+const WEIGHT_STEPS = 4;
+// The share of the shorter fact's words that the longer holds when two facts say the same.
+const SIMILAR = 0.6;
+const STOP = new Set('a an and are as at be but by can do does for from has have how i if in into is it its me my no not of on or so that the then there this to was what when where which who why will with you your'.split(' '));
 const MAX_OPTIONS = 3;
 const MAX_NEW = 2;
 const HISTORY = 12;
@@ -55,7 +65,7 @@ export function pointed(value, items) {
 }
 
 function memory(state) {
-  return `Facts you know:\n${list(state.facts)}\n\nQuestions on your mind:\n${numbered(state.open)}\n\nWhat just happened: ${state.last}`;
+  return `Facts you know:\n${list(state.facts.map((fact) => fact.text))}\n\nQuestions on your mind:\n${numbered(state.open)}\n\nWhat just happened: ${state.last}`;
 }
 
 export const prompts = {
@@ -90,6 +100,71 @@ function ask(command, prompt) {
 const same = (first, second) => first.trim().toLowerCase() === second.trim().toLowerCase();
 const key = (text) => text.trim().toLowerCase();
 
+// A plural's singular, or a verb's plain form: ferries to ferry, leaves to leave, never glass to glas.
+function single(word) {
+  if (word.length > 4 && word.endsWith('ies')) {
+    return `${word.slice(0, -3)}y`;
+  }
+  return word.length > 3 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word;
+}
+
+// The words of a text that carry its meaning: lowercase, with no short or common word, each in its single form.
+export function words(text) {
+  return new Set(
+    text
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((word) => word.length > 2 && !STOP.has(word))
+      .map(single),
+  );
+}
+
+// Whether two facts say the same: most of the words of the shorter stand in the longer, such as a beach that
+// extends south with tide pools and the southern beach that extends far with tide pools.
+export function similar(first, second) {
+  const [one, two] = [words(first), words(second)];
+  const shared = [...one].filter((word) => two.has(word)).length;
+  return same(first, second) || (Math.min(one.size, two.size) >= 2 && shared / Math.min(one.size, two.size) >= SIMILAR);
+}
+
+// How long a fact stays on the mind: the step it was last touched, plus its weight in steps.
+const activation = (fact) => fact.touched + WEIGHT_STEPS * (fact.weight - 1);
+
+// Adds facts to the mind, and past the cap moves the least active to long-term memory, the oldest among equals. A fact
+// that says the same as one on the mind touches that one, and a fact touched at the latest step stays, since what
+// the player just learned or recalled is in focus.
+export function settle(short, added, cap) {
+  const next = [...short];
+  const now = Math.max(-Infinity, ...added.map((fact) => fact.touched));
+  for (const fact of added) {
+    const known = next.findIndex((held) => similar(held.text, fact.text));
+    if (known === -1) {
+      next.push(fact);
+    } else {
+      next[known] = { ...next[known], touched: fact.touched, weight: Math.max(next[known].weight, fact.weight) };
+    }
+  }
+  const stored = [];
+  const fading = (fact) => (fact.touched >= now ? Infinity : activation(fact));
+  while (next.length > cap) {
+    const least = next.reduce((lowest, fact, index) => (fading(fact) < fading(next[lowest]) ? index : lowest), 0);
+    stored.push(...next.splice(least, 1));
+  }
+  return { short: next, stored };
+}
+
+// The long-term facts that share the most words with a cue, up to the limit, the more active first among equals.
+// A fact that shares no word stays in long-term memory.
+export function recall(long, cue, limit = RECALL) {
+  const wanted = words(cue);
+  return long
+    .map((fact) => ({ fact, shared: [...words(fact.text)].filter((word) => wanted.has(word)).length }))
+    .filter(({ shared }) => shared > 0)
+    .sort((first, second) => second.shared - first.shared || activation(second.fact) - activation(first.fact))
+    .slice(0, limit)
+    .map(({ fact }) => fact);
+}
+
 // Adds new questions to the memory, and past the cap forgets the one the player touched least recently: asked,
 // chased, named as mattering most or added. A question that keeps mattering stays, and one left alone slips.
 export function remember(open, added, cap, used, now) {
@@ -110,8 +185,12 @@ export function remember(open, added, cap, used, now) {
 }
 
 // One step of the loop: the question, the options, the pick, the world's answer and the reading of it.
-function step(number, state, run) {
+function step(number, before, run) {
   const action = number === 1 ? START : undefined;
+  // Recall before the step: long-term facts that the questions on the mind or the last result bring back.
+  const recalled = recall(before.long, [...before.open, before.last].join(' ')).map((fact) => ({ ...fact, touched: number }));
+  const back = settle(before.facts, recalled, run.facts);
+  const state = { ...before, facts: back.short, long: [...before.long.filter((fact) => !recalled.some((held) => same(held.text, fact.text))), ...back.stored] };
   let question = null;
   let options = [];
   let picked = { action: START, expect: 'the game starts', concern: null };
@@ -155,6 +234,15 @@ function step(number, state, run) {
   const open = state.open.filter((known) => !answered.some((text) => same(known, text)));
   const kept = remember(question !== null && !answered.some((text) => same(text, question)) && !open.some((known) => same(known, question)) ? [...open, question] : open, added, run.cap, used, number);
   const mattered = matters === null ? state.mattered : [...new Set([...state.mattered, key(matters)])];
+  const surprise = /^y/i.test(labeled(reading, 'SURPRISE')[0] ?? '');
+  const weight = 1 + (answered.length > 0 ? 1 : 0) + (surprise ? 1 : 0);
+  // A learned fact that says the same as one in long-term memory brings that one back onto the mind.
+  const known = learned.map((text) => state.long.find((fact) => similar(fact.text, text)));
+  const minded = settle(
+    state.facts,
+    learned.map((text, index) => (known[index] === undefined ? { text, step: number, touched: number, weight } : { ...known[index], touched: number, weight: Math.max(known[index].weight, weight) })),
+    run.facts,
+  );
   return {
     line: {
       step: number,
@@ -175,7 +263,9 @@ function step(number, state, run) {
       answered,
       new: added,
       feel: labeled(reading, 'FEEL')[0] ?? null,
-      surprise: /^y/i.test(labeled(reading, 'SURPRISE')[0] ?? ''),
+      surprise,
+      recalled: recalled.map((fact) => fact.text),
+      stored: [...back.stored, ...minded.stored].map((fact) => fact.text),
       open: kept.open,
       forgotten: kept.forgotten,
       dropped: kept.forgotten.filter((text) => mattered.includes(key(text))),
@@ -183,6 +273,8 @@ function step(number, state, run) {
     },
     used: kept.used,
     mattered,
+    facts: minded.short,
+    long: [...state.long.filter((fact) => !known.includes(fact)), ...minded.stored],
     place: world.place ?? state.place,
     visited: world.visited ?? state.visited,
     values: world.values ?? state.values,
@@ -272,7 +364,7 @@ function flags(args) {
   const values = { design: [] };
   for (let index = 0; index < args.length; index += 2) {
     const [flag, value] = [args[index], args[index + 1]];
-    if (value === undefined || !['--design', '--world', '--model', '--world-model', '--trace', '--steps', '--cap'].includes(flag)) {
+    if (value === undefined || !['--design', '--world', '--model', '--world-model', '--trace', '--steps', '--cap', '--facts'].includes(flag)) {
       refuse(USAGE, 2);
     }
     if (flag === '--design') {
@@ -326,10 +418,11 @@ if (isEntryPoint(import.meta.url)) {
     model: values.model,
     worldModel: values['world-model'] ?? values.model,
     cap: count(values.cap, DEFAULT_CAP, '--cap'),
+    facts: count(values.facts, DEFAULT_FACTS, '--facts'),
   };
   const steps = count(values.steps, DEFAULT_STEPS, '--steps');
   writeFileSync(values.trace, '');
-  let state = { facts: [], open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], place: null, visited: [], values: {} };
+  let state = { facts: [], long: [], open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], place: null, visited: [], values: {} };
   let ending = `the step limit of ${steps}`;
   for (let number = 1; number <= steps; number += 1) {
     const outcome = step(number, state, run);
@@ -338,11 +431,12 @@ if (isEntryPoint(import.meta.url)) {
       appendFileSync(values.trace, `${JSON.stringify({ step: number, question: outcome.question ?? null, done: outcome.done, open: state.open })}\n`);
       break;
     }
-    const { line, used, mattered, place, visited, values: now } = outcome;
+    const { line, used, mattered, place, visited, values: now, facts, long } = outcome;
     appendFileSync(values.trace, `${JSON.stringify(line)}\n`);
     console.log(`${line.step}. ${line.question ?? '(start)'} -> ${line.action} -> ${line.result}`);
     state = {
-      facts: [...state.facts, ...line.learned],
+      facts,
+      long,
       open: line.open,
       last: `${line.action}: ${line.result}`,
       log: [...state.log, `${line.action}: ${line.result}`],

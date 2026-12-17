@@ -15,7 +15,7 @@ A model is never trusted to count, and a finding answered without refinement can
 
 ## The Trace
 
-- The Thought Walk writes the trace in `docs/records/walks/`, one line per step: the question, the options, the action, the expectation, the concern, the result, the facts learned, the questions answered and asked, the surprise, the questions on the mind after it and the ones forgotten.
+- The Thought Walk writes the trace in `docs/records/walks/`, one line per step: the question, the options, the action, the expectation, the concern, the result, the facts learned, the questions answered and asked, the surprise, the questions on the mind after it and the ones forgotten, and the facts stored and recalled.
 - A walk that stops before the game ends writes a last line with the reason, such as no option left.
 
 ## The Findings

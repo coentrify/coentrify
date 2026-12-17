@@ -9,7 +9,7 @@ A need found by a player who knows nothing fits a newcomer, and a step small eno
 ## Parts
 
 - The Loop - a question, its options, an action and its result
-- The Memory - held in code, capped, briefed fresh every step
+- The Memory - held in code, a few things on the mind and the rest in long-term memory
 - The Model - small, and the project's own choice
 
 ## The Loop
@@ -26,12 +26,7 @@ A need found by a player who knows nothing fits a newcomer, and a step small eno
 
 ## The Memory
 
-- Code holds the memory: the facts, the questions on the player's mind, and what just happened.
-- The questions on the mind are capped, four unless a walk says otherwise, about the span of working memory ([Cognitive Load](../psychology/cognitive-load.md)), and past the cap the question the player touched least recently is forgotten.
-- A question is touched when the player asks it, chases it, names it as mattering most or meets it new, so a goal that keeps mattering stays, and one left alone slips.
-- Within a step, what matters most counts as touched last, then what the player chases, so a fresh aside is forgotten before the focus.
-- Every model call is briefed fresh with that memory alone, so no step leans on a model's own recall.
-- The questions and the options stand numbered, and a reply points at one by its number, since a small model repeats words unreliably.
+The player holds a few questions and facts on its mind and the rest in long-term memory, all in code, and every model call is briefed fresh with it ([The Thought Walk: The Memory](the-thought-walk-memory.md)).
 
 ## The Model
 
@@ -42,5 +37,6 @@ A need found by a player who knows nothing fits a newcomer, and a step small eno
 ## Related
 
 - [The Thought Walk](the-thought-walk.md)
+- [The Thought Walk: The Memory](the-thought-walk-memory.md)
 - [Cognitive Load](../psychology/cognitive-load.md)
 - [Prompt Small Models Differently](../ai/prompt-small-models-differently.md)
