@@ -7,6 +7,7 @@ The base script that compiles a game's design into a graph a thought walk querie
 - The Base Script - where a project runs it
 - The Graph - generic nodes with a place, paths, values and rules
 - The Source Check - a node made up is dropped
+- The Review - a stronger model checks the graph once, both ways
 - The Walk On A Graph - looks and moves read by code
 - The Check - the cases
 
@@ -14,6 +15,7 @@ The base script that compiles a game's design into a graph a thought walk querie
 
 - `tools/scripts/world-graph.mjs` in the installed package runs as `node node_modules/coentrify/src/tools/scripts/world-graph.mjs --design <file> --model <command> --out <graph.json>`, with `--design` once per file of the design.
 - A model is a shell command that reads its prompt on standard input and prints its reply, as for the Thought Walk.
+- `--review-model <command>` reviews the compiled graph once with a stronger model.
 - The graph is a JSON file a person can read and correct by hand before a walk.
 - Another stack builds the compiler from this spec, and a project that needs one of its own marks `world-graph` as `customized` under `checks` in `coentrify.json`.
 - The cases under The Check run against the base script in coentrify's own tests, with a fake model.
@@ -37,6 +39,13 @@ The base script that compiles a game's design into a graph a thought walk querie
 - A link to no node is dropped.
 - The compiler prints each dropped node and link.
 - A reply with no JSON, or a graph whose start is none of its nodes, stops with exit 1.
+
+## The Review
+
+- The review model checks the graph both ways: every fact of the design a player could perceive or act on stands in the graph, a value's start value and a hidden value included, and the graph holds nothing the design does not state.
+- The review replies the corrected graph, which goes through the same source check and repair.
+- The compile prints what the review changed: the nodes added and removed, and the values and rules each node gained or lost.
+- A review with no graph, or one with no start, leaves the compile standing.
 - A node with no rules is no finding at compile time, since a part of the design is open only once a player acts on it.
 
 ## The Walk On A Graph
@@ -62,6 +71,8 @@ The base script that compiles a game's design into a graph a thought walk querie
 - A reply with no JSON, or a graph with no start among its nodes, stops with exit 1.
 - Within reach are the place, what stands at it, where it leads, and what is at hand once its place was visited, never a hidden node, and a look names the paths.
 - A look shows the values a node holds, and a change applies only to a value the graph holds.
+- A review replaces the graph with its corrected one through the same check, and prints what it changed.
+- A review with no graph leaves the compile standing.
 - A missing argument refuses with exit 2.
 - On a world graph, the start and a look are read from the graph, and no model plays the world.
 - On a world graph, an action on nothing within reach finds nothing.

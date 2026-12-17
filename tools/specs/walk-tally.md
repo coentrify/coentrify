@@ -12,6 +12,7 @@ The base script that reads the trace of a thought walk and prints its findings, 
 ## The Base Script
 
 - `tools/scripts/walk-tally.mjs` in the installed package runs as `node node_modules/coentrify/src/tools/scripts/walk-tally.mjs <trace.jsonl>`. An update brings every change to the script.
+- `--design <file> --model <command>` traces each open question to the design, with a model as a shell command, as for the Thought Walk.
 - Another stack builds the tally from this spec, and a project that needs one of its own marks `walk-tally` as `customized` under `checks` in `coentrify.json`. An update then reports each change to the base script.
 - The cases under The Check run against the base script in coentrify's own tests.
 
@@ -31,7 +32,9 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - A heading per kind of finding lists each one with its step: Unanswered, Stalled, Forgotten, Concerns, Surprises, Undefined and Repeated.
 - A question is stalled once it stays open for `--stall` steps, 5 unless given.
 - An act counts as one act whatever its case and spacing, and is repeated past its limit at more than `--max-repeats` times, 10 unless given.
-- A missing trace, an unknown flag or a limit under 1 refuses with exit 2 and the usage.
+- Given the design and a model, each question left unanswered or stalled is traced: the model names the phrase of the design that answers it, and code checks that one line of the design holds the phrase.
+- A question the design answers moves to Missed By The World with its phrase, a miss of the walk's world such as a graph compiled without a value, and out of Unanswered and Stalled.
+- A missing trace, an unknown flag, a limit under 1, or a design without a model or a model without a design refuses with exit 2 and the usage.
 
 ## The Check
 
@@ -45,3 +48,5 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - A last line with `done` names the ending and keeps its questions unanswered.
 - A step without a result, an open list that is no list, a line that is no JSON and a step numbered 0 each refuse, naming the line.
 - A limit of 0 and an unknown flag refuse with exit 2.
+- Given the design, an open question the design answers is a miss of the world, and one it does not stays a finding.
+- A design without a model, or a model without a design, refuses with exit 2.

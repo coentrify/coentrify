@@ -23,6 +23,7 @@ A model is never trusted to count, and a finding answered without refinement can
 The Walk Tally, a base script in the tools, reads the trace and lists each finding with its step.
 
 - An unanswered question is open at the end, and a stalled one stays open for five steps or more: a need the product may not meet.
+- An open question the design answers is a miss of the walk's world, such as a value the graph lost, traced by the Walk Tally to the phrase that answers it and kept apart from the findings on the design.
 - A distracted step took an action for something other than what mattered most, and the share of distracted steps measures how much the world pulls the player aside.
 - A dropped question once mattered most and was forgotten, such as a main quest the player stopped carrying.
 - A forgotten question fell past the cap: an overload.

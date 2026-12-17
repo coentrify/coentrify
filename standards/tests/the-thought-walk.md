@@ -22,7 +22,7 @@ The player walks a loop of questions, options and results, its memory held in co
 - The world is the design, such as the wiki or a game design document, compiled once into a graph to query: places, things and the HUD, each citing the line of the design it comes from.
 - A look or a move is read from the graph by code, so a thing the design leaves out is never there, and a model only plays the rules of a thing the player acts on.
 - The values the design gives, such as a clock's time, live in code, and a rule changes only a value the graph holds.
-- A node the design does not hold is dropped when the graph is compiled, and the graph stands open to a person's correction before a walk.
+- A node the design does not hold is dropped when the graph is compiled, a stronger model reviews the graph once both ways, and the graph stands open to a person's correction before a walk.
 - Without a graph, the world is a model briefed fresh with the design and the walk so far.
 - The world never hints, and never describes what the player did not look at.
 - The world adds nothing the design leaves out, such as a clock on a phone the design gives no clock, since an invented thing hides the gap a walk is for.

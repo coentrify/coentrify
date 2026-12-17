@@ -2,7 +2,8 @@
 // The World Graph: compiles a game's design into a graph a thought walk queries, so what the world holds is read
 // by code and never guessed by a model (The Thought Walk).
 //
-// usage: world-graph.mjs --design <file> [--design <file>...] --model <command> --out <file>
+// usage: world-graph.mjs --design <file> [--design <file>...] --model <command> [--review-model <command>]
+//        --out <file>
 //
 // A model compiles the design once into nodes: places, things, the HUD and anything else the player can perceive,
 // each with what the player perceives of it, the place it stands at, the places it leads to, whether it is at hand
@@ -13,13 +14,15 @@
 // node whose source does not stand in a line of the design is sent back to the model once for a phrase copied from
 // the design, and dropped as made up when it still stands in no line, and a link to no node is dropped. The graph is
 // written as JSON, and the check prints what it dropped. A node with no rules is no finding here: a part of the
-// design is open only once a player acts on it.
+// design is open only once a player acts on it. Given --review-model, a stronger model reviews the graph once both
+// ways, every fact of the design in the graph and nothing in the graph the design does not state, and replies the
+// corrected graph, which goes through the same check, and the compile prints what the review changed.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 
-const USAGE = 'usage: world-graph.mjs --design <file> [--design <file>...] --model <command> --out <file>';
+const USAGE = 'usage: world-graph.mjs --design <file> [--design <file>...] --model <command> [--review-model <command>] --out <file>';
 
 export const prompt = (design) =>
   `Compile the game design below into a graph of everything a player can perceive or act on. Use only what the design states, and leave out anything it does not state. Reply with JSON alone, in this shape:
@@ -66,6 +69,32 @@ export function parse(reply) {
   } catch {
     return undefined;
   }
+}
+
+// Asks a stronger model to review a compiled graph both ways and reply the corrected graph.
+export const review = (graph, design) =>
+  `Below are a game design and a graph compiled from it. Review the graph both ways. Every fact of the design that a player could perceive or act on stands in the graph: each place, thing and part of the HUD, each path, each value with its value at the start, such as an empty held item, each rule, each ongoing rule, and each hidden value the rules need, such as the time of day when nothing on screen shows it. And the graph holds nothing the design does not state. Reply with the corrected graph as JSON alone, in the same shape, each node's source a phrase copied word for word from the design.
+
+The design:
+${design}
+
+The graph:
+${JSON.stringify(graph, null, 1)}`;
+
+// What a review changed: the nodes added and removed, and the values and rules each kept node gained or lost.
+export function compare(before, after) {
+  const ids = (graph) => new Set(graph.nodes.map((node) => node.id));
+  const [old, next] = [ids(before), ids(after)];
+  const changes = [...next].filter((id) => !old.has(id)).map((id) => `added ${id}`);
+  changes.push(...[...old].filter((id) => !next.has(id)).map((id) => `removed ${id}`));
+  for (const node of after.nodes.filter((each) => old.has(each.id))) {
+    const was = before.nodes.find((each) => each.id === node.id);
+    const keys = (state) => Object.entries(state).map(([name, value]) => `${name} = ${value}`);
+    const gained = [...keys(node.state).filter((item) => !keys(was.state).includes(item)), ...[...node.does, ...node.each].filter((rule) => ![...was.does, ...was.each].includes(rule))];
+    const lost = [...keys(was.state).filter((item) => !keys(node.state).includes(item)), ...[...was.does, ...was.each].filter((rule) => ![...node.does, ...node.each].includes(rule))];
+    changes.push(...gained.map((item) => `${node.id} gained ${item}`), ...lost.map((item) => `${node.id} lost ${item}`));
+  }
+  return changes;
 }
 
 // Asks the model once more for a source copied from the design, for each node whose source stands in no line.
@@ -208,7 +237,7 @@ if (isEntryPoint(import.meta.url)) {
   const values = { design: [] };
   for (let index = 0; index < args.length; index += 2) {
     const [flag, value] = [args[index], args[index + 1]];
-    if (value === undefined || !['--design', '--model', '--out'].includes(flag)) {
+    if (value === undefined || !['--design', '--model', '--review-model', '--out'].includes(flag)) {
       refuse(USAGE, 2);
     }
     if (flag === '--design') {
@@ -225,24 +254,38 @@ if (isEntryPoint(import.meta.url)) {
     refuse(`${missing} is no file. ${USAGE}`, 2);
   }
   const design = values.design.map((path) => readFileSync(path, 'utf8')).join('\n\n');
-  const result = spawnSync(values.model, { shell: true, input: prompt(design), encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
-  if (result.status !== 0) {
-    refuse(`the model command failed: ${values.model}\n${result.stderr}`, 1);
-  }
-  const raw = parse(result.stdout);
-  if (raw === undefined) {
-    refuse(`the model gave no graph as JSON:\n${result.stdout.slice(0, 500)}`, 1);
-  }
-  const unsourced = (Array.isArray(raw.nodes) ? raw.nodes : []).filter((node) => typeof node?.id === 'string' && (typeof node.source !== 'string' || !sourced(node.source, design)));
-  let fixed = raw;
-  if (unsourced.length > 0) {
-    const again = spawnSync(values.model, { shell: true, input: repair(unsourced, design), encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
-    if (again.status !== 0) {
-      refuse(`the model command failed: ${values.model}\n${again.stderr}`, 1);
+  const model = (command, input) => {
+    const result = spawnSync(command, { shell: true, input, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+    if (result.status !== 0) {
+      refuse(`the model command failed: ${command}\n${result.stderr}`, 1);
     }
-    fixed = resourced(raw, again.stdout);
+    return result.stdout;
+  };
+  // A reply read into a graph: its nodes with no source in the design sent back once, then the check.
+  const graphed = (command, reply) => {
+    const raw = parse(reply);
+    if (raw === undefined) {
+      return undefined;
+    }
+    const unsourced = (Array.isArray(raw.nodes) ? raw.nodes : []).filter((node) => typeof node?.id === 'string' && (typeof node.source !== 'string' || !sourced(node.source, design)));
+    return check(unsourced.length === 0 ? raw : resourced(raw, model(command, repair(unsourced, design))), design);
+  };
+  const first = model(values.model, prompt(design));
+  let compiled = graphed(values.model, first);
+  if (compiled === undefined) {
+    refuse(`the model gave no graph as JSON:\n${first.slice(0, 500)}`, 1);
   }
-  const { graph, dropped } = check(fixed, design);
+  let reviewed = [];
+  if (values['review-model'] !== undefined) {
+    const corrected = graphed(values['review-model'], model(values['review-model'], review(compiled.graph, design)));
+    if (corrected === undefined || corrected.graph.start === null) {
+      reviewed = ['the review gave no graph with a start, and the compile stands'];
+    } else {
+      reviewed = compare(compiled.graph, corrected.graph);
+      compiled = { graph: corrected.graph, dropped: [...compiled.dropped, ...corrected.dropped] };
+    }
+  }
+  const { graph, dropped } = compiled;
   if (graph.start === null) {
     refuse(`the graph names no place to start in that it holds. Compile it again, or name its start by hand in the JSON.`, 1);
   }
@@ -250,5 +293,8 @@ if (isEntryPoint(import.meta.url)) {
   console.log(`world-graph: ${graph.nodes.length} nodes, starting at ${graph.start}. The graph is ${values.out}.`);
   for (const { id, reason } of dropped) {
     console.log(`dropped ${id}: ${reason}`);
+  }
+  for (const change of reviewed) {
+    console.log(`review: ${change}`);
   }
 }

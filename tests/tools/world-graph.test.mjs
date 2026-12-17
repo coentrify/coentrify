@@ -35,11 +35,14 @@ const GRAPH = {
 
 // Compiles the design with a fake model that replies the graph given, and a repair reply when asked for sources
 // again, and returns the result and the graph written.
-function compile(graph = GRAPH, reply = (text) => text, fixes = '[]') {
+function compile(graph = GRAPH, reply = (text) => text, fixes = '[]', reviewed = undefined) {
   project = new Project();
-  const fake = `let text = ''; process.stdin.on('data', (chunk) => (text += chunk)); process.stdin.on('end', () => console.log(text.startsWith('The source of each node') ? ${JSON.stringify(fixes)} : ${JSON.stringify(reply(JSON.stringify(graph)))}));`;
+  const answer = (text) => JSON.stringify(text);
+  const fake = `let text = ''; process.stdin.on('data', (chunk) => (text += chunk)); process.stdin.on('end', () => console.log(text.startsWith('The source of each node') ? ${answer(fixes)} : text.startsWith('Below are a game design') ? ${answer(reviewed ?? '')} : ${answer(reply(JSON.stringify(graph)))}));`;
   project.write('fake-model.mjs', fake).write('design.md', DESIGN);
-  const result = project.run('world-graph.mjs', '--design', 'design.md', '--model', `${process.execPath} ${join(project.root, 'fake-model.mjs')}`, '--out', 'graph.json');
+  const model = `${process.execPath} ${join(project.root, 'fake-model.mjs')}`;
+  const review = reviewed === undefined ? [] : ['--review-model', model];
+  const result = project.run('world-graph.mjs', '--design', 'design.md', '--model', model, ...review, '--out', 'graph.json');
   let written;
   try {
     written = JSON.parse(readFileSync(join(project.root, 'graph.json'), 'utf8'));
@@ -117,6 +120,29 @@ test('a look shows the values a node holds, and a change applies only to a value
   assert.deepEqual(next.goal, { left: '5', done: 'false' });
   assert.deepEqual(changes, ['goal.left = 5']);
   assert.equal(now.goal.left, '6');
+});
+
+test('a review replaces the graph with its corrected one through the same check, and prints what it changed', () => {
+  const corrected = {
+    ...GRAPH,
+    nodes: [
+      ...GRAPH.nodes.filter((each) => !['phone', 'clock'].includes(each.id)).map((each) => (each.id === 'goal' ? { ...each, state: { held: 'nothing' } } : each)),
+      node({ id: 'ghost', name: 'a ghost', is: 'A ghost.', source: 'a ghost walks the shore at night' }),
+    ],
+  };
+  const { status, output, graph } = compile(GRAPH, (text) => text, '[]', JSON.stringify(corrected));
+  assert.equal(status, 0, output);
+  assert.match(output, /review: removed phone/);
+  assert.match(output, /review: goal gained held = nothing/);
+  assert.match(output, /dropped ghost: its source is not in the design/);
+  assert.deepEqual(graph.nodes.map((kept) => kept.id), ['beach', 'fork', 'rope', 'goal']);
+});
+
+test('a review with no graph leaves the compile standing', () => {
+  const { status, output, graph } = compile(GRAPH, (text) => text, '[]', 'looks fine to me');
+  assert.equal(status, 0, output);
+  assert.match(output, /review: the review gave no graph with a start, and the compile stands/);
+  assert.ok(graph.nodes.some((kept) => kept.id === 'phone'));
 });
 
 test('a missing argument refuses with exit 2', () => {

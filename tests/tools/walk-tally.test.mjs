@@ -1,5 +1,6 @@
 // The cases of the Walk Tally spec, run against the base script.
 import assert from 'node:assert/strict';
+import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
 import { Project } from './project.mjs';
 
@@ -87,4 +88,24 @@ test('a step out of shape refuses, naming the line, the field and the standard',
 test('bad arguments refuse with the usage', () => {
   assert.equal(walk([step(1, {})], '--stall', '0').status, 2);
   assert.equal(walk([step(1, {})], '--loud', '1').status, 2);
+});
+
+// A fake model that answers the trace of each question from a map of question to reply, and none otherwise.
+const tracer = (replies) => `let text = ''; process.stdin.on('data', (chunk) => (text += chunk)); process.stdin.on('end', () => { const replies = ${JSON.stringify(replies)}; const hit = Object.keys(replies).find((question) => text.includes('The question: ' + question)); console.log(hit ? replies[hit] : 'ANSWERED: no\\nWHERE: none'); });`;
+
+test('given the design, an open question the design answers is a miss of the world, and one it does not stays a finding', () => {
+  project = new Project();
+  const steps = [step(1, { open: ['what do I hold?', 'what time is it?', 'where is the mill?'] })];
+  project.write('docs/records/walks/walk.jsonl', `${steps.map((line) => JSON.stringify(line)).join('\n')}\n`);
+  project.write('design.md', '# Last Ferry\n\n- The held item slot is empty at the start.\n');
+  project.write('tracer.mjs', tracer({ 'what do I hold?': 'ANSWERED: yes\nWHERE: The held item slot is empty at the start', 'where is the mill?': 'ANSWERED: yes\nWHERE: the mill stands west of the fork' }));
+  const { status, output } = project.run('walk-tally.mjs', 'docs/records/walks/walk.jsonl', '--design', 'design.md', '--model', `${process.execPath} ${join(project.root, 'tracer.mjs')}`);
+  assert.equal(status, 0, output);
+  assert.match(output, /## Missed By The World\n\n- "what do I hold\?", which the design answers: "The held item slot is empty at the start"\n/);
+  assert.match(output, /## Unanswered\n\n- "what time is it\?", open at the end\n- "where is the mill\?", open at the end/);
+});
+
+test('a design without a model, or a model without a design, refuses with exit 2', () => {
+  assert.equal(walk([step(1, {})], '--design', 'design.md').status, 2);
+  assert.equal(walk([step(1, {})], '--model', 'true').status, 2);
 });

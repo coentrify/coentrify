@@ -2,7 +2,7 @@
 // The Walk Tally: reads the trace of a thought walk and prints its findings, counted by code (The Thought Walk:
 // Findings).
 //
-// usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats <n>]
+// usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats <n>] [--design <file> --model <command>]
 //
 // The trace holds one step of the loop per line, as the Thought Walk writes it: the step's number, the question,
 // the action, the concern, the result, the parts the design left undefined, the surprise, the questions open
@@ -12,16 +12,21 @@
 // questions after each step; the feeling of each step; each question left open at the end, or open past --stall steps (5 unless given);
 // each step whose action served something other than what mattered most; each question that once mattered most and was
 // forgotten; each question forgotten past the cap; each concern before an action; each surprise; each part the design left
-// undefined; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Bad
+// undefined; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Given the
+// design and a model, each question left open or stalled is traced to the design: a model names the phrase of the
+// design that answers it, code checks the phrase stands in the design, and a question the design answers is a miss
+// of the walk's world, such as a graph compiled without a value, listed apart from the findings on the design. Bad
 // arguments refuse with exit 2.
+import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
+import { sourced } from './world-graph.mjs';
 
-const USAGE = 'usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats <n>]';
+const USAGE = 'usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats <n>] [--design <file> --model <command>]';
 const DEFAULT_STALL = 5;
 const DEFAULT_MAX_REPEATS = 10;
-const FLAGS = ['--stall', '--max-repeats'];
+const FLAGS = ['--stall', '--max-repeats', '--design', '--model'];
 const STANDARD = 'The Thought Walk: Findings, standards/tests/the-thought-walk-findings.md';
 
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
@@ -94,6 +99,31 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
   };
 }
 
+export const tracing = (question, design) =>
+  `A player of a video game asked the question below and found no answer. Does the game design below answer it? Reply with two lines:\nANSWERED: yes or no\nWHERE: <a phrase of at most 12 words copied word for word from the design that answers it, or none>\n\nThe question: ${question}\n\nThe design:\n${design}`;
+
+// Traces each question left open or stalled to the design: one the design answers, at a phrase that stands in the
+// design, is a miss of the walk's world, and moves out of the findings on the design.
+export function traced(found, design, ask) {
+  const asked = [...new Set([...found.unanswered, ...found.stalled.map(({ question }) => question)].map(key))];
+  const misses = new Map();
+  for (const text of asked) {
+    const question = [...found.unanswered, ...found.stalled.map((each) => each.question)].find((each) => key(each) === text);
+    const reply = ask(tracing(question, design));
+    const answered = /^\W*ANSWERED\W*:\s*y/im.test(reply);
+    const where = reply.match(/^\W*WHERE\W*:\s*(.+)$/im)?.[1]?.trim();
+    if (answered && where !== undefined && sourced(where, design)) {
+      misses.set(text, { question, where });
+    }
+  }
+  return {
+    ...found,
+    unanswered: found.unanswered.filter((question) => !misses.has(key(question))),
+    stalled: found.stalled.filter(({ question }) => !misses.has(key(question))),
+    misses: [...misses.values()],
+  };
+}
+
 // The findings as markdown, a heading per kind that has any.
 export function report(found) {
   const lines = [`${found.steps} steps, ended by ${found.ending}.`, '', `Tension, the questions open after each step: ${found.tension.join(' ')}`];
@@ -105,6 +135,7 @@ export function report(found) {
       lines.push('', `## ${title}`, '', ...items.map((item) => `- ${item}`));
     }
   };
+  section('Missed By The World', (found.misses ?? []).map(({ question, where }) => `"${question}", which the design answers: "${where}"`));
   section('Unanswered', found.unanswered.map((question) => `"${question}", open at the end`));
   section('Stalled', found.stalled.map(({ question, from }) => `"${question}", open from step ${from} for ${found.stall} steps or more`));
   if (found.distracted.length > 0) {
@@ -166,5 +197,21 @@ if (isEntryPoint(import.meta.url)) {
       }
       steps.push(step);
     });
-  process.stdout.write(report(tally(steps, { stall: limit(flags, '--stall', DEFAULT_STALL), maxRepeats: limit(flags, '--max-repeats', DEFAULT_MAX_REPEATS) })));
+  const found = tally(steps, { stall: limit(flags, '--stall', DEFAULT_STALL), maxRepeats: limit(flags, '--max-repeats', DEFAULT_MAX_REPEATS) });
+  const named = (flag) => (flags.includes(flag) ? flags[flags.indexOf(flag) + 1] : undefined);
+  const [designPath, model] = [named('--design'), named('--model')];
+  if ((designPath === undefined) !== (model === undefined)) {
+    refuse(`--design and --model go together. ${USAGE}`, 2);
+  }
+  if (designPath !== undefined && !existsSync(designPath)) {
+    refuse(`${designPath} is no file. ${USAGE}`, 2);
+  }
+  const ask = (input) => {
+    const result = spawnSync(model, { shell: true, input, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+    if (result.status !== 0) {
+      refuse(`the model command failed: ${model}\n${result.stderr}`, 1);
+    }
+    return result.stdout;
+  };
+  process.stdout.write(report(designPath === undefined ? found : traced(found, readFileSync(designPath, 'utf8'), ask)));
 }
