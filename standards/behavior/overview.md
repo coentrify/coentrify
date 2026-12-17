@@ -11,6 +11,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Always Work From A Plan](always-work-from-a-plan.md) - work that survives the session or grows out of scope gets a written plan. In a project all work follows the project's workflow
 - [Anchor Edits After Formatting](anchor-edits-after-formatting.md) - no write while a commit hook runs, check every anchor of a batch first, no edit by line number after a formatter
 - [Backward-Trace Missing Prerequisites](backward-trace-missing-prerequisites.md) - a missing prerequisite is filed above the item. Recurse, never patch around
+- [Build In Passes](build-in-passes.md) - work goes from coarse to fine: the idea, its structure, a proof in the real context, its quality and its detail, each pass gated, and detail never repairs an earlier pass
 - [Code Review Compounds Into Patterns And Sweeps](code-review-compounds-into-patterns-and-sweeps.md) - a review finding is a pattern: a review check or a standard through healing, and a sweep ticket
 - [Communication Boundary](communication-boundary.md) - never contact users or testers or speak for the director. A follow-up only the director can do goes on the director tasks
 - [Design By Decomposition](design-by-decomposition.md) - a thing designed in two parts: an approach per part, references from the project's taste and a part tree as its spec, then made from the project's library in stairs, the cheapest step first, and checked against its spec and its source. A craft part rejected twice is researched and rebuilt

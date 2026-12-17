@@ -36,6 +36,7 @@ Timing or a pose that is unclear in its plain state stays unclear under any deta
 
 ## Related
 
+- [Build In Passes](../behavior/build-in-passes.md)
 - [Rigging For Animation](rigging-for-animation.md)
 - [Asset Layers](asset-layers.md)
 - [Your Own Hands](game-design-laws-experience.md#your-own-hands)

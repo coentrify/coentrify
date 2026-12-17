@@ -71,6 +71,7 @@ A thing designed as one whole leaves its small parts undecided: a surface withou
 
 ## Related
 
+- [Build In Passes](build-in-passes.md)
 - [Asset Layers](../gamedev/asset-layers.md)
 - [Asset Layers: Parts And Stand-Ins](../gamedev/asset-layers-parts-and-stand-ins.md)
 - [Walk The User's Journey](../ui/walk-the-users-journey.md)

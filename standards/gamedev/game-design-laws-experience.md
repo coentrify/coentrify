@@ -89,6 +89,7 @@ Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competen
 
 ## Related
 
+- [Build In Passes](../behavior/build-in-passes.md)
 - [Game Design Laws: Progress](game-design-laws-progress.md)
 - [Game Design Laws: UI](game-design-laws-ui.md)
 - [Game Design Laws: Story](game-design-laws-story.md)
