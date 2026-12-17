@@ -2,26 +2,6 @@
 
 The work toward 0.8.1.
 
-## The Filings
-
-Taken on judgment, with no conflict and worth their cost:
-
-- #406 - the repository holds everything an agent learns, with a hook on the harness's memory folder
-- #407 - a question is asked only where the work in focus needs it
-- #410 - a big issue's verified fix starts its healing at its landing
-- #411 - an agent's number counts running subagents too
-- #412 - a wiki link in a reply uses the `.local` name, with a check
-- #413 - the session check names a role's pages in the project's standards folder
-- #414 - the Logged Message Check reads the main checkout's log in a linked worktree
-- #415 - the Logged Message Check skips entries without the director's words
-- #416 - the Quiet Runner imports again when a source asset changed
-- #417 - race sources go in the builder's report, never the Done part
-
-With the director:
-
-- #408 and #409, settled together - a doubt of taste and a landing that waits on the director's look, against Creative Agency
-- #418 - a landing guarded by a whole-product check
-
 ## The Thought Walk
 
 The rest of #403, carried from 0.8.0.
