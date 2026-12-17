@@ -59,8 +59,8 @@ export const prompts = {
     `${PLAYER}\n\n${memory(state)}\n\nWhich question on your mind matters most for what you are trying to do, and which one do you most want to chase right now? The two can differ. Reply with two lines:\nMATTERS: <the number of a question on your mind, or none>\nQUESTION: <the number of a question on your mind, or a new question of at most 12 words>`,
   options: (state, question) =>
     `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}\n\nWhat could you do right now to find out? Only what a player can do: look around, move, use controls and things you have seen. Reply with up to ${MAX_OPTIONS} lines:\nOPTION: <one action of at most 10 words>`,
-  pick: (state, question, options) =>
-    `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}\nYour options:\n${numbered(options)}\n\nWhich one do you do? Reply with three lines:\nACTION: <the number of the option you pick>\nEXPECT: <what you expect to happen, in at most 12 words>\nCONCERN: <a worry about doing it, in at most 12 words, or none>`,
+  pick: (state, question, options, matters) =>
+    `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}${matters === null || same(matters, question) ? '' : `\nWhat matters most: ${matters}`}\nYour options:\n${numbered(options)}\n\nWhich one do you do? Reply with ${matters === null || same(matters, question) ? 'three' : 'four'} lines:\nACTION: <the number of the option you pick>\nEXPECT: <what you expect to happen, in at most 12 words>\nCONCERN: <a worry about doing it, in at most 12 words, or none>${matters === null || same(matters, question) ? '' : '\nFOR: <question if the action is for your question, matters if it is for what matters most>'}`,
   world: (design, log, action) =>
     `You are the world of the game described below. The player does an action, and you describe what the player perceives as a result, in one to three short present-tense sentences. Never hint, never describe what the player did not look at, never mention the description. The game holds only what the description states: never add a thing it leaves out, such as a clock, a time of day, a counter or a label. When the description does not say, give the plainest result and add a line UNDEFINED: <what the description leaves open>. When the game ends, add a line END: win or END: lose.\n\nThe game:\n${design}\n\nThe walk so far:\n${list(log.slice(-HISTORY))}\n\nThe action: ${action}`,
   read: (state, action, expect, result) =>
@@ -106,6 +106,7 @@ function step(number, state, run) {
   let options = [];
   let picked = { action: START, expect: 'the game starts', concern: null };
   let matters = null;
+  let serves = null;
   const used = { ...state.used };
   if (action === undefined) {
     const focus = ask(run.model, prompts.ask(state));
@@ -127,8 +128,10 @@ function step(number, state, run) {
     if (options.length === 0) {
       return { done: 'no option left', question };
     }
-    const reply = ask(run.model, prompts.pick(state, question, options));
+    const reply = ask(run.model, prompts.pick(state, question, options, matters));
     picked = { action: pointed(labeled(reply, 'ACTION')[0], options) ?? options[0], expect: labeled(reply, 'EXPECT')[0] ?? 'nothing in particular', concern: labeled(reply, 'CONCERN')[0] ?? null };
+    // An action picked for what matters most serves it, though the player set out to chase another question.
+    serves = matters !== null && /^\W*m/i.test(labeled(reply, 'FOR')[0] ?? '') ? matters : question;
   }
   const answer = ask(run.worldModel, prompts.world(run.design, state.log, picked.action));
   const result = answer.split('\n').filter((line) => !/^\W*(UNDEFINED|END)\W*:/i.test(line.trim())).join(' ').trim();
@@ -146,7 +149,8 @@ function step(number, state, run) {
       step: number,
       matters,
       question,
-      distracted: matters !== null && question !== null && !same(matters, question),
+      serves,
+      distracted: matters !== null && serves !== null && !same(matters, serves),
       options,
       action: picked.action,
       expect: picked.expect,

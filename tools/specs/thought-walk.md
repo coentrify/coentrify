@@ -26,7 +26,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A new question joins the end of the list, and a question the same as one on the list is not added again.
 - Each question keeps the step it was last touched: asked, chased, named as mattering most or added. Within a step, mattering counts last, then chasing, then a new question.
 - Past the cap, the question touched least recently is forgotten, the first on the list among equals.
-- A step whose chased question differs from the one that matters is marked distracted, and a forgotten question that once mattered most is marked dropped.
+- The pick names whether its action is for the chased question or for what matters most, and a step whose action serves another question than the one that matters is marked distracted, and a forgotten question that once mattered most is marked dropped.
 
 ## A Step
 
@@ -45,6 +45,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A fact learned at an earlier step stands in a later step's prompt, and not in one before it.
 - The questions on the mind stay under the cap, and the one touched least recently is forgotten.
 - A step that chases something other than what matters most is distracted, and the opening step is not.
+- A step that sets out to chase another question but picks an action for what matters most is not distracted.
 - A question that keeps mattering is kept past the cap, and one named once and then left alone is dropped.
 - The world's undefined part, the concern, the feeling and the surprise land in the trace.
 - A pick names its option by number, and an answer by number closes the first question on the mind.

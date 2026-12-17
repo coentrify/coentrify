@@ -15,7 +15,7 @@ A need found by a player who knows nothing fits a newcomer, and a step small eno
 ## The Loop
 
 - A step starts from what the player knows and names two questions: the one that matters most for what the player is trying to do, and the one the player most wants to chase.
-- The two can differ, such as rocks to climb on a beach while a ferry waits, and a step that chases the other one is distracted.
+- The two can differ, such as rocks to climb on a beach while a ferry waits, and a step whose action serves the other one is distracted.
 - The player lists up to three options a player has, picks one, and says what it expects and any concern.
 - The world answers with only what the player perceives.
 - The player reads the result: the facts it learned, the questions it answered, the new questions it has and how the result makes it feel.
