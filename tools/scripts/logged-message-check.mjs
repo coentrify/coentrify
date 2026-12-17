@@ -5,16 +5,18 @@
 // usage: logged-message-check.mjs, with the hook's JSON on standard input
 //
 // Run from the root of a project whose coentrify.json lists log under records. It reads the director's latest
-// message in the transcript the JSON names: the last user entry whose origin is of kind human, so tool results,
-// hook feedback, task notifications and messages of other sessions are no message of the director's, and a
-// transcript without the field passes. The message's moment is read in local time, and its page is the one of
+// message in the transcript the JSON names: the last user entry whose origin is of kind human and that holds words
+// once its system reminders are taken out, so tool results, hook feedback, task notifications, messages of other
+// sessions, an entry of reminders alone and a shell command the director typed, which the app wraps in a tag of its
+// own, are no message of the director's, and a transcript without the field passes. The message's moment is read in local time, and its page is the one of
 // its DEV day, which turns at 04:00, in records/log/ under the docs folder. The page holds the entry when it has
 // a time heading at the message's minute or later in the DEV day. Where it has none, the hook refuses once with
 // exit 2, and its reason names The Request Log and the fix. A turn a stop hook already refused passes. The hook
-// judges the session's folder, the cwd in the hook's input, and a linked worktree passes, since the log is kept
-// in the main checkout.
+// judges the session's folder, the cwd in the hook's input. In a linked worktree it reads the log of the main
+// checkout, the folder of the git common dir, since the log is kept there, and passes when that checkout is not on
+// disk.
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { git, isEntryPoint, project } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 
@@ -26,6 +28,9 @@ const HUMAN = 'human';
 const DAY_TURNS_AT_HOUR = 4;
 const MINUTES_IN_DAY = 24 * 60;
 const TIME_HEADING = /^## (\d{2}):(\d{2})\s*$/gm;
+const REMINDER = /<system-reminder>[\s\S]*?<\/system-reminder>/g;
+// The tags the app wraps a shell command the director types, and its output, in.
+const APP_TAG = /^<(bash-input|bash-stdout|bash-stderr|local-command-stdout|local-command-stderr)>/;
 
 const pad = (number) => String(number).padStart(2, '0');
 
@@ -47,9 +52,25 @@ export function logged(page, minute) {
   return [...page.matchAll(TIME_HEADING)].some((match) => sinceTurn(Number(match[1]), Number(match[2])) >= minute);
 }
 
-// The moment of the director's latest message: the last user entry whose origin is of kind human.
+// The words of an entry, its system reminders taken out.
+function words(entry) {
+  const content = entry.message?.content;
+  const text = typeof content === 'string' ? content : Array.isArray(content) ? content.filter((block) => block?.type === 'text').map((block) => block.text ?? '').join('\n') : '';
+  return text.replace(REMINDER, '').trim();
+}
+
+// Whether an entry is a message of the director's: of kind human, with words of its own that no app tag wraps.
+const spoken = (line) => {
+  if (line.type !== 'user' || line.isMeta === true || line.origin?.kind !== HUMAN) {
+    return false;
+  }
+  const text = words(line);
+  return text !== '' && !APP_TAG.test(text);
+};
+
+// The moment of the director's latest message: the last user entry of kind human that holds the director's words.
 export function latestMessage(transcript) {
-  const entry = transcript.findLast((line) => line.type === 'user' && line.isMeta !== true && line.origin?.kind === HUMAN);
+  const entry = transcript.findLast(spoken);
   const moment = entry === undefined ? undefined : new Date(entry.timestamp);
   return moment === undefined || Number.isNaN(moment.getTime()) ? undefined : moment;
 }
@@ -75,13 +96,18 @@ function keepsLog() {
   return existsSync(CONFIG) && (JSON.parse(readFileSync(CONFIG, 'utf8')).records ?? []).includes(LOG);
 }
 
-// Whether the folder is a linked worktree: its git dir is not the common one.
-function inWorktree() {
+// The folder that keeps the log: the session's own, or in a linked worktree the main checkout, the folder of the git
+// common dir, or null when that checkout is not on disk.
+function logHome() {
   try {
     const [own, common] = git(['rev-parse', '--path-format=absolute', '--git-dir', '--git-common-dir']).trim().split('\n');
-    return own !== common;
+    if (own === common) {
+      return process.cwd();
+    }
+    const main = dirname(common);
+    return existsSync(join(main, CONFIG)) ? main : null;
   } catch {
-    return false;
+    return process.cwd();
   }
 }
 
@@ -90,7 +116,11 @@ if (isEntryPoint(import.meta.url)) {
   if (typeof payload.cwd === 'string' && existsSync(payload.cwd)) {
     process.chdir(payload.cwd);
   }
-  if (payload.stop_hook_active !== true && keepsLog() && !inWorktree()) {
+  const home = payload.stop_hook_active === true ? null : logHome();
+  if (home !== null) {
+    process.chdir(home);
+  }
+  if (home !== null && keepsLog()) {
     const moment = latestMessage(entries(payload.transcript_path));
     if (moment !== undefined) {
       const { page, time, minute } = entryOf(moment);

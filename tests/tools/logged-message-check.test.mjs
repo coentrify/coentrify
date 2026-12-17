@@ -1,5 +1,6 @@
 // The cases of the Logged Message Check spec, run against the base script as a Claude Code Stop hook.
 import assert from 'node:assert/strict';
+import { rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
 import { Project } from './project.mjs';
@@ -75,8 +76,30 @@ test('a transcript without the origin field passes', () => {
   assert.equal(stop([user('2026-12-07T13:05:00Z', undefined)]).status, 0);
 });
 
-test('the session folder is judged, and a linked worktree passes', () => {
-  assert.equal(stop([user('2026-12-07T13:05:00Z', HUMAN)], { worktree: true }).status, 0);
+test('a linked worktree reads the main checkout\'s log: a page without the minute refuses, and one with it passes', () => {
+  assert.equal(stop([user('2026-12-07T13:05:00Z', HUMAN)], { worktree: true, page: PAGE('12:00') }).status, 2);
+  assert.equal(stop([user('2026-12-07T13:05:00Z', HUMAN)], { worktree: true, page: PAGE('13:05') }).status, 0);
+});
+
+test('a linked worktree whose main checkout holds no coentrify.json passes', () => {
+  project = new Project(KEEPS_LOG);
+  project.commit({});
+  project.git('worktree', 'add', '-q', join(project.root, 'tree'));
+  project.write(join('tree', 'coentrify.json'), JSON.stringify({ folders: { docs: 'docs' }, ...KEEPS_LOG }));
+  project.write('transcript.jsonl', `${JSON.stringify(user('2026-12-07T13:05:00Z', HUMAN))}\n`);
+  rmSync(join(project.root, 'coentrify.json'));
+  const input = { stop_hook_active: false, cwd: join(project.root, 'tree'), transcript_path: join(project.root, 'transcript.jsonl') };
+  assert.equal(project.hook('logged-message-check.mjs', JSON.stringify(input)).status, 0);
+});
+
+test('an entry of system reminders alone, or a shell command typed into the chat, leaves the message before it the latest', () => {
+  const transcript = [
+    user('2026-12-07T13:05:00Z', HUMAN, 'the clock is missing'),
+    user('2026-12-07T13:30:00Z', HUMAN, [{ type: 'text', text: '<system-reminder>a reminder</system-reminder>' }]),
+    user('2026-12-07T13:40:00Z', HUMAN, '<bash-input>git status</bash-input>'),
+  ];
+  assert.equal(stop(transcript, { page: PAGE('13:05') }).status, 0);
+  assert.equal(stop([...transcript, user('2026-12-07T13:50:00Z', HUMAN, '<system-reminder>x</system-reminder> and ship it')], { page: PAGE('13:05') }).status, 2);
 });
 
 test('a project that keeps no request log passes', () => {
