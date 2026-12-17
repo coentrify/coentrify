@@ -111,6 +111,11 @@ Built as the World Graph, with these lessons from compiling Last Ferry with the 
 - A summarized source lost the fork, the place where every path meets, so a node with no source is sent back once before it is dropped.
 - The calibration holds on the graph: the planted walk hunts the screen for a timer and stops with no option left, its feeling "time pressure mechanic active but time itself hidden", while the intact walk reads 14:08 at its third step.
 - A compile left the held item with no value though the design says it starts empty, and the player spent six steps on "the unidentified item". A gap in the graph reads as a gap in the design, so a compile needs a review pass, by a person or a model, before a walk.
+- A Sonnet review of a compile gave the held item its empty value, set the minimap rule right, and added the win and the loss.
+- The trace asks whether the design gives the player a way to find the answer, never whether the design knows it: the planted design states the start time and shows it nowhere.
+- On six traced questions Sonnet was right on all and the cheapest model on four, so the review and the trace take a normal model, once per walk.
+- A question that grows from a miss, such as which key reveals the unidentified item, still reads as unanswered.
+- The rule changes a review prints include rewordings, which make its list noisy.
 - Open: the cost of the ongoing rules call each step, and a state as large as a real game's.
 
 ### Later Uses

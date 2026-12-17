@@ -100,10 +100,11 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
 }
 
 export const tracing = (question, design) =>
-  `A player of a video game asked the question below and found no answer. Does the game design below answer it? Reply with two lines:\nANSWERED: yes or no\nWHERE: <a phrase of at most 12 words copied word for word from the design that answers it, or none>\n\nThe question: ${question}\n\nThe design:\n${design}`;
+  `A player of a video game asked the question below and found no answer while playing. Does the game design below give the player a way to find the answer in the game, such as something on screen, a thing to look at or a message? A fact the design keeps but shows the player nowhere, such as a time of day with no clock on screen, gives no way. A way also counts when it shows the question rests on a wrong belief, such as a held item slot shown empty for a question about the item held. A question about the player's own choice, such as whether to go now or later, asks for no fact: reply no. Reply with two lines:\nANSWERED: yes or no\nWHERE: <a phrase of at most 12 words copied word for word from the design that shows the player the answer, or none>\n\nThe question: ${question}\n\nThe design:\n${design}`;
 
-// Traces each question left open or stalled to the design: one the design answers, at a phrase that stands in the
-// design, is a miss of the walk's world, and moves out of the findings on the design.
+// Traces each question left open or stalled to the design: one the design gives the player a way to answer in the
+// game, at a phrase that stands in the design, is a miss of the walk's world, and moves out of the findings on the
+// design. A fact the design keeps and shows the player nowhere stays a finding.
 export function traced(found, design, ask) {
   const asked = [...new Set([...found.unanswered, ...found.stalled.map(({ question }) => question)].map(key))];
   const misses = new Map();

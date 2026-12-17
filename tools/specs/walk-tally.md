@@ -32,7 +32,10 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - A heading per kind of finding lists each one with its step: Unanswered, Stalled, Forgotten, Concerns, Surprises, Undefined and Repeated.
 - A question is stalled once it stays open for `--stall` steps, 5 unless given.
 - An act counts as one act whatever its case and spacing, and is repeated past its limit at more than `--max-repeats` times, 10 unless given.
-- Given the design and a model, each question left unanswered or stalled is traced: the model names the phrase of the design that answers it, and code checks that one line of the design holds the phrase.
+- Given the design and a model, each question left unanswered or stalled is traced: the model names the phrase of the design that gives the player a way to find the answer in the game, and code checks that one line of the design holds the phrase.
+- A fact the design keeps and shows the player nowhere, such as a time with no clock on screen, gives no way, and its question stays a finding.
+- A question about the player's own choice asks for no fact, and stays a finding.
+- The trace takes a model stronger than the walk's, since the cheapest one misread a slot shown empty as no answer.
 - A question the design answers moves to Missed By The World with its phrase, a miss of the walk's world such as a graph compiled without a value, and out of Unanswered and Stalled.
 - A missing trace, an unknown flag, a limit under 1, or a design without a model or a model without a design refuses with exit 2 and the usage.
 
