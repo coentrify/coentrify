@@ -86,6 +86,18 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 - A walk asks how a thing feels and looks like any other question. The world answers from what the design states, such as a chop's five seconds or a jump's timings held to the feel standards' numbers, and later from the build's own frames and timings. A playtest checks the walk's answers on feel, the way a planted gap checks the rest.
 - Real-time play needs the game's state from the engine, since perception from pixels is too slow.
 
+### The World As A Graph
+
+The world becomes a model to query, the way a game's state is read through an API.
+
+- The design is compiled once into a graph: places, what is visible from each, the HUD, controls, items, characters and rules, each node citing the line of the design it comes from.
+- A look is a lookup in code: the HUD lists what the graph gives it, so a missing clock is a fact and never a model's guess.
+- A field the design leaves empty is undefined by code, a finding on the design before any walk runs.
+- A model narrates only an act with a consequence, such as chopping a tree, bound by the graph's rules.
+- The build later answers the same queries through a debug interface, so the player walks the design and the build alike.
+- The player's facts are its own world model, learned as in the research on world models, and the gap between them and the graph is a finding, such as a clock on the HUD the player never noticed.
+- The graph stays generic, nodes with properties and visibility, never a catalog of game parts.
+
 ### Later Uses
 
 - A player who has learned the game walks a new feature beside a new player, so whether the feature is understood by both is measured.
