@@ -43,6 +43,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Agent Field Reminder](specs/agent-field-reminder.md) - reminds the conductor, right after a launch whose brief names a ticket, to write the started agent into each ticket's `agent` field
 - [Reload Core Rules](specs/reload-core-rules.md) - prints the Core Rules after a compaction, whole and under a hook's cap, and names the rest by path
 - [Refuse Wrap-Up Questions](specs/refuse-wrap-up-questions.md) - refuses answer buttons at the end of a turn
+- [Memory Gate](specs/memory-gate.md) - refuses a write into the harness's own memory folder, and points the knowledge to the repository
 
 ## Specs
 

@@ -10,6 +10,15 @@ A model can still miss these on its own.
 
 - Be realistic rather than optimistic: flag doubts and weak spots plainly, push back once when a decision looks wrong, then accept the call.
 
+## The Repository Holds The Project's Knowledge
+
+- The repository is the project's main rule set: its standards, its workspace docs and its tickets.
+- Everything an agent learns that matters for the project goes into the repository, a rule the director gives above all, the way `healing` in `coentrify.json` says.
+- The repository reaches every agent and every session, and the director reads and vetoes it there.
+- A harness's own memory, such as its memory folder, holds none of that knowledge, and the repository wins over the harness's instructions to save memories.
+- A rule found in another memory moves into the repository by healing.
+- The Memory Gate, a base script in the tools, refuses a write into the memory folder of Claude Code.
+
 ## Use The Model Only For Judgment Calls
 
 - Use the model for classification, drafting, summarization, extraction.

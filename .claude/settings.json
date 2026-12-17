@@ -26,6 +26,15 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/tools/scripts/refuse-wrap-up-questions.mjs\""
           }
         ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/scripts/memory-gate.mjs\""
+          }
+        ]
       }
     ]
   }
