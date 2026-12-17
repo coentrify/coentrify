@@ -40,6 +40,16 @@ test('the feeling of each step is listed with its step, for refinement to hold a
   assert.match(output, /## Feelings\n\n- step 1: open, a lot of space\n- step 3: scared, twenty attackers/);
 });
 
+test('distraction counts the steps that chased something other than what mattered most, and a dropped priority is named', () => {
+  const output = walk([
+    step(1, {}),
+    step(2, { distracted: true, question: 'can I climb the rocks?', matters: 'what time is it?' }),
+    step(3, { dropped: ['what time is it?'] }),
+  ]).output;
+  assert.match(output, /## Distraction\n\n1 of 3 steps chased something other than what mattered most\.\n\n- step 2: chased "can I climb the rocks\?" over "what time is it\?"/);
+  assert.match(output, /## Dropped\n\n- "what time is it\?", once what mattered most, forgotten at step 3/);
+});
+
 test('a forgotten question, a concern, a surprise and an undefined part are each listed with their step', () => {
   const output = walk([
     step(1, { forgotten: ['what does the mill do?'] }),

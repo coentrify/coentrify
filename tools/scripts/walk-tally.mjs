@@ -10,7 +10,8 @@
 // of that shape refuses with exit 1 and names the line and the field. Otherwise the tally prints the findings as
 // markdown and exits 0, since a finding is a judgment for the project, never a failure: the tension, the open
 // questions after each step; the feeling of each step; each question left open at the end, or open past --stall steps (5 unless given);
-// each question forgotten past the cap; each concern before an action; each surprise; each part the design left
+// each step that chased something other than what mattered most; each question that once mattered most and was
+// forgotten; each question forgotten past the cap; each concern before an action; each surprise; each part the design left
 // undefined; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Bad
 // arguments refuse with exit 2.
 import { existsSync, readFileSync } from 'node:fs';
@@ -78,6 +79,8 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
     steps: steps.length,
     ending: last?.done ?? (last?.end ? `the game's end, a ${last.end}` : 'the step limit'),
     tension: steps.map((step) => step.open.length),
+    distracted: steps.filter((step) => step.distracted === true).map((step) => ({ step: step.step, question: step.question, matters: step.matters })),
+    dropped: steps.flatMap((step) => (step.dropped ?? []).map((question) => ({ question, step: step.step }))),
     feelings: steps.filter((step) => isText(step.feel)).map((step) => ({ step: step.step, feel: step.feel })),
     unanswered: last?.open ?? [],
     stalled: [...stalled.values()],
@@ -104,6 +107,10 @@ export function report(found) {
   };
   section('Unanswered', found.unanswered.map((question) => `"${question}", open at the end`));
   section('Stalled', found.stalled.map(({ question, from }) => `"${question}", open from step ${from} for ${found.stall} steps or more`));
+  if (found.distracted.length > 0) {
+    lines.push('', '## Distraction', '', `${found.distracted.length} of ${found.steps} steps chased something other than what mattered most.`, '', ...found.distracted.map(({ step, question, matters }) => `- step ${step}: chased "${question}" over "${matters}"`));
+  }
+  section('Dropped', found.dropped.map(({ question, step }) => `"${question}", once what mattered most, forgotten at step ${step}`));
   section('Forgotten', found.forgotten.map(({ question, step }) => `"${question}", forgotten at step ${step}, past the cap`));
   section('Concerns', found.concerns.map(({ step, action, concern }) => `step ${step}, before "${action}": ${concern}`));
   section('Surprises', found.surprises.map(({ step, expect, result }) => `step ${step}: expected ${expect}, and perceived ${result}`));

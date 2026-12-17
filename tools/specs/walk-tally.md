@@ -27,6 +27,7 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - A trace in shape prints its findings as markdown and exits 0, since a finding is a judgment for the project, never a failure.
 - The first line counts the steps and names the ending: the game's end, the reason of a last line, or the step limit.
 - The tension lists the number of questions open after each step, and Feelings lists each step's feeling.
+- Distraction counts the distracted steps against all steps and lists each with what it chased over what mattered, and Dropped lists each question that once mattered most and was forgotten.
 - A heading per kind of finding lists each one with its step: Unanswered, Stalled, Forgotten, Concerns, Surprises, Undefined and Repeated.
 - A question is stalled once it stays open for `--stall` steps, 5 unless given.
 - An act counts as one act whatever its case and spacing, and is repeated past its limit at more than `--max-repeats` times, 10 unless given.
@@ -40,6 +41,7 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - A forgotten question, a concern, a surprise and an undefined part are each listed with their step.
 - "Chop a tree" and "chop  a tree" are one act, past a limit of 3 at four times, and within the limit of 10.
 - The feelings of two steps are listed with their steps, and a step without one is left out.
+- One distracted step of three is counted and listed, and a dropped question is named with its step.
 - A last line with `done` names the ending and keeps its questions unanswered.
 - A step without a result, an open list that is no list, a line that is no JSON and a step numbered 0 each refuse, naming the line.
 - A limit of 0 and an unknown flag refuse with exit 2.

@@ -16,4 +16,5 @@ The Tests standards: test design.
 - [The Gap Analysis Of Docs, Specs And Cases](the-gap-analysis-of-docs-specs-and-cases.md) - every spec line has one case at the lowest level, every case a line, and a check that cannot fail is removed
 - [The Thought Walk](the-thought-walk.md) - a player who knows nothing walks the design in a loop of questions, options and results, its memory in code and each step a small model's
 - [The Thought Walk: Findings](the-thought-walk-findings.md) - the trace read by code into the tension and the findings, each refined so its answer fits the product
+- [The Thought Walk: Signals](the-thought-walk-signals.md) - every finding a signal, refined toward the design, the visuals, the HUD, the context, the persona or the walk itself
 - [The Thought Walk: The Player](the-thought-walk-player.md) - one loop of baby steps, a capped memory in code, and a fresh brief to a small model at every step

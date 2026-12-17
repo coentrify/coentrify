@@ -23,12 +23,15 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - Code holds the facts the player learned, the questions on its mind and what just happened.
 - Every prompt is built fresh from that memory alone.
 - The questions on the mind and the options stand numbered, and a reply that names a number points at that item.
-- A new question joins the end of the list, a question the same as one on the list is not added again, and past the cap the oldest is forgotten.
+- A new question joins the end of the list, and a question the same as one on the list is not added again.
+- Each question keeps the step it was last touched: asked, chased, named as mattering most or added. Within a step, mattering counts last, then chasing, then a new question.
+- Past the cap, the question touched least recently is forgotten, the first on the list among equals.
+- A step whose chased question differs from the one that matters is marked distracted, and a forgotten question that once mattered most is marked dropped.
 
 ## A Step
 
 - The first step starts the game, and the world describes the opening.
-- Every later step asks the player for the one question it most wants answered, up to three options, and the pick with what it expects and any concern, the word none read as no concern.
+- Every later step asks the player for the question that matters most, by number or none, and the one question it most wants to chase, up to three options, and the pick with what it expects and any concern, the word none read as no concern.
 - The world, briefed with the design and the last twelve steps of the walk, answers the action with what the player perceives, with a line for each part the design leaves open and a line for the game's end.
 - The player reads the result into the facts it learned, the questions it answered by number, at most two new questions, how it makes the player feel and whether it was surprised.
 - A question the step pursued stays on the mind until it is answered.
@@ -40,7 +43,9 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 
 - A walk starts the game, writes a line per step, and ends at the game's end.
 - A fact learned at an earlier step stands in a later step's prompt, and not in one before it.
-- The questions on the mind stay under the cap, and the oldest is forgotten.
+- The questions on the mind stay under the cap, and the one touched least recently is forgotten.
+- A step that chases something other than what matters most is distracted, and the opening step is not.
+- A question that keeps mattering is kept past the cap, and one named once and then left alone is dropped.
 - The world's undefined part, the concern, the feeling and the surprise land in the trace.
 - A pick names its option by number, and an answer by number closes the first question on the mind.
 - A concern of none is no concern, and the step limit ends the walk.

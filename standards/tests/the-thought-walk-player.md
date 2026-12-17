@@ -14,7 +14,8 @@ A need found by a player who knows nothing fits a newcomer, and a step small eno
 
 ## The Loop
 
-- A step starts from what the player knows and asks the one question the player most wants answered.
+- A step starts from what the player knows and names two questions: the one that matters most for what the player is trying to do, and the one the player most wants to chase.
+- The two can differ, such as rocks to climb on a beach while a ferry waits, and a step that chases the other one is distracted.
 - The player lists up to three options a player has, picks one, and says what it expects and any concern.
 - The world answers with only what the player perceives.
 - The player reads the result: the facts it learned, the questions it answered, the new questions it has and how the result makes it feel.
@@ -26,7 +27,9 @@ A need found by a player who knows nothing fits a newcomer, and a step small eno
 ## The Memory
 
 - Code holds the memory: the facts, the questions on the player's mind, and what just happened.
-- The questions on the mind are capped, four unless a walk says otherwise, about the span of working memory ([Cognitive Load](../psychology/cognitive-load.md)), and a question past the cap is forgotten, the oldest first.
+- The questions on the mind are capped, four unless a walk says otherwise, about the span of working memory ([Cognitive Load](../psychology/cognitive-load.md)), and past the cap the question the player touched least recently is forgotten.
+- A question is touched when the player asks it, chases it, names it as mattering most or meets it new, so a goal that keeps mattering stays, and one left alone slips.
+- Within a step, what matters most counts as touched last, then what the player chases, so a fresh aside is forgotten before the focus.
 - Every model call is briefed fresh with that memory alone, so no step leans on a model's own recall.
 - The questions and the options stand numbered, and a reply points at one by its number, since a small model repeats words unreliably.
 

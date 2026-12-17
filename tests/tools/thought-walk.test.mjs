@@ -21,8 +21,10 @@ appendFileSync(process.env.PROMPTS, JSON.stringify(prompt) + '\\n');
 if (prompt.startsWith('You are the world')) {
   const n = Number(readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.startsWith('"You are the world')).length);
   console.log(script.world + (n === script.endAt ? '\\nEND: win' : '') + (script.undefined ? '\\nUNDEFINED: ' + script.undefined : ''));
-} else if (prompt.includes('What is the one question')) {
-  console.log('QUESTION: ' + script.question);
+} else if (prompt.includes('matters most for what you are trying to do')) {
+  const asked = readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.includes('matters most for what you are trying to do')).length;
+  const matters = script.mattersAt === undefined || script.mattersAt === asked ? script.matters ?? 'none' : 'none';
+  console.log('MATTERS: ' + matters + '\\nQUESTION: ' + script.question);
 } else if (prompt.includes('What could you do')) {
   console.log(script.options.map((option) => 'OPTION: ' + option).join('\\n'));
 } else if (prompt.includes('Which one do you do')) {
@@ -68,17 +70,32 @@ test('the walk starts the game, writes a line per step, and ends at the game\'s 
 
 test('every brief is fresh, built from the memory code holds: a fact learned earlier stands in a later question\'s prompt', () => {
   const { prompts } = walk();
-  const asks = prompts.filter((prompt) => prompt.includes('What is the one question'));
+  const asks = prompts.filter((prompt) => prompt.includes('matters most for what you are trying to do'));
   assert.match(asks.at(-1), /Facts you know:\n- fact 1\n- fact 2/);
   assert.doesNotMatch(asks[0], /fact 2/);
 });
 
-test('the questions on the mind stay under the cap, and the oldest is forgotten', () => {
+test('the questions on the mind stay under the cap, and the one touched least recently is forgotten', () => {
   const { trace } = walk({ ...SCRIPT, read: ['one', 'two'], endAt: 5 }, '--cap', '3');
   assert.ok(trace.every((line) => line.open.length <= 3));
   const forgotten = trace.flatMap((line) => line.forgotten);
   assert.ok(forgotten.length > 0);
   assert.equal(forgotten[0], 'one 1');
+});
+
+test('a step that chases something other than what matters most is distracted', () => {
+  const { trace } = walk({ ...SCRIPT, matters: '1' });
+  assert.equal(trace[1].matters, 'where is the harbor? 1');
+  assert.equal(trace[1].distracted, true);
+  assert.equal(trace[0].distracted, false);
+});
+
+test('a question named as mattering most is kept past the cap, and dropped once it is left alone', () => {
+  const kept = walk({ ...SCRIPT, read: ['one', 'two'], matters: '1', question: '1', endAt: 4 }, '--cap', '2').trace;
+  assert.ok(kept.every((line) => line.dropped.length === 0));
+  const left = walk({ ...SCRIPT, read: ['one', 'two'], matters: '1', mattersAt: 1, endAt: 5 }, '--cap', '2').trace;
+  assert.equal(left[1].matters, 'one 1');
+  assert.deepEqual(left.flatMap((line) => line.dropped), ['one 1']);
 });
 
 test('the world\'s undefined parts, the concern, the feeling and the surprise land in the trace', () => {

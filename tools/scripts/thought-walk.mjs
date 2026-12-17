@@ -8,10 +8,12 @@
 // The player's memory is code: the facts it knows, the questions on its mind, capped at --cap (4 unless given),
 // and what just happened. Every step briefs the model fresh with that memory alone, in baby steps: the one
 // question most wanted, up to three options to answer it, the pick with what the player expects and any concern,
-// and the reading of the result, with how it makes the player feel. The world, a model briefed fresh with the design and the walk so far, answers
+// and the reading of the result, with how it makes the player feel. The player names apart what matters most for
+// what it is trying to do and what it most wants to chase, so a step that chases something else is a distracted
+// one, and a question that once mattered most and slipped from the mind is dropped. The world, a model briefed fresh with the design and the walk so far, answers
 // each action with only what the player perceives, names each part the design leaves open, and ends the game.
 // A model is a shell command that reads its prompt on standard input and prints its reply, such as a local
-// model's runner, so any model fits. A question past the cap is forgotten, the oldest first. The walk ends at
+// model's runner, so any model fits. Past the cap, the question touched least recently is forgotten. The walk ends at
 // the game's end, at --steps steps (40 unless given), or when the player has no question left. Each step is a
 // line of the trace, written as it goes.
 import { spawnSync } from 'node:child_process';
@@ -53,7 +55,8 @@ function memory(state) {
 }
 
 export const prompts = {
-  ask: (state) => `${PLAYER}\n\n${memory(state)}\n\nWhat is the one question you most want answered right now? Reply with one line, the number of a question on your mind, or a new question of at most 12 words:\nQUESTION: <number or question>`,
+  ask: (state) =>
+    `${PLAYER}\n\n${memory(state)}\n\nWhich question on your mind matters most for what you are trying to do, and which one do you most want to chase right now? The two can differ. Reply with two lines:\nMATTERS: <the number of a question on your mind, or none>\nQUESTION: <the number of a question on your mind, or a new question of at most 12 words>`,
   options: (state, question) =>
     `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}\n\nWhat could you do right now to find out? Only what a player can do: look around, move, use controls and things you have seen. Reply with up to ${MAX_OPTIONS} lines:\nOPTION: <one action of at most 10 words>`,
   pick: (state, question, options) =>
@@ -75,17 +78,25 @@ function ask(command, prompt) {
 }
 
 const same = (first, second) => first.trim().toLowerCase() === second.trim().toLowerCase();
+const key = (text) => text.trim().toLowerCase();
 
-// Adds new questions to the memory, and forgets the oldest past the cap.
-export function remember(open, added, cap) {
+// Adds new questions to the memory, and past the cap forgets the one the player touched least recently: asked,
+// chased, named as mattering most or added. A question that keeps mattering stays, and one left alone slips.
+export function remember(open, added, cap, used, now) {
   const next = [...open];
+  const touched = { ...used };
   for (const question of added) {
     if (!next.some((known) => same(known, question))) {
       next.push(question);
     }
+    touched[key(question)] = now;
   }
-  const forgotten = next.length > cap ? next.splice(0, next.length - cap) : [];
-  return { open: next, forgotten };
+  const forgotten = [];
+  while (next.length > cap) {
+    const stalest = next.reduce((oldest, question, index) => ((touched[key(question)] ?? 0) < (touched[key(next[oldest])] ?? 0) ? index : oldest), 0);
+    forgotten.push(...next.splice(stalest, 1));
+  }
+  return { open: next, forgotten, used: touched };
 }
 
 // One step of the loop: the question, the options, the pick, the world's answer and the reading of it.
@@ -94,9 +105,21 @@ function step(number, state, run) {
   let question = null;
   let options = [];
   let picked = { action: START, expect: 'the game starts', concern: null };
+  let matters = null;
+  const used = { ...state.used };
   if (action === undefined) {
-    const chosen = labeled(ask(run.model, prompts.ask(state)), 'QUESTION')[0];
+    const focus = ask(run.model, prompts.ask(state));
+    matters = pointed(labeled(focus, 'MATTERS')[0], state.open) ?? null;
+    const chosen = labeled(focus, 'QUESTION')[0];
     question = pointed(chosen, state.open) ?? chosen ?? state.open[0] ?? null;
+    // Within a step, what matters most counts as touched last, then what the player chases, and a question new
+    // at the step before both, so a fresh aside is forgotten before the focus.
+    if (question !== null) {
+      used[key(question)] = number + 0.25;
+    }
+    if (matters !== null) {
+      used[key(matters)] = number + 0.5;
+    }
     if (question === null) {
       return { done: 'no question left' };
     }
@@ -116,11 +139,14 @@ function step(number, state, run) {
   const learned = labeled(reading, 'LEARNED').slice(0, MAX_NEW);
   const added = labeled(reading, 'NEW').slice(0, MAX_NEW);
   const open = state.open.filter((known) => !answered.some((text) => same(known, text)));
-  const kept = remember(question !== null && !answered.some((text) => same(text, question)) && !open.some((known) => same(known, question)) ? [...open, question] : open, added, run.cap);
+  const kept = remember(question !== null && !answered.some((text) => same(text, question)) && !open.some((known) => same(known, question)) ? [...open, question] : open, added, run.cap, used, number);
+  const mattered = matters === null ? state.mattered : [...new Set([...state.mattered, key(matters)])];
   return {
     line: {
       step: number,
+      matters,
       question,
+      distracted: matters !== null && question !== null && !same(matters, question),
       options,
       action: picked.action,
       expect: picked.expect,
@@ -134,8 +160,11 @@ function step(number, state, run) {
       surprise: /^y/i.test(labeled(reading, 'SURPRISE')[0] ?? ''),
       open: kept.open,
       forgotten: kept.forgotten,
+      dropped: kept.forgotten.filter((text) => mattered.includes(key(text))),
       end: labeled(answer, 'END')[0]?.toLowerCase() ?? null,
     },
+    used: kept.used,
+    mattered,
   };
 }
 
@@ -188,7 +217,7 @@ if (isEntryPoint(import.meta.url)) {
   };
   const steps = count(values.steps, DEFAULT_STEPS, '--steps');
   writeFileSync(values.trace, '');
-  let state = { facts: [], open: [], last: 'nothing yet, the game has not started', log: [] };
+  let state = { facts: [], open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [] };
   let ending = `the step limit of ${steps}`;
   for (let number = 1; number <= steps; number += 1) {
     const outcome = step(number, state, run);
@@ -197,7 +226,7 @@ if (isEntryPoint(import.meta.url)) {
       appendFileSync(values.trace, `${JSON.stringify({ step: number, question: outcome.question ?? null, done: outcome.done, open: state.open })}\n`);
       break;
     }
-    const { line } = outcome;
+    const { line, used, mattered } = outcome;
     appendFileSync(values.trace, `${JSON.stringify(line)}\n`);
     console.log(`${line.step}. ${line.question ?? '(start)'} -> ${line.action} -> ${line.result}`);
     state = {
@@ -205,6 +234,8 @@ if (isEntryPoint(import.meta.url)) {
       open: line.open,
       last: `${line.action}: ${line.result}`,
       log: [...state.log, `${line.action}: ${line.result}`],
+      used,
+      mattered,
     };
     if (line.end !== null) {
       ending = `the game's end, a ${line.end}`;

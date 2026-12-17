@@ -23,6 +23,8 @@ A model is never trusted to count, and a finding answered without refinement can
 The Walk Tally, a base script in the tools, reads the trace and lists each finding with its step.
 
 - An unanswered question is open at the end, and a stalled one stays open for five steps or more: a need the product may not meet.
+- A distracted step chased something other than what mattered most, and the share of distracted steps measures how much the world pulls the player aside.
+- A dropped question once mattered most and was forgotten, such as a main quest the player stopped carrying.
 - A forgotten question fell past the cap: an overload.
 - A concern stands before an action, such as whether a key talks to a person or hits them.
 - A surprise is a result that broke what the player expected.
@@ -40,12 +42,10 @@ The Walk Tally, a base script in the tools, reads the trace and lists each findi
 
 ## Refinement
 
-- A finding is a judgment for the project, never a failure: the walk proposes, and the design decides.
-- A finding goes through refinement like any other new work, so its answer fits the product: a missing need may be met by a label, by a thing in the world, by an introduction, or kept missing by design.
-- A feeling is held against what the game means to make its player feel, and against the persona: twenty attackers may frighten by design in a fighting game, and overwhelm in a game about calm.
-- A part of the design the player never used is no finding: the walk judges the questions the player had and where they led.
+Every finding goes through refinement like any other new work, and names what it points at ([The Thought Walk: Signals](the-thought-walk-signals.md)).
 
 ## Related
 
 - [The Thought Walk](the-thought-walk.md)
+- [The Thought Walk: Signals](the-thought-walk-signals.md)
 - [Use The Model Only For Judgment Calls](../behavior/general-working-rules.md#use-the-model-only-for-judgment-calls)
