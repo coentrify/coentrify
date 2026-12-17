@@ -71,7 +71,8 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 - A readable think-aloud beside the numbers, as in UXAgent.
 - Personas checked against real players' traces before their differences count, as in the work on procedural personas.
 - The walk is ahead of all of these in one way: memory in code, the model only for the new, and findings read off the loop's tension.
-- A walk of a design tests the design, never how the game feels, and real-time play needs the game's state from the engine, since perception from pixels is too slow.
+- A walk asks how a thing feels and looks like any other question. The world answers from what the design states, such as a chop's five seconds or a jump's timings held to the feel standards' numbers, and later from the build's own frames and timings. A playtest checks the walk's answers on feel, the way a planted gap checks the rest.
+- Real-time play needs the game's state from the engine, since perception from pixels is too slow.
 
 ### Later Uses
 
