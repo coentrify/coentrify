@@ -43,7 +43,7 @@ A finding in the current story's own stretch is fixed in the story ([Building A 
 - A sweep -> one debt ticket that lists every instance, or an epic when the sweep is too big for one item ([Sweeps Enumerate Into Tech-Debt First](../behavior/sweeps-enumerate-into-tech-debt-first.md)).
 - A draft of an issue for coentrify -> the Done part of the ticket whose change it carries, under Issue For Coentrify, before that ticket lands ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
 - A ticket filed this way joins the story whose stretch of the product it changes ([Work Tracking: Which Story](work-tracking-which-story.md)).
-- A ticket filed this way lands in the phase where it hurts the goal, a later one unless it hurts the current goal now ([Dev Tiers](../behavior/dev-tiers.md)), and stays unscheduled until the director plans it. The report names the ticket.
+- A ticket filed this way lands in the phase where it hurts the goal, a later one unless it hurts the current goal now ([Dev Tiers](../behavior/dev-tiers.md)), and stays unscheduled until the director plans it, apart from a bug or debt ticket filed into a story with its go ([The Go](#the-go)). The report names the ticket.
 
 ## The Go
 
@@ -54,6 +54,7 @@ Everything needs the director's go before it is built: a feature, a bug, docs wo
 - An ask is never the go: the ticket written from it goes on the planning page, and only a go and an agent put it on the plan.
 - Once a ticket has its go, it is built and lands without asking again.
 - At `streamer` agency, a ticket carries its go from the words it was written from, and goes on the plan at once ([Creative Agency: Streaming](../autonomy/creative-agency-streaming.md)).
+- A bug or debt ticket filed mid-work into another story that has its go carries that story's go, and the report names it. A feature, docs work or a spike filed that way waits for its own go.
 - Automatic healing files a heal ticket that carries its go, and the report names it for a veto ([Work Tracking](work-tracking.md#types)).
 - A violation found mid-change is fixed or noted as [Don't Introduce Tech Debt](../behavior/dont-introduce-tech-debt.md) says, and a noted one becomes a debt ticket.
 - The one exception sits at the end of the path: a debt ticket needs no acceptance.
