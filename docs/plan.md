@@ -98,6 +98,15 @@ The world becomes a model to query, the way a game's state is read through an AP
 - The player's facts are its own world model, learned as in the research on world models, and the gap between them and the graph is a finding, such as a clock on the HUD the player never noticed.
 - The graph stays generic, nodes with properties and visibility, never a catalog of game parts.
 
+Built as the World Graph, with these lessons from compiling Last Ferry with the cheapest model:
+
+- A source copied word for word failed on a real node, so a source stands when one line of the design holds most of its words.
+- Places listing their things left the raft and the trees out of reach, so each thing names the place it stands at, and a path leads both ways.
+- A list of the parts no player acted on is the unreached part, no finding, so a rule left open shows only when a player tries it.
+- A clock with no value made the player loop on what it shows, so a node holds values, a rule changes only a value the graph holds, and ongoing rules run each step.
+- On the planted graph, the player searched the menu, the phone and the keys for the time, and nothing was invented.
+- Open: the cost of the ongoing rules call each step, and a state as large as a real game's.
+
 ### Later Uses
 
 - A player who has learned the game walks a new feature beside a new player, so whether the feature is understood by both is measured.

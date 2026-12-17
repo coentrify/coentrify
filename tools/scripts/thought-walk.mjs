@@ -72,7 +72,7 @@ export const prompts = {
   rules: (node, held, log, action) =>
     `You are the rules of one thing in a video game. The thing: ${node.name}. ${node.is}\nIts rules:\n${list(node.does)}\nThe values within reach now:\n${list(held)}\n\nThe walk so far:\n${list(log.slice(-HISTORY))}\n\nThe player does: ${action}\n\nDescribe what the player perceives as a result, in one or two short present-tense sentences, from this thing and its rules alone, never adding anything they do not state. Add a line SET: <id>.<name> = <value> for each value within reach the result changes. When they do not say what happens, reply with a line UNDEFINED: <what they leave open> alone. When the game ends, add a line END: win or END: lose.`,
   passing: (each, held, action, result) =>
-    `You keep the ongoing rules of a video game, the ones that run on their own as time passes:\n${list(each)}\nThe values now:\n${list(held)}\n\nThe player just did: ${action}\nThe result: ${result}\n\nReply with a line SET: <id>.<name> = <value> for each value the ongoing rules change while that happened, as many as fit, or SET: none.`,
+    `You keep the ongoing rules of a video game, the ones that run on their own as time passes:\n${list(each)}\nThe values now:\n${list(held)}\n\nThe player just did: ${action}\nThe result: ${result}\n\nJudge first how long that takes in the game, such as seconds to look at a thing and minutes to walk a path, and run the ongoing rules for that long. Reply with a line SET: <id>.<name> = <value> for each value the ongoing rules change, as many as fit, or SET: none.`,
   read: (state, action, expect, result) =>
     `${PLAYER}\n\n${memory(state)}\n\nYou did: ${action}\nYou expected: ${expect}\nYou perceive: ${result}\n\nReply with lines, as many of each as fit, LEARNED and NEW at most ${MAX_NEW}:\nLEARNED: <a fact you now know, in at most 12 words>\nANSWERED: <the number of a question on your mind that this answers>\nNEW: <a new question of at most 12 words, never one already on your mind>\nFEEL: <how this makes you feel, in a few words>\nSURPRISE: yes or no`,
 };
@@ -296,7 +296,7 @@ function graphed(path) {
     refuse(`${path} names no start among its nodes. Compile it again with world-graph.mjs. ${USAGE}`, 2);
   }
   // A graph corrected by hand may leave a field out, and an empty one stands in for it.
-  const nodes = graph.nodes.map((node) => ({ at: null, leads: [], anywhere: false, from: null, state: {}, each: [], does: [], ...node }));
+  const nodes = graph.nodes.map((node) => ({ at: null, leads: [], anywhere: false, hidden: false, from: null, state: {}, each: [], does: [], ...node }));
   return { ...graph, nodes };
 }
 

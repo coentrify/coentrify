@@ -97,7 +97,7 @@ function walkGraph(script, graph = GRAPH, ...args) {
 test('on a world graph, the start and a look are read from the graph, and no model plays the world', () => {
   const { status, output, trace, prompts } = walkGraph({ target: '3', kind: 'look' });
   assert.equal(status, 0, output);
-  assert.equal(trace[0].result, 'Sand and a path north. On screen and at hand: the goal line.');
+  assert.equal(trace[0].result, 'Sand and a path north. Paths lead to the fork. On screen and at hand: the goal line.');
   assert.equal(trace[1].result, 'Reach the harbor before eight.');
   assert.equal(trace[1].target, 'goal');
   assert.ok(!prompts.some((prompt) => prompt.startsWith('You are the world')));
@@ -111,7 +111,7 @@ test('on a world graph, an action on nothing within reach finds nothing', () => 
 
 test('on a world graph, a move goes where the place leads, and brings in reach what comes to hand there', () => {
   const { trace, prompts } = walkGraph({ target: '2', kind: 'go' });
-  assert.equal(trace[1].result, 'A fork in the forest. You see the axe.');
+  assert.equal(trace[1].result, 'A fork in the forest. You see the axe. Paths lead to the beach.');
   const routes = prompts.filter((prompt) => prompt.startsWith('A player in a video game stands at'));
   assert.match(routes[0], /stands at the beach/);
   assert.ok(!routes[0].includes('the phone'));

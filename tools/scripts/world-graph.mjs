@@ -8,7 +8,8 @@
 // each with what the player perceives of it, the place it stands at, the places it leads to, whether it is at hand
 // anywhere and from where, the values it holds that can change, such as a clock's time, the rules of what happens
 // when the player acts on it, the rules that run on their own as time passes, and a phrase copied from the design
-// as its source. A path leads both ways. Code then checks the graph: a node whose source does not stand in a line of the design is
+// as its source. A path leads both ways. A hidden node holds what the rules need and the player cannot perceive, such
+// as the time of day in a game with no clock on screen, and is never within reach. Code then checks the graph: a node whose source does not stand in a line of the design is
 // dropped as made up, and a link to no node is dropped. The graph is written as JSON, and the check prints what it
 // dropped. A node with no rules is no finding here: a part of the design is open only once a player acts on it.
 import { spawnSync } from 'node:child_process';
@@ -26,6 +27,7 @@ export const prompt = (design) =>
    "at": "<the id of the place it stands at, or null for a place and for a thing at hand anywhere>",
    "leads": ["<for a place, the id of a place the player can go to from it>"],
    "anywhere": <true if it is always on screen or at hand, such as a HUD or a phone, else false>,
+   "hidden": <true for a node that holds what the rules need and the player cannot perceive, such as the time of day when nothing on screen shows it, else false>,
    "from": "<for a node at hand anywhere, the id of the place where it first comes to hand, or null from the start>",
    "state": {"<a value the design gives it that can change, such as time or planks held>": "<its value at the start>"},
    "each": ["<a rule from the design that runs on its own as time passes, such as a clock that advances>"],
@@ -91,6 +93,7 @@ export function check(raw, design) {
         at: typeof node.at === 'string' ? node.at : null,
         leads: strings(node.leads),
         anywhere: node.anywhere === true,
+        hidden: node.hidden === true,
         from: typeof node.from === 'string' ? node.from : null,
         state: values(node.state),
         each: strings(node.each),
@@ -135,7 +138,7 @@ export function reach(graph, place, visited) {
       ids.push(node.id);
     }
   }
-  return [...new Set(ids)].map((id) => byId.get(id)).filter(Boolean);
+  return [...new Set(ids)].map((id) => byId.get(id)).filter((node) => node !== undefined && !node.hidden);
 }
 
 // The values every node holds at the start, by node id.
@@ -143,12 +146,14 @@ export function initial(graph) {
   return Object.fromEntries(graph.nodes.map((node) => [node.id, { ...(node.state ?? {}) }]));
 }
 
-// What the player perceives on looking at a node: its perception, the values it holds now and the names of what
-// stands at it.
+// What the player perceives on looking at a node: its perception, the values it holds now, the names of what stands
+// at it and of the places its paths lead to.
 export function look(graph, node, now = initial(graph)) {
-  const held = Object.entries(now[node.id] ?? {}).map(([name, value]) => `${name}: ${value}`);
-  const shown = graph.nodes.filter((other) => other.at === node.id).map((other) => other.name);
-  return `${node.is}${held.length === 0 ? '' : ` ${held.join(', ')}.`}${shown.length === 0 ? '' : ` You see ${shown.join(', ')}.`}`;
+  const name = (id) => graph.nodes.find((other) => other.id === id)?.name;
+  const held = Object.entries(now[node.id] ?? {}).map(([key, value]) => `${key}: ${value}`);
+  const shown = graph.nodes.filter((other) => other.at === node.id && !other.hidden).map((other) => other.name);
+  const paths = node.leads.map(name).filter(Boolean);
+  return `${node.is}${held.length === 0 ? '' : ` ${held.join(', ')}.`}${shown.length === 0 ? '' : ` You see ${shown.join(', ')}.`}${paths.length === 0 ? '' : ` Paths lead to ${paths.join(', ')}.`}`;
 }
 
 // Applies the lines SET: <node id>.<name> = <value> of a reply to the values, each only where the node already holds

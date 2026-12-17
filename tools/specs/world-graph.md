@@ -25,6 +25,7 @@ The base script that compiles a game's design into a graph a thought walk querie
 - A node holds its id, its name, what the player sees or reads of it, the place it stands at, the places it leads to, whether it is at hand anywhere and from which place, its values, its rules, its ongoing rules, and its source.
 - A value is what the design gives a node that can change, such as a clock's time or the planks held, with its value at the start.
 - An ongoing rule runs on its own as time passes, such as a clock that advances.
+- A hidden node holds what the rules need and the player cannot perceive, such as the time of day in a game with no clock on screen.
 - A path leads both ways.
 - The graph stays generic, nodes with properties, never a catalog of the parts of a game.
 
@@ -41,12 +42,12 @@ The base script that compiles a game's design into a graph a thought walk querie
 
 - The Thought Walk takes `--world <graph.json>` in place of `--design`.
 - The start of the game is the start place's perception and what stands at it, and the names of what is on screen and at hand.
-- Within reach are the place, what stands at it, the places it leads to, and each node at hand anywhere once the player has been where it comes to hand.
+- Within reach are the place, what stands at it, the places it leads to, and each node at hand anywhere once the player has been where it comes to hand, and never a hidden node.
 - A model routes each action to a node within reach, or to none, and names it a look, a move or a use.
-- A look and a move are read from the graph by code, a look shows the values the node holds now, and an action on nothing within reach finds nothing.
+- A look and a move are read from the graph by code, a look shows the values the node holds now and names the places its paths lead to, and an action on nothing within reach finds nothing.
 - A use is played by a model from that node, its rules and the values within reach, and a use of a node with no rules leaves a part of the design open.
 - Code holds the values, and a change a model names applies only to a value the graph holds, so a rule never adds a thing.
-- After every step, a model runs the ongoing rules over the values.
+- After every step, a model judges how long the action takes in the game and runs the ongoing rules for that long.
 - A graph corrected by hand may leave a field out, and the walk reads it as empty.
 
 ## The Check
@@ -56,7 +57,7 @@ The base script that compiles a game's design into a graph a thought walk querie
 - A reply with words or a fence around the JSON still compiles.
 - A source copied loosely stands in the design, and a phrase of no line does not.
 - A reply with no JSON, or a graph with no start among its nodes, stops with exit 1.
-- Within reach are the place, what stands at it, where it leads, and what is at hand once its place was visited.
+- Within reach are the place, what stands at it, where it leads, and what is at hand once its place was visited, never a hidden node, and a look names the paths.
 - A look shows the values a node holds, and a change applies only to a value the graph holds.
 - A missing argument refuses with exit 2.
 - On a world graph, the start and a look are read from the graph, and no model plays the world.

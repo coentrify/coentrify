@@ -77,14 +77,17 @@ test('a reply with no JSON, or a graph with no start among its nodes, stops with
   assert.equal(compile({ ...GRAPH, start: 'harbor' }).status, 1);
 });
 
-test('within reach are the place, what stands at it, where it leads, and what is at hand once its place was visited', () => {
+test('within reach are the place, what stands at it, where it leads, and what is at hand once its place was visited, never a hidden node, and a look names the paths', () => {
   const { graph } = check(GRAPH, DESIGN);
   assert.deepEqual(reach(graph, 'beach', ['beach']).map((within) => within.id), ['beach', 'fork', 'goal']);
   assert.deepEqual(reach(graph, 'fork', ['beach', 'fork']).map((within) => within.id), ['fork', 'beach', 'goal', 'phone']);
-  assert.equal(look(graph, graph.nodes[0]), 'Sand and a path north.');
+  assert.equal(look(graph, graph.nodes[0]), 'Sand and a path north. Paths lead to the fork.');
   const placed = { ...graph, nodes: graph.nodes.map((each) => (each.id === 'rope' ? { ...each, at: 'beach' } : each)) };
   assert.deepEqual(reach(placed, 'beach', ['beach']).map((within) => within.id), ['beach', 'rope', 'fork', 'goal']);
-  assert.equal(look(placed, placed.nodes[0]), 'Sand and a path north. You see the rope.');
+  assert.equal(look(placed, placed.nodes[0]), 'Sand and a path north. You see the rope. Paths lead to the fork.');
+  const hidden = { ...placed, nodes: placed.nodes.map((each) => (['rope', 'goal'].includes(each.id) ? { ...each, hidden: true } : each)) };
+  assert.deepEqual(reach(hidden, 'beach', ['beach']).map((within) => within.id), ['beach', 'fork']);
+  assert.equal(look(hidden, hidden.nodes[0]), 'Sand and a path north. Paths lead to the fork.');
 });
 
 test('a look shows the values a node holds, and a change applies only to a value the graph holds', () => {
