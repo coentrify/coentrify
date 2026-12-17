@@ -6,8 +6,9 @@
 //
 // A model compiles the design once into nodes: places, things, the HUD and anything else the player can perceive,
 // each with what the player perceives of it, the place it stands at, the places it leads to, whether it is at hand
-// anywhere and from where, the rules of what happens when the player acts on it, and a phrase copied from the
-// design as its source. A path leads both ways. Code then checks the graph: a node whose source does not stand in a line of the design is
+// anywhere and from where, the values it holds that can change, such as a clock's time, the rules of what happens
+// when the player acts on it, the rules that run on their own as time passes, and a phrase copied from the design
+// as its source. A path leads both ways. Code then checks the graph: a node whose source does not stand in a line of the design is
 // dropped as made up, and a link to no node is dropped. The graph is written as JSON, and the check prints what it
 // dropped. A node with no rules is no finding here: a part of the design is open only once a player acts on it.
 import { spawnSync } from 'node:child_process';
@@ -21,11 +22,13 @@ export const prompt = (design) =>
   `Compile the game design below into a graph of everything a player can perceive or act on. Use only what the design states, and leave out anything it does not state. Reply with JSON alone, in this shape:
 {"start": "<the id of the place the player starts in>",
  "nodes": [{"id": "<a short id>", "name": "<a short name, such as the beach>",
-   "is": "<what the player perceives of it, in one or two sentences, from the design alone>",
+   "is": "<what the player sees or reads of it, in one or two sentences, never how the design introduces it>",
    "at": "<the id of the place it stands at, or null for a place and for a thing at hand anywhere>",
    "leads": ["<for a place, the id of a place the player can go to from it>"],
    "anywhere": <true if it is always on screen or at hand, such as a HUD or a phone, else false>,
    "from": "<for a node at hand anywhere, the id of the place where it first comes to hand, or null from the start>",
+   "state": {"<a value the design gives it that can change, such as time or planks held>": "<its value at the start>"},
+   "each": ["<a rule from the design that runs on its own as time passes, such as a clock that advances>"],
    "does": ["<every rule the design gives for acting on it, such as what using it makes and how long that takes; rules go here, never in is>"],
    "source": "<a phrase of at most 12 words copied word for word from the design, where this node comes from>"}]}
 
@@ -61,6 +64,13 @@ export function parse(reply) {
   }
 }
 
+const values = (state) =>
+  Object.fromEntries(
+    Object.entries(state !== null && typeof state === 'object' && !Array.isArray(state) ? state : {})
+      .filter(([, value]) => ['string', 'number', 'boolean'].includes(typeof value))
+      .map(([name, value]) => [name, String(value)]),
+  );
+
 // Checks a compiled graph against its design: drops each node whose source is not in the design and each link
 // to no node. Returns the graph kept and what was dropped.
 export function check(raw, design) {
@@ -82,6 +92,8 @@ export function check(raw, design) {
         leads: strings(node.leads),
         anywhere: node.anywhere === true,
         from: typeof node.from === 'string' ? node.from : null,
+        state: values(node.state),
+        each: strings(node.each),
         does: strings(node.does),
         source: node.source,
       });
@@ -126,10 +138,32 @@ export function reach(graph, place, visited) {
   return [...new Set(ids)].map((id) => byId.get(id)).filter(Boolean);
 }
 
-// What the player perceives on looking at a node: its perception and the names of what stands at it.
-export function look(graph, node) {
+// The values every node holds at the start, by node id.
+export function initial(graph) {
+  return Object.fromEntries(graph.nodes.map((node) => [node.id, { ...(node.state ?? {}) }]));
+}
+
+// What the player perceives on looking at a node: its perception, the values it holds now and the names of what
+// stands at it.
+export function look(graph, node, now = initial(graph)) {
+  const held = Object.entries(now[node.id] ?? {}).map(([name, value]) => `${name}: ${value}`);
   const shown = graph.nodes.filter((other) => other.at === node.id).map((other) => other.name);
-  return `${node.is}${shown.length === 0 ? '' : ` You see ${shown.join(', ')}.`}`;
+  return `${node.is}${held.length === 0 ? '' : ` ${held.join(', ')}.`}${shown.length === 0 ? '' : ` You see ${shown.join(', ')}.`}`;
+}
+
+// Applies the lines SET: <node id>.<name> = <value> of a reply to the values, each only where the node already holds
+// the value, so a rule changes what the design gives and never adds a thing. Returns the values and the changes.
+export function apply(now, reply) {
+  const next = Object.fromEntries(Object.entries(now).map(([id, held]) => [id, { ...held }]));
+  const changes = [];
+  for (const line of reply.split('\n')) {
+    const match = line.trim().match(/^\W*SET\W*:\s*([\w-]+)\.([^=]+?)\s*=\s*(.+)$/i);
+    if (match !== null && next[match[1]] !== undefined && Object.hasOwn(next[match[1]], match[2].trim())) {
+      next[match[1]][match[2].trim()] = match[3].trim();
+      changes.push(`${match[1]}.${match[2].trim()} = ${match[3].trim()}`);
+    }
+  }
+  return { now: next, changes };
 }
 
 function refuse(message, code) {

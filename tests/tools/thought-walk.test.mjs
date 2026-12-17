@@ -23,6 +23,8 @@ if (prompt.startsWith('You are the world')) {
   console.log(script.world + (n === script.endAt ? '\\nEND: win' : '') + (script.undefined ? '\\nUNDEFINED: ' + script.undefined : ''));
 } else if (prompt.startsWith('A player in a video game stands at')) {
   console.log('TARGET: ' + script.target + '\\nKIND: ' + script.kind);
+} else if (prompt.startsWith('You keep the ongoing rules')) {
+  console.log(script.passing ?? 'SET: none');
 } else if (prompt.startsWith('You are the rules')) {
   console.log(script.rules);
 } else if (prompt.includes('matters most for what you are trying to do')) {
@@ -130,6 +132,29 @@ test('on a world graph, a use of a thing with rules is played from its rules alo
   const rules = prompts.find((prompt) => prompt.startsWith('You are the rules'));
   assert.match(rules, /Chopping a tree takes five seconds/);
   assert.ok(!rules.includes('the phone'));
+});
+
+const TIMED = {
+  ...GRAPH,
+  nodes: [
+    ...GRAPH.nodes,
+    { id: 'clock', name: 'the clock', is: 'A clock on the HUD.', at: null, leads: [], anywhere: true, from: null, state: { time: '14:00' }, each: ['The time advances five minutes a step.'], does: [], source: 'clock' },
+  ],
+};
+
+test('on a world graph, a look shows the values a node holds, and the ongoing rules change them after every step', () => {
+  const { trace, prompts } = walkGraph({ target: '4', kind: 'look', passing: 'SET: clock.time = 14:05\nSET: clock.weather = rain\nSET: moon.phase = full' }, TIMED);
+  assert.equal(trace[1].result, 'A clock on the HUD. time: 14:00.');
+  assert.deepEqual(trace[1].set, ['clock.time = 14:05']);
+  assert.equal(trace[2].result, 'A clock on the HUD. time: 14:05.');
+  assert.match(prompts.find((prompt) => prompt.startsWith('You keep the ongoing rules')), /clock: The time advances five minutes a step\.[\s\S]*clock\.time = 14:00/);
+});
+
+test('on a world graph, a use changes only a value within reach that the graph holds', () => {
+  const graph = { ...TIMED, nodes: TIMED.nodes.map((each) => (each.id === 'axe' ? { ...each, at: 'beach' } : each)) };
+  const { trace } = walkGraph({ target: '2', kind: 'use', rules: 'A tree falls.\nSET: clock.time = 15:00\nSET: axe.sharp = no' }, graph);
+  assert.equal(trace[1].result, 'A tree falls.');
+  assert.deepEqual(trace[1].set, ['clock.time = 15:00']);
 });
 
 test('a walk given both a design and a world graph, or a graph with no start, refuses with exit 2', () => {

@@ -5,7 +5,7 @@ The base script that compiles a game's design into a graph a thought walk querie
 ## Parts
 
 - The Base Script - where a project runs it
-- The Graph - generic nodes with a place, paths and rules
+- The Graph - generic nodes with a place, paths, values and rules
 - The Source Check - a node made up is dropped
 - The Walk On A Graph - looks and moves read by code
 - The Check - the cases
@@ -22,7 +22,9 @@ The base script that compiles a game's design into a graph a thought walk querie
 
 - A graph names the place the player starts at, and holds nodes.
 - A node is anything the player can perceive or act on: a place, a thing, a part of the HUD.
-- A node holds its id, its name, what the player perceives of it, the place it stands at, the places it leads to, whether it is at hand anywhere and from which place, its rules, and its source.
+- A node holds its id, its name, what the player sees or reads of it, the place it stands at, the places it leads to, whether it is at hand anywhere and from which place, its values, its rules, its ongoing rules, and its source.
+- A value is what the design gives a node that can change, such as a clock's time or the planks held, with its value at the start.
+- An ongoing rule runs on its own as time passes, such as a clock that advances.
 - A path leads both ways.
 - The graph stays generic, nodes with properties, never a catalog of the parts of a game.
 
@@ -41,8 +43,11 @@ The base script that compiles a game's design into a graph a thought walk querie
 - The start of the game is the start place's perception and what stands at it, and the names of what is on screen and at hand.
 - Within reach are the place, what stands at it, the places it leads to, and each node at hand anywhere once the player has been where it comes to hand.
 - A model routes each action to a node within reach, or to none, and names it a look, a move or a use.
-- A look and a move are read from the graph by code, and an action on nothing within reach finds nothing.
-- A use is played by a model from that node and its rules alone, and a use of a node with no rules leaves a part of the design open.
+- A look and a move are read from the graph by code, a look shows the values the node holds now, and an action on nothing within reach finds nothing.
+- A use is played by a model from that node, its rules and the values within reach, and a use of a node with no rules leaves a part of the design open.
+- Code holds the values, and a change a model names applies only to a value the graph holds, so a rule never adds a thing.
+- After every step, a model runs the ongoing rules over the values.
+- A graph corrected by hand may leave a field out, and the walk reads it as empty.
 
 ## The Check
 
@@ -52,10 +57,13 @@ The base script that compiles a game's design into a graph a thought walk querie
 - A source copied loosely stands in the design, and a phrase of no line does not.
 - A reply with no JSON, or a graph with no start among its nodes, stops with exit 1.
 - Within reach are the place, what stands at it, where it leads, and what is at hand once its place was visited.
+- A look shows the values a node holds, and a change applies only to a value the graph holds.
 - A missing argument refuses with exit 2.
 - On a world graph, the start and a look are read from the graph, and no model plays the world.
 - On a world graph, an action on nothing within reach finds nothing.
 - On a world graph, a move goes where the place leads, and brings in reach what comes to hand there.
 - On a world graph, a use of a thing with no rules leaves a part of the design open.
 - On a world graph, a use of a thing with rules is played from its rules alone, and can end the game.
+- On a world graph, a look shows the values a node holds, and the ongoing rules change them after every step.
+- On a world graph, a use changes only a value within reach that the graph holds.
 - A walk given both a design and a world graph, or a graph with no start, refuses with exit 2.

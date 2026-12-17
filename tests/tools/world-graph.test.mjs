@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
 import { Project } from './project.mjs';
-import { check, look, reach, sourced } from '../../tools/scripts/world-graph.mjs';
+import { apply, check, initial, look, reach, sourced } from '../../tools/scripts/world-graph.mjs';
 
 let project;
 afterEach(() => {
@@ -85,6 +85,17 @@ test('within reach are the place, what stands at it, where it leads, and what is
   const placed = { ...graph, nodes: graph.nodes.map((each) => (each.id === 'rope' ? { ...each, at: 'beach' } : each)) };
   assert.deepEqual(reach(placed, 'beach', ['beach']).map((within) => within.id), ['beach', 'rope', 'fork', 'goal']);
   assert.equal(look(placed, placed.nodes[0]), 'Sand and a path north. You see the rope.');
+});
+
+test('a look shows the values a node holds, and a change applies only to a value the graph holds', () => {
+  const { graph } = check({ ...GRAPH, nodes: GRAPH.nodes.map((each) => (each.id === 'goal' ? { ...each, state: { left: 6, done: false, list: ['x'] } } : each)) }, DESIGN);
+  const now = initial(graph);
+  assert.deepEqual(now.goal, { left: '6', done: 'false' });
+  assert.equal(look(graph, graph.nodes[3], now), 'Reach the harbor. left: 6, done: false.');
+  const { now: next, changes } = apply(now, 'SET: goal.left = 5\nSET: goal.new = 1\nSET: harbor.left = 2\nSET: none');
+  assert.deepEqual(next.goal, { left: '5', done: 'false' });
+  assert.deepEqual(changes, ['goal.left = 5']);
+  assert.equal(now.goal.left, '6');
 });
 
 test('a missing argument refuses with exit 2', () => {
