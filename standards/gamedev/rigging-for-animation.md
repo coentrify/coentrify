@@ -27,6 +27,7 @@ A hinge joint and a ball joint carry computed corrective shapes ([Rigging For An
 
 ## Related
 
+- [Animating In Passes](animating-in-passes.md)
 - [Rigging For Animation: Corrective Shapes](rigging-for-animation-corrective-shapes.md)
 - [Rigging For Animation: Inverse Kinematics](rigging-for-animation-inverse-kinematics.md)
 - [Rigging For Animation: Runtime Checks](rigging-for-animation-runtime-checks.md)

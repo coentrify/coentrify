@@ -6,6 +6,7 @@ The Gamedev standards: game development.
 - [3D Model Review](3d-model-review.md) - the sweeps a 3D model passes past its stand-in, by its builder and in review: its views, a rigged model's skeleton before its skin, its parts against their references, its joints, its round and small parts, and its faces
 - [3D Model Review: Build Checks](3d-model-review-build-checks.md) - the checks a model build runs by code: a shared model diffed against its own change alone, the mesh audit with its budget, and the export round trip into the engine
 - [Aim Feel](aim-feel.md) - for a game where the player aims: friction, adhesion and magnetism around the reticle, tuned per weapon and kept subtle
+- [Animating In Passes](animating-in-passes.md) - a spec, a stepped blocking, a spline pass and a polish, each ending on measured checks and a clip from the game
 - [Antialiasing](antialiasing.md) - chosen per setting from a moving clip and a flicker count, never from stills alone
 - [Asset Layers](asset-layers.md) - assets decided in layers like a feature: the style, the blueprint of a type, the traits of an asset, its spec, its sheet and its files, one dimension at a time. One style connects every list, and every asset is checked in a test world before it is placed
 - [Asset Layers: Parts And Stand-Ins](asset-layers-parts-and-stand-ins.md) - a flat part in named options, a real-world part from its real measures, and a stand-in that stays rough
