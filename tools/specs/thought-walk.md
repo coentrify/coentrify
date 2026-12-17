@@ -7,6 +7,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - The Base Script - where a project runs it
 - The Memory - held in code, briefed fresh every step
 - A Step - the question, the options, the pick, the world and the reading
+- Skills - an action confirmed twice, run with no model call
 - The Check - the cases
 
 ## The Base Script
@@ -30,12 +31,12 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - Each fact keeps the step it was last touched, learned or recalled, and a weight: one, plus one when its step answered a question, plus one when its step surprised the player.
 - A fact's activation is its step plus four steps per point of weight past one, so an important fact stays on the mind longer.
 - Past the facts' cap, the least active fact moves to long-term memory, the first on the list among equals, and a fact touched at the step stays, since what the player just learned or recalled is in focus.
-- A fact says the same as another when at least six in ten of the shorter's words, two or more, stand in the longer.
+- A fact or a question says the same as another when the two hold the same words, or when at least six in ten of the shorter's words, two or more, stand in the longer.
 - A fact learned that says the same as one on the mind touches that one, never adds a copy, and one that says the same as a long-term fact brings that one back onto the mind.
 - A recalled fact weighs one more, since a memory recalled grows stronger, and no fact weighs more than four.
 - Before each step, code recalls onto the mind up to three long-term facts that share a word with the questions on the mind or the last result, the most words shared first, then the most active.
 - A fact that shares two words with what matters most at a step is touched at the step, and weighs one more the first time.
-- A word is shared in its single form, `ferries` as `ferry`, `leaves` as `leave` and `reaching` as `reach`, and a common word, such as `the` or `what`, or one of two letters, shares nothing.
+- A word is shared in its single form, `ferries` as `ferry`, `leaves` as `leave` and `reaching` as `reach`, and a common word, such as `the`, `what` or `now`, or one of two letters, shares nothing, while a number shares at any length.
 - The pick names whether its action brings the player closer to what matters most, a step on the way included, and a step whose action is a side trip from what matters is marked distracted, and a forgotten question that once mattered most is marked dropped.
 
 ## A Step
@@ -51,6 +52,13 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - Each step is a line of the trace, written as it goes, and printed in short.
 - The walk ends at the game's end, at the step limit, or with a last line when the player has no question or no option left.
 - A model command that fails stops the walk with exit 1, and bad arguments refuse with exit 2 and the usage.
+
+## Skills
+
+- An action that answered questions is noted with each question, one win each.
+- An action that answers a question alike to one it answered before wins once more, and a skill of two wins or more is confirmed.
+- A step whose chased question is alike to a confirmed skill's question runs that skill's action, the one with the most wins first, with no options and no pick, expecting the answer it gave before and naming no concern.
+- The skill's step serves the chased question, and the trace names the skill's action in `skill`, or null.
 
 ## The Check
 
@@ -74,4 +82,6 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A pick names its option by number, and an answer by number closes the first question on the mind.
 - A concern of none is no concern, and the step limit ends the walk.
 - A player with no option left stops the walk, and the last line names why.
+- An action that answered a question once is no skill, the same action answering a question alike again confirms it, case aside, and another action on the same question starts a skill of its own.
+- With the same question answered by the same action twice, the sixth step runs the skill: no options and no pick prompt, and the trace names the action.
 - A missing model refuses with exit 2, a cap of 0 refuses with exit 2, and a failing model command stops the walk with exit 1.

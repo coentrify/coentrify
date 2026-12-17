@@ -37,11 +37,13 @@ const RECALL = 3;
 const WEIGHT_STEPS = 4;
 // The most a fact weighs, so no fact stays on the mind for good.
 const MAX_WEIGHT = 4;
+// The answers an action gives to questions alike before it counts as a confirmed skill.
+const CONFIRM = 2;
 // The share of the shorter fact's words that the longer holds when two facts say the same.
 const SIMILAR = 0.6;
 // The words a fact shares with what matters most to serve it.
 const TIED = 2;
-const STOP = new Set('a an and are as at be but by can do does for from has have how i if in into is it its me my no not of on or so that the then there this to was what when where which who why will with you your'.split(' '));
+const STOP = new Set('a also an and are as at be but by can do does for from has have here how i if in into is it its just me my no not now of on or really so still that the then there this to was what when where which who why will with yet you your'.split(' '));
 const MAX_OPTIONS = 3;
 const MAX_NEW = 2;
 const HISTORY = 12;
@@ -115,23 +117,25 @@ function single(word) {
   return word.length > 3 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word;
 }
 
-// The words of a text that carry its meaning: lowercase, with no short or common word, each in its single form.
+// The words of a text that carry its meaning: lowercase, with no short or common word, each in its single form. A
+// number is a word at any length, since a fact's number tells it apart.
 export function words(text) {
   return new Set(
     text
       .toLowerCase()
       .split(/[^a-z0-9]+/)
-      .filter((word) => word.length > 2 && !STOP.has(word))
+      .filter((word) => (word.length > 2 || /^\d+$/.test(word)) && !STOP.has(word))
       .map(single),
   );
 }
 
-// Whether two facts say the same: most of the words of the shorter stand in the longer, such as a beach that
+// Whether two facts or questions say the same: the same words, or most of the words of the shorter in the longer, such as a beach that
 // extends south with tide pools and the southern beach that extends far with tide pools.
 export function similar(first, second) {
   const [one, two] = [words(first), words(second)];
   const shared = [...one].filter((word) => two.has(word)).length;
-  return same(first, second) || (Math.min(one.size, two.size) >= 2 && shared / Math.min(one.size, two.size) >= SIMILAR);
+  const alike = one.size > 0 && one.size === two.size && shared === one.size;
+  return same(first, second) || alike || (Math.min(one.size, two.size) >= 2 && shared / Math.min(one.size, two.size) >= SIMILAR);
 }
 
 // How long a fact stays on the mind: the step it was last touched, plus its weight in steps.
@@ -191,6 +195,26 @@ export function remember(open, added, cap, used, now) {
   return { open: next, forgotten, used: touched };
 }
 
+// The confirmed skill for a question: one whose question says the same, the most used first.
+export function skilled(skills, question) {
+  return skills.filter((each) => each.wins >= CONFIRM && similar(each.question, question)).sort((first, second) => second.wins - first.wins)[0];
+}
+
+// The skills after an action answered questions: an action that answers a question alike again wins once more, and
+// any other answer starts a skill of one win, which joins the confirmed skills only once it wins again.
+export function learn(skills, action, answered) {
+  const next = skills.map((each) => ({ ...each }));
+  for (const question of answered) {
+    const known = next.find((each) => same(each.action, action) && similar(each.question, question));
+    if (known === undefined) {
+      next.push({ question, action, wins: 1 });
+    } else {
+      known.wins += 1;
+    }
+  }
+  return next;
+}
+
 // The facts a cue recalls at a step, touched then and one weight stronger, up to the most a fact weighs, since a
 // memory recalled grows stronger.
 export function recalledAt(long, cue, now) {
@@ -210,6 +234,7 @@ function step(number, before, run) {
   let matters = null;
   let serves = null;
   let settled = [];
+  let skill;
   const used = { ...state.used };
   if (action === undefined) {
     const focus = ask(run.model, prompts.ask(state));
@@ -239,15 +264,22 @@ function step(number, before, run) {
     if (question === null) {
       return { done: 'no question left' };
     }
-    options = labeled(ask(run.model, prompts.options(state, question)), 'OPTION').slice(0, MAX_OPTIONS);
-    if (options.length === 0) {
-      return { done: 'no option left', question };
+    skill = skilled(state.skills, question);
+    if (skill === undefined) {
+      options = labeled(ask(run.model, prompts.options(state, question)), 'OPTION').slice(0, MAX_OPTIONS);
+      if (options.length === 0) {
+        return { done: 'no option left', question };
+      }
+      const reply = ask(run.model, prompts.pick(state, question, options, matters));
+      picked = { action: pointed(labeled(reply, 'ACTION')[0], options) ?? options[0], expect: labeled(reply, 'EXPECT')[0] ?? 'nothing in particular', concern: labeled(reply, 'CONCERN')[0] ?? null };
+      // An action that brings the player closer to what matters most serves it, a step on the way included, though the
+      // player set out to chase another question. A side trip serves the chased question alone.
+      serves = matters !== null && /^\W*y/i.test(labeled(reply, 'AIM')[0] ?? '') ? matters : question;
+    } else {
+      // A confirmed skill runs with no model call: its action, expecting what it showed before.
+      picked = { action: skill.action, expect: `the answer to "${skill.question}", as before`, concern: null };
+      serves = question;
     }
-    const reply = ask(run.model, prompts.pick(state, question, options, matters));
-    picked = { action: pointed(labeled(reply, 'ACTION')[0], options) ?? options[0], expect: labeled(reply, 'EXPECT')[0] ?? 'nothing in particular', concern: labeled(reply, 'CONCERN')[0] ?? null };
-    // An action that brings the player closer to what matters most serves it, a step on the way included, though the
-    // player set out to chase another question. A side trip serves the chased question alone.
-    serves = matters !== null && /^\W*y/i.test(labeled(reply, 'AIM')[0] ?? '') ? matters : question;
   }
   const world = run.graph === undefined ? described(run, state, picked.action) : queried(run, state, picked.action, number === 1);
   const { result } = world;
@@ -288,6 +320,7 @@ function step(number, before, run) {
       learned,
       answered,
       settled,
+      skill: skill?.action ?? null,
       new: added,
       feel: labeled(reading, 'FEEL')[0] ?? null,
       surprise,
@@ -301,6 +334,7 @@ function step(number, before, run) {
     used: kept.used,
     mattered,
     facts: minded.short,
+    skills: action === undefined ? learn(state.skills, picked.action, answered) : state.skills,
     long: [...state.long.filter((fact) => !known.includes(fact)), ...minded.stored],
     place: world.place ?? state.place,
     visited: world.visited ?? state.visited,
@@ -449,7 +483,7 @@ if (isEntryPoint(import.meta.url)) {
   };
   const steps = count(values.steps, DEFAULT_STEPS, '--steps');
   writeFileSync(values.trace, '');
-  let state = { facts: [], long: [], open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], place: null, visited: [], values: {} };
+  let state = { facts: [], long: [], skills: [], open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], place: null, visited: [], values: {} };
   let ending = `the step limit of ${steps}`;
   for (let number = 1; number <= steps; number += 1) {
     const outcome = step(number, state, run);
@@ -458,12 +492,13 @@ if (isEntryPoint(import.meta.url)) {
       appendFileSync(values.trace, `${JSON.stringify({ step: number, question: outcome.question ?? null, done: outcome.done, open: state.open })}\n`);
       break;
     }
-    const { line, used, mattered, place, visited, values: now, facts, long } = outcome;
+    const { line, used, mattered, place, visited, values: now, facts, long, skills } = outcome;
     appendFileSync(values.trace, `${JSON.stringify(line)}\n`);
     console.log(`${line.step}. ${line.question ?? '(start)'} -> ${line.action} -> ${line.result}`);
     state = {
       facts,
       long,
+      skills,
       open: line.open,
       last: `${line.action}: ${line.result}`,
       log: [...state.log, `${line.action}: ${line.result}`],

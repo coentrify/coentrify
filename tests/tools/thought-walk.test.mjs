@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
-import { recall, recalledAt, settle, similar, words } from '../../tools/scripts/thought-walk.mjs';
+import { learn, recall, recalledAt, settle, similar, skilled, words } from '../../tools/scripts/thought-walk.mjs';
 import { Project } from './project.mjs';
 
 let project;
@@ -331,4 +331,25 @@ test('a recalled fact is touched at its step and grows stronger, up to a weight 
   const long = [{ text: 'the ferry leaves at dusk', step: 1, touched: 1, weight: 1 }, { text: 'the ferry office is shut', step: 2, touched: 2, weight: 4 }];
   const back = recalledAt(long, 'when does the ferry leave?', 4);
   assert.deepEqual(back.map(({ text, touched, weight }) => [text, touched, weight]), [['the ferry leaves at dusk', 4, 2], ['the ferry office is shut', 4, 4]]);
+});
+
+test('an action that answers a question alike a second time becomes a confirmed skill, and one win is no skill', () => {
+  const once = learn([], 'look at the phone', ['what time is it now?']);
+  assert.deepEqual(once, [{ question: 'what time is it now?', action: 'look at the phone', wins: 1 }]);
+  assert.equal(skilled(once, 'what time is it now?'), undefined);
+  const twice = learn(once, 'Look at the phone', ['what time is it?']);
+  assert.equal(twice[0].wins, 2);
+  assert.equal(skilled(twice, 'What time is it now?').action, 'look at the phone');
+  assert.equal(skilled(twice, 'where is the harbor?'), undefined);
+  assert.equal(learn(once, 'look at the sky', ['what time is it now?']).length, 2);
+});
+
+test('a confirmed skill runs its action with no options and no pick, and the trace names it', () => {
+  const { status, output, trace, prompts } = walk({ ...SCRIPT, endAt: 9, read: [], answer: true }, '--steps', '6');
+  assert.equal(status, 0, output);
+  assert.deepEqual(trace.map((line) => line.skill), [null, null, null, null, null, 'look at the HUD']);
+  assert.equal(trace[5].action, 'look at the HUD');
+  assert.deepEqual(trace[5].options, []);
+  assert.equal(prompts.filter((prompt) => prompt.includes('What could you do')).length, 4);
+  assert.equal(prompts.filter((prompt) => prompt.includes('Which one do you do')).length, 4);
 });

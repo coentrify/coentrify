@@ -10,6 +10,7 @@ A need found by a player who knows nothing fits a newcomer, and a step small eno
 
 - The Loop - a question, its options, an action and its result
 - The Memory - held in code, a few things on the mind and the rest in long-term memory
+- Skills - a step that worked, run again with no model call
 - The Model - small, and the project's own choice
 
 ## The Loop
@@ -27,6 +28,12 @@ A need found by a player who knows nothing fits a newcomer, and a step small eno
 ## The Memory
 
 The player holds a few questions and facts on its mind and the rest in long-term memory, all in code, and every model call is briefed fresh with it ([The Thought Walk: The Memory](the-thought-walk-memory.md)).
+
+## Skills
+
+- An action that answered a question is noted, and becomes a skill once it answers a question alike a second time, so no skill compiles from one lucky success.
+- A step whose question is alike to a skill's runs the skill's action, with no model call for the options or the pick, the way a player stops thinking about a known move.
+- The player still reads the result, so a skill that stops working shows in the trace.
 
 ## The Model
 
