@@ -39,12 +39,12 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Wiki Address Gate](specs/wiki-address-gate.md) - refuses a browser tool's call that would open the wiki by its `.local` name, and names its localhost address
 - [Agent Field Reminder](specs/agent-field-reminder.md) - reminds the conductor, right after a launch whose brief names a ticket, to write the started agent into each ticket's `agent` field
 - [Reload Core Rules](specs/reload-core-rules.md) - prints the Core Rules after a compaction, whole and under a hook's cap, and names the rest by path
+- [Refuse Wrap-Up Questions](specs/refuse-wrap-up-questions.md) - refuses answer buttons at the end of a turn
 
 ## Specs
 
 A project's agent builds the tools the specs describe in the project's own stack, since each project runs a different app, shell and toolchain. A spec says where the tool runs, what it does, and the cases an implementation has to pass.
 
-- [Refuse Wrap-Up Questions](specs/refuse-wrap-up-questions.md) - refuses answer buttons at the end of a turn
 - [Landing](specs/landing.md) - a guarded merge of a story, the checks on main and a gated docs commit, for several agents at once, and a pre-push hook that runs the full chain only at a version tag
 - [Pipeline Signal Check](specs/pipeline-signal-check.md) - refuses a signal read inside an observable's pipeline in an Angular app, followed through every call into the project's own code
 - [Frame Time Check](specs/frame-time-check.md) - runs a game's benchmark scene and holds its slowest frames to the frame budget, per system, in a landing's main checks from Alpha on

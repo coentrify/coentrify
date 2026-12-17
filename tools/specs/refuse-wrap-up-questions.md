@@ -1,6 +1,12 @@
 # Refuse Wrap-Up Questions
 
-A spec for a hook that keeps the end of a turn free of answer buttons ([Free Text Replies, No Buttons](../../standards/behavior/free-text-replies-no-buttons.md)). Each app ends a turn its own way, so a project writes the hook for the app its agents run in.
+A spec for a hook that keeps the end of a turn free of answer buttons ([Free Text Replies, No Buttons](../../standards/behavior/free-text-replies-no-buttons.md)). Each app ends a turn its own way, so the base script serves Claude Code, and another app gets its hook from this spec.
+
+## The Base Script
+
+- `tools/scripts/refuse-wrap-up-questions.mjs` in the installed package is the hook for Claude Code. A project wires it in `.claude/settings.json` as a `PreToolUse` hook, matcher `WrapUp`, that runs `node node_modules/coentrify/src/tools/scripts/refuse-wrap-up-questions.mjs`. A refusal exits 2 with its reason. An update brings every change to the hook.
+- Another app builds the hook from this spec, and a project that needs a hook of its own marks `refuse-wrap-up-questions` as `customized` under `checks` in `coentrify.json` and runs its own. An update then reports each change to the base script.
+- The cases under The Check run against the base script in coentrify's own tests.
 
 ## Where It Runs
 

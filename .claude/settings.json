@@ -17,6 +17,15 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/tools/scripts/wait-gate.mjs\""
           }
         ]
+      },
+      {
+        "matcher": "WrapUp",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/scripts/refuse-wrap-up-questions.mjs\""
+          }
+        ]
       }
     ]
   }
