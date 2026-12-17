@@ -35,6 +35,11 @@ test('a question open for the stall limit is stalled, and the limit can be given
   assert.doesNotMatch(walk(steps, '--stall', '6').output, /Stalled/);
 });
 
+test('the feeling of each step is listed with its step, for refinement to hold against the design', () => {
+  const output = walk([step(1, { feel: 'open, a lot of space' }), step(2, {}), step(3, { feel: 'scared, twenty attackers' })]).output;
+  assert.match(output, /## Feelings\n\n- step 1: open, a lot of space\n- step 3: scared, twenty attackers/);
+});
+
 test('a forgotten question, a concern, a surprise and an undefined part are each listed with their step', () => {
   const output = walk([
     step(1, { forgotten: ['what does the mill do?'] }),

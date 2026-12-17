@@ -29,11 +29,11 @@ if (prompt.startsWith('You are the world')) {
   console.log('ACTION: 1' + '\\nEXPECT: ' + script.expect + '\\nCONCERN: ' + script.concern);
 } else {
   const n = Number(readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.startsWith('"You play') && line.includes('You did:')).length);
-  console.log('LEARNED: fact ' + n + '\\n' + script.read.map((question) => 'NEW: ' + question + ' ' + n).join('\\n') + (script.answer ? '\\nANSWERED: 1' : '') + '\\nSURPRISE: ' + script.surprise);
+  console.log('LEARNED: fact ' + n + '\\n' + script.read.map((question) => 'NEW: ' + question + ' ' + n).join('\\n') + (script.answer ? '\\nANSWERED: 1' : '') + '\\nFEEL: ' + script.feel + '\\nSURPRISE: ' + script.surprise);
 }
 `;
 
-const SCRIPT = { world: 'You see a beach and a path.', endAt: 4, question: 'what time is it?', options: ['look at the HUD', 'look at the sky'], expect: 'a clock', concern: 'none', read: ['where is the harbor?'], surprise: 'no' };
+const SCRIPT = { world: 'You see a beach and a path.', endAt: 4, question: 'what time is it?', options: ['look at the HUD', 'look at the sky'], expect: 'a clock', concern: 'none', read: ['where is the harbor?'], feel: 'calm', surprise: 'no' };
 
 // Runs a walk with the fake model on a one-line design, and returns the result, the trace and the prompts.
 function walk(script = SCRIPT, ...args) {
@@ -81,8 +81,9 @@ test('the questions on the mind stay under the cap, and the oldest is forgotten'
   assert.equal(forgotten[0], 'one 1');
 });
 
-test('the world\'s undefined parts, the concern and the surprise land in the trace', () => {
-  const { trace } = walk({ ...SCRIPT, undefined: 'what the pause menu shows', concern: 'E might hit him', surprise: 'yes' });
+test('the world\'s undefined parts, the concern, the feeling and the surprise land in the trace', () => {
+  const { trace } = walk({ ...SCRIPT, undefined: 'what the pause menu shows', concern: 'E might hit him', feel: 'scared, twenty of them', surprise: 'yes' });
+  assert.equal(trace[1].feel, 'scared, twenty of them');
   assert.deepEqual(trace[1].undefined, ['what the pause menu shows']);
   assert.equal(trace[1].concern, 'E might hit him');
   assert.equal(trace[1].surprise, true);

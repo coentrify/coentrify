@@ -9,7 +9,7 @@
 // after it and the ones it forgot, and the game's end, or a last line that says why the walk stopped. A line out
 // of that shape refuses with exit 1 and names the line and the field. Otherwise the tally prints the findings as
 // markdown and exits 0, since a finding is a judgment for the project, never a failure: the tension, the open
-// questions after each step; each question left open at the end, or open past --stall steps (5 unless given);
+// questions after each step; the feeling of each step; each question left open at the end, or open past --stall steps (5 unless given);
 // each question forgotten past the cap; each concern before an action; each surprise; each part the design left
 // undefined; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Bad
 // arguments refuse with exit 2.
@@ -78,6 +78,7 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
     steps: steps.length,
     ending: last?.done ?? (last?.end ? `the game's end, a ${last.end}` : 'the step limit'),
     tension: steps.map((step) => step.open.length),
+    feelings: steps.filter((step) => isText(step.feel)).map((step) => ({ step: step.step, feel: step.feel })),
     unanswered: last?.open ?? [],
     stalled: [...stalled.values()],
     forgotten: steps.flatMap((step) => (step.forgotten ?? []).map((question) => ({ question, step: step.step }))),
@@ -93,6 +94,9 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
 // The findings as markdown, a heading per kind that has any.
 export function report(found) {
   const lines = [`${found.steps} steps, ended by ${found.ending}.`, '', `Tension, the questions open after each step: ${found.tension.join(' ')}`];
+  if (found.feelings.length > 0) {
+    lines.push('', '## Feelings', '', ...found.feelings.map(({ step, feel }) => `- step ${step}: ${feel}`));
+  }
   const section = (title, items) => {
     if (items.length > 0) {
       lines.push('', `## ${title}`, '', ...items.map((item) => `- ${item}`));

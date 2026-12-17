@@ -8,7 +8,7 @@
 // The player's memory is code: the facts it knows, the questions on its mind, capped at --cap (4 unless given),
 // and what just happened. Every step briefs the model fresh with that memory alone, in baby steps: the one
 // question most wanted, up to three options to answer it, the pick with what the player expects and any concern,
-// and the reading of the result. The world, a model briefed fresh with the design and the walk so far, answers
+// and the reading of the result, with how it makes the player feel. The world, a model briefed fresh with the design and the walk so far, answers
 // each action with only what the player perceives, names each part the design leaves open, and ends the game.
 // A model is a shell command that reads its prompt on standard input and prints its reply, such as a local
 // model's runner, so any model fits. A question past the cap is forgotten, the oldest first. The walk ends at
@@ -53,7 +53,7 @@ function memory(state) {
 }
 
 export const prompts = {
-  ask: (state) => `${PLAYER}\n\n${memory(state)}\n\nWhat is the one question you most want answered right now? It can be about what to do, or how something feels or looks. Reply with one line, the number of a question on your mind, or a new question of at most 12 words:\nQUESTION: <number or question>`,
+  ask: (state) => `${PLAYER}\n\n${memory(state)}\n\nWhat is the one question you most want answered right now? Reply with one line, the number of a question on your mind, or a new question of at most 12 words:\nQUESTION: <number or question>`,
   options: (state, question) =>
     `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}\n\nWhat could you do right now to find out? Only what a player can do: look around, move, use controls and things you have seen. Reply with up to ${MAX_OPTIONS} lines:\nOPTION: <one action of at most 10 words>`,
   pick: (state, question, options) =>
@@ -61,7 +61,7 @@ export const prompts = {
   world: (design, log, action) =>
     `You are the world of the game described below. The player does an action, and you describe what the player perceives as a result, in one to three short present-tense sentences. Never hint, never describe what the player did not look at, never mention the description. When the description does not say, give the plainest result and add a line UNDEFINED: <what the description leaves open>. When the game ends, add a line END: win or END: lose.\n\nThe game:\n${design}\n\nThe walk so far:\n${list(log.slice(-HISTORY))}\n\nThe action: ${action}`,
   read: (state, action, expect, result) =>
-    `${PLAYER}\n\n${memory(state)}\n\nYou did: ${action}\nYou expected: ${expect}\nYou perceive: ${result}\n\nReply with lines, as many of each as fit, LEARNED and NEW at most ${MAX_NEW}:\nLEARNED: <a fact you now know, in at most 12 words>\nANSWERED: <the number of a question on your mind that this answers>\nNEW: <a new question of at most 12 words, never one already on your mind>\nSURPRISE: yes or no`,
+    `${PLAYER}\n\n${memory(state)}\n\nYou did: ${action}\nYou expected: ${expect}\nYou perceive: ${result}\n\nReply with lines, as many of each as fit, LEARNED and NEW at most ${MAX_NEW}:\nLEARNED: <a fact you now know, in at most 12 words>\nANSWERED: <the number of a question on your mind that this answers>\nNEW: <a new question of at most 12 words, never one already on your mind>\nFEEL: <how this makes you feel, in a few words>\nSURPRISE: yes or no`,
 };
 
 // Runs a model command with a prompt on standard input, and returns its reply.
@@ -130,6 +130,7 @@ function step(number, state, run) {
       learned,
       answered,
       new: added,
+      feel: labeled(reading, 'FEEL')[0] ?? null,
       surprise: /^y/i.test(labeled(reading, 'SURPRISE')[0] ?? ''),
       open: kept.open,
       forgotten: kept.forgotten,

@@ -36,11 +36,13 @@ The Walk Tally, a base script in the tools, reads the trace and lists each findi
 - A question with no option left reads as frustration.
 - No question on the mind, or the same act again, reads as boredom.
 - Questions past the cap read as overload ([Cognitive Load](../psychology/cognitive-load.md)).
+- The feeling of each step stands beside the tension in the Walk Tally's report.
 
 ## Refinement
 
 - A finding is a judgment for the project, never a failure: the walk proposes, and the design decides.
 - A finding goes through refinement like any other new work, so its answer fits the product: a missing need may be met by a label, by a thing in the world, by an introduction, or kept missing by design.
+- A feeling is held against what the game means to make its player feel, and against the persona: twenty attackers may frighten by design in a fighting game, and overwhelm in a game about calm.
 - A part of the design the player never used is no finding: the walk judges the questions the player had and where they led.
 
 ## Related

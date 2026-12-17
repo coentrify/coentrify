@@ -28,9 +28,9 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 ## A Step
 
 - The first step starts the game, and the world describes the opening.
-- Every later step asks the player for the one question it most wants answered, about what to do or how something feels or looks, up to three options, and the pick with what it expects and any concern, the word none read as no concern.
+- Every later step asks the player for the one question it most wants answered, up to three options, and the pick with what it expects and any concern, the word none read as no concern.
 - The world, briefed with the design and the last twelve steps of the walk, answers the action with what the player perceives, with a line for each part the design leaves open and a line for the game's end.
-- The player reads the result into the facts it learned, the questions it answered by number, at most two new questions and whether it was surprised.
+- The player reads the result into the facts it learned, the questions it answered by number, at most two new questions, how it makes the player feel and whether it was surprised.
 - A question the step pursued stays on the mind until it is answered.
 - Each step is a line of the trace, written as it goes, and printed in short.
 - The walk ends at the game's end, at the step limit, or with a last line when the player has no question or no option left.
@@ -41,7 +41,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A walk starts the game, writes a line per step, and ends at the game's end.
 - A fact learned at an earlier step stands in a later step's prompt, and not in one before it.
 - The questions on the mind stay under the cap, and the oldest is forgotten.
-- The world's undefined part, the concern and the surprise land in the trace.
+- The world's undefined part, the concern, the feeling and the surprise land in the trace.
 - A pick names its option by number, and an answer by number closes the first question on the mind.
 - A concern of none is no concern, and the step limit ends the walk.
 - A player with no option left stops the walk, and the last line names why.
