@@ -14,5 +14,6 @@ The Tests standards: test design.
 - [Test Design: The Browser Suite](test-design-the-browser-suite.md) - most checks in unit tests, the browser suite for what needs the running product, reached by seeded state, within its own time budget
 - [Test The System Behind A Mock](test-the-system-behind-a-mock.md) - a spec test of its own for the real system. Where no test can run, a spec and recorded manual tests are the proof
 - [The Gap Analysis Of Docs, Specs And Cases](the-gap-analysis-of-docs-specs-and-cases.md) - every spec line has one case at the lowest level, every case a line, and a check that cannot fail is removed
-- [The Thought Walk](the-thought-walk.md) - a cold user's needs walked against the design before it is built, each missing answer filed as new work, the counts kept by code
-- [The Thought Walk: Findings](the-thought-walk-findings.md) - the trace counted by code, a deliberate absence held to its introduction, and each finding filed as new work
+- [The Thought Walk](the-thought-walk.md) - a player who knows nothing walks the design in a loop of questions, options and results, its memory in code and each step a small model's
+- [The Thought Walk: Findings](the-thought-walk-findings.md) - the trace read by code into the tension and the findings, each refined so its answer fits the product
+- [The Thought Walk: The Player](the-thought-walk-player.md) - one loop of baby steps, a capped memory in code, and a fresh brief to a small model at every step

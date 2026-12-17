@@ -1,6 +1,6 @@
 # The Thought Walk
 
-A simulated user's thoughts, walked step by step against the product's design before it is built or tested: each need, where the user expects its answer, and whether the design answers it there. A walk finds a blockade, a missing feature or a chore while it is still a line in a doc.
+A simulated player who knows nothing walks a product one baby step at a time, in a loop of questions, options and results, its memory held in code and each step taken by a small model. A walk finds a missing feature, an overload or a chore while the product is still a design.
 
 ## Why
 
@@ -8,39 +8,35 @@ A builder knows the product and walks past the gaps a newcomer falls into, and a
 
 ## Parts
 
-- The Two Agents - a cold user and a world that answers
-- A Step - a need, an expectation and a search
-- The Findings - the trace tallied by code, and each finding filed as new work
+- The Player - a loop, a memory in code and a small model
+- The World - the design, answered with only what the player perceives
+- The Findings - read off the loop by code, and refined like any new work
 - The Calibration - a planted gap, found first
 
-## The Two Agents
+## The Player
 
-- The user is a fresh agent with no files: it knows the goals as the product states them, and only what the product has shown it so far.
-- The world is a second agent that holds the design docs: what each screen shows at each moment, and what the product introduces when.
-- The user asks where it looks, and the world answers only what the user would perceive there, never more.
-- The design docs need that detail: a thin design gives a thin walk.
+The player walks a loop of questions, options and results, its memory held in code and capped, each step a fresh brief to a small model of the project's choice ([The Thought Walk: The Player](the-thought-walk-player.md)).
 
-## A Step
+## The World
 
-- A thought starts from a need, such as knowing the time.
-- The user names where it expects the answer, and why: a convention of the genre ([Game Flavors: Conventions](../gamedev/game-flavors-conventions.md)), or something the product introduced earlier.
-- The world answers the look: found there, or not there.
-- A user who does not find it tries what it already knows, such as the phone introduced a step before, and the step ends found elsewhere or missing.
-- The user then acts, and the next thought follows from what it now knows.
+- The world is a model briefed fresh with the design, such as the wiki or a game design document, and the walk so far.
+- The world never hints, and never describes what the player did not look at.
+- The world names each part the design leaves open, and ends the game at a win or a loss.
 
 ## The Findings
 
-The trace of every step is tallied by code, a deliberate absence passes once introduced, and each finding is filed as new work with the user's context ([The Thought Walk: Findings](the-thought-walk-findings.md)).
+The trace is read by code into the tension, the questions left open, forgotten or stalled, the concerns, the surprises, the parts left undefined and the repeated acts, and each finding goes through refinement so its answer fits the product ([The Thought Walk: Findings](the-thought-walk-findings.md)).
 
 ## The Calibration
 
-- A walk is trusted once it has found a gap planted in a copy of the design, such as the clock taken off the screen: the trace shows the need missing at that step ([Always Verify Before Reporting Done](../behavior/always-verify-before-reporting-done.md)).
-- The walk on the intact design then finds the clock where the user expected it.
+- A walk is trusted once it has found a gap planted in a copy of the design, such as the clock taken off the screen: the time stays an open, stalled or forgotten question ([Always Verify Before Reporting Done](../behavior/always-verify-before-reporting-done.md)).
+- The walk of the intact design answers the same question.
 
 ## Related
 
+- [The Thought Walk: The Player](the-thought-walk-player.md)
 - [The Thought Walk: Findings](the-thought-walk-findings.md)
 - [Walk The User's Journey](../ui/walk-the-users-journey.md)
+- [Curiosity As An Information Gap](../psychology/curiosity-as-an-information-gap.md)
+- [Prompt Small Models Differently](../ai/prompt-small-models-differently.md)
 - [Use The Model Only For Judgment Calls](../behavior/general-working-rules.md#use-the-model-only-for-judgment-calls)
-- [Build In Passes](../behavior/build-in-passes.md)
-- [Playtest Files](../records/playtest-files.md)

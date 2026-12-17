@@ -26,7 +26,8 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Coentrify JSON Check](specs/coentrify-json-check.md) - keeps `coentrify.json` true, and refuses a hand edit of a tracked standard
 - [Log Append](specs/log-append.md) - adds a message's time heading to the request log, on the page of its DEV day, which turns at 04:00
 - [Logged Message Check](specs/logged-message-check.md) - refuses the end of a turn once while the director's latest message has no request log entry
-- [Walk Tally](specs/walk-tally.md) - prints the findings of a thought walk's trace: missing needs, needs found elsewhere, absences not introduced, long goals and repeated acts
+- [Thought Walk](specs/thought-walk.md) - runs a player who knows nothing through a game's design in baby steps, its memory in code and each step a fresh brief to a small model of the project's choice
+- [Walk Tally](specs/walk-tally.md) - prints the findings of a thought walk's trace: the tension, the questions left open, forgotten or stalled, the concerns, the surprises, the parts left undefined and the repeated acts
 - [Changelog Append](specs/changelog-append.md) - one line in a version's changelog, in a fixed shape
 - [Healing Append](specs/healing-append.md) - one entry in the healing log, in a fixed shape
 - [Commit Gate](specs/commit-gate.md) - refuses a commit that does not hang on its check, one that follows a `git add` in the same command, and a `git stash`

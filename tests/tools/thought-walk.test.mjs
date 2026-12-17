@@ -1,0 +1,117 @@
+// The cases of the Thought Walk spec, run against the base script with a scripted fake model.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterEach, test } from 'node:test';
+import { Project } from './project.mjs';
+
+let project;
+afterEach(() => {
+  project?.remove();
+  project = undefined;
+});
+
+// A fake model: it answers each kind of prompt from the script given, logs every prompt, and ends the game at
+// the world's answer number given.
+const FAKE = `
+import { appendFileSync, readFileSync } from 'node:fs';
+const prompt = readFileSync(0, 'utf8');
+const script = JSON.parse(readFileSync(process.env.SCRIPT, 'utf8'));
+appendFileSync(process.env.PROMPTS, JSON.stringify(prompt) + '\\n');
+if (prompt.startsWith('You are the world')) {
+  const n = Number(readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.startsWith('"You are the world')).length);
+  console.log(script.world + (n === script.endAt ? '\\nEND: win' : '') + (script.undefined ? '\\nUNDEFINED: ' + script.undefined : ''));
+} else if (prompt.includes('What is the one question')) {
+  console.log('QUESTION: ' + script.question);
+} else if (prompt.includes('What could you do')) {
+  console.log(script.options.map((option) => 'OPTION: ' + option).join('\\n'));
+} else if (prompt.includes('Which one do you do')) {
+  console.log('ACTION: 1' + '\\nEXPECT: ' + script.expect + '\\nCONCERN: ' + script.concern);
+} else {
+  const n = Number(readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.startsWith('"You play') && line.includes('You did:')).length);
+  console.log('LEARNED: fact ' + n + '\\n' + script.read.map((question) => 'NEW: ' + question + ' ' + n).join('\\n') + (script.answer ? '\\nANSWERED: 1' : '') + '\\nSURPRISE: ' + script.surprise);
+}
+`;
+
+const SCRIPT = { world: 'You see a beach and a path.', endAt: 4, question: 'what time is it?', options: ['look at the HUD', 'look at the sky'], expect: 'a clock', concern: 'none', read: ['where is the harbor?'], surprise: 'no' };
+
+// Runs a walk with the fake model on a one-line design, and returns the result, the trace and the prompts.
+function walk(script = SCRIPT, ...args) {
+  project = new Project();
+  project.write('fake-model.mjs', FAKE).write('script.json', JSON.stringify(script)).write('design.md', '# Last Ferry\n\nA beach and a path.\n');
+  const model = `SCRIPT=${join(project.root, 'script.json')} PROMPTS=${join(project.root, 'prompts.log')} ${process.execPath} ${join(project.root, 'fake-model.mjs')}`;
+  const result = project.run('thought-walk.mjs', '--design', 'design.md', '--model', model, '--trace', 'walk.jsonl', ...args);
+  const read = (file) => {
+    try {
+      return readFileSync(join(project.root, file), 'utf8');
+    } catch {
+      return '';
+    }
+  };
+  return {
+    ...result,
+    trace: read('walk.jsonl').split('\n').filter(Boolean).map((line) => JSON.parse(line)),
+    prompts: read('prompts.log').split('\n').filter(Boolean).map((line) => JSON.parse(line)),
+  };
+}
+
+test('the walk starts the game, writes a line per step, and ends at the game\'s end', () => {
+  const { status, trace, output } = walk();
+  assert.equal(status, 0, output);
+  assert.equal(trace.length, 4);
+  assert.equal(trace[0].action, 'start the game');
+  assert.equal(trace[1].question, 'what time is it?');
+  assert.equal(trace[1].action, 'look at the HUD');
+  assert.equal(trace.at(-1).end, 'win');
+  assert.match(output, /ended at the game's end, a win/);
+});
+
+test('every brief is fresh, built from the memory code holds: a fact learned earlier stands in a later question\'s prompt', () => {
+  const { prompts } = walk();
+  const asks = prompts.filter((prompt) => prompt.includes('What is the one question'));
+  assert.match(asks.at(-1), /Facts you know:\n- fact 1\n- fact 2/);
+  assert.doesNotMatch(asks[0], /fact 2/);
+});
+
+test('the questions on the mind stay under the cap, and the oldest is forgotten', () => {
+  const { trace } = walk({ ...SCRIPT, read: ['one', 'two'], endAt: 5 }, '--cap', '3');
+  assert.ok(trace.every((line) => line.open.length <= 3));
+  const forgotten = trace.flatMap((line) => line.forgotten);
+  assert.ok(forgotten.length > 0);
+  assert.equal(forgotten[0], 'one 1');
+});
+
+test('the world\'s undefined parts, the concern and the surprise land in the trace', () => {
+  const { trace } = walk({ ...SCRIPT, undefined: 'what the pause menu shows', concern: 'E might hit him', surprise: 'yes' });
+  assert.deepEqual(trace[1].undefined, ['what the pause menu shows']);
+  assert.equal(trace[1].concern, 'E might hit him');
+  assert.equal(trace[1].surprise, true);
+});
+
+test('a reply points by number: the pick names an option, and an answer closes the first question on the mind', () => {
+  const { trace } = walk({ ...SCRIPT, options: ['look at the sky', 'look at the HUD'], answer: true });
+  assert.equal(trace[1].action, 'look at the sky');
+  assert.deepEqual(trace[1].answered, ['where is the harbor? 1']);
+  assert.ok(!trace[1].open.includes('where is the harbor? 1'));
+});
+
+test('a concern of none is no concern, and the step limit ends the walk', () => {
+  const { trace, output } = walk({ ...SCRIPT, endAt: 99 }, '--steps', '3');
+  assert.equal(trace.length, 3);
+  assert.equal(trace[1].concern, null);
+  assert.match(output, /ended at the step limit of 3/);
+});
+
+test('a player with no option left stops the walk, and the line names why', () => {
+  const { trace, output } = walk({ ...SCRIPT, options: [] });
+  assert.deepEqual(trace.at(-1), { step: 2, question: 'what time is it?', done: 'no option left', open: ['where is the harbor? 1'] });
+  assert.match(output, /ended at no option left/);
+});
+
+test('bad arguments refuse with the usage, and a failing model command stops the walk', () => {
+  project = new Project();
+  project.write('design.md', '# A\n');
+  assert.equal(project.run('thought-walk.mjs', '--design', 'design.md', '--trace', 'walk.jsonl').status, 2);
+  assert.equal(project.run('thought-walk.mjs', '--design', 'design.md', '--model', 'false', '--trace', 'walk.jsonl', '--cap', '0').status, 2);
+  assert.equal(project.run('thought-walk.mjs', '--design', 'design.md', '--model', 'false', '--trace', 'walk.jsonl').status, 1);
+});

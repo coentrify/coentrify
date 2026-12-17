@@ -1,35 +1,47 @@
 # The Thought Walk: Findings
 
-How a thought walk's steps become findings: a trace counted by code, a deliberate absence held to its introduction, and each finding filed as new work. The rest of the walk is in [The Thought Walk](the-thought-walk.md).
+How a thought walk's trace becomes findings: read by code off the loop, then refined like any new work so each answer fits the product. The rest of the walk is in [The Thought Walk](the-thought-walk.md).
 
 ## Why
 
-A model is never trusted to count, and a finding that reaches no work changes nothing.
+A model is never trusted to count, and a finding answered without refinement can fit the walk and miss the product.
 
 ## Parts
 
-- The Trace - one line per step, tallied by code
-- A Deliberate Absence - marked in the design, and introduced
-- The Findings - filed as new work, with the user's context
+- The Trace - one line per step of the loop
+- The Findings - read off the loop by the Walk Tally
+- The Tension - the questions on the mind over time
+- Refinement - a finding is a question for the design, never a fix
 
 ## The Trace
 
-- Every step is one line of a trace, in `docs/records/walks/`, in the shape of the Walk Tally's spec.
-- The Walk Tally, a base script in the tools, reads the trace and counts what the model is never trusted to count: the steps a goal took and how often the same act repeats.
-- The Walk Tally lists each finding: a missing need, a need found away from where it was expected, a deliberate absence not introduced, a goal past its step limit and an act repeated past its limit.
-- A repeated act is a candidate for automation, a loop of its own on top of the one the user plays.
-
-## A Deliberate Absence
-
-- A choice that leaves a convention out, such as a game about time with only physical clocks, is marked as deliberate in the design.
-- The world answers a look for it with the choice and whether the user has met it yet.
-- A deliberate absence passes once the product has introduced it, and is a finding until it has.
+- The Thought Walk writes the trace in `docs/records/walks/`, one line per step: the question, the options, the action, the expectation, the concern, the result, the facts learned, the questions answered and asked, the surprise, the questions on the mind after it and the ones forgotten.
+- A walk that stops before the game ends writes a last line with the reason, such as no option left.
 
 ## The Findings
 
+The Walk Tally, a base script in the tools, reads the trace and lists each finding with its step.
+
+- An unanswered question is open at the end, and a stalled one stays open for five steps or more: a need the product may not meet.
+- A forgotten question fell past the cap: an overload.
+- A concern stands before an action, such as whether a key talks to a person or hits them.
+- A surprise is a result that broke what the player expected.
+- An undefined part is one the design leaves open, and is a finding on the design itself.
+- An act repeated past ten times is a chore, and a candidate for automation in a loop of its own.
+
+## The Tension
+
+- The tension is the number of questions on the mind after each step.
+- A question with a path to its answer reads as curiosity ([Curiosity As An Information Gap](../psychology/curiosity-as-an-information-gap.md)).
+- A question with no option left reads as frustration.
+- No question on the mind, or the same act again, reads as boredom.
+- Questions past the cap read as overload ([Cognitive Load](../psychology/cognitive-load.md)).
+
+## Refinement
+
 - A finding is a judgment for the project, never a failure: the walk proposes, and the design decides.
-- A missing need is filed as new work through the project's workflow with the user's context: the goal, the need and where the user looked, so a feature emerges from it.
-- The walk's report stands beside its trace, the findings in the Walk Tally's words.
+- A finding goes through refinement like any other new work, so its answer fits the product: a missing need may be met by a label, by a thing in the world, by an introduction, or kept missing by design.
+- A part of the design the player never used is no finding: the walk judges the questions the player had and where they led.
 
 ## Related
 

@@ -1,94 +1,110 @@
 #!/usr/bin/env node
-// The Walk Tally: reads the trace of a thought walk and prints its findings, counted by code (The Thought Walk: Findings).
+// The Walk Tally: reads the trace of a thought walk and prints its findings, counted by code (The Thought Walk:
+// Findings).
 //
-// usage: walk-tally.mjs <trace.jsonl> [--max-steps <n>] [--max-repeats <n>]
+// usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats <n>]
 //
-// The trace holds one step per line, a JSON object: goal, need, expected, basis (convention or introduced),
-// outcome (found, elsewhere, missing or deliberate), where for a need found elsewhere, introduced (true or false)
-// for a deliberate absence, and act, what the user did next. A line out of that shape refuses with exit 1 and
-// names the line and the field. Otherwise the tally prints the findings as markdown and exits 0, since a finding
-// is a judgment for the project, never a failure: each missing need, each need found elsewhere, each deliberate
-// absence not introduced, each goal past --max-steps steps and each act repeated past --max-repeats times, both
-// 10 unless given. A trace with none prints that it has no findings. Bad arguments refuse with exit 2.
+// The trace holds one step of the loop per line, as the Thought Walk writes it: the step's number, the question,
+// the action, the concern, the result, the parts the design left undefined, the surprise, the questions open
+// after it and the ones it forgot, and the game's end, or a last line that says why the walk stopped. A line out
+// of that shape refuses with exit 1 and names the line and the field. Otherwise the tally prints the findings as
+// markdown and exits 0, since a finding is a judgment for the project, never a failure: the tension, the open
+// questions after each step; each question left open at the end, or open past --stall steps (5 unless given);
+// each question forgotten past the cap; each concern before an action; each surprise; each part the design left
+// undefined; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Bad
+// arguments refuse with exit 2.
 import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 
-const USAGE = 'usage: walk-tally.mjs <trace.jsonl> [--max-steps <n>] [--max-repeats <n>]';
-const DEFAULT_MAX_STEPS = 10;
+const USAGE = 'usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats <n>]';
+const DEFAULT_STALL = 5;
 const DEFAULT_MAX_REPEATS = 10;
-const BASES = ['convention', 'introduced'];
-const OUTCOMES = ['found', 'elsewhere', 'missing', 'deliberate'];
-const TEXT_FIELDS = ['goal', 'need', 'expected', 'act'];
+const FLAGS = ['--stall', '--max-repeats'];
 const STANDARD = 'The Thought Walk: Findings, standards/tests/the-thought-walk-findings.md';
 
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
+const isTexts = (value) => Array.isArray(value) && value.every(isText);
 
 // The fault of a step, or undefined for a step in shape.
 export function fault(step) {
   if (step === null || typeof step !== 'object' || Array.isArray(step)) {
     return 'is no JSON object';
   }
-  const missing = TEXT_FIELDS.find((field) => !isText(step[field]));
-  if (missing !== undefined) {
-    return `has no ${missing}`;
+  if (!Number.isInteger(step.step) || step.step < 1) {
+    return 'has no step number';
   }
-  if (!BASES.includes(step.basis)) {
-    return `has basis ${JSON.stringify(step.basis)}, and a basis is one of ${BASES.join(', ')}`;
+  if (isText(step.done)) {
+    return isTexts(step.open) ? undefined : 'has no open list';
   }
-  if (!OUTCOMES.includes(step.outcome)) {
-    return `has outcome ${JSON.stringify(step.outcome)}, and an outcome is one of ${OUTCOMES.join(', ')}`;
+  if (!isText(step.action)) {
+    return 'has no action';
   }
-  if (step.outcome === 'elsewhere' && !isText(step.where)) {
-    return 'is found elsewhere, and names no where';
+  if (!isText(step.result)) {
+    return 'has no result';
   }
-  if (step.outcome === 'deliberate' && typeof step.introduced !== 'boolean') {
-    return 'is a deliberate absence, and has no introduced of true or false';
-  }
-  return undefined;
+  const list = ['open', 'forgotten', 'undefined'].find((field) => !isTexts(step[field] ?? []) || (field === 'open' && !Array.isArray(step.open)));
+  return list === undefined ? undefined : `has no ${list} list of text`;
 }
 
 const key = (text) => text.trim().toLowerCase().replace(/\s+/g, ' ');
 
 // The findings of a trace's steps, each list in the order of the trace.
-export function tally(steps, { maxSteps = DEFAULT_MAX_STEPS, maxRepeats = DEFAULT_MAX_REPEATS } = {}) {
-  const goals = new Map();
+export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_REPEATS } = {}) {
+  const since = new Map();
+  const stalled = new Map();
   const acts = new Map();
   for (const step of steps) {
-    goals.set(step.goal, (goals.get(step.goal) ?? 0) + 1);
-    const act = acts.get(key(step.act)) ?? { act: step.act, count: 0 };
-    act.count += 1;
-    acts.set(key(step.act), act);
+    for (const question of step.open) {
+      const first = since.get(key(question)) ?? step.step;
+      since.set(key(question), first);
+      if (step.step - first >= stall && !stalled.has(key(question))) {
+        stalled.set(key(question), { question, from: first });
+      }
+    }
+    for (const known of [...since.keys()]) {
+      if (!step.open.some((question) => key(question) === known)) {
+        since.delete(known);
+      }
+    }
+    if (isText(step.action)) {
+      const act = acts.get(key(step.action)) ?? { act: step.action, count: 0 };
+      act.count += 1;
+      acts.set(key(step.action), act);
+    }
   }
+  const last = steps.at(-1);
   return {
     steps: steps.length,
-    goals: goals.size,
-    missing: steps.filter((step) => step.outcome === 'missing'),
-    elsewhere: steps.filter((step) => step.outcome === 'elsewhere'),
-    notIntroduced: steps.filter((step) => step.outcome === 'deliberate' && step.introduced === false),
-    longGoals: [...goals].filter(([, count]) => count > maxSteps).map(([goal, count]) => ({ goal, count })),
+    ending: last?.done ?? (last?.end ? `the game's end, a ${last.end}` : 'the step limit'),
+    tension: steps.map((step) => step.open.length),
+    unanswered: last?.open ?? [],
+    stalled: [...stalled.values()],
+    forgotten: steps.flatMap((step) => (step.forgotten ?? []).map((question) => ({ question, step: step.step }))),
+    concerns: steps.filter((step) => isText(step.concern)).map((step) => ({ step: step.step, action: step.action, concern: step.concern })),
+    surprises: steps.filter((step) => step.surprise === true).map((step) => ({ step: step.step, expect: step.expect, result: step.result })),
+    undefined: steps.flatMap((step) => (step.undefined ?? []).map((part) => ({ part, step: step.step }))),
     repeated: [...acts.values()].filter(({ count }) => count > maxRepeats),
-    maxSteps,
+    stall,
     maxRepeats,
   };
 }
 
 // The findings as markdown, a heading per kind that has any.
 export function report(found) {
-  const lines = [`${found.steps} steps over ${found.goals} goals.`];
+  const lines = [`${found.steps} steps, ended by ${found.ending}.`, '', `Tension, the questions open after each step: ${found.tension.join(' ')}`];
   const section = (title, items) => {
     if (items.length > 0) {
       lines.push('', `## ${title}`, '', ...items.map((item) => `- ${item}`));
     }
   };
-  section('Missing', found.missing.map((step) => `"${step.need}" for "${step.goal}", expected ${step.expected} (${step.basis})`));
-  section('Found Elsewhere', found.elsewhere.map((step) => `"${step.need}" for "${step.goal}", expected ${step.expected} (${step.basis}), found ${step.where}`));
-  section('Not Introduced', found.notIntroduced.map((step) => `"${step.need}" for "${step.goal}", a deliberate absence the user has not met yet`));
-  section('Too Many Steps', found.longGoals.map(({ goal, count }) => `"${goal}" took ${count} steps, past ${found.maxSteps}`));
+  section('Unanswered', found.unanswered.map((question) => `"${question}", open at the end`));
+  section('Stalled', found.stalled.map(({ question, from }) => `"${question}", open from step ${from} for ${found.stall} steps or more`));
+  section('Forgotten', found.forgotten.map(({ question, step }) => `"${question}", forgotten at step ${step}, past the cap`));
+  section('Concerns', found.concerns.map(({ step, action, concern }) => `step ${step}, before "${action}": ${concern}`));
+  section('Surprises', found.surprises.map(({ step, expect, result }) => `step ${step}: expected ${expect}, and perceived ${result}`));
+  section('Undefined', found.undefined.map(({ part, step }) => `step ${step}: ${part}`));
   section('Repeated', found.repeated.map(({ act, count }) => `"${act}" ${count} times, past ${found.maxRepeats}, a candidate for automation`));
-  if (lines.length === 1) {
-    lines.push('No findings.');
-  }
   return `${lines.join('\n')}\n`;
 }
 
@@ -113,7 +129,7 @@ if (isEntryPoint(import.meta.url)) {
   const args = process.argv.slice(2);
   const path = args[0];
   const flags = args.slice(1);
-  const known = flags.every((arg, index) => (index % 2 === 0 ? ['--max-steps', '--max-repeats'].includes(arg) : true)) && flags.length % 2 === 0;
+  const known = flags.length % 2 === 0 && flags.every((arg, index) => index % 2 === 1 || FLAGS.includes(arg));
   if (path === undefined || path.startsWith('--') || !known) {
     refuse(USAGE, 2);
   }
@@ -139,5 +155,5 @@ if (isEntryPoint(import.meta.url)) {
       }
       steps.push(step);
     });
-  process.stdout.write(report(tally(steps, { maxSteps: limit(flags, '--max-steps', DEFAULT_MAX_STEPS), maxRepeats: limit(flags, '--max-repeats', DEFAULT_MAX_REPEATS) })));
+  process.stdout.write(report(tally(steps, { stall: limit(flags, '--stall', DEFAULT_STALL), maxRepeats: limit(flags, '--max-repeats', DEFAULT_MAX_REPEATS) })));
 }

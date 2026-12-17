@@ -9,7 +9,7 @@ afterEach(() => {
   project = undefined;
 });
 
-const step = (fields) => ({ goal: 'Reach the harbor before night', need: 'the time', expected: 'below the minimap', basis: 'convention', outcome: 'found', act: 'walk on', ...fields });
+const step = (number, fields) => ({ step: number, question: 'what time is it?', action: 'look at the HUD', expect: 'a clock', concern: null, result: 'a minimap and a health bar', undefined: [], surprise: false, open: [], forgotten: [], end: null, ...fields });
 
 // Runs the tally on a trace of the steps given, each a line, or each line as given when it is a string.
 function walk(steps, ...args) {
@@ -18,45 +18,58 @@ function walk(steps, ...args) {
   return project.run('walk-tally.mjs', 'docs/records/walks/walk.jsonl', ...args);
 }
 
-test('the calibration: a clock taken off the screen is a missing need, and the intact design has no findings', () => {
-  const planted = walk([step({ outcome: 'missing', act: 'guess the time' })]);
-  assert.equal(planted.status, 0);
-  assert.match(planted.output, /## Missing\n\n- "the time" for "Reach the harbor before night", expected below the minimap \(convention\)/);
-  assert.match(walk([step({})]).output, /1 steps over 1 goals\.\nNo findings\./);
+test('the tension lists the open questions after each step, and the ending is named', () => {
+  const output = walk([step(1, { open: ['a'] }), step(2, { open: ['a', 'b'], end: 'win' })]).output;
+  assert.match(output, /^2 steps, ended by the game's end, a win\.\n\nTension, the questions open after each step: 1 2$/m);
 });
 
-test('a need found elsewhere names where', () => {
-  assert.match(walk([step({ outcome: 'elsewhere', where: 'at the top of the phone', act: 'open the phone' })]).output, /## Found Elsewhere[\s\S]*found at the top of the phone/);
+test('the calibration: a question open at the end is unanswered, and one answered on the way is not', () => {
+  const planted = walk([step(1, { open: ['what time is it?'] }), step(2, { open: ['what time is it?'] })]).output;
+  assert.match(planted, /## Unanswered\n\n- "what time is it\?", open at the end/);
+  assert.doesNotMatch(walk([step(1, { open: ['what time is it?'] }), step(2, { open: [] })]).output, /Unanswered/);
 });
 
-test('a deliberate absence is a finding until it is introduced', () => {
-  const output = walk([step({ outcome: 'deliberate', introduced: false }), step({ need: 'the date', outcome: 'deliberate', introduced: true })]).output;
-  assert.match(output, /## Not Introduced\n\n- "the time"/);
-  assert.doesNotMatch(output, /"the date"/);
+test('a question open for the stall limit is stalled, and the limit can be given', () => {
+  const steps = Array.from({ length: 6 }, (_, index) => step(index + 1, { open: ['where is the harbor?'] }));
+  assert.match(walk(steps).output, /## Stalled\n\n- "where is the harbor\?", open from step 1 for 5 steps or more/);
+  assert.doesNotMatch(walk(steps, '--stall', '6').output, /Stalled/);
 });
 
-test('a goal past its step limit is named with its count, and the limit can be given', () => {
-  const eleven = Array.from({ length: 11 }, () => step({}));
-  assert.match(walk(eleven).output, /## Too Many Steps\n\n- "Reach the harbor before night" took 11 steps, past 10/);
-  assert.doesNotMatch(walk(eleven, '--max-steps', '11').output, /Too Many Steps/);
+test('a forgotten question, a concern, a surprise and an undefined part are each listed with their step', () => {
+  const output = walk([
+    step(1, { forgotten: ['what does the mill do?'] }),
+    step(2, { action: 'press E on the man', concern: 'E might hit him' }),
+    step(3, { surprise: true, expect: 'a clock', result: 'no clock anywhere' }),
+    step(4, { undefined: ['what the pause menu shows'] }),
+  ]).output;
+  assert.match(output, /## Forgotten\n\n- "what does the mill do\?", forgotten at step 1, past the cap/);
+  assert.match(output, /## Concerns\n\n- step 2, before "press E on the man": E might hit him/);
+  assert.match(output, /## Surprises\n\n- step 3: expected a clock, and perceived no clock anywhere/);
+  assert.match(output, /## Undefined\n\n- step 4: what the pause menu shows/);
 });
 
 test('an act repeated past its limit, case and spaces aside, is a candidate for automation', () => {
-  const acts = Array.from({ length: 4 }, (_, index) => step({ goal: `Gather wood ${index}`, act: index % 2 === 0 ? 'Chop a tree' : 'chop  a tree' }));
+  const acts = Array.from({ length: 4 }, (_, index) => step(index + 1, { action: index % 2 === 0 ? 'Chop a tree' : 'chop  a tree' }));
   assert.match(walk(acts, '--max-repeats', '3').output, /## Repeated\n\n- "Chop a tree" 4 times, past 3, a candidate for automation/);
   assert.doesNotMatch(walk(acts).output, /Repeated/);
 });
 
+test('a last line that stops the walk names why, and keeps its open questions', () => {
+  const output = walk([step(1, { open: ['how do I cross?'] }), { step: 2, question: 'how do I cross?', done: 'no option left', open: ['how do I cross?'] }]).output;
+  assert.match(output, /ended by no option left/);
+  assert.match(output, /## Unanswered\n\n- "how do I cross\?"/);
+});
+
 test('a step out of shape refuses, naming the line, the field and the standard', () => {
-  const result = walk([step({}), step({ outcome: 'elsewhere' })]);
+  const result = walk([step(1, {}), step(2, { result: '' })]);
   assert.equal(result.status, 1);
-  assert.match(result.output, /walk\.jsonl:2 is found elsewhere, and names no where.*The Thought Walk/);
-  assert.match(walk([step({ basis: 'hunch' })]).output, /:1 has basis "hunch"/);
+  assert.match(result.output, /walk\.jsonl:2 has no result.*The Thought Walk: Findings/);
+  assert.match(walk([step(1, { open: 'a' })]).output, /:1 has no open list of text/);
   assert.match(walk(['{ not json']).output, /:1 is no JSON\./);
-  assert.match(walk([step({ act: '' })]).output, /:1 has no act/);
+  assert.match(walk([{ ...step(1, {}), step: 0 }]).output, /:1 has no step number/);
 });
 
 test('bad arguments refuse with the usage', () => {
-  assert.equal(walk([step({})], '--max-steps', '0').status, 2);
-  assert.equal(walk([step({})], '--loud').status, 2);
+  assert.equal(walk([step(1, {})], '--stall', '0').status, 2);
+  assert.equal(walk([step(1, {})], '--loud', '1').status, 2);
 });
