@@ -105,6 +105,10 @@ Built as the World Graph, with these lessons from compiling Last Ferry with the 
 - A list of the parts no player acted on is the unreached part, no finding, so a rule left open shows only when a player tries it.
 - A clock with no value made the player loop on what it shows, so a node holds values, a rule changes only a value the graph holds, and ongoing rules run each step.
 - On the planted graph, the player searched the menu, the phone and the keys for the time, and nothing was invented.
+- A planted walk stopped on the beach, since a look named no path, so a look at a place names where its paths lead.
+- Time crawled at a minute a step, so the ongoing rules judge first how long an action takes.
+- With no clock on screen, the game's time had no node, so a hidden node holds what the rules need and the player cannot see.
+- A summarized source lost the fork, the place where every path meets, so a node with no source is sent back once before it is dropped.
 - Open: the cost of the ongoing rules call each step, and a state as large as a real game's.
 
 ### Later Uses
