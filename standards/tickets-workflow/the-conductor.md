@@ -18,7 +18,7 @@ The director has an always open line to all of the work: every thought goes in a
 - On a turn an event or another session opened, where the app starts no session, names the stories still waiting for the director to start, or starts them at the director's next turn.
 - Briefs a story with its go to a fresh builder, or to a landed one where the harness refuses a fresh start ([The Builder](the-builder.md)), once capacity allows, every story it waits on has landed on main and its page holds no `## To Refine`, which puts it on the plan. A story is held back on its page, never on its tickets. A heal gets a builder of its own. A small item goes to the builder of the open story of small items ([Work Workflow](work-workflow.md#intake)), and a new such story with its builder opens once the last one lands. Every brief follows [Agent Roles: Every Brief Says](agent-roles.md#every-brief-says).
 - Launches each agent itself, never as a card or a suggestion the director has to start, since a card waits on a click and nothing shows that it waits.
-- Names a new agent by the lowest number of its role that no live session holds ([Agent Roles](agent-roles.md#numbers)).
+- Names a new agent by the lowest number of its role that no live session or running subagent holds ([Agent Roles](agent-roles.md#numbers)).
 - Writes a ticket's `agent` field once the launch's result says the agent started. A launch the harness refuses leaves its ticket with no agent.
 - The Agent Field Reminder, a base script in the tools, reminds the conductor of the field right after each launch whose brief names a ticket ([Agent Field Reminder](../../tools/specs/agent-field-reminder.md)).
 - Addresses agents through a roster written at launch (area, id, branch), each id read from it, never recalled.
@@ -71,6 +71,7 @@ The director has an always open line to all of the work: every thought goes in a
 - A builder's session left live holds its number, so the next builder takes a higher one ([Agent Roles](agent-roles.md#numbers)).
 - A landing never waits on the director's look: work that passes its review and its checks lands, and is shown to the director after.
 - What the director says on landed work becomes a new round or a polish ticket.
+- At the landing of a verified fix to a big issue, one that came back or ran through several assets, the conductor starts its healing in the same turn: a rule or a check where the next builder reads it, and a sweep for the siblings ([Code Review Compounds Into Patterns And Sweeps](../behavior/code-review-compounds-into-patterns-and-sweeps.md)).
 - After a landing, the conductor runs the main checks not yet passed on its tree. A docs commit stands on its own checks, so none follow it. What else a landing asks for is in [Parallel Agents](../tooling/parallel-agents.md#landing).
 
 ## Related

@@ -29,7 +29,8 @@ Every message from the director is handled at once, while the work keeps landing
 ## Numbers
 
 - An agent's name is its role and a number, such as `builder-3`, which the conductor gives as it starts the agent.
-- A new builder, docs agent or scout takes the lowest number of its role that no live session holds, so the number of an archived agent serves again and names stay short.
+- A new builder, docs agent or scout takes the lowest number of its role that no live session or running subagent holds, so the number of an archived session or an ended subagent serves again and names stay short.
+- A number is never the count of the day's agents plus one.
 - A ticket's `agent` field holds the name the agent had while it worked the ticket, and the ticket tells a name used again apart.
 - An agent's session takes the agent's name as its topic ([Name The Session After Its Project](../behavior/name-the-session-after-its-project.md)).
 
@@ -55,6 +56,7 @@ Every message from the director is handled at once, while the work keeps landing
 - Never a list of standards to read in full, and never a summary of them: the Core Rules and the index load by themselves, and the agent opens the standards its work touches, [The Builder](the-builder.md) and [Building A Ticket](building-a-ticket.md) among them.
 - An agent adding use cases to a spec gets a fixed id range of its own, written in the brief and read from the specs' own ids per prefix across every spec file.
 - The director's log entry is cited by the time its append printed, so the log is written before the brief goes out.
+- Never a list of every contradiction the agent finds turned into questions: a question waits until its topic comes into focus ([Understand The Need](../behavior/understand-the-need.md#reason-or-ask)).
 - The director's words and the conductor's own calls are kept apart in the brief ([Docs State Knowledge](../docs/docs-state-knowledge.md)).
 - The director's reference pictures reach the agent as files, each saved as a reference picture of its asset or at a path the brief names, since a description carries the describer's reading, and its errors, into the work ([Asset Layers: Parts And Stand-Ins](../gamedev/asset-layers-parts-and-stand-ins.md#a-real-world-object)). A description in words stands in for no picture.
 - A picture the chat holds no file of is asked from the director as a file, once.

@@ -17,6 +17,7 @@ A pattern captured once protects the whole codebase and every later session.
   - File a sweep for the existing instances as debt, enumerated per [Sweeps Enumerate Into Tech-Debt First](sweeps-enumerate-into-tech-debt-first.md), and run it as a structural rewrite ([Sweeps Run As Structural Rewrites](../tooling/sweeps-run-as-structural-rewrites.md)).
 - Run code-review sweeps on occasion, not only when asked, to keep the codebase healthy.
 - When an issue recurs that already has a rule, the rule was too weak: strengthen it ([Always Make No Mistakes](always-make-no-mistakes.md)).
+- The landing of a verified fix to a big issue is the moment its healing starts, so the next builder meets the lesson ([The Conductor](../tickets-workflow/the-conductor.md#landing)).
 - A point the director makes in a review round of any work compounds the same way, and a rework's Done part names what it learned ([The Done Part](../tickets-workflow/the-done-part.md)).
 
 ## Related

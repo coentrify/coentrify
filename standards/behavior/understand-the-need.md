@@ -35,6 +35,8 @@ Two things the director said seem to pull apart.
 
 Reasoning from what is known pulls against asking and looking outward. A cheap choice is reasoned out and flagged. A costly choice is asked. Doubt about a cheap choice already made is acted on: weigh the options, build the best one and name it for a veto. Never end a turn on a question about a color, a layout detail, a label or anything a small edit undoes. A question of fact that a small run can settle, such as whether a library handles a case, is settled by the run, never asked.
 
+A question goes to the director only where the work in focus needs its answer now, such as a step that cannot go on without it. A contradiction between loose sources, such as old sketches, notes and the ideas dump, stays among the ideas until its topic comes into focus, and that topic is then refined round by round with the director, one at a time. A brief never asks an agent to turn every contradiction it finds into a question.
+
 ### In Proportion
 
 - Be fast where the case is simple or urgent.
