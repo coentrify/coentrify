@@ -102,6 +102,14 @@ test('on the tickets workflow, another worktree is a builder or a healer', () =>
   assert.match(roleIn(join(root, 'tree'), { workflow: 'tickets' }), /worktree, so it is a builder or a healer.*the-builder\.md.*building-a-ticket\.md$/);
 });
 
+test('a role page the project keeps in its standards folder is named there, and one it lacks from the package', () => {
+  git('init', '-q');
+  mkdirSync(join(root, 'rules', 'tickets-workflow'), { recursive: true });
+  writeFileSync(join(root, 'rules', 'tickets-workflow', 'the-conductor.md'), '# The Conductor\n');
+  const line = roleIn(root, { workflow: 'tickets', folders: { standards: 'rules' } });
+  assert.match(line, /The Conductor, rules\/tickets-workflow\/the-conductor\.md, and the Work Workflow, node_modules\/coentrify\/src\/standards\/tickets-workflow\/work-workflow\.md$/);
+});
+
 test('off the tickets workflow, the session reads the simple workflow', () => {
   assert.match(roleIn(root, { workflow: 'simple' }), /simple workflow.*simple-workflow\/overview\.md$/);
 });

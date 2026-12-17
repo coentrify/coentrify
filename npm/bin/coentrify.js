@@ -38,7 +38,6 @@ const DAY_TURNS_AT_HOUR = 4;
 const HOUR = 60 * 60 * 1000;
 const ANNOUNCED = 'coentrify-announced';
 const TICKETS = 'tickets';
-const WORKFLOW_PAGES = `${SOURCE}/standards/tickets-workflow`;
 const GO = "The director's words carry the go. Where they did not ask for a part of the step, such as the install, ask the director first.";
 
 // The banner, the full one for a first setup, then the instruction from Greet itself, so the two never drift.
@@ -121,17 +120,25 @@ function gitPath(flag) {
   return result.status === 0 && path !== '' ? (isAbsolute(path) ? path : join(process.cwd(), path)) : null;
 }
 
+// A page a role reads: the project's own, in its standards folder, where the project keeps it, so a customized page's
+// departures are read, and the installed package's otherwise.
+function page(config, module, name) {
+  const own = join(config.folders?.standards ?? 'standards', module, `${name}.md`);
+  return existsSync(own) ? own : `${SOURCE}/standards/${module}/${name}.md`;
+}
+
 // The session's role and the pages it reads before its first reply, by the workflow. On the tickets workflow,
 // the main checkout holds the conductor, and another worktree a builder or a healer.
 function role(config) {
+  const workflow = (name) => page(config, 'tickets-workflow', name);
   if (config.workflow !== TICKETS) {
-    return `This session works by the simple workflow, and reads its overview before its first reply: ${SOURCE}/standards/simple-workflow/overview.md`;
+    return `This session works by the simple workflow, and reads its overview before its first reply: ${page(config, 'simple-workflow', 'overview')}`;
   }
   const [own, common] = [gitPath('--git-dir'), gitPath('--git-common-dir')];
   if (own !== null && own !== common) {
-    return `This session runs in a worktree, so it is a builder or a healer, and reads before its first reply The Builder, ${WORKFLOW_PAGES}/the-builder.md, and Building A Ticket, ${WORKFLOW_PAGES}/building-a-ticket.md`;
+    return `This session runs in a worktree, so it is a builder or a healer, and reads before its first reply The Builder, ${workflow('the-builder')}, and Building A Ticket, ${workflow('building-a-ticket')}`;
   }
-  return `This session runs in the main checkout, so it is the conductor, and reads before its first reply The Conductor, ${WORKFLOW_PAGES}/the-conductor.md, and the Work Workflow, ${WORKFLOW_PAGES}/work-workflow.md`;
+  return `This session runs in the main checkout, so it is the conductor, and reads before its first reply The Conductor, ${workflow('the-conductor')}, and the Work Workflow, ${workflow('work-workflow')}`;
 }
 
 // Whether a newer version is news: a check names each newer version once, and keeps it in the git common dir,
