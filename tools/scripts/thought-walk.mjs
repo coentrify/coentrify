@@ -35,6 +35,8 @@ const DEFAULT_FACTS = 8;
 const RECALL = 3;
 // A point of a fact's weight keeps it on the mind as long as this many steps of freshness.
 const WEIGHT_STEPS = 4;
+// The most a fact weighs, so no fact stays on the mind for good.
+const MAX_WEIGHT = 4;
 // The share of the shorter fact's words that the longer holds when two facts say the same.
 const SIMILAR = 0.6;
 // The words a fact shares with what matters most to serve it.
@@ -78,7 +80,7 @@ export const prompts = {
   pick: (state, question, options, matters) =>
     `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}${matters === null || same(matters, question) ? '' : `\nWhat matters most: ${matters}`}\nYour options:\n${numbered(options)}\n\nWhich one do you do? Reply with ${matters === null || same(matters, question) ? 'three' : 'four'} lines:\nACTION: <the number of the option you pick>\nEXPECT: <what you expect to happen, in at most 12 words>\nCONCERN: <a worry about doing it, in at most 12 words, or none>${matters === null || same(matters, question) ? '' : '\nAIM: <yes if the action brings you closer to what matters most, even by a step on the way, no if it is a side trip>'}`,
   world: (design, log, action) =>
-    `You are the world of the game described below. The player does an action, and you describe what the player perceives as a result, in one to three short present-tense sentences. Never hint, never describe what the player did not look at, never mention the description. The game holds only what the description states: never add a thing it leaves out, such as a clock, a time of day, a counter or a label. When the description does not say, give the plainest result and add a line UNDEFINED: <what the description leaves open>. When the game ends, add a line END: win or END: lose.\n\nThe game:\n${design}\n\nThe walk so far:\n${list(log.slice(-HISTORY))}\n\nThe action: ${action}`,
+    `You are the world of the game described below. The player does an action, and you describe what the player perceives as a result, in one to three short present-tense sentences. Never hint, never describe what the player did not look at, never mention the description. The game holds only what the description states: never add a thing it leaves out, such as a clock, a time of day, a counter or a label. When the description does not say, give the plainest result and add a line UNDEFINED: <what the description leaves open>. A move along a way toward the next place the description names arrives there, when the description leaves the distance open, and names the distance open. When the game ends, add a line END: win or END: lose.\n\nThe game:\n${design}\n\nThe walk so far:\n${list(log.slice(-HISTORY))}\n\nThe action: ${action}`,
   route: (place, within, action) =>
     `A player in a video game stands at ${place}. Within reach:\n${numbered(within)}\n\nThe player does: ${action}\n\nWhich thing within reach does the action act on, and how? Reply with two lines:\nTARGET: <the number of a thing within reach, or none if it acts on nothing within reach>\nKIND: <look to see, read, check or examine it; go to move to it; use to act on it in any other way>`,
   rules: (node, held, log, action) =>
@@ -189,11 +191,17 @@ export function remember(open, added, cap, used, now) {
   return { open: next, forgotten, used: touched };
 }
 
+// The facts a cue recalls at a step, touched then and one weight stronger, up to the most a fact weighs, since a
+// memory recalled grows stronger.
+export function recalledAt(long, cue, now) {
+  return recall(long, cue).map((fact) => ({ ...fact, touched: now, weight: Math.min(fact.weight + 1, MAX_WEIGHT) }));
+}
+
 // One step of the loop: the question, the options, the pick, the world's answer and the reading of it.
 function step(number, before, run) {
   const action = number === 1 ? START : undefined;
   // Recall before the step: long-term facts that the questions on the mind or the last result bring back.
-  const recalled = recall(before.long, [...before.open, before.last].join(' ')).map((fact) => ({ ...fact, touched: number }));
+  const recalled = recalledAt(before.long, [...before.open, before.last].join(' '), number);
   const back = settle(before.facts, recalled, run.facts);
   let state = { ...before, facts: back.short, long: [...before.long.filter((fact) => !recalled.some((held) => same(held.text, fact.text))), ...back.stored] };
   let question = null;
@@ -216,7 +224,7 @@ function step(number, before, run) {
     if (matters !== null) {
       const goal = words(matters);
       const facts = state.facts.map((fact) =>
-        [...words(fact.text)].filter((word) => goal.has(word)).length >= TIED ? { ...fact, touched: number, weight: fact.weight + (fact.tied ? 0 : 1), tied: true } : fact,
+        [...words(fact.text)].filter((word) => goal.has(word)).length >= TIED ? { ...fact, touched: number, weight: Math.min(fact.weight + (fact.tied ? 0 : 1), MAX_WEIGHT), tied: true } : fact,
       );
       state = { ...state, facts };
     }

@@ -6,13 +6,13 @@
 //
 // The trace holds one step of the loop per line, as the Thought Walk writes it: the step's number, the question,
 // the action, the concern, the result, the parts the design left undefined, the surprise, the questions open
-// after it and the ones it forgot, and the game's end, or a last line that says why the walk stopped. A line out
+// after it and the ones it forgot, the facts it stored and recalled, and the game's end, or a last line that says why the walk stopped. A line out
 // of that shape refuses with exit 1 and names the line and the field. Otherwise the tally prints the findings as
 // markdown and exits 0, since a finding is a judgment for the project, never a failure: the tension, the open
 // questions after each step; the feeling of each step; each question left open at the end, or open past --stall steps (5 unless given);
 // each step whose action served something other than what mattered most; each question that once mattered most and was
 // forgotten; each question forgotten past the cap; each concern before an action; each surprise; each part the design left
-// undefined; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Given the
+// undefined; the facts that left the mind and came back, and each fact that left it three times or more; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Given the
 // design and a model, each question left open or stalled is traced to the design: a model names the phrase of the
 // design that answers it, code checks the phrase stands in the design, and a question the design answers is a miss
 // of the walk's world, such as a graph compiled without a value, listed apart from the findings on the design. Bad
@@ -26,6 +26,8 @@ import { sourced } from './world-graph.mjs';
 const USAGE = 'usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats <n>] [--design <file> --model <command>]';
 const DEFAULT_STALL = 5;
 const DEFAULT_MAX_REPEATS = 10;
+// The times a fact leaves the player's mind before it counts as one the player keeps losing.
+const LOSSES = 3;
 const FLAGS = ['--stall', '--max-repeats', '--design', '--model'];
 const STANDARD = 'The Thought Walk: Findings, standards/tests/the-thought-walk-findings.md';
 
@@ -49,7 +51,7 @@ export function fault(step) {
   if (!isText(step.result)) {
     return 'has no result';
   }
-  const list = ['open', 'forgotten', 'undefined'].find((field) => !isTexts(step[field] ?? []) || (field === 'open' && !Array.isArray(step.open)));
+  const list = ['open', 'forgotten', 'undefined', 'stored', 'recalled'].find((field) => !isTexts(step[field] ?? []) || (field === 'open' && !Array.isArray(step.open)));
   return list === undefined ? undefined : `has no ${list} list of text`;
 }
 
@@ -79,8 +81,17 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
       acts.set(key(step.action), act);
     }
   }
+  const lost = new Map();
+  for (const text of steps.flatMap((step) => step.stored ?? [])) {
+    const fact = lost.get(key(text)) ?? { fact: text, count: 0 };
+    fact.count += 1;
+    lost.set(key(text), fact);
+  }
   const last = steps.at(-1);
   return {
+    stored: steps.reduce((sum, step) => sum + (step.stored ?? []).length, 0),
+    recalled: steps.reduce((sum, step) => sum + (step.recalled ?? []).length, 0),
+    losing: [...lost.values()].filter(({ count }) => count >= LOSSES),
     steps: steps.length,
     ending: last?.done ?? (last?.end ? `the game's end, a ${last.end}` : 'the step limit'),
     tension: steps.map((step) => step.open.length),
@@ -141,6 +152,12 @@ export function report(found) {
   section('Stalled', found.stalled.map(({ question, from }) => `"${question}", open from step ${from} for ${found.stall} steps or more`));
   if (found.distracted.length > 0) {
     lines.push('', '## Distraction', '', `${found.distracted.length} of ${found.steps} steps chased something other than what mattered most.`, '', ...found.distracted.map(({ step, question, matters }) => `- step ${step}: chased "${question}" over "${matters}"`));
+  }
+  if (found.stored > 0 || found.recalled > 0) {
+    lines.push('', '## Memory', '', `${found.stored} facts left the mind for long-term memory, and ${found.recalled} came back by recall.`);
+    if (found.losing.length > 0) {
+      lines.push('', ...found.losing.map(({ fact, count }) => `- "${fact}" left the mind ${count} times, a fact the player keeps losing and a candidate to keep in view`));
+    }
   }
   section('Dropped', found.dropped.map(({ question, step }) => `"${question}", once what mattered most, forgotten at step ${step}`));
   section('Forgotten', found.forgotten.map(({ question, step }) => `"${question}", forgotten at step ${step}, past the cap`));

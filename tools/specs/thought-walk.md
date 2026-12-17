@@ -32,6 +32,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - Past the facts' cap, the least active fact moves to long-term memory, the first on the list among equals, and a fact touched at the step stays, since what the player just learned or recalled is in focus.
 - A fact says the same as another when at least six in ten of the shorter's words, two or more, stand in the longer.
 - A fact learned that says the same as one on the mind touches that one, never adds a copy, and one that says the same as a long-term fact brings that one back onto the mind.
+- A recalled fact weighs one more, since a memory recalled grows stronger, and no fact weighs more than four.
 - Before each step, code recalls onto the mind up to three long-term facts that share a word with the questions on the mind or the last result, the most words shared first, then the most active.
 - A fact that shares two words with what matters most at a step is touched at the step, and weighs one more the first time.
 - A word is shared in its single form, `ferries` as `ferry`, `leaves` as `leave` and `reaching` as `reach`, and a common word, such as `the` or `what`, or one of two letters, shares nothing.
@@ -42,6 +43,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - The first step starts the game, and the world describes the opening.
 - Every later step asks the player for the question that matters most, by number or none, the one question it most wants to chase, a question a fact it knows already answers, by number or none, up to three options, and the pick with what it expects and any concern, the word none read as no concern.
 - The world from the design, briefed with the design and the last twelve steps of the walk, answers the action with what the player perceives and nothing the design leaves out, with a line for each part the design leaves open and a line for the game's end.
+- A move along a way toward the next place the design names arrives there where the design leaves the distance open, and names the distance open, so a walk never stalls on a way of no length.
 - Each line of the trace names the facts recalled before the step and the facts moved to long-term memory in it.
 - The player reads the result into the facts it learned, the questions it answered by number, at most two new questions, how it makes the player feel and whether it was surprised.
 - A question the step pursued stays on the mind until it is answered.
@@ -57,6 +59,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - The questions on the mind stay under the cap, and the one touched least recently is forgotten.
 - A step that chases something other than what matters most is distracted, and the opening step is not.
 - Past the facts' cap, the least active fact moves to long-term memory, and a heavier fact stays while a lighter, fresher one goes.
+- A fact of weight one recalled at the fourth step is touched at the fourth and weighs two, and one recalled at a weight of four stays at four.
 - Recall brings back the long-term facts that share the most words with the cue, `ferries` with `ferry` included, and a cue of common words alone brings back none.
 - A fact touched at the latest step stays on the mind while a heavier, older one moves out.
 - A fact that shares words with what matters most stays on the mind past a fresher one, and without what matters it moves out first.
@@ -66,6 +69,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - With `--facts 2`, the first fact moves to long-term memory at the third step, the trace names it stored, and a question about it recalls it at the fourth, where it stands in the prompt again.
 - A step that chases another question by an action on the way to what matters most is not distracted.
 - A question that keeps mattering is kept past the cap, and one named once and then left alone is dropped.
+- The world from the design is told that a move toward the next named place arrives there where the design leaves the distance open.
 - The world's undefined part, the concern, the feeling and the surprise land in the trace.
 - A pick names its option by number, and an answer by number closes the first question on the mind.
 - A concern of none is no concern, and the step limit ends the walk.

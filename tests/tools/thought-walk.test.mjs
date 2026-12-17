@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
-import { recall, settle, similar, words } from '../../tools/scripts/thought-walk.mjs';
+import { recall, recalledAt, settle, similar, words } from '../../tools/scripts/thought-walk.mjs';
 import { Project } from './project.mjs';
 
 let project;
@@ -320,4 +320,15 @@ test('a fact that serves what matters most stays on the mind past a fresher one'
   assert.deepEqual(trace[2].stored, ['sand is warm']);
   const { trace: untied } = walk({ ...script, matters: undefined }, '--facts', '2', '--steps', '3');
   assert.deepEqual(untied[2].stored, ['the harbor ferry leaves at dusk']);
+});
+
+test('the world from the design moves a player along a way of open length to the next place it names', () => {
+  const { prompts } = walk({ ...SCRIPT, endAt: 2 });
+  assert.match(prompts.find((prompt) => prompt.startsWith('You are the world')), /A move along a way toward the next place the description names arrives there, when the description leaves the distance open/);
+});
+
+test('a recalled fact is touched at its step and grows stronger, up to a weight of four', () => {
+  const long = [{ text: 'the ferry leaves at dusk', step: 1, touched: 1, weight: 1 }, { text: 'the ferry office is shut', step: 2, touched: 2, weight: 4 }];
+  const back = recalledAt(long, 'when does the ferry leave?', 4);
+  assert.deepEqual(back.map(({ text, touched, weight }) => [text, touched, weight]), [['the ferry leaves at dusk', 4, 2], ['the ferry office is shut', 4, 4]]);
 });

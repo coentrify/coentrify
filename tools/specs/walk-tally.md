@@ -19,7 +19,7 @@ The base script that reads the trace of a thought walk and prints its findings, 
 ## The Trace
 
 - A trace is a JSON Lines file, one step per line, as the Thought Walk writes it.
-- A step holds its number, its action and its result, and lists of text for the questions open after it, the ones it forgot and the parts left undefined.
+- A step holds its number, its action and its result, and lists of text for the questions open after it, the ones it forgot, the parts left undefined, and the facts it stored and recalled.
 - A last line that stops the walk holds its number, the reason in `done` and the questions still open.
 
 ## What It Does
@@ -30,6 +30,7 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - The tension lists the number of questions open after each step, and Feelings lists each step's feeling.
 - Distraction counts the distracted steps against all steps and lists each with what its action served over what mattered, and Dropped lists each question that once mattered most and was forgotten.
 - A heading per kind of finding lists each one with its step: Unanswered, Stalled, Forgotten, Concerns, Surprises, Undefined and Repeated.
+- Memory counts the facts that left the mind for long-term memory and the ones that came back by recall, and names each fact that left the mind three times or more, one the player keeps losing and a candidate to keep in view.
 - A question is stalled once it stays open for `--stall` steps, 5 unless given.
 - An act counts as one act whatever its case and spacing, and is repeated past its limit at more than `--max-repeats` times, 10 unless given.
 - Given the design and a model, each question left unanswered or stalled is traced: the model names the phrase of the design that gives the player a way to find the answer in the game, and code checks that one line of the design holds the phrase.
@@ -46,6 +47,8 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - A question open for six steps is stalled at the limit of 5, and within a given limit of 6.
 - A forgotten question, a concern, a surprise and an undefined part are each listed with their step.
 - "Chop a tree" and "chop  a tree" are one act, past a limit of 3 at four times, and within the limit of 10.
+- Four facts stored and three recalled are counted under Memory, and a fact stored three times, case and spacing aside, is one the player keeps losing, while one stored once is not.
+- A trace with no fact stored or recalled has no Memory heading, and a stored list that is no list of text refuses.
 - The feelings of two steps are listed with their steps, and a step without one is left out.
 - One distracted step of three is counted and listed, and a dropped question is named with its step.
 - A last line with `done` names the ending and keeps its questions unanswered.
