@@ -45,6 +45,11 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A slow check runs on the landed tree in a scratch copy, never over tracked outputs, and prints a heartbeat line within each idle interval, so the idle watch never takes it for hung.
 - A slow check's failure names its error line, its log and the fix, never a looser limit.
 - The project's testing doc lists each slow check with its time.
+- A whole-product check too slow for every landing, such as an end-to-end run of the main flow, guards the paths it rests on, such as the levels or the screens the flow passes through.
+- The builder runs such a check through the main checks on its branch's last commit, clean, so the record holds its pass on the branch's tree, and pays for the run in its own worktree.
+- The merge refuses a branch whose change touches a guarded path while the check never passed on the branch's tree, naming each guarded file it touches and the command that runs the check.
+- A rebase makes a new tree, so the check runs again.
+- The project's testing doc lists each whole-product check with its time and its guarded paths.
 - The script refuses with no check named, while a merge is in progress, and while a merge holds the lock.
 - A failed check prints its failures alone, its full output in a log whose place the script prints ([Output](#output)). The script exits with the failure.
 - The script records each check that exited 0 against the tree it ran on, only where the working tree held nothing past its commit, untracked files included, at the run's start and at its end. The record stands in the repository's shared git folder, so a run in a builder's worktree is read where the branch lands.
@@ -119,6 +124,9 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A merge that changes a listed input runs its step in the main checkout, and a line names it. A merge that changes no listed input runs no step. A step that exits with an error makes the landing exit with an error and print the step's output.
 - A landing whose branch changes a file a slow check reads runs that check in a scratch copy, prints its heartbeat, and leaves the tracked tree as it was. A landing that changes none of its files runs none.
 - A slow check that fails names its error line, its log and the fix, and the landing refuses.
+- A merge of a branch that changes a path a whole-product check guards, with no recorded pass of that check on its tree, refuses, names the file and the check's command, and main is as it was.
+- The same branch lands once the check passed on its tree.
+- A branch that touches no guarded path lands with no run of the check.
 - A merge of a branch with a worktree ends with a line naming the session to end and the cleanup command for the branch.
 - A cleanup of a landed branch with a clean worktree removes the worktree and deletes the branch. A cleanup whose worktree holds a change, or whose branch holds a commit main lacks, removes nothing, names what it kept and exits with an error.
 - A cleanup of a landed branch whose clean worktree is locked unlocks it, removes it and deletes the branch, naming the unlock. A cleanup whose locked worktree holds a change removes nothing and leaves the lock in place.
