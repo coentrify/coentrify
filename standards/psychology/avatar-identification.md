@@ -21,6 +21,7 @@ A character the player can recognize as themselves becomes the player's own, and
 
 - [Make Yourself](../gamedev/game-design-laws-story.md#make-yourself) - the player can make the character themselves
 - [The Body Tells The Story](../gamedev/game-design-patterns.md#the-body-tells-the-story) - a body grown from the player's own deeds
+- [Your Own Hands](../gamedev/game-design-laws-experience.md#your-own-hands) - the hands in the view are the player's own
 
 ## Related
 

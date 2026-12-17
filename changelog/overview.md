@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.7.7](0.7.7.md) - a first-person view that shows the player's own hands
 - [0.7.6](0.7.6.md) - a machine that runs on its own, and a builder that takes its next story where no fresh session starts
 - [0.7.5](0.7.5.md) - what an engineering skills set taught: root causes, unattended runs, vetted numbers and rerunnable scripts
 - [0.7.4](0.7.4.md) - generated worlds, deterministic simulation, navigation, scatter and mesh optimization

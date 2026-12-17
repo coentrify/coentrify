@@ -26,6 +26,12 @@ The player feels in full control. Nothing is decided and nothing happens without
 
 Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md).
 
+## Your Own Hands
+
+In a first-person view, the player sees their own hands holding what they hold. The hand grips the item and the arm leads off the edge of the screen, so nothing floats low at the side of the view. An empty hand shows nothing, or rests out of view. The hands act out each use, such as a pour, a throw or a hand-over, so every action reads as the player's own. A first-person capture of a held item shows a hand on it, and the capture's review looks for it ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
+
+Rests on: [Presence](../psychology/presence.md), [Avatar Identification](../psychology/avatar-identification.md).
+
 ## Respect
 
 The player feels respected. No dumb tutorials. Feeling the need for a tutorial is a sign that something is not obvious. A tutorial or a prologue, where a game has one, is a soft onboarding that never holds the hand too much, and may let the player skip ahead.

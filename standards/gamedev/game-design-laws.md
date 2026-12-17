@@ -16,6 +16,7 @@ The full text is in [Game Design Laws: Experience](game-design-laws-experience.m
 - [Natural Breaks](game-design-laws-experience.md#natural-breaks) - quiet moments where stopping feels right, at the player's own pace
 - [Exploration Is Rewarded](game-design-laws-experience.md#exploration-is-rewarded) - looking around always finds something
 - [Full Control](game-design-laws-experience.md#full-control) - nothing is decided or happens without the player
+- [Your Own Hands](game-design-laws-experience.md#your-own-hands) - in a first-person view, the player's hands hold what the player holds and act out each use
 - [Respect](game-design-laws-experience.md#respect) - no dumb tutorials
 - [Speedrun Ready](game-design-laws-experience.md#speedrun-ready) - a returning speedrunner has as good an experience as a first-time player
 - [Once Per Save](game-design-laws-experience.md#once-per-save) - a story cutscene and a progression minigame play once per save

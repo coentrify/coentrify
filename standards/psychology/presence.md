@@ -27,6 +27,7 @@ A world that moves, sounds and answers the player's actions holds the player's a
 - [Dequantization](../gamedev/game-design-laws-own-style.md#dequantization) - copies that vary read as made and lived in
 - [Characters Of Their Own](../gamedev/game-design-laws-companions.md#characters-of-their-own) - companions with their own lives enrich the world
 - [Acceleration And Friction](../gamedev/game-design-patterns.md#acceleration-and-friction) - a body with weight feels there
+- [Your Own Hands](../gamedev/game-design-laws-experience.md#your-own-hands) - hands that act out each use put the player's body in the view
 
 ## Related
 
