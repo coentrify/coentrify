@@ -21,6 +21,7 @@ The player walks a loop of questions, options and results, its memory held in co
 
 - The world is a model briefed fresh with the design, such as the wiki or a game design document, and the walk so far.
 - The world never hints, and never describes what the player did not look at.
+- The world adds nothing the design leaves out, such as a clock on a phone the design gives no clock, since an invented thing hides the gap a walk is for.
 - The world names each part the design leaves open, and ends the game at a win or a loss.
 
 ## The Findings
