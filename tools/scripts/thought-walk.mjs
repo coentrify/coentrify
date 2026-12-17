@@ -37,6 +37,8 @@ const RECALL = 3;
 const WEIGHT_STEPS = 4;
 // The share of the shorter fact's words that the longer holds when two facts say the same.
 const SIMILAR = 0.6;
+// The words a fact shares with what matters most to serve it.
+const TIED = 2;
 const STOP = new Set('a an and are as at be but by can do does for from has have how i if in into is it its me my no not of on or so that the then there this to was what when where which who why will with you your'.split(' '));
 const MAX_OPTIONS = 3;
 const MAX_NEW = 2;
@@ -70,7 +72,7 @@ function memory(state) {
 
 export const prompts = {
   ask: (state) =>
-    `${PLAYER}\n\n${memory(state)}\n\nWhich question on your mind matters most for what you are trying to do, and which one do you most want to chase right now? The two can differ. Reply with two lines:\nMATTERS: <the number of a question on your mind, or none>\nQUESTION: <the number of a question on your mind, or a new question of at most 12 words>`,
+    `${PLAYER}\n\n${memory(state)}\n\nWhich question on your mind matters most for what you are trying to do, and which one do you most want to chase right now? The two can differ. Does a fact you know already answer a question on your mind? Reply with three lines:\nMATTERS: <the number of a question on your mind, or none>\nQUESTION: <the number of a question on your mind, or a new question of at most 12 words>\nSETTLED: <the number of a question on your mind that a fact you know already answers, or none>`,
   options: (state, question) =>
     `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}\n\nWhat could you do right now to find out? Only what a player can do: look around, move, use controls and things you have seen. Reply with up to ${MAX_OPTIONS} lines:\nOPTION: <one action of at most 10 words>`,
   pick: (state, question, options, matters) =>
@@ -100,8 +102,11 @@ function ask(command, prompt) {
 const same = (first, second) => first.trim().toLowerCase() === second.trim().toLowerCase();
 const key = (text) => text.trim().toLowerCase();
 
-// A plural's singular, or a verb's plain form: ferries to ferry, leaves to leave, never glass to glas.
+// A plural's singular, or a verb's plain form: ferries to ferry, leaves to leave, reaching to reach, never glass to glas.
 function single(word) {
+  if (word.length > 5 && word.endsWith('ing')) {
+    return word.slice(0, -3);
+  }
   if (word.length > 4 && word.endsWith('ies')) {
     return `${word.slice(0, -3)}y`;
   }
@@ -190,18 +195,31 @@ function step(number, before, run) {
   // Recall before the step: long-term facts that the questions on the mind or the last result bring back.
   const recalled = recall(before.long, [...before.open, before.last].join(' ')).map((fact) => ({ ...fact, touched: number }));
   const back = settle(before.facts, recalled, run.facts);
-  const state = { ...before, facts: back.short, long: [...before.long.filter((fact) => !recalled.some((held) => same(held.text, fact.text))), ...back.stored] };
+  let state = { ...before, facts: back.short, long: [...before.long.filter((fact) => !recalled.some((held) => same(held.text, fact.text))), ...back.stored] };
   let question = null;
   let options = [];
   let picked = { action: START, expect: 'the game starts', concern: null };
   let matters = null;
   let serves = null;
+  let settled = [];
   const used = { ...state.used };
   if (action === undefined) {
     const focus = ask(run.model, prompts.ask(state));
     matters = pointed(labeled(focus, 'MATTERS')[0], state.open) ?? null;
     const chosen = labeled(focus, 'QUESTION')[0];
     question = pointed(chosen, state.open) ?? chosen ?? state.open[0] ?? null;
+    // A question a known fact already answers closes, unless the player still chases it or names it as mattering.
+    settled = labeled(focus, 'SETTLED')
+      .map((value) => pointed(value, state.open))
+      .filter((text) => text !== undefined && !(question !== null && same(text, question)) && !(matters !== null && same(text, matters)));
+    // A fact on the mind that serves what matters most is held in mind with it: touched, and weighing one more once.
+    if (matters !== null) {
+      const goal = words(matters);
+      const facts = state.facts.map((fact) =>
+        [...words(fact.text)].filter((word) => goal.has(word)).length >= TIED ? { ...fact, touched: number, weight: fact.weight + (fact.tied ? 0 : 1), tied: true } : fact,
+      );
+      state = { ...state, facts };
+    }
     // Within a step, what matters most counts as touched last, then what the player chases, and a question new
     // at the step before both, so a fresh aside is forgotten before the focus.
     if (question !== null) {
@@ -231,7 +249,7 @@ function step(number, before, run) {
     .filter((text) => text !== undefined);
   const learned = labeled(reading, 'LEARNED').slice(0, MAX_NEW);
   const added = labeled(reading, 'NEW').slice(0, MAX_NEW);
-  const open = state.open.filter((known) => !answered.some((text) => same(known, text)));
+  const open = state.open.filter((known) => !answered.some((text) => same(known, text)) && !settled.some((text) => same(known, text)));
   const kept = remember(question !== null && !answered.some((text) => same(text, question)) && !open.some((known) => same(known, question)) ? [...open, question] : open, added, run.cap, used, number);
   const mattered = matters === null ? state.mattered : [...new Set([...state.mattered, key(matters)])];
   const surprise = /^y/i.test(labeled(reading, 'SURPRISE')[0] ?? '');
@@ -261,6 +279,7 @@ function step(number, before, run) {
       undefined: world.undefined,
       learned,
       answered,
+      settled,
       new: added,
       feel: labeled(reading, 'FEEL')[0] ?? null,
       surprise,

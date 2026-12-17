@@ -33,17 +33,19 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A fact says the same as another when at least six in ten of the shorter's words, two or more, stand in the longer.
 - A fact learned that says the same as one on the mind touches that one, never adds a copy, and one that says the same as a long-term fact brings that one back onto the mind.
 - Before each step, code recalls onto the mind up to three long-term facts that share a word with the questions on the mind or the last result, the most words shared first, then the most active.
-- A word is shared in its single form, `ferries` as `ferry` and `leaves` as `leave`, and a common word, such as `the` or `what`, or one of two letters, shares nothing.
+- A fact that shares two words with what matters most at a step is touched at the step, and weighs one more the first time.
+- A word is shared in its single form, `ferries` as `ferry`, `leaves` as `leave` and `reaching` as `reach`, and a common word, such as `the` or `what`, or one of two letters, shares nothing.
 - The pick names whether its action brings the player closer to what matters most, a step on the way included, and a step whose action is a side trip from what matters is marked distracted, and a forgotten question that once mattered most is marked dropped.
 
 ## A Step
 
 - The first step starts the game, and the world describes the opening.
-- Every later step asks the player for the question that matters most, by number or none, and the one question it most wants to chase, up to three options, and the pick with what it expects and any concern, the word none read as no concern.
+- Every later step asks the player for the question that matters most, by number or none, the one question it most wants to chase, a question a fact it knows already answers, by number or none, up to three options, and the pick with what it expects and any concern, the word none read as no concern.
 - The world from the design, briefed with the design and the last twelve steps of the walk, answers the action with what the player perceives and nothing the design leaves out, with a line for each part the design leaves open and a line for the game's end.
 - Each line of the trace names the facts recalled before the step and the facts moved to long-term memory in it.
 - The player reads the result into the facts it learned, the questions it answered by number, at most two new questions, how it makes the player feel and whether it was surprised.
 - A question the step pursued stays on the mind until it is answered.
+- A question a known fact already answers closes, apart from the one chased and the one that matters most, and the trace names it settled.
 - Each step is a line of the trace, written as it goes, and printed in short.
 - The walk ends at the game's end, at the step limit, or with a last line when the player has no question or no option left.
 - A model command that fails stops the walk with exit 1, and bad arguments refuse with exit 2 and the usage.
@@ -57,6 +59,8 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - Past the facts' cap, the least active fact moves to long-term memory, and a heavier fact stays while a lighter, fresher one goes.
 - Recall brings back the long-term facts that share the most words with the cue, `ferries` with `ferry` included, and a cue of common words alone brings back none.
 - A fact touched at the latest step stays on the mind while a heavier, older one moves out.
+- A fact that shares words with what matters most stays on the mind past a fresher one, and without what matters it moves out first.
+- A question named settled leaves the mind, and one named settled while the player chases it stays.
 - Two facts of a southern beach with tide pools say the same, two facts of a ferry's time and a deadline do not, and `fact 1` and `fact 2` do not.
 - A fact learned that says the same as a long-term one brings the long-term one back, its own words, and adds no copy.
 - With `--facts 2`, the first fact moves to long-term memory at the third step, the trace names it stored, and a question about it recalls it at the fourth, where it stands in the prompt again.

@@ -44,8 +44,6 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 
 ### Next
 
-- A fact tied to what matters most weighs more, since the goal's fact slipped off the mind every other step in the calibration walk and came back only on a cue.
-- A question whose answer stands among the facts on the mind closes, since the calibration walk asked a log's yield again with the answer on its mind.
 - The Walk Tally counts the facts stored and recalled, and names a fact that cycles on and off the mind.
 - A default walk runs with no persona and no context, as the test run did.
 - The runner takes any model behind one interface: a local model on the director's machine, a stand-in here.

@@ -31,7 +31,7 @@ if (prompt.startsWith('You are the world')) {
 } else if (prompt.includes('matters most for what you are trying to do')) {
   const asked = readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.includes('matters most for what you are trying to do')).length;
   const matters = script.mattersAt === undefined || script.mattersAt === asked ? script.matters ?? 'none' : 'none';
-  console.log('MATTERS: ' + matters + '\\nQUESTION: ' + script.question);
+  console.log('MATTERS: ' + matters + '\\nQUESTION: ' + script.question + (script.settled ? '\\nSETTLED: ' + script.settled : ''));
 } else if (prompt.includes('What could you do')) {
   console.log(script.options.map((option) => 'OPTION: ' + option).join('\\n'));
 } else if (prompt.includes('Which one do you do')) {
@@ -261,7 +261,7 @@ test('recall brings back the long-term facts that share words with the cue, neve
   const long = [fact('the ferry leaves at dusk', 1), fact('the sand is warm', 2), fact('ferries are blue', 3), fact('the harbor ferry leaves late', 4)];
   assert.deepEqual(recall(long, 'when does the ferry leave?').map((each) => each.text), ['the harbor ferry leaves late', 'the ferry leaves at dusk', 'ferries are blue']);
   assert.deepEqual(recall(long, 'what is this?'), []);
-  assert.deepEqual([...words('The Ferries leave at the glass harbor')], ['ferry', 'leave', 'glass', 'harbor']);
+  assert.deepEqual([...words('The Ferries leave at the glass harbor, reaching it')], ['ferry', 'leave', 'glass', 'harbor', 'reach']);
 });
 
 test('a walk keeps the facts on the mind under their cap, stores the rest, and recalls one a question needs', () => {
@@ -301,4 +301,23 @@ test('a learned fact that says the same as a long-term one brings that one back 
   const asks = prompts.filter((prompt) => prompt.includes('matters most for what you are trying to do'));
   assert.ok(asks[3].includes('- the ferry leaves at dusk\n'));
   assert.ok(!asks[3].includes('dusk today'));
+});
+
+test('a question a known fact already answers closes, and one the player still chases stays', () => {
+  const { status, output, trace, prompts } = walk({ ...SCRIPT, endAt: 9, settled: '1' }, '--steps', '3');
+  assert.equal(status, 0, output);
+  assert.deepEqual(trace[1].settled, ['where is the harbor? 1']);
+  assert.ok(!trace[1].open.includes('where is the harbor? 1'));
+  assert.deepEqual(trace[2].settled, []);
+  assert.ok(trace[2].open.includes('what time is it?'));
+  assert.match(prompts.find((prompt) => prompt.includes('matters most for what you are trying to do')), /SETTLED: <the number of a question on your mind that a fact you know already answers, or none>/);
+});
+
+test('a fact that serves what matters most stays on the mind past a fresher one', () => {
+  const script = { ...SCRIPT, endAt: 9, matters: '1', read: ['where does the harbor ferry leave?'], learned: ['the harbor ferry leaves at dusk', 'sand is warm', 'gulls cry'] };
+  const { status, output, trace } = walk(script, '--facts', '2', '--steps', '3');
+  assert.equal(status, 0, output);
+  assert.deepEqual(trace[2].stored, ['sand is warm']);
+  const { trace: untied } = walk({ ...script, matters: undefined }, '--facts', '2', '--steps', '3');
+  assert.deepEqual(untied[2].stored, ['the harbor ferry leaves at dusk']);
 });

@@ -21,7 +21,9 @@ A player who holds only what a person holds forgets, overlooks and recalls as a 
 - The facts on the mind are capped too, eight unless a walk says otherwise.
 - A fact is touched when the player learns it, learns it again in other words, or recalls it.
 - A fact touched at the step stays on the mind through it, since what the player just learned or recalled is in focus.
-- A fact weighs more when its step answered a question or surprised the player, and a heavier fact stays on the mind longer.
+- A fact weighs more when its step answered a question or surprised the player, or when it serves what matters most, and a heavier fact stays on the mind longer.
+- A fact that serves what matters most is held in mind with it, the way a goal stays in view.
+- A question that a fact on the mind already answers closes, so the player never chases what it knows.
 
 ## Long-Term Memory
 
