@@ -2,8 +2,8 @@
 // The Thought Walk: runs a player that knows nothing through a game's design, one baby step at a time, and
 // writes the trace the Walk Tally reads (The Thought Walk).
 //
-// usage: thought-walk.mjs --design <file> [--design <file>...] --model <command> [--world-model <command>]
-//        --trace <file> [--steps <n>] [--cap <n>]
+// usage: thought-walk.mjs (--design <file> [--design <file>...] | --world <graph>) --model <command>
+//        [--world-model <command>] --trace <file> [--steps <n>] [--cap <n>]
 //
 // The player's memory is code: the facts it knows, the questions on its mind, capped at --cap (4 unless given),
 // and what just happened. Every step briefs the model fresh with that memory alone, in baby steps: the one
@@ -12,6 +12,9 @@
 // what it is trying to do and what it most wants to chase, so a step that chases something else is a distracted
 // one, and a question that once mattered most and slipped from the mind is dropped. The world, a model briefed fresh with the design and the walk so far, answers
 // each action with only what the player perceives, names each part the design leaves open, and ends the game.
+// Given a world graph in place of the design (World Graph), code answers a look or a move from the graph, so a
+// thing the design leaves out is never there, and a model only routes the action to a thing within reach and
+// plays the rules of a thing the player acts on.
 // A model is a shell command that reads its prompt on standard input and prints its reply, such as a local
 // model's runner, so any model fits. Past the cap, the question touched least recently is forgotten. The walk ends at
 // the game's end, at --steps steps (40 unless given), or when the player has no question left. Each step is a
@@ -20,8 +23,9 @@ import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
+import { look, reach } from './world-graph.mjs';
 
-const USAGE = 'usage: thought-walk.mjs --design <file> [--design <file>...] --model <command> [--world-model <command>] --trace <file> [--steps <n>] [--cap <n>]';
+const USAGE = 'usage: thought-walk.mjs (--design <file> [--design <file>...] | --world <graph>) --model <command> [--world-model <command>] --trace <file> [--steps <n>] [--cap <n>]';
 const DEFAULT_STEPS = 40;
 const DEFAULT_CAP = 4;
 const MAX_OPTIONS = 3;
@@ -63,6 +67,10 @@ export const prompts = {
     `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}${matters === null || same(matters, question) ? '' : `\nWhat matters most: ${matters}`}\nYour options:\n${numbered(options)}\n\nWhich one do you do? Reply with ${matters === null || same(matters, question) ? 'three' : 'four'} lines:\nACTION: <the number of the option you pick>\nEXPECT: <what you expect to happen, in at most 12 words>\nCONCERN: <a worry about doing it, in at most 12 words, or none>${matters === null || same(matters, question) ? '' : '\nAIM: <yes if the action brings you closer to what matters most, even by a step on the way, no if it is a side trip>'}`,
   world: (design, log, action) =>
     `You are the world of the game described below. The player does an action, and you describe what the player perceives as a result, in one to three short present-tense sentences. Never hint, never describe what the player did not look at, never mention the description. The game holds only what the description states: never add a thing it leaves out, such as a clock, a time of day, a counter or a label. When the description does not say, give the plainest result and add a line UNDEFINED: <what the description leaves open>. When the game ends, add a line END: win or END: lose.\n\nThe game:\n${design}\n\nThe walk so far:\n${list(log.slice(-HISTORY))}\n\nThe action: ${action}`,
+  route: (place, within, action) =>
+    `A player in a video game stands at ${place}. Within reach:\n${numbered(within)}\n\nThe player does: ${action}\n\nWhich thing within reach does the action act on, and how? Reply with two lines:\nTARGET: <the number of a thing within reach, or none if it acts on nothing within reach>\nKIND: <look to see, read, check or examine it; go to move to it; use to act on it in any other way>`,
+  rules: (node, log, action) =>
+    `You are the rules of one thing in a video game. The thing: ${node.name}. ${node.is}\nIts rules:\n${list(node.does)}\n\nThe walk so far:\n${list(log.slice(-HISTORY))}\n\nThe player does: ${action}\n\nDescribe what the player perceives as a result, in one or two short present-tense sentences, from this thing and its rules alone, never adding anything they do not state. When they do not say what happens, reply with a line UNDEFINED: <what they leave open> alone. When the game ends, add a line END: win or END: lose.`,
   read: (state, action, expect, result) =>
     `${PLAYER}\n\n${memory(state)}\n\nYou did: ${action}\nYou expected: ${expect}\nYou perceive: ${result}\n\nReply with lines, as many of each as fit, LEARNED and NEW at most ${MAX_NEW}:\nLEARNED: <a fact you now know, in at most 12 words>\nANSWERED: <the number of a question on your mind that this answers>\nNEW: <a new question of at most 12 words, never one already on your mind>\nFEEL: <how this makes you feel, in a few words>\nSURPRISE: yes or no`,
 };
@@ -134,8 +142,8 @@ function step(number, state, run) {
     // player set out to chase another question. A side trip serves the chased question alone.
     serves = matters !== null && /^\W*y/i.test(labeled(reply, 'AIM')[0] ?? '') ? matters : question;
   }
-  const answer = ask(run.worldModel, prompts.world(run.design, state.log, picked.action));
-  const result = answer.split('\n').filter((line) => !/^\W*(UNDEFINED|END)\W*:/i.test(line.trim())).join(' ').trim();
+  const world = run.graph === undefined ? described(run, state, picked.action) : queried(run, state, picked.action, number === 1);
+  const { result } = world;
   const reading = ask(run.model, prompts.read(state, picked.action, picked.expect, result));
   const answered = labeled(reading, 'ANSWERED')
     .map((value) => pointed(value, state.open))
@@ -157,7 +165,9 @@ function step(number, state, run) {
       expect: picked.expect,
       concern: picked.concern,
       result,
-      undefined: labeled(answer, 'UNDEFINED'),
+      target: world.target ?? null,
+      kind: world.kind ?? null,
+      undefined: world.undefined,
       learned,
       answered,
       new: added,
@@ -166,10 +176,61 @@ function step(number, state, run) {
       open: kept.open,
       forgotten: kept.forgotten,
       dropped: kept.forgotten.filter((text) => mattered.includes(key(text))),
-      end: labeled(answer, 'END')[0]?.toLowerCase() ?? null,
+      end: world.end,
     },
     used: kept.used,
     mattered,
+    place: world.place ?? state.place,
+    visited: world.visited ?? state.visited,
+  };
+}
+
+const unruled = (answer) => answer.split('\n').filter((line) => !/^\W*(UNDEFINED|END)\W*:/i.test(line.trim())).join(' ').trim();
+
+// The world from the design: a model briefed with the design answers the action.
+function described(run, state, action) {
+  const answer = ask(run.worldModel, prompts.world(run.design, state.log, action));
+  return { result: unruled(answer), undefined: labeled(answer, 'UNDEFINED'), end: labeled(answer, 'END')[0]?.toLowerCase() ?? null };
+}
+
+// The world from the graph: the start, a look and a move are read from the graph by code, a model routes the action
+// to a thing within reach, and a model plays the rules of a thing the player uses. A use with no rule leaves a part
+// of the design open.
+function queried(run, state, action, starting) {
+  const { graph } = run;
+  const byId = (id) => graph.nodes.find((node) => node.id === id);
+  if (starting) {
+    const at = [graph.start];
+    const hand = reach(graph, graph.start, at).filter((node) => node.anywhere);
+    const shown = hand.length === 0 ? '' : ` On screen and at hand: ${hand.map((node) => node.name).join(', ')}.`;
+    return { result: `${look(graph, byId(graph.start))}${shown}`, undefined: [], end: null, place: graph.start, visited: at, target: graph.start, kind: 'look' };
+  }
+  const here = byId(state.place);
+  const within = reach(graph, state.place, state.visited);
+  const route = ask(run.worldModel, prompts.route(here.name, within.map((node) => node.name), action));
+  const target = pointed(labeled(route, 'TARGET')[0], within);
+  const kind = (labeled(route, 'KIND')[0] ?? 'look').toLowerCase().match(/look|go|use/)?.[0] ?? 'look';
+  if (target === undefined) {
+    return { result: 'Nothing like that is within reach.', undefined: [], end: null, target: null, kind };
+  }
+  if (kind === 'go' && here.leads.includes(target.id)) {
+    return { result: look(graph, target), undefined: [], end: null, place: target.id, visited: [...new Set([...state.visited, target.id])], target: target.id, kind };
+  }
+  if (kind !== 'use') {
+    return { result: look(graph, target), undefined: [], end: null, target: target.id, kind };
+  }
+  const open = [`what happens when the player does "${action}" to ${target.name}`];
+  if (target.does.length === 0) {
+    return { result: 'Nothing happens.', undefined: open, end: null, target: target.id, kind };
+  }
+  const answer = ask(run.worldModel, prompts.rules(target, state.log, action));
+  const result = unruled(answer);
+  return {
+    result: result === '' ? 'Nothing happens.' : result,
+    undefined: result === '' && labeled(answer, 'UNDEFINED').length === 0 ? open : labeled(answer, 'UNDEFINED'),
+    end: labeled(answer, 'END')[0]?.toLowerCase() ?? null,
+    target: target.id,
+    kind,
   };
 }
 
@@ -182,7 +243,7 @@ function flags(args) {
   const values = { design: [] };
   for (let index = 0; index < args.length; index += 2) {
     const [flag, value] = [args[index], args[index + 1]];
-    if (value === undefined || !['--design', '--model', '--world-model', '--trace', '--steps', '--cap'].includes(flag)) {
+    if (value === undefined || !['--design', '--world', '--model', '--world-model', '--trace', '--steps', '--cap'].includes(flag)) {
       refuse(USAGE, 2);
     }
     if (flag === '--design') {
@@ -192,6 +253,20 @@ function flags(args) {
     }
   }
   return values;
+}
+
+// Reads a world graph the World Graph wrote, and refuses one with no start among its nodes.
+function graphed(path) {
+  let graph;
+  try {
+    graph = JSON.parse(readFileSync(path, 'utf8'));
+  } catch {
+    refuse(`${path} is no world graph as JSON. Compile one with world-graph.mjs. ${USAGE}`, 2);
+  }
+  if (!Array.isArray(graph?.nodes) || !graph.nodes.some((node) => node.id === graph.start)) {
+    refuse(`${path} names no start among its nodes. Compile it again with world-graph.mjs. ${USAGE}`, 2);
+  }
+  return graph;
 }
 
 function count(value, fallback, flag) {
@@ -207,22 +282,23 @@ function count(value, fallback, flag) {
 
 if (isEntryPoint(import.meta.url)) {
   const values = flags(process.argv.slice(2));
-  if (values.design.length === 0 || values.model === undefined || values.trace === undefined) {
+  if ((values.design.length === 0) === (values.world === undefined) || values.model === undefined || values.trace === undefined) {
     refuse(USAGE, 2);
   }
-  const missing = values.design.find((path) => !existsSync(path));
+  const missing = [...values.design, ...(values.world === undefined ? [] : [values.world])].find((path) => !existsSync(path));
   if (missing !== undefined) {
     refuse(`${missing} is no file. ${USAGE}`, 2);
   }
   const run = {
     design: values.design.map((path) => readFileSync(path, 'utf8')).join('\n\n'),
+    graph: values.world === undefined ? undefined : graphed(values.world),
     model: values.model,
     worldModel: values['world-model'] ?? values.model,
     cap: count(values.cap, DEFAULT_CAP, '--cap'),
   };
   const steps = count(values.steps, DEFAULT_STEPS, '--steps');
   writeFileSync(values.trace, '');
-  let state = { facts: [], open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [] };
+  let state = { facts: [], open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], place: null, visited: [] };
   let ending = `the step limit of ${steps}`;
   for (let number = 1; number <= steps; number += 1) {
     const outcome = step(number, state, run);
@@ -231,7 +307,7 @@ if (isEntryPoint(import.meta.url)) {
       appendFileSync(values.trace, `${JSON.stringify({ step: number, question: outcome.question ?? null, done: outcome.done, open: state.open })}\n`);
       break;
     }
-    const { line, used, mattered } = outcome;
+    const { line, used, mattered, place, visited } = outcome;
     appendFileSync(values.trace, `${JSON.stringify(line)}\n`);
     console.log(`${line.step}. ${line.question ?? '(start)'} -> ${line.action} -> ${line.result}`);
     state = {
@@ -241,6 +317,8 @@ if (isEntryPoint(import.meta.url)) {
       log: [...state.log, `${line.action}: ${line.result}`],
       used,
       mattered,
+      place,
+      visited,
     };
     if (line.end !== null) {
       ending = `the game's end, a ${line.end}`;

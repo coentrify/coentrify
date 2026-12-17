@@ -21,6 +21,10 @@ appendFileSync(process.env.PROMPTS, JSON.stringify(prompt) + '\\n');
 if (prompt.startsWith('You are the world')) {
   const n = Number(readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.startsWith('"You are the world')).length);
   console.log(script.world + (n === script.endAt ? '\\nEND: win' : '') + (script.undefined ? '\\nUNDEFINED: ' + script.undefined : ''));
+} else if (prompt.startsWith('A player in a video game stands at')) {
+  console.log('TARGET: ' + script.target + '\\nKIND: ' + script.kind);
+} else if (prompt.startsWith('You are the rules')) {
+  console.log(script.rules);
 } else if (prompt.includes('matters most for what you are trying to do')) {
   const asked = readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.includes('matters most for what you are trying to do')).length;
   const matters = script.mattersAt === undefined || script.mattersAt === asked ? script.matters ?? 'none' : 'none';
@@ -56,6 +60,82 @@ function walk(script = SCRIPT, ...args) {
     prompts: read('prompts.log').split('\n').filter(Boolean).map((line) => JSON.parse(line)),
   };
 }
+
+const GRAPH = {
+  start: 'beach',
+  nodes: [
+    { id: 'beach', name: 'the beach', is: 'Sand and a path north.', at: null, leads: ['fork'], anywhere: false, from: null, does: [], source: 'beach' },
+    { id: 'fork', name: 'the fork', is: 'A fork in the forest.', at: null, leads: ['beach'], anywhere: false, from: null, does: [], source: 'fork' },
+    { id: 'axe', name: 'the axe', is: 'An axe in a stump.', at: 'fork', leads: [], anywhere: false, from: null, does: ['Chopping a tree takes five seconds and gives a plank.'], source: 'axe' },
+    { id: 'goal', name: 'the goal line', is: 'Reach the harbor before eight.', at: null, leads: [], anywhere: true, from: null, does: [], source: 'goal' },
+    { id: 'phone', name: 'the phone', is: 'A message from the ferry office.', at: null, leads: [], anywhere: true, from: 'fork', does: [], source: 'phone' },
+  ],
+};
+
+// Runs a walk on a world graph in place of the design.
+function walkGraph(script, graph = GRAPH, ...args) {
+  project = new Project();
+  project.write('fake-model.mjs', FAKE).write('script.json', JSON.stringify({ ...SCRIPT, ...script })).write('graph.json', JSON.stringify(graph));
+  const model = `SCRIPT=${join(project.root, 'script.json')} PROMPTS=${join(project.root, 'prompts.log')} ${process.execPath} ${join(project.root, 'fake-model.mjs')}`;
+  const result = project.run('thought-walk.mjs', '--world', 'graph.json', '--model', model, '--trace', 'walk.jsonl', '--steps', '3', ...args);
+  const read = (file) => {
+    try {
+      return readFileSync(join(project.root, file), 'utf8');
+    } catch {
+      return '';
+    }
+  };
+  return {
+    ...result,
+    trace: read('walk.jsonl').split('\n').filter(Boolean).map((line) => JSON.parse(line)),
+    prompts: read('prompts.log').split('\n').filter(Boolean).map((line) => JSON.parse(line)),
+  };
+}
+
+test('on a world graph, the start and a look are read from the graph, and no model plays the world', () => {
+  const { status, output, trace, prompts } = walkGraph({ target: '3', kind: 'look' });
+  assert.equal(status, 0, output);
+  assert.equal(trace[0].result, 'Sand and a path north. On screen and at hand: the goal line.');
+  assert.equal(trace[1].result, 'Reach the harbor before eight.');
+  assert.equal(trace[1].target, 'goal');
+  assert.ok(!prompts.some((prompt) => prompt.startsWith('You are the world')));
+});
+
+test('on a world graph, an action on nothing within reach finds nothing', () => {
+  const { trace } = walkGraph({ target: 'none', kind: 'look' });
+  assert.equal(trace[1].result, 'Nothing like that is within reach.');
+  assert.equal(trace[1].target, null);
+});
+
+test('on a world graph, a move goes where the place leads, and brings in reach what comes to hand there', () => {
+  const { trace, prompts } = walkGraph({ target: '2', kind: 'go' });
+  assert.equal(trace[1].result, 'A fork in the forest. You see the axe.');
+  const routes = prompts.filter((prompt) => prompt.startsWith('A player in a video game stands at'));
+  assert.match(routes[0], /stands at the beach/);
+  assert.ok(!routes[0].includes('the phone'));
+  assert.match(routes[1], /stands at the fork[\s\S]*the phone/);
+});
+
+test('on a world graph, a use of a thing with no rules leaves a part of the design open', () => {
+  const { trace } = walkGraph({ target: '1', kind: 'use' });
+  assert.equal(trace[1].result, 'Nothing happens.');
+  assert.deepEqual(trace[1].undefined, ['what happens when the player does "look at the HUD" to the beach']);
+});
+
+test('on a world graph, a use of a thing with rules is played from its rules alone, and can end the game', () => {
+  const graph = { ...GRAPH, nodes: GRAPH.nodes.map((each) => (each.id === 'axe' ? { ...each, at: 'beach' } : each)) };
+  const { trace, prompts } = walkGraph({ target: '2', kind: 'use', rules: 'A tree falls and leaves a plank.\nEND: win' }, graph);
+  assert.equal(trace[1].result, 'A tree falls and leaves a plank.');
+  assert.equal(trace[1].end, 'win');
+  const rules = prompts.find((prompt) => prompt.startsWith('You are the rules'));
+  assert.match(rules, /Chopping a tree takes five seconds/);
+  assert.ok(!rules.includes('the phone'));
+});
+
+test('a walk given both a design and a world graph, or a graph with no start, refuses with exit 2', () => {
+  assert.equal(walkGraph({ target: '1', kind: 'look' }, GRAPH, '--design', 'graph.json').status, 2);
+  assert.equal(walkGraph({ target: '1', kind: 'look' }, { ...GRAPH, start: 'harbor' }).status, 2);
+});
 
 test('the walk starts the game, writes a line per step, and ends at the game\'s end', () => {
   const { status, trace, output } = walk();

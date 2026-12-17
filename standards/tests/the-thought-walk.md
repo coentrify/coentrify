@@ -19,7 +19,10 @@ The player walks a loop of questions, options and results, its memory held in co
 
 ## The World
 
-- The world is a model briefed fresh with the design, such as the wiki or a game design document, and the walk so far.
+- The world is the design, such as the wiki or a game design document, compiled once into a graph to query: places, things and the HUD, each citing the line of the design it comes from.
+- A look or a move is read from the graph by code, so a thing the design leaves out is never there, and a model only plays the rules of a thing the player acts on.
+- A node the design does not hold is dropped when the graph is compiled, and the graph stands open to a person's correction before a walk.
+- Without a graph, the world is a model briefed fresh with the design and the walk so far.
 - The world never hints, and never describes what the player did not look at.
 - The world adds nothing the design leaves out, such as a clock on a phone the design gives no clock, since an invented thing hides the gap a walk is for.
 - The world names each part the design leaves open, and ends the game at a win or a loss.

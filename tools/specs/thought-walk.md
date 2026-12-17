@@ -13,6 +13,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 
 - `tools/scripts/thought-walk.mjs` in the installed package runs as `node node_modules/coentrify/src/tools/scripts/thought-walk.mjs --design <file> --model <command> --trace <file>`, with `--design` once per file of the design.
 - A model is a shell command that reads its prompt on standard input and prints its reply, so a project names its own, such as a small local model's runner.
+- `--world <graph.json>` walks a world graph in place of the design, its looks and moves read by code ([World Graph](world-graph.md)).
 - `--world-model` gives the world a model of its own, the player's unless given.
 - `--steps` limits the walk, 40 unless given, and `--cap` the questions on the mind, 4 unless given.
 - Another stack builds the walk from this spec, and a project that needs one of its own marks `thought-walk` as `customized` under `checks` in `coentrify.json`.
@@ -32,7 +33,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 
 - The first step starts the game, and the world describes the opening.
 - Every later step asks the player for the question that matters most, by number or none, and the one question it most wants to chase, up to three options, and the pick with what it expects and any concern, the word none read as no concern.
-- The world, briefed with the design and the last twelve steps of the walk, answers the action with what the player perceives and nothing the design leaves out, with a line for each part the design leaves open and a line for the game's end.
+- The world from the design, briefed with the design and the last twelve steps of the walk, answers the action with what the player perceives and nothing the design leaves out, with a line for each part the design leaves open and a line for the game's end.
 - The player reads the result into the facts it learned, the questions it answered by number, at most two new questions, how it makes the player feel and whether it was surprised.
 - A question the step pursued stays on the mind until it is answered.
 - Each step is a line of the trace, written as it goes, and printed in short.

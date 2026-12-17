@@ -1,0 +1,179 @@
+#!/usr/bin/env node
+// The World Graph: compiles a game's design into a graph a thought walk queries, so what the world holds is read
+// by code and never guessed by a model (The Thought Walk).
+//
+// usage: world-graph.mjs --design <file> [--design <file>...] --model <command> --out <file>
+//
+// A model compiles the design once into nodes: places, things, the HUD and anything else the player can perceive,
+// each with what the player perceives of it, the place it stands at, the places it leads to, whether it is at hand
+// anywhere and from where, the rules of what happens when the player acts on it, and a phrase copied from the
+// design as its source. A path leads both ways. Code then checks the graph: a node whose source does not stand in a line of the design is
+// dropped as made up, and a link to no node is dropped. The graph is written as JSON, and the check prints what it
+// dropped. A node with no rules is no finding here: a part of the design is open only once a player acts on it.
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { isEntryPoint } from './docs-checks.mjs';
+import { Exit } from './exit.mjs';
+
+const USAGE = 'usage: world-graph.mjs --design <file> [--design <file>...] --model <command> --out <file>';
+
+export const prompt = (design) =>
+  `Compile the game design below into a graph of everything a player can perceive or act on. Use only what the design states, and leave out anything it does not state. Reply with JSON alone, in this shape:
+{"start": "<the id of the place the player starts in>",
+ "nodes": [{"id": "<a short id>", "name": "<a short name, such as the beach>",
+   "is": "<what the player perceives of it, in one or two sentences, from the design alone>",
+   "at": "<the id of the place it stands at, or null for a place and for a thing at hand anywhere>",
+   "leads": ["<for a place, the id of a place the player can go to from it>"],
+   "anywhere": <true if it is always on screen or at hand, such as a HUD or a phone, else false>,
+   "from": "<for a node at hand anywhere, the id of the place where it first comes to hand, or null from the start>",
+   "does": ["<every rule the design gives for acting on it, such as what using it makes and how long that takes; rules go here, never in is>"],
+   "source": "<a phrase of at most 12 words copied word for word from the design, where this node comes from>"}]}
+
+The design:
+${design}`;
+
+const plain = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const words = (text) => plain(text).split(' ').filter((word) => word.length > 2);
+const SOURCED = 0.8;
+
+// A small model copies a phrase loosely, so a source stands in the design when one line of the design holds most of
+// its words, and a phrase of no line is made up.
+export function sourced(source, design) {
+  const wanted = [...new Set(words(source))];
+  return wanted.length > 0 && design.split('\n').some((line) => {
+    const held = new Set(words(line));
+    return wanted.filter((word) => held.has(word)).length >= SOURCED * wanted.length;
+  });
+}
+const strings = (value) => (Array.isArray(value) ? value.filter((item) => typeof item === 'string' && item.trim() !== '') : []);
+
+// Reads the JSON of a reply, from its first brace to its last, so a fence or a word around it does no harm.
+export function parse(reply) {
+  const start = reply.indexOf('{');
+  const end = reply.lastIndexOf('}');
+  if (start === -1 || end <= start) {
+    return undefined;
+  }
+  try {
+    return JSON.parse(reply.slice(start, end + 1));
+  } catch {
+    return undefined;
+  }
+}
+
+// Checks a compiled graph against its design: drops each node whose source is not in the design and each link
+// to no node. Returns the graph kept and what was dropped.
+export function check(raw, design) {
+  const dropped = [];
+  const nodes = [];
+  for (const node of Array.isArray(raw?.nodes) ? raw.nodes : []) {
+    if (typeof node?.id !== 'string' || typeof node.name !== 'string' || typeof node.is !== 'string') {
+      dropped.push({ id: node?.id ?? null, reason: 'no id, name or perception' });
+    } else if (typeof node.source !== 'string' || !sourced(node.source, design)) {
+      dropped.push({ id: node.id, reason: `its source is not in the design: ${node.source ?? 'none'}` });
+    } else if (nodes.some((kept) => kept.id === node.id)) {
+      dropped.push({ id: node.id, reason: 'a second node of the same id' });
+    } else {
+      nodes.push({
+        id: node.id,
+        name: node.name,
+        is: node.is,
+        at: typeof node.at === 'string' ? node.at : null,
+        leads: strings(node.leads),
+        anywhere: node.anywhere === true,
+        from: typeof node.from === 'string' ? node.from : null,
+        does: strings(node.does),
+        source: node.source,
+      });
+    }
+  }
+  const ids = new Set(nodes.map((node) => node.id));
+  for (const node of nodes) {
+    for (const id of node.leads.filter((linked) => !ids.has(linked))) {
+      dropped.push({ id: `${node.id}.leads.${id}`, reason: 'a link to no node' });
+    }
+    node.leads = node.leads.filter((linked) => ids.has(linked));
+    for (const field of ['at', 'from']) {
+      if (node[field] !== null && !ids.has(node[field])) {
+        dropped.push({ id: `${node.id}.${field}.${node[field]}`, reason: 'a link to no node' });
+        node[field] = null;
+      }
+    }
+  }
+  for (const node of nodes) {
+    for (const id of node.leads) {
+      const other = nodes.find((each) => each.id === id);
+      if (!other.leads.includes(node.id)) {
+        other.leads.push(node.id);
+      }
+    }
+  }
+  const start = ids.has(raw?.start) ? raw.start : null;
+  return { graph: { start, nodes }, dropped };
+}
+
+// The nodes within the player's reach in a place: the place, what stands at it, where it leads, and each node at
+// hand anywhere once the player has been where it comes to hand.
+export function reach(graph, place, visited) {
+  const byId = new Map(graph.nodes.map((node) => [node.id, node]));
+  const here = byId.get(place);
+  const ids = [place, ...graph.nodes.filter((node) => node.at === place).map((node) => node.id), ...(here?.leads ?? [])];
+  for (const node of graph.nodes) {
+    if (node.anywhere && (node.from === null || visited.includes(node.from))) {
+      ids.push(node.id);
+    }
+  }
+  return [...new Set(ids)].map((id) => byId.get(id)).filter(Boolean);
+}
+
+// What the player perceives on looking at a node: its perception and the names of what stands at it.
+export function look(graph, node) {
+  const shown = graph.nodes.filter((other) => other.at === node.id).map((other) => other.name);
+  return `${node.is}${shown.length === 0 ? '' : ` You see ${shown.join(', ')}.`}`;
+}
+
+function refuse(message, code) {
+  console.error(`world-graph: ${message}`);
+  throw new Exit(code);
+}
+
+if (isEntryPoint(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const values = { design: [] };
+  for (let index = 0; index < args.length; index += 2) {
+    const [flag, value] = [args[index], args[index + 1]];
+    if (value === undefined || !['--design', '--model', '--out'].includes(flag)) {
+      refuse(USAGE, 2);
+    }
+    if (flag === '--design') {
+      values.design.push(value);
+    } else {
+      values[flag.slice(2)] = value;
+    }
+  }
+  if (values.design.length === 0 || values.model === undefined || values.out === undefined) {
+    refuse(USAGE, 2);
+  }
+  const missing = values.design.find((path) => !existsSync(path));
+  if (missing !== undefined) {
+    refuse(`${missing} is no file. ${USAGE}`, 2);
+  }
+  const design = values.design.map((path) => readFileSync(path, 'utf8')).join('\n\n');
+  const result = spawnSync(values.model, { shell: true, input: prompt(design), encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+  if (result.status !== 0) {
+    refuse(`the model command failed: ${values.model}\n${result.stderr}`, 1);
+  }
+  const raw = parse(result.stdout);
+  if (raw === undefined) {
+    refuse(`the model gave no graph as JSON:\n${result.stdout.slice(0, 500)}`, 1);
+  }
+  const { graph, dropped } = check(raw, design);
+  if (graph.start === null) {
+    refuse(`the graph names no place to start in that it holds. Compile it again, or name its start by hand in the JSON.`, 1);
+  }
+  writeFileSync(values.out, `${JSON.stringify(graph, null, 2)}\n`);
+  console.log(`world-graph: ${graph.nodes.length} nodes, starting at ${graph.start}. The graph is ${values.out}.`);
+  for (const { id, reason } of dropped) {
+    console.log(`dropped ${id}: ${reason}`);
+  }
+}
