@@ -16,6 +16,7 @@ Every doc and ticket can be checked against the words that produced it.
 
 - Write the entry first, in the same turn, then file the work at once.
 - A message that lands mid-turn is logged like any other message, with its own time, before the work goes on.
+- The Logged Message Check, a base script in the tools, holds the rule as a stop hook: it refuses the end of a turn once while the director's latest message has no entry at its minute or later.
 - A question the director asks is logged too, since the answer shapes the project.
 - A secret in a message is left out ([Keep Secrets Away From Agents](../security/keep-secrets-away-from-agents.md)).
 - A link to an entry, and a ticket's `go` and `feedback`, is written from the entry's heading read back, never from memory. The Anchor Check, a base script in the tools, holds the rule.

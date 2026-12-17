@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.7.8](0.7.8.md) - a session check after a compaction that names each newer version once, the session's role, and every message logged
 - [0.7.7](0.7.7.md) - work built in passes from coarse to fine, animation made in passes, and the player's own hands in a first-person view
 - [0.7.6](0.7.6.md) - a machine that runs on its own, and a builder that takes its next story where no fresh session starts
 - [0.7.5](0.7.5.md) - what an engineering skills set taught: root causes, unattended runs, vetted numbers and rerunnable scripts

@@ -57,5 +57,51 @@ test('with update on review, a newer version on npm waits for the go', () => {
 });
 
 test('a project at the latest version hears nothing of npm', () => {
-  assert.equal(checkInstalled({ version: '0.7.5' }, '0.7.5', '0.7.5'), '');
+  assert.doesNotMatch(checkInstalled({ version: '0.7.5' }, '0.7.5', '0.7.5'), /coentrify:/);
+});
+
+const git = (...args) => spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+
+test('in git, a newer version on npm is named once, and the next newer one again', () => {
+  git('init', '-q');
+  assert.match(checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.5'), /0\.7\.5 is out/);
+  assert.doesNotMatch(checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.5'), /coentrify:|Next step/);
+  assert.match(checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.6'), /0\.7\.6 is out/);
+});
+
+test('in git, an installed coentrify ahead of the project is named once', () => {
+  git('init', '-q');
+  mkdirSync(join(root, 'node_modules', 'coentrify', 'src', 'changelog'), { recursive: true });
+  assert.match(checkInstalled({ version: '0.7.0' }, '0.7.5', '0.7.5'), /coentrify\.json is at 0\.7\.0, and the installed coentrify is 0\.7\.5/);
+  assert.doesNotMatch(checkInstalled({ version: '0.7.0' }, '0.7.5', '0.7.5'), /coentrify:|Next step/);
+});
+
+test('outside git, every check names a newer version', () => {
+  assert.match(checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.5'), /0\.7\.5 is out/);
+  assert.match(checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.5'), /0\.7\.5 is out/);
+});
+
+// The role line: the line before the session's name, or the last line without one.
+function roleIn(cwd, config) {
+  writeFileSync(join(root, 'coentrify.json'), JSON.stringify(config));
+  const result = spawnSync(process.execPath, [BIN, 'check', '--latest', '0.0.0'], { cwd, encoding: 'utf8' });
+  assert.equal(result.status, 0);
+  return result.stdout.trim().split('\n').at(-1);
+}
+
+test('on the tickets workflow, the main checkout is the conductor', () => {
+  git('init', '-q');
+  assert.match(roleIn(root, { workflow: 'tickets' }), /main checkout, so it is the conductor.*the-conductor\.md.*work-workflow\.md$/);
+});
+
+test('on the tickets workflow, another worktree is a builder or a healer', () => {
+  git('init', '-q');
+  git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'start');
+  git('worktree', 'add', '-q', join(root, 'tree'));
+  writeFileSync(join(root, 'tree', 'coentrify.json'), JSON.stringify({ workflow: 'tickets' }));
+  assert.match(roleIn(join(root, 'tree'), { workflow: 'tickets' }), /worktree, so it is a builder or a healer.*the-builder\.md.*building-a-ticket\.md$/);
+});
+
+test('off the tickets workflow, the session reads the simple workflow', () => {
+  assert.match(roleIn(root, { workflow: 'simple' }), /simple workflow.*simple-workflow\/overview\.md$/);
 });

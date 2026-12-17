@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { isAbsolute, join } from 'node:path';
 
 const PACKAGE = 'coentrify';
 const WIKI = 'https://coentrify.com';
@@ -36,6 +36,9 @@ const LOOKUP_TIMEOUT = 8000;
 const VERSION = /^\d+\.\d+\.\d+$/;
 const DAY_TURNS_AT_HOUR = 4;
 const HOUR = 60 * 60 * 1000;
+const ANNOUNCED = 'coentrify-announced';
+const TICKETS = 'tickets';
+const WORKFLOW_PAGES = `${SOURCE}/standards/tickets-workflow`;
 const GO = "The director's words carry the go. Where they did not ask for a part of the step, such as the install, ask the director first.";
 
 // The banner, the full one for a first setup, then the instruction from Greet itself, so the two never drift.
@@ -104,11 +107,46 @@ function check(args) {
   }
   const config = readJson(CONFIG);
   checkVersion(config, args);
+  console.log(role(config));
   if (Object.values(config.modules ?? {}).some((standards) => SESSION_NAME_STANDARD in standards)) {
     console.log(
       `Name this session: <project> - ${sessionDay(clock(args))}, with the project's display name for <project>, by Name The Session After Its Project, ${SOURCE}/standards/behavior/${SESSION_NAME_STANDARD}.md`,
     );
   }
+}
+
+function gitPath(flag) {
+  const result = spawnSync('git', ['rev-parse', flag], { encoding: 'utf8' });
+  const path = (result.stdout ?? '').trim();
+  return result.status === 0 && path !== '' ? (isAbsolute(path) ? path : join(process.cwd(), path)) : null;
+}
+
+// The session's role and the pages it reads before its first reply, by the workflow. On the tickets workflow,
+// the main checkout holds the conductor, and another worktree a builder or a healer.
+function role(config) {
+  if (config.workflow !== TICKETS) {
+    return `This session works by the simple workflow, and reads its overview before its first reply: ${SOURCE}/standards/simple-workflow/overview.md`;
+  }
+  const [own, common] = [gitPath('--git-dir'), gitPath('--git-common-dir')];
+  if (own !== null && own !== common) {
+    return `This session runs in a worktree, so it is a builder or a healer, and reads before its first reply The Builder, ${WORKFLOW_PAGES}/the-builder.md, and Building A Ticket, ${WORKFLOW_PAGES}/building-a-ticket.md`;
+  }
+  return `This session runs in the main checkout, so it is the conductor, and reads before its first reply The Conductor, ${WORKFLOW_PAGES}/the-conductor.md, and the Work Workflow, ${WORKFLOW_PAGES}/work-workflow.md`;
+}
+
+// Whether a newer version is news: a check names each newer version once, and keeps it in the git common dir,
+// shared by every worktree. Outside git, every check names it.
+function announce(version) {
+  const common = gitPath('--git-common-dir');
+  if (common === null) {
+    return true;
+  }
+  const file = join(common, ANNOUNCED);
+  if (existsSync(file) && readFileSync(file, 'utf8').trim() === version) {
+    return false;
+  }
+  writeFileSync(file, `${version}\n`);
+  return true;
 }
 
 function checkVersion(config, args) {
@@ -122,6 +160,9 @@ function checkVersion(config, args) {
   if (typeof project !== 'string') {
     console.log(`coentrify: ${CONFIG} has no version. Next step: ${UPDATE_STEP}`);
   } else if (compare(installed, project) > 0) {
+    if (!announce(installed)) {
+      return;
+    }
     console.log(`coentrify: ${CONFIG} is at ${project}, and the installed coentrify is ${installed}.`);
     console.log(update === AUTOMATIC ? AUTOMATIC_STEP : REVIEW_STEP);
     console.log('What changed for a project, by version:');
@@ -130,7 +171,7 @@ function checkVersion(config, args) {
     console.log(`coentrify: ${CONFIG} is at ${project}, ahead of the installed coentrify ${installed}. Install it with ${INSTALL}@${project}.`);
   } else {
     const latest = latestVersion(args);
-    if (latest && compare(latest, installed) > 0) {
+    if (latest && compare(latest, installed) > 0 && announce(latest)) {
       console.log(`coentrify: ${latest} is out, and the project and the installed coentrify are at ${installed}.`);
       console.log(update === AUTOMATIC ? RAISE_STEP : RAISE_REVIEW_STEP);
     }
