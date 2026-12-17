@@ -8,7 +8,7 @@ The director can trust a ticket that is called done.
 
 ## Building
 
-- Work comes from the plan only: the tickets with a go, never one marked `new`. Every commit traces to a planned story's ticket, whose id is its scope ([Commits](../commits/commits.md#ticket-scope)). Something found mid-work that is not on the plan becomes a ticket first ([Note Issues](../behavior/note-issues.md)), apart from a fix that [Don't Introduce Tech Debt](../behavior/dont-introduce-tech-debt.md) makes in the same pass.
+- Work comes from the plan only: the tickets with a go, never one marked `new`. Every commit traces to a planned story's ticket, whose id is its scope ([Commits](../commits/commits.md#ticket-scope)). Something found mid-work that is not on the plan becomes a ticket first ([Note Issues](../behavior/note-issues.md)), apart from a finding in the story's own stretch, which the story fixes ([A Ticket Lands Right](#a-ticket-lands-right)).
 - One ticket in flight per agent: the next in its story's order ([Work Tracking: Stories](work-tracking-stories.md)).
 - Every word and number a change shows, configuration data included, is weighed along the ticket's entry points by what it means to the user at that moment ([Walk The User's Journey](../ui/walk-the-users-journey.md)). A text the user reads speaks the product's own words, never the workspace's internal terms.
 - A feature runs the feature workflow inside its ticket ([Feature Workflow](../behavior/feature-workflow.md)).
@@ -20,6 +20,10 @@ The director can trust a ticket that is called done.
 
 - A ticket leaves the codebase no worse: no new risk, debt or bad code, and no lower quality or value.
 - Whatever a ticket's own work needs to be right is done in it, taking the time it takes: a design risk mitigated by design belongs in the ticket, and so does a small, relevant fix.
+- A bug, debt or doc gap the story's own work brings up in its stretch is fixed in the story before it lands, the story's go covering the fix ([Don't Introduce Tech Debt](../behavior/dont-introduce-tech-debt.md)).
+- A case the story breaks, a page it leaves behind and a check it leaves red are the story's own, wherever they show.
+- A finding outside the story's stretch is filed by its kind ([Where A Finding Goes](work-workflow.md#where-a-finding-goes)).
+- The landing refuses a story whose branch adds a ticket filed into the story itself and leaves it without a Done part ([Landing](../../tools/specs/landing.md#merge)).
 - The right solution is solved now, never pushed out as a follow-up. A follow-up ticket exists only when the work outgrows one ticket, which is a split, named under Veto when the build finds it.
 
 ## Definition Of Done

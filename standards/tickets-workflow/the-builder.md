@@ -18,6 +18,7 @@ A story is built whole by one agent, whose context holds that story alone. A bui
 - Builds the story's tickets on one branch, each next ticket on its own last finished one, keeps going and reports every ticket it finishes. Once the story is built, the builder rebases onto main and runs the main checks green, and the conductor only merges ([Parallel Agents](../tooling/parallel-agents.md#landing)).
 - The stack never falls far behind main: it is rebased onto main after each ticket's landing commit, never after a checkpoint, so a conflict stays small ([Parallel Agents](../tooling/parallel-agents.md)).
 - Never merges into main itself.
+- Fixes what its story's work brings up in the story's own stretch before the story lands, and files the rest ([Building A Ticket](building-a-ticket.md#a-ticket-lands-right)).
 - A criterion is measured once and proved from that run. A measure that cannot hold goes back to the conductor, who restates it under Veto or asks the director.
 - A fact about the product's content is grepped in the docs and the log first, never recalled.
 - An answer of the director's that pulls against a standard or a law is built in the reading that honors both, named under Veto. Only a conflict no reading resolves goes back to the conductor, with the earlier answer linked.

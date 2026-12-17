@@ -33,11 +33,11 @@ Every message from the director runs through these steps before any work on it s
 
 ## Where A Finding Goes
 
-A finding in the middle of other work is filed by its kind ([Note Issues](../behavior/note-issues.md)). Every ticket follows [Work Tracking](work-tracking.md).
+A finding in the current story's own stretch is fixed in the story ([Building A Ticket](building-a-ticket.md#a-ticket-lands-right)). Any other finding in the middle of work is filed by its kind ([Note Issues](../behavior/note-issues.md)). Every ticket follows [Work Tracking](work-tracking.md).
 
 - Technical (smell, suppression, deprecated pattern, missing test, missing tool or process) -> a debt ticket.
 - A clear bug, where the build does not do what its feature doc or spec says -> a bug ticket.
-- A functional doubt, where the intended behavior itself is unclear -> a question in the ticket it is about, which the refine list shows ([Work Tracking: Open Questions](work-tracking-open-questions.md)), never a bug ticket and never a fix.
+- A functional doubt, where the intended behavior itself is unclear and no rule, doc or status quo settles it -> a question in the ticket it is about, which the refine list shows ([Work Tracking: Open Questions](work-tracking-open-questions.md)), never a bug ticket and never a fix.
 - A functional doc out of date or wrong (feature doc, spec) -> a small fix rides on the current ticket's go as a Veto line. A larger gap is a docs ticket.
 - A missing prerequisite -> a ticket of its own, named in the current ticket's Depends On, so the builder takes it first once it has its go ([Backward-Trace Missing Prerequisites](../behavior/backward-trace-missing-prerequisites.md)).
 - A sweep -> one debt ticket that lists every instance, or an epic when the sweep is too big for one item ([Sweeps Enumerate Into Tech-Debt First](../behavior/sweeps-enumerate-into-tech-debt-first.md)).
