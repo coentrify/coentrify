@@ -2,16 +2,6 @@
 
 The work toward 0.8.2.
 
-## The Player's Memory
-
-The first step of The Player: the walk's memory as the loop needs it, all in code.
-
-- The facts on the mind are capped, 8 unless `--facts` says, and the rest move to long-term memory.
-- A fact's weight grows when its step answered a question or surprised the player, and the lightest and stalest fact moves first.
-- Before each step, code recalls up to three long-term facts that share words with the question chased or the last result, and a recalled fact counts as touched.
-- The trace names each fact stored and each fact recalled.
-- A calibration walk on the lure design, with the cheap model, shows whether recall brings a needed fact back.
-
 ## The Thought Walk
 
 The rest of #403, carried from 0.8.1.
@@ -54,6 +44,9 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 
 ### Next
 
+- A fact tied to what matters most weighs more, since the goal's fact slipped off the mind every other step in the calibration walk and came back only on a cue.
+- A question whose answer stands among the facts on the mind closes, since the calibration walk asked a log's yield again with the answer on its mind.
+- The Walk Tally counts the facts stored and recalled, and names a fact that cycles on and off the mind.
 - A default walk runs with no persona and no context, as the test run did.
 - The runner takes any model behind one interface: a local model on the director's machine, a stand-in here.
 - The Thought Walk is rewritten around the loop, and the player may grow into a module or a tool of its own.
