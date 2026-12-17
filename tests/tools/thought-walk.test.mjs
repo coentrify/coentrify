@@ -28,7 +28,7 @@ if (prompt.startsWith('You are the world')) {
 } else if (prompt.includes('What could you do')) {
   console.log(script.options.map((option) => 'OPTION: ' + option).join('\\n'));
 } else if (prompt.includes('Which one do you do')) {
-  console.log('ACTION: 1' + '\\nEXPECT: ' + script.expect + '\\nCONCERN: ' + script.concern + (script.for ? '\\nFOR: ' + script.for : ''));
+  console.log('ACTION: 1' + '\\nEXPECT: ' + script.expect + '\\nCONCERN: ' + script.concern + (script.aim ? '\\nAIM: ' + script.aim : ''));
 } else {
   const n = Number(readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.startsWith('"You play') && line.includes('You did:')).length);
   console.log('LEARNED: fact ' + n + '\\n' + script.read.map((question) => 'NEW: ' + question + ' ' + n).join('\\n') + (script.answer ? '\\nANSWERED: 1' : '') + '\\nFEEL: ' + script.feel + '\\nSURPRISE: ' + script.surprise);
@@ -90,11 +90,11 @@ test('a step that chases something other than what matters most is distracted', 
   assert.equal(trace[0].distracted, false);
 });
 
-test('a step that sets out to chase another question but picks an action for what matters most is not distracted', () => {
-  const { trace, prompts } = walk({ ...SCRIPT, matters: '1', for: 'matters' });
+test('a step that chases another question by an action on the way to what matters most is not distracted', () => {
+  const { trace, prompts } = walk({ ...SCRIPT, matters: '1', aim: 'yes' });
   assert.equal(trace[1].serves, 'where is the harbor? 1');
   assert.equal(trace[1].distracted, false);
-  assert.ok(prompts.some((prompt) => prompt.includes('What matters most: where is the harbor? 1') && prompt.includes('FOR:')));
+  assert.ok(prompts.some((prompt) => prompt.includes('What matters most: where is the harbor? 1') && prompt.includes('AIM:')));
 });
 
 test('a question named as mattering most is kept past the cap, and dropped once it is left alone', () => {

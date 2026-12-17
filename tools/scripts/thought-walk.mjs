@@ -60,7 +60,7 @@ export const prompts = {
   options: (state, question) =>
     `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}\n\nWhat could you do right now to find out? Only what a player can do: look around, move, use controls and things you have seen. Reply with up to ${MAX_OPTIONS} lines:\nOPTION: <one action of at most 10 words>`,
   pick: (state, question, options, matters) =>
-    `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}${matters === null || same(matters, question) ? '' : `\nWhat matters most: ${matters}`}\nYour options:\n${numbered(options)}\n\nWhich one do you do? Reply with ${matters === null || same(matters, question) ? 'three' : 'four'} lines:\nACTION: <the number of the option you pick>\nEXPECT: <what you expect to happen, in at most 12 words>\nCONCERN: <a worry about doing it, in at most 12 words, or none>${matters === null || same(matters, question) ? '' : '\nFOR: <question if the action is for your question, matters if it is for what matters most>'}`,
+    `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}${matters === null || same(matters, question) ? '' : `\nWhat matters most: ${matters}`}\nYour options:\n${numbered(options)}\n\nWhich one do you do? Reply with ${matters === null || same(matters, question) ? 'three' : 'four'} lines:\nACTION: <the number of the option you pick>\nEXPECT: <what you expect to happen, in at most 12 words>\nCONCERN: <a worry about doing it, in at most 12 words, or none>${matters === null || same(matters, question) ? '' : '\nAIM: <yes if the action brings you closer to what matters most, even by a step on the way, no if it is a side trip>'}`,
   world: (design, log, action) =>
     `You are the world of the game described below. The player does an action, and you describe what the player perceives as a result, in one to three short present-tense sentences. Never hint, never describe what the player did not look at, never mention the description. The game holds only what the description states: never add a thing it leaves out, such as a clock, a time of day, a counter or a label. When the description does not say, give the plainest result and add a line UNDEFINED: <what the description leaves open>. When the game ends, add a line END: win or END: lose.\n\nThe game:\n${design}\n\nThe walk so far:\n${list(log.slice(-HISTORY))}\n\nThe action: ${action}`,
   read: (state, action, expect, result) =>
@@ -130,8 +130,9 @@ function step(number, state, run) {
     }
     const reply = ask(run.model, prompts.pick(state, question, options, matters));
     picked = { action: pointed(labeled(reply, 'ACTION')[0], options) ?? options[0], expect: labeled(reply, 'EXPECT')[0] ?? 'nothing in particular', concern: labeled(reply, 'CONCERN')[0] ?? null };
-    // An action picked for what matters most serves it, though the player set out to chase another question.
-    serves = matters !== null && /^\W*m/i.test(labeled(reply, 'FOR')[0] ?? '') ? matters : question;
+    // An action that brings the player closer to what matters most serves it, a step on the way included, though the
+    // player set out to chase another question. A side trip serves the chased question alone.
+    serves = matters !== null && /^\W*y/i.test(labeled(reply, 'AIM')[0] ?? '') ? matters : question;
   }
   const answer = ask(run.worldModel, prompts.world(run.design, state.log, picked.action));
   const result = answer.split('\n').filter((line) => !/^\W*(UNDEFINED|END)\W*:/i.test(line.trim())).join(' ').trim();

@@ -33,6 +33,18 @@ A walk of an imaginary game, Last Ferry, with a default user and no persona: a d
 - Relaying by hand is slow, about a minute a step, and each agent turn costs about 75 thousand tokens of context. A runner in code routes the two agents, with lean prompts.
 - The struggle shows in the trace: three failed searches for the time, a raft that ignored the user. Emotion is derived from it.
 
+### The Loop Runs
+
+Walks of Last Ferry through the loop runner, with the cheapest Claude model as the stand-in, fourteen steps each.
+
+- The calibration holds in code: the planted walk ends with the time unanswered and stalled, its feelings turning frustrated, and the intact walk never asks the time.
+- The world model gave a phone a clock the planted design leaves out, which hid the gap. The world now adds nothing the design leaves out.
+- Nearly every step read as distracted, since the chased question was most often a step on the way to what mattered, such as whether the forest path leads to the harbor. The pick now says whether its action brings the player closer to what matters, and only a side trip counts.
+- A player asked whether it could fail, waited on the beach and lost in two steps. A walk can test the rules of losing, and a default player that waits says nothing about the rest.
+- With the side trip measure, an intact walk of eight steps reads no distraction, where it read six of eight before.
+- A walk with fifty tide pools on the beach read no distraction either: the world showed tall rocks alone, and the player with a deadline walked past. A side trip is still to be seen caught in a live walk.
+- A step takes about a minute with two walks at once.
+
 ### The Player
 
 The walk becomes a player that learns, built from one loop and its memory, never a catalog of needs.
