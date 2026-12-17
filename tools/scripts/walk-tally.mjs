@@ -12,7 +12,7 @@
 // questions after each step; the feeling of each step; each question left open at the end, or open past --stall steps (5 unless given);
 // each step whose action served something other than what mattered most; each question that once mattered most and was
 // forgotten; each question forgotten past the cap; each concern before an action; each surprise; each part the design left
-// undefined; the facts that left the mind and came back, and each fact that left it three times or more; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Given the
+// undefined; the steps a skill ran; the facts that left the mind and came back, and each fact that left it three times or more; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Given the
 // design and a model, each question left open or stalled is traced to the design: a model names the phrase of the
 // design that answers it, code checks the phrase stands in the design, and a question the design answers is a miss
 // of the walk's world, such as a graph compiled without a value, listed apart from the findings on the design. Bad
@@ -92,6 +92,7 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
     stored: steps.reduce((sum, step) => sum + (step.stored ?? []).length, 0),
     recalled: steps.reduce((sum, step) => sum + (step.recalled ?? []).length, 0),
     losing: [...lost.values()].filter(({ count }) => count >= LOSSES),
+    skilled: steps.filter((step) => isText(step.skill)).map((step) => ({ step: step.step, skill: step.skill, question: step.question })),
     steps: steps.length,
     ending: last?.done ?? (last?.end ? `the game's end, a ${last.end}` : 'the step limit'),
     tension: steps.map((step) => step.open.length),
@@ -158,6 +159,9 @@ export function report(found) {
     if (found.losing.length > 0) {
       lines.push('', ...found.losing.map(({ fact, count }) => `- "${fact}" left the mind ${count} times, a fact the player keeps losing and a candidate to keep in view`));
     }
+  }
+  if (found.skilled.length > 0) {
+    lines.push('', '## Skills', '', `${found.skilled.length} of ${found.steps} steps ran a skill, with no model call for the options or the pick.`, '', ...found.skilled.map(({ step, skill, question }) => `- step ${step}: "${skill}" for "${question}"`));
   }
   section('Dropped', found.dropped.map(({ question, step }) => `"${question}", once what mattered most, forgotten at step ${step}`));
   section('Forgotten', found.forgotten.map(({ question, step }) => `"${question}", forgotten at step ${step}, past the cap`));

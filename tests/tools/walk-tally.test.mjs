@@ -120,3 +120,9 @@ test('memory counts the facts stored and recalled, and names a fact the player k
   assert.equal(result.status, 1);
   assert.match(result.output, /has no stored list of text/);
 });
+
+test('the steps a skill ran are counted and listed with the skill and the question', () => {
+  const output = walk([step(1, {}), step(2, { skill: null }), step(3, { skill: 'look at the HUD' })]).output;
+  assert.match(output, /## Skills\n\n1 of 3 steps ran a skill, with no model call for the options or the pick\.\n\n- step 3: "look at the HUD" for "what time is it\?"/);
+  assert.doesNotMatch(walk([step(1, {})]).output, /## Skills/);
+});
