@@ -59,6 +59,9 @@ The director has an always open line to all of the work: every thought goes in a
 - A question the director answered is never asked again.
 - An answer that pulls against a standard or a law is applied in the reading that honors both, named in the ticket's Veto.
 - Only a conflict no reading resolves goes back to the director, as a conflict that links the earlier answer and names the rule it meets.
+- A missed criterion, a wrong fact or a cut word in a still goes back to the builder before landing.
+- A doubt of taste about a round that meets its criteria, such as how shiny or how loud, goes to the director with the round's stills, named as a doubt in the ticket, below `streamer` agency. The round lands, and the conductor never sends the builder for another round on its own taste, since the round passed over can be the one the director wanted.
+- At `streamer` and `autonomous` agency taste is the conductor's, under veto ([Creative Agency](../autonomy/creative-agency.md)): it may send the builder for another round, and keeps the stills of the round it passed over for the director's veto.
 - The conductor itself reviews the captures the director is shown, never trusting a file name, and hands a wider second sweep, such as a 3D model's, to a review subagent ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
 - A risky story, one that touches the user's data, money, a migration or code that runs alongside other code, gets a verdict from a review subagent that did not build it. The subagent is told to break the change, reruns the proof on the real surface, and returns pass, pass with notes or fail, each finding with its command and its output, which the conductor reruns before the story lands.
 
@@ -66,6 +69,8 @@ The director has an always open line to all of the work: every thought goes in a
 
 - A landing runs in one turn, in the order the merge script's last line gives: the merge, the end of the builder's session, then the cleanup script ([Parallel Agents](../tooling/parallel-agents.md#cleanup)).
 - A builder's session left live holds its number, so the next builder takes a higher one ([Agent Roles](agent-roles.md#numbers)).
+- A landing never waits on the director's look: work that passes its review and its checks lands, and is shown to the director after.
+- What the director says on landed work becomes a new round or a polish ticket.
 - After a landing, the conductor runs the main checks not yet passed on its tree. A docs commit stands on its own checks, so none follow it. What else a landing asks for is in [Parallel Agents](../tooling/parallel-agents.md#landing).
 
 ## Related
