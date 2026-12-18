@@ -8,6 +8,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - The Memory - held in code, briefed fresh every step
 - A Step - the question, the options, the pick, the world and the reading
 - Skills - an action confirmed twice, run with no model call
+- Struggle - frustration, boredom and a question given up
 - The Check - the cases
 
 ## The Base Script
@@ -60,6 +61,16 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A step whose chased question is alike to a confirmed skill's question runs that skill's action, the one with the most wins first, with no options and no pick, expecting the answer it gave before and naming no concern.
 - The skill's step serves the chased question, and the trace names the skill's action in `skill`, or null.
 
+## Struggle
+
+- A step fails when it chased a question and the reading answered none alike, and a question's failed tries count with those of a question alike.
+- After a step, frustration is seven tenths of the step before's, rounded to a tenth, plus one for a failed step, and an answer halves it, rounded to a tenth.
+- A question at four failed tries is given up: it leaves the mind and its tries, and the trace names it in `gaveUp`.
+- An answer to a question clears the tries of every question alike.
+- Boredom is seven tenths of the step before's, plus one for a result alike to any earlier result.
+- A feeling of 1.5 or more is told in every brief of the step, after what just happened: frustrated, since the recent tries answered nothing, or bored, since what the player sees keeps repeating.
+- Each line of the trace names `frustration` and `boredom`.
+
 ## The Check
 
 - A walk starts the game, writes a line per step, and ends at the game's end.
@@ -84,4 +95,8 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A player with no option left stops the walk, and the last line names why.
 - An action that answered a question once is no skill, the same action answering a question alike again confirms it, case aside, and another action on the same question starts a skill of its own.
 - With the same question answered by the same action twice, the sixth step runs the skill: no options and no pick prompt, and the trace names the action.
+- Four failed tries of `where is the raft?` and its rephrasings build frustration of 1, 1.7, 2.2 and 2.5, and the fourth gives the question up.
+- Frustration of 2.2 answered halves to 0.8, and an answer clears the tries of a question alike.
+- A result alike to an earlier one builds boredom from 1 to 1.7, and a new one fades it to 0.7.
+- A frustration of 1.4 is not told, a boredom of 1.5 is, and a walk that fails the same question with the same result tells the player both feelings from its fourth step and gives the question up at its fifth.
 - A missing model refuses with exit 2, a cap of 0 refuses with exit 2, and a failing model command stops the walk with exit 1.

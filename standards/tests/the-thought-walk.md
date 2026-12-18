@@ -8,14 +8,14 @@ A builder knows the product and walks past the gaps a newcomer falls into, and a
 
 ## Parts
 
-- The Player - a loop, a memory in code and a small model
+- The Player - a loop, a memory in code, skills, a struggle and a small model
 - The World - the text, a graph of one part, or the build
 - The Findings - read off the loop by code, and refined like any new work
 - The Calibration - a planted gap, found first
 
 ## The Player
 
-The player walks a loop of questions, options and results, its memory held in code and capped, each step a fresh brief to a small model of the project's choice ([The Thought Walk: The Player](the-thought-walk-player.md)).
+The player walks a loop of questions, options and results, its memory held in code and capped, each step a fresh brief to a small model of the project's choice ([The Thought Walk: The Player](the-thought-walk-player.md)). Code counts its struggle into frustration, boredom and the questions it gives up ([The Thought Walk: Struggle](the-thought-walk-struggle.md)).
 
 ## The World
 

@@ -126,3 +126,9 @@ test('the steps a skill ran are counted and listed with the skill and the questi
   assert.match(output, /## Skills\n\n1 of 3 steps ran a skill, with no model call for the options or the pick\.\n\n- step 3: "look at the HUD" for "what time is it\?"/);
   assert.doesNotMatch(walk([step(1, {})]).output, /## Skills/);
 });
+
+test('struggle names the peaks of frustration and boredom, and each question given up', () => {
+  const output = walk([step(1, { frustration: 1, boredom: 0 }), step(2, { frustration: 1.7, boredom: 1 }), step(3, { frustration: 0.8, boredom: 0.7, gaveUp: ['where is the raft?'] })]).output;
+  assert.match(output, /## Struggle\n\nFrustration peaked at 1\.7 at step 2\.\nBoredom peaked at 1 at step 2\.\n\n- "where is the raft\?", given up at step 3 after four failed tries/);
+  assert.doesNotMatch(walk([step(1, {})]).output, /## Struggle/);
+});

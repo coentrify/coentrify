@@ -37,6 +37,12 @@ const RECALL = 3;
 const WEIGHT_STEPS = 4;
 // The most a fact weighs, so no fact stays on the mind for good.
 const MAX_WEIGHT = 4;
+// The failed tries at a question, rephrasings counted, before the player gives it up.
+const GIVE_UP = 4;
+// What a feeling keeps of itself from one step to the next.
+const FADE = 0.7;
+// How strong a feeling is before the player is told of it.
+const FELT = 1.5;
 // The answers an action gives to questions alike before it counts as a confirmed skill.
 const CONFIRM = 2;
 // The share of the shorter fact's words that the longer holds when two facts say the same.
@@ -71,7 +77,47 @@ export function pointed(value, items) {
 }
 
 function memory(state) {
-  return `Facts you know:\n${list(state.facts.map((fact) => fact.text))}\n\nQuestions on your mind:\n${numbered(state.open)}\n\nWhat just happened: ${state.last}`;
+  const mood = moods(state);
+  return `Facts you know:\n${list(state.facts.map((fact) => fact.text))}\n\nQuestions on your mind:\n${numbered(state.open)}\n\nWhat just happened: ${state.last}${mood.length === 0 ? '' : `\n\nHow the struggle leaves you: ${mood.join(', and ')}.`}`;
+}
+
+// The feelings strong enough to tell the player, from the struggle code keeps.
+export function moods(state) {
+  return [
+    ...((state.frustration ?? 0) >= FELT ? ['frustrated, since your recent tries answered nothing'] : []),
+    ...((state.boredom ?? 0) >= FELT ? ['bored, since what you see keeps repeating'] : []),
+  ];
+}
+
+// The struggle after a step, kept in code: each question's failed tries, rephrasings counted as one question, the
+// questions given up after enough failed tries, and two feelings that build and fade. Frustration builds on a step
+// whose chased question stays unanswered, and halves when a question is answered, since setbacks the player cannot
+// steer lead to passivity (Controllability). Boredom builds on a result alike to an earlier one, since a stimulus
+// that repeats loses its pull (Habituation).
+export function struggle(before, question, answered, result) {
+  const tries = (before.tries ?? []).filter(({ question: tried }) => !answered.some((text) => similar(text, tried))).map((each) => ({ ...each }));
+  const failed = question !== null && !answered.some((text) => same(text, question));
+  if (failed) {
+    const known = tries.find((each) => similar(each.question, question));
+    if (known === undefined) {
+      tries.push({ question, count: 1 });
+    } else {
+      known.count += 1;
+    }
+  }
+  const gaveUp = tries.filter(({ count }) => count >= GIVE_UP).map(({ question: tried }) => tried);
+  const fade = (value) => Math.round(value * FADE * 10) / 10;
+  let frustration = fade(before.frustration ?? 0) + (failed ? 1 : 0);
+  if (answered.length > 0) {
+    frustration = Math.round(frustration * 5) / 10;
+  }
+  const repeated = (before.results ?? []).some((earlier) => similar(earlier, result));
+  return {
+    tries: tries.filter(({ count }) => count < GIVE_UP),
+    gaveUp,
+    frustration,
+    boredom: fade(before.boredom ?? 0) + (repeated ? 1 : 0),
+  };
 }
 
 export const prompts = {
@@ -290,7 +336,10 @@ function step(number, before, run) {
   const learned = labeled(reading, 'LEARNED').slice(0, MAX_NEW);
   const added = labeled(reading, 'NEW').slice(0, MAX_NEW);
   const open = state.open.filter((known) => !answered.some((text) => same(known, text)) && !settled.some((text) => same(known, text)));
-  const kept = remember(question !== null && !answered.some((text) => same(text, question)) && !open.some((known) => same(known, question)) ? [...open, question] : open, added, run.cap, used, number);
+  const felt = struggle(state, question, answered, result);
+  const remembered = remember(question !== null && !answered.some((text) => same(text, question)) && !open.some((known) => same(known, question)) ? [...open, question] : open, added, run.cap, used, number);
+  // A question given up leaves the mind, and the player may come back to it later as a new try.
+  const kept = { ...remembered, open: remembered.open.filter((text) => !felt.gaveUp.some((given) => similar(given, text))) };
   const mattered = matters === null ? state.mattered : [...new Set([...state.mattered, key(matters)])];
   const surprise = /^y/i.test(labeled(reading, 'SURPRISE')[0] ?? '');
   const weight = 1 + (answered.length > 0 ? 1 : 0) + (surprise ? 1 : 0);
@@ -326,6 +375,9 @@ function step(number, before, run) {
       surprise,
       recalled: recalled.map((fact) => fact.text),
       stored: [...back.stored, ...minded.stored].map((fact) => fact.text),
+      frustration: felt.frustration,
+      boredom: felt.boredom,
+      gaveUp: felt.gaveUp,
       open: kept.open,
       forgotten: kept.forgotten,
       dropped: kept.forgotten.filter((text) => mattered.includes(key(text))),
@@ -334,6 +386,7 @@ function step(number, before, run) {
     used: kept.used,
     mattered,
     facts: minded.short,
+    tries: felt.tries,
     skills: action === undefined ? learn(state.skills, picked.action, answered) : state.skills,
     long: [...state.long.filter((fact) => !known.includes(fact)), ...minded.stored],
     place: world.place ?? state.place,
@@ -483,7 +536,7 @@ if (isEntryPoint(import.meta.url)) {
   };
   const steps = count(values.steps, DEFAULT_STEPS, '--steps');
   writeFileSync(values.trace, '');
-  let state = { facts: [], long: [], skills: [], open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], place: null, visited: [], values: {} };
+  let state = { facts: [], long: [], skills: [], tries: [], results: [], frustration: 0, boredom: 0, open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], place: null, visited: [], values: {} };
   let ending = `the step limit of ${steps}`;
   for (let number = 1; number <= steps; number += 1) {
     const outcome = step(number, state, run);
@@ -492,13 +545,17 @@ if (isEntryPoint(import.meta.url)) {
       appendFileSync(values.trace, `${JSON.stringify({ step: number, question: outcome.question ?? null, done: outcome.done, open: state.open })}\n`);
       break;
     }
-    const { line, used, mattered, place, visited, values: now, facts, long, skills } = outcome;
+    const { line, used, mattered, place, visited, values: now, facts, long, skills, tries } = outcome;
     appendFileSync(values.trace, `${JSON.stringify(line)}\n`);
     console.log(`${line.step}. ${line.question ?? '(start)'} -> ${line.action} -> ${line.result}`);
     state = {
       facts,
       long,
       skills,
+      tries,
+      results: [...state.results, line.result],
+      frustration: line.frustration,
+      boredom: line.boredom,
       open: line.open,
       last: `${line.action}: ${line.result}`,
       log: [...state.log, `${line.action}: ${line.result}`],

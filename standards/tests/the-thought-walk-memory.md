@@ -29,7 +29,7 @@ A player who holds only what a person holds forgets, overlooks and recalls as a 
 
 - Past the cap, the fact least touched for its weight moves to long-term memory.
 - Before each step, code recalls onto the mind the few long-term facts that share the most words with the questions on the mind or the last result, the way a cue brings a memory back.
-- A recalled fact grows stronger, and stays on the mind longer than it did before.
+- A recalled fact grows stronger, and stays on the mind longer than it did before ([Retrieval Practice](../psychology/retrieval-practice.md)).
 - A fact the player learns again in other words brings the one in long-term memory back, the way a known thing is recognized.
 - A fact no cue reaches stays in long-term memory, so a player can hold the answer and still miss it.
 
@@ -43,4 +43,5 @@ A player who holds only what a person holds forgets, overlooks and recalls as a 
 
 - [The Thought Walk: The Player](the-thought-walk-player.md)
 - [Cognitive Load](../psychology/cognitive-load.md)
+- [Retrieval Practice](../psychology/retrieval-practice.md)
 - [Prompt Small Models Differently](../ai/prompt-small-models-differently.md)

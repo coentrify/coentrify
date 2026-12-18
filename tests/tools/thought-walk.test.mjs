@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
-import { learn, recall, recalledAt, settle, similar, skilled, words } from '../../tools/scripts/thought-walk.mjs';
+import { learn, moods, recall, recalledAt, settle, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
 import { Project } from './project.mjs';
 
 let project;
@@ -352,4 +352,42 @@ test('a confirmed skill runs its action with no options and no pick, and the tra
   assert.deepEqual(trace[5].options, []);
   assert.equal(prompts.filter((prompt) => prompt.includes('What could you do')).length, 4);
   assert.equal(prompts.filter((prompt) => prompt.includes('Which one do you do')).length, 4);
+});
+
+test('frustration builds on each failed try, fades, and halves at an answer, and a question tried four times alike is given up', () => {
+  let state = {};
+  const levels = [];
+  for (const question of ['where is the raft?', 'Where is the raft?', 'where is that raft?', 'where can the raft be?']) {
+    const felt = struggle(state, question, [], `nothing new ${levels.length}`);
+    levels.push(felt.frustration);
+    state = { ...state, ...felt, results: [...(state.results ?? []), `nothing new ${levels.length}`] };
+    if (levels.length < 4) {
+      assert.deepEqual(felt.gaveUp, []);
+    } else {
+      assert.deepEqual(felt.gaveUp, ['where is the raft?']);
+      assert.deepEqual(felt.tries, []);
+    }
+  }
+  assert.deepEqual(levels, [1, 1.7, 2.2, 2.5]);
+  assert.equal(struggle({ frustration: 2.2 }, 'where is the raft?', ['where is the raft?'], 'a raft').frustration, 0.8);
+  assert.deepEqual(struggle({ tries: [{ question: 'where is the raft?', count: 3 }] }, 'what time is it?', ['Where is the raft?'], 'a raft').tries, [{ question: 'what time is it?', count: 1 }]);
+});
+
+test('boredom builds on a result alike to an earlier one, and a strong feeling is told to the player', () => {
+  assert.equal(struggle({ results: ['The path runs north through the trees.'], boredom: 1 }, null, [], 'The path runs on north through trees.').boredom, 1.7);
+  assert.equal(struggle({ results: ['The path runs north.'], boredom: 1 }, null, [], 'A phone rings.').boredom, 0.7);
+  assert.deepEqual(moods({ frustration: 1.4, boredom: 1.5 }), ['bored, since what you see keeps repeating']);
+  assert.equal(moods({ frustration: 1.7 }).length, 1);
+});
+
+test('a walk of failed tries grows frustrated and bored, tells the player, and gives the question up at its fourth try', () => {
+  const { status, output, trace, prompts } = walk({ ...SCRIPT, endAt: 9, read: [] }, '--steps', '5');
+  assert.equal(status, 0, output);
+  assert.deepEqual(trace.map((line) => line.frustration), [0, 1, 1.7, 2.2, 2.5]);
+  assert.deepEqual(trace.map((line) => line.boredom), [0, 1, 1.7, 2.2, 2.5]);
+  assert.deepEqual(trace[4].gaveUp, ['what time is it?']);
+  assert.ok(!trace[4].open.includes('what time is it?'));
+  const asks = prompts.filter((prompt) => prompt.includes('matters most for what you are trying to do'));
+  assert.ok(!asks[1].includes('How the struggle leaves you'));
+  assert.match(asks[2], /How the struggle leaves you: frustrated, since your recent tries answered nothing, and bored, since what you see keeps repeating\./);
 });

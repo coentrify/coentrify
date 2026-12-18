@@ -45,5 +45,6 @@ The player holds a few questions and facts on its mind and the rest in long-term
 
 - [The Thought Walk](the-thought-walk.md)
 - [The Thought Walk: The Memory](the-thought-walk-memory.md)
+- [The Thought Walk: Struggle](the-thought-walk-struggle.md)
 - [Cognitive Load](../psychology/cognitive-load.md)
 - [Prompt Small Models Differently](../ai/prompt-small-models-differently.md)
