@@ -45,9 +45,6 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 ### Next
 
 - Skills calibrated on a walk long enough to repeat a task, since a walk of thirty steps on the lure design ran none.
-- A default walk runs with no persona and no context, as the test run did.
-- The runner takes any model behind one interface: a local model on the director's machine, a stand-in here.
 - The Thought Walk is rewritten around the loop, and the player may grow into a module or a tool of its own.
-- Personas as systems of their own, with their spec and layers.
-- Emotion as a result of the struggle in the trace, such as frustration from failed searches and boredom from repetition, driven by the psychology module's findings.
+- Personas as systems of their own, with their spec and layers, waiting on the director's call: a persona as a short list of flavor picks given only to the call that picks what to chase.
 - The proof from the director's project, folded in as lessons.
