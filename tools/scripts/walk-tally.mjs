@@ -97,7 +97,7 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
     losing: [...lost.values()].filter(({ count }) => count >= LOSSES),
     gaveUp: steps.flatMap((step) => (step.gaveUp ?? []).map((question) => ({ question, step: step.step }))),
     peak: (field) => steps.reduce((top, step) => (typeof step[field] === 'number' && step[field] > (top?.value ?? 0) ? { step: step.step, value: step[field] } : top), undefined),
-    skilled: steps.filter((step) => isText(step.skill)).map((step) => ({ step: step.step, skill: step.skill, question: step.question })),
+    skilled: steps.filter((step) => isText(step.skill)).map((step) => ({ step: step.step, skill: step.skill, action: step.action, missed: step.missed === true })),
     persona: steps.find((step) => isText(step.persona))?.persona ?? null,
     steps: steps.length,
     ending: last?.done ?? (last?.end ? `the game's end, a ${last.end}` : 'the step limit'),
@@ -177,7 +177,7 @@ export function report(found) {
     }
   }
   if (found.skilled.length > 0) {
-    lines.push('', '## Skills', '', `${found.skilled.length} of ${found.steps} steps ran a skill, with no model call for the options or the pick.`, '', ...found.skilled.map(({ step, skill, question }) => `- step ${step}: "${skill}" for "${question}"`));
+    lines.push('', '## Skills', '', `${found.skilled.length} of ${found.steps} steps ran a habit, with no model call for the pick.`, '', ...found.skilled.map(({ step, skill, action, missed }) => `- step ${step}: "${action}", the skill "${skill}"${missed ? ', which missed its known result, a habit kept past its use' : ''}`));
   }
   section('Dropped', found.dropped.map(({ question, step }) => `"${question}", once what mattered most, forgotten at step ${step}`));
   section('Forgotten', found.forgotten.map(({ question, step }) => `"${question}", forgotten at step ${step}, past the cap`));

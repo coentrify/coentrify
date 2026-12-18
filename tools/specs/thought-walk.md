@@ -59,11 +59,11 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 
 ## Skills
 
-- An action that answered questions is noted with each question, one win each.
-- An action that answers a question alike to one it answered before wins once more, and a skill of two wins or more is confirmed.
-- A skill wins at most once a step, so one step that answers two questions alike confirms nothing.
-- A step whose chased question is alike to a confirmed skill's question runs that skill's action, the one with the most wins first, with no options and no pick, expecting the answer it gave before and naming no concern.
-- The skill's step serves the chased question, and the trace names the skill's action in `skill`, or null.
+- A move works on a step that answered a question and surprised no one, and a working move is noted with its result, one win.
+- A working move related to a skill's action, alike or sharing two words, with a result alike to the skill's, wins once more, and a skill of two wins or more is confirmed.
+- A step whose move before was related to a confirmed skill's action, and whose options hold one related to it, runs that option as a habit, the skill with the most wins first, with no pick, expecting the skill's result and naming no concern.
+- A habit's step is judged for what matters like any other, and the trace names the skill's action in `skill`, or null, and whether its result missed the skill's in `missed`.
+- A habit whose result is not alike to its skill's loses a win, so a habit that stops working falls back to a pick.
 
 ## Struggle
 
@@ -109,9 +109,10 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A pick names its option by number, and an answer by number closes the first question on the mind.
 - A concern of none is no concern, and the step limit ends the walk.
 - A player with no option left stops the walk, and the last line names why.
-- One step whose action answers `what time is it now?` and `what time is it?` together starts a skill of one win, and a later step answering both wins it once.
-- An action that answered a question once is no skill, the same action answering a question alike again confirms it, case aside, and another action on the same question starts a skill of its own.
-- With the same question answered by the same action twice, the sixth step runs the skill: no options and no pick prompt, and the trace names the action.
+- A chop whose tree falls is a skill of one win, a second chop worded otherwise with a result alike confirms it, and a chop that surprised, or a chop with another result, does not.
+- A confirmed chop runs as a habit after a chop, with the option that chops, and never after a walk or without such an option.
+- A habit whose result misses loses a win, and one whose result holds wins once more.
+- A walk whose answers fall on its third and fifth steps confirms the move after its fifth, and its sixth step runs it as a habit with no pick prompt, the trace naming the skill and no miss.
 - Four unanswered tries of `where is the raft?` and its rephrasings, each finding a new place, build frustration of 1, 1.7, 2.2 and 2.5, and give nothing up.
 - Four tries at a locked shed asked about four ways, sharing two words and not alike, each met by the same padlock, give the first question up at the fourth, though two of them were answered.
 - An answer clears three tries at `where is the raft?` on a new result, and keeps them on a result seen before.

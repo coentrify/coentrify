@@ -31,9 +31,7 @@ The player holds a few questions and facts on its mind and the rest in long-term
 
 ## Skills
 
-- An action that answered a question is noted, and becomes a skill once it answers a question alike a second time, so no skill compiles from one lucky success.
-- A step whose question is alike to a skill's runs the skill's action, with no model call for the options or the pick, the way a player stops thinking about a known move.
-- The player still reads the result, so a skill that stops working shows in the trace.
+A move that works alike twice becomes a skill, and runs as a habit to continue itself with no model call for the pick ([The Thought Walk: Skills](the-thought-walk-skills.md)).
 
 ## The Model
 
@@ -46,6 +44,7 @@ The player holds a few questions and facts on its mind and the rest in long-term
 - [The Thought Walk](the-thought-walk.md)
 - [The Thought Walk: The Memory](the-thought-walk-memory.md)
 - [The Thought Walk: Personas](the-thought-walk-personas.md)
+- [The Thought Walk: Skills](the-thought-walk-skills.md)
 - [The Thought Walk: Struggle](the-thought-walk-struggle.md)
 - [Cognitive Load](../psychology/cognitive-load.md)
 - [Prompt Small Models Differently](../ai/prompt-small-models-differently.md)

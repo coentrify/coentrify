@@ -32,7 +32,7 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - A heading per kind of finding lists each one with its step: Unanswered, Stalled, Forgotten, Concerns, Surprises, Undefined and Repeated.
 - Memory counts the facts that left the mind for long-term memory and the ones that came back by recall, and names each fact that left the mind five times or more, one the player keeps losing and a candidate to keep in view, since two facts learned a step against a cap of eight cycle most facts off the mind a few times.
 - Struggle names the step where frustration and boredom each peaked, and lists each question the player gave up with its step, a part the player could not steer.
-- Skills counts the steps a skill ran against all steps, and lists each with its action and its question.
+- Skills counts the steps a habit ran against all steps, and lists each with its action and its skill, naming a habit that missed its known result as one kept past its use.
 - A question is stalled once it stays open for `--stall` steps, 5 unless given.
 - An act counts as one act whatever its case and spacing, and is repeated past its limit at more than `--max-repeats` times, 10 unless given.
 - Given the design and a model, each question left unanswered or stalled is traced: the model names the phrase of the design that gives the player a way to find the answer in the game, and code checks that one line of the design holds the phrase.
@@ -52,7 +52,7 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - Six facts stored and three recalled are counted under Memory, and a fact stored five times, case and spacing aside, is one the player keeps losing, while one stored once is not.
 - A trace with no fact stored or recalled has no Memory heading, and a stored list that is no list of text refuses.
 - A trace whose frustration reads 1, 1.7 and 0.8 peaks at 1.7 at step 2, a question given up at step 3 is listed under Struggle, and a trace with no feeling and nothing given up has no Struggle heading.
-- One step of three that ran a skill is counted and listed under Skills with its action and question, and a trace with no skill run has no Skills heading.
+- Two habit steps of three are counted and listed under Skills with their action and skill, the one that missed named as kept past its use, and a trace with no habit run has no Skills heading.
 - The feelings of two steps are listed with their steps, and a step without one is left out.
 - One distracted step of three is counted and listed, and a dropped question is named with its step.
 - A last line with `done` names the ending and keeps its questions unanswered.

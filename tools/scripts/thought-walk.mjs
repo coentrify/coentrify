@@ -46,7 +46,7 @@ const GIVE_UP = 4;
 const FADE = 0.7;
 // How strong a feeling is before the player is told of it.
 const FELT = 1.5;
-// The answers an action gives to questions alike before it counts as a confirmed skill.
+// The times a move works alike before it counts as a confirmed skill.
 const CONFIRM = 2;
 // The share of the shorter fact's words that the longer holds when two facts say the same.
 const SIMILAR = 0.6;
@@ -256,27 +256,38 @@ export function remember(open, added, cap, used, now) {
   return { open: next, forgotten, used: touched };
 }
 
-// The confirmed skill for a question: one whose question says the same, the most used first.
-export function skilled(skills, question) {
-  return skills.filter((each) => each.wins >= CONFIRM && similar(each.question, question)).sort((first, second) => second.wins - first.wins)[0];
+// The habit a step runs: a confirmed skill that continues the move just made, such as a chop after a chop, with the
+// option among the step's options that makes it, the most used skill first.
+export function skilled(skills, previous, options) {
+  if (previous === null || previous === undefined) {
+    return undefined;
+  }
+  const skill = skills
+    .filter((each) => each.wins >= CONFIRM && related(each.action, previous) && options.some((option) => related(option, each.action)))
+    .sort((first, second) => second.wins - first.wins)[0];
+  return skill === undefined ? undefined : { ...skill, option: options.find((option) => related(option, skill.action)) };
 }
 
-// The skills after an action answered questions: an action that answers a question alike again wins once more, and
-// any other answer starts a skill of one win, which joins the confirmed skills only once it wins again. A skill wins
-// at most once a step, so one step that answers two questions alike confirms nothing.
-export function learn(skills, action, answered) {
+// The skills after a step. A move works when it answered a question and its result surprised no one. A move alike to
+// a skill's that works with a result alike wins once more, and any other working move starts a skill of one win,
+// confirmed once it wins again, so no skill compiles from one lucky success. A habit run whose result misses its
+// skill's loses a win, so a habit that stops working falls back to a deliberate pick.
+export function learn(skills, action, result, worked, habit) {
   const next = skills.map((each) => ({ ...each }));
-  const won = new Set();
-  for (const question of answered) {
-    const known = next.find((each) => same(each.action, action) && similar(each.question, question));
-    if (known === undefined) {
-      const skill = { question, action, wins: 1 };
-      next.push(skill);
-      won.add(skill);
-    } else if (!won.has(known)) {
-      known.wins += 1;
-      won.add(known);
+  const known = next.find((each) => related(each.action, action) && similar(each.result, result));
+  if (habit !== undefined && known === undefined) {
+    const missed = next.find((each) => same(each.action, habit.action));
+    if (missed !== undefined) {
+      missed.wins -= 1;
     }
+  }
+  if (!worked) {
+    return next;
+  }
+  if (known === undefined) {
+    next.push({ action, result, wins: 1 });
+  } else {
+    known.wins += 1;
   }
   return next;
 }
@@ -331,24 +342,23 @@ function step(number, before, run) {
     if (question === null) {
       return { done: 'no question left' };
     }
-    skill = skilled(state.skills, question);
+    options = labeled(ask(run.model, prompts.options(state, question)), 'OPTION').slice(0, MAX_OPTIONS);
+    if (options.length === 0) {
+      return { done: 'no option left', question };
+    }
+    skill = skilled(state.skills, state.action, options);
     if (skill === undefined) {
-      options = labeled(ask(run.model, prompts.options(state, question)), 'OPTION').slice(0, MAX_OPTIONS);
-      if (options.length === 0) {
-        return { done: 'no option left', question };
-      }
       const reply = ask(run.model, prompts.pick(state, question, options, matters));
       picked = { action: pointed(labeled(reply, 'ACTION')[0], options) ?? options[0], expect: labeled(reply, 'EXPECT')[0] ?? 'nothing in particular', concern: labeled(reply, 'CONCERN')[0] ?? null };
-      // An action that brings the player closer to what matters most serves it, a step on the way included, though the
-      // player set out to chase another question. A side trip serves the chased question alone.
-      // A judge told only what matters and the action decides, since the player who chose a side trip argues it is
-      // on the way, and a judge told the chased question too favors it.
-      serves = matters !== null && !same(matters, question) && /^\W*y/i.test(labeled(ask(run.model, prompts.aim(matters, picked.action)), 'AIM')[0] ?? '') ? matters : question;
     } else {
-      // A confirmed skill runs with no model call: its action, expecting what it showed before.
-      picked = { action: skill.action, expect: `the answer to "${skill.question}", as before`, concern: null };
-      serves = question;
+      // A habit runs with no pick: the option that continues the move, expecting what the skill showed before.
+      picked = { action: skill.option, expect: skill.result, concern: null };
     }
+    // An action that brings the player closer to what matters most serves it, a step on the way included, though the
+    // player set out to chase another question. A side trip serves the chased question alone. A judge told only what
+    // matters and the action decides, since the player who chose a side trip argues it is on the way, and a judge told
+    // the chased question too favors it.
+    serves = matters !== null && !same(matters, question) && /^\W*y/i.test(labeled(ask(run.model, prompts.aim(matters, picked.action)), 'AIM')[0] ?? '') ? matters : question;
   }
   const world = run.graph === undefined ? described(run, state, picked.action) : queried(run, state, picked.action, number === 1);
   const { result } = world;
@@ -394,6 +404,7 @@ function step(number, before, run) {
       answered,
       settled,
       skill: skill?.action ?? null,
+      missed: skill !== undefined && !similar(skill.result, result),
       new: added,
       feel: labeled(reading, 'FEEL')[0] ?? null,
       surprise,
@@ -412,7 +423,7 @@ function step(number, before, run) {
     mattered,
     facts: minded.short,
     tries: felt.tries,
-    skills: action === undefined ? learn(state.skills, picked.action, answered) : state.skills,
+    skills: action === undefined ? learn(state.skills, picked.action, result, answered.length > 0 && !surprise, skill) : state.skills,
     long: [...state.long.filter((fact) => !known.includes(fact)), ...minded.stored],
     place: world.place ?? state.place,
     visited: world.visited ?? state.visited,
@@ -607,6 +618,7 @@ if (isEntryPoint(import.meta.url)) {
       boredom: line.boredom,
       open: line.open,
       last: `${line.action}: ${line.result}`,
+      action: line.action,
       log: [...state.log, `${line.action}: ${line.result}`],
       used,
       mattered,

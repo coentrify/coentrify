@@ -127,9 +127,9 @@ test('memory counts the facts stored and recalled, and names a fact the player k
   assert.match(result.output, /has no stored list of text/);
 });
 
-test('the steps a skill ran are counted and listed with the skill and the question', () => {
-  const output = walk([step(1, {}), step(2, { skill: null }), step(3, { skill: 'look at the HUD' })]).output;
-  assert.match(output, /## Skills\n\n1 of 3 steps ran a skill, with no model call for the options or the pick\.\n\n- step 3: "look at the HUD" for "what time is it\?"/);
+test('the steps a habit ran are counted and listed with the action and the skill, a missed habit named', () => {
+  const output = walk([step(1, {}), step(2, { skill: 'chop one pine tree', action: 'chop another pine', missed: false }), step(3, { skill: 'chop one pine tree', action: 'chop the next pine', missed: true })]).output;
+  assert.match(output, /## Skills\n\n2 of 3 steps ran a habit, with no model call for the pick\.\n\n- step 2: "chop another pine", the skill "chop one pine tree"\n- step 3: "chop the next pine", the skill "chop one pine tree", which missed its known result, a habit kept past its use/);
   assert.doesNotMatch(walk([step(1, {})]).output, /## Skills/);
 });
 

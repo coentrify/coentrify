@@ -347,27 +347,46 @@ test('a recalled fact is touched at its step and grows stronger, up to a weight 
   assert.deepEqual(back.map(({ text, touched, weight }) => [text, touched, weight]), [['the ferry leaves at dusk', 4, 2], ['the ferry office is shut', 4, 4]]);
 });
 
-test('an action that answers a question alike a second time becomes a confirmed skill, and one win is no skill, nor one step that answers two alike', () => {
-  const once = learn([], 'look at the phone', ['what time is it now?']);
-  assert.deepEqual(once, [{ question: 'what time is it now?', action: 'look at the phone', wins: 1 }]);
-  assert.equal(skilled(once, 'what time is it now?'), undefined);
-  const twice = learn(once, 'Look at the phone', ['what time is it?']);
+test('a move that works alike twice becomes a confirmed skill, and one win, a move that surprised or answered nothing, is no skill', () => {
+  const once = learn([], 'chop one pine tree', 'The tree falls, and the goal line reads 1 of 12 planks.', true);
+  assert.deepEqual(once, [{ action: 'chop one pine tree', result: 'The tree falls, and the goal line reads 1 of 12 planks.', wins: 1 }]);
+  assert.equal(skilled(once, 'chop one pine tree', ['chop another pine tree']), undefined);
+  const twice = learn(once, 'Chop another pine tree with the axe', 'The tree falls, and the goal line reads 2 of 12 planks.', true);
   assert.equal(twice[0].wins, 2);
-  assert.equal(skilled(twice, 'What time is it now?').action, 'look at the phone');
-  assert.equal(skilled(twice, 'where is the harbor?'), undefined);
-  assert.equal(learn(once, 'look at the sky', ['what time is it now?']).length, 2);
-  const together = learn([], 'look at the phone', ['what time is it now?', 'what time is it?']);
-  assert.deepEqual(together, [{ question: 'what time is it now?', action: 'look at the phone', wins: 1 }]);
-  assert.equal(learn(once, 'look at the phone', ['what time is it?', 'what time is it now?'])[0].wins, 2);
+  assert.deepEqual(learn(once, 'chop another pine tree', 'The tree falls, and the goal line reads 2 of 12 planks.', false), once);
+  assert.equal(learn(once, 'walk to the shed', 'A padlock holds the door shut.', true).length, 2);
+  assert.equal(learn(once, 'chop another pine tree', 'A padlock holds the door shut.', true).length, 2);
 });
 
-test('a confirmed skill runs its action with no options and no pick, and the trace names it', () => {
+test('a confirmed skill runs as a habit only to continue its move, with an option that makes it', () => {
+  const skills = [{ action: 'chop one pine tree', result: 'The tree falls.', wins: 2 }];
+  const habit = skilled(skills, 'Chop the next pine tree', ['walk to the raft', 'chop another pine tree']);
+  assert.equal(habit.action, 'chop one pine tree');
+  assert.equal(habit.option, 'chop another pine tree');
+  assert.equal(skilled(skills, 'walk to the raft', ['chop another pine tree']), undefined);
+  assert.equal(skilled(skills, 'chop one pine tree', ['walk to the raft']), undefined);
+  assert.equal(skilled([{ ...skills[0], wins: 1 }], 'chop one pine tree', ['chop another pine tree']), undefined);
+  assert.equal(skilled(skills, null, ['chop another pine tree']), undefined);
+});
+
+test('a habit whose result misses its skill loses a win, so a broken habit falls back to a pick', () => {
+  const skills = [{ action: 'chop one pine tree', result: 'The tree falls.', wins: 2 }];
+  const missed = learn(skills, 'chop another pine tree', 'Every pine is a stump, and nothing falls.', false, skills[0]);
+  assert.equal(missed[0].wins, 1);
+  assert.equal(learn(skills, 'chop another pine tree', 'The tree falls.', true, skills[0])[0].wins, 3);
+});
+
+test('a habit runs the option that continues its move with no pick, and the trace names the skill and whether it missed', () => {
   const { status, output, trace, prompts } = walk({ ...SCRIPT, endAt: 9, read: [], answer: true }, '--steps', '6');
   assert.equal(status, 0, output);
-  assert.deepEqual(trace.map((line) => line.skill), [null, null, null, null, null, 'look at the HUD']);
+  const habits = trace.map((line) => line.skill);
+  // The fake answers at steps 3 and 5, so the skill is confirmed after step 5, and step 6 continues it.
+  assert.deepEqual(habits, [null, null, null, null, null, 'look at the HUD']);
   assert.equal(trace[5].action, 'look at the HUD');
-  assert.deepEqual(trace[5].options, []);
-  assert.equal(prompts.filter((prompt) => prompt.includes('What could you do')).length, 4);
+  assert.deepEqual(trace[5].options, ['look at the HUD', 'look at the sky']);
+  assert.equal(trace[5].missed, false);
+  assert.equal(trace[4].missed, false);
+  assert.equal(prompts.filter((prompt) => prompt.includes('What could you do')).length, 5);
   assert.equal(prompts.filter((prompt) => prompt.includes('Which one do you do')).length, 4);
 });
 
