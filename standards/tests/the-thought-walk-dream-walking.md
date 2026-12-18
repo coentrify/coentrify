@@ -30,6 +30,7 @@ A game idea of a few words holds no world to walk yet, and a designer who imagin
 
 - The world offers up to three outcomes for each action, each what the player perceives, with the facts of the world it fixes.
 - Every outcome keeps within the limits and never goes against a fact the world already holds.
+- A keyword no fact of the world holds yet is a thread the game owes the player, and an outcome can bring it in, so a dream never narrows to one room while its storm never comes.
 
 ## The Judge
 
@@ -38,7 +39,7 @@ A game idea of a few words holds no world to walk yet, and a designer who imagin
 - A reward that comes as expected every time stops landing ([Reward Prediction Error](../psychology/reward-prediction-error.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md)).
 - A gap the player can see draws the player on ([Curiosity As An Information Gap](../psychology/curiosity-as-an-information-gap.md)).
 - What repeats loses its pull ([Habituation](../psychology/habituation.md)), and a player who cannot steer the outcome gives up ([Controllability](../psychology/controllability.md)).
-- The judge is told the hopes and how the player feels from its struggle, and never picks an outcome that breaks a limit.
+- The judge is told the hopes, how the player feels from its struggle, the threads owed, and its own latest picks, so it sees a run of granted wishes, and never picks an outcome that breaks a limit.
 - The Walk Tally counts the hopes fulfilled, delayed and twisted, and names a judge that fulfilled more than half, one that grants every wish.
 
 ## The Dreamed World

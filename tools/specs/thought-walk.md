@@ -95,6 +95,8 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A seed with no title or no keyword refuses with exit 2, and so does a dream with no dreamed file, or a dream beside a design or a world graph.
 - The world model offers up to three outcomes for each action, the start included, each a line `OUTCOME: <what the player perceives> | <a fact> | <a fact>`, told the seed, every fact the world holds and the walk so far.
 - A judge, the world model, picks one, told the seed's limits, the player's hopes, how the player feels and the outcomes, and names whether it fulfills, delays or twists a hope, and why.
+- A keyword of the seed is owed until a fact of the world holds half its words or more, and the dream and the judge are told the owed keywords as threads the game owes the player.
+- The judge is told its latest six kinds of pick, so a run of granted wishes shows.
 - A pick that names no outcome takes the first, and a dream with no outcome finds nothing.
 - The facts of the picked outcome join the world, each that says the same as a known fact, or as an earlier one of the outcome, left out.
 - The reading of a dream walk asks for a HOPE line, and code keeps the latest four.
@@ -147,4 +149,6 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - The facts of a picked outcome join the world, a fact that says the same as a known one left out, and the next dream and the dreamed file hold them.
 - A dreaming player names a hope at each reading, the judge sees the latest four and the limits, and a walk on a made world asks for no hope.
 - A judge whose pick names no outcome takes the first, and a dream with no outcome finds nothing.
+- A keyword is owed until a fact holds half its words, and the dream and the judge name the owed.
+- The judge sees none of its picks at the first step, and its latest six later on.
 - A dream with no dreamed file, beside a design, or from a seed with no title or no keyword refuses with exit 2.

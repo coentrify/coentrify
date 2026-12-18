@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
-import { alike, learn, moods, outcome, persona, recall, related, recalledAt, settle, seed, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
+import { alike, learn, moods, outcome, persona, unmet, recall, related, recalledAt, settle, seed, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
 import { Project } from './project.mjs';
 
 let project;
@@ -561,7 +561,7 @@ test('the facts of a picked outcome join the world in code, a fact that says the
   assert.deepEqual(trace[1].dream.added, []);
   const dreams = prompts.filter((prompt) => prompt.startsWith('You dream up the world'));
   assert.match(dreams[0], /every fact fixed:\n- nothing yet/);
-  assert.match(dreams[1], /every fact fixed:\n- a tower stands lit\n\n/);
+  assert.match(dreams[1], /every fact fixed:\n- a tower stands lit\nNot yet in the world, threads of the seed the game owes the player:\n- a lighthouse\n- a storm\n\n/);
   assert.match(dreams[0], /Limits, never broken:\n- One island\n- No combat/);
   assert.equal(dreamed, '# Lantern Keeper\n\nA draft design dreamed by a thought walk from its seed: a lighthouse, a storm.\n\n## Limits\n\n- One island\n- No combat\n\n## The World\n\n- a tower stands lit\n');
 });
@@ -591,4 +591,21 @@ test('a dream walk with no dreamed file, with a design beside it, or a seed with
   project = new Project();
   project.write('seed.md', SEED);
   assert.equal(project.run('thought-walk.mjs', '--dream', 'seed.md', '--model', 'true', '--trace', 'walk.jsonl').status, 2);
+});
+
+test('a keyword of the seed is owed until a fact of the world holds half its words, and the dream and the judge are told the owed', () => {
+  assert.deepEqual(unmet(['a storm coming in', 'a ship lost at sea', 'a lighthouse'], ['The lost ship lies west', 'A storm hits the rocks']), ['a lighthouse']);
+  const { prompts } = walkDream({ dream: 'OUTCOME: A storm breaks. | a storm breaks over the island' });
+  const dreams = prompts.filter((prompt) => prompt.startsWith('You dream up the world'));
+  const judges = prompts.filter((prompt) => prompt.startsWith('You judge the outcomes'));
+  assert.match(judges[0], /owes the player:\n- a lighthouse\n- a storm\n/);
+  assert.match(dreams[1], /owes the player:\n- a lighthouse\n\n/);
+});
+
+test('the judge is told its latest six kinds of pick, so a run of granted wishes shows', () => {
+  const { prompts } = walkDream({ judge: 'PICK: 1\nHOPE: fulfilled\nWHY: pays off' }, SEED, '--steps', '8');
+  const judges = prompts.filter((prompt) => prompt.startsWith('You judge the outcomes'));
+  assert.doesNotMatch(judges[0], /Your latest picks/);
+  assert.match(judges[1], /Your latest picks for the hopes: fulfilled\./);
+  assert.match(judges[7], /Your latest picks for the hopes: fulfilled, fulfilled, fulfilled, fulfilled, fulfilled, fulfilled\./);
 });
