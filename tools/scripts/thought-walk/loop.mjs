@@ -2,7 +2,7 @@
 // it, and reads the result, each phase a fresh brief to a model with the player's memory alone (The Thought Walk:
 // The Player).
 import { MAX_HOPES, dreamed } from './dream.mjs';
-import { MAX_WEIGHT, recalledAt, remember, settle } from './memory.mjs';
+import { MAX_STAKES, MAX_WEIGHT, recalledAt, remember, settle } from './memory.mjs';
 import { ask } from './model.mjs';
 import { MAX_NEW, MAX_OPTIONS, prompts } from './prompts.mjs';
 import { learn, missed, skilled } from './skills.mjs';
@@ -13,7 +13,7 @@ import { TIED, key, labeled, pointed, same, similar, words } from './words.mjs';
 const START = 'start the game';
 
 // The player before the first step: nothing known, nothing asked, and no place yet.
-export const fresh = () => ({ facts: [], long: [], skills: [], tries: [], results: [], frustration: 0, boredom: 0, open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], place: null, visited: [], values: {}, hopes: [], kinds: [], dreamt: [], closed: [] });
+export const fresh = () => ({ facts: [], long: [], skills: [], tries: [], results: [], frustration: 0, boredom: 0, open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], stakes: {}, place: null, visited: [], values: {}, hopes: [], kinds: [], dreamt: [], closed: [] });
 
 // Recall before the step: long-term facts that the questions on the mind or the last result bring back.
 function recalling(before, number, run) {
@@ -91,7 +91,8 @@ function reading(number, state, run, turn, world, recall) {
   const added = labeled(reply, 'NEW').slice(0, MAX_NEW);
   const open = state.open.filter((known) => !answered.some((text) => same(known, text)) && !settled.some((text) => same(known, text)));
   const felt = struggle(state, question, answered, result);
-  const remembered = remember(question !== null && !answered.some((text) => same(text, question)) && !open.some((known) => same(known, question)) ? [...open, question] : open, added, run.cap, used, number);
+  const stakes = matters === null ? (state.stakes ?? {}) : { ...state.stakes, [key(matters)]: Math.min((state.stakes?.[key(matters)] ?? 0) + 1, MAX_STAKES) };
+  const remembered = remember(question !== null && !answered.some((text) => same(text, question)) && !open.some((known) => same(known, question)) ? [...open, question] : open, added, run.cap, used, number, stakes);
   // A question given up leaves the mind, and the player may come back to it later as a new try.
   const kept = { ...remembered, open: remembered.open.filter((text) => !felt.gaveUp.some((given) => similar(given, text))) };
   const mattered = matters === null ? state.mattered : [...new Set([...state.mattered, key(matters)])];
@@ -149,6 +150,7 @@ function reading(number, state, run, turn, world, recall) {
     closed: world.closed ?? state.closed,
     used: kept.used,
     mattered,
+    stakes,
     facts: minded.short,
     tries: felt.tries,
     skills: number === 1 ? state.skills : learn(state.skills, picked.action, result, answered.length > 0 && !surprise, skill, miss),
@@ -183,7 +185,7 @@ export function step(number, before, run) {
 
 // The player after a step, carried to the next.
 export function next(state, outcome) {
-  const { line, used, mattered, place, visited, values, facts, long, skills, tries, hopes, kinds, dreamt, closed } = outcome;
+  const { line, used, mattered, stakes, place, visited, values, facts, long, skills, tries, hopes, kinds, dreamt, closed } = outcome;
   return {
     facts,
     long,
@@ -198,6 +200,7 @@ export function next(state, outcome) {
     log: [...state.log, `${line.action}: ${line.result}`],
     used,
     mattered,
+    stakes,
     place,
     visited,
     values,

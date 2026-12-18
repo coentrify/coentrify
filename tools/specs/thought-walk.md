@@ -33,7 +33,8 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - The questions on the mind and the options stand numbered, and a reply that names a number points at that item.
 - A new question joins the end of the list, and a question the same as one on the list is not added again.
 - Each question keeps the step it was last touched: asked, chased, named as mattering most or added. Within a step, mattering counts last, then chasing, then a new question.
-- Past the cap, the question touched least recently is forgotten, the first on the list among equals.
+- Each question keeps its stakes, the steps it was named as mattering most, counted up to three.
+- Past the cap, the question least fresh is forgotten, the first on the list among equals: its step last touched plus two steps for each stake.
 - Each fact keeps the step it was last touched, learned or recalled, and a weight: one, plus one when its step answered a question, plus one when its step surprised the player.
 - A fact's activation is its step plus four steps per point of weight past one, so an important fact stays on the mind longer.
 - Past the facts' cap, the least active fact moves to long-term memory, the first on the list among equals, and a fact touched at the step stays, since what the player just learned or recalled is in focus.
@@ -109,7 +110,8 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 
 - A walk starts the game, writes a line per step, and ends at the game's end.
 - A fact learned at an earlier step stands in a later step's prompt, and not in one before it.
-- The questions on the mind stay under the cap, and the one touched least recently is forgotten.
+- The questions on the mind stay under the cap, and the one touched least recently is forgotten among questions without stakes.
+- A question with two stakes outlasts an aside touched a step after it, and one with three stakes touched long before the asides is forgotten as with five.
 - A step that chases something other than what matters most is distracted, and the opening step is not.
 - Past the facts' cap, the least active fact moves to long-term memory, and a heavier fact stays while a lighter, fresher one goes.
 - A fact of weight one recalled at the fourth step is touched at the fourth and weighs two, and one recalled at a weight of four stays at four.
@@ -122,7 +124,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - The trace's `mind` holds the facts on the mind after each step, never more than the cap.
 - With `--facts 2`, the first fact moves to long-term memory at the third step, the trace names it stored, and a question about it recalls it at the fourth, where it stands in the prompt again.
 - A step that chases another question by an action on the way to what matters most is not distracted.
-- A question that keeps mattering is kept past the cap, and one named once and then left alone is dropped.
+- A question that keeps mattering is kept past the cap, and one named once and then left alone is dropped two steps later than one with no stake.
 - The world from the design is told that a move toward the next named place arrives there where the design leaves the distance open.
 - Every option prompt asks for one action done once, never a batch of repeats, and the world from the design is told that an action asking for many repeats plays only its first.
 - The world's undefined part, the concern, the feeling and the surprise land in the trace.

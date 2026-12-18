@@ -52,9 +52,15 @@ export function recalledAt(long, cue, now) {
   return recall(long, cue).map((fact) => ({ ...fact, touched: now, weight: Math.min(fact.weight + 1, MAX_WEIGHT) }));
 }
 
-// Adds new questions to the memory, and past the cap forgets the one the player touched least recently: asked,
-// chased, named as mattering most or added. A question that keeps mattering stays, and one left alone slips.
-export function remember(open, added, cap, used, now) {
+// A step named a question as mattering most keeps it on the mind as long as this many steps of freshness.
+const STAKE_STEPS = 2;
+// The most steps a question is counted as mattering most, so no question stays on the mind for good.
+export const MAX_STAKES = 3;
+
+// Adds new questions to the memory, and past the cap forgets the one least fresh for its stakes: the step the player
+// last touched it, by asking, chasing, naming it as mattering most or adding it, plus two steps for each step it
+// mattered most, up to three. A goal that mattered stays through a run of fresh asides, and one left alone slips.
+export function remember(open, added, cap, used, now, stakes = {}) {
   const next = [...open];
   const touched = { ...used };
   for (const question of added) {
@@ -65,7 +71,8 @@ export function remember(open, added, cap, used, now) {
   }
   const forgotten = [];
   while (next.length > cap) {
-    const stalest = next.reduce((oldest, question, index) => ((touched[key(question)] ?? 0) < (touched[key(next[oldest])] ?? 0) ? index : oldest), 0);
+    const fresh = (question) => (touched[key(question)] ?? 0) + STAKE_STEPS * Math.min(stakes[key(question)] ?? 0, MAX_STAKES);
+    const stalest = next.reduce((oldest, question, index) => (fresh(question) < fresh(next[oldest]) ? index : oldest), 0);
     forgotten.push(...next.splice(stalest, 1));
   }
   return { open: next, forgotten, used: touched };

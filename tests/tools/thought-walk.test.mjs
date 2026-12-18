@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
-import { alike, learn, moods, outcome, persona, unmet, recall, related, recalledAt, settle, seed, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
+import { alike, learn, moods, outcome, persona, unmet, recall, related, recalledAt, remember, settle, seed, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
 import { Project } from './project.mjs';
 
 let project;
@@ -228,12 +228,13 @@ test('a step that chases another question by an action on the way to what matter
   assert.ok(prompts.some((prompt) => prompt.includes('wants to know: where is the harbor? 1') && prompt.includes('AIM:')));
 });
 
-test('a question named as mattering most is kept past the cap, and dropped once it is left alone', () => {
+test('a question named as mattering most is kept past the cap, outlasts the asides of the two steps its stakes buy, and is dropped once it is left alone', () => {
   const kept = walk({ ...SCRIPT, read: ['one', 'two'], matters: '1', question: '1', endAt: 4 }, '--cap', '2').trace;
   assert.ok(kept.every((line) => line.dropped.length === 0));
   const left = walk({ ...SCRIPT, read: ['one', 'two'], matters: '1', mattersAt: 1, endAt: 5 }, '--cap', '2').trace;
   assert.equal(left[1].matters, 'one 1');
   assert.deepEqual(left.flatMap((line) => line.dropped), ['one 1']);
+  assert.deepEqual(left.find((line) => line.dropped.length > 0).step, 5);
 });
 
 test('the world\'s undefined parts, the concern, the feeling and the surprise land in the trace', () => {
@@ -639,4 +640,14 @@ test('the judge names the owed threads its pick closes by number with the words 
   assert.match(dreamed, /- a lighthouse, a thread of the seed the world does not hold yet\n/);
   const none = walkDream({ judge: 'PICK: 2\nHOPE: delayed\nWHY: w', dream: 'OUTCOME: A storm and a lighthouse. | a storm hits the lighthouse' }, SEED, '--steps', '2');
   assert.doesNotMatch(none.prompts.filter((prompt) => prompt.startsWith('You judge the outcomes'))[1], /CLOSES/);
+});
+
+test('past the cap a question that mattered most outlasts fresher asides by two steps for each step it mattered, up to three steps', () => {
+  const used = { goal: 2, 'aside 1': 3, 'aside 2': 4, 'aside 3': 5 };
+  const open = ['goal', 'aside 1', 'aside 2', 'aside 3'];
+  assert.deepEqual(remember(open, ['aside 4'], 4, used, 6).forgotten, ['goal']);
+  assert.deepEqual(remember(open, ['aside 4'], 4, used, 6, { goal: 2 }).forgotten, ['aside 1']);
+  const late = { goal: 0, 'aside 1': 7, 'aside 2': 7, 'aside 3': 7 };
+  assert.deepEqual(remember(open, ['aside 4'], 4, late, 8, { goal: 5 }).forgotten, ['goal']);
+  assert.deepEqual(remember(open, ['aside 4'], 4, late, 8, { goal: 4 }).forgotten, ['goal']);
 });

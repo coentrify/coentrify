@@ -15,9 +15,10 @@ A player who holds only what a person holds forgets, overlooks and recalls as a 
 ## On The Mind
 
 - Code holds the memory: the questions and the facts on the player's mind, the facts in long-term memory, and what just happened.
-- The questions on the mind are capped, four unless a walk says otherwise, about the span of working memory ([Cognitive Load](../psychology/cognitive-load.md)), and past the cap the question the player touched least recently is forgotten.
+- The questions on the mind are capped, four unless a walk says otherwise, about the span of working memory ([Cognitive Load](../psychology/cognitive-load.md)), and past the cap the question least fresh is forgotten.
 - A question is touched when the player asks it, chases it, names it as mattering most or meets it new, so a goal that keeps mattering stays, and one left alone slips.
 - Within a step, what matters most counts as touched last, then what the player chases, so a fresh aside is forgotten before the focus.
+- A question's freshness is the step it was last touched, plus a little for each step it mattered most, so a goal outlasts a run of fresh asides and still slips once it is left alone long enough.
 - The facts on the mind are capped too, eight unless a walk says otherwise.
 - A fact is touched when the player learns it, learns it again in other words, or recalls it.
 - A fact touched at the step stays on the mind through it, since what the player just learned or recalled is in focus.
