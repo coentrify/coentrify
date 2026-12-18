@@ -173,7 +173,7 @@ export function report(found) {
     lines.push(frustration === undefined ? 'No frustration.' : `Frustration peaked at ${frustration.value} at step ${frustration.step}.`);
     lines.push(boredom === undefined ? 'No boredom.' : `Boredom peaked at ${boredom.value} at step ${boredom.step}.`);
     if (found.gaveUp.length > 0) {
-      lines.push('', ...found.gaveUp.map(({ question, step }) => `- "${question}", given up at step ${step} after four failed tries, a part the player could not steer`));
+      lines.push('', ...found.gaveUp.map(({ question, step }) => `- "${question}", given up at step ${step} after four tries the world met with nothing new, a dead end the player could not steer`));
     }
   }
   if (found.skilled.length > 0) {

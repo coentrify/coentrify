@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
-import { learn, moods, persona, recall, recalledAt, settle, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
+import { learn, moods, persona, recall, related, recalledAt, settle, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
 import { Project } from './project.mjs';
 
 let project;
@@ -371,23 +371,35 @@ test('a confirmed skill runs its action with no options and no pick, and the tra
   assert.equal(prompts.filter((prompt) => prompt.includes('Which one do you do')).length, 4);
 });
 
-test('frustration builds on each failed try, fades, and halves at an answer, and a question tried four times alike is given up', () => {
+test('frustration builds on each unanswered try, fades, and halves at an answer, and tries that find something new are never given up', () => {
   let state = {};
   const levels = [];
   for (const question of ['where is the raft?', 'Where is the raft?', 'where is that raft?', 'where can the raft be?']) {
-    const felt = struggle(state, question, [], `nothing new ${levels.length}`);
+    const felt = struggle(state, question, [], `a new place ${levels.length}`);
     levels.push(felt.frustration);
-    state = { ...state, ...felt, results: [...(state.results ?? []), `nothing new ${levels.length}`] };
-    if (levels.length < 4) {
-      assert.deepEqual(felt.gaveUp, []);
-    } else {
-      assert.deepEqual(felt.gaveUp, ['where is the raft?']);
-      assert.deepEqual(felt.tries, []);
-    }
+    state = { ...state, ...felt, results: [...(state.results ?? []), `a new place ${levels.length}`] };
+    assert.deepEqual(felt.gaveUp, []);
   }
   assert.deepEqual(levels, [1, 1.7, 2.2, 2.5]);
   assert.equal(struggle({ frustration: 2.2 }, 'where is the raft?', ['where is the raft?'], 'a raft').frustration, 0.8);
-  assert.deepEqual(struggle({ tries: [{ question: 'where is the raft?', count: 3 }] }, 'what time is it?', ['Where is the raft?'], 'a raft').tries, [{ question: 'what time is it?', count: 1 }]);
+});
+
+test('four tries at related questions that the world answers with nothing new give the thing up, answered or not', () => {
+  assert.ok(related('what treasure lies inside the locked shed?', 'can the axe break open the locked shed door?'));
+  assert.ok(!similar('what treasure lies inside the locked shed?', 'can the axe break open the locked shed door?'));
+  assert.ok(!related('where is Kelp Harbor?', 'where is the raft?'));
+  let state = { results: ['A wooden shed stands behind the trees, its door locked with a padlock.'] };
+  const questions = ['what treasure lies inside the locked shed?', 'can the axe break open the locked shed door?', 'where would the key for the locked shed padlock be hidden?', 'how can I get through the locked shed door quickly?'];
+  questions.forEach((question, index) => {
+    const felt = struggle(state, question, index % 2 === 0 ? [question] : [], 'A wooden shed stands behind the trees, its door locked with a padlock.');
+    state = { ...state, ...felt, results: [...state.results, 'A wooden shed stands behind the trees, its door locked with a padlock.'] };
+    assert.deepEqual(felt.gaveUp, index < 3 ? [] : ['what treasure lies inside the locked shed?']);
+  });
+  assert.deepEqual(state.tries, []);
+  const fresh = struggle({ tries: [{ question: 'where is the raft?', count: 3 }], results: ['sand'] }, 'what time is it?', ['Where is the raft?'], 'a raft at the river');
+  assert.deepEqual(fresh.tries, []);
+  const stale = struggle({ tries: [{ question: 'where is the raft?', count: 3 }], results: ['a raft at the river'] }, 'what time is it?', ['Where is the raft?'], 'a raft at the river');
+  assert.deepEqual(stale.tries, [{ question: 'where is the raft?', count: 3 }, { question: 'what time is it?', count: 1 }]);
 });
 
 test('boredom builds on a result alike to an earlier one, and a strong feeling is told to the player', () => {
@@ -448,4 +460,10 @@ test('whether a step is on the way is judged by a call told only what matters an
   assert.ok(judged.every((prompt) => prompt.includes('wants to know: where is the harbor? 1') && prompt.includes('does: look at the HUD') && !prompt.includes('rocks') && !prompt.includes('a clock')));
   assert.equal(result.trace[1].distracted, true);
   assert.ok(result.prompts.filter((prompt) => prompt.includes('Which one do you do')).every((prompt) => !prompt.includes('AIM')));
+});
+
+test('a step is one action done once: the options ask for no batch, and the world plays only the first of one', () => {
+  const { prompts } = walk(SCRIPT, '--steps', '2');
+  assert.ok(prompts.filter((prompt) => prompt.includes('What could you do')).every((prompt) => prompt.includes('one action done once, such as one chop, never a batch of repeats')));
+  assert.ok(prompts.filter((prompt) => prompt.startsWith('You are the world')).every((prompt) => prompt.includes('An action that asks for many repeats, such as chopping every tree, plays only its first.')));
 });

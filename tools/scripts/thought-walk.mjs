@@ -92,16 +92,25 @@ export function moods(state) {
   ];
 }
 
-// The struggle after a step, kept in code: each question's failed tries, rephrasings counted as one question, the
-// questions given up after enough failed tries, and two feelings that build and fade. Frustration builds on a step
-// whose chased question stays unanswered, and halves when a question is answered, since setbacks the player cannot
-// steer lead to passivity (Controllability). Boredom builds on a result alike to an earlier one, since a stimulus
-// that repeats loses its pull (Habituation).
+// Whether two questions are about the same thing: alike, or sharing two words, such as a locked shed asked about in
+// many ways.
+export function related(first, second) {
+  return similar(first, second) || [...words(first)].filter((word) => words(second).has(word)).length >= TIED;
+}
+
+// The struggle after a step, kept in code: the fruitless tries at each thing, the questions given up after enough of
+// them, and two feelings that build and fade. A try is fruitless when the world answers nothing new, whatever the
+// player tried, and tries at related questions count together, so a dead end is given up, since outcomes the player
+// cannot steer lead to passivity (Controllability). Frustration builds on a step whose chased question stays
+// unanswered, and halves when a question is answered. Boredom builds on a result alike to an earlier one, since a
+// stimulus that repeats loses its pull (Habituation).
 export function struggle(before, question, answered, result) {
-  const tries = (before.tries ?? []).filter(({ question: tried }) => !answered.some((text) => similar(text, tried))).map((each) => ({ ...each }));
+  const repeated = (before.results ?? []).some((earlier) => similar(earlier, result));
+  // An answer clears the tries of a question alike, unless the world answered nothing new, such as a padlock that holds again.
+  const tries = (before.tries ?? []).filter(({ question: tried }) => repeated || !answered.some((text) => similar(text, tried))).map((each) => ({ ...each }));
   const failed = question !== null && !answered.some((text) => same(text, question));
-  if (failed) {
-    const known = tries.find((each) => similar(each.question, question));
+  if (question !== null && repeated) {
+    const known = tries.find((each) => related(each.question, question));
     if (known === undefined) {
       tries.push({ question, count: 1 });
     } else {
@@ -114,7 +123,6 @@ export function struggle(before, question, answered, result) {
   if (answered.length > 0) {
     frustration = Math.round(frustration * 5) / 10;
   }
-  const repeated = (before.results ?? []).some((earlier) => similar(earlier, result));
   return {
     tries: tries.filter(({ count }) => count < GIVE_UP),
     gaveUp,
@@ -131,11 +139,11 @@ export const prompts = {
   aim: (matters, action) =>
     `A player of a video game wants to know: ${matters}\nThe player does: ${action}\n\nDoes the action help with that, even by a step on the way, such as moving toward a thing or searching where it may be, or is it a side trip for something else? Reply with one line:\nAIM: yes or no`,
   options: (state, question) =>
-    `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}\n\nWhat could you do right now to find out? Only what a player can do: look around, move, use controls and things you have seen. Reply with up to ${MAX_OPTIONS} lines:\nOPTION: <one action of at most 10 words>`,
+    `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}\n\nWhat could you do right now to find out? Only what a player can do: look around, move, use controls and things you have seen. Each option is one action done once, such as one chop, never a batch of repeats. Reply with up to ${MAX_OPTIONS} lines:\nOPTION: <one action of at most 10 words>`,
   pick: (state, question, options, matters) =>
     `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}${matters === null || same(matters, question) ? '' : `\nWhat matters most: ${matters}`}\nYour options:\n${numbered(options)}\n\nWhich one do you do? Reply with three lines:\nACTION: <the number of the option you pick>\nEXPECT: <what you expect to happen, in at most 12 words>\nCONCERN: <a worry about doing it, in at most 12 words, or none>`,
   world: (design, log, action) =>
-    `You are the world of the game described below. The player does an action, and you describe what the player perceives as a result, in one to three short present-tense sentences. Never hint, never describe what the player did not look at, never mention the description. The game holds only what the description states: never add a thing it leaves out, such as a clock, a time of day, a counter or a label. When the description does not say, give the plainest result and add a line UNDEFINED: <what the description leaves open>. A move along a way toward the next place the description names arrives there, when the description leaves the distance open, and names the distance open. When the game ends, add a line END: win or END: lose.\n\nThe game:\n${design}\n\nThe walk so far:\n${list(log.slice(-HISTORY))}\n\nThe action: ${action}`,
+    `You are the world of the game described below. The player does an action, and you describe what the player perceives as a result, in one to three short present-tense sentences. Never hint, never describe what the player did not look at, never mention the description. The game holds only what the description states: never add a thing it leaves out, such as a clock, a time of day, a counter or a label. When the description does not say, give the plainest result and add a line UNDEFINED: <what the description leaves open>. A move along a way toward the next place the description names arrives there, when the description leaves the distance open, and names the distance open. An action that asks for many repeats, such as chopping every tree, plays only its first. When the game ends, add a line END: win or END: lose.\n\nThe game:\n${design}\n\nThe walk so far:\n${list(log.slice(-HISTORY))}\n\nThe action: ${action}`,
   route: (place, within, action) =>
     `A player in a video game stands at ${place}. Within reach:\n${numbered(within)}\n\nThe player does: ${action}\n\nWhich thing within reach does the action act on, and how? Reply with two lines:\nTARGET: <the number of a thing within reach, or none if it acts on nothing within reach>\nKIND: <look to see, read, check or examine it; go to move to it; use to act on it in any other way>`,
   rules: (node, held, log, action) =>

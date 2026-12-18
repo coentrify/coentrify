@@ -67,9 +67,11 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 
 ## Struggle
 
-- A step fails when it chased a question and the reading answered none alike, and a question's failed tries count with those of a question alike.
+- A step fails when it chased a question and the reading answered none alike, which builds frustration.
+- A try is fruitless when its result is alike to an earlier result, and fruitless tries count together for questions alike or sharing two words.
 - After a step, frustration is seven tenths of the step before's, rounded to a tenth, plus one for a failed step, and an answer halves it, rounded to a tenth.
-- A question at four failed tries is given up: it leaves the mind and its tries, and the trace names it in `gaveUp`.
+- A question at four fruitless tries is given up: it leaves the mind and its tries, and the trace names it in `gaveUp`.
+- An answer clears the tries of a question alike only on a step whose result is new.
 - An answer to a question clears the tries of every question alike.
 - Boredom is seven tenths of the step before's, plus one for a result alike to any earlier result.
 - A feeling of 1.5 or more is told in every brief of the step, after what just happened: frustrated, since the recent tries answered nothing, or bored, since what the player sees keeps repeating.
@@ -102,6 +104,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A step that chases another question by an action on the way to what matters most is not distracted.
 - A question that keeps mattering is kept past the cap, and one named once and then left alone is dropped.
 - The world from the design is told that a move toward the next named place arrives there where the design leaves the distance open.
+- Every option prompt asks for one action done once, never a batch of repeats, and the world from the design is told that an action asking for many repeats plays only its first.
 - The world's undefined part, the concern, the feeling and the surprise land in the trace.
 - A pick names its option by number, and an answer by number closes the first question on the mind.
 - A concern of none is no concern, and the step limit ends the walk.
@@ -109,7 +112,9 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - One step whose action answers `what time is it now?` and `what time is it?` together starts a skill of one win, and a later step answering both wins it once.
 - An action that answered a question once is no skill, the same action answering a question alike again confirms it, case aside, and another action on the same question starts a skill of its own.
 - With the same question answered by the same action twice, the sixth step runs the skill: no options and no pick prompt, and the trace names the action.
-- Four failed tries of `where is the raft?` and its rephrasings build frustration of 1, 1.7, 2.2 and 2.5, and the fourth gives the question up.
+- Four unanswered tries of `where is the raft?` and its rephrasings, each finding a new place, build frustration of 1, 1.7, 2.2 and 2.5, and give nothing up.
+- Four tries at a locked shed asked about four ways, sharing two words and not alike, each met by the same padlock, give the first question up at the fourth, though two of them were answered.
+- An answer clears three tries at `where is the raft?` on a new result, and keeps them on a result seen before.
 - Frustration of 2.2 answered halves to 0.8, and an answer clears the tries of a question alike.
 - A result alike to an earlier one builds boredom from 1 to 1.7, and a new one fades it to 0.7.
 - A frustration of 1.4 is not told, a boredom of 1.5 is, and a walk that fails the same question with the same result tells the player both feelings from its fourth step and gives the question up at its fifth.
