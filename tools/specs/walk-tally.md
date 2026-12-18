@@ -45,7 +45,7 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - A question about the player's own choice asks for no fact, so the trace names it a choice, and it stays a finding and joins no Open Ends.
 - The trace takes a model stronger than the walk's, since the cheapest one misread a slot shown empty as no answer.
 - A question the design answers moves to Missed By The World with its phrase, a miss of the walk's world such as a graph compiled without a value, and out of Unanswered and Stalled.
-- Given `--ends`, each part left undefined and each question still unanswered after the trace joins the design's Open Ends, once each, an end that says the same as one under Open Ends or as an earlier one left out, at the end of that list or in a new Open Ends section at the end of the design, and the tally prints how many it added.
+- Given `--ends`, each part left undefined and each question still unanswered after the trace joins the design's Open Ends, once each, an end that says the same as one under Open Ends or as an earlier one left out, and given a model, an end it names as asking the same in other words as a lower-numbered one left out too, at the end of that list or in a new Open Ends section at the end of the design, and the tally prints how many it added.
 - A missing trace, a missing design for `--ends`, an unknown flag, a limit under 1, or a design without a model or a model without a design refuses with exit 2 and the usage.
 
 ## The Check
@@ -72,5 +72,7 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - A design without a model, or a model without a design, refuses with exit 2.
 - With `--ends`, an undefined part and an unanswered question join the design's Open Ends, a second run adds none, and a missing design refuses with exit 2.
 - A question the trace names a choice stays under Unanswered and joins no Open Ends, while a question beside it does.
+- Given a model, of four ends numbered with one listed first, the new ones it names as repeating a lower number are left out, a pairing upward or past the list drops nothing, and a single end asks no model.
+- A run with a design, a model and `--ends` writes one of two ends the model pairs.
 - An open end joins the end of an Open Ends list that stands before another section, and one already listed in another case is not added.
 - Of how far off the wolves are and how far off the paws are, one joins, and the paws join no list that holds the wolves, while a fact under The World that says the same holds nothing back.

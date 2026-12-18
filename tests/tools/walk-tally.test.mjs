@@ -214,3 +214,28 @@ test('with --aloud, the walk follows in the player\'s own words, a paragraph a s
   assert.match(output, /\n## Think-Aloud\n\n\*\*Step 1\.\*\* I do: start the game, expecting the game starts\. I see: A beach\. I learn: A beach lies here\. I feel curious\.\n\n\*\*Step 2\.\*\* What matters most: where is the harbor\? I ask: what time is it\? By habit, I do: look at the HUD, expecting a clock\. I worry: the tide\. I see: a minimap and a health bar\. I give up on: what time is it\?\n$/);
   assert.doesNotMatch(walk(steps).output, /Think-Aloud/);
 });
+
+test('given a model, a new open end it names as asking the same as a lower-numbered one, listed or new, is one gap, and a pairing upward or past the list drops nothing', () => {
+  const asked = [];
+  const ask = (prompt) => {
+    asked.push(prompt);
+    return 'SAME: 2 = 1\nSAME: 4 = 2\nSAME: 3 = 9\nSAME: 9 = 1\nSAME: 1 = 1';
+  };
+  const found = { undefined: [{ part: "the pack's distance from the hollow", step: 1 }, { part: "the climb's height", step: 2 }, { part: 'how near the pack has come', step: 3 }], unanswered: [] };
+  const { added } = withEnds('# A\n\n## Open Ends\n\n- how far off the wolves are\n', found, ask);
+  assert.deepEqual(added, ["the climb's height"]);
+  assert.match(asked[0], /\n\n1\. how far off the wolves are\n2\. the pack's distance from the hollow\n3\. the climb's height\n4\. how near the pack has come$/);
+  assert.deepEqual(withEnds('# A\n', { undefined: [{ part: 'one gap', step: 1 }], unanswered: [] }, ask).added, ['one gap']);
+  assert.equal(asked.length, 1);
+});
+
+test('with --ends beside a design and a model, the run asks the model which new ends repeat, and writes one of each', () => {
+  project = new Project();
+  const steps = [step(1, { undefined: ['how far off the wolves are', "the pack's distance from the hollow"] })];
+  project.write('walk.jsonl', `${steps.map((line) => JSON.stringify(line)).join('\n')}\n`).write('design.md', '# Last Ember\n\n## The World\n\n- a fire burns\n');
+  project.write('same.mjs', "let text = ''; process.stdin.on('data', (chunk) => (text += chunk)); process.stdin.on('end', () => console.log(text.includes('asks for the same fact') ? 'SAME: 2 = 1' : 'ANSWERED: no\\nWHERE: none'));");
+  const { status, output } = project.run('walk-tally.mjs', 'walk.jsonl', '--design', 'design.md', '--model', `${process.execPath} ${join(project.root, 'same.mjs')}`, '--ends', 'design.md');
+  assert.equal(status, 0, output);
+  assert.match(output, /Open ends: 1 added to design\.md\./);
+  assert.match(readFileSync(join(project.root, 'design.md'), 'utf8'), /## Open Ends\n\n- how far off the wolves are\n$/);
+});

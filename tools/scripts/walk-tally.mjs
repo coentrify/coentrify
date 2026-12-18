@@ -273,8 +273,27 @@ export function aloud(steps) {
 // A design with the walk's open ends under its Open Ends heading: each part it left undefined and each question left
 // open that it does not answer, each once, so a dream walk from the design owes them (The Thought Walk: Dream Walking).
 // An end that says the same as one listed, or as an earlier one, such as how far off the wolves are and how far off
-// the paws are, is one gap, so the judge is never told one gap many times.
-export function withEnds(design, found) {
+// the paws are, is one gap, so the judge is never told one gap many times. Given a model, an end that asks the same
+// in other words, such as how far off the wolves are and the pack's distance, is one gap too: the model names each
+// new end that repeats an earlier one by number, since whether two questions ask the same is a judgment.
+export const repeating = (ends) =>
+  `Below are open questions about a game's design, numbered. Name each question that asks for the same fact as a question with a lower number, in other words or in part, one line for each:\nSAME: <its number> = <the lower number>\nReply with no line if none repeats.\n\n${ends.map((end, index) => `${index + 1}. ${end}`).join('\n')}`;
+
+// The new ends a model names as repeating an earlier one, listed or new, by their place among the new.
+function repeats(ask, listed, fresh) {
+  const found = new Set();
+  if (listed.length + fresh.length < 2) {
+    return found;
+  }
+  for (const [, later, earlier] of ask(repeating([...listed, ...fresh])).matchAll(/^\W*SAME\W*:\s*(\d+)\s*=\s*(\d+)/gim)) {
+    if (Number(earlier) >= 1 && Number(earlier) < Number(later) && Number(later) > listed.length) {
+      found.add(Number(later) - listed.length - 1);
+    }
+  }
+  return found;
+}
+
+export function withEnds(design, found, ask = undefined) {
   const ends = [...found.undefined.map(({ part }) => part), ...found.unanswered.filter((question) => !(found.choices ?? []).some((choice) => key(choice) === key(question)))];
   const rows = design.split('\n');
   const at = rows.findIndex((row) => /^##\s+open ends\s*$/i.test(row));
@@ -283,9 +302,11 @@ export function withEnds(design, found) {
     stop += 1;
   }
   const listed = at === -1 ? [] : rows.slice(at + 1, stop).filter((row) => /^\s*-\s+/.test(row)).map((row) => row.replace(/^\s*-\s+/, '').trim());
-  const added = ends
+  const fresh = ends
     .map((end) => end.trim())
     .filter((end, index, all) => end !== '' && !listed.some((known) => similar(known, end)) && !all.slice(0, index).some((earlier) => similar(earlier, end)));
+  const repeated = ask === undefined || fresh.length === 0 ? new Set() : repeats(ask, listed, fresh);
+  const added = fresh.filter((end, index) => !repeated.has(index));
   if (added.length === 0) {
     return { design, added };
   }
@@ -375,7 +396,7 @@ if (isEntryPoint(import.meta.url)) {
     if (!existsSync(endsPath)) {
       refuse(`${endsPath} is no file. ${USAGE}`, 2);
     }
-    const written = withEnds(readFileSync(endsPath, 'utf8'), final);
+    const written = withEnds(readFileSync(endsPath, 'utf8'), final, model === undefined ? undefined : ask);
     writeFileSync(endsPath, written.design);
     console.log(`\nOpen ends: ${written.added.length} added to ${endsPath}.`);
   }
