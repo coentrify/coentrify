@@ -431,9 +431,19 @@ function versionPages(paths) {
 
 function changelogErrors() {
   const index = readFileSync(join(CHANGELOG_FOLDER, INDEX_PAGE), 'utf8');
-  return versionPages(readdirSync(CHANGELOG_FOLDER).map((file) => `${CHANGELOG_FOLDER}/${file}`))
-    .filter((page) => !index.includes(`(${page.slice(CHANGELOG_FOLDER.length + 1)})`))
-    .map((page) => `${page} is not listed in ${CHANGELOG_FOLDER}/${INDEX_PAGE}`);
+  const pages = versionPages(readdirSync(CHANGELOG_FOLDER).map((file) => `${CHANGELOG_FOLDER}/${file}`));
+  // A module's list stands once on a version's page: npm run changelog:standards writes the lists, so a list written
+  // by hand beside them doubles a module.
+  const doubled = pages.flatMap((page) => {
+    const headings = readFileSync(page, 'utf8').split('\n').filter((line) => line.startsWith('## '));
+    return [...new Set(headings.filter((heading, at) => headings.indexOf(heading) !== at))].map(
+      (heading) => `${page} holds "${heading}" twice: keep the list npm run changelog:standards writes, and never write a module's list by hand (Contributions)`,
+    );
+  });
+  return [
+    ...pages.filter((page) => !index.includes(`(${page.slice(CHANGELOG_FOLDER.length + 1)})`)).map((page) => `${page} is not listed in ${CHANGELOG_FOLDER}/${INDEX_PAGE}`),
+    ...doubled,
+  ];
 }
 
 function stagedPaths(filter) {

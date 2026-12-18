@@ -101,7 +101,8 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - The facts of the picked outcome join the world, each that says the same as a known fact, or as an earlier one of the outcome, left out.
 - The reading of a dream walk asks for a HOPE line, and code keeps the latest four.
 - Each line of the trace names the hope in `hope`, and the outcomes, the pick, the hope's kind, the reason and the facts added in `dream`, both null outside a dream walk.
-- At the end, the dreamed file holds the seed's title, its keywords, its limits and every fact the world holds.
+- At the end, the dreamed file holds the seed's title, its keywords, limits and flavors as lists, every fact the world holds under The World, and under Open Ends each keyword the world does not hold yet, each open end of the seed no fact closes yet, and each question the player left open.
+- A dreamed design is a seed: its facts under The World are the world a dream starts from, and its Open Ends are threads the world owes until a fact holds half an end's words.
 
 ## The Check
 
@@ -152,3 +153,4 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A keyword is owed until a fact holds half its words, and the dream and the judge name the owed.
 - The judge sees none of its picks at the first step, and its latest six later on.
 - A dream with no dreamed file, beside a design, or from a seed with no title or no keyword refuses with exit 2.
+- A dream from a dreamed design starts from its world, owes its open ends until a fact closes one, and writes only the ends still open, each once.

@@ -116,7 +116,7 @@ if (isEntryPoint(import.meta.url)) {
   }
   const steps = count(values.steps, DEFAULT_STEPS, '--steps');
   writeFileSync(values.trace, '');
-  let state = fresh();
+  let state = run.seed === undefined ? fresh() : { ...fresh(), dreamt: run.seed.world };
   let ending = `the step limit of ${steps}`;
   for (let number = 1; number <= steps; number += 1) {
     const outcome = step(number, state, run);
@@ -135,7 +135,7 @@ if (isEntryPoint(import.meta.url)) {
     }
   }
   if (run.seed !== undefined) {
-    writeFileSync(values.dreamed, design(run.seed, state.dreamt));
+    writeFileSync(values.dreamed, design(run.seed, state.dreamt, state.open));
   }
   console.log(`thought-walk: the walk ended at ${ending}. The trace is ${values.trace}.${run.seed === undefined ? '' : ` The dreamed design is ${values.dreamed}.`}`);
 }

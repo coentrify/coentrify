@@ -543,7 +543,7 @@ function walkDream(script = {}, seedText = SEED, ...args) {
 }
 
 test('a seed reads its name from its title, and its keywords, limits and flavors from the lists under those headings', () => {
-  assert.deepEqual(seed(SEED), { name: 'Lantern Keeper', keywords: ['a lighthouse', 'a storm'], limits: ['One island', 'No combat'], flavors: ['Cozy (Mood)'] });
+  assert.deepEqual(seed(SEED), { name: 'Lantern Keeper', keywords: ['a lighthouse', 'a storm'], limits: ['One island', 'No combat'], flavors: ['Cozy (Mood)'], world: [], ends: [] });
   assert.deepEqual(outcome('A lit tower. | a tower stands lit | '), { result: 'A lit tower.', facts: ['a tower stands lit'] });
 });
 
@@ -563,7 +563,7 @@ test('the facts of a picked outcome join the world in code, a fact that says the
   assert.match(dreams[0], /every fact fixed:\n- nothing yet/);
   assert.match(dreams[1], /every fact fixed:\n- a tower stands lit\nNot yet in the world, threads of the seed the game owes the player:\n- a lighthouse\n- a storm\n\n/);
   assert.match(dreams[0], /Limits, never broken:\n- One island\n- No combat/);
-  assert.equal(dreamed, '# Lantern Keeper\n\nA draft design dreamed by a thought walk from its seed: a lighthouse, a storm.\n\n## Limits\n\n- One island\n- No combat\n\n## The World\n\n- a tower stands lit\n');
+  assert.equal(dreamed, '# Lantern Keeper\n\nA draft design dreamed by a thought walk from its seed, and a seed to dream on from.\n\n## Keywords\n\n- a lighthouse\n- a storm\n\n## Limits\n\n- One island\n- No combat\n\n## Flavors\n\n- Cozy (Mood)\n\n## The World\n\n- a tower stands lit\n\n## Open Ends\n\n- a lighthouse, a thread of the seed the world does not hold yet\n- a storm, a thread of the seed the world does not hold yet\n- where is the harbor? 1\n- what time is it?\n- where is the harbor? 2\n- where is the harbor? 3\n');
 });
 
 test('a dreaming player names a hope at each reading, and the judge weighs the latest four, never an outcome that breaks a limit', () => {
@@ -611,4 +611,17 @@ test('the judge is told its latest six kinds of pick, so a run of granted wishes
   assert.doesNotMatch(judges[0], /Your latest picks/);
   assert.match(judges[1], /Your latest picks for the hopes: fulfilled\./);
   assert.match(judges[7], /Your latest picks for the hopes: fulfilled, fulfilled, fulfilled, fulfilled, fulfilled, fulfilled\./);
+});
+
+test('a dreamed design is a seed: a dream goes on from its world, owes its open ends until a fact closes one, and writes the ends still open', () => {
+  const first = walkDream({}, SEED, '--steps', '1');
+  const resumed = first.dreamed.replace('## Open Ends\n\n', '## Open Ends\n\n- who rings the bell at the harbor\n');
+  assert.deepEqual(seed(resumed).world, ['a tower stands lit']);
+  const { prompts, dreamed } = walkDream({ dream: 'OUTCOME: A bell rings. | a keeper rings the bell at the harbor' }, resumed, '--steps', '2');
+  const dreams = prompts.filter((prompt) => prompt.startsWith('You dream up the world'));
+  assert.match(dreams[0], /every fact fixed:\n- a tower stands lit\nNot yet in the world, threads of the seed the game owes the player:\n- a lighthouse\n- a storm\n- who rings the bell at the harbor\n/);
+  assert.doesNotMatch(dreams[1], /who rings the bell/);
+  assert.match(dreamed, /## The World\n\n- a tower stands lit\n- a keeper rings the bell at the harbor\n/);
+  assert.doesNotMatch(dreamed, /who rings the bell/);
+  assert.equal((dreamed.match(/a storm, a thread of the seed/g) ?? []).length, 1);
 });

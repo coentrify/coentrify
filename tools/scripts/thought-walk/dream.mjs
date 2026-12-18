@@ -10,17 +10,20 @@ import { labeled, pointed, similar, words } from './words.mjs';
 export const MAX_HOPES = 4;
 // The judge's latest kinds of pick it is told, so it sees a run of granted wishes.
 const MAX_KINDS = 6;
-const SECTIONS = ['keywords', 'limits', 'flavors'];
+const SECTIONS = { keywords: 'keywords', limits: 'limits', flavors: 'flavors', 'the world': 'world', 'open ends': 'ends' };
+const OWED = ', a thread of the seed the world does not hold yet';
 
 // Reads a seed: its name from its title, and its keywords, limits and flavor picks from the list items under those
-// headings. A link keeps its text alone.
+// headings. A dreamed design is a seed too: the facts under The World are the world so far, and the items under
+// Open Ends are threads the world owes, so a dream goes on from a design a walk found gaps in. A link keeps its text
+// alone.
 export function seed(text) {
-  const found = { name: text.match(/^#\s+(.+)$/m)?.[1].trim() ?? null, keywords: [], limits: [], flavors: [] };
+  const found = { name: text.match(/^#\s+(.+)$/m)?.[1].trim() ?? null, keywords: [], limits: [], flavors: [], world: [], ends: [] };
   let section = null;
   for (const row of text.split('\n')) {
     const heading = row.match(/^##\s+(.+)$/);
     if (heading) {
-      section = SECTIONS.find((name) => heading[1].trim().toLowerCase() === name) ?? null;
+      section = SECTIONS[heading[1].trim().toLowerCase()] ?? null;
     }
     const item = row.match(/^\s*-\s+(.+)$/);
     if (item && section !== null) {
@@ -51,20 +54,24 @@ export function unmet(keywords, world) {
   });
 }
 
+// The threads the world owes: the seed's keywords it does not hold yet, and the open ends a design carried in that
+// no fact closes yet, such as a gap a walk on the design found.
+const owing = (planted, world) => [...new Set([...unmet(planted.keywords, world), ...unmet((planted.ends ?? []).map((end) => end.replace(OWED, '')), world)])];
+
 // The kind of a judge's answer on the player's hopes: fulfilled, delayed, twisted, or null.
 const kind = (value) => ({ fulfill: 'fulfilled', delay: 'delayed', twist: 'twisted' })[(value ?? '').toLowerCase().match(/fulfill|delay|twist/)?.[0]] ?? null;
 
 // The world dreamed for an action: the outcomes offered, the one the judge picks, and the world with its new facts,
 // each fact that says the same as a known one left out.
 export function dreamed(run, state, action) {
-  const outcomes = labeled(ask(run.worldModel, prompts.dream(run.seed, state.dreamt, state.log, action, unmet(run.seed.keywords, state.dreamt))), 'OUTCOME')
+  const outcomes = labeled(ask(run.worldModel, prompts.dream(run.seed, state.dreamt, state.log, action, owing(run.seed, state.dreamt))), 'OUTCOME')
     .map(outcome)
     .filter((each) => each.result !== '')
     .slice(0, MAX_OUTCOMES);
   if (outcomes.length === 0) {
     return { result: 'Nothing happens.', undefined: [], end: null, dream: { outcomes: [], pick: null, hope: null, why: null, added: [] }, dreamt: state.dreamt };
   }
-  const verdict = ask(run.worldModel, prompts.judge(run.seed, state.hopes, state, outcomes.map((each) => each.result), action, unmet(run.seed.keywords, state.dreamt), (state.kinds ?? []).slice(-MAX_KINDS)));
+  const verdict = ask(run.worldModel, prompts.judge(run.seed, state.hopes, state, outcomes.map((each) => each.result), action, owing(run.seed, state.dreamt), (state.kinds ?? []).slice(-MAX_KINDS)));
   const picked = pointed(labeled(verdict, 'PICK')[0], outcomes) ?? outcomes[0];
   const added = picked.facts.filter((fact, index) => !state.dreamt.some((known) => similar(known, fact)) && !picked.facts.slice(0, index).some((earlier) => similar(earlier, fact)));
   return {
@@ -76,9 +83,13 @@ export function dreamed(run, state, action) {
   };
 }
 
-// The grown world as a draft design: the seed's name, its keywords and limits, and every fact the walk fixed, a
-// design file the walk on a made world and the World Graph take.
-export function design(planted, dreamt) {
+// The grown world as a draft design: the seed's name, its keywords, limits and flavors, every fact the walk fixed,
+// and its open ends, the threads the seed still owes and the questions the player left open, a design file the walk
+// on a made world and the World Graph take.
+export function design(planted, dreamt, open = []) {
   const items = (rows) => (rows.length === 0 ? '- nothing yet' : rows.map((row) => `- ${row}`).join('\n'));
-  return `# ${planted.name}\n\nA draft design dreamed by a thought walk from its seed: ${planted.keywords.join(', ')}.\n\n## Limits\n\n${items(planted.limits)}\n\n## The World\n\n${items(dreamt)}\n`;
+  const owed = unmet(planted.keywords, dreamt).map((keyword) => `${keyword}${OWED}`);
+  const kept = unmet((planted.ends ?? []).filter((end) => !end.endsWith(OWED)), dreamt);
+  const ends = [...new Set([...owed, ...kept, ...open])];
+  return `# ${planted.name}\n\nA draft design dreamed by a thought walk from its seed, and a seed to dream on from.\n\n## Keywords\n\n${items(planted.keywords)}\n\n## Limits\n\n${items(planted.limits)}\n\n## Flavors\n\n${items(planted.flavors)}\n\n## The World\n\n${items(dreamt)}\n${ends.length === 0 ? '' : `\n## Open Ends\n\n${items(ends)}\n`}`;
 }

@@ -13,6 +13,7 @@ A game idea of a few words holds no world to walk yet, and a designer who imagin
 - The Outcomes - a few ways the world could answer
 - The Judge - the outcome most entertaining in the long run
 - The Dreamed World - facts fixed in code, written as a draft design
+- The Loop - dream, walk the design, dream on from its gaps
 
 ## The Seed
 
@@ -41,8 +42,14 @@ A judge picks the outcome that entertains the player most over the long run, ful
 
 - The facts of each picked outcome join the world in code, and none is ever removed, so the world never contradicts itself.
 - A fact that says the same as a known one joins nothing.
-- The walk writes the dreamed world as a draft design: the seed's title, keywords and limits, and every fact fixed.
+- The walk writes the dreamed world as a draft design: the seed's title, keywords, limits and flavors, every fact fixed, and its open ends, the threads still owed and the questions the player left open.
 - A draft design is an idea for the director to decide on, and a made world the thought walk and the [World Graph](../../tools/specs/world-graph.md) can take.
+
+## The Loop
+
+- A dreamed design is walked as a made world, and the parts it leaves open, the walk's findings, join its Open Ends.
+- A dreamed design is a seed too, so the next dream goes on from its world and owes its open ends until a fact closes each.
+- Dream, walk and dream again grow a design whose gaps a fresh player found.
 
 ## Related
 
