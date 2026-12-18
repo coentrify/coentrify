@@ -48,6 +48,7 @@ The trace is read by code into the tension, the questions left open, forgotten o
 
 - [The Thought Walk: The Player](the-thought-walk-player.md)
 - [The Thought Walk: Findings](the-thought-walk-findings.md)
+- [The Thought Walk: The Replay](the-thought-walk-replay.md)
 - [The Thought Walk: Signals](the-thought-walk-signals.md)
 - [Walk The User's Journey](../ui/walk-the-users-journey.md)
 - [Curiosity As An Information Gap](../psychology/curiosity-as-an-information-gap.md)

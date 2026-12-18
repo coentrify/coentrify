@@ -49,4 +49,5 @@ Every finding goes through refinement like any other new work, and names what it
 
 - [The Thought Walk](the-thought-walk.md)
 - [The Thought Walk: Signals](the-thought-walk-signals.md)
+- [The Thought Walk: The Replay](the-thought-walk-replay.md)
 - [Use The Model Only For Judgment Calls](../behavior/general-working-rules.md#use-the-model-only-for-judgment-calls)

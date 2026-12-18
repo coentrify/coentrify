@@ -35,12 +35,10 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 
 - Grammar-constrained output, as llama.cpp and Outlines force it, keeps a tiny model on format on every call.
 - A skill joins the library only after a check confirms it worked, as in Voyager and Buddy, so no routine compiles from one lucky success.
-- Memories scored by importance and retrieved by recency, importance and relevance, as in Generative Agents, so overload drops the least important question, never just the oldest.
 - Activation decay and compilation over repeated use, as in ACT-R, give defensible numbers for forgetting and learning.
 - A surprise computed in code from the expectation and the result, with a filter for noise that keeps surprising without mattering.
 - Reflection that turns many facts into an understanding of the game, as in Generative Agents and Cradle.
 - The learning slope across skill levels, as PlayCraft measures it, for the veteran and the new player.
-- A trace replayed as a regression script, as in Buddy, so every walk also yields a test.
 - A readable think-aloud beside the numbers, as in UXAgent.
 - Personas checked against real players' traces before their differences count, as in the work on procedural personas.
 - The walk is ahead of all of these in one way: memory in code, the model only for the new, and findings read off the loop's tension.

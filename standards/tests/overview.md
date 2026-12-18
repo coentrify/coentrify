@@ -25,3 +25,4 @@ The Tests standards: test design.
 - [The Thought Walk: The Dream Judge](the-thought-walk-dream-judge.md) - the outcome most entertaining in the long run, a hope fulfilled, delayed or twisted, and a judge out of balance named
 - [The Thought Walk: The Memory](the-thought-walk-memory.md) - a few questions and facts on the mind, the rest in long-term memory, recalled by a cue
 - [The Thought Walk: The Player](the-thought-walk-player.md) - one loop of baby steps, a memory in code, and a fresh brief to a small model at every step
+- [The Thought Walk: The Replay](the-thought-walk-replay.md) - a walk on a world graph run again in code, a regression test of the part it walked

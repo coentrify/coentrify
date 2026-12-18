@@ -29,6 +29,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Thought Walk](specs/thought-walk.md) - runs a player who knows nothing through a game's design in baby steps, its memory in code and each step a fresh brief to a small model of the project's choice
 - [World Graph](specs/world-graph.md) - compiles one part of a game's design, a module or a feature, into a graph a thought walk queries, dropping each node the design does not hold
 - [Walk Tally](specs/walk-tally.md) - prints the findings of a thought walk's trace: the tension, the questions left open, forgotten or stalled, the concerns, the surprises, the parts left undefined and the repeated acts
+- [Walk Replay](specs/walk-replay.md) - runs a thought walk's trace again on a world graph in code, a regression test of the part it walked
 - [Changelog Append](specs/changelog-append.md) - one line in a version's changelog, in a fixed shape
 - [Healing Append](specs/healing-append.md) - one entry in the healing log, in a fixed shape
 - [Commit Gate](specs/commit-gate.md) - refuses a commit that does not hang on its check, one that follows a `git add` in the same command, and a `git stash`
