@@ -51,6 +51,9 @@ export function fault(step) {
   if (!isText(step.result)) {
     return 'has no result';
   }
+  if (step.persona !== undefined && step.persona !== null && !isText(step.persona)) {
+    return 'has a persona that is no text';
+  }
   const list = ['open', 'forgotten', 'undefined', 'stored', 'recalled', 'gaveUp'].find((field) => !isTexts(step[field] ?? []) || (field === 'open' && !Array.isArray(step.open)));
   return list === undefined ? undefined : `has no ${list} list of text`;
 }
@@ -95,6 +98,7 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
     gaveUp: steps.flatMap((step) => (step.gaveUp ?? []).map((question) => ({ question, step: step.step }))),
     peak: (field) => steps.reduce((top, step) => (typeof step[field] === 'number' && step[field] > (top?.value ?? 0) ? { step: step.step, value: step[field] } : top), undefined),
     skilled: steps.filter((step) => isText(step.skill)).map((step) => ({ step: step.step, skill: step.skill, question: step.question })),
+    persona: steps.find((step) => isText(step.persona))?.persona ?? null,
     steps: steps.length,
     ending: last?.done ?? (last?.end ? `the game's end, a ${last.end}` : 'the step limit'),
     tension: steps.map((step) => step.open.length),
@@ -141,7 +145,7 @@ export function traced(found, design, ask) {
 
 // The findings as markdown, a heading per kind that has any.
 export function report(found) {
-  const lines = [`${found.steps} steps, ended by ${found.ending}.`, '', `Tension, the questions open after each step: ${found.tension.join(' ')}`];
+  const lines = [`${found.steps} steps, ended by ${found.ending}${found.persona ? `, walked as ${found.persona}` : ''}.`, '', `Tension, the questions open after each step: ${found.tension.join(' ')}`];
   if (found.feelings.length > 0) {
     lines.push('', '## Feelings', '', ...found.feelings.map(({ step, feel }) => `- step ${step}: ${feel}`));
   }

@@ -9,6 +9,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A Step - the question, the options, the pick, the world and the reading
 - Skills - an action confirmed twice, run with no model call
 - Struggle - frustration, boredom and a question given up
+- A Persona - flavor picks for what to chase
 - The Check - the cases
 
 ## The Base Script
@@ -18,6 +19,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - `--world <graph.json>` walks a world graph of one part, a module or a feature, in place of the design, its looks and moves read by code ([World Graph](world-graph.md)).
 - `--world-model` gives the world a model of its own, the player's unless given.
 - `--steps` limits the walk, 40 unless given, `--cap` the questions on the mind, 4 unless given, and `--facts` the facts on the mind, 8 unless given.
+- `--persona <file>` walks as a persona ([The Thought Walk: Personas](../../standards/tests/the-thought-walk-personas.md)).
 - Another stack builds the walk from this spec, and a project that needs one of its own marks `thought-walk` as `customized` under `checks` in `coentrify.json`.
 - The cases under The Check run against the base script in coentrify's own tests, with a scripted fake model.
 
@@ -71,6 +73,13 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A feeling of 1.5 or more is told in every brief of the step, after what just happened: frustrated, since the recent tries answered nothing, or bored, since what the player sees keeps repeating.
 - Each line of the trace names `frustration` and `boredom`.
 
+## A Persona
+
+- A persona's name is its page's `#` title, and each list item is a pick, named with the `##` layer heading above it in brackets, a link kept as its text alone.
+- A persona with no title, no pick or more than eight picks refuses with exit 2.
+- The picks stand in the prompt that names what matters most and what to chase, as the player's taste, which shapes only what to chase, and in no other prompt.
+- Each line of the trace names the persona in `persona`, or null.
+
 ## The Check
 
 - A walk starts the game, writes a line per step, and ends at the game's end.
@@ -100,4 +109,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - Frustration of 2.2 answered halves to 0.8, and an answer clears the tries of a question alike.
 - A result alike to an earlier one builds boredom from 1 to 1.7, and a new one fades it to 0.7.
 - A frustration of 1.4 is not told, a boredom of 1.5 is, and a walk that fails the same question with the same result tells the player both feelings from its fourth step and gives the question up at its fifth.
+- `# The Explorer` with a linked Make-Believe under Kind Of Play and Open World under World Structure reads as The Explorer, with `Make-Believe (Kind Of Play)` and `Open World (World Structure)`.
+- A walk as that persona puts its picks in every prompt that names what to chase and in no other, and every line names The Explorer, while a walk with no persona puts no taste in any prompt and names null.
+- A persona with no title, one with no pick and one of nine picks each refuse with exit 2.
 - A missing model refuses with exit 2, a cap of 0 refuses with exit 2, and a failing model command stops the walk with exit 1.

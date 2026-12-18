@@ -85,6 +85,12 @@ test('a step out of shape refuses, naming the line, the field and the standard',
   assert.match(walk([{ ...step(1, {}), step: 0 }]).output, /:1 has no step number/);
 });
 
+test('a walk as a persona names the persona in its first line, and a persona that is no text refuses', () => {
+  assert.match(walk([step(1, { persona: 'The Explorer' }), step(2, { persona: 'The Explorer' })]).output, /^2 steps, ended by the step limit, walked as The Explorer\./m);
+  assert.match(walk([step(1, { persona: null })]).output, /^1 steps, ended by the step limit\./m);
+  assert.match(walk([step(1, { persona: 3 })]).output, /:1 has a persona that is no text/);
+});
+
 test('bad arguments refuse with the usage', () => {
   assert.equal(walk([step(1, {})], '--stall', '0').status, 2);
   assert.equal(walk([step(1, {})], '--loud', '1').status, 2);

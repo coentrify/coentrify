@@ -3,7 +3,7 @@
 // writes the trace the Walk Tally reads (The Thought Walk).
 //
 // usage: thought-walk.mjs (--design <file> [--design <file>...] | --world <graph>) --model <command>
-//        [--world-model <command>] --trace <file> [--steps <n>] [--cap <n>] [--facts <n>]
+//        [--world-model <command>] --trace <file> [--steps <n>] [--cap <n>] [--facts <n>] [--persona <file>]
 //
 // The player's memory is code: the facts on its mind, capped at --facts (8 unless given), the facts in long-term
 // memory, the questions on its mind, capped at --cap (4 unless given), and what just happened. Past the facts' cap,
@@ -21,18 +21,21 @@
 // A model is a shell command that reads its prompt on standard input and prints its reply, such as a local
 // model's runner, so any model fits. Past the cap, the question touched least recently is forgotten. The walk ends at
 // the game's end, at --steps steps (40 unless given), or when the player has no question left. Each step is a
-// line of the trace, written as it goes.
+// line of the trace, written as it goes. A persona, a short list of flavor picks, reaches only the call that picks what
+// to chase, so a persona changes what the player finds interesting and nothing else.
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 import { apply, initial, look, reach } from './world-graph.mjs';
 
-const USAGE = 'usage: thought-walk.mjs (--design <file> [--design <file>...] | --world <graph>) --model <command> [--world-model <command>] --trace <file> [--steps <n>] [--cap <n>] [--facts <n>]';
+const USAGE = 'usage: thought-walk.mjs (--design <file> [--design <file>...] | --world <graph>) --model <command> [--world-model <command>] --trace <file> [--steps <n>] [--cap <n>] [--facts <n>] [--persona <file>]';
 const DEFAULT_STEPS = 40;
 const DEFAULT_CAP = 4;
 const DEFAULT_FACTS = 8;
 const RECALL = 3;
+// The most flavor picks a persona holds, so a persona stays a short list of taste.
+const MAX_PICKS = 8;
 // A point of a fact's weight keeps it on the mind as long as this many steps of freshness.
 const WEIGHT_STEPS = 4;
 // The most a fact weighs, so no fact stays on the mind for good.
@@ -121,8 +124,8 @@ export function struggle(before, question, answered, result) {
 }
 
 export const prompts = {
-  ask: (state) =>
-    `${PLAYER}\n\n${memory(state)}\n\nWhich question on your mind matters most for what you are trying to do, and which one do you most want to chase right now? The two can differ. Does a fact you know already answer a question on your mind? Reply with three lines:\nMATTERS: <the number of a question on your mind, or none>\nQUESTION: <the number of a question on your mind, or a new question of at most 12 words>\nSETTLED: <the number of a question on your mind that a fact you know already answers, or none>`,
+  ask: (state, taste = []) =>
+    `${PLAYER}\n\n${memory(state)}${taste.length === 0 ? '' : `\n\nYour taste in games, which shapes only the question you most want to chase, never what matters most:\n${list(taste)}`}\n\nWhich question on your mind matters most for what you are trying to do, and which one do you most want to chase right now? The two can differ. Does a fact you know already answer a question on your mind? Reply with three lines:\nMATTERS: <the number of a question on your mind, or none>\nQUESTION: <the number of a question on your mind, or a new question of at most 12 words>\nSETTLED: <the number of a question on your mind that a fact you know already answers, or none>`,
   options: (state, question) =>
     `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}\n\nWhat could you do right now to find out? Only what a player can do: look around, move, use controls and things you have seen. Reply with up to ${MAX_OPTIONS} lines:\nOPTION: <one action of at most 10 words>`,
   pick: (state, question, options, matters) =>
@@ -283,7 +286,7 @@ function step(number, before, run) {
   let skill;
   const used = { ...state.used };
   if (action === undefined) {
-    const focus = ask(run.model, prompts.ask(state));
+    const focus = ask(run.model, prompts.ask(state, run.persona?.picks ?? []));
     matters = pointed(labeled(focus, 'MATTERS')[0], state.open) ?? null;
     const chosen = labeled(focus, 'QUESTION')[0];
     question = pointed(chosen, state.open) ?? chosen ?? state.open[0] ?? null;
@@ -353,6 +356,7 @@ function step(number, before, run) {
   return {
     line: {
       step: number,
+      persona: run.persona?.name ?? null,
       matters,
       question,
       serves,
@@ -479,7 +483,7 @@ function flags(args) {
   const values = { design: [] };
   for (let index = 0; index < args.length; index += 2) {
     const [flag, value] = [args[index], args[index + 1]];
-    if (value === undefined || !['--design', '--world', '--model', '--world-model', '--trace', '--steps', '--cap', '--facts'].includes(flag)) {
+    if (value === undefined || !['--design', '--world', '--model', '--world-model', '--trace', '--steps', '--cap', '--facts', '--persona'].includes(flag)) {
       refuse(USAGE, 2);
     }
     if (flag === '--design') {
@@ -507,6 +511,26 @@ function graphed(path) {
   return { ...graph, nodes };
 }
 
+// Reads a persona: its name from its title, and its picks from its list items, each named with the layer heading
+// above it. A link keeps its text alone.
+export function persona(text) {
+  const name = text.match(/^#\s+(.+)$/m)?.[1].trim() ?? null;
+  let layer = null;
+  const picks = [];
+  for (const row of text.split('\n')) {
+    const heading = row.match(/^##\s+(.+)$/);
+    if (heading) {
+      layer = heading[1].trim();
+    }
+    const item = row.match(/^\s*-\s+(.+)$/);
+    if (item) {
+      const pick = item[1].replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').trim();
+      picks.push(layer === null ? pick : `${pick} (${layer})`);
+    }
+  }
+  return { name, picks };
+}
+
 function count(value, fallback, flag) {
   if (value === undefined) {
     return fallback;
@@ -523,7 +547,7 @@ if (isEntryPoint(import.meta.url)) {
   if ((values.design.length === 0) === (values.world === undefined) || values.model === undefined || values.trace === undefined) {
     refuse(USAGE, 2);
   }
-  const missing = [...values.design, ...(values.world === undefined ? [] : [values.world])].find((path) => !existsSync(path));
+  const missing = [...values.design, ...(values.world === undefined ? [] : [values.world]), ...(values.persona === undefined ? [] : [values.persona])].find((path) => !existsSync(path));
   if (missing !== undefined) {
     refuse(`${missing} is no file. ${USAGE}`, 2);
   }
@@ -534,7 +558,11 @@ if (isEntryPoint(import.meta.url)) {
     worldModel: values['world-model'] ?? values.model,
     cap: count(values.cap, DEFAULT_CAP, '--cap'),
     facts: count(values.facts, DEFAULT_FACTS, '--facts'),
+    persona: values.persona === undefined ? undefined : persona(readFileSync(values.persona, 'utf8')),
   };
+  if (run.persona !== undefined && (run.persona.name === null || run.persona.picks.length === 0 || run.persona.picks.length > MAX_PICKS)) {
+    refuse(`${values.persona} is no persona: give it a title and 1 to ${MAX_PICKS} flavor picks as list items, under the layer headings of Game Flavors. ${USAGE}`, 2);
+  }
   const steps = count(values.steps, DEFAULT_STEPS, '--steps');
   writeFileSync(values.trace, '');
   let state = { facts: [], long: [], skills: [], tries: [], results: [], frustration: 0, boredom: 0, open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], place: null, visited: [], values: {} };

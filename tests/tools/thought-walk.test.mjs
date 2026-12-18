@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
-import { learn, moods, recall, recalledAt, settle, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
+import { learn, moods, persona, recall, recalledAt, settle, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
 import { Project } from './project.mjs';
 
 let project;
@@ -46,7 +46,15 @@ const SCRIPT = { world: 'You see a beach and a path.', endAt: 4, question: 'what
 
 // Runs a walk with the fake model on a one-line design, and returns the result, the trace and the prompts.
 function walk(script = SCRIPT, ...args) {
+  return walkWith({}, script, ...args);
+}
+
+// Runs a walk as walk does, with the files given written into the project first.
+function walkWith(files, script, ...args) {
   project = new Project();
+  for (const [path, text] of Object.entries(files)) {
+    project.write(path, text);
+  }
   project.write('fake-model.mjs', FAKE).write('script.json', JSON.stringify(script)).write('design.md', '# Last Ferry\n\nA beach and a path.\n');
   const model = `SCRIPT=${join(project.root, 'script.json')} PROMPTS=${join(project.root, 'prompts.log')} ${process.execPath} ${join(project.root, 'fake-model.mjs')}`;
   const result = project.run('thought-walk.mjs', '--design', 'design.md', '--model', model, '--trace', 'walk.jsonl', ...args);
@@ -392,4 +400,34 @@ test('a walk of failed tries grows frustrated and bored, tells the player, and g
   const asks = prompts.filter((prompt) => prompt.includes('matters most for what you are trying to do'));
   assert.ok(!asks[1].includes('How the struggle leaves you'));
   assert.match(asks[2], /How the struggle leaves you: frustrated, since your recent tries answered nothing, and bored, since what you see keeps repeating\./);
+});
+
+const EXPLORER = '# The Explorer\n\nA player who chases what lies past the next hill.\n\n## Kind Of Play\n\n- [Make-Believe](../gamedev/game-flavors-kind-of-play.md#make-believe)\n\n## World Structure\n\n- Open World\n';
+
+test('a persona reads its name from its title, and each pick with the layer heading above it, a link kept as its text', () => {
+  assert.deepEqual(persona(EXPLORER), { name: 'The Explorer', picks: ['Make-Believe (Kind Of Play)', 'Open World (World Structure)'] });
+});
+
+// Runs a three-step walk as the persona given.
+const walkAs = (text) => walkWith({ 'persona.md': text }, SCRIPT, '--steps', '3', '--persona', 'persona.md');
+
+test('a persona reaches only the call that picks what to chase, and every line names it', () => {
+  const plain = walk(SCRIPT, '--steps', '3');
+  assert.ok(plain.prompts.every((prompt) => !prompt.includes('Your taste')));
+  assert.ok(plain.trace.every((line) => line.persona === null));
+  project.remove();
+  const result = walkAs(EXPLORER);
+  assert.equal(result.status, 0, result.output);
+  const tasted = result.prompts.filter((prompt) => prompt.includes('Your taste in games'));
+  assert.ok(tasted.length > 0);
+  assert.ok(tasted.every((prompt) => prompt.includes('matters most for what you are trying to do') && prompt.includes('- Open World (World Structure)')));
+  assert.ok(result.prompts.filter((prompt) => prompt.includes('Open World')).length === tasted.length);
+  assert.ok(result.trace.every((line) => line.persona === 'The Explorer'));
+});
+
+test('a persona with no title, no pick or more than eight picks refuses with exit 2', () => {
+  assert.equal(walkAs('- Open World\n').status, 2);
+  assert.equal(walkAs('# Nobody\n').status, 2);
+  assert.equal(walkAs(`# Everything\n\n${Array.from({ length: 9 }, (_, index) => `- pick ${index}`).join('\n')}\n`).status, 2);
+  assert.match(walkAs('# Nobody\n').output, /no persona: give it a title and 1 to 8 flavor picks/);
 });

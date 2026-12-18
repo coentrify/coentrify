@@ -23,7 +23,7 @@ A need found by a player who knows nothing fits a newcomer, and a step small eno
 - The first step starts the game, and every need after it emerges from the loop, never from a list of needs.
 - Every reading carries a feeling, in a few words: a lot of space feels open, twenty attackers feel frightening.
 - A question can be about how a thing feels or looks, and the world answers from what the design states, such as a timing held to the numbers of a feel standard ([Jump Feel](../gamedev/jump-feel.md)).
-- A default walk has no persona and no context. A persona enters only at what is interesting enough to chase, through the flavors ([Game Flavors](../gamedev/game-flavors.md)).
+- A default walk has no persona and no context. A persona, a short list of flavor picks, enters only at what is interesting enough to chase ([The Thought Walk: Personas](the-thought-walk-personas.md)).
 
 ## The Memory
 
@@ -45,6 +45,7 @@ The player holds a few questions and facts on its mind and the rest in long-term
 
 - [The Thought Walk](the-thought-walk.md)
 - [The Thought Walk: The Memory](the-thought-walk-memory.md)
+- [The Thought Walk: Personas](the-thought-walk-personas.md)
 - [The Thought Walk: Struggle](the-thought-walk-struggle.md)
 - [Cognitive Load](../psychology/cognitive-load.md)
 - [Prompt Small Models Differently](../ai/prompt-small-models-differently.md)

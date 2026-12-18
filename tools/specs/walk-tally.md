@@ -19,14 +19,14 @@ The base script that reads the trace of a thought walk and prints its findings, 
 ## The Trace
 
 - A trace is a JSON Lines file, one step per line, as the Thought Walk writes it.
-- A step holds its number, its action and its result, and lists of text for the questions open after it, the ones it forgot, the parts left undefined, and the facts it stored and recalled.
+- A step holds its number, its action and its result, its persona as text or null when it names one, and lists of text for the questions open after it, the ones it forgot, the parts left undefined, and the facts it stored and recalled.
 - A last line that stops the walk holds its number, the reason in `done` and the questions still open.
 
 ## What It Does
 
 - A line out of that shape refuses with exit 1, naming the line, the fault and The Thought Walk: Findings.
 - A trace in shape prints its findings as markdown and exits 0, since a finding is a judgment for the project, never a failure.
-- The first line counts the steps and names the ending: the game's end, the reason of a last line, or the step limit.
+- The first line counts the steps and names the ending: the game's end, the reason of a last line, or the step limit, and then the persona the walk took on, if any.
 - The tension lists the number of questions open after each step, and Feelings lists each step's feeling.
 - Distraction counts the distracted steps against all steps and lists each with what its action served over what mattered, and Dropped lists each question that once mattered most and was forgotten.
 - A heading per kind of finding lists each one with its step: Unanswered, Stalled, Forgotten, Concerns, Surprises, Undefined and Repeated.
@@ -56,6 +56,7 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - The feelings of two steps are listed with their steps, and a step without one is left out.
 - One distracted step of three is counted and listed, and a dropped question is named with its step.
 - A last line with `done` names the ending and keeps its questions unanswered.
+- A walk as The Explorer reads `walked as The Explorer.` at the end of its first line, a persona of null names none, and a persona that is no text refuses.
 - A step without a result, an open list that is no list, a line that is no JSON and a step numbered 0 each refuse, naming the line.
 - A limit of 0 and an unknown flag refuse with exit 2.
 - Given the design, an open question the design answers is a miss of the world, and one it does not stays a finding.
