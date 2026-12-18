@@ -21,7 +21,8 @@ A player who has learned a move stops thinking about it, so a walk that delibera
 ## A Skill
 
 - A skill is keyed on the move and its result, since the question a repeated move answers differs every time.
-- A move related to a skill's, alike or sharing two words, that works with a result alike to the skill's, wins once more.
+- A move alike to a skill's, the same verb and one more word in common, that works with a result alike to the skill's, wins once more.
+- A chop of the next tree is the same move as a chop of the first, while a look at a stump is another, though both name a tree.
 - A skill of two wins is confirmed, so no skill compiles from one lucky success.
 
 ## A Habit

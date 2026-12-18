@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
-import { learn, moods, persona, recall, related, recalledAt, settle, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
+import { alike, learn, moods, persona, recall, related, recalledAt, settle, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
 import { Project } from './project.mjs';
 
 let project;
@@ -359,7 +359,12 @@ test('a move that works alike twice becomes a confirmed skill, and one win, a mo
 });
 
 test('a confirmed skill runs as a habit only to continue its move, with an option that makes it', () => {
+  assert.ok(alike('Chop the remaining eight trees', 'chop one pine tree'));
+  assert.ok(!alike('Inspect one of the tree stumps', 'chop one pine tree'));
+  assert.ok(!alike('Look up into one of the nearby pine trees', 'chop one pine tree'));
+  assert.ok(!alike('chop', 'chop'));
   const skills = [{ action: 'chop one pine tree', result: 'The tree falls.', wins: 2 }];
+  assert.equal(skilled(skills, 'chop one pine tree', ['inspect one of the tree stumps']), undefined);
   const habit = skilled(skills, 'Chop the next pine tree', ['walk to the raft', 'chop another pine tree']);
   assert.equal(habit.action, 'chop one pine tree');
   assert.equal(habit.option, 'chop another pine tree');

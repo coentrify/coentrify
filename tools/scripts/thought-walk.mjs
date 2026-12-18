@@ -256,6 +256,14 @@ export function remember(open, added, cap, used, now) {
   return { open: next, forgotten, used: touched };
 }
 
+// Whether two moves are the same move: the same verb, the first word, and one more word in common, so a chop of one
+// tree and a chop of the next are one move, while a look at a stump is another.
+export function alike(first, second) {
+  const verb = (text) => text.trim().toLowerCase().match(/[a-z]+/)?.[0];
+  const shared = [...words(first)].filter((word) => words(second).has(word) && word !== verb(first));
+  return verb(first) !== undefined && verb(first) === verb(second) && shared.length >= 1;
+}
+
 // The habit a step runs: a confirmed skill that continues the move just made, such as a chop after a chop, with the
 // option among the step's options that makes it, the most used skill first.
 export function skilled(skills, previous, options) {
@@ -263,9 +271,9 @@ export function skilled(skills, previous, options) {
     return undefined;
   }
   const skill = skills
-    .filter((each) => each.wins >= CONFIRM && related(each.action, previous) && options.some((option) => related(option, each.action)))
+    .filter((each) => each.wins >= CONFIRM && alike(each.action, previous) && options.some((option) => alike(option, each.action)))
     .sort((first, second) => second.wins - first.wins)[0];
-  return skill === undefined ? undefined : { ...skill, option: options.find((option) => related(option, skill.action)) };
+  return skill === undefined ? undefined : { ...skill, option: options.find((option) => alike(option, skill.action)) };
 }
 
 // The skills after a step. A move works when it answered a question and its result surprised no one. A move alike to
@@ -274,7 +282,7 @@ export function skilled(skills, previous, options) {
 // skill's loses a win, so a habit that stops working falls back to a deliberate pick.
 export function learn(skills, action, result, worked, habit) {
   const next = skills.map((each) => ({ ...each }));
-  const known = next.find((each) => related(each.action, action) && similar(each.result, result));
+  const known = next.find((each) => alike(each.action, action) && similar(each.result, result));
   if (habit !== undefined && known === undefined) {
     const missed = next.find((each) => same(each.action, habit.action));
     if (missed !== undefined) {
