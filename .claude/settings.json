@@ -19,7 +19,7 @@
         ]
       },
       {
-        "matcher": "WrapUp",
+        "matcher": "WrapUp|mcp__ccd_turn__wrap_up",
         "hooks": [
           {
             "type": "command",

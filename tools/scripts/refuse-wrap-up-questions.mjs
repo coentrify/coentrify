@@ -11,6 +11,9 @@ import { readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 
+// The wrap-up call as each app names it: Claude Code's, and the desktop app's Code tab's.
+export const MATCHER = 'WrapUp|mcp__ccd_turn__wrap_up';
+
 const SOURCE = 'node_modules/coentrify/src/standards/behavior/free-text-replies-no-buttons.md';
 
 // Whether a wrap-up call carries a question or answer options.
