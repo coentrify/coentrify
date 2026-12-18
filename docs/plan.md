@@ -44,5 +44,5 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 
 ### Next
 
-- The walk creates its world: no design made up front, a world that grows from the player's hopes and dreams, each outcome the one most interesting and entertaining in the long run, seeded from a few keywords, limits and flavors, so the loop designs the game ahead of the player. Brought to the director as a proposal first.
+- Dream walking, a mode of its own beside the walk on a made world: the loop creates the world from the player's hopes and dreams, each outcome the one most interesting and entertaining in the long run, seeded from a few keywords, limits and flavors, so the loop designs the game ahead of the player. Brought to the director as a proposal first.
 - The proof from the director's project, folded in as lessons.
