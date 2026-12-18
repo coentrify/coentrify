@@ -29,7 +29,7 @@ export const prompt = (design) =>
   `Compile the game design below into a graph of everything a player can perceive or act on. Use only what the design states, and leave out anything it does not state. Reply with JSON alone, in this shape:
 {"start": "<the id of the place the player starts in>",
  "nodes": [{"id": "<a short id>", "name": "<a short name, such as the beach>",
-   "is": "<what the player sees or reads of it, in one or two sentences, never how the design introduces it, and the text it shows word for word, such as the words on a card or a sign, a part that changes written as {name} of the value in state that holds it, such as {planks}>",
+   "is": "<what the player sees or reads of it, in one or two sentences, never how the design introduces it, and the text it shows word for word, such as the words on a card or a sign, naming the thing when the text alone does not, a part that changes written as {name} of the value in state that holds it, such as The held item: {held}>",
    "at": "<the id of the place it stands at, or null for a place and for a thing at hand anywhere>",
    "leads": ["<for a place, the id of a place the player can go to from it>"],
    "anywhere": <true if it is always on screen or at hand, such as a HUD or a phone, else false>,
@@ -184,12 +184,17 @@ export function check(raw, design) {
   return { graph: { start, nodes }, dropped };
 }
 
-// The nodes within the player's reach in a place: the place, what stands at it, where it leads, and each node at
-// hand anywhere once the player has been where it comes to hand.
+// The nodes within the player's reach in a place: the place, what stands at it, and what stands at a thing there,
+// such as an axe on a stump, where it leads, and each node at hand anywhere once the player has been where it comes
+// to hand.
 export function reach(graph, place, visited) {
   const byId = new Map(graph.nodes.map((node) => [node.id, node]));
   const here = byId.get(place);
-  const ids = [place, ...graph.nodes.filter((node) => node.at === place).map((node) => node.id), ...(here?.leads ?? [])];
+  const standing = [place];
+  for (let index = 0; index < standing.length; index += 1) {
+    standing.push(...graph.nodes.filter((node) => node.at === standing[index] && !node.hidden && !standing.includes(node.id)).map((node) => node.id));
+  }
+  const ids = [...standing, ...(here?.leads ?? [])];
   for (const node of graph.nodes) {
     if (node.anywhere && (node.from === null || visited.includes(node.from))) {
       ids.push(node.id);

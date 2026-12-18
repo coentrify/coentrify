@@ -53,7 +53,7 @@ The base script that compiles one part of a game's design, a module or a feature
 
 - The Thought Walk takes `--world <graph.json>` in place of `--design`.
 - The start of the game is the start place's perception and what stands at it, and the names of what is on screen and at hand.
-- Within reach are the place, what stands at it, the places it leads to, and each node at hand anywhere once the player has been where it comes to hand, and never a hidden node.
+- Within reach are the place, what stands at it and what stands at a thing there, such as an axe on a stump, the places it leads to, and each node at hand anywhere once the player has been where it comes to hand, and never a hidden node.
 - A model routes each action to a node within reach, or to none, and names it a look, a move or a use.
 - A look and a move are read from the graph by code, a look shows the values the node holds now and names the places its paths lead to.
 - A move toward a node the place has no path to is a look, and the player stays where it stands.
@@ -75,6 +75,7 @@ The base script that compiles one part of a game's design, a module or a feature
 - A source copied loosely stands in the design, and a phrase of no line does not.
 - A reply with no JSON, or a graph with no start among its nodes, stops with exit 1.
 - Within reach are the place, what stands at it, where it leads, and what is at hand once its place was visited, never a hidden node, and a look names the paths.
+- A thing that stands at a thing within reach is within reach, unless hidden.
 - A look shows the values a node holds, and a change applies only to a value the graph holds.
 - A review replaces the graph with its corrected one through the same check, and prints what it changed.
 - A review with no graph leaves the compile standing.

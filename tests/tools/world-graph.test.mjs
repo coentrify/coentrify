@@ -111,6 +111,14 @@ test('within reach are the place, what stands at it, where it leads, and what is
   assert.equal(look(hidden, hidden.nodes[0]), 'Sand and a path north. Paths lead to the fork.');
 });
 
+test('a thing that stands at a thing within reach is within reach, unless hidden', () => {
+  const { graph } = check(GRAPH, DESIGN);
+  const nested = { ...graph, nodes: graph.nodes.map((each) => (each.id === 'rope' ? { ...each, at: 'beach' } : each.id === 'phone' ? { ...each, anywhere: false, at: 'rope' } : each)) };
+  assert.deepEqual(reach(nested, 'beach', ['beach']).map((within) => within.id), ['beach', 'rope', 'phone', 'fork', 'goal']);
+  const hidden = { ...nested, nodes: nested.nodes.map((each) => (each.id === 'rope' ? { ...each, hidden: true } : each)) };
+  assert.deepEqual(reach(hidden, 'beach', ['beach']).map((within) => within.id), ['beach', 'fork', 'goal']);
+});
+
 test('a look shows the values a node holds, and a change applies only to a value the graph holds', () => {
   const { graph } = check({ ...GRAPH, nodes: GRAPH.nodes.map((each) => (each.id === 'goal' ? { ...each, state: { left: 6, done: false, list: ['x'] } } : each)) }, DESIGN);
   const now = initial(graph);
