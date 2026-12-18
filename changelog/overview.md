@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.8.5](0.8.5.md) - the work toward 0.8.5
 - [0.8.4](0.8.4.md) - the thought walk calibrated on a repeated task and a dead end: habits, and dead ends given up
 - [0.8.3](0.8.3.md) - the filings of 0.8.2's last days: the wrap-up hook on the desktop app, a long quiet run kept live, and shadow edges judged up close
 - [0.8.2](0.8.2.md) - the thought walk's player remembers, learns skills, struggles, and walks as a persona
