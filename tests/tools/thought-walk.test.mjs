@@ -626,12 +626,12 @@ test('a dreamed design is a seed: a dream goes on from its world, owes its open 
   assert.equal((dreamed.match(/a storm, a thread of the seed/g) ?? []).length, 1);
 });
 
-test('the judge names the owed threads its pick closes by number, and a thread it closes is owed no more, though no fact holds half its words', () => {
-  const { trace, prompts, dreamed } = walkDream({ judge: 'PICK: 2\nHOPE: delayed\nWHY: w\nCLOSES: 2\nCLOSES: 9' }, SEED, '--steps', '2');
+test('the judge names the owed threads its pick closes by number with the words of the outcome that answer each, a thread it closes is owed no more though no fact holds half its words, and a closing whose words the outcome lacks closes nothing', () => {
+  const { trace, prompts, dreamed } = walkDream({ judge: 'PICK: 2\nHOPE: delayed\nWHY: w\nCLOSES: 1 | a dragon lands\nCLOSES: 2\nCLOSES: 2 | a lit tower\nCLOSES: 2 | the tower stands lit\nCLOSES: 9 | a lit tower' }, SEED, '--steps', '2');
   const judges = prompts.filter((prompt) => prompt.startsWith('You judge the outcomes'));
   const dreams = prompts.filter((prompt) => prompt.startsWith('You dream up the world'));
-  assert.match(judges[0], /a CLOSES line for each owed thread the picked outcome answers, if any:[\s\S]*\nCLOSES: <the number of an owed thread the picked outcome answers>$/);
-  assert.deepEqual(trace[0].dream.closes, ['a storm']);
+  assert.match(judges[0], /a CLOSES line for each owed thread the picked outcome answers, if any:[\s\S]*\nCLOSES: <the number of an owed thread the picked outcome answers> \| <the words of the outcome that answer it, copied word for word>$/);
+  assert.deepEqual(trace[0].dream.closes, [{ thread: 'a storm', by: 'a lit tower' }]);
   assert.deepEqual(trace[1].dream.closes, []);
   assert.match(dreams[1], /owes the player:\n- a lighthouse\n\n/);
   assert.match(judges[1], /owes the player:\n1\. a lighthouse\nYour latest picks/);

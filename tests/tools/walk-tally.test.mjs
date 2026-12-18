@@ -148,8 +148,8 @@ test('a dream walk counts the hopes the judge fulfilled, delayed and twisted, an
   assert.doesNotMatch(output, /withholds every payoff/);
   assert.doesNotMatch(walk([step(1, { dream: null })]).output, /## Dreams/);
   assert.doesNotMatch(output, /The judge closed/);
-  const closing = walk([step(1, { dream: { outcomes: ['a'], pick: 1, hope: 'twisted', why: 'w', added: [], closes: ['how far off the wolves are'] } }), step(2, { dream: { outcomes: ['a'], pick: 1, hope: 'delayed', why: 'v', added: [], closes: ['a storm', 7] } })]).output;
-  assert.match(closing, /The judge closed 2 owed threads\.\n\n- step 1: twisted, w\n- step 2: delayed, v\n- step 1 closed: how far off the wolves are\n- step 2 closed: a storm\n/);
+  const closing = walk([step(1, { dream: { outcomes: ['a'], pick: 1, hope: 'twisted', why: 'w', added: [], closes: [{ thread: 'how far off the wolves are', by: 'eighty paces east' }] } }), step(2, { dream: { outcomes: ['a'], pick: 1, hope: 'delayed', why: 'v', added: [], closes: [{ thread: 'a storm', by: 'a storm breaks' }, 'a fire', { thread: 7, by: 'x' }] } })]).output;
+  assert.match(closing, /The judge closed 2 owed threads\.\n\n- step 1: twisted, w\n- step 2: delayed, v\n- step 1 closed: how far off the wolves are, by "eighty paces east"\n- step 2 closed: a storm, by "a storm breaks"\n/);
 });
 
 test('struggle names the peaks of frustration and boredom, and each question given up', () => {
@@ -186,4 +186,11 @@ test('open ends join the end of an Open Ends list that stands before another sec
   assert.deepEqual(added, ["the pass's length"]);
   assert.equal(design, "# A\n\n## Open Ends\n\n- a storm\n- the pass's length\n\n## Notes\n\n- n\n");
   assert.equal(withEnds('# A\n\n## Open Ends\n\n## Notes\n', found).design, "# A\n\n## Open Ends\n\n- the pass's length\n- a storm\n\n## Notes\n");
+});
+
+test('an open end that says the same as one listed under Open Ends, or as an earlier new one, is one gap, while a fact of the world says nothing owed', () => {
+  const found = { undefined: [{ part: 'how far off the wolves are, and how many', step: 1 }, { part: 'how far off the paws are', step: 2 }, { part: 'the pack\'s exact pace and its distance from the hollow', step: 3 }], unanswered: ['the exact speed or distance of the pack\'s approach'] };
+  assert.deepEqual(withEnds('# A\n', found).added, ['how far off the wolves are, and how many', "the pack's exact pace and its distance from the hollow"]);
+  assert.deepEqual(withEnds('# A\n\n## Open Ends\n\n- how far off the paws are\n', found).added, ["the pack's exact pace and its distance from the hollow"]);
+  assert.deepEqual(withEnds('# A\n\n## The World\n\n- how far off the paws are\n', found).added, ['how far off the wolves are, and how many', "the pack's exact pace and its distance from the hollow"]);
 });

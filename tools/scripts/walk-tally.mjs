@@ -23,6 +23,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
+import { similar } from './thought-walk/words.mjs';
 import { sourced } from './world-graph.mjs';
 
 const USAGE = 'usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats <n>] [--design <file> --model <command>] [--ends <design>]';
@@ -100,7 +101,7 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
     gaveUp: steps.flatMap((step) => (step.gaveUp ?? []).map((question) => ({ question, step: step.step }))),
     peak: (field) => steps.reduce((top, step) => (typeof step[field] === 'number' && step[field] > (top?.value ?? 0) ? { step: step.step, value: step[field] } : top), undefined),
     skilled: steps.filter((step) => isText(step.skill)).map((step) => ({ step: step.step, skill: step.skill, action: step.action, missed: step.missed === true })),
-    dreamed: steps.filter((step) => step.dream !== null && typeof step.dream === 'object' && Array.isArray(step.dream.outcomes) && step.dream.outcomes.length > 0).map((step) => ({ step: step.step, hope: step.dream.hope ?? null, why: step.dream.why ?? null, closes: Array.isArray(step.dream.closes) ? step.dream.closes.filter((thread) => typeof thread === 'string') : [] })),
+    dreamed: steps.filter((step) => step.dream !== null && typeof step.dream === 'object' && Array.isArray(step.dream.outcomes) && step.dream.outcomes.length > 0).map((step) => ({ step: step.step, hope: step.dream.hope ?? null, why: step.dream.why ?? null, closes: Array.isArray(step.dream.closes) ? step.dream.closes.filter((close) => typeof close?.thread === 'string' && typeof close.by === 'string') : [] })),
     persona: steps.find((step) => isText(step.persona))?.persona ?? null,
     steps: steps.length,
     ending: last?.done ?? (last?.end ? `the game's end, a ${last.end}` : 'the step limit'),
@@ -201,12 +202,12 @@ export function report(found) {
       lines.push('', 'The judge fulfilled fewer than a quarter of the hopes, a judge that withholds every payoff.');
     }
     // A thread the seed or a walk left owed and the judge named closed is a gap of the design the dream filled.
-    const closes = found.dreamed.flatMap(({ step, closes: threads }) => threads.map((thread) => ({ step, thread })));
+    const closes = found.dreamed.flatMap(({ step, closes: threads }) => threads.map(({ thread, by }) => ({ step, thread, by })));
     if (closes.length > 0) {
       lines.push('', `The judge closed ${closes.length} owed ${closes.length === 1 ? 'thread' : 'threads'}.`);
     }
     lines.push('', ...found.dreamed.map(({ step, hope, why }) => `- step ${step}: ${hope ?? 'no hope'}${why === null ? '' : `, ${why}`}`));
-    lines.push(...closes.map(({ step, thread }) => `- step ${step} closed: ${thread}`));
+    lines.push(...closes.map(({ step, thread, by }) => `- step ${step} closed: ${thread}, by "${by}"`));
   }
   section('Dropped', found.dropped.map(({ question, step }) => `"${question}", once what mattered most, forgotten at step ${step}`));
   section('Forgotten', found.forgotten.map(({ question, step }) => `"${question}", forgotten at step ${step}, past the cap`));
@@ -219,12 +220,20 @@ export function report(found) {
 
 // A design with the walk's open ends under its Open Ends heading: each part it left undefined and each question left
 // open that it does not answer, each once, so a dream walk from the design owes them (The Thought Walk: Dream Walking).
+// An end that says the same as one listed, or as an earlier one, such as how far off the wolves are and how far off
+// the paws are, is one gap, so the judge is never told one gap many times.
 export function withEnds(design, found) {
   const ends = [...found.undefined.map(({ part }) => part), ...found.unanswered.filter((question) => !(found.choices ?? []).some((choice) => key(choice) === key(question)))];
   const rows = design.split('\n');
   const at = rows.findIndex((row) => /^##\s+open ends\s*$/i.test(row));
-  const known = new Set(rows.filter((row) => /^\s*-\s+/.test(row)).map((row) => row.replace(/^\s*-\s+/, '').trim().toLowerCase()));
-  const added = [...new Set(ends.map((end) => end.trim()))].filter((end) => end !== '' && !known.has(end.toLowerCase()));
+  let stop = at + 1;
+  while (at !== -1 && stop < rows.length && !/^##\s/.test(rows[stop])) {
+    stop += 1;
+  }
+  const listed = at === -1 ? [] : rows.slice(at + 1, stop).filter((row) => /^\s*-\s+/.test(row)).map((row) => row.replace(/^\s*-\s+/, '').trim());
+  const added = ends
+    .map((end) => end.trim())
+    .filter((end, index, all) => end !== '' && !listed.some((known) => similar(known, end)) && !all.slice(0, index).some((earlier) => similar(earlier, end)));
   if (added.length === 0) {
     return { design, added };
   }
@@ -232,11 +241,7 @@ export function withEnds(design, found) {
   if (at === -1) {
     return { design: `${design.replace(/\n*$/, '')}\n\n## Open Ends\n\n${items.join('\n')}\n`, added };
   }
-  let end = at + 1;
-  while (end < rows.length && !/^##\s/.test(rows[end])) {
-    end += 1;
-  }
-  let last = end - 1;
+  let last = stop - 1;
   while (last > at && rows[last].trim() === '') {
     last -= 1;
   }

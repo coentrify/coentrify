@@ -4,6 +4,7 @@
 // (The Thought Walk: Dream Walking).
 import { ask } from './model.mjs';
 import { MAX_OUTCOMES, prompts } from './prompts.mjs';
+import { sourced } from '../world-graph.mjs';
 import { key, labeled, pointed, similar, words } from './words.mjs';
 
 // The hopes the player keeps in mind, the latest last.
@@ -78,7 +79,13 @@ export function dreamed(run, state, action) {
   }
   const verdict = ask(run.worldModel, prompts.judge(run.seed, state.hopes, state, outcomes.map((each) => each.result), action, owed, (state.kinds ?? []).slice(-MAX_KINDS)));
   const picked = pointed(labeled(verdict, 'PICK')[0], outcomes) ?? outcomes[0];
-  const closes = [...new Set(labeled(verdict, 'CLOSES').map((value) => pointed(value, owed)).filter((thread) => thread !== undefined))];
+  // A closing quotes the words of the picked outcome that answer the thread, and one whose words the outcome does not
+  // hold closes nothing, so a judge never closes a thread on what the outcome only hints at.
+  const told = [picked.result, ...picked.facts].join(' ');
+  const closes = labeled(verdict, 'CLOSES')
+    .map((value) => ({ thread: pointed(value, owed), by: value.split('|').slice(1).join('|').trim() }))
+    .filter(({ thread, by }) => thread !== undefined && sourced(by, told))
+    .filter(({ thread }, index, all) => all.findIndex((each) => each.thread === thread) === index);
   const added = picked.facts.filter((fact, index) => !state.dreamt.some((known) => similar(known, fact)) && !picked.facts.slice(0, index).some((earlier) => similar(earlier, fact)));
   return {
     result: picked.result,
@@ -86,7 +93,7 @@ export function dreamed(run, state, action) {
     end: null,
     dream: { outcomes: outcomes.map((each) => each.result), pick: outcomes.indexOf(picked) + 1, hope: kind(labeled(verdict, 'HOPE')[0]), why: labeled(verdict, 'WHY')[0] ?? null, added, closes },
     dreamt: [...state.dreamt, ...added],
-    closed: [...closed, ...closes],
+    closed: [...closed, ...closes.map(({ thread }) => thread)],
   };
 }
 
