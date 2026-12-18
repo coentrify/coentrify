@@ -1,6 +1,6 @@
 # Landing
 
-A spec for the four scripts, the pre-commit hook and the tag gate that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default, and so are the names of the project's hygiene check and wiki build, the checks that read no page, such as the unit tests and the types, and the project's generation steps.
+A spec for the five scripts, the pre-commit hook and the tag gate that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default, and so are the names of the project's hygiene check and wiki build, the checks that read no page, such as the unit tests and the types, and the project's generation steps.
 
 A check runs once on a tree: every step reads the record of the checks that passed, and adds to it.
 
@@ -17,7 +17,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - The script merges one branch into the main branch with `--no-ff` and the message it is given.
 - A merge commit that a hook refuses is aborted with `git merge --abort`, so main is as it was, and the script refuses, naming the hook and its output.
 - The script refuses a branch that does not hold the latest main, unless main moved past it by pages alone, none of them a page the branch changes. Such a branch lands without a rebase, and the landing names how many pages it took in.
-- Any other change on main since the branch, a page the branch changes included, refuses the branch, so it goes back to its builder for a rebase and a full run.
+- Any other change on main since the branch, a page the branch changes included, refuses the branch, so it goes back to its builder for a rebase and a run of the main checks, which carry each pass main's change reaches nothing of ([Main Checks](#main-checks)).
 - The script refuses a branch when a ticket built on it, named by its commits' scopes, has no `## Done` with a `### Proof`, and names The Done Part and the fix: the builder writes the Done part, its proof under Proof and its picks under its Veto. The script finds each ticket's page by the id in its front matter, open or archived. A story and an epic carry no Done part, and are skipped ([The Done Part](../../standards/tickets-workflow/the-done-part.md)).
 - The script refuses a branch that adds a ticket whose `story` names the branch's own story, by its id or its page's slug, and that has no `## Done`, and names Building A Ticket and the fix: the builder builds the finding in the story, or files it into the story of its own stretch. A ticket the branch adds and builds, and one it files into another story, land.
 - The script refuses a branch with no worktree of its own when a line it adds to a page embeds a video, a retake under a name main holds included, and names the fix: its builder rebases it in its own worktree. A video stands in the worktree that recorded it alone, so the landing could copy none.
@@ -49,7 +49,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A whole-product check too slow for every landing, such as an end-to-end run of the main flow, guards the paths it rests on, such as the levels or the screens the flow passes through.
 - The builder runs such a check through the main checks on its branch's last commit, clean, so the record holds its pass on the branch's tree, and pays for the run in its own worktree.
 - The merge refuses a branch whose change touches a guarded path while the check never passed on the branch's tree, naming each guarded file it touches and the command that runs the check.
-- A rebase makes a new tree, so the check runs again.
+- After a rebase, the check's pass carries when main's new change touches none of its guarded paths, and the check runs again when it does.
 - The project's testing doc lists each whole-product check with its time and its guarded paths.
 - The script refuses with no check named, while a merge is in progress, and while a merge holds the lock.
 - A failed check prints its failures alone, its full output in a log whose place the script prints ([Output](#output)). The script exits with the failure.
@@ -57,6 +57,10 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A run that records nothing names what the tree held past its commit, and the fix: commit it, or ignore it, a linked `node_modules` as `node_modules` with no trailing slash.
 - The script skips each check the record holds as passed on the tree it runs on, and names it. `--rerun` runs every check named, recorded or not.
 - On a tree whose commit changed pages alone against its first parent, the script carries the pass of each check that reads no page from the parent tree, naming it, and runs every other check, the wiki build included.
+- The record keeps the commit of each pass. On a tree with no pass of a check recorded, such as a rebase's, the script carries the check's pass from a recorded commit when the files that differ between that commit's tree and the tree it runs on pick no run of the check, naming the commit, and runs the check otherwise ([Test Design: Run What A Change Reaches](../../standards/tests/test-design-run-what-a-change-reaches.md#a-rebase)).
+- `--pick <base>` prints the checks the files changed since the base reach, by the same picking a landing runs, and runs none, so a builder runs that list and never every check that might touch the change.
+- A check runs its own cases alone, never another check's, so a landing runs each case once.
+- The project's registry test fails on a check of the main checks that the picking's lists cannot name, naming the check and the list to add it to.
 - A check that builds into the tree, such as the wiki's build, takes the build lock first, in the repository's shared git folder, and waits while another build holds it. A lock whose process is gone holds nothing.
 - A wiki build in a tree without the ignored media a page embeds, a fresh worktree say, first copies each file it lacks from the main tree, cloned where the disk allows. A wiki build copies and never links, since a link would write the worktree's own new take into the main tree's folder.
 - The script prints the five-minute load average and the core count, for the conductor's next agent ([Agent Roles](../../standards/tickets-workflow/agent-roles.md#how-many)).
@@ -108,6 +112,15 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A script runs the whole of every suite on the main branch's last commit, in a working tree of that commit alone, so no agent's unfinished work reaches it, and tags the version only once every check passes.
 - The gate skips each check the record holds as passed on that tree, naming it, so the run at a version's close is never repeated.
 - A run closes on the same last line as the main checks, `failed: <checks>` or `passed: all <n> checks`, and a failing run tags nothing.
+
+## Full Run
+
+- A script runs every check of the main checks on the main branch's last commit, in a working tree of that commit alone, on a schedule the project's settings name, such as nightly, the net under the picking.
+- The full run skips no check the record holds, so a check the picking missed still runs.
+- A check that fails is filed at once as a bug in the project's workflow, naming the check, the commit and its failure.
+- A check whose bug from an earlier full run is still open is named and never filed again, so one failure stays one bug.
+- A full run takes the build lock as the main checks do, and closes on the same last line.
+- The project's testing doc names the full run's schedule.
 
 ## The Check
 
@@ -161,4 +174,9 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A tag gate whose chain fails tags nothing, and one whose chain passes tags the commit, skipping each check the record holds for its tree.
 - Given a branch whose page embeds `/media/door-opens.mp4`, recorded in its worktree, the landing copies it and names it, and the main tree's wiki build passes. A take of another video the branch never embedded leaves the main tree's own in place.
 - Given a page that embeds a video from an ignored folder, a wiki build in a fresh worktree copies the file and passes, and the main tree's folder is as it was.
+- Main checks after a rebase onto a main whose new change reaches none of a check's files carry that check's pass from the commit before the rebase, naming it, and run a check the change reaches.
+- `--pick <base>` after a change to one screen lists the browser specs that pass through it, and after a change to a shared helper lists every spec, and runs none.
+- A registry test with a check of the main checks on none of the picking's lists fails, naming the check and the list.
+- A branch whose rebase took in a main change that touches none of a whole-product check's guarded paths lands on the carried pass, and one whose rebase took in a change to a guarded path refuses until the check runs.
+- A full run with a stand-in failing check files one bug, a second full run while that bug is open files none and names it, and a passing full run files nothing.
 - Two runs that build on one tree, started together, both pass: the second waits for the first's build. A lock left by a killed run never stops the next.

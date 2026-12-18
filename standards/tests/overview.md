@@ -11,6 +11,7 @@ The Tests standards: test design.
 - [Seed Surfaces Every State On Page 1](seed-surfaces-every-state-on-page-1.md) - the seed's first page shows every state a test names
 - [Test Design](test-design.md) - a test profile per app-shield layer, independent tests, every case catching what no other does, one mock layer
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md) - each case catches what no other does, passes a change to the internals and fails a change to the behavior, runs once and checks a line
+- [Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md) - a change runs the checks its files reach, each case once, a pass carried across a rebase, and every check on main on a schedule
 - [Test Design: The Browser Suite](test-design-the-browser-suite.md) - most checks in unit tests, the browser suite for what needs the running product, reached by seeded state, within its own time budget
 - [Test The System Behind A Mock](test-the-system-behind-a-mock.md) - a spec test of its own for the real system. Where no test can run, a spec and recorded manual tests are the proof
 - [The Gap Analysis Of Docs, Specs And Cases](the-gap-analysis-of-docs-specs-and-cases.md) - every spec line has one case at the lowest level, every case a line, and a check that cannot fail is removed

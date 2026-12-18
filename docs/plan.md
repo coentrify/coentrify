@@ -2,18 +2,6 @@
 
 The work toward 0.8.6.
 
-## Checks A Change Reaches
-
-#422: a tests standard so builders working at once stop waiting on slow checks, taken whole.
-
-- The pyramid and the lowest level stand in the standards already, and the new standard links them.
-- Check once: a check never runs another check's cases inside its own, and a copy is removed with the check that holds its fact named.
-- Run what the change reaches: a picker script lists the checks a change's files reach by the reference graph of each check's start files, the nearest checks where none stands near, and the whole-product checks for a file everything rests on.
-- A rebase: a pass recorded on one tree holds on another when the difference between them picks no run of that check, so a rebase reruns only what main's new change reaches, which changes the rerun after a rebase in Parallel Agents.
-- The full run: every check on main's last commit on a schedule of its own, a failure filed as a bug once.
-- The standards touched: Test Design: Every Case Earns Its Run, Building A Ticket, Parallel Agents.
-- Checks: the picker on a fixture with a planted file change, a registry test that fails on a check the picker cannot name, and the full run filing one bug for a stand-in failing check, never a second.
-
 ## The Thought Walk
 
 The rest of #403, carried from 0.8.5.

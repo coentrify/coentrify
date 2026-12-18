@@ -36,8 +36,7 @@ Each test type mocks the backend at exactly one layer, never at two for the same
 
 ## Execution Strategy
 
-- A fast subset (affected or critical path) runs on every change.
-- The full suite runs on a nightly schedule.
+- A change runs the checks it reaches, each case once, and every check runs on main on a schedule ([Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md)).
 - Reports upload as build artifacts every run.
 - Expensive diagnostics (traces, videos, screenshots) upload only on failure.
 
@@ -52,6 +51,7 @@ Each test type mocks the backend at exactly one layer, never at two for the same
 ## Related
 
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)
+- [Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md)
 - [Test Design: The Browser Suite](test-design-the-browser-suite.md)
 - [The Gap Analysis Of Docs, Specs And Cases](the-gap-analysis-of-docs-specs-and-cases.md)
 - [App-Shield](../architecture/app-shield.md)
