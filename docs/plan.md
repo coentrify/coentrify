@@ -5,7 +5,6 @@ The work toward 0.8.3.
 ## The Filings
 
 - [Issue 419](https://github.com/coentrify/coentrify/issues/419): the Quiet Runner prints a progress line while a run that prints at the end runs, and ends its engine when told to end.
-- [Issue 421](https://github.com/coentrify/coentrify/issues/421): Light And Shadows judges a shadow edge up close, names the near map's depth in meters, and allows a soft light only where its penumbra spans several texels.
 
 ## The Thought Walk
 
