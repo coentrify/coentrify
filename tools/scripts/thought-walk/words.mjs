@@ -8,11 +8,11 @@ export const TIED = 2;
 const STOP = new Set('a also an and are as at be but by can do does for from has have here how i if in into is it its just me my no not now of on or really so still that the then there this to was what when where which who why will with yet you your'.split(' '));
 const NONE = /^(none|no|nothing|-)?\.?$/i;
 
-// The lines of a reply that open with a label, such as QUESTION:, case aside.
+// The lines of a reply that open with a label, such as QUESTION:, case aside, a value the model wrapped whole in quotes unwrapped.
 export function labeled(reply, label) {
   return reply
     .split('\n')
-    .map((line) => line.trim().match(new RegExp(`^\\W*${label}\\W*:\\s*(.*)$`, 'i'))?.[1]?.trim())
+    .map((line) => line.trim().match(new RegExp(`^\\W*${label}\\W*:\\s*(.*)$`, 'i'))?.[1]?.trim().replace(/^"([^"]*)"$/, '$1'))
     .filter((value) => value !== undefined && value !== '' && !NONE.test(value));
 }
 

@@ -18,6 +18,8 @@ The walk becomes a player that learns, built from one loop and its memory, never
 - The model wakes on a surprise, a result that breaks a prediction.
 - The persona enters at whether a thing is interesting, which picks the questions worth chasing, through the flavors.
 - One player walks two worlds: the design, answered by the world agent before anything is built, and later the build, through the screen and real inputs.
+- Memory by ACT-R strength, walked 30 steps on the lure design, lost six facts five times each and none more, against eight facts lost up to seven times by the old count, with about as many facts leaving and coming back. One walk each, so the gain is inconclusive.
+- Reflection, walked 20 steps on the lure design, gave five beliefs, and the tally's Misconceptions found three the design contradicts. Two hold: a fork's signpost the player never read, and a minimap that shows the harbor only once seen. One is loose, a belief in signs over minimap markers held against a minimap that shows the player.
 
 ### Dream Walking
 
