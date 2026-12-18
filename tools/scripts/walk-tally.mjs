@@ -3,6 +3,7 @@
 // Findings).
 //
 // usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats <n>] [--design <file> --model <command>]
+//        [--ends <design>]
 //
 // The trace holds one step of the loop per line, as the Thought Walk writes it: the step's number, the question,
 // the action, the concern, the result, the parts the design left undefined, the surprise, the questions open
@@ -15,20 +16,21 @@
 // undefined; the peaks of frustration and boredom and each question given up; the steps a skill ran; in a dream walk, the hopes the judge fulfilled, delayed and twisted, a judge that fulfilled more than half, and one that fulfilled fewer than a quarter; the facts that left the mind and came back, and each fact that left it five times or more; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Given the
 // design and a model, each question left open or stalled is traced to the design: a model names the phrase of the
 // design that answers it, code checks the phrase stands in the design, and a question the design answers is a miss
-// of the walk's world, such as a graph compiled without a value, listed apart from the findings on the design. Bad
-// arguments refuse with exit 2.
+// of the walk's world, such as a graph compiled without a value, listed apart from the findings on the design. Given
+// --ends, each part left undefined and each question left open that the design does not answer joins the design's
+// Open Ends, each once, so a dream walk from that design owes it. Bad arguments refuse with exit 2.
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 import { sourced } from './world-graph.mjs';
 
-const USAGE = 'usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats <n>] [--design <file> --model <command>]';
+const USAGE = 'usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats <n>] [--design <file> --model <command>] [--ends <design>]';
 const DEFAULT_STALL = 5;
 const DEFAULT_MAX_REPEATS = 10;
 // The times a fact leaves the player's mind before it counts as one the player keeps losing.
 const LOSSES = 5;
-const FLAGS = ['--stall', '--max-repeats', '--design', '--model'];
+const FLAGS = ['--stall', '--max-repeats', '--design', '--model', '--ends'];
 const STANDARD = 'The Thought Walk: Findings, standards/tests/the-thought-walk-findings.md';
 
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
@@ -203,6 +205,33 @@ export function report(found) {
   return `${lines.join('\n')}\n`;
 }
 
+// A design with the walk's open ends under its Open Ends heading: each part it left undefined and each question left
+// open that it does not answer, each once, so a dream walk from the design owes them (The Thought Walk: Dream Walking).
+export function withEnds(design, found) {
+  const ends = [...found.undefined.map(({ part }) => part), ...found.unanswered];
+  const rows = design.split('\n');
+  const at = rows.findIndex((row) => /^##\s+open ends\s*$/i.test(row));
+  const known = new Set(rows.filter((row) => /^\s*-\s+/.test(row)).map((row) => row.replace(/^\s*-\s+/, '').trim().toLowerCase()));
+  const added = [...new Set(ends.map((end) => end.trim()))].filter((end) => end !== '' && !known.has(end.toLowerCase()));
+  if (added.length === 0) {
+    return { design, added };
+  }
+  const items = added.map((end) => `- ${end}`);
+  if (at === -1) {
+    return { design: `${design.replace(/\n*$/, '')}\n\n## Open Ends\n\n${items.join('\n')}\n`, added };
+  }
+  let end = at + 1;
+  while (end < rows.length && !/^##\s/.test(rows[end])) {
+    end += 1;
+  }
+  let last = end - 1;
+  while (last > at && rows[last].trim() === '') {
+    last -= 1;
+  }
+  const head = last === at ? [...rows.slice(0, at + 1), ''] : rows.slice(0, last + 1);
+  return { design: [...head, ...items, ...rows.slice(last + 1)].join('\n'), added };
+}
+
 function refuse(message, code) {
   console.error(`walk-tally: ${message}`);
   throw new Exit(code);
@@ -266,5 +295,15 @@ if (isEntryPoint(import.meta.url)) {
     }
     return result.stdout;
   };
-  process.stdout.write(report(designPath === undefined ? found : traced(found, readFileSync(designPath, 'utf8'), ask)));
+  const final = designPath === undefined ? found : traced(found, readFileSync(designPath, 'utf8'), ask);
+  process.stdout.write(report(final));
+  const endsPath = named('--ends');
+  if (endsPath !== undefined) {
+    if (!existsSync(endsPath)) {
+      refuse(`${endsPath} is no file. ${USAGE}`, 2);
+    }
+    const written = withEnds(readFileSync(endsPath, 'utf8'), final);
+    writeFileSync(endsPath, written.design);
+    console.log(`\nOpen ends: ${written.added.length} added to ${endsPath}.`);
+  }
 }

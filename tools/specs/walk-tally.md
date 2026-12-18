@@ -13,6 +13,7 @@ The base script that reads the trace of a thought walk and prints its findings, 
 
 - `tools/scripts/walk-tally.mjs` in the installed package runs as `node node_modules/coentrify/src/tools/scripts/walk-tally.mjs <trace.jsonl>`. An update brings every change to the script.
 - `--design <file> --model <command>` traces each open question to the design, with a model as a shell command, as for the Thought Walk.
+- `--ends <design>` writes the walk's gaps into a dreamed design's Open Ends.
 - Another stack builds the tally from this spec, and a project that needs one of its own marks `walk-tally` as `customized` under `checks` in `coentrify.json`. An update then reports each change to the base script.
 - The cases under The Check run against the base script in coentrify's own tests.
 
@@ -41,7 +42,8 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - A question about the player's own choice asks for no fact, and stays a finding.
 - The trace takes a model stronger than the walk's, since the cheapest one misread a slot shown empty as no answer.
 - A question the design answers moves to Missed By The World with its phrase, a miss of the walk's world such as a graph compiled without a value, and out of Unanswered and Stalled.
-- A missing trace, an unknown flag, a limit under 1, or a design without a model or a model without a design refuses with exit 2 and the usage.
+- Given `--ends`, each part left undefined and each question still unanswered after the trace joins the design's Open Ends, once each whatever its case, at the end of that list or in a new Open Ends section at the end of the design, and the tally prints how many it added.
+- A missing trace, a missing design for `--ends`, an unknown flag, a limit under 1, or a design without a model or a model without a design refuses with exit 2 and the usage.
 
 ## The Check
 
@@ -63,3 +65,5 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - A limit of 0 and an unknown flag refuse with exit 2.
 - Given the design, an open question the design answers is a miss of the world, and one it does not stays a finding.
 - A design without a model, or a model without a design, refuses with exit 2.
+- With `--ends`, an undefined part and an unanswered question join the design's Open Ends, a second run adds none, and a missing design refuses with exit 2.
+- An open end joins the end of an Open Ends list that stands before another section, and one already listed in another case is not added.

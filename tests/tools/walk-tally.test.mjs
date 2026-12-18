@@ -2,7 +2,9 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import { Project } from './project.mjs';
+import { withEnds } from '../../tools/scripts/walk-tally.mjs';
 
 let project;
 afterEach(() => {
@@ -151,4 +153,24 @@ test('struggle names the peaks of frustration and boredom, and each question giv
   const output = walk([step(1, { frustration: 1, boredom: 0 }), step(2, { frustration: 1.7, boredom: 1 }), step(3, { frustration: 0.8, boredom: 0.7, gaveUp: ['where is the raft?'] })]).output;
   assert.match(output, /## Struggle\n\nFrustration peaked at 1\.7 at step 2\.\nBoredom peaked at 1 at step 2\.\n\n- "where is the raft\?", given up at step 3 after four tries the world met with nothing new, a dead end/);
   assert.doesNotMatch(walk([step(1, {})]).output, /## Struggle/);
+});
+
+test('with --ends, each part left undefined and each question left open joins the design\'s Open Ends, each once, and a second run adds none', () => {
+  project = new Project();
+  const steps = [step(1, { undefined: ['how far off the wolves are'] }), step(2, { undefined: ['how far off the wolves are'], open: ['where is the village?'] })];
+  project.write('walk.jsonl', `${steps.map((line) => JSON.stringify(line)).join('\n')}\n`).write('design.md', '# Last Ember\n\n## The World\n\n- a fire burns\n');
+  const first = project.run('walk-tally.mjs', 'walk.jsonl', '--ends', 'design.md');
+  assert.equal(first.status, 0, first.output);
+  assert.match(first.output, /Open ends: 2 added to design\.md\./);
+  assert.equal(readFileSync(join(project.root, 'design.md'), 'utf8'), '# Last Ember\n\n## The World\n\n- a fire burns\n\n## Open Ends\n\n- how far off the wolves are\n- where is the village?\n');
+  assert.match(project.run('walk-tally.mjs', 'walk.jsonl', '--ends', 'design.md').output, /Open ends: 0 added/);
+  assert.equal(project.run('walk-tally.mjs', 'walk.jsonl', '--ends', 'missing.md').status, 2);
+});
+
+test('open ends join the end of an Open Ends list that stands before another section', () => {
+  const found = { undefined: [{ part: 'the pass\'s length', step: 1 }], unanswered: ['a storm'] };
+  const { design, added } = withEnds('# A\n\n## Open Ends\n\n- a storm\n\n## Notes\n\n- n\n', found);
+  assert.deepEqual(added, ["the pass's length"]);
+  assert.equal(design, "# A\n\n## Open Ends\n\n- a storm\n- the pass's length\n\n## Notes\n\n- n\n");
+  assert.equal(withEnds('# A\n\n## Open Ends\n\n## Notes\n', found).design, "# A\n\n## Open Ends\n\n- the pass's length\n- a storm\n\n## Notes\n");
 });

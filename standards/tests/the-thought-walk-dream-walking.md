@@ -47,7 +47,7 @@ A judge picks the outcome that entertains the player most over the long run, ful
 
 ## The Loop
 
-- A dreamed design is walked as a made world, and the parts it leaves open, the walk's findings, join its Open Ends.
+- A dreamed design is walked as a made world, and the Walk Tally's `--ends` writes the parts the walk found undefined and the questions it left unanswered into the design's Open Ends, once each.
 - A dreamed design is a seed too, so the next dream goes on from its world and owes its open ends until a fact closes each.
 - Dream, walk and dream again grow a design whose gaps a fresh player found.
 
