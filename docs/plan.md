@@ -2,10 +2,6 @@
 
 The work toward 0.8.3.
 
-## The Filings
-
-- [Issue 419](https://github.com/coentrify/coentrify/issues/419): the Quiet Runner prints a progress line while a run that prints at the end runs, and ends its engine when told to end.
-
 ## The Thought Walk
 
 The rest of #403, carried from 0.8.2.

@@ -28,6 +28,12 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A signal the runner sent to end a hung run counts as no crash: the run fails as hung.
 - A run reads the engine's output as it comes, and ends the engine at its first load error, headless or not. An engine prints a load error and runs on, and the code that would keep its window away can stand in the script that failed to load.
 - A run that prints nothing for its idle time ends as hung, with exit code 1. The idle time is about twice the longest silent stretch of its kind, rounded up to the minute, so a hung run ends soon, however long the run.
+- A runner that prints the engine's output only once the engine quits prints a progress line to its standard error while the engine runs, at an interval under the idle time of any watch on the runner, such as a landing's, so a long run reads as live.
+- The progress line starts with none of the lines a reader of a run looks for: a failed check, the closing line, an error or a test runner's summary.
+- An environment variable the testing doc names sets the progress interval.
+- A runner told to end, by a signal to its process group or a Ctrl-C, ends the engine it started and fails.
+- The runner finds the engine by a marker among the engine's arguments, since an engine started through the platform's app launcher, `open` on macOS say, runs outside the runner's process group.
+- An engine that ignores the first signal for a second is killed, so no engine plays on beside the next run and shares its scratch files.
 - A run that never stops printing ends at its cap, with exit code 1. The cap is about twice the longest run of its kind, rounded up to the minute.
 - Once a run passes three quarters of its cap, the runner prints a warning that names the cap the run uses and where it lives, the runner's default or the kind's own in its script, with the testing doc's timed run beside it.
 - The warning names the fix: time the run again, raise the cap where it lives and update the testing doc's timed run, never trim the run to fit. The environment variable sets the cap for one run alone, so the warning says setting it is no fix.
@@ -72,6 +78,9 @@ A spec for the script that runs a project's engine for an agent without reaching
 - The warning's words name the cap's home, the runner's default or the kind's script, and the testing doc, and say that the environment variable is no fix.
 - The environment variable of the idle time ends a quiet scene at the time it sets.
 - A capture of ten seconds prints a line for each second, and never ends as idle.
+- A run that prints its output at the end lives past a 1 second idle watch on the runner with a progress interval under a second, and is ended as hung without one.
+- A runner sent SIGTERM ends a marked engine process that runs in a process group of its own, and fails.
+- An engine that ignores SIGTERM is killed within about a second of it.
 - The testing doc states the default idle time and cap beside their timed runs, and each kind's own beside its own.
 - Given an engine whose binary is `forge` and a runner script `run:quiet`, `forge --version` is refused with exit code 2 and a message naming the runner.
 - `npm run run:quiet -- --headless --version`, `grep -rn forge docs` and `git commit -m "fix: forge run"` pass.
