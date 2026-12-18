@@ -21,16 +21,11 @@ The walk becomes a player that learns, built from one loop and its memory, never
 
 ### Dream Walking
 
-A mode of its own, `--dream <seed>`, beside the walk on a made world, which stays as it is.
+Dream walking, `--dream <seed>`, calibrates with personas against a judge that grants every wish. The first walk, from a lighthouse seed, showed three things to calibrate:
 
-- A seed is a short file: a title, and the keywords, the limits and the flavor picks as lists under those headings.
-- The reading adds a HOPE line, what the player hopes or dreams will happen, and code keeps the last few hopes.
-- The world offers up to three outcomes for an action, each within the seed's limits and consistent with the world's facts, each with the facts it adds.
-- A judge picks the outcome most entertaining in the long run, by the psychology laws, told the hopes and the struggle code keeps, and names whether it fulfills, delays or twists a hope.
-- The facts of each picked outcome join the world in code, never removed, so the world never contradicts itself.
-- The walk writes the grown world as a draft design, a design file the walk on a made world and the World Graph take, and the trace names each step's outcomes, pick and reason.
-- The Walk Tally counts the hopes fulfilled, delayed and twisted, so a judge that flatters the player shows.
-- Calibration runs with personas, against a judge that grants every wish.
+- The judge drifted toward granting: half the hopes fulfilled, five of the last six.
+- A keyword never came: the storm of the seed was absent after twelve steps.
+- The dream narrowed: the player kept to one room, and the world added ever smaller details, down to a notch in a wall.
 
 ### What Others Built
 
@@ -57,5 +52,4 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 
 ### Next
 
-- Dream walking, a mode of its own beside the walk on a made world: the loop creates the world from the player's hopes and dreams, each outcome the one most interesting and entertaining in the long run, seeded from a few keywords, limits and flavors, so the loop designs the game ahead of the player. Brought to the director as a proposal first.
 - The proof from the director's project, folded in as lessons.
