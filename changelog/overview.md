@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.8.6](0.8.6.md) - the work toward 0.8.6
+- [0.8.6](0.8.6.md) - the dream loop closed, and builders run only the checks a change reaches
 - [0.8.5](0.8.5.md) - dream walking, a world dreamed from a seed as the player plays, and the thought walk split into its parts
 - [0.8.4](0.8.4.md) - the thought walk calibrated on a repeated task and a dead end: habits, and dead ends given up
 - [0.8.3](0.8.3.md) - the filings of 0.8.2's last days: the wrap-up hook on the desktop app, a long quiet run kept live, and shadow edges judged up close
