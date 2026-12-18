@@ -93,8 +93,8 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 
 - A seed's name is its page's `#` title, and its keywords, limits and flavors are the list items under the `##` headings Keywords, Limits and Flavors, a link kept as its text alone, and any other heading's items left out.
 - A seed with no title or no keyword refuses with exit 2, and so does a dream with no dreamed file, or a dream beside a design or a world graph.
-- The world model offers up to three outcomes for each action, the start included, each a line `OUTCOME: <what the player perceives> | <a fact> | <a fact>`, told the seed, every fact the world holds and the walk so far.
-- A judge, the world model, picks one, told the seed's limits, the player's hopes, how the player feels and the outcomes, and names whether it fulfills, delays or twists a hope, and why.
+- The world model offers up to three outcomes for each action, the start included, each a line `OUTCOME: <what the player perceives> | <a fact> | <a fact>`, told the seed, every fact the world holds and the walk so far, and that a fact that runs on its own keeps running while the player acts elsewhere, every outcome showing where it now stands.
+- A judge, the world model, picks one, told the seed's limits and flavors, the player's hopes, how the player feels and the outcomes, and names whether it fulfills, delays or twists a hope, and why.
 - A keyword of the seed is owed until a fact of the world holds half its words or more, and the dream and the judge are told the owed keywords as threads the game owes the player.
 - The judge is told its latest six kinds of pick, so a run of granted wishes shows, and that a gap that never closes turns to frustration, so a payoff is due after a run of twists and delays.
 - A pick that names no outcome takes the first, and a dream with no outcome finds nothing.
@@ -147,7 +147,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A seed reads its name, keywords, limits and flavors, and leaves out the items of any other heading.
 - A dream walk answers with the outcome the judge picks, asks no world prompt, and names the outcomes, the pick, the hope's kind and why.
 - The facts of a picked outcome join the world, a fact that says the same as a known one left out, and the next dream and the dreamed file hold them.
-- A dreaming player names a hope at each reading, the judge sees the latest four and the limits, and a walk on a made world asks for no hope.
+- A dreaming player names a hope at each reading, the judge sees the latest four, the limits and the flavors, the dream is told a fact that runs on its own keeps running, and a walk on a made world asks for no hope.
 - A judge whose pick names no outcome takes the first, and a dream with no outcome finds nothing.
 - A keyword is owed until a fact holds half its words, and the dream and the judge name the owed.
 - The judge sees none of its picks at the first step, and its latest six later on.

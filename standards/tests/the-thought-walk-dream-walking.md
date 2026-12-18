@@ -30,6 +30,7 @@ A game idea of a few words holds no world to walk yet, and a designer who imagin
 
 - The world offers up to three outcomes for each action, each what the player perceives, with the facts of the world it fixes.
 - Every outcome keeps within the limits and never goes against a fact the world already holds.
+- A fact that runs on its own, such as a fire that must be fed, keeps running while the player is elsewhere, so a survival game's pressure holds.
 - A keyword no fact of the world holds yet is a thread the game owes the player, and an outcome can bring it in, so a dream never narrows to one room while its storm never comes.
 
 ## The Judge

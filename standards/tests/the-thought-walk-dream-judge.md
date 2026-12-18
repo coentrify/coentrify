@@ -28,6 +28,7 @@ A world that grants every wish stops landing, and one that never pays off loses 
 
 ## What The Judge Is Told
 
+- The seed's limits and flavors, so a tense survival game is judged as one, never as the judge's own favorite kind.
 - The player's latest hopes, and how the player feels from its struggle.
 - The threads the seed still owes, the keywords no fact of the world holds yet.
 - The judge's own latest picks, so it sees a run of granted wishes or of twists.
