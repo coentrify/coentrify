@@ -27,7 +27,7 @@ Dream walking, `--dream <seed>`, calibrated on a lighthouse seed: the third walk
 - As personas, the Lore Hunter's walk balanced at five fulfilled, six delayed and one twisted. The Racer still chased the journal in a cozy mystery, a seed with no race in it, which reads as a fit of seed and player, never a fault of the walk.
 - The loop runs: the survival design, walked as a made world, gave 17 open ends through the tally's `--ends`, and a dream from it answered the pack's size and the ledge's ridge in play. Code closed only 2 of the 17 by half their words, so the judge now names the threads its pick closes.
 - With the judge closing, a ten-step dream from the same design closed 9 of the 17, such as the pack's distance at eighty paces and the ridge crest past the ledge. Two closings were loose: a far howl taken for the pack's distance, and the smothered fire closed with no smothering in the outcome. The judge fulfilled one hope in ten, under the quarter, once in one walk.
-- Open ends written by the tally repeat one gap in other words, the wolves' distance four times.
+- With the merge and the quote, the walk's 17 ends became 11, three repeats merged and three choices left out, and a ten-step dream closed 8, each with its words. Five closings answer outright, such as five branches and no other wood. Three answer in part, such as a sketched line for the climb's height, so a quote makes a loose closing visible without stopping it.
 
 ### What Others Built
 
