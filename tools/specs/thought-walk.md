@@ -96,7 +96,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - The world model offers up to three outcomes for each action, the start included, each a line `OUTCOME: <what the player perceives> | <a fact> | <a fact>`, told the seed, every fact the world holds and the walk so far.
 - A judge, the world model, picks one, told the seed's limits, the player's hopes, how the player feels and the outcomes, and names whether it fulfills, delays or twists a hope, and why.
 - A keyword of the seed is owed until a fact of the world holds half its words or more, and the dream and the judge are told the owed keywords as threads the game owes the player.
-- The judge is told its latest six kinds of pick, so a run of granted wishes shows.
+- The judge is told its latest six kinds of pick, so a run of granted wishes shows, and that a gap that never closes turns to frustration, so a payoff is due after a run of twists and delays.
 - A pick that names no outcome takes the first, and a dream with no outcome finds nothing.
 - The facts of the picked outcome join the world, each that says the same as a known fact, or as an earlier one of the outcome, left out.
 - The reading of a dream walk asks for a HOPE line, and code keeps the latest four.

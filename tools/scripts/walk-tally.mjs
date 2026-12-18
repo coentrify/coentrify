@@ -12,7 +12,7 @@
 // questions after each step; the feeling of each step; each question left open at the end, or open past --stall steps (5 unless given);
 // each step whose action served something other than what mattered most; each question that once mattered most and was
 // forgotten; each question forgotten past the cap; each concern before an action; each surprise; each part the design left
-// undefined; the peaks of frustration and boredom and each question given up; the steps a skill ran; in a dream walk, the hopes the judge fulfilled, delayed and twisted, and a judge that fulfilled more than half; the facts that left the mind and came back, and each fact that left it five times or more; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Given the
+// undefined; the peaks of frustration and boredom and each question given up; the steps a skill ran; in a dream walk, the hopes the judge fulfilled, delayed and twisted, a judge that fulfilled more than half, and one that fulfilled fewer than a quarter; the facts that left the mind and came back, and each fact that left it five times or more; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Given the
 // design and a model, each question left open or stalled is traced to the design: a model names the phrase of the
 // design that answers it, code checks the phrase stands in the design, and a question the design answers is a miss
 // of the walk's world, such as a graph compiled without a value, listed apart from the findings on the design. Bad
@@ -187,6 +187,10 @@ export function report(found) {
     // A judge that grants most hopes flatters the player, and a reward that always comes as expected stops landing.
     if (granted * 2 > found.dreamed.length) {
       lines.push('', 'The judge fulfilled more than half the hopes, a judge that grants every wish.');
+    }
+    // A judge that seldom pays off leaves every gap open, and a gap that never closes turns to frustration.
+    if (granted * 4 < found.dreamed.length) {
+      lines.push('', 'The judge fulfilled fewer than a quarter of the hopes, a judge that withholds every payoff.');
     }
     lines.push('', ...found.dreamed.map(({ step, hope, why }) => `- step ${step}: ${hope ?? 'no hope'}${why === null ? '' : `, ${why}`}`));
   }

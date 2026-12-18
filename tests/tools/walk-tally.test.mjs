@@ -140,6 +140,10 @@ test('a dream walk counts the hopes the judge fulfilled, delayed and twisted, an
   assert.doesNotMatch(output, /grants every wish/);
   assert.match(walk([step(1, dream('fulfilled', 'x')), step(2, dream('fulfilled', 'y')), step(3, dream('twisted', 'z'))]).output, /The judge fulfilled more than half the hopes, a judge that grants every wish\./);
   assert.doesNotMatch(walk([step(1, dream('fulfilled', 'x')), step(2, dream('delayed', 'y'))]).output, /grants every wish/);
+  const twisted = [2, 3, 4, 5].map((number) => step(number, dream('twisted', 'x')));
+  assert.doesNotMatch(walk([step(1, dream('fulfilled', 'y')), ...twisted.slice(1)]).output, /withholds every payoff/);
+  assert.match(walk([step(1, dream('fulfilled', 'y')), ...twisted]).output, /The judge fulfilled fewer than a quarter of the hopes, a judge that withholds every payoff\./);
+  assert.doesNotMatch(output, /withholds every payoff/);
   assert.doesNotMatch(walk([step(1, { dream: null })]).output, /## Dreams/);
 });
 

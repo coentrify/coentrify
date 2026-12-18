@@ -572,6 +572,7 @@ test('a dreaming player names a hope at each reading, and the judge weighs the l
   const judges = prompts.filter((prompt) => prompt.startsWith('You judge the outcomes'));
   assert.match(judges[5], /What the player hopes:\n- a ship comes home 2\n- a ship comes home 3\n- a ship comes home 4\n- a ship comes home 5\n/);
   assert.match(judges[0], /Never pick an outcome that breaks a limit/);
+  assert.match(judges[0], /a run of granted wishes stops landing, while a gap that never closes turns to frustration, so a payoff is due after a run of twists and delays/);
   const { trace: made, prompts: asked } = walk();
   assert.ok(made.every((line) => line.hope === null && line.dream === null));
   assert.ok(!asked.some((prompt) => prompt.includes('HOPE:')));

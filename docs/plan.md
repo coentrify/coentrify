@@ -26,6 +26,7 @@ Dream walking, `--dream <seed>`, calibrates with personas against a judge that g
 - The judge drifted toward granting: half the hopes fulfilled, five of the last six.
 - A keyword never came: the storm of the seed was absent after twelve steps.
 - The dream narrowed: the player kept to one room, and the world added ever smaller details, down to a notch in a wall.
+- The owed threads and the judge's own picks brought the storm at step four and widened the world past the cottage, but overcorrected to eight twists of twelve and one hope fulfilled, so the judge is told a payoff is due after a run of twists, and the next walk checks the balance.
 
 ### What Others Built
 

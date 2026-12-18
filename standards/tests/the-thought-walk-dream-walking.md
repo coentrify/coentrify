@@ -38,9 +38,10 @@ A game idea of a few words holds no world to walk yet, and a designer who imagin
 - The judge fulfills a hope, delays it to build anticipation, or twists it into a surprise, and names which.
 - A reward that comes as expected every time stops landing ([Reward Prediction Error](../psychology/reward-prediction-error.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md)).
 - A gap the player can see draws the player on ([Curiosity As An Information Gap](../psychology/curiosity-as-an-information-gap.md)).
+- A gap that never closes turns to frustration, so a payoff is due after a run of twists and delays.
 - What repeats loses its pull ([Habituation](../psychology/habituation.md)), and a player who cannot steer the outcome gives up ([Controllability](../psychology/controllability.md)).
 - The judge is told the hopes, how the player feels from its struggle, the threads owed, and its own latest picks, so it sees a run of granted wishes, and never picks an outcome that breaks a limit.
-- The Walk Tally counts the hopes fulfilled, delayed and twisted, and names a judge that fulfilled more than half, one that grants every wish.
+- The Walk Tally counts the hopes fulfilled, delayed and twisted, and names a judge that fulfilled more than half, one that grants every wish, and one that fulfilled fewer than a quarter, one that withholds every payoff.
 
 ## The Dreamed World
 
