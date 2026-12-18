@@ -13,7 +13,7 @@ const COMMENT = /^\s*\/\//;
 
 test('no script calls process.exit()', () => {
   const found = FOLDERS.flatMap((folder) =>
-    readdirSync(join(ROOT, folder))
+    readdirSync(join(ROOT, folder), { recursive: true })
       .filter((file) => file.endsWith('.mjs'))
       .flatMap((file) =>
         readFileSync(join(ROOT, folder, file), 'utf8')

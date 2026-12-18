@@ -37,7 +37,9 @@ if (prompt.startsWith('You are the world')) {
   const matters = script.mattersAt === undefined || script.mattersAt === asked ? script.matters ?? 'none' : 'none';
   console.log('MATTERS: ' + matters + '\\nQUESTION: ' + script.question + (script.settled ? '\\nSETTLED: ' + script.settled : ''));
 } else if (prompt.includes('What could you do')) {
-  console.log(script.options.map((option) => 'OPTION: ' + option).join('\\n'));
+  const n = readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.includes('What could you do')).length;
+  const options = script.swapAt !== undefined && n >= script.swapAt ? script.swapped : script.options;
+  console.log(options.map((option) => 'OPTION: ' + option).join('\\n'));
 } else if (prompt.includes('Which one do you do')) {
   console.log('ACTION: 1' + '\\nEXPECT: ' + script.expect + '\\nCONCERN: ' + script.concern);
 } else {
@@ -129,6 +131,13 @@ test('on a world graph, a move goes where the place leads, and brings in reach w
   assert.match(routes[0], /stands at the beach/);
   assert.ok(!routes[0].includes('the phone'));
   assert.match(routes[1], /stands at the fork[\s\S]*the phone/);
+});
+
+test('on a world graph, a move toward a thing no path leads to looks at it, and the player stays where it stands', () => {
+  const { trace, prompts } = walkGraph({ target: '3', kind: 'go' });
+  assert.equal(trace[1].result, 'Reach the harbor before eight.');
+  const routes = prompts.filter((prompt) => prompt.startsWith('A player in a video game stands at'));
+  assert.match(routes[1], /stands at the beach/);
 });
 
 test('on a world graph, a use of a thing with no rules leaves a part of the design open', () => {
@@ -489,6 +498,13 @@ test('a step is one action done once: the options ask for no batch, and the worl
   const { prompts } = walk(SCRIPT, '--steps', '2');
   assert.ok(prompts.filter((prompt) => prompt.includes('What could you do')).every((prompt) => prompt.includes('one action done once, such as one chop, never a batch of repeats')));
   assert.ok(prompts.filter((prompt) => prompt.startsWith('You are the world')).every((prompt) => prompt.includes('An action that asks for many repeats, such as chopping every tree, plays only its first.')));
+});
+
+test('a habit runs the option that continues its move wherever the option stands, never the first by default', () => {
+  // The fifth options call is step 6, where the skill is confirmed and its move stands second.
+  const { trace } = walk({ ...SCRIPT, endAt: 9, read: [], answer: true, swapAt: 5, swapped: ['look at the sky', 'look at the HUD again'] }, '--steps', '6');
+  assert.equal(trace[5].skill, 'look at the HUD');
+  assert.equal(trace[5].action, 'look at the HUD again');
 });
 
 test('a habit step that gives a question up misses, and the habit stops until a deliberate pick wins it back', () => {

@@ -15,6 +15,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 ## The Base Script
 
 - `tools/scripts/thought-walk.mjs` in the installed package runs as `node node_modules/coentrify/src/tools/scripts/thought-walk.mjs --design <file> --model <command> --trace <file>`, with `--design` once per file of the design.
+- The script keeps the flags and the trace, and its parts stand in `tools/scripts/thought-walk/`, a file each: the loop, the memory, the struggle, the skills, a persona, the prompts, the world, the model and the words.
 - A model is a shell command that reads its prompt on standard input and prints its reply, so a project names its own, such as a small local model's runner.
 - `--world <graph.json>` walks a world graph of one part, a module or a feature, in place of the design, its looks and moves read by code ([World Graph](world-graph.md)).
 - `--world-model` gives the world a model of its own, the player's unless given.
@@ -113,6 +114,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A chop whose tree falls is a skill of one win, a second chop worded otherwise with a result alike confirms it, and a chop that surprised, or a chop with another result, does not.
 - A confirmed chop runs as a habit after a chop, with the option that chops, and never after a walk, nor with an option that inspects a stump of a tree.
 - A habit that missed loses a win, and one that held wins nothing.
+- A habit runs the option alike to its skill wherever it stands among the options, never the first by default.
 - A twelve-step walk whose habit starts at step 6 gives its question up at step 9, which misses, runs no habit at steps 10 and 11, and runs it again at 12.
 - A walk whose answers fall on its third and fifth steps confirms the move after its fifth, and its sixth step runs it as a habit with no pick prompt, the trace naming the skill and no miss.
 - Four unanswered tries of `where is the raft?` and its rephrasings, each finding a new place, build frustration of 1, 1.7, 2.2 and 2.5, and give nothing up.

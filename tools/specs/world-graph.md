@@ -56,6 +56,7 @@ The base script that compiles one part of a game's design, a module or a feature
 - Within reach are the place, what stands at it, the places it leads to, and each node at hand anywhere once the player has been where it comes to hand, and never a hidden node.
 - A model routes each action to a node within reach, or to none, and names it a look, a move or a use.
 - A look and a move are read from the graph by code, a look shows the values the node holds now and names the places its paths lead to.
+- A move toward a node the place has no path to is a look, and the player stays where it stands.
 - An action on nothing within reach finds nothing, and the answer names the place the player stands at, as a screen always shows it.
 - A use is played by a model from that node, its rules and the values within reach, and a use of a node with no rules leaves a part of the design open.
 - Code holds the values, and a change a model names applies only to a value the graph holds, so a rule never adds a thing.
@@ -79,6 +80,7 @@ The base script that compiles one part of a game's design, a module or a feature
 - On a world graph, the start and a look are read from the graph, and no model plays the world.
 - On a world graph, an action on nothing within reach finds nothing, and names the place the player stands at.
 - On a world graph, a move goes where the place leads, and brings in reach what comes to hand there.
+- On a world graph, a move toward a thing no path leads to looks at it, and the player stays where it stands.
 - On a world graph, a use of a thing with no rules leaves a part of the design open.
 - On a world graph, a use of a thing with rules is played from its rules alone, and can end the game.
 - On a world graph, a look shows the values a node holds, and the ongoing rules change them after every step.
