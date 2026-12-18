@@ -124,12 +124,16 @@ export function struggle(before, question, answered, result) {
 }
 
 export const prompts = {
-  ask: (state, taste = []) =>
-    `${PLAYER}\n\n${memory(state)}${taste.length === 0 ? '' : `\n\nYour taste in games, which shapes only the question you most want to chase, never what matters most:\n${list(taste)}`}\n\nWhich question on your mind matters most for what you are trying to do, and which one do you most want to chase right now? The two can differ. Does a fact you know already answer a question on your mind? Reply with three lines:\nMATTERS: <the number of a question on your mind, or none>\nQUESTION: <the number of a question on your mind, or a new question of at most 12 words>\nSETTLED: <the number of a question on your mind that a fact you know already answers, or none>`,
+  ask: (state) =>
+    `${PLAYER}\n\n${memory(state)}\n\nWhich question on your mind matters most for what you are trying to do, and which one do you most want to chase right now? The two can differ. Does a fact you know already answer a question on your mind? Reply with three lines:\nMATTERS: <the number of a question on your mind, or none>\nQUESTION: <the number of a question on your mind, or a new question of at most 12 words>\nSETTLED: <the number of a question on your mind that a fact you know already answers, or none>`,
+  chase: (state, matters, taste) =>
+    `${PLAYER}\n\n${memory(state)}${matters === null ? '' : `\n\nWhat matters most: ${matters}`}\n\nYour taste in games:\n${list(taste)}\n\nWhich question do you most want to chase right now? It can differ from what matters most. Your taste can pull you toward a thing you perceived that no question on your mind asks about yet: then it is a new question about it. Reply with one line:\nQUESTION: <the number of a question on your mind, or a new question of at most 12 words>`,
+  aim: (matters, action) =>
+    `A player of a video game wants to know: ${matters}\nThe player does: ${action}\n\nDoes the action help with that, even by a step on the way, such as moving toward a thing or searching where it may be, or is it a side trip for something else? Reply with one line:\nAIM: yes or no`,
   options: (state, question) =>
     `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}\n\nWhat could you do right now to find out? Only what a player can do: look around, move, use controls and things you have seen. Reply with up to ${MAX_OPTIONS} lines:\nOPTION: <one action of at most 10 words>`,
   pick: (state, question, options, matters) =>
-    `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}${matters === null || same(matters, question) ? '' : `\nWhat matters most: ${matters}`}\nYour options:\n${numbered(options)}\n\nWhich one do you do? Reply with ${matters === null || same(matters, question) ? 'three' : 'four'} lines:\nACTION: <the number of the option you pick>\nEXPECT: <what you expect to happen, in at most 12 words>\nCONCERN: <a worry about doing it, in at most 12 words, or none>${matters === null || same(matters, question) ? '' : '\nAIM: <yes if the action brings you closer to what matters most, even by a step on the way, no if it is a side trip>'}`,
+    `${PLAYER}\n\n${memory(state)}\n\nYour question: ${question}${matters === null || same(matters, question) ? '' : `\nWhat matters most: ${matters}`}\nYour options:\n${numbered(options)}\n\nWhich one do you do? Reply with three lines:\nACTION: <the number of the option you pick>\nEXPECT: <what you expect to happen, in at most 12 words>\nCONCERN: <a worry about doing it, in at most 12 words, or none>`,
   world: (design, log, action) =>
     `You are the world of the game described below. The player does an action, and you describe what the player perceives as a result, in one to three short present-tense sentences. Never hint, never describe what the player did not look at, never mention the description. The game holds only what the description states: never add a thing it leaves out, such as a clock, a time of day, a counter or a label. When the description does not say, give the plainest result and add a line UNDEFINED: <what the description leaves open>. A move along a way toward the next place the description names arrives there, when the description leaves the distance open, and names the distance open. When the game ends, add a line END: win or END: lose.\n\nThe game:\n${design}\n\nThe walk so far:\n${list(log.slice(-HISTORY))}\n\nThe action: ${action}`,
   route: (place, within, action) =>
@@ -286,9 +290,10 @@ function step(number, before, run) {
   let skill;
   const used = { ...state.used };
   if (action === undefined) {
-    const focus = ask(run.model, prompts.ask(state, run.persona?.picks ?? []));
+    const focus = ask(run.model, prompts.ask(state));
     matters = pointed(labeled(focus, 'MATTERS')[0], state.open) ?? null;
-    const chosen = labeled(focus, 'QUESTION')[0];
+    // A persona's taste reaches only a call of its own that picks what to chase, after what matters most is named.
+    const chosen = run.persona === undefined ? labeled(focus, 'QUESTION')[0] : labeled(ask(run.model, prompts.chase(state, matters, run.persona.picks)), 'QUESTION')[0];
     question = pointed(chosen, state.open) ?? chosen ?? state.open[0] ?? null;
     // A question a known fact already answers closes, unless the player still chases it or names it as mattering.
     settled = labeled(focus, 'SETTLED')
@@ -323,7 +328,9 @@ function step(number, before, run) {
       picked = { action: pointed(labeled(reply, 'ACTION')[0], options) ?? options[0], expect: labeled(reply, 'EXPECT')[0] ?? 'nothing in particular', concern: labeled(reply, 'CONCERN')[0] ?? null };
       // An action that brings the player closer to what matters most serves it, a step on the way included, though the
       // player set out to chase another question. A side trip serves the chased question alone.
-      serves = matters !== null && /^\W*y/i.test(labeled(reply, 'AIM')[0] ?? '') ? matters : question;
+      // A judge told only what matters and the action decides, since the player who chose a side trip argues it is
+      // on the way, and a judge told the chased question too favors it.
+      serves = matters !== null && !same(matters, question) && /^\W*y/i.test(labeled(ask(run.model, prompts.aim(matters, picked.action)), 'AIM')[0] ?? '') ? matters : question;
     } else {
       // A confirmed skill runs with no model call: its action, expecting what it showed before.
       picked = { action: skill.action, expect: `the answer to "${skill.question}", as before`, concern: null };

@@ -11,6 +11,7 @@ Players differ most in what they find worth chasing. A persona held to that one 
 - The Page - a title and a short list of flavor picks
 - The Taste - the one call a persona reaches
 - A Walk As A Persona - read beside the walk with no persona
+- The Calibration - a lure the taste wants, chased more
 
 ## The Page
 
@@ -24,6 +25,8 @@ Players differ most in what they find worth chasing. A persona held to that one 
 ## The Taste
 
 - The picks reach only the call that picks what to chase, the one primitive that judges whether a thing is interesting.
+- The call runs after the player has named what matters most, so taste never bends the goal.
+- Taste can pull the player toward a thing it perceived and holds no question about yet, since the questions on the mind come from readings with no taste.
 - What matters most, the options, the pick, the reading, the memory and the struggle stay those of the player with no persona.
 - Every line of the trace names the persona, and the Walk Tally names it in its first line.
 
@@ -32,6 +35,12 @@ Players differ most in what they find worth chasing. A persona held to that one 
 - A walk as a persona runs beside the walk with no persona over the same design, and the two traces are read side by side.
 - A difference between the two comes from taste alone, such as an explorer who leaves the ferry's deadline for the rocks.
 - A persona whose taste the game's flavors serve finds its way, and one the game leaves out shows where the game loses that kind of player, a signal held against the audience ([The Thought Walk: Signals](the-thought-walk-signals.md)).
+
+## The Calibration
+
+- A persona is trusted once walks as the persona chase a lure its taste wants, planted in a copy of the design, more often than walks with no persona do.
+- Each side runs at least two walks, since one pair of walks settles nothing.
+- A lure fits the taste it tests, such as tide pools of bottled story fragments for a lore hunter, which the player with no persona passes by.
 
 ## Related
 

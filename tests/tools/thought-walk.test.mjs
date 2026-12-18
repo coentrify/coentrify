@@ -28,6 +28,10 @@ if (prompt.startsWith('You are the world')) {
   console.log(script.passing ?? 'SET: none');
 } else if (prompt.startsWith('You are the rules')) {
   console.log(script.rules);
+} else if (prompt.startsWith('A player of a video game wants to know')) {
+  console.log('AIM: ' + (script.aim ?? 'no'));
+} else if (prompt.includes('Which question do you most want to chase right now? It can differ')) {
+  console.log('QUESTION: ' + (script.chase ?? script.question));
 } else if (prompt.includes('matters most for what you are trying to do')) {
   const asked = readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.includes('matters most for what you are trying to do')).length;
   const matters = script.mattersAt === undefined || script.mattersAt === asked ? script.matters ?? 'none' : 'none';
@@ -35,7 +39,7 @@ if (prompt.startsWith('You are the world')) {
 } else if (prompt.includes('What could you do')) {
   console.log(script.options.map((option) => 'OPTION: ' + option).join('\\n'));
 } else if (prompt.includes('Which one do you do')) {
-  console.log('ACTION: 1' + '\\nEXPECT: ' + script.expect + '\\nCONCERN: ' + script.concern + (script.aim ? '\\nAIM: ' + script.aim : ''));
+  console.log('ACTION: 1' + '\\nEXPECT: ' + script.expect + '\\nCONCERN: ' + script.concern);
 } else {
   const n = Number(readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.startsWith('"You play') && line.includes('You did:')).length);
   console.log('LEARNED: ' + (script.learned?.[n - 1] ?? 'fact ' + n) + '\\n' + script.read.map((question) => 'NEW: ' + question + ' ' + n).join('\\n') + (script.answer ? '\\nANSWERED: 1' : '') + '\\nFEEL: ' + script.feel + '\\nSURPRISE: ' + script.surprise);
@@ -208,7 +212,7 @@ test('a step that chases another question by an action on the way to what matter
   const { trace, prompts } = walk({ ...SCRIPT, matters: '1', aim: 'yes' });
   assert.equal(trace[1].serves, 'where is the harbor? 1');
   assert.equal(trace[1].distracted, false);
-  assert.ok(prompts.some((prompt) => prompt.includes('What matters most: where is the harbor? 1') && prompt.includes('AIM:')));
+  assert.ok(prompts.some((prompt) => prompt.includes('wants to know: where is the harbor? 1') && prompt.includes('AIM:')));
 });
 
 test('a question named as mattering most is kept past the cap, and dropped once it is left alone', () => {
@@ -409,19 +413,21 @@ test('a persona reads its name from its title, and each pick with the layer head
 });
 
 // Runs a three-step walk as the persona given.
-const walkAs = (text) => walkWith({ 'persona.md': text }, SCRIPT, '--steps', '3', '--persona', 'persona.md');
+const walkAs = (text, script = SCRIPT) => walkWith({ 'persona.md': text }, script, '--steps', '3', '--persona', 'persona.md');
 
-test('a persona reaches only the call that picks what to chase, and every line names it', () => {
+test('a persona reaches only a call of its own that picks what to chase, after what matters is named, and every line names it', () => {
   const plain = walk(SCRIPT, '--steps', '3');
   assert.ok(plain.prompts.every((prompt) => !prompt.includes('Your taste')));
   assert.ok(plain.trace.every((line) => line.persona === null));
   project.remove();
-  const result = walkAs(EXPLORER);
+  const result = walkAs(EXPLORER, { ...SCRIPT, chase: 'can I climb the rocks?' });
   assert.equal(result.status, 0, result.output);
   const tasted = result.prompts.filter((prompt) => prompt.includes('Your taste in games'));
-  assert.ok(tasted.length > 0);
-  assert.ok(tasted.every((prompt) => prompt.includes('matters most for what you are trying to do') && prompt.includes('- Open World (World Structure)')));
-  assert.ok(result.prompts.filter((prompt) => prompt.includes('Open World')).length === tasted.length);
+  assert.equal(tasted.length, 2);
+  assert.ok(tasted.every((prompt) => prompt.includes('Which question do you most want to chase right now') && prompt.includes('- Open World (World Structure)')));
+  assert.equal(result.prompts.filter((prompt) => prompt.includes('Open World')).length, tasted.length);
+  assert.ok(result.prompts.filter((prompt) => prompt.includes('matters most for what you are trying to do')).every((prompt) => !prompt.includes('Your taste')));
+  assert.deepEqual(result.trace.slice(1).map((line) => line.question), ['can I climb the rocks?', 'can I climb the rocks?']);
   assert.ok(result.trace.every((line) => line.persona === 'The Explorer'));
 });
 
@@ -430,4 +436,13 @@ test('a persona with no title, no pick or more than eight picks refuses with exi
   assert.equal(walkAs('# Nobody\n').status, 2);
   assert.equal(walkAs(`# Everything\n\n${Array.from({ length: 9 }, (_, index) => `- pick ${index}`).join('\n')}\n`).status, 2);
   assert.match(walkAs('# Nobody\n').output, /no persona: give it a title and 1 to 8 flavor picks/);
+});
+
+test('whether a step is on the way is judged by a call told only what matters and the action, never the chased question', () => {
+  const result = walk({ ...SCRIPT, question: 'can I climb the rocks?', matters: '1', aim: 'no' }, '--steps', '3');
+  const judged = result.prompts.filter((prompt) => prompt.startsWith('A player of a video game wants to know'));
+  assert.ok(judged.length > 0);
+  assert.ok(judged.every((prompt) => prompt.includes('wants to know: where is the harbor? 1') && prompt.includes('does: look at the HUD') && !prompt.includes('rocks') && !prompt.includes('a clock')));
+  assert.equal(result.trace[1].distracted, true);
+  assert.ok(result.prompts.filter((prompt) => prompt.includes('Which one do you do')).every((prompt) => !prompt.includes('AIM')));
 });

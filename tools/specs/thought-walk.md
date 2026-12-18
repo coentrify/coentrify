@@ -40,7 +40,8 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - Before each step, code recalls onto the mind up to three long-term facts that share a word with the questions on the mind or the last result, the most words shared first, then the most active.
 - A fact that shares two words with what matters most at a step is touched at the step, and weighs one more the first time.
 - A word is shared in its single form, `ferries` as `ferry`, `leaves` as `leave` and `reaching` as `reach`, and a common word, such as `the`, `what` or `now`, or one of two letters, shares nothing, while a number shares at any length.
-- The pick names whether its action brings the player closer to what matters most, a step on the way included, and a step whose action is a side trip from what matters is marked distracted, and a forgotten question that once mattered most is marked dropped.
+- When the player chases a question other than what matters most, a call of its own, told only what matters most and the action, judges whether the action helps with what matters, a step on the way included, such as a move toward a thing or a search where it may be.
+- A step whose action is a side trip from what matters is marked distracted, and a forgotten question that once mattered most is marked dropped.
 
 ## A Step
 
@@ -77,7 +78,8 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 
 - A persona's name is its page's `#` title, and each list item is a pick, named with the `##` layer heading above it in brackets, a link kept as its text alone.
 - A persona with no title, no pick or more than eight picks refuses with exit 2.
-- The picks stand in the prompt that names what matters most and what to chase, as the player's taste, which shapes only what to chase, and in no other prompt.
+- With a persona, a call of its own picks the question to chase, after the step's first call names what matters most, and the picks stand in that call as the player's taste and in no other prompt.
+- The taste can pull the player toward a thing it perceived that no question on its mind asks about yet, as a new question.
 - Each line of the trace names the persona in `persona`, or null.
 
 ## The Check
@@ -110,6 +112,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A result alike to an earlier one builds boredom from 1 to 1.7, and a new one fades it to 0.7.
 - A frustration of 1.4 is not told, a boredom of 1.5 is, and a walk that fails the same question with the same result tells the player both feelings from its fourth step and gives the question up at its fifth.
 - `# The Explorer` with a linked Make-Believe under Kind Of Play and Open World under World Structure reads as The Explorer, with `Make-Believe (Kind Of Play)` and `Open World (World Structure)`.
-- A walk as that persona puts its picks in every prompt that names what to chase and in no other, and every line names The Explorer, while a walk with no persona puts no taste in any prompt and names null.
+- A walk as that persona puts its picks in a chase prompt at every step after the first and in no other, the first call carrying no taste, chases the question that chase prompt names, and every line names The Explorer, while a walk with no persona puts no taste in any prompt and names null.
+- The judge of whether a step is on the way is told what matters most and the action, never the chased question or the expectation, an answer of no marks the step distracted, and the pick prompt asks no aim.
 - A persona with no title, one with no pick and one of nine picks each refuse with exit 2.
 - A missing model refuses with exit 2, a cap of 0 refuses with exit 2, and a failing model command stops the walk with exit 1.
