@@ -112,8 +112,8 @@ test('a design without a model, or a model without a design, refuses with exit 2
 
 test('memory counts the facts stored and recalled, and names a fact the player keeps losing', () => {
   const ferry = 'the ferry leaves at eight';
-  const output = walk([step(1, { stored: [ferry, 'sand is warm'] }), step(2, { recalled: [ferry], stored: [ferry] }), step(3, { recalled: [ferry, 'sand is warm'], stored: ['The ferry leaves  at eight'] })]).output;
-  assert.match(output, /## Memory\n\n4 facts left the mind for long-term memory, and 3 came back by recall\.\n\n- "the ferry leaves at eight" left the mind 3 times, a fact the player keeps losing/);
+  const output = walk([step(1, { stored: [ferry, 'sand is warm'] }), step(2, { recalled: [ferry], stored: [ferry] }), step(3, { recalled: [ferry, 'sand is warm'], stored: ['The ferry leaves  at eight'] }), step(4, { stored: [ferry] }), step(5, { stored: [ferry] })]).output;
+  assert.match(output, /## Memory\n\n6 facts left the mind for long-term memory, and 3 came back by recall\.\n\n- "the ferry leaves at eight" left the mind 5 times, a fact the player keeps losing/);
   assert.doesNotMatch(output, /"sand is warm" left the mind/);
   assert.doesNotMatch(walk([step(1, {})]).output, /## Memory/);
   const result = walk([step(1, { stored: 'sand' })]);

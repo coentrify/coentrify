@@ -44,7 +44,7 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 
 ### Next
 
-- The world from the design arrives at the next place the design names where it leaves a distance open, since a calibration walk walked north for twenty steps and never reached the fork, the world naming the distance open each time.
+- Skills calibrated on a walk long enough to repeat a task, since a walk of thirty steps on the lure design ran none.
 - A default walk runs with no persona and no context, as the test run did.
 - The runner takes any model behind one interface: a local model on the director's machine, a stand-in here.
 - The Thought Walk is rewritten around the loop, and the player may grow into a module or a tool of its own.

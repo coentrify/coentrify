@@ -12,7 +12,7 @@
 // questions after each step; the feeling of each step; each question left open at the end, or open past --stall steps (5 unless given);
 // each step whose action served something other than what mattered most; each question that once mattered most and was
 // forgotten; each question forgotten past the cap; each concern before an action; each surprise; each part the design left
-// undefined; the steps a skill ran; the facts that left the mind and came back, and each fact that left it three times or more; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Given the
+// undefined; the steps a skill ran; the facts that left the mind and came back, and each fact that left it five times or more; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Given the
 // design and a model, each question left open or stalled is traced to the design: a model names the phrase of the
 // design that answers it, code checks the phrase stands in the design, and a question the design answers is a miss
 // of the walk's world, such as a graph compiled without a value, listed apart from the findings on the design. Bad
@@ -27,7 +27,7 @@ const USAGE = 'usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats 
 const DEFAULT_STALL = 5;
 const DEFAULT_MAX_REPEATS = 10;
 // The times a fact leaves the player's mind before it counts as one the player keeps losing.
-const LOSSES = 3;
+const LOSSES = 5;
 const FLAGS = ['--stall', '--max-repeats', '--design', '--model'];
 const STANDARD = 'The Thought Walk: Findings, standards/tests/the-thought-walk-findings.md';
 
