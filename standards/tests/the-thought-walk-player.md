@@ -22,6 +22,7 @@ A need found by a player who knows nothing fits a newcomer, and a step small eno
 - The player reads the result: the facts it learned, the questions it answered, the new questions it has and how the result makes it feel.
 - The first step starts the game, and every need after it emerges from the loop, never from a list of needs.
 - Every reading carries a feeling, in a few words: a lot of space feels open, twenty attackers feel frightening.
+- Every fifth reading, the player also reflects: what it now believes about how the game works, at most two beliefs, which it holds and acts on like any fact.
 - A question can be about how a thing feels or looks, and the world answers from what the design states, such as a timing held to the numbers of a feel standard ([Jump Feel](../gamedev/jump-feel.md)).
 - A default walk has no persona and no context. A persona, a short list of flavor picks, enters only at what is interesting enough to chase ([The Thought Walk: Personas](the-thought-walk-personas.md)).
 

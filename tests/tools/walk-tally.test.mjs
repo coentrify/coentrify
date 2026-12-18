@@ -239,3 +239,18 @@ test('with --ends beside a design and a model, the run asks the model which new 
   assert.match(output, /Open ends: 1 added to design\.md\./);
   assert.match(readFileSync(join(project.root, 'design.md'), 'utf8'), /## Open Ends\n\n- how far off the wolves are\n$/);
 });
+
+test('the beliefs are listed with their steps, and given the design, one it contradicts at a phrase it holds is a misconception', () => {
+  project = new Project();
+  const steps = [step(1, {}), step(5, { beliefs: ['the saw needs an operator', 'the clock runs on its own'] }), step(10, { beliefs: ['the raft needs twelve planks'] })];
+  project.write('walk.jsonl', `${steps.map((line) => JSON.stringify(line)).join('\n')}\n`).write('design.md', '# Last Ferry\n\n- The saw cuts a log into six planks on its own.\n- The clock runs on its own.\n');
+  project.write('weigh.mjs', `let text = ''; process.stdin.on('data', (chunk) => (text += chunk)); process.stdin.on('end', () => { const replies = ${JSON.stringify({ 'the saw needs an operator': 'VERDICT: contradicted\nWHERE: The saw cuts a log into six planks on its own', 'the clock runs on its own': 'VERDICT: backed\nWHERE: The clock runs on its own', 'the raft needs twelve planks': 'VERDICT: contradicted\nWHERE: the raft floats on ten' })}; const hit = Object.keys(replies).find((belief) => text.includes('The belief: ' + belief)); console.log(hit ? replies[hit] : 'ANSWERED: no\\nWHERE: none'); });`);
+  const { status, output } = project.run('walk-tally.mjs', 'walk.jsonl', '--design', 'design.md', '--model', `${process.execPath} ${join(project.root, 'weigh.mjs')}`);
+  assert.equal(status, 0, output);
+  assert.match(output, /## Beliefs\n\n- step 5: the saw needs an operator\n- step 5: the clock runs on its own\n- step 10: the raft needs twelve planks\n/);
+  assert.match(output, /## Misconceptions\n\n- "the saw needs an operator", at step 5, which the design contradicts: "The saw cuts a log into six planks on its own"\n$/);
+  assert.doesNotMatch(walk([step(1, {})]).output, /## Beliefs/);
+  const shapeless = walk([step(1, { beliefs: 'one' })]);
+  assert.equal(shapeless.status, 1);
+  assert.match(shapeless.output, /has no beliefs list of text/);
+});

@@ -4,13 +4,15 @@
 import { MAX_HOPES, dreamed } from './dream.mjs';
 import { MAX_STAKES, learnedAt, recalledAt, remember, settle, tied } from './memory.mjs';
 import { ask } from './model.mjs';
-import { MAX_NEW, MAX_OPTIONS, prompts } from './prompts.mjs';
+import { MAX_BELIEFS, MAX_NEW, MAX_OPTIONS, prompts } from './prompts.mjs';
 import { learn, missed, skilled } from './skills.mjs';
 import { struggle } from './struggle.mjs';
 import { described, queried } from './world.mjs';
 import { key, labeled, pointed, same, similar } from './words.mjs';
 
 const START = 'start the game';
+// The steps between two reflections, a few, so a belief rests on what the player has seen since the last.
+const REFLECT = 5;
 
 // The player before the first step: nothing known, nothing asked, and no place yet.
 export const fresh = () => ({ facts: [], long: [], skills: [], tries: [], results: [], frustration: 0, boredom: 0, open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], stakes: {}, place: null, visited: [], values: {}, hopes: [], kinds: [], dreamt: [], closed: [] });
@@ -74,13 +76,18 @@ function choose(state, question, matters, run) {
 function reading(number, state, run, turn, world, recall) {
   const { question, matters, settled, used, options, skill, picked, serves } = turn;
   const { result } = world;
-  const reply = ask(run.model, prompts.read(state, picked.action, picked.expect, result, run.seed !== undefined));
+  // Every few steps the player reflects: what it now believes about how the game works, from all it knows, a belief
+  // it acts on as on any fact, and one the Walk Tally weighs against the design.
+  const reflecting = number % REFLECT === 0;
+  const reply = ask(run.model, prompts.read(state, picked.action, picked.expect, result, run.seed !== undefined, reflecting));
+  const beliefs = reflecting ? labeled(reply, 'BELIEF').slice(0, MAX_BELIEFS) : [];
   // A dreaming player names what it hopes will happen, and the judge of the next outcome weighs it.
   const hope = run.seed === undefined ? null : (labeled(reply, 'HOPE')[0] ?? null);
   const answered = labeled(reply, 'ANSWERED')
     .map((value) => pointed(value, state.open))
     .filter((text) => text !== undefined);
   const learned = labeled(reply, 'LEARNED').slice(0, MAX_NEW);
+  const knows = [...learned, ...beliefs];
   const added = labeled(reply, 'NEW').slice(0, MAX_NEW);
   const open = state.open.filter((known) => !answered.some((text) => same(known, text)) && !settled.some((text) => same(known, text)));
   const felt = struggle(state, question, answered, result);
@@ -92,10 +99,10 @@ function reading(number, state, run, turn, world, recall) {
   const surprise = /^y/i.test(labeled(reply, 'SURPRISE')[0] ?? '');
   const weight = 1 + (answered.length > 0 ? 1 : 0) + (surprise ? 1 : 0);
   // A learned fact that says the same as one in long-term memory brings that one back onto the mind.
-  const known = learned.map((text) => state.long.find((fact) => similar(fact.text, text)));
+  const known = knows.map((text) => state.long.find((fact) => similar(fact.text, text)));
   const minded = settle(
     state.facts,
-    learned.map((text, index) => learnedAt(text, number, weight, known[index])),
+    knows.map((text, index) => learnedAt(text, number, weight, known[index])),
     run.facts,
   );
   const miss = missed(skill, result, felt.gaveUp);
@@ -117,6 +124,7 @@ function reading(number, state, run, turn, world, recall) {
       set: world.set ?? [],
       undefined: world.undefined,
       learned,
+      beliefs,
       answered,
       settled,
       skill: skill?.action ?? null,

@@ -35,12 +35,14 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - Memory counts the facts that left the mind for long-term memory and the ones that came back by recall, and names each fact that left the mind five times or more, one the player keeps losing and a candidate to keep in view, since two facts learned a step against a cap of eight cycle most facts off the mind a few times.
 - Struggle names the step where frustration and boredom each peaked, and lists each question the player gave up with its step, a part the player could not steer.
 - Learning, in a walk of four steps or more, counts the questions answered and the habits run in the first half of the steps against the last half, the middle step of an odd walk left out, and says whether the player answers more, fewer or as many as the walk goes on.
+- Beliefs lists each belief the player formed with its step.
 - Skills counts the steps a habit ran against all steps, and lists each with its action and its skill, naming a habit that missed its known result as one kept past its use.
 - Dreams, in a dream walk, counts the outcomes dreamed and the hopes the judge fulfilled, delayed, twisted and left aside, lists each step with its kind and reason, and names a judge that fulfilled more than half the hopes as one that grants every wish, and one that fulfilled fewer than a quarter as one that withholds every payoff. Dreams also counts the owed threads the judge closed, and lists each with its step and the words that closed it.
 - Given `--aloud`, a Think-Aloud heading follows the findings with a paragraph a step in the player's words: what matters most, the question, the act as a habit or a pick with what it expected, the worry, what it saw, learned and felt, and each question it gave up. Each line closes as a sentence, its own question mark kept, and a clause inside a sentence opens in lower case unless it opens with a word such as I.
 - A question is stalled once it stays open for `--stall` steps, 5 unless given.
 - An act counts as one act whatever its case and spacing, and is repeated past its limit at more than `--max-repeats` times, 10 unless given.
 - Given the design and a model, each question left unanswered or stalled is traced: the model names the phrase of the design that gives the player a way to find the answer in the game, and code checks that one line of the design holds the phrase.
+- Given the design and a model, each belief is weighed against the design: the model names it backed, contradicted or open with the phrase that settles it, and a belief contradicted at a phrase one line of the design holds is listed under Misconceptions with the phrase.
 - A fact the design keeps and shows the player nowhere, such as a time with no clock on screen, gives no way, and its question stays a finding.
 - A question about the player's own choice asks for no fact, so the trace names it a choice, and it stays a finding and joins no Open Ends.
 - The trace takes a model stronger than the walk's, since the cheapest one misread a slot shown empty as no answer.
@@ -70,6 +72,7 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - A limit of 0 and an unknown flag refuse with exit 2.
 - Given the design, an open question the design answers is a miss of the world, and one it does not stays a finding.
 - A design without a model, or a model without a design, refuses with exit 2.
+- Three beliefs at two steps are listed with their steps, a belief contradicted at a phrase the design holds is a misconception, one backed and one contradicted at a phrase the design lacks are not, a trace with no belief has no Beliefs heading, and a beliefs field that is no list refuses, naming it.
 - With `--ends`, an undefined part and an unanswered question join the design's Open Ends, a second run adds none, and a missing design refuses with exit 2.
 - A question the trace names a choice stays under Unanswered and joins no Open Ends, while a question beside it does.
 - Given a model, of four ends numbered with one listed first, the new ones it names as repeating a lower number are left out, a pairing upward or past the list drops nothing, and a single end asks no model.

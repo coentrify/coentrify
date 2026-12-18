@@ -61,7 +61,7 @@ export function fault(step) {
   if (step.persona !== undefined && step.persona !== null && !isText(step.persona)) {
     return 'has a persona that is no text';
   }
-  const list = ['open', 'forgotten', 'undefined', 'stored', 'recalled', 'gaveUp'].find((field) => !isTexts(step[field] ?? []) || (field === 'open' && !Array.isArray(step.open)));
+  const list = ['open', 'forgotten', 'undefined', 'stored', 'recalled', 'gaveUp', 'beliefs'].find((field) => !isTexts(step[field] ?? []) || (field === 'open' && !Array.isArray(step.open)));
   return list === undefined ? undefined : `has no ${list} list of text`;
 }
 
@@ -124,6 +124,7 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
     concerns: steps.filter((step) => isText(step.concern)).map((step) => ({ step: step.step, action: step.action, concern: step.concern })),
     surprises: steps.filter((step) => step.surprise === true).map((step) => ({ step: step.step, expect: step.expect, result: step.result })),
     undefined: steps.flatMap((step) => (step.undefined ?? []).map((part) => ({ part, step: step.step }))),
+    beliefs: steps.flatMap((step) => (step.beliefs ?? []).map((belief) => ({ belief, step: step.step }))),
     repeated: [...acts.values()].filter(({ count }) => count > maxRepeats),
     stall,
     maxRepeats,
@@ -137,6 +138,24 @@ export const tracing = (question, design) =>
 // game, at a phrase that stands in the design, is a miss of the walk's world, and moves out of the findings on the
 // design. A fact the design keeps and shows the player nowhere stays a finding, and so does a question about the
 // player's own choice, which no fact of the design closes.
+// The prompt that weighs a belief the player formed against the design.
+export const weighing = (belief, design) =>
+  `A player of a video game formed the belief below about how the game works. Does the game design below back the belief, contradict it, or leave it open? A belief the design states nothing about is open. Reply with two lines:\nVERDICT: backed, contradicted or open\nWHERE: <a phrase of at most 12 words copied word for word from the design that backs or contradicts it, or none>\n\nThe belief: ${belief}\n\nThe design:\n${design}`;
+
+// Weighs each belief against the design: one the design contradicts, at a phrase that stands in the design, is a
+// misconception, a thing the design lets a player believe wrongly.
+export function weighed(found, design, ask) {
+  const misconceptions = [];
+  for (const { belief, step } of found.beliefs) {
+    const reply = ask(weighing(belief, design));
+    const where = reply.match(/^\W*WHERE\W*:\s*(.+)$/im)?.[1]?.trim();
+    if (/^\W*VERDICT\W*:\s*contra/im.test(reply) && where !== undefined && sourced(where, design)) {
+      misconceptions.push({ belief, step, where });
+    }
+  }
+  return { ...found, misconceptions };
+}
+
 export function traced(found, design, ask) {
   const asked = [...new Set([...found.unanswered, ...found.stalled.map(({ question }) => question)].map(key))];
   const misses = new Map();
@@ -173,6 +192,8 @@ export function report(found) {
       lines.push('', `## ${title}`, '', ...items.map((item) => `- ${item}`));
     }
   };
+  section('Beliefs', found.beliefs.map(({ belief, step }) => `step ${step}: ${belief}`));
+  section('Misconceptions', (found.misconceptions ?? []).map(({ belief, step, where }) => `"${belief}", at step ${step}, which the design contradicts: "${where}"`));
   section('Missed By The World', (found.misses ?? []).map(({ question, where }) => `"${question}", which the design answers: "${where}"`));
   section('Unanswered', found.unanswered.map((question) => `"${question}", open at the end`));
   section('Stalled', found.stalled.map(({ question, from }) => `"${question}", open from step ${from} for ${found.stall} steps or more`));
@@ -386,7 +407,7 @@ if (isEntryPoint(import.meta.url)) {
     }
     return result.stdout;
   };
-  const final = designPath === undefined ? found : traced(found, readFileSync(designPath, 'utf8'), ask);
+  const final = designPath === undefined ? found : weighed(traced(found, readFileSync(designPath, 'utf8'), ask), readFileSync(designPath, 'utf8'), ask);
   process.stdout.write(report(final));
   if (flags.includes('--aloud')) {
     process.stdout.write(aloud(steps));

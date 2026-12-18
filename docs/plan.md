@@ -34,8 +34,7 @@ Dream walking, `--dream <seed>`, calibrated on a lighthouse seed: the third walk
 Systems that cover parts of the player, and what to take from each, most valuable first.
 
 - Grammar-constrained output, as llama.cpp and Outlines force it, keeps a tiny model on format on every call.
-- A surprise computed in code from the expectation and the result, with a filter for noise that keeps surprising without mattering.
-- Reflection that turns many facts into an understanding of the game, as in Generative Agents and Cradle.
+- A filter for a surprise that matters to nothing, the noisy screen that keeps surprising, waits on a walk that shows one: none of 31 surprises across four walks did, and word overlap with the questions took a pack's paws for noise, so the filter is a judgment for the reading's own call.
 - The learning slope across skill levels, as PlayCraft measures it, waits on a veteran player beside a new one (Later Uses), since the Walk Tally reads it within one walk.
 - Personas checked against real players' traces before their differences count, as in the work on procedural personas.
 - The walk is ahead of all of these in one way: memory in code, the model only for the new, and findings read off the loop's tension.

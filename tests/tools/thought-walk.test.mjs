@@ -48,7 +48,7 @@ if (prompt.startsWith('You are the world')) {
   console.log('ACTION: 1' + '\\nEXPECT: ' + script.expect + '\\nCONCERN: ' + script.concern);
 } else {
   const n = Number(readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.startsWith('"You play') && line.includes('You did:')).length);
-  console.log('LEARNED: ' + (script.learned?.[n - 1] ?? 'fact ' + n) + '\\n' + script.read.map((question) => 'NEW: ' + question + ' ' + n).join('\\n') + (script.answer ? '\\nANSWERED: 1' : '') + '\\nFEEL: ' + script.feel + '\\nSURPRISE: ' + script.surprise + (prompt.includes('HOPE:') ? '\\nHOPE: ' + (script.hope ?? 'a ship comes home') + ' ' + n : ''));
+  console.log('LEARNED: ' + (script.learned?.[n - 1] ?? 'fact ' + n) + '\\n' + script.read.map((question) => 'NEW: ' + question + ' ' + n).join('\\n') + (script.answer ? '\\nANSWERED: 1' : '') + '\\nFEEL: ' + script.feel + '\\nSURPRISE: ' + script.surprise + (prompt.includes('HOPE:') ? '\\nHOPE: ' + (script.hope ?? 'a ship comes home') + ' ' + n : '') + (prompt.includes('BELIEF:') ? '\\nBELIEF: the clock runs on its own ' + n + '\\nBELIEF: a second belief\\nBELIEF: a third belief' : ''));
 }
 `;
 
@@ -665,4 +665,15 @@ test('past the cap a question that mattered most outlasts fresher asides by two 
   const late = { goal: 0, 'aside 1': 7, 'aside 2': 7, 'aside 3': 7 };
   assert.deepEqual(remember(open, ['aside 4'], 4, late, 8, { goal: 5 }).forgotten, ['goal']);
   assert.deepEqual(remember(open, ['aside 4'], 4, late, 8, { goal: 4 }).forgotten, ['goal']);
+});
+
+test('every fifth step the player names at most two beliefs about how the game works, held on the mind as facts and kept apart in the trace', () => {
+  const { trace, prompts } = walk({ ...SCRIPT, endAt: 20 }, '--steps', '6');
+  const reads = prompts.filter((prompt) => prompt.includes('You perceive:'));
+  assert.ok(reads[4].includes('BELIEF: <what you now believe about how this game works, from all you know, in at most 15 words, at most 2>'));
+  assert.ok(reads.filter((prompt, index) => index !== 4).every((prompt) => !prompt.includes('BELIEF:')));
+  assert.deepEqual(trace[4].beliefs, ['the clock runs on its own 5', 'a second belief']);
+  assert.ok(trace.filter((line) => line.step !== 5).every((line) => line.beliefs.length === 0));
+  assert.ok(!trace[4].learned.includes('a second belief'));
+  assert.ok(trace[4].mind.includes('the clock runs on its own 5'));
 });

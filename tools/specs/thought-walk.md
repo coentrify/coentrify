@@ -102,6 +102,8 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A pick that names no outcome takes the first, and a dream with no outcome finds nothing.
 - The facts of the picked outcome join the world, each that says the same as a known fact, or as an earlier one of the outcome, left out.
 - The reading of a dream walk asks for a HOPE line, and code keeps the latest four.
+- Every fifth step, the reading also asks for at most two BELIEF lines, what the player now believes about how the game works.
+- A belief joins the facts as one learned at its step, and the trace names the step's beliefs in `beliefs`, apart from `learned`, an empty list at any other step.
 - Each line of the trace names the hope in `hope`, and the outcomes, the pick, the hope's kind, the reason, the facts added and the threads closed in `dream`, both null outside a dream walk.
 - At the end, the dreamed file holds the seed's title, its keywords, limits and flavors as lists, every fact the world holds under The World, and under Open Ends each keyword the world does not hold yet, each open end of the seed no fact closes yet, and each question the player left open.
 - A dreamed design is a seed: its facts under The World are the world a dream starts from, and its Open Ends are threads the world owes until a fact holds half an end's words or the judge names one closed.
@@ -153,6 +155,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A dream walk answers with the outcome the judge picks, asks no world prompt, and names the outcomes, the pick, the hope's kind and why.
 - The facts of a picked outcome join the world, a fact that says the same as a known one left out, and the next dream and the dreamed file hold them.
 - A dreaming player names a hope at each reading, the judge sees the latest four, the limits and the flavors, the dream is told a fact that runs on its own keeps running, and a walk on a made world asks for no hope.
+- Every fifth reading alone asks for beliefs, the first two are kept, held on the mind and named in `beliefs` apart from `learned`, and every other step names none.
 - A judge whose pick names no outcome takes the first, and a dream with no outcome finds nothing.
 - A keyword is owed until a fact holds half its words, and the dream and the judge name the owed.
 - A thread the judge names closed by its number with words of the picked outcome is owed no more and leaves the dreamed file's Open Ends, though no fact holds half its words, a closing with no words or with words the outcome lacks closes nothing, a thread closed twice is listed once, a number past the list closes nothing, and a judge owed nothing is asked for no CLOSES line.
