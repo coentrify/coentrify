@@ -375,6 +375,7 @@ function step(number, before, run) {
       surprise,
       recalled: recalled.map((fact) => fact.text),
       stored: [...back.stored, ...minded.stored].map((fact) => fact.text),
+      mind: minded.short.map((fact) => fact.text),
       frustration: felt.frustration,
       boredom: felt.boredom,
       gaveUp: felt.gaveUp,

@@ -270,6 +270,8 @@ test('a walk keeps the facts on the mind under their cap, stores the rest, and r
   assert.equal(status, 0, output);
   assert.deepEqual(trace[2].stored, ['the ferry leaves at dusk']);
   assert.deepEqual(trace[3].recalled, ['the ferry leaves at dusk']);
+  assert.deepEqual(trace[2].mind, ['sand is warm', 'gulls cry']);
+  assert.ok(trace.every((line) => line.mind.length <= 2));
   const asks = prompts.filter((prompt) => prompt.includes('matters most for what you are trying to do'));
   assert.ok(asks[1].includes('the ferry leaves at dusk'));
   assert.ok(asks[2].includes('the ferry leaves at dusk'));

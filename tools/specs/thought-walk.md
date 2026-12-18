@@ -46,7 +46,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - Every later step asks the player for the question that matters most, by number or none, the one question it most wants to chase, a question a fact it knows already answers, by number or none, up to three options, and the pick with what it expects and any concern, the word none read as no concern.
 - The world from the design, briefed with the design and the last twelve steps of the walk, answers the action with what the player perceives and nothing the design leaves out, with a line for each part the design leaves open and a line for the game's end.
 - A move along a way toward the next place the design names arrives there where the design leaves the distance open, and names the distance open, so a walk never stalls on a way of no length.
-- Each line of the trace names the facts recalled before the step and the facts moved to long-term memory in it.
+- Each line of the trace names the facts recalled before the step, the facts moved to long-term memory in it, and the facts on the mind after it in `mind`.
 - The player reads the result into the facts it learned, the questions it answered by number, at most two new questions, how it makes the player feel and whether it was surprised.
 - A question the step pursued stays on the mind until it is answered.
 - A question a known fact already answers closes, apart from the one chased and the one that matters most, and the trace names it settled.
@@ -85,6 +85,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A question named settled leaves the mind, and one named settled while the player chases it stays.
 - Two facts of a southern beach with tide pools say the same, two facts of a ferry's time and a deadline do not, and `fact 1` and `fact 2` do not.
 - A fact learned that says the same as a long-term one brings the long-term one back, its own words, and adds no copy.
+- The trace's `mind` holds the facts on the mind after each step, never more than the cap.
 - With `--facts 2`, the first fact moves to long-term memory at the third step, the trace names it stored, and a question about it recalls it at the fourth, where it stands in the prompt again.
 - A step that chases another question by an action on the way to what matters most is not distracted.
 - A question that keeps mattering is kept past the cap, and one named once and then left alone is dropped.
