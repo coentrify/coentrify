@@ -29,7 +29,7 @@ export const prompt = (design) =>
   `Compile the game design below into a graph of everything a player can perceive or act on. Use only what the design states, and leave out anything it does not state. Reply with JSON alone, in this shape:
 {"start": "<the id of the place the player starts in>",
  "nodes": [{"id": "<a short id>", "name": "<a short name, such as the beach>",
-   "is": "<what the player sees or reads of it, in one or two sentences, never how the design introduces it>",
+   "is": "<what the player sees or reads of it, in one or two sentences, never how the design introduces it, and the text it shows word for word, such as the words on a card or a sign, a part that changes written as {name} of the value in state that holds it, such as {planks}>",
    "at": "<the id of the place it stands at, or null for a place and for a thing at hand anywhere>",
    "leads": ["<for a place, the id of a place the player can go to from it>"],
    "anywhere": <true if it is always on screen or at hand, such as a HUD or a phone, else false>,
@@ -74,7 +74,7 @@ export function parse(reply) {
 
 // Asks a stronger model to review a compiled graph both ways and reply the corrected graph.
 export const review = (graph, design) =>
-  `Below are a game design and a graph compiled from it. Review the graph both ways. Every fact of the design that a player could perceive or act on stands in the graph: each place, thing and part of the HUD, each path, each value with its value at the start, such as an empty held item, each rule, each ongoing rule, and each hidden value the rules need, such as the time of day when nothing on screen shows it. And the graph holds nothing the design does not state. Reply with the corrected graph as JSON alone, in the same shape, each node's source a phrase copied word for word from the design.
+  `Below are a game design and a graph compiled from it. Review the graph both ways. Every fact of the design that a player could perceive or act on stands in the graph: each place, thing and part of the HUD, each path, each value with its value at the start, such as an empty held item, each rule, each ongoing rule, and each hidden value the rules need, such as the time of day when nothing on screen shows it. The text a thing shows, such as the words on a card or a sign, stands word for word in what the node is, never in its rules, and a part of it that changes stands as {name} of the value in state that holds it, such as {planks}. And the graph holds nothing the design does not state. Reply with the corrected graph as JSON alone, in the same shape, each node's source a phrase copied word for word from the design.
 
 The design:
 ${design}
@@ -203,14 +203,18 @@ export function initial(graph) {
   return Object.fromEntries(graph.nodes.map((node) => [node.id, { ...(node.state ?? {}) }]));
 }
 
-// What the player perceives on looking at a node: its perception, the values it holds now, the names of what stands
-// at it and of the places its paths lead to.
+// What the player perceives on looking at a node: its perception, with each {name} in it read from the value it
+// names, the other values it holds now, the names of what stands at it and of the places its paths lead to.
 export function look(graph, node, now = initial(graph)) {
   const name = (id) => graph.nodes.find((other) => other.id === id)?.name;
-  const held = Object.entries(now[node.id] ?? {}).map(([key, value]) => `${key}: ${value}`);
+  const values = now[node.id] ?? {};
+  const shows = node.is.replace(/\{([^{}]+)\}/g, (whole, key) => (Object.hasOwn(values, key.trim()) ? String(values[key.trim()]) : whole));
+  const held = Object.entries(values)
+    .filter(([key]) => !node.is.includes(`{${key}}`))
+    .map(([key, value]) => `${key}: ${value}`);
   const shown = graph.nodes.filter((other) => other.at === node.id && !other.hidden).map((other) => other.name);
   const paths = node.leads.map(name).filter(Boolean);
-  return `${node.is}${held.length === 0 ? '' : ` ${held.join(', ')}.`}${shown.length === 0 ? '' : ` You see ${shown.join(', ')}.`}${paths.length === 0 ? '' : ` Paths lead to ${paths.join(', ')}.`}`;
+  return `${shows}${held.length === 0 ? '' : ` ${held.join(', ')}.`}${shown.length === 0 ? '' : ` You see ${shown.join(', ')}.`}${paths.length === 0 ? '' : ` Paths lead to ${paths.join(', ')}.`}`;
 }
 
 // Applies the lines SET: <node id>.<name> = <value> of a reply to the values, each only where the node already holds

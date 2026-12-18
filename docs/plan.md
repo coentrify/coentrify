@@ -44,5 +44,4 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 
 ### Next
 
-- A compiled graph can put the text a thing shows in its rules, such as the opening card's goal, so a look at it reads nothing: the World Graph's compile and review keep what a player reads in what the node is.
 - The proof from the director's project, folded in as lessons.

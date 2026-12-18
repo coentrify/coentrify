@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
 import { Project } from './project.mjs';
-import { apply, check, initial, look, reach, sourced } from '../../tools/scripts/world-graph.mjs';
+import { apply, check, initial, look, prompt, reach, review, sourced } from '../../tools/scripts/world-graph.mjs';
 
 let project;
 afterEach(() => {
@@ -148,4 +148,15 @@ test('a review with no graph leaves the compile standing', () => {
 test('a missing argument refuses with exit 2', () => {
   project = new Project();
   assert.equal(project.run('world-graph.mjs', '--design', 'design.md').status, 2);
+});
+
+test('the compile and the review ask for the text a thing shows word for word in what the node is, never in its rules', () => {
+  assert.match(prompt('a card'), /"is": "[^"]*the text it shows word for word, such as the words on a card or a sign/);
+  assert.match(review({ start: 'beach', nodes: [] }, 'a card'), /The text a thing shows, such as the words on a card or a sign, stands word for word in what the node is, never in its rules/);
+});
+
+test('a look reads each {name} in what a node is from the value it names, and lists only the values the text does not show', () => {
+  const node = { id: 'goal', name: 'the goal line', is: 'Build the raft: {planks} of 12 planks. {nails} nails.', at: null, leads: [], state: { planks: '0', rested: 'no' } };
+  const graph = { start: 'goal', nodes: [node] };
+  assert.equal(look(graph, node, { goal: { planks: '3', rested: 'no' } }), 'Build the raft: 3 of 12 planks. {nails} nails. rested: no.');
 });

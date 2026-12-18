@@ -25,7 +25,7 @@ The base script that compiles one part of a game's design, a module or a feature
 
 - A graph names the place the player starts at, and holds nodes.
 - A node is anything the player can perceive or act on: a place, a thing, a part of the HUD.
-- A node holds its id, its name, what the player sees or reads of it, the place it stands at, the places it leads to, whether it is at hand anywhere and from which place, its values, its rules, its ongoing rules, and its source.
+- A node holds its id, its name, what the player sees or reads of it, the text it shows word for word included, a part that changes written as `{name}` of the value that holds it, the place it stands at, the places it leads to, whether it is at hand anywhere and from which place, its values, its rules, its ongoing rules, and its source.
 - A value is what the design gives a node that can change, such as a clock's time or the planks held, with its value at the start.
 - An ongoing rule runs on its own as time passes, such as a clock that advances.
 - A hidden node holds what the rules need and the player cannot perceive, such as the time of day in a game with no clock on screen.
@@ -65,6 +65,8 @@ The base script that compiles one part of a game's design, a module or a feature
 
 ## The Check
 
+- The compile and the review ask for the text a thing shows word for word in what the node is, never in its rules, a part that changes as `{name}` of its value.
+- A look reads each `{name}` in what a node is from the value it names, and lists only the values the text does not show.
 - A compiled graph is written, and a node whose source is not in the design is dropped as made up.
 - A node whose source is not in the design is sent back once, and kept when its new source stands in the design.
 - A hidden node keeps without a perception, and a shown one without it is dropped.
