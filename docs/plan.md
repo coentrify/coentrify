@@ -44,6 +44,5 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 
 ### Next
 
-- A text world's counts drift, such as a plank counter that jumped from one to seven, so a part that counts walks on its world graph.
 - The Thought Walk is rewritten around the loop, and the player may grow into a module or a tool of its own, brought to the director as a proposal once the calibration is in.
 - The proof from the director's project, folded in as lessons.

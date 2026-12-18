@@ -485,7 +485,7 @@ function acted(run, state, action, byId) {
   const kind = (labeled(route, 'KIND')[0] ?? 'look').toLowerCase().match(/look|go|use/)?.[0] ?? 'look';
   const plain = { undefined: [], end: null, values: now, set: [], kind };
   if (target === undefined) {
-    return { ...plain, result: 'Nothing like that is within reach.', target: null };
+    return { ...plain, result: `Nothing like that is within reach at ${here.name}.`, target: null };
   }
   if (kind === 'go' && here.leads.includes(target.id)) {
     return { ...plain, result: look(graph, target, now), place: target.id, visited: [...new Set([...state.visited, target.id])], target: target.id };

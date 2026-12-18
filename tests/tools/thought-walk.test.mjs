@@ -116,9 +116,9 @@ test('on a world graph, the start and a look are read from the graph, and no mod
   assert.ok(!prompts.some((prompt) => prompt.startsWith('You are the world')));
 });
 
-test('on a world graph, an action on nothing within reach finds nothing', () => {
+test('on a world graph, an action on nothing within reach finds nothing, and names the place the player stands at', () => {
   const { trace } = walkGraph({ target: 'none', kind: 'look' });
-  assert.equal(trace[1].result, 'Nothing like that is within reach.');
+  assert.equal(trace[1].result, 'Nothing like that is within reach at the beach.');
   assert.equal(trace[1].target, null);
 });
 

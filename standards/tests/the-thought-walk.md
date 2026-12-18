@@ -23,6 +23,7 @@ The world is the text of the design, a graph of one of its parts, or the build, 
 
 - The text is a model briefed fresh with the design, such as the wiki or a game design document, and the walk so far: the default, and the fast first pass over a whole design.
 - A graph of one part, a module or a feature, answers its looks and moves in code where the part's precision matters, such as what its HUD shows ([World Graph](../../tools/specs/world-graph.md)).
+- A part that counts, such as planks gathered toward a raft, walks on its graph, since the text drifts on a count and the graph holds it in code.
 - A graph is never compiled for a whole game, since a small part compiles and reviews reliably, and a person can own its graph.
 - The build answers through its own screen and inputs once the game runs (Not Yet Implemented, [Issue 403](https://github.com/coentrify/coentrify/issues/403)).
 - The world never hints, and never describes what the player did not look at.
