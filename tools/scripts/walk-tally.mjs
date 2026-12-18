@@ -121,18 +121,23 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
 }
 
 export const tracing = (question, design) =>
-  `A player of a video game asked the question below and found no answer while playing. Does the game design below give the player a way to find the answer in the game, such as something on screen, a thing to look at or a message? A fact the design keeps but shows the player nowhere, such as a time of day with no clock on screen, gives no way. A way also counts when it shows the question rests on a wrong belief, such as a held item slot shown empty for a question about the item held. A question about the player's own choice, such as whether to go now or later, asks for no fact: reply no. Reply with two lines:\nANSWERED: yes or no\nWHERE: <a phrase of at most 12 words copied word for word from the design that shows the player the answer, or none>\n\nThe question: ${question}\n\nThe design:\n${design}`;
+  `A player of a video game asked the question below and found no answer while playing. Does the game design below give the player a way to find the answer in the game, such as something on screen, a thing to look at or a message? A fact the design keeps but shows the player nowhere, such as a time of day with no clock on screen, gives no way. A way also counts when it shows the question rests on a wrong belief, such as a held item slot shown empty for a question about the item held. A question about the player's own choice, such as whether to go now or later, asks for no fact: reply choice. Reply with two lines:\nANSWERED: yes, no or choice\nWHERE: <a phrase of at most 12 words copied word for word from the design that shows the player the answer, or none>\n\nThe question: ${question}\n\nThe design:\n${design}`;
 
 // Traces each question left open or stalled to the design: one the design gives the player a way to answer in the
 // game, at a phrase that stands in the design, is a miss of the walk's world, and moves out of the findings on the
-// design. A fact the design keeps and shows the player nowhere stays a finding.
+// design. A fact the design keeps and shows the player nowhere stays a finding, and so does a question about the
+// player's own choice, which no fact of the design closes.
 export function traced(found, design, ask) {
   const asked = [...new Set([...found.unanswered, ...found.stalled.map(({ question }) => question)].map(key))];
   const misses = new Map();
+  const choices = [];
   for (const text of asked) {
     const question = [...found.unanswered, ...found.stalled.map((each) => each.question)].find((each) => key(each) === text);
     const reply = ask(tracing(question, design));
     const answered = /^\W*ANSWERED\W*:\s*y/im.test(reply);
+    if (/^\W*ANSWERED\W*:\s*ch/im.test(reply)) {
+      choices.push(question);
+    }
     const where = reply.match(/^\W*WHERE\W*:\s*(.+)$/im)?.[1]?.trim();
     if (answered && where !== undefined && sourced(where, design)) {
       misses.set(text, { question, where });
@@ -143,6 +148,7 @@ export function traced(found, design, ask) {
     unanswered: found.unanswered.filter((question) => !misses.has(key(question))),
     stalled: found.stalled.filter(({ question }) => !misses.has(key(question))),
     misses: [...misses.values()],
+    choices,
   };
 }
 
@@ -214,7 +220,7 @@ export function report(found) {
 // A design with the walk's open ends under its Open Ends heading: each part it left undefined and each question left
 // open that it does not answer, each once, so a dream walk from the design owes them (The Thought Walk: Dream Walking).
 export function withEnds(design, found) {
-  const ends = [...found.undefined.map(({ part }) => part), ...found.unanswered];
+  const ends = [...found.undefined.map(({ part }) => part), ...found.unanswered.filter((question) => !(found.choices ?? []).some((choice) => key(choice) === key(question)))];
   const rows = design.split('\n');
   const at = rows.findIndex((row) => /^##\s+open ends\s*$/i.test(row));
   const known = new Set(rows.filter((row) => /^\s*-\s+/.test(row)).map((row) => row.replace(/^\s*-\s+/, '').trim().toLowerCase()));

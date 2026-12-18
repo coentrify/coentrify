@@ -25,7 +25,8 @@ Dream walking, `--dream <seed>`, calibrated on a lighthouse seed: the third walk
 
 - A survival seed, a fire to keep through a frozen night, drifted into a mystery: the player left the fire for ten steps and it never faded, so a fact that runs on its own now keeps running, and the judge is told the flavors. The second survival walk held the pressure, low coals and wet wood and a pack closing in, with three hopes fulfilled, one delayed and seven twisted, at the edge of the balance and fit for a tense night.
 - As personas, the Lore Hunter's walk balanced at five fulfilled, six delayed and one twisted. The Racer still chased the journal in a cozy mystery, a seed with no race in it, which reads as a fit of seed and player, never a fault of the walk.
-- A dreamed design walked on a made world, or compiled by the World Graph, closes the loop from a dream to a design.
+- The loop runs: the survival design, walked as a made world, gave 17 open ends through the tally's `--ends`, and a dream from it answered the pack's size and the ledge's ridge in play. Code closed only 2 of the 17 by half their words, so the judge now names the threads its pick closes.
+- Open ends written by the tally repeat one gap in other words, the wolves' distance four times.
 
 ### What Others Built
 

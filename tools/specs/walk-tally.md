@@ -39,7 +39,7 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - An act counts as one act whatever its case and spacing, and is repeated past its limit at more than `--max-repeats` times, 10 unless given.
 - Given the design and a model, each question left unanswered or stalled is traced: the model names the phrase of the design that gives the player a way to find the answer in the game, and code checks that one line of the design holds the phrase.
 - A fact the design keeps and shows the player nowhere, such as a time with no clock on screen, gives no way, and its question stays a finding.
-- A question about the player's own choice asks for no fact, and stays a finding.
+- A question about the player's own choice asks for no fact, so the trace names it a choice, and it stays a finding and joins no Open Ends.
 - The trace takes a model stronger than the walk's, since the cheapest one misread a slot shown empty as no answer.
 - A question the design answers moves to Missed By The World with its phrase, a miss of the walk's world such as a graph compiled without a value, and out of Unanswered and Stalled.
 - Given `--ends`, each part left undefined and each question still unanswered after the trace joins the design's Open Ends, once each whatever its case, at the end of that list or in a new Open Ends section at the end of the design, and the tally prints how many it added.
@@ -66,4 +66,5 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - Given the design, an open question the design answers is a miss of the world, and one it does not stays a finding.
 - A design without a model, or a model without a design, refuses with exit 2.
 - With `--ends`, an undefined part and an unanswered question join the design's Open Ends, a second run adds none, and a missing design refuses with exit 2.
+- A question the trace names a choice stays under Unanswered and joins no Open Ends, while a question beside it does.
 - An open end joins the end of an Open Ends list that stands before another section, and one already listed in another case is not added.

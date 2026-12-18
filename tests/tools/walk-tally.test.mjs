@@ -170,6 +170,16 @@ test('with --ends, each part left undefined and each question left open joins th
   assert.equal(project.run('walk-tally.mjs', 'walk.jsonl', '--ends', 'missing.md').status, 2);
 });
 
+test('a question the trace names the player\'s own choice stays a finding and joins no Open Ends, since no fact of the design closes it', () => {
+  project = new Project();
+  project.write('walk.jsonl', `${JSON.stringify(step(1, { open: ['should I gather the juniper?', 'how far is the ridge?'] }))}\n`).write('design.md', '# Last Ember\n\n## The World\n\n- a fire burns\n');
+  project.write('tracer.mjs', tracer({ 'should I gather the juniper?': 'ANSWERED: choice\nWHERE: none' }));
+  const { status, output } = project.run('walk-tally.mjs', 'walk.jsonl', '--design', 'design.md', '--model', `${process.execPath} ${join(project.root, 'tracer.mjs')}`, '--ends', 'design.md');
+  assert.equal(status, 0, output);
+  assert.match(output, /## Unanswered\n\n- "should I gather the juniper\?", open at the end\n- "how far is the ridge\?", open at the end/);
+  assert.match(readFileSync(join(project.root, 'design.md'), 'utf8'), /## Open Ends\n\n- how far is the ridge\?\n$/);
+});
+
 test('open ends join the end of an Open Ends list that stands before another section', () => {
   const found = { undefined: [{ part: 'the pass\'s length', step: 1 }], unanswered: ['a storm'] };
   const { design, added } = withEnds('# A\n\n## Open Ends\n\n- a storm\n\n## Notes\n\n- n\n', found);
