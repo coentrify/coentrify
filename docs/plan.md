@@ -21,12 +21,11 @@ The walk becomes a player that learns, built from one loop and its memory, never
 
 ### Dream Walking
 
-Dream walking, `--dream <seed>`, calibrates with personas against a judge that grants every wish. The first walk, from a lighthouse seed, showed three things to calibrate:
+Dream walking, `--dream <seed>`, calibrated on one seed, a lighthouse: with the threads the seed owes and the judge's own picks in its brief, the third walk fulfilled four hopes, delayed four and twisted three in a rhythm of delays and payoffs, brought the storm and the lost ship in by its second step, and widened past the cottage.
 
-- The judge drifted toward granting: half the hopes fulfilled, five of the last six.
-- A keyword never came: the storm of the seed was absent after twelve steps.
-- The dream narrowed: the player kept to one room, and the world added ever smaller details, down to a notch in a wall.
-- The owed threads and the judge's own picks brought the storm at step four and widened the world past the cottage, but overcorrected to eight twists of twelve and one hope fulfilled, so the judge is told a payoff is due after a run of twists, and the next walk checks the balance.
+- Calibration goes on with personas, so the judge is seen against players of other tastes.
+- A second seed of another genre shows whether the balance holds beyond a cozy mystery.
+- A dreamed design walked on a made world, or compiled by the World Graph, closes the loop from a dream to a design.
 
 ### What Others Built
 
