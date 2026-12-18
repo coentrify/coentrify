@@ -254,15 +254,20 @@ export function skilled(skills, question) {
 }
 
 // The skills after an action answered questions: an action that answers a question alike again wins once more, and
-// any other answer starts a skill of one win, which joins the confirmed skills only once it wins again.
+// any other answer starts a skill of one win, which joins the confirmed skills only once it wins again. A skill wins
+// at most once a step, so one step that answers two questions alike confirms nothing.
 export function learn(skills, action, answered) {
   const next = skills.map((each) => ({ ...each }));
+  const won = new Set();
   for (const question of answered) {
     const known = next.find((each) => same(each.action, action) && similar(each.question, question));
     if (known === undefined) {
-      next.push({ question, action, wins: 1 });
-    } else {
+      const skill = { question, action, wins: 1 };
+      next.push(skill);
+      won.add(skill);
+    } else if (!won.has(known)) {
       known.wins += 1;
+      won.add(known);
     }
   }
   return next;

@@ -347,7 +347,7 @@ test('a recalled fact is touched at its step and grows stronger, up to a weight 
   assert.deepEqual(back.map(({ text, touched, weight }) => [text, touched, weight]), [['the ferry leaves at dusk', 4, 2], ['the ferry office is shut', 4, 4]]);
 });
 
-test('an action that answers a question alike a second time becomes a confirmed skill, and one win is no skill', () => {
+test('an action that answers a question alike a second time becomes a confirmed skill, and one win is no skill, nor one step that answers two alike', () => {
   const once = learn([], 'look at the phone', ['what time is it now?']);
   assert.deepEqual(once, [{ question: 'what time is it now?', action: 'look at the phone', wins: 1 }]);
   assert.equal(skilled(once, 'what time is it now?'), undefined);
@@ -356,6 +356,9 @@ test('an action that answers a question alike a second time becomes a confirmed 
   assert.equal(skilled(twice, 'What time is it now?').action, 'look at the phone');
   assert.equal(skilled(twice, 'where is the harbor?'), undefined);
   assert.equal(learn(once, 'look at the sky', ['what time is it now?']).length, 2);
+  const together = learn([], 'look at the phone', ['what time is it now?', 'what time is it?']);
+  assert.deepEqual(together, [{ question: 'what time is it now?', action: 'look at the phone', wins: 1 }]);
+  assert.equal(learn(once, 'look at the phone', ['what time is it?', 'what time is it now?'])[0].wins, 2);
 });
 
 test('a confirmed skill runs its action with no options and no pick, and the trace names it', () => {

@@ -61,6 +61,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 
 - An action that answered questions is noted with each question, one win each.
 - An action that answers a question alike to one it answered before wins once more, and a skill of two wins or more is confirmed.
+- A skill wins at most once a step, so one step that answers two questions alike confirms nothing.
 - A step whose chased question is alike to a confirmed skill's question runs that skill's action, the one with the most wins first, with no options and no pick, expecting the answer it gave before and naming no concern.
 - The skill's step serves the chased question, and the trace names the skill's action in `skill`, or null.
 
@@ -105,6 +106,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A pick names its option by number, and an answer by number closes the first question on the mind.
 - A concern of none is no concern, and the step limit ends the walk.
 - A player with no option left stops the walk, and the last line names why.
+- One step whose action answers `what time is it now?` and `what time is it?` together starts a skill of one win, and a later step answering both wins it once.
 - An action that answered a question once is no skill, the same action answering a question alike again confirms it, case aside, and another action on the same question starts a skill of its own.
 - With the same question answered by the same action twice, the sixth step runs the skill: no options and no pick prompt, and the trace names the action.
 - Four failed tries of `where is the raft?` and its rephrasings build frustration of 1, 1.7, 2.2 and 2.5, and the fourth gives the question up.
