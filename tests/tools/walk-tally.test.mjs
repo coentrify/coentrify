@@ -133,6 +133,16 @@ test('the steps a habit ran are counted and listed with the action and the skill
   assert.doesNotMatch(walk([step(1, {})]).output, /## Skills/);
 });
 
+test('a dream walk counts the hopes the judge fulfilled, delayed and twisted, and names a judge that grants most wishes', () => {
+  const dream = (hope, why) => ({ dream: { outcomes: ['a', 'b'], pick: 1, hope, why, added: [] } });
+  const output = walk([step(1, dream('delayed', 'builds anticipation')), step(2, dream('fulfilled', 'pays off')), step(3, dream(null, null)), step(4, { dream: { outcomes: [], pick: null, hope: null, why: null, added: [] } })]).output;
+  assert.match(output, /## Dreams\n\nOf 3 outcomes dreamed, the judge fulfilled a hope at 1, delayed one at 1, twisted one at 0, and left the hopes aside at 1\.\n\n- step 1: delayed, builds anticipation\n- step 2: fulfilled, pays off\n- step 3: no hope\n/);
+  assert.doesNotMatch(output, /grants every wish/);
+  assert.match(walk([step(1, dream('fulfilled', 'x')), step(2, dream('fulfilled', 'y')), step(3, dream('twisted', 'z'))]).output, /The judge fulfilled more than half the hopes, a judge that grants every wish\./);
+  assert.doesNotMatch(walk([step(1, dream('fulfilled', 'x')), step(2, dream('delayed', 'y'))]).output, /grants every wish/);
+  assert.doesNotMatch(walk([step(1, { dream: null })]).output, /## Dreams/);
+});
+
 test('struggle names the peaks of frustration and boredom, and each question given up', () => {
   const output = walk([step(1, { frustration: 1, boredom: 0 }), step(2, { frustration: 1.7, boredom: 1 }), step(3, { frustration: 0.8, boredom: 0.7, gaveUp: ['where is the raft?'] })]).output;
   assert.match(output, /## Struggle\n\nFrustration peaked at 1\.7 at step 2\.\nBoredom peaked at 1 at step 2\.\n\n- "where is the raft\?", given up at step 3 after four tries the world met with nothing new, a dead end/);

@@ -12,7 +12,7 @@
 // questions after each step; the feeling of each step; each question left open at the end, or open past --stall steps (5 unless given);
 // each step whose action served something other than what mattered most; each question that once mattered most and was
 // forgotten; each question forgotten past the cap; each concern before an action; each surprise; each part the design left
-// undefined; the peaks of frustration and boredom and each question given up; the steps a skill ran; the facts that left the mind and came back, and each fact that left it five times or more; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Given the
+// undefined; the peaks of frustration and boredom and each question given up; the steps a skill ran; in a dream walk, the hopes the judge fulfilled, delayed and twisted, and a judge that fulfilled more than half; the facts that left the mind and came back, and each fact that left it five times or more; and each act repeated past --max-repeats times (10 unless given), case and spacing aside. Given the
 // design and a model, each question left open or stalled is traced to the design: a model names the phrase of the
 // design that answers it, code checks the phrase stands in the design, and a question the design answers is a miss
 // of the walk's world, such as a graph compiled without a value, listed apart from the findings on the design. Bad
@@ -98,6 +98,7 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
     gaveUp: steps.flatMap((step) => (step.gaveUp ?? []).map((question) => ({ question, step: step.step }))),
     peak: (field) => steps.reduce((top, step) => (typeof step[field] === 'number' && step[field] > (top?.value ?? 0) ? { step: step.step, value: step[field] } : top), undefined),
     skilled: steps.filter((step) => isText(step.skill)).map((step) => ({ step: step.step, skill: step.skill, action: step.action, missed: step.missed === true })),
+    dreamed: steps.filter((step) => step.dream !== null && typeof step.dream === 'object' && Array.isArray(step.dream.outcomes) && step.dream.outcomes.length > 0).map((step) => ({ step: step.step, hope: step.dream.hope ?? null, why: step.dream.why ?? null })),
     persona: steps.find((step) => isText(step.persona))?.persona ?? null,
     steps: steps.length,
     ending: last?.done ?? (last?.end ? `the game's end, a ${last.end}` : 'the step limit'),
@@ -178,6 +179,16 @@ export function report(found) {
   }
   if (found.skilled.length > 0) {
     lines.push('', '## Skills', '', `${found.skilled.length} of ${found.steps} steps ran a habit, with no model call for the pick.`, '', ...found.skilled.map(({ step, skill, action, missed }) => `- step ${step}: "${action}", the skill "${skill}"${missed ? ', which missed its known result, a habit kept past its use' : ''}`));
+  }
+  if (found.dreamed.length > 0) {
+    const count = (kind) => found.dreamed.filter(({ hope }) => hope === kind).length;
+    const granted = count('fulfilled');
+    lines.push('', '## Dreams', '', `Of ${found.dreamed.length} outcomes dreamed, the judge fulfilled a hope at ${granted}, delayed one at ${count('delayed')}, twisted one at ${count('twisted')}, and left the hopes aside at ${count(null)}.`);
+    // A judge that grants most hopes flatters the player, and a reward that always comes as expected stops landing.
+    if (granted * 2 > found.dreamed.length) {
+      lines.push('', 'The judge fulfilled more than half the hopes, a judge that grants every wish.');
+    }
+    lines.push('', ...found.dreamed.map(({ step, hope, why }) => `- step ${step}: ${hope ?? 'no hope'}${why === null ? '' : `, ${why}`}`));
   }
   section('Dropped', found.dropped.map(({ question, step }) => `"${question}", once what mattered most, forgotten at step ${step}`));
   section('Forgotten', found.forgotten.map(({ question, step }) => `"${question}", forgotten at step ${step}, past the cap`));

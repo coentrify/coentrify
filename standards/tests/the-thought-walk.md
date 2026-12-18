@@ -10,6 +10,7 @@ A builder knows the product and walks past the gaps a newcomer falls into, and a
 
 - The Player - a loop, a memory in code, skills, a struggle and a small model
 - The World - the text, a graph of one part, or the build
+- Dream Walking - a world dreamed from a seed as the player plays
 - The Findings - read off the loop by code, and refined like any new work
 - The Calibration - a planted gap, found first
 
@@ -29,6 +30,10 @@ The world is the text of the design, a graph of one of its parts, or the build, 
 - The world never hints, and never describes what the player did not look at.
 - The world adds nothing the design leaves out, such as a clock on a phone the design gives no clock, since an invented thing hides the gap a walk is for.
 - The world names each part the design leaves open, and ends the game at a win or a loss.
+
+## Dream Walking
+
+A walk with no made world dreams one up from a seed of keywords, limits and flavors as the player plays, a judge picking each outcome for the long run, and writes it as a draft design ([The Thought Walk: Dream Walking](the-thought-walk-dream-walking.md)).
 
 ## The Findings
 

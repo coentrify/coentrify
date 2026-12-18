@@ -10,6 +10,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - Skills - an action confirmed twice, run with no model call
 - Struggle - frustration, boredom and a question given up
 - A Persona - flavor picks for what to chase
+- Dream Walking - a world dreamed from a seed, each outcome judged for the long run
 - The Check - the cases
 
 ## The Base Script
@@ -20,6 +21,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - `--world <graph.json>` walks a world graph of one part, a module or a feature, in place of the design, its looks and moves read by code ([World Graph](world-graph.md)).
 - `--world-model` gives the world a model of its own, the player's unless given.
 - `--steps` limits the walk, 40 unless given, `--cap` the questions on the mind, 4 unless given, and `--facts` the facts on the mind, 8 unless given.
+- `--dream <seed.md> --dreamed <file>` dreams the world from a seed in place of the design, and writes it to the dreamed file as a draft design ([The Thought Walk: Dream Walking](../../standards/tests/the-thought-walk-dream-walking.md)).
 - `--persona <file>` walks as a persona ([The Thought Walk: Personas](../../standards/tests/the-thought-walk-personas.md)).
 - Another stack builds the walk from this spec, and a project that needs one of its own marks `thought-walk` as `customized` under `checks` in `coentrify.json`.
 - The cases under The Check run against the base script in coentrify's own tests, with a scripted fake model.
@@ -87,6 +89,18 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - The taste can pull the player toward a thing it perceived that no question on its mind asks about yet, as a new question.
 - Each line of the trace names the persona in `persona`, or null.
 
+## Dream Walking
+
+- A seed's name is its page's `#` title, and its keywords, limits and flavors are the list items under the `##` headings Keywords, Limits and Flavors, a link kept as its text alone, and any other heading's items left out.
+- A seed with no title or no keyword refuses with exit 2, and so does a dream with no dreamed file, or a dream beside a design or a world graph.
+- The world model offers up to three outcomes for each action, the start included, each a line `OUTCOME: <what the player perceives> | <a fact> | <a fact>`, told the seed, every fact the world holds and the walk so far.
+- A judge, the world model, picks one, told the seed's limits, the player's hopes, how the player feels and the outcomes, and names whether it fulfills, delays or twists a hope, and why.
+- A pick that names no outcome takes the first, and a dream with no outcome finds nothing.
+- The facts of the picked outcome join the world, each that says the same as a known fact, or as an earlier one of the outcome, left out.
+- The reading of a dream walk asks for a HOPE line, and code keeps the latest four.
+- Each line of the trace names the hope in `hope`, and the outcomes, the pick, the hope's kind, the reason and the facts added in `dream`, both null outside a dream walk.
+- At the end, the dreamed file holds the seed's title, its keywords, its limits and every fact the world holds.
+
 ## The Check
 
 - A walk starts the game, writes a line per step, and ends at the game's end.
@@ -128,3 +142,9 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - The judge of whether a step is on the way is told what matters most and the action, never the chased question or the expectation, an answer of no marks the step distracted, and the pick prompt asks no aim.
 - A persona with no title, one with no pick and one of nine picks each refuse with exit 2.
 - A missing model refuses with exit 2, a cap of 0 refuses with exit 2, and a failing model command stops the walk with exit 1.
+- A seed reads its name, keywords, limits and flavors, and leaves out the items of any other heading.
+- A dream walk answers with the outcome the judge picks, asks no world prompt, and names the outcomes, the pick, the hope's kind and why.
+- The facts of a picked outcome join the world, a fact that says the same as a known one left out, and the next dream and the dreamed file hold them.
+- A dreaming player names a hope at each reading, the judge sees the latest four and the limits, and a walk on a made world asks for no hope.
+- A judge whose pick names no outcome takes the first, and a dream with no outcome finds nothing.
+- A dream with no dreamed file, beside a design, or from a seed with no title or no keyword refuses with exit 2.

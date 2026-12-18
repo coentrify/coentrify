@@ -15,6 +15,7 @@ The Tests standards: test design.
 - [Test The System Behind A Mock](test-the-system-behind-a-mock.md) - a spec test of its own for the real system. Where no test can run, a spec and recorded manual tests are the proof
 - [The Gap Analysis Of Docs, Specs And Cases](the-gap-analysis-of-docs-specs-and-cases.md) - every spec line has one case at the lowest level, every case a line, and a check that cannot fail is removed
 - [The Thought Walk](the-thought-walk.md) - a player who knows nothing walks the design in a loop of questions, options and results, its memory in code and each step a small model's
+- [The Thought Walk: Dream Walking](the-thought-walk-dream-walking.md) - the world dreamed up from a seed as the player plays, each outcome the one most entertaining in the long run
 - [The Thought Walk: Findings](the-thought-walk-findings.md) - the trace read by code into the tension and the findings, each refined so its answer fits the product
 - [The Thought Walk: Personas](the-thought-walk-personas.md) - a kind of player, a short list of flavor picks given only to the step that picks what to chase
 - [The Thought Walk: Signals](the-thought-walk-signals.md) - every finding a signal, refined toward the design, the visuals, the HUD, the context, the persona or the walk itself

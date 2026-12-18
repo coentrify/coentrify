@@ -2,7 +2,7 @@
 // The Thought Walk: runs a player that knows nothing through a game's design, one baby step at a time, and
 // writes the trace the Walk Tally reads (The Thought Walk).
 //
-// usage: thought-walk.mjs (--design <file> [--design <file>...] | --world <graph>) --model <command>
+// usage: thought-walk.mjs (--design <file> [--design <file>...] | --world <graph> | --dream <seed> --dreamed <file>) --model <command>
 //        [--world-model <command>] --trace <file> [--steps <n>] [--cap <n>] [--facts <n>] [--persona <file>]
 //
 // The parts stand in the thought-walk folder beside this script:
@@ -14,6 +14,7 @@
 // - persona.mjs - a short list of flavor picks that reaches only the call that picks what to chase
 // - prompts.mjs - each phase's brief, a fresh one with the player's memory alone
 // - world.mjs - the world from the design's text, or from a world graph of one part (World Graph)
+// - dream.mjs - dream walking: the world dreamed up from a seed as the player plays, written as a draft design
 // - model.mjs - a model is a shell command that reads its prompt on standard input and prints its reply
 // - words.mjs - how code reads a reply and tells whether two texts say the same
 //
@@ -22,17 +23,19 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
+import { design, seed } from './thought-walk/dream.mjs';
 import { fresh, next, step } from './thought-walk/loop.mjs';
 import { MAX_PICKS, persona } from './thought-walk/persona.mjs';
 
 export { recall, recalledAt, remember, settle } from './thought-walk/memory.mjs';
+export { outcome, seed } from './thought-walk/dream.mjs';
 export { persona } from './thought-walk/persona.mjs';
 export { prompts } from './thought-walk/prompts.mjs';
 export { learn, skilled } from './thought-walk/skills.mjs';
 export { moods, struggle } from './thought-walk/struggle.mjs';
 export { alike, labeled, pointed, related, similar, words } from './thought-walk/words.mjs';
 
-const USAGE = 'usage: thought-walk.mjs (--design <file> [--design <file>...] | --world <graph>) --model <command> [--world-model <command>] --trace <file> [--steps <n>] [--cap <n>] [--facts <n>] [--persona <file>]';
+const USAGE = 'usage: thought-walk.mjs (--design <file> [--design <file>...] | --world <graph> | --dream <seed> --dreamed <file>) --model <command> [--world-model <command>] --trace <file> [--steps <n>] [--cap <n>] [--facts <n>] [--persona <file>]';
 const DEFAULT_STEPS = 40;
 const DEFAULT_CAP = 4;
 const DEFAULT_FACTS = 8;
@@ -46,7 +49,7 @@ function flags(args) {
   const values = { design: [] };
   for (let index = 0; index < args.length; index += 2) {
     const [flag, value] = [args[index], args[index + 1]];
-    if (value === undefined || !['--design', '--world', '--model', '--world-model', '--trace', '--steps', '--cap', '--facts', '--persona'].includes(flag)) {
+    if (value === undefined || !['--design', '--world', '--dream', '--dreamed', '--model', '--world-model', '--trace', '--steps', '--cap', '--facts', '--persona'].includes(flag)) {
       refuse(USAGE, 2);
     }
     if (flag === '--design') {
@@ -87,10 +90,11 @@ function count(value, fallback, flag) {
 
 if (isEntryPoint(import.meta.url)) {
   const values = flags(process.argv.slice(2));
-  if ((values.design.length === 0) === (values.world === undefined) || values.model === undefined || values.trace === undefined) {
+  const worlds = [values.design.length > 0, values.world !== undefined, values.dream !== undefined].filter(Boolean).length;
+  if (worlds !== 1 || (values.dream === undefined) !== (values.dreamed === undefined) || values.model === undefined || values.trace === undefined) {
     refuse(USAGE, 2);
   }
-  const missing = [...values.design, ...(values.world === undefined ? [] : [values.world]), ...(values.persona === undefined ? [] : [values.persona])].find((path) => !existsSync(path));
+  const missing = [...values.design, ...[values.world, values.dream, values.persona].filter((path) => path !== undefined)].find((path) => !existsSync(path));
   if (missing !== undefined) {
     refuse(`${missing} is no file. ${USAGE}`, 2);
   }
@@ -102,7 +106,11 @@ if (isEntryPoint(import.meta.url)) {
     cap: count(values.cap, DEFAULT_CAP, '--cap'),
     facts: count(values.facts, DEFAULT_FACTS, '--facts'),
     persona: values.persona === undefined ? undefined : persona(readFileSync(values.persona, 'utf8')),
+    seed: values.dream === undefined ? undefined : seed(readFileSync(values.dream, 'utf8')),
   };
+  if (run.seed !== undefined && (run.seed.name === null || run.seed.keywords.length === 0)) {
+    refuse(`${values.dream} is no seed: give it a title and keywords as list items under a Keywords heading, with Limits and Flavors as you need. ${USAGE}`, 2);
+  }
   if (run.persona !== undefined && (run.persona.name === null || run.persona.picks.length === 0 || run.persona.picks.length > MAX_PICKS)) {
     refuse(`${values.persona} is no persona: give it a title and 1 to ${MAX_PICKS} flavor picks as list items, under the layer headings of Game Flavors. ${USAGE}`, 2);
   }
@@ -126,5 +134,8 @@ if (isEntryPoint(import.meta.url)) {
       break;
     }
   }
-  console.log(`thought-walk: the walk ended at ${ending}. The trace is ${values.trace}.`);
+  if (run.seed !== undefined) {
+    writeFileSync(values.dreamed, design(run.seed, state.dreamt));
+  }
+  console.log(`thought-walk: the walk ended at ${ending}. The trace is ${values.trace}.${run.seed === undefined ? '' : ` The dreamed design is ${values.dreamed}.`}`);
 }

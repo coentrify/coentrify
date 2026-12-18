@@ -1,6 +1,7 @@
 // The loop of the Thought Walk: every step recalls, focuses on a question, chooses an action, has the world answer
 // it, and reads the result, each phase a fresh brief to a model with the player's memory alone (The Thought Walk:
 // The Player).
+import { MAX_HOPES, dreamed } from './dream.mjs';
 import { MAX_WEIGHT, recalledAt, remember, settle } from './memory.mjs';
 import { ask } from './model.mjs';
 import { MAX_NEW, MAX_OPTIONS, prompts } from './prompts.mjs';
@@ -12,7 +13,7 @@ import { TIED, key, labeled, pointed, same, similar, words } from './words.mjs';
 const START = 'start the game';
 
 // The player before the first step: nothing known, nothing asked, and no place yet.
-export const fresh = () => ({ facts: [], long: [], skills: [], tries: [], results: [], frustration: 0, boredom: 0, open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], place: null, visited: [], values: {} });
+export const fresh = () => ({ facts: [], long: [], skills: [], tries: [], results: [], frustration: 0, boredom: 0, open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], place: null, visited: [], values: {}, hopes: [], dreamt: [] });
 
 // Recall before the step: long-term facts that the questions on the mind or the last result bring back.
 function recalling(before, number, run) {
@@ -80,7 +81,9 @@ function choose(state, question, matters, run) {
 function reading(number, state, run, turn, world, recall) {
   const { question, matters, settled, used, options, skill, picked, serves } = turn;
   const { result } = world;
-  const reply = ask(run.model, prompts.read(state, picked.action, picked.expect, result));
+  const reply = ask(run.model, prompts.read(state, picked.action, picked.expect, result, run.seed !== undefined));
+  // A dreaming player names what it hopes will happen, and the judge of the next outcome weighs it.
+  const hope = run.seed === undefined ? null : (labeled(reply, 'HOPE')[0] ?? null);
   const answered = labeled(reply, 'ANSWERED')
     .map((value) => pointed(value, state.open))
     .filter((text) => text !== undefined);
@@ -137,7 +140,11 @@ function reading(number, state, run, turn, world, recall) {
       forgotten: kept.forgotten,
       dropped: kept.forgotten.filter((text) => mattered.includes(key(text))),
       end: world.end,
+      hope,
+      dream: world.dream ?? null,
     },
+    hopes: hope === null ? state.hopes : [...state.hopes, hope].slice(-MAX_HOPES),
+    dreamt: world.dreamt ?? state.dreamt,
     used: kept.used,
     mattered,
     facts: minded.short,
@@ -168,13 +175,13 @@ export function step(number, before, run) {
     }
     turn = { ...focused, ...chosen };
   }
-  const world = run.graph === undefined ? described(run, state, turn.picked.action) : queried(run, state, turn.picked.action, number === 1);
+  const world = run.seed !== undefined ? dreamed(run, state, turn.picked.action) : run.graph === undefined ? described(run, state, turn.picked.action) : queried(run, state, turn.picked.action, number === 1);
   return reading(number, state, run, turn, world, recall);
 }
 
 // The player after a step, carried to the next.
 export function next(state, outcome) {
-  const { line, used, mattered, place, visited, values, facts, long, skills, tries } = outcome;
+  const { line, used, mattered, place, visited, values, facts, long, skills, tries, hopes, dreamt } = outcome;
   return {
     facts,
     long,
@@ -192,5 +199,7 @@ export function next(state, outcome) {
     place,
     visited,
     values,
+    hopes,
+    dreamt,
   };
 }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
-import { alike, learn, moods, persona, recall, related, recalledAt, settle, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
+import { alike, learn, moods, outcome, persona, recall, related, recalledAt, settle, seed, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
 import { Project } from './project.mjs';
 
 let project;
@@ -22,6 +22,10 @@ appendFileSync(process.env.PROMPTS, JSON.stringify(prompt) + '\\n');
 if (prompt.startsWith('You are the world')) {
   const n = Number(readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.startsWith('"You are the world')).length);
   console.log(script.world + (n === script.endAt ? '\\nEND: win' : '') + (script.undefined ? '\\nUNDEFINED: ' + script.undefined : ''));
+} else if (prompt.startsWith('You dream up the world')) {
+  console.log(script.dream ?? 'OUTCOME: A quiet shore. | the shore is quiet\\nOUTCOME: A lit tower. | a tower stands lit | the tower stands lit');
+} else if (prompt.startsWith('You judge the outcomes')) {
+  console.log(script.judge ?? 'PICK: 2\\nHOPE: delayed\\nWHY: a lit tower builds anticipation');
 } else if (prompt.startsWith('A player in a video game stands at')) {
   console.log('TARGET: ' + script.target + '\\nKIND: ' + script.kind);
 } else if (prompt.startsWith('You keep the ongoing rules')) {
@@ -44,7 +48,7 @@ if (prompt.startsWith('You are the world')) {
   console.log('ACTION: 1' + '\\nEXPECT: ' + script.expect + '\\nCONCERN: ' + script.concern);
 } else {
   const n = Number(readFileSync(process.env.PROMPTS, 'utf8').split('\\n').filter((line) => line.startsWith('"You play') && line.includes('You did:')).length);
-  console.log('LEARNED: ' + (script.learned?.[n - 1] ?? 'fact ' + n) + '\\n' + script.read.map((question) => 'NEW: ' + question + ' ' + n).join('\\n') + (script.answer ? '\\nANSWERED: 1' : '') + '\\nFEEL: ' + script.feel + '\\nSURPRISE: ' + script.surprise);
+  console.log('LEARNED: ' + (script.learned?.[n - 1] ?? 'fact ' + n) + '\\n' + script.read.map((question) => 'NEW: ' + question + ' ' + n).join('\\n') + (script.answer ? '\\nANSWERED: 1' : '') + '\\nFEEL: ' + script.feel + '\\nSURPRISE: ' + script.surprise + (prompt.includes('HOPE:') ? '\\nHOPE: ' + (script.hope ?? 'a ship comes home') + ' ' + n : ''));
 }
 `;
 
@@ -513,4 +517,78 @@ test('a habit step that gives a question up misses, and the habit stops until a 
   assert.deepEqual(trace[8].gaveUp, ['what time is it?']);
   assert.equal(trace[8].missed, true);
   assert.ok(trace.filter((line) => line.step !== 9).every((line) => line.missed === false));
+});
+
+const SEED = '# Lantern Keeper\n\n## Keywords\n\n- a lighthouse\n- a storm\n\n## Limits\n\n- One island\n- No combat\n\n## Flavors\n\n- [Cozy](cozy.md) (Mood)\n\n## Notes\n\n- ignored\n';
+
+// Runs a dream walk with the fake model from a seed, and returns the result, the trace, the prompts and the dreamed design.
+function walkDream(script = {}, seedText = SEED, ...args) {
+  project = new Project();
+  project.write('fake-model.mjs', FAKE).write('script.json', JSON.stringify({ ...SCRIPT, ...script })).write('seed.md', seedText);
+  const model = `SCRIPT=${join(project.root, 'script.json')} PROMPTS=${join(project.root, 'prompts.log')} ${process.execPath} ${join(project.root, 'fake-model.mjs')}`;
+  const result = project.run('thought-walk.mjs', '--dream', 'seed.md', '--dreamed', 'dreamed.md', '--model', model, '--trace', 'walk.jsonl', '--steps', '3', ...args);
+  const read = (file) => {
+    try {
+      return readFileSync(join(project.root, file), 'utf8');
+    } catch {
+      return '';
+    }
+  };
+  return {
+    ...result,
+    trace: read('walk.jsonl').split('\n').filter(Boolean).map((line) => JSON.parse(line)),
+    prompts: read('prompts.log').split('\n').filter(Boolean).map((line) => JSON.parse(line)),
+    dreamed: read('dreamed.md'),
+  };
+}
+
+test('a seed reads its name from its title, and its keywords, limits and flavors from the lists under those headings', () => {
+  assert.deepEqual(seed(SEED), { name: 'Lantern Keeper', keywords: ['a lighthouse', 'a storm'], limits: ['One island', 'No combat'], flavors: ['Cozy (Mood)'] });
+  assert.deepEqual(outcome('A lit tower. | a tower stands lit | '), { result: 'A lit tower.', facts: ['a tower stands lit'] });
+});
+
+test('a dream walk answers each action with the outcome the judge picks, and the trace names the outcomes, the pick, the hope and why', () => {
+  const { status, output, trace, prompts } = walkDream();
+  assert.equal(status, 0, output);
+  assert.ok(!prompts.some((prompt) => prompt.startsWith('You are the world')));
+  assert.equal(trace[0].result, 'A lit tower.');
+  assert.deepEqual(trace[0].dream, { outcomes: ['A quiet shore.', 'A lit tower.'], pick: 2, hope: 'delayed', why: 'a lit tower builds anticipation', added: ['a tower stands lit'] });
+  assert.match(output, /The dreamed design is dreamed\.md/);
+});
+
+test('the facts of a picked outcome join the world in code, a fact that says the same as a known one left out, and the next dream is told them', () => {
+  const { trace, prompts, dreamed } = walkDream();
+  assert.deepEqual(trace[1].dream.added, []);
+  const dreams = prompts.filter((prompt) => prompt.startsWith('You dream up the world'));
+  assert.match(dreams[0], /every fact fixed:\n- nothing yet/);
+  assert.match(dreams[1], /every fact fixed:\n- a tower stands lit\n\n/);
+  assert.match(dreams[0], /Limits, never broken:\n- One island\n- No combat/);
+  assert.equal(dreamed, '# Lantern Keeper\n\nA draft design dreamed by a thought walk from its seed: a lighthouse, a storm.\n\n## Limits\n\n- One island\n- No combat\n\n## The World\n\n- a tower stands lit\n');
+});
+
+test('a dreaming player names a hope at each reading, and the judge weighs the latest four, never an outcome that breaks a limit', () => {
+  const { trace, prompts } = walkDream({}, SEED, '--steps', '6');
+  assert.equal(trace[0].hope, 'a ship comes home 1');
+  const judges = prompts.filter((prompt) => prompt.startsWith('You judge the outcomes'));
+  assert.match(judges[5], /What the player hopes:\n- a ship comes home 2\n- a ship comes home 3\n- a ship comes home 4\n- a ship comes home 5\n/);
+  assert.match(judges[0], /Never pick an outcome that breaks a limit/);
+  const { trace: made, prompts: asked } = walk();
+  assert.ok(made.every((line) => line.hope === null && line.dream === null));
+  assert.ok(!asked.some((prompt) => prompt.includes('HOPE:')));
+});
+
+test('a judge whose pick names no outcome takes the first, and a dream with no outcome finds nothing', () => {
+  assert.equal(walkDream({ judge: 'PICK: none' }).trace[0].result, 'A quiet shore.');
+  const { trace } = walkDream({ dream: 'nothing' });
+  assert.equal(trace[0].result, 'Nothing happens.');
+  assert.deepEqual(trace[0].dream.outcomes, []);
+});
+
+test('a dream walk with no dreamed file, with a design beside it, or a seed with no title or keywords, refuses with exit 2', () => {
+  assert.equal(walkDream({}, SEED, '--dreamed', 'dreamed.md', '--design', 'seed.md').status, 2);
+  assert.equal(walkDream({}, '# Lantern Keeper\n\n## Limits\n\n- One island\n').status, 2);
+  assert.equal(walkDream({}, '## Keywords\n\n- a storm\n').status, 2);
+  project = new Project();
+  project.write('seed.md', SEED);
+  assert.equal(project.run('thought-walk.mjs', '--dream', 'seed.md', '--model', 'true', '--trace', 'walk.jsonl').status, 2);
 });
