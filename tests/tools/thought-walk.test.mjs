@@ -374,11 +374,10 @@ test('a confirmed skill runs as a habit only to continue its move, with an optio
   assert.equal(skilled(skills, null, ['chop another pine tree']), undefined);
 });
 
-test('a habit whose result misses its skill loses a win, so a broken habit falls back to a pick', () => {
+test('a habit that missed loses a win, and a habit that held wins nothing, so a habit never feeds itself', () => {
   const skills = [{ action: 'chop one pine tree', result: 'The tree falls.', wins: 2 }];
-  const missed = learn(skills, 'chop another pine tree', 'Every pine is a stump, and nothing falls.', false, skills[0]);
-  assert.equal(missed[0].wins, 1);
-  assert.equal(learn(skills, 'chop another pine tree', 'The tree falls.', true, skills[0])[0].wins, 3);
+  assert.equal(learn(skills, 'chop another pine tree', 'Every pine is a stump, and nothing falls.', false, skills[0], true)[0].wins, 1);
+  assert.deepEqual(learn(skills, 'chop another pine tree', 'The tree falls.', true, skills[0], false), skills);
 });
 
 test('a habit runs the option that continues its move with no pick, and the trace names the skill and whether it missed', () => {
@@ -490,4 +489,12 @@ test('a step is one action done once: the options ask for no batch, and the worl
   const { prompts } = walk(SCRIPT, '--steps', '2');
   assert.ok(prompts.filter((prompt) => prompt.includes('What could you do')).every((prompt) => prompt.includes('one action done once, such as one chop, never a batch of repeats')));
   assert.ok(prompts.filter((prompt) => prompt.startsWith('You are the world')).every((prompt) => prompt.includes('An action that asks for many repeats, such as chopping every tree, plays only its first.')));
+});
+
+test('a habit step that gives a question up misses, and the habit stops until a deliberate pick wins it back', () => {
+  const { trace } = walk({ ...SCRIPT, endAt: 20, read: [], answer: true }, '--steps', '12');
+  assert.deepEqual(trace.map((line) => (line.skill === null ? '-' : 'habit')), ['-', '-', '-', '-', '-', 'habit', 'habit', 'habit', 'habit', '-', '-', 'habit']);
+  assert.deepEqual(trace[8].gaveUp, ['what time is it?']);
+  assert.equal(trace[8].missed, true);
+  assert.ok(trace.filter((line) => line.step !== 9).every((line) => line.missed === false));
 });

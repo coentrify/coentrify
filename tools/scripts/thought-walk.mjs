@@ -278,17 +278,18 @@ export function skilled(skills, previous, options) {
 
 // The skills after a step. A move works when it answered a question and its result surprised no one. A move alike to
 // a skill's that works with a result alike wins once more, and any other working move starts a skill of one win,
-// confirmed once it wins again, so no skill compiles from one lucky success. A habit run whose result misses its
-// skill's loses a win, so a habit that stops working falls back to a deliberate pick.
-export function learn(skills, action, result, worked, habit) {
+// confirmed once it wins again, so no skill compiles from one lucky success. Only a deliberate pick wins, so a habit
+// never feeds itself. A habit that missed loses a win, so a habit that stops working falls back to a pick.
+export function learn(skills, action, result, worked, habit, missed) {
   const next = skills.map((each) => ({ ...each }));
-  const known = next.find((each) => alike(each.action, action) && similar(each.result, result));
-  if (habit !== undefined && known === undefined) {
-    const missed = next.find((each) => same(each.action, habit.action));
-    if (missed !== undefined) {
-      missed.wins -= 1;
+  if (habit !== undefined) {
+    const ran = next.find((each) => same(each.action, habit.action));
+    if (missed && ran !== undefined) {
+      ran.wins -= 1;
     }
+    return next;
   }
+  const known = next.find((each) => alike(each.action, action) && similar(each.result, result));
   if (!worked) {
     return next;
   }
@@ -412,7 +413,8 @@ function step(number, before, run) {
       answered,
       settled,
       skill: skill?.action ?? null,
-      missed: skill !== undefined && !similar(skill.result, result),
+      // A habit misses when its result is not its skill's, or when the step gives a question up, a routine getting nowhere.
+      missed: skill !== undefined && (!similar(skill.result, result) || felt.gaveUp.length > 0),
       new: added,
       feel: labeled(reading, 'FEEL')[0] ?? null,
       surprise,
@@ -431,7 +433,7 @@ function step(number, before, run) {
     mattered,
     facts: minded.short,
     tries: felt.tries,
-    skills: action === undefined ? learn(state.skills, picked.action, result, answered.length > 0 && !surprise, skill) : state.skills,
+    skills: action === undefined ? learn(state.skills, picked.action, result, answered.length > 0 && !surprise, skill, skill !== undefined && (!similar(skill.result, result) || felt.gaveUp.length > 0)) : state.skills,
     long: [...state.long.filter((fact) => !known.includes(fact)), ...minded.stored],
     place: world.place ?? state.place,
     visited: world.visited ?? state.visited,

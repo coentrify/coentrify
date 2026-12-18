@@ -33,7 +33,9 @@ A player who has learned a move stops thinking about it, so a walk that delibera
 
 ## A Habit Kept Past Its Use
 
-- A habit whose result misses its skill's loses a win, so a habit that stops working falls back to a pick.
+- Only a deliberate pick wins a skill, so a habit never feeds itself, the way pacing back and forth would otherwise grow into a routine.
+- A habit misses when its result is not its skill's, or when its step gives a question up, a routine getting nowhere.
+- A miss loses a win, so a habit that stops working falls back to a pick.
 - The Walk Tally names a missed habit as one kept past its use, a fixation worth a look.
 
 ## Related
