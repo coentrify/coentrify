@@ -44,7 +44,6 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 
 ### Next
 
-- Skills keyed on what repeats in a real walk, waiting on the director's call: in two forty-step walks of twelve chops, the action and its result repeated, while the question a chop answered differed every time, so no skill formed.
 - A text world's counts drift, such as a plank counter that jumped from one to seven, so a part that counts walks on its world graph.
 - The Thought Walk is rewritten around the loop, and the player may grow into a module or a tool of its own, brought to the director as a proposal once the calibration is in.
 - The proof from the director's project, folded in as lessons.
