@@ -46,5 +46,6 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 
 - Skills calibrated on a walk long enough to repeat a task, since a walk of thirty steps on the lure design ran none.
 - Giving up calibrated on a design with a real dead end, since the full lure walk gave nothing up, and frustration stayed under its line while boredom rose to 3.2 on a ten-step hunt for a mill operator the design never placed.
+- Personas calibrated on a lure the persona's taste wants, since a twelve-step walk as The Explorer asked more about paths and routes than the plain walk, and took no side trip either, so one pair of walks settles nothing.
 - The Thought Walk is rewritten around the loop, and the player may grow into a module or a tool of its own.
 - The proof from the director's project, folded in as lessons.
