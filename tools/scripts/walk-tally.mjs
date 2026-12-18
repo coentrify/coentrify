@@ -3,7 +3,7 @@
 // Findings).
 //
 // usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats <n>] [--design <file> --model <command>]
-//        [--ends <design>]
+//        [--ends <design>] [--aloud]
 //
 // The trace holds one step of the loop per line, as the Thought Walk writes it: the step's number, the question,
 // the action, the concern, the result, the parts the design left undefined, the surprise, the questions open
@@ -18,7 +18,9 @@
 // design that answers it, code checks the phrase stands in the design, and a question the design answers is a miss
 // of the walk's world, such as a graph compiled without a value, listed apart from the findings on the design. Given
 // --ends, each part left undefined and each question left open that the design does not answer joins the design's
-// Open Ends, each once, so a dream walk from that design owes it. Bad arguments refuse with exit 2.
+// Open Ends, each once, so a dream walk from that design owes it. The learning compares the questions answered and the
+// habits run in the walk's first half against its last. Given --aloud, the walk follows in the player's own words, a
+// paragraph a step. Bad arguments refuse with exit 2.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
@@ -26,7 +28,7 @@ import { Exit } from './exit.mjs';
 import { similar } from './thought-walk/words.mjs';
 import { sourced } from './world-graph.mjs';
 
-const USAGE = 'usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats <n>] [--design <file> --model <command>] [--ends <design>]';
+const USAGE = 'usage: walk-tally.mjs <trace.jsonl> [--stall <n>] [--max-repeats <n>] [--design <file> --model <command>] [--ends <design>] [--aloud]';
 const DEFAULT_STALL = 5;
 const DEFAULT_MAX_REPEATS = 10;
 // The times a fact leaves the player's mind before it counts as one the player keeps losing.
@@ -34,6 +36,8 @@ const LOSSES = 5;
 const FLAGS = ['--stall', '--max-repeats', '--design', '--model', '--ends'];
 const STANDARD = 'The Thought Walk: Findings, standards/tests/the-thought-walk-findings.md';
 
+// The steps a walk takes before its halves say anything of learning.
+const MIN_LEARNING = 4;
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
 const isTexts = (value) => Array.isArray(value) && value.every(isText);
 
@@ -94,7 +98,12 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
     lost.set(key(text), fact);
   }
   const last = steps.at(-1);
+  // The learning slope: what each half of the walk answered and ran by habit, the middle step of an odd walk left out.
+  const played = steps.filter((step) => typeof step.result === 'string');
+  const half = Math.floor(played.length / 2);
+  const share = (part) => ({ steps: part.length, answered: part.reduce((sum, step) => sum + (Array.isArray(step.answered) ? step.answered.length : 0), 0), habits: part.filter((step) => isText(step.skill)).length });
   return {
+    learning: played.length >= MIN_LEARNING ? { first: share(played.slice(0, half)), last: share(played.slice(played.length - half)) } : null,
     stored: steps.reduce((sum, step) => sum + (step.stored ?? []).length, 0),
     recalled: steps.reduce((sum, step) => sum + (step.recalled ?? []).length, 0),
     losing: [...lost.values()].filter(({ count }) => count >= LOSSES),
@@ -186,6 +195,11 @@ export function report(found) {
       lines.push('', ...found.gaveUp.map(({ question, step }) => `- "${question}", given up at step ${step} after four tries the world met with nothing new, a dead end the player could not steer`));
     }
   }
+  if (found.learning !== null) {
+    const { first, last } = found.learning;
+    const trend = last.answered > first.answered ? 'more' : last.answered < first.answered ? 'fewer' : 'as many';
+    lines.push('', '## Learning', '', `The first ${first.steps} steps answered ${first.answered} questions and ran ${first.habits} habits, and the last ${last.steps} answered ${last.answered} and ran ${last.habits}, so the player answers ${trend} as the walk goes on.`);
+  }
   if (found.skilled.length > 0) {
     lines.push('', '## Skills', '', `${found.skilled.length} of ${found.steps} steps ran a habit, with no model call for the pick.`, '', ...found.skilled.map(({ step, skill, action, missed }) => `- step ${step}: "${action}", the skill "${skill}"${missed ? ', which missed its known result, a habit kept past its use' : ''}`));
   }
@@ -216,6 +230,44 @@ export function report(found) {
   section('Undefined', found.undefined.map(({ part, step }) => `step ${step}: ${part}`));
   section('Repeated', found.repeated.map(({ act, count }) => `"${act}" ${count} times, past ${found.maxRepeats}, a candidate for automation`));
   return `${lines.join('\n')}\n`;
+}
+
+// The walk in the player's own words, a paragraph a step, from what the trace holds: what matters most, the question,
+// the act and what it expected, the worry, what it saw, learned and felt, and what it gave up.
+export function aloud(steps) {
+  const end = (text) => text.trim().replace(/[.!?]*$/, '');
+  // A line the trace holds closes as a sentence, keeping its own question mark.
+  const close = (text) => (/[.!?]$/.test(text.trim()) ? text.trim() : `${text.trim()}.`);
+  // A clause inside a sentence opens in lower case, while a word such as I or a name keeps its capital.
+  const inner = (text) => end(text).replace(/^([A-Z])(?=[a-z])/, (letter) => letter.toLowerCase());
+  const paragraphs = steps
+    .filter((step) => typeof step.result === 'string')
+    .map((step) => {
+      const said = [];
+      if (isText(step.matters)) {
+        said.push(`What matters most: ${close(step.matters)}`);
+      }
+      if (isText(step.question)) {
+        said.push(`I ask: ${close(step.question)}`);
+      }
+      said.push(`${isText(step.skill) ? 'By habit, I do' : 'I do'}: ${end(step.action ?? '')}${isText(step.expect) ? `, expecting ${inner(step.expect)}` : ''}.`);
+      if (isText(step.concern)) {
+        said.push(`I worry: ${end(step.concern)}.`);
+      }
+      said.push(`I see: ${close(step.result)}`);
+      const learned = (step.learned ?? []).filter(isText);
+      if (learned.length > 0) {
+        said.push(`I learn: ${learned.map(end).join('. ')}.`);
+      }
+      if (isText(step.feel)) {
+        said.push(`I feel ${inner(step.feel)}.`);
+      }
+      for (const question of (step.gaveUp ?? []).filter(isText)) {
+        said.push(`I give up on: ${close(question)}`);
+      }
+      return `**Step ${step.step}.** ${said.join(' ')}`;
+    });
+  return ['', '## Think-Aloud', '', paragraphs.join('\n\n')].join('\n') + '\n';
 }
 
 // A design with the walk's open ends under its Open Ends heading: each part it left undefined and each question left
@@ -270,7 +322,8 @@ if (isEntryPoint(import.meta.url)) {
   const args = process.argv.slice(2);
   const path = args[0];
   const flags = args.slice(1);
-  const known = flags.length % 2 === 0 && flags.every((arg, index) => index % 2 === 1 || FLAGS.includes(arg));
+  const paired = flags.filter((arg) => arg !== '--aloud');
+  const known = paired.length % 2 === 0 && paired.every((arg, index) => index % 2 === 1 || FLAGS.includes(arg));
   if (path === undefined || path.startsWith('--') || !known) {
     refuse(USAGE, 2);
   }
@@ -296,8 +349,8 @@ if (isEntryPoint(import.meta.url)) {
       }
       steps.push(step);
     });
-  const found = tally(steps, { stall: limit(flags, '--stall', DEFAULT_STALL), maxRepeats: limit(flags, '--max-repeats', DEFAULT_MAX_REPEATS) });
-  const named = (flag) => (flags.includes(flag) ? flags[flags.indexOf(flag) + 1] : undefined);
+  const found = tally(steps, { stall: limit(paired, '--stall', DEFAULT_STALL), maxRepeats: limit(paired, '--max-repeats', DEFAULT_MAX_REPEATS) });
+  const named = (flag) => (paired.includes(flag) ? paired[paired.indexOf(flag) + 1] : undefined);
   const [designPath, model] = [named('--design'), named('--model')];
   if ((designPath === undefined) !== (model === undefined)) {
     refuse(`--design and --model go together. ${USAGE}`, 2);
@@ -314,6 +367,9 @@ if (isEntryPoint(import.meta.url)) {
   };
   const final = designPath === undefined ? found : traced(found, readFileSync(designPath, 'utf8'), ask);
   process.stdout.write(report(final));
+  if (flags.includes('--aloud')) {
+    process.stdout.write(aloud(steps));
+  }
   const endsPath = named('--ends');
   if (endsPath !== undefined) {
     if (!existsSync(endsPath)) {

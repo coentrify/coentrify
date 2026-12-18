@@ -14,6 +14,7 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - `tools/scripts/walk-tally.mjs` in the installed package runs as `node node_modules/coentrify/src/tools/scripts/walk-tally.mjs <trace.jsonl>`. An update brings every change to the script.
 - `--design <file> --model <command>` traces each open question to the design, with a model as a shell command, as for the Thought Walk.
 - `--ends <design>` writes the walk's gaps into a dreamed design's Open Ends.
+- `--aloud` adds the walk in the player's own words after the findings.
 - Another stack builds the tally from this spec, and a project that needs one of its own marks `walk-tally` as `customized` under `checks` in `coentrify.json`. An update then reports each change to the base script.
 - The cases under The Check run against the base script in coentrify's own tests.
 
@@ -33,8 +34,10 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - A heading per kind of finding lists each one with its step: Unanswered, Stalled, Forgotten, Concerns, Surprises, Undefined and Repeated.
 - Memory counts the facts that left the mind for long-term memory and the ones that came back by recall, and names each fact that left the mind five times or more, one the player keeps losing and a candidate to keep in view, since two facts learned a step against a cap of eight cycle most facts off the mind a few times.
 - Struggle names the step where frustration and boredom each peaked, and lists each question the player gave up with its step, a part the player could not steer.
+- Learning, in a walk of four steps or more, counts the questions answered and the habits run in the first half of the steps against the last half, the middle step of an odd walk left out, and says whether the player answers more, fewer or as many as the walk goes on.
 - Skills counts the steps a habit ran against all steps, and lists each with its action and its skill, naming a habit that missed its known result as one kept past its use.
 - Dreams, in a dream walk, counts the outcomes dreamed and the hopes the judge fulfilled, delayed, twisted and left aside, lists each step with its kind and reason, and names a judge that fulfilled more than half the hopes as one that grants every wish, and one that fulfilled fewer than a quarter as one that withholds every payoff. Dreams also counts the owed threads the judge closed, and lists each with its step and the words that closed it.
+- Given `--aloud`, a Think-Aloud heading follows the findings with a paragraph a step in the player's words: what matters most, the question, the act as a habit or a pick with what it expected, the worry, what it saw, learned and felt, and each question it gave up. Each line closes as a sentence, its own question mark kept, and a clause inside a sentence opens in lower case unless it opens with a word such as I.
 - A question is stalled once it stays open for `--stall` steps, 5 unless given.
 - An act counts as one act whatever its case and spacing, and is repeated past its limit at more than `--max-repeats` times, 10 unless given.
 - Given the design and a model, each question left unanswered or stalled is traced: the model names the phrase of the design that gives the player a way to find the answer in the game, and code checks that one line of the design holds the phrase.
@@ -58,6 +61,8 @@ The base script that reads the trace of a thought walk and prints its findings, 
 - Two habit steps of three are counted and listed under Skills with their action and skill, the one that missed named as kept past its use, and a trace with no habit run has no Skills heading.
 - A dream walk of three outcomes dreamed counts one hope of each kind under Dreams, a step with no outcome uncounted, one of two fulfilled is no judge that grants every wish while two of three is, one of four fulfilled is no judge that withholds every payoff while one of five is, and a trace with no dream has no Dreams heading. Two threads closed at two steps are counted and listed with their steps and their words, a closing with no thread or no words is left out, and a dream that closed none has no count of closed threads.
 - The feelings of two steps are listed with their steps, and a step without one is left out.
+- Four steps answering one, none, two and one question, with a habit at the last, read the first two steps at one answer and no habit against the last two at three and one, so more, a walk answering fewer later reads fewer, and one answering the same reads as many, the middle of five steps left out, and three steps have no Learning heading.
+- With `--aloud` after `--stall 6`, a pick and a habit each read as a paragraph in the player's words, an expectation and a feeling in lower case, a question mark kept and a result closed with a period, and a run without the flag has no Think-Aloud heading.
 - One distracted step of three is counted and listed, and a dropped question is named with its step.
 - A last line with `done` names the ending and keeps its questions unanswered.
 - A walk as The Explorer reads `walked as The Explorer.` at the end of its first line, a persona of null names none, and a persona that is no text refuses.

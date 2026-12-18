@@ -194,3 +194,23 @@ test('an open end that says the same as one listed under Open Ends, or as an ear
   assert.deepEqual(withEnds('# A\n\n## Open Ends\n\n- how far off the paws are\n', found).added, ["the pack's exact pace and its distance from the hollow"]);
   assert.deepEqual(withEnds('# A\n\n## The World\n\n- how far off the paws are\n', found).added, ['how far off the wolves are, and how many', "the pack's exact pace and its distance from the hollow"]);
 });
+
+test('the learning compares the questions answered and the habits run in the first half of the walk against the last, the middle step of an odd walk left out', () => {
+  const answering = (counts, habits = []) => counts.map((count, index) => step(index + 1, { answered: Array.from({ length: count }, (_, at) => `q${at}`), skill: habits.includes(index + 1) ? 'chop' : null }));
+  assert.match(walk(answering([1, 0, 2, 1], [4])).output, /## Learning\n\nThe first 2 steps answered 1 questions and ran 0 habits, and the last 2 answered 3 and ran 1, so the player answers more as the walk goes on\.\n/);
+  assert.match(walk(answering([2, 0, 9, 1, 0])).output, /The first 2 steps answered 2 questions and ran 0 habits, and the last 2 answered 1 and ran 0, so the player answers fewer as the walk goes on\./);
+  assert.match(walk(answering([1, 0, 0, 1])).output, /so the player answers as many as the walk goes on\./);
+  assert.doesNotMatch(walk(answering([1, 0, 2])).output, /## Learning/);
+});
+
+test('with --aloud, the walk follows in the player\'s own words, a paragraph a step, beside any other flag', () => {
+  const steps = [
+    step(1, { question: null, action: 'start the game', expect: 'The game starts.', result: 'A beach.', learned: ['A beach lies here.'], feel: 'Curious' }),
+    step(2, { matters: 'where is the harbor?', skill: 'look', concern: 'the tide.', learned: [], feel: null, gaveUp: ['what time is it?'] }),
+    { step: 3, done: 'no option left', open: [] },
+  ];
+  const { status, output } = walk(steps, '--stall', '6', '--aloud');
+  assert.equal(status, 0, output);
+  assert.match(output, /\n## Think-Aloud\n\n\*\*Step 1\.\*\* I do: start the game, expecting the game starts\. I see: A beach\. I learn: A beach lies here\. I feel curious\.\n\n\*\*Step 2\.\*\* What matters most: where is the harbor\? I ask: what time is it\? By habit, I do: look at the HUD, expecting a clock\. I worry: the tide\. I see: a minimap and a health bar\. I give up on: what time is it\?\n$/);
+  assert.doesNotMatch(walk(steps).output, /Think-Aloud/);
+});

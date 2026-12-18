@@ -31,6 +31,8 @@ The Walk Tally, a base script in the tools, reads the trace and lists each findi
 - A surprise is a result that broke what the player expected.
 - An undefined part is one the design leaves open, and is a finding on the design itself.
 - An act repeated past ten times is a chore, and a candidate for automation in a loop of its own.
+- The learning compares the questions answered and the habits run in the walk's first half against its last, so a player that answers more as it goes learns the game.
+- The walk can follow in the player's own words, a paragraph a step, read beside the numbers.
 
 ## The Tension
 
