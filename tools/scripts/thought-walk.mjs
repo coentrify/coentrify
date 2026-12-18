@@ -27,7 +27,7 @@ import { design, seed } from './thought-walk/dream.mjs';
 import { fresh, next, step } from './thought-walk/loop.mjs';
 import { MAX_PICKS, persona } from './thought-walk/persona.mjs';
 
-export { recall, recalledAt, remember, settle } from './thought-walk/memory.mjs';
+export { learnedAt, recall, recalledAt, remember, settle, strength, tied } from './thought-walk/memory.mjs';
 export { outcome, seed, unmet } from './thought-walk/dream.mjs';
 export { persona } from './thought-walk/persona.mjs';
 export { prompts } from './thought-walk/prompts.mjs';

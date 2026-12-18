@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
-import { alike, learn, moods, outcome, persona, unmet, recall, related, recalledAt, remember, settle, seed, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
+import { alike, learn, moods, outcome, persona, unmet, recall, related, recalledAt, remember, learnedAt, strength, tied, settle, seed, similar, skilled, struggle, words } from '../../tools/scripts/thought-walk.mjs';
 import { Project } from './project.mjs';
 
 let project;
@@ -273,8 +273,22 @@ test('bad arguments refuse with the usage, and a failing model command stops the
   assert.equal(project.run('thought-walk.mjs', '--design', 'design.md', '--model', 'false', '--trace', 'walk.jsonl').status, 1);
 });
 
-test('past the facts cap, the least active fact moves to long-term memory, and a heavier one stays longer', () => {
-  const fact = (text, touched, weight = 1) => ({ text, step: touched, touched, weight });
+test('a fact\'s strength is the log of the sum of its uses, each fading as the square root of its age in steps', () => {
+  assert.equal(strength({ uses: [1] }, 1), 0);
+  assert.equal(strength({ uses: [1, 1] }, 1), Math.log(2));
+  assert.equal(strength({ uses: [1] }, 4), Math.log(0.5));
+  assert.ok(strength({ uses: [1, 3] }, 4) > strength({ uses: [1] }, 4));
+  assert.deepEqual(learnedAt('a path runs north', 3, 2), { text: 'a path runs north', step: 3, touched: 3, uses: [3, 3] });
+  assert.deepEqual(learnedAt('the path runs north', 6, 1, { text: 'a path runs north', step: 3, touched: 3, uses: [3, 3] }), { text: 'a path runs north', step: 3, touched: 6, uses: [3, 3, 6] });
+});
+
+test('a fact that shares two words with what matters most is touched and used at the step, and one that shares fewer is left alone', () => {
+  const facts = [{ text: 'the ferry leaves at dusk', step: 1, touched: 1, uses: [1] }, { text: 'gulls cry over the ferry', step: 2, touched: 2, uses: [2] }];
+  assert.deepEqual(tied(facts, 'when does the ferry leave?', 5), [{ text: 'the ferry leaves at dusk', step: 1, touched: 5, uses: [1, 5] }, facts[1]]);
+});
+
+test('past the facts cap, the weakest fact moves to long-term memory, and one used more stays longer', () => {
+  const fact = (text, touched, weight = 1) => ({ text, step: touched, touched, uses: Array(weight).fill(touched) });
   const plain = settle([fact('sand is warm', 1), fact('gulls cry', 2)], [fact('a path runs north', 3)], 2);
   assert.deepEqual(plain.stored.map((each) => each.text), ['sand is warm']);
   const heavy = settle([fact('the ferry leaves at dusk', 1, 2), fact('gulls cry', 2)], [fact('a path runs north', 3)], 2);
@@ -283,7 +297,7 @@ test('past the facts cap, the least active fact moves to long-term memory, and a
 });
 
 test('recall brings back the long-term facts that share words with the cue, never a common word alone', () => {
-  const fact = (text, touched) => ({ text, step: touched, touched, weight: 1 });
+  const fact = (text, touched) => ({ text, step: touched, touched, uses: [touched] });
   const long = [fact('the ferry leaves at dusk', 1), fact('the sand is warm', 2), fact('ferries are blue', 3), fact('the harbor ferry leaves late', 4)];
   assert.deepEqual(recall(long, 'when does the ferry leave?').map((each) => each.text), ['the harbor ferry leaves late', 'the ferry leaves at dusk', 'ferries are blue']);
   assert.deepEqual(recall(long, 'what is this?'), []);
@@ -304,8 +318,8 @@ test('a walk keeps the facts on the mind under their cap, stores the rest, and r
   assert.ok(!asks[2].includes('- sand is warm'));
 });
 
-test('a fact touched at the latest step stays on the mind, however heavy the others', () => {
-  const fact = (text, touched, weight = 1) => ({ text, step: touched, touched, weight });
+test('a fact touched at the latest step stays on the mind, however strong the others', () => {
+  const fact = (text, touched, weight = 1) => ({ text, step: touched, touched, uses: Array(weight).fill(touched) });
   const held = [fact('the ferry leaves at dusk', 1, 3), fact('the bridge lies broken', 2, 3)];
   const { short, stored } = settle(held, [fact('gulls circle the rocks', 4)], 2);
   assert.deepEqual(stored.map((each) => each.text), ['the ferry leaves at dusk']);
@@ -316,9 +330,9 @@ test('a fact that says the same as a known one touches it, never adds a copy', (
   assert.ok(similar('Beach extends south with tall rocks and tide pools.', 'The southern beach extends quite far, with multiple tide pools among rocks.'));
   assert.ok(!similar('The ferry departs at 20:00, matching my deadline to reach Kelp Harbor.', 'Must reach Kelp Harbor by 20:00; currently 14:00, so six hours remain.'));
   assert.ok(!similar('fact 1', 'fact 2'));
-  const fact = (text, touched) => ({ text, step: touched, touched, weight: 1 });
+  const fact = (text, touched) => ({ text, step: touched, touched, uses: [touched] });
   const { short } = settle([fact('sand lies warm on the beach', 1)], [fact('the beach sand lies warm', 4)], 3);
-  assert.deepEqual(short, [{ text: 'sand lies warm on the beach', step: 1, touched: 4, weight: 1 }]);
+  assert.deepEqual(short, [{ text: 'sand lies warm on the beach', step: 1, touched: 4, uses: [1, 4] }]);
 });
 
 test('a learned fact that says the same as a long-term one brings that one back onto the mind', () => {
@@ -355,10 +369,11 @@ test('the world from the design moves a player along a way of open length to the
   assert.match(prompts.find((prompt) => prompt.startsWith('You are the world')), /A move along a way toward the next place the description names arrives there, when the description leaves the distance open/);
 });
 
-test('a recalled fact is touched at its step and grows stronger, up to a weight of four', () => {
-  const long = [{ text: 'the ferry leaves at dusk', step: 1, touched: 1, weight: 1 }, { text: 'the ferry office is shut', step: 2, touched: 2, weight: 4 }];
+test('a recalled fact is touched at its step and used once more, so it grows stronger', () => {
+  const long = [{ text: 'the ferry leaves at dusk', step: 1, touched: 1, uses: [1] }, { text: 'the ferry office is shut', step: 2, touched: 2, uses: [2, 2] }];
   const back = recalledAt(long, 'when does the ferry leave?', 4);
-  assert.deepEqual(back.map(({ text, touched, weight }) => [text, touched, weight]), [['the ferry leaves at dusk', 4, 2], ['the ferry office is shut', 4, 4]]);
+  assert.deepEqual(back.map(({ text, touched, uses }) => [text, touched, uses]), [['the ferry leaves at dusk', 4, [1, 4]], ['the ferry office is shut', 4, [2, 2, 4]]]);
+  assert.ok(strength(back[0], 4) > strength(long[0], 4));
 });
 
 test('a move that works alike twice becomes a confirmed skill, and one win, a move that surprised or answered nothing, is no skill', () => {

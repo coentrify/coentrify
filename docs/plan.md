@@ -34,7 +34,6 @@ Dream walking, `--dream <seed>`, calibrated on a lighthouse seed: the third walk
 Systems that cover parts of the player, and what to take from each, most valuable first.
 
 - Grammar-constrained output, as llama.cpp and Outlines force it, keeps a tiny model on format on every call.
-- Activation decay and compilation over repeated use, as in ACT-R, give defensible numbers for forgetting and learning.
 - A surprise computed in code from the expectation and the result, with a filter for noise that keeps surprising without mattering.
 - Reflection that turns many facts into an understanding of the game, as in Generative Agents and Cradle.
 - The learning slope across skill levels, as PlayCraft measures it, waits on a veteran player beside a new one (Later Uses), since the Walk Tally reads it within one walk.

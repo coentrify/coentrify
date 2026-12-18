@@ -2,13 +2,13 @@
 // it, and reads the result, each phase a fresh brief to a model with the player's memory alone (The Thought Walk:
 // The Player).
 import { MAX_HOPES, dreamed } from './dream.mjs';
-import { MAX_STAKES, MAX_WEIGHT, recalledAt, remember, settle } from './memory.mjs';
+import { MAX_STAKES, learnedAt, recalledAt, remember, settle, tied } from './memory.mjs';
 import { ask } from './model.mjs';
 import { MAX_NEW, MAX_OPTIONS, prompts } from './prompts.mjs';
 import { learn, missed, skilled } from './skills.mjs';
 import { struggle } from './struggle.mjs';
 import { described, queried } from './world.mjs';
-import { TIED, key, labeled, pointed, same, similar, words } from './words.mjs';
+import { key, labeled, pointed, same, similar } from './words.mjs';
 
 const START = 'start the game';
 
@@ -35,14 +35,7 @@ function focus(state, number, run) {
   const settled = labeled(reply, 'SETTLED')
     .map((value) => pointed(value, state.open))
     .filter((text) => text !== undefined && !(question !== null && same(text, question)) && !(matters !== null && same(text, matters)));
-  // A fact on the mind that serves what matters most is held in mind with it: touched, and weighing one more once.
-  let { facts } = state;
-  if (matters !== null) {
-    const goal = words(matters);
-    facts = facts.map((fact) =>
-      [...words(fact.text)].filter((word) => goal.has(word)).length >= TIED ? { ...fact, touched: number, weight: Math.min(fact.weight + (fact.tied ? 0 : 1), MAX_WEIGHT), tied: true } : fact,
-    );
-  }
+  const facts = matters === null ? state.facts : tied(state.facts, matters, number);
   // Within a step, what matters most counts as touched last, then what the player chases, and a question new
   // at the step before both, so a fresh aside is forgotten before the focus.
   if (question !== null) {
@@ -102,7 +95,7 @@ function reading(number, state, run, turn, world, recall) {
   const known = learned.map((text) => state.long.find((fact) => similar(fact.text, text)));
   const minded = settle(
     state.facts,
-    learned.map((text, index) => (known[index] === undefined ? { text, step: number, touched: number, weight } : { ...known[index], touched: number, weight: Math.max(known[index].weight, weight) })),
+    learned.map((text, index) => learnedAt(text, number, weight, known[index])),
     run.facts,
   );
   const miss = missed(skill, result, felt.gaveUp);

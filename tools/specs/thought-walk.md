@@ -35,14 +35,14 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - Each question keeps the step it was last touched: asked, chased, named as mattering most or added. Within a step, mattering counts last, then chasing, then a new question.
 - Each question keeps its stakes, the steps it was named as mattering most, counted up to three.
 - Past the cap, the question least fresh is forgotten, the first on the list among equals: its step last touched plus two steps for each stake.
-- Each fact keeps the step it was last touched, learned or recalled, and a weight: one, plus one when its step answered a question, plus one when its step surprised the player.
-- A fact's activation is its step plus four steps per point of weight past one, so an important fact stays on the mind longer.
-- Past the facts' cap, the least active fact moves to long-term memory, the first on the list among equals, and a fact touched at the step stays, since what the player just learned or recalled is in focus.
+- Each fact keeps the step it was last touched and its uses, a step each: learned at a step, it gets one use, plus one when the step answered a question, plus one when the step surprised the player.
+- A fact's strength at a step is ACT-R's base level, the natural log of the sum over its uses of the use's age in steps, counting the step itself as one, to the power of minus 0.5.
+- Past the facts' cap, the weakest fact moves to long-term memory, the first on the list among equals, and a fact touched at the step stays, since what the player just learned or recalled is in focus.
 - A fact or a question says the same as another when the two hold the same words, or when at least six in ten of the shorter's words, two or more, stand in the longer.
-- A fact learned that says the same as one on the mind touches that one, never adds a copy, and one that says the same as a long-term fact brings that one back onto the mind.
-- A recalled fact weighs one more, since a memory recalled grows stronger, and no fact weighs more than four.
-- Before each step, code recalls onto the mind up to three long-term facts that share a word with the questions on the mind or the last result, the most words shared first, then the most active.
-- A fact that shares two words with what matters most at a step is touched at the step, and weighs one more the first time.
+- A fact learned that says the same as one on the mind touches that one and adds its uses, never a copy, and one that says the same as a long-term fact brings that one back onto the mind with the new uses added.
+- A recalled fact gains a use at the step, since a memory recalled grows stronger.
+- Before each step, code recalls onto the mind up to three long-term facts that share a word with the questions on the mind or the last result, the most words shared first, then the strongest.
+- A fact that shares two words with what matters most at a step is touched and gains a use at the step, rehearsed with the goal.
 - A word is shared in its single form, `ferries` as `ferry`, `leaves` as `leave` and `reaching` as `reach`, and a common word, such as `the`, `what` or `now`, or one of two letters, shares nothing, while a number shares at any length.
 - When the player chases a question other than what matters most, a call of its own, told only what matters most and the action, judges whether the action helps with what matters, a step on the way included, such as a move toward a thing or a search where it may be.
 - A step whose action is a side trip from what matters is marked distracted, and a forgotten question that once mattered most is marked dropped.
@@ -113,10 +113,11 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - The questions on the mind stay under the cap, and the one touched least recently is forgotten among questions without stakes.
 - A question with two stakes outlasts an aside touched a step after it, and one with three stakes touched long before the asides is forgotten as with five.
 - A step that chases something other than what matters most is distracted, and the opening step is not.
-- Past the facts' cap, the least active fact moves to long-term memory, and a heavier fact stays while a lighter, fresher one goes.
-- A fact of weight one recalled at the fourth step is touched at the fourth and weighs two, and one recalled at a weight of four stays at four.
+- A fact used once at its step has a strength of 0, twice ln 2, and once three steps back ln 0.5, and a fact learned again or rehearsed adds its use.
+- Past the facts' cap, the weakest fact moves to long-term memory, and a fact of two uses stays while a fresher fact of one goes.
+- A fact recalled at the fourth step is touched at the fourth and gains a use there, and grows stronger.
 - Recall brings back the long-term facts that share the most words with the cue, `ferries` with `ferry` included, and a cue of common words alone brings back none.
-- A fact touched at the latest step stays on the mind while a heavier, older one moves out.
+- A fact touched at the latest step stays on the mind while a stronger, older one moves out.
 - A fact that shares words with what matters most stays on the mind past a fresher one, and without what matters it moves out first.
 - A question named settled leaves the mind, and one named settled while the player chases it stays.
 - Two facts of a southern beach with tide pools say the same, two facts of a ferry's time and a deadline do not, and `fact 1` and `fact 2` do not.

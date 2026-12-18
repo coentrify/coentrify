@@ -22,15 +22,16 @@ A player who holds only what a person holds forgets, overlooks and recalls as a 
 - The facts on the mind are capped too, eight unless a walk says otherwise.
 - A fact is touched when the player learns it, learns it again in other words, or recalls it.
 - A fact touched at the step stays on the mind through it, since what the player just learned or recalled is in focus.
-- A fact weighs more when its step answered a question or surprised the player, or when it serves what matters most, and a heavier fact stays on the mind longer.
-- A fact that serves what matters most is held in mind with it, the way a goal stays in view.
+- A fact's strength is the sum of its uses, each fading as a power of its age ([The Power Law Of Forgetting](../psychology/the-power-law-of-forgetting.md)).
+- A use is a step that learns, recalls or rehearses the fact, and a fact learned at a step that answered a question or surprised the player counts as more uses.
+- A fact that serves what matters most is rehearsed at every step it serves.
 - A question that a fact on the mind already answers closes, so the player never chases what it knows.
 
 ## Long-Term Memory
 
-- Past the cap, the fact least touched for its weight moves to long-term memory.
+- Past the cap, the weakest fact moves to long-term memory.
 - Before each step, code recalls onto the mind the few long-term facts that share the most words with the questions on the mind or the last result, the way a cue brings a memory back.
-- A recalled fact grows stronger, and stays on the mind longer than it did before ([Retrieval Practice](../psychology/retrieval-practice.md)).
+- A recalled fact gains a use, and stays on the mind longer than it did before ([Retrieval Practice](../psychology/retrieval-practice.md)).
 - A fact the player learns again in other words brings the one in long-term memory back, the way a known thing is recognized.
 - A fact no cue reaches stays in long-term memory, so a player can hold the answer and still miss it.
 
