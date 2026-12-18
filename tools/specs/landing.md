@@ -1,6 +1,6 @@
 # Landing
 
-A spec for the five scripts, the pre-commit hook and the tag gate that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default, and so are the names of the project's hygiene check and wiki build, the checks that read no page, such as the unit tests and the types, and the project's generation steps.
+A spec for the five scripts, the pre-commit hook and the tag gate that land work on the main branch when several agents work at once ([Parallel Agents](../../standards/tooling/parallel-agents.md)). The main branch and the repository are settings, `main` and the current folder by default, and so are the product's own folder, the names of the project's hygiene check and wiki build, the checks that read no page, such as the unit tests and the types, and the project's generation steps.
 
 A check runs once on a tree: every step reads the record of the checks that passed, and adds to it.
 
@@ -16,8 +16,11 @@ A check runs once on a tree: every step reads the record of the checks that pass
 
 - The script merges one branch into the main branch with `--no-ff` and the message it is given.
 - A merge commit that a hook refuses is aborted with `git merge --abort`, so main is as it was, and the script refuses, naming the hook and its output.
-- The script refuses a branch that does not hold the latest main, unless main moved past it by pages alone, none of them a page the branch changes. Such a branch lands without a rebase, and the landing names how many pages it took in.
-- Any other change on main since the branch, a page the branch changes included, refuses the branch, so it goes back to its builder for a rebase and a run of the main checks, which carry each pass main's change reaches nothing of ([Main Checks](#main-checks)).
+- A branch that does not hold the latest main lands as it is when main's new change meets nothing the branch changes, and the landing names how many files it took in.
+- The two changes meet at a file both change, at a file outside the pages and the product's own folder on each side, such as the package manifest on one and a build setting on the other, or at a slow check both pick, by the picking `--pick` prints.
+- A file no check reaches picks no check, since a rebase would rerun no check for it either.
+- A branch whose change meets main's refuses, naming the file or the check where the two meet, and goes back to its builder for a rebase and a run of the main checks, which carry each pass main's change reaches nothing of ([Main Checks](#main-checks)).
+- After a landing without a rebase, the main checks run on the landed tree, and a slow check's pass carries from the branch's tree where main's change reaches nothing of it.
 - The script refuses a branch when a ticket built on it, named by its commits' scopes, has no `## Done` with a `### Proof`, and names The Done Part and the fix: the builder writes the Done part, its proof under Proof and its picks under its Veto. The script finds each ticket's page by the id in its front matter, open or archived. A story and an epic carry no Done part, and are skipped ([The Done Part](../../standards/tickets-workflow/the-done-part.md)).
 - The script refuses a branch that adds a ticket whose `story` names the branch's own story, by its id or its page's slug, and that has no `## Done`, and names Building A Ticket and the fix: the builder builds the finding in the story, or files it into the story of its own stretch. A ticket the branch adds and builds, and one it files into another story, land.
 - The script refuses a branch with no worktree of its own when a line it adds to a page embeds a video, a retake under a name main holds included, and names the fix: its builder rebases it in its own worktree. A video stands in the worktree that recorded it alone, so the landing could copy none.
@@ -125,8 +128,10 @@ A check runs once on a tree: every step reads the record of the checks that pass
 ## The Check
 
 - A merge of a branch that holds the latest main lands it in one merge commit, its message's scope the story's id, `feat(STORY-1): description`.
-- A merge of a branch that main moved past by a page the branch leaves alone lands, and names one page taken in.
-- A merge of a branch that main moved past by a page the branch changes, or by any file other than a page, refuses, and main is as it was.
+- A merge of a branch that main moved past by a page the branch leaves alone lands, and names one file taken in.
+- A merge of a branch and a main that change files two different slow checks reach lands without a rebase, and the main checks carry the branch's pass of its slow check.
+- A merge where both changes reach the same slow check refuses, naming the check, and main is as it was.
+- A merge where both change one page, or where each changes a file outside the pages and the product's own folder, refuses, naming the file, and main is as it was.
 - A merge of a branch whose ticket has a Done part with a Proof lands, a debt ticket archived in its landing commit included.
 - A merge of a branch whose ticket has no Done part, or a Done part with no Proof, refuses, naming The Done Part and the fix, and main is as it was. A commit scoped to a story's id asks for no Done part.
 - A merge of a story's branch that adds a ticket with the story's id, or its page's slug, as its `story` and no Done part refuses, naming Building A Ticket and the fix, and main is as it was.

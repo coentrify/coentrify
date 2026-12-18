@@ -18,7 +18,8 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A parse of scripts alone loads no asset, and imports for no changed asset.
 - In Godot the record is `.godot/imported/<file>-<hash>.md5`, found through the `path` in the asset's `.import` file, and its `source_md5` is the md5 of the source file.
 - A capture run takes the capture lock first, in the repository's shared git folder, and waits while another holds it, so two captures never share the graphics card with the director's window at once. A lock whose process is gone holds nothing.
-- Every suite run takes the suite lock first, in the repository's shared git folder, and waits while another run holds it, so one suite runs on the machine at a time: a browser suite, an engine's checks, the component stories, the repository's own checks, the unit run and the type check alike.
+- A suite run that starts the engine or another heavy tool, such as a browser suite, an engine's checks or the component stories, takes the suite lock first, in the repository's shared git folder, and waits while another run holds it, so one heavy suite runs on the machine at a time.
+- A check of pages or scripts alone, such as the repository's own checks, the unit run and the type check, takes no lock and runs at once beside a suite.
 - A run that waits names the run that holds the lock: its process, its command and its working tree. A run started under one that holds the lock runs at once under it.
 - A run that ends as hung at its idle time frees the lock with it, and a lock whose process is gone holds nothing.
 - An environment variable the testing doc names sets the repository whose shared git folder holds the locks.
@@ -63,6 +64,7 @@ A spec for the script that runs a project's engine for an agent without reaching
 - An asset with no import settings beside it has the project imported before the next run.
 - Two capture runs started together run one after the other.
 - Two suites of different kinds started together run one after the other, the second naming the first while it waits.
+- A page check started while a live process holds the suite lock finishes at once, and an engine check started then waits for it.
 - A run started inside a run that holds the suite lock starts at once.
 - A run that hangs frees the suite lock at its idle time.
 - A lock left by a killed run never stops the next.

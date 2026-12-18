@@ -36,6 +36,7 @@ Builders working at once wait on slow checks that start the whole product, such 
 
 - A pass recorded on one tree holds on another when the difference between the two trees picks no run of that check.
 - A rebase then reruns only what main's new change reaches, and a change on main that touched none of a branch's checks costs it nothing.
+- A branch whose change meets main's at no file and no slow check needs no rebase at all, and lands as it is ([Landing](../../tools/specs/landing.md#merge)).
 
 ## The Full Run
 
