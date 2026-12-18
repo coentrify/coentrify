@@ -30,12 +30,13 @@ A world that grants every wish stops landing, and one that never pays off loses 
 
 - The seed's limits and flavors, so a tense survival game is judged as one, never as the judge's own favorite kind.
 - The player's latest hopes, and how the player feels from its struggle.
-- The threads the seed still owes, the keywords no fact of the world holds yet.
+- The threads the seed still owes, the keywords no fact of the world holds yet and the open ends of a design dreamed on.
+- The judge names each owed thread its pick answers, and that thread is owed no more.
 - The judge's own latest picks, so it sees a run of granted wishes or of twists.
 
 ## The Balance
 
-- The Walk Tally counts the hopes fulfilled, delayed and twisted.
+- The Walk Tally counts the hopes fulfilled, delayed and twisted, and the owed threads the judge closed.
 - A judge that fulfilled more than half the hopes is named as one that grants every wish.
 - A judge that fulfilled fewer than a quarter is named as one that withholds every payoff.
 

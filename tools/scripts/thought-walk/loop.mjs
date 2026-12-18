@@ -13,7 +13,7 @@ import { TIED, key, labeled, pointed, same, similar, words } from './words.mjs';
 const START = 'start the game';
 
 // The player before the first step: nothing known, nothing asked, and no place yet.
-export const fresh = () => ({ facts: [], long: [], skills: [], tries: [], results: [], frustration: 0, boredom: 0, open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], place: null, visited: [], values: {}, hopes: [], kinds: [], dreamt: [] });
+export const fresh = () => ({ facts: [], long: [], skills: [], tries: [], results: [], frustration: 0, boredom: 0, open: [], last: 'nothing yet, the game has not started', log: [], used: {}, mattered: [], place: null, visited: [], values: {}, hopes: [], kinds: [], dreamt: [], closed: [] });
 
 // Recall before the step: long-term facts that the questions on the mind or the last result bring back.
 function recalling(before, number, run) {
@@ -146,6 +146,7 @@ function reading(number, state, run, turn, world, recall) {
     hopes: hope === null ? state.hopes : [...state.hopes, hope].slice(-MAX_HOPES),
     kinds: world.dream === undefined || world.dream.outcomes.length === 0 ? state.kinds : [...state.kinds, world.dream.hope],
     dreamt: world.dreamt ?? state.dreamt,
+    closed: world.closed ?? state.closed,
     used: kept.used,
     mattered,
     facts: minded.short,
@@ -182,7 +183,7 @@ export function step(number, before, run) {
 
 // The player after a step, carried to the next.
 export function next(state, outcome) {
-  const { line, used, mattered, place, visited, values, facts, long, skills, tries, hopes, kinds, dreamt } = outcome;
+  const { line, used, mattered, place, visited, values, facts, long, skills, tries, hopes, kinds, dreamt, closed } = outcome;
   return {
     facts,
     long,
@@ -203,5 +204,6 @@ export function next(state, outcome) {
     hopes,
     kinds,
     dreamt,
+    closed,
   };
 }

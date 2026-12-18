@@ -135,7 +135,7 @@ if (isEntryPoint(import.meta.url)) {
     }
   }
   if (run.seed !== undefined) {
-    writeFileSync(values.dreamed, design(run.seed, state.dreamt, state.open));
+    writeFileSync(values.dreamed, design(run.seed, state.dreamt, state.open, state.closed));
   }
   console.log(`thought-walk: the walk ended at ${ending}. The trace is ${values.trace}.${run.seed === undefined ? '' : ` The dreamed design is ${values.dreamed}.`}`);
 }

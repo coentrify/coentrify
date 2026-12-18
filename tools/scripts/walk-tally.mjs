@@ -100,7 +100,7 @@ export function tally(steps, { stall = DEFAULT_STALL, maxRepeats = DEFAULT_MAX_R
     gaveUp: steps.flatMap((step) => (step.gaveUp ?? []).map((question) => ({ question, step: step.step }))),
     peak: (field) => steps.reduce((top, step) => (typeof step[field] === 'number' && step[field] > (top?.value ?? 0) ? { step: step.step, value: step[field] } : top), undefined),
     skilled: steps.filter((step) => isText(step.skill)).map((step) => ({ step: step.step, skill: step.skill, action: step.action, missed: step.missed === true })),
-    dreamed: steps.filter((step) => step.dream !== null && typeof step.dream === 'object' && Array.isArray(step.dream.outcomes) && step.dream.outcomes.length > 0).map((step) => ({ step: step.step, hope: step.dream.hope ?? null, why: step.dream.why ?? null })),
+    dreamed: steps.filter((step) => step.dream !== null && typeof step.dream === 'object' && Array.isArray(step.dream.outcomes) && step.dream.outcomes.length > 0).map((step) => ({ step: step.step, hope: step.dream.hope ?? null, why: step.dream.why ?? null, closes: Array.isArray(step.dream.closes) ? step.dream.closes.filter((thread) => typeof thread === 'string') : [] })),
     persona: steps.find((step) => isText(step.persona))?.persona ?? null,
     steps: steps.length,
     ending: last?.done ?? (last?.end ? `the game's end, a ${last.end}` : 'the step limit'),
@@ -194,7 +194,13 @@ export function report(found) {
     if (granted * 4 < found.dreamed.length) {
       lines.push('', 'The judge fulfilled fewer than a quarter of the hopes, a judge that withholds every payoff.');
     }
+    // A thread the seed or a walk left owed and the judge named closed is a gap of the design the dream filled.
+    const closes = found.dreamed.flatMap(({ step, closes: threads }) => threads.map((thread) => ({ step, thread })));
+    if (closes.length > 0) {
+      lines.push('', `The judge closed ${closes.length} owed ${closes.length === 1 ? 'thread' : 'threads'}.`);
+    }
     lines.push('', ...found.dreamed.map(({ step, hope, why }) => `- step ${step}: ${hope ?? 'no hope'}${why === null ? '' : `, ${why}`}`));
+    lines.push(...closes.map(({ step, thread }) => `- step ${step} closed: ${thread}`));
   }
   section('Dropped', found.dropped.map(({ question, step }) => `"${question}", once what mattered most, forgotten at step ${step}`));
   section('Forgotten', found.forgotten.map(({ question, step }) => `"${question}", forgotten at step ${step}, past the cap`));

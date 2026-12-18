@@ -147,6 +147,9 @@ test('a dream walk counts the hopes the judge fulfilled, delayed and twisted, an
   assert.match(walk([step(1, dream('fulfilled', 'y')), ...twisted]).output, /The judge fulfilled fewer than a quarter of the hopes, a judge that withholds every payoff\./);
   assert.doesNotMatch(output, /withholds every payoff/);
   assert.doesNotMatch(walk([step(1, { dream: null })]).output, /## Dreams/);
+  assert.doesNotMatch(output, /The judge closed/);
+  const closing = walk([step(1, { dream: { outcomes: ['a'], pick: 1, hope: 'twisted', why: 'w', added: [], closes: ['how far off the wolves are'] } }), step(2, { dream: { outcomes: ['a'], pick: 1, hope: 'delayed', why: 'v', added: [], closes: ['a storm', 7] } })]).output;
+  assert.match(closing, /The judge closed 2 owed threads\.\n\n- step 1: twisted, w\n- step 2: delayed, v\n- step 1 closed: how far off the wolves are\n- step 2 closed: a storm\n/);
 });
 
 test('struggle names the peaks of frustration and boredom, and each question given up', () => {

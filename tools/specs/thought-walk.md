@@ -96,13 +96,14 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - The world model offers up to three outcomes for each action, the start included, each a line `OUTCOME: <what the player perceives> | <a fact> | <a fact>`, told the seed, every fact the world holds and the walk so far, and that a fact that runs on its own keeps running while the player acts elsewhere, every outcome showing where it now stands.
 - A judge, the world model, picks one, told the seed's limits and flavors, the player's hopes, how the player feels and the outcomes, and names whether it fulfills, delays or twists a hope, and why.
 - A keyword of the seed is owed until a fact of the world holds half its words or more, and the dream and the judge are told the owed keywords as threads the game owes the player.
+- The judge sees the owed threads numbered, and names each one its pick answers in a line `CLOSES: <number>`, and a thread it names is owed no more, since whether a fact answers a long question is a judgment that half of its words misses.
 - The judge is told its latest six kinds of pick, so a run of granted wishes shows, and that a gap that never closes turns to frustration, so a payoff is due after a run of twists and delays.
 - A pick that names no outcome takes the first, and a dream with no outcome finds nothing.
 - The facts of the picked outcome join the world, each that says the same as a known fact, or as an earlier one of the outcome, left out.
 - The reading of a dream walk asks for a HOPE line, and code keeps the latest four.
-- Each line of the trace names the hope in `hope`, and the outcomes, the pick, the hope's kind, the reason and the facts added in `dream`, both null outside a dream walk.
+- Each line of the trace names the hope in `hope`, and the outcomes, the pick, the hope's kind, the reason, the facts added and the threads closed in `dream`, both null outside a dream walk.
 - At the end, the dreamed file holds the seed's title, its keywords, limits and flavors as lists, every fact the world holds under The World, and under Open Ends each keyword the world does not hold yet, each open end of the seed no fact closes yet, and each question the player left open.
-- A dreamed design is a seed: its facts under The World are the world a dream starts from, and its Open Ends are threads the world owes until a fact holds half an end's words.
+- A dreamed design is a seed: its facts under The World are the world a dream starts from, and its Open Ends are threads the world owes until a fact holds half an end's words or the judge names one closed.
 
 ## The Check
 
@@ -151,6 +152,7 @@ The base script that runs a thought walk, a player who knows nothing walking a g
 - A dreaming player names a hope at each reading, the judge sees the latest four, the limits and the flavors, the dream is told a fact that runs on its own keeps running, and a walk on a made world asks for no hope.
 - A judge whose pick names no outcome takes the first, and a dream with no outcome finds nothing.
 - A keyword is owed until a fact holds half its words, and the dream and the judge name the owed.
+- A thread the judge names closed by its number is owed no more and leaves the dreamed file's Open Ends, though no fact holds half its words, a number past the list closes nothing, and a judge owed nothing is asked for no CLOSES line.
 - The judge sees none of its picks at the first step, and its latest six later on.
 - A dream with no dreamed file, beside a design, or from a seed with no title or no keyword refuses with exit 2.
 - A dream from a dreamed design starts from its world, owes its open ends until a fact closes one, and writes only the ends still open, each once.
