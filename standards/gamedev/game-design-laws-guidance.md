@@ -38,7 +38,7 @@ A failed Confirm teaches through the result of the action alone. Nothing tells t
 
 Confirm overlaps the next link's Awareness, so the pattern widens the horizon as it chains.
 
-Rests on: [Cognitive Load](../psychology/cognitive-load.md), [Memory Reconsolidation](../psychology/memory-reconsolidation.md), [Retrieval Practice](../psychology/retrieval-practice.md), [Rewards And Feedback](../psychology/rewards-and-feedback.md).
+Rests on: [Cognitive Load](../psychology/cognitive-load.md), [Memory Reconsolidation](../psychology/memory-reconsolidation.md), [Retrieval Practice](../psychology/retrieval-practice.md), [Rewards And Feedback](../psychology/rewards-and-feedback.md), [The Power Law Of Forgetting](../psychology/the-power-law-of-forgetting.md).
 
 ## Tracks, Never Instructs
 

@@ -58,7 +58,7 @@ The player feels the progress made, so the gap between where the player starts a
 - The player still remembers the humble beginnings, and the game brings back a reminder where and when it chooses: a flashback, a level without gear, a reference to the start, or an ending cutscene that saves it all up. Letting several things come back in cycles is a good pattern.
 - Relevant for an economy: every step up brings a new risk beside the new unlock.
 
-Rests on: [Effort And The IKEA Effect](../psychology/effort-and-the-ikea-effect.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md), [Reference Dependence](../psychology/reference-dependence.md).
+Rests on: [Effort And The IKEA Effect](../psychology/effort-and-the-ikea-effect.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md), [Reference Dependence](../psychology/reference-dependence.md), [The Power Law Of Forgetting](../psychology/the-power-law-of-forgetting.md).
 
 ## Lasting Impact
 
