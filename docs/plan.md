@@ -45,6 +45,7 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 ### Next
 
 - Skills calibrated on a walk long enough to repeat a task, since a walk of thirty steps on the lure design ran none.
+- Giving up calibrated on a design with a real dead end, since the full lure walk gave nothing up, and frustration stayed under its line while boredom rose to 3.2 on a ten-step hunt for a mill operator the design never placed.
 - The Thought Walk is rewritten around the loop, and the player may grow into a module or a tool of its own.
 - Personas as systems of their own, with their spec and layers, waiting on the director's call: a persona as a short list of flavor picks given only to the call that picks what to chase.
 - The proof from the director's project, folded in as lessons.
