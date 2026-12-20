@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.8.12](0.8.12.md) - the work toward 0.8.12
+- [0.8.12](0.8.12.md) - a trunk setting, the log alone check, autostash refused, local builder branches, and the shipped build checked packed
 - [0.8.11](0.8.11.md) - instructions on an output state what it holds, never what it leaves out
 - [0.8.10](0.8.10.md) - the greeting once per new version, and the Update Watch for long sessions
 - [0.8.9](0.8.9.md) - craft terms the agent picks up itself, and the rules fitted to any machine
