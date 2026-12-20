@@ -46,6 +46,7 @@ This repository has no `coentrify.json` of its own, so a harness change here is 
 - A change's message holds five lines of a few words each: the ask, the context, the opinion, the cost and the recommendation. Detail only when the director asks.
 - Changes that overlap, contradict or conflict are settled together, as one change.
 - Weigh each change for the harmony of the whole system and flag what it strains: the session that filed it saw only its own work.
+- A filing comes from one project on one machine, so its particulars become examples. A figure measured there stands per machine or follows the free capacity, a platform stands beside the others, and a person's experience gives way to the shared resource behind it.
 - Tightening applies to format and filler only, not to the rule itself. Every trim is shown to the director old beside new before it lands, and a phrase that guards a rule, such as "never beside anything else", is no filler.
 - A shift in content is the director's call, so surface it first, a rule it drops or loosens included, never only after it is applied.
 - Apply format conventions mechanically.
