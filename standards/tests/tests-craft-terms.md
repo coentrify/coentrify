@@ -61,6 +61,8 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - end-to-end test - a case that drives the running product through its real interface
 - flaky test - a case that passes and fails on the same code, usually from a race or a timing wait
 - happy path - the use case as intended, with no error or edge
+- humanized input - a scripted player's input with person-like delays, drawn from a seed
+- input fuzzing - sending input at odd moments, early, late or twice, to find states no scripted path reaches
 - integration test - a case that checks several units working together
 - mock - a test double that stands in for a dependency and answers scripted calls
 - mutation testing - planting a fault in the code to show a case fails on it

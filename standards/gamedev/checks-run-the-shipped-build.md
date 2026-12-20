@@ -1,0 +1,34 @@
+# Checks Run The Shipped Build
+
+Relevant for: a game that ships as an exported build.
+
+The build a player gets is checked as it ships: packed, on each target platform the project can reach, before it is uploaded.
+
+## Why
+
+A check run in the editor on the development machine never sees what the export leaves out or what one platform's GPU draws wrong. A game whose every check passed in the editor can fail at its first export, with a model missing from the pack or a font fallen back to the engine's default.
+
+## How To Apply
+
+- Every build the pipeline makes runs the whole-game check, one round played through, inside the packed build, before the build is uploaded.
+- The run happens on each target platform the project can reach, a machine of that platform or a runner of the pipeline's.
+- A target platform no machine reaches is named unverified in the build's report, never passed.
+- A failed run blocks the upload and names the platform.
+- The checks that read the drawn picture run once per reached platform, on a real GPU of that platform, since a renderer fault can show on one platform's GPU alone.
+- The run stays quiet and off the director's screen, as every agent's run does ([Silent Runs](silent-runs.md)).
+
+## The Source Assets
+
+- A runtime read of a source asset by its file path, a model, a font or an image, fails in a build whose export packs only the imported resources.
+- A static check refuses such a read unless the export packs that file. How each engine packs, and the check that reads it, stand in the engine's module, such as [Godot Exports Pack What The Game Reads](../godot/godot-exports-pack-what-the-game-reads.md).
+
+## The Check
+
+- The pipeline's run of the packed build exits non-zero on a failed round and names the platform, and the upload hangs on its exit code ([Gate Commits On Exit Codes](../commits/gate-commits-on-exit-codes.md)).
+- The engine's static check refuses a source asset read by its path, run with the project's other checks.
+
+## Related
+
+- [Frame Budget](frame-budget.md)
+- [Silent Runs](silent-runs.md)
+- [Godot Exports Pack What The Game Reads](../godot/godot-exports-pack-what-the-game-reads.md)

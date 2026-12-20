@@ -16,6 +16,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Asset Traits](asset-traits.md) - what the player can do with an asset, picked from a catalog, each with the states it needs and the law it serves, who else uses it, and its states checked against their edge cases
 - [Audience Profile Template](audience-profile-template.md) - who a game is for, by what binds them and how broad or niche they are, never a persona. The profile rules flavors out and favors others
 - [Captures And Reels](captures-and-reels.md) - proof from scripted captures per item, never by hand, reels on demand, videos untracked in git
+- [Checks Run The Shipped Build](checks-run-the-shipped-build.md) - for a game that ships as an exported build: the whole-game check runs in the packed build on each target platform the project reaches before the upload, and an unreached platform is named unverified
 - [Collision Proxies](collision-proxies.md) - an asset collides through a few simple shapes of its own, never its render mesh, checked by walking into it in the test world
 - [Combat Feel](combat-feel.md) - for a game with close combat: cancels that answer the next press, hits with weight, and a crowd that takes turns
 - [Content Template](content-template.md) - a game's decided content in `docs/content/`, a folder per kind such as characters and questlines: an overview with the kind's fields, and a file per entry that names where it hangs on the skeleton
@@ -79,6 +80,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Gamedev Working Cadence](gamedev-working-cadence.md) - the game day loop, feedback on an open version is a cutoff, the tag gate's full run before the tag, nothing new after a wind-down
 - [Gate Check Questions](gate-check-questions.md) - a few questions per phase gate, each tied to a law, answered with reasoning. The questions prepare the director's call, and make it at `autonomous`
 - [Generated Worlds](generated-worlds.md) - a world from one seed, each chunk seeded by its coordinates and meeting its neighbors, saved as the player's changes alone and streamed around the viewer
+- [Goal Legibility Check](goal-legibility-check.md) - for a game with objectives the player follows: a check over the objectives' data that each step's target is seen, its prompt true, its walk short and its goal clear, by thresholds from the design
 - [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration
 - [Jump Feel](jump-feel.md) - for a game with a jump: the corrections around a plain gravity jump, in 2D and 3D: variable height, fast fall, apex hang, forgiveness at corners, ledges and walls, and squash and dust, with starting numbers
 - [Launch Strategy](launch-strategy.md) - how a game goes out: the quiet launch by default, the other choices, what to weigh, and who sees a demo

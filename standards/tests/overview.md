@@ -3,6 +3,7 @@
 The Tests standards: test design.
 
 - [A Bug's Test Reproduces With Real Input](a-bugs-test-reproduces-with-real-input.md) - a bug's test uses real input and is seen failing first
+- [A Scripted Player Acts At A Person's Pace](a-scripted-player-acts-at-a-persons-pace.md) - for a product checked by scripted end-to-end play: one driver waits a seeded, person-like delay in the product's own time, and a fuzz pass tries input early, late and twice
 - [Bracket State Changes With Contrast Assertions](bracket-state-changes-with-contrast-assertions.md) - assert both states before and after a change
 - [Gestures In Tests](gestures-in-tests.md) - one dispatcher test for both gestures, device-appropriate defaults
 - [Implementation-Agnostic Assertions](implementation-agnostic-assertions.md) - assert what the user perceives
