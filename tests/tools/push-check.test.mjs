@@ -76,3 +76,16 @@ test('with push left out at streamer agency, a main ahead refuses', () => {
   pushed({ agency: 'streamer' }).commit({ 'a.md': '# A\n' });
   assert.equal(stop(), 2);
 });
+
+test('with trunk set to dev, a dev ahead refuses and names dev, and a main ahead passes', () => {
+  pushed({ push: 'automatic', trunk: 'dev' });
+  project.git('checkout', '-q', '-b', 'dev');
+  project.git('push', '-q', '-u', 'origin', 'dev');
+  project.commit({ 'a.md': '# A\n' });
+  const refused = project.hook('push-check.mjs', JSON.stringify({ stop_hook_active: false }));
+  assert.equal(refused.status, 2);
+  assert.match(refused.output, /Push dev /);
+  project.git('checkout', '-q', 'main');
+  project.commit({ 'b.md': '# B\n' });
+  assert.equal(stop(), 0);
+});

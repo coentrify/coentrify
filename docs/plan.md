@@ -2,6 +2,19 @@
 
 The work toward 0.8.12.
 
+## Filings 441 To 448
+
+The eight filings of 2026-12-20, taken as triaged.
+
+- #443: a `trunk` setting in `coentrify.json`, `main` by default, that the Push Check follows, and the standards say once that main stands for the trunk.
+- #441: no commit holds the request log alone, and the Log Alone Check, a new base script, refuses one at the commit-msg hook.
+- #442: the Commit Gate refuses autostash on a rebase, a pull or a merge, in every form the filing lists.
+- #447: The Builder reads a commit id off a command, and the ticket hygiene checks the ids in a Done part.
+- #448: the pre-push hook reads the branches that may be pushed from a setting, where builders share one repository.
+- #444: the shipped build is checked packed, on each platform the project reaches, and the source-asset path check goes into the Godot module.
+- #445: a scripted player waits seeded delays in game time, and the early, late and repeated variants run as a fuzz pass on a sample of steps.
+- #446: a goal legibility check, its thresholds from the game's design, over every state of the world.
+
 ## The Thought Walk
 
 The thought walk's parts still to build, carried from 0.8.11.

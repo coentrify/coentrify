@@ -5,7 +5,7 @@
 //
 // Run from the root of the project. It fails when the file does not parse, a folder it names is missing, a
 // standard it lists is not on disk, a state is not tracked or customized, a choice holds a value it does not
-// take, filing stands without contributor: true, a check names no base script of the installed package, or a
+// take, filing stands without contributor: true, trunk or promoted names no branch, a check names no base script of the installed package, or a
 // library lacks its source.
 //
 // With --staged, as a step of the pre-commit hook, it reads the staged file, and also refuses a commit that
@@ -56,6 +56,11 @@ function standardsOf(config) {
     }
   }
   return found;
+}
+
+// Whether a value is a name git takes for a branch.
+function isBranch(name) {
+  return typeof name === 'string' && name !== '' && spawnSync('git', ['check-ref-format', '--branch', name], { encoding: 'utf8' }).status === 0;
 }
 
 function parse(text, where) {
@@ -110,6 +115,12 @@ function validate(config) {
   }
   if ('builders' in config && !(Number.isInteger(config.builders) && config.builders > 0)) {
     problems.push(`builders is ${config.builders}. It takes a positive whole number of builders ${READ_IT}`);
+  }
+  if ('trunk' in config && !isBranch(config.trunk)) {
+    problems.push(`trunk is ${config.trunk}. It takes the name of a branch, such as main or dev ${READ_IT}`);
+  }
+  if ('promoted' in config && !(Array.isArray(config.promoted) && config.promoted.every(isBranch))) {
+    problems.push(`promoted is ${JSON.stringify(config.promoted)}. It takes a list of branch names, such as ["acc", "main"] ${READ_IT}`);
   }
   if ('imageCapKb' in config && !(typeof config.imageCapKb === 'number' && config.imageCapKb > 0)) {
     problems.push(`imageCapKb is ${config.imageCapKb}. It takes a positive number of KB ${READ_IT}`);

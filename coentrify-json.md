@@ -47,6 +47,8 @@ The onboarding writes `coentrify.json`, and the director changes it after.
 - `healing` - who makes a harness change: `automatic` by default, where a subagent makes it, logs it in the healing log and the report names it for a veto, or `review`, where it is filed for the director
 - `update` - what a session does when the installed coentrify is newer than `version`, or npm has a newer coentrify than the one installed: `automatic` by default, where the agent raises it where needed, brings the project up to date at once and reports, or `review`, where it says so and waits for the director's go
 - `push` - who pushes main and its tags: `review`, where the director pushes, or `automatic`, where the agent pushes them as they land ([A Turn's Records Land Together](standards/commits/a-turns-records-land-together.md)). Left out, `push` follows `agency`: `review` at `manual` and `assisted`, and `automatic` at `guided`, `streamer` and `autonomous`.
+- `trunk` - left out by default, which means `main`. The branch every landing merges into and the Push Check keeps pushed, such as `dev` where builds come from branches of their own. The standards call it main ([Overview](standards/overview.md)).
+- `promoted` - left out by default. The branches the trunk is merged into for a build, such as `["acc", "main"]`, which the pre-push hook lets through beside the trunk ([Landing](tools/specs/landing.md#push))
 - `contributor` - left out by default. Set to `true`, the project may file changes at the source.
 - `filing` - for a contributor: `review` by default, where the director looks at an issue before it is filed at the source, or `automatic`, where the subagent files it on its own
 - `agency` - left out by default, which means `manual`. How far the agent goes on its own with a creative choice: `manual`, `assisted`, `guided`, `streamer` or `autonomous` ([Creative Agency](standards/autonomy/creative-agency.md))
@@ -90,6 +92,7 @@ The Coentrify JSON Check, a base script in the [tools](tools/overview.md), keeps
 - `visibility` is `private` or `public`.
 - A check under `checks` is `tracked` or `customized`, and names a base script the installed package holds.
 - `builders` is a positive whole number.
+- `trunk` is a branch name, and `promoted` a list of them.
 - `imageCapKb` is a positive number.
 
 With `--staged`, as a pre-commit step, the check also refuses a commit that changes a tracked standard by hand. The commit passes once the state is `customized`, when the commit changes the version, as an update does, when it adopts a standard, which brings the links to it back, or when the staged file matches its source in the installed coentrify, apart from the links the unlink script removes.

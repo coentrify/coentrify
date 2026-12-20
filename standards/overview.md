@@ -1,6 +1,6 @@
 # Overview
 
-The rules, conventions and templates a project adopts.
+The rules, conventions and templates a project adopts. Main stands for the project's trunk throughout, the branch `trunk` names in `coentrify.json`, `main` when it is left out.
 
 ## Core Rules
 

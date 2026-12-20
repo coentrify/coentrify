@@ -43,6 +43,11 @@ test('a wikiDomain of lowercase letters, digits and hyphens passes', () => {
   assert.equal(run().status, 0, run().output);
 });
 
+test('a trunk and promoted branches that git takes as names pass', () => {
+  setUp({ ...BASE, trunk: 'dev', promoted: ['acc', 'main', 'release/1'] });
+  assert.equal(run().status, 0);
+});
+
 test('every value the file does not take fails', () => {
   const cases = [
     { folders: { docs: 'docs', standards: 'standards', wiki: 'wiki' } },
@@ -58,6 +63,10 @@ test('every value the file does not take fails', () => {
     { builders: 0 },
     { builders: 2.5 },
     { wikiDomain: 'My Wiki' },
+    { trunk: 'two words' },
+    { trunk: '' },
+    { promoted: 'main' },
+    { promoted: ['acc', 'a..b'] },
   ];
   for (const change of cases) {
     setUp({ ...BASE, ...change });
