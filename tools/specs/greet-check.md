@@ -1,12 +1,12 @@
 # Greet Check
 
-The base script of a hook that holds the greeting at the top of a command's closing reply, and its spec ([Greet](../../onboarding.md#greet)). Each app ends a turn its own way, so the base script serves Claude Code, and another app gets its hook from this spec.
+The base script of a hook that holds the greeting to one closing reply per new coentrify version, and its spec ([Greet](../../onboarding.md#greet)). The greeting means that coentrify did something, a new version reaching the project, so a banner on any other reply is noise. Each app ends a turn its own way, so the base script serves Claude Code, and another app gets its hook from this spec.
 
 ## Parts
 
 - The Base Script - where a project wires it
 - Where It Runs - at the end of a turn
-- What It Does - the command, the banner and the refusal
+- What It Does - the greeted version, the refusals and the banner
 - The Check - the cases
 
 ## The Base Script
@@ -18,32 +18,33 @@ The base script of a hook that holds the greeting at the top of a command's clos
 ## Where It Runs
 
 - At the end of a turn, as a stop hook, where the app has one.
-- The hook reads the turn's prompt, the message the director wrote that started the turn, in the transcript the app names, past tool results, hook feedback, system reminders and messages of other sessions.
-- A turn that a task's notification or another session's message started, after the previous turn's last reply, has no prompt and passes, so the greeting is asked once, of the command's own turn.
 - The hook reads the closing reply, `last_assistant_message` in the JSON the app hands it, or else the last reply in the transcript.
+- The hook reads no prompt, since the version alone says whether coentrify did something.
 
 ## What It Does
 
-- The commands are read from the commands page at run time, so a new command is matched with no change to the hook.
-- A command of more than one word, such as `coentrify update`, is matched as a whole phrase anywhere in the prompt, case aside, backticks allowed, with no letter, digit or hyphen joined to either end.
-- The bare `coentrify` is matched only as a line of its own, since a sentence names the tool by that word.
+- The version greeted last stands in `coentrify-greeted` in the git common dir, shared by every worktree. The version is new where `coentrify.json` names another one.
+- With no record, the hook records the version and asks nothing, so a first setup shows its full banner and adopting the check asks no greeting.
+- In the main checkout, a closing reply that lacks the greeting on a new version is refused once, and the reason holds the banner, fenced, to show as it is.
+- A reply that shows the greeting on a new version records the version, also on a turn that goes on after a stop hook's refusal.
+- In any checkout, a reply that shows the greeting on a version greeted already is refused.
+- A worktree is never asked the greeting.
 - A reply holds the greeting when it holds the banner's last line, which the full banner of a first setup shares.
-- The banner is read from the fenced block under the entry point's greeting line, or else from Greet in the onboarding page, so the hook follows a change of the banner.
 - A greeting block is a fenced block whose first line is the banner's first line, case aside, or that holds the banner's last line.
-- On any turn, a reply holds at most one greeting block, as its first fenced block, exactly as a banner of Greet, the plain one or the full one of a first setup. A reply that breaks it is refused, and the reason names what broke, the greeting line and Greet, and the fix: the greeting block opens the reply once, exactly as the banner, with no other block before it.
-- A reply without the greeting is refused once, and the reason names the entry point's greeting line and Greet, and holds the banner, fenced, to show as it is.
-- A turn a stop hook already refused passes, and so does every other turn, silently.
-- A command matched by intent alone, and a follow-up turn inside a command, cannot be told by code, and stay the session's judgment.
+- On any turn, a reply holds at most one greeting block, as its first fenced block, exactly as a banner of Greet, the plain one or the full one of a first setup. A reply that breaks it is refused, and the reason names what broke and the fix.
+- Each refusal names the greeting line and Greet, and the fix: the greeting shows once per new version, at the top of the first closing reply in the main checkout, exactly as the banner, with no other block before it.
+- The banner is read from the fenced block under the entry point's greeting line, or else from Greet in the onboarding page, so the hook follows a change of the banner.
+- A turn a stop hook already refused is never refused again.
 
 ## The Check
 
-- The commands read from the commands page are its seven commands.
-- A prompt that ends in "then, coentrify update" is refused, and so is a command in backticks inside a sentence.
-- "coentrify updates", "the coentrify-update script" and "file it with coentrify" pass, and a line of `coentrify` alone is matched.
-- A closing reply without the banner is refused with the banner from the entry point, and from Greet where the entry point holds none.
-- A reply with the plain banner, a reply with the full banner, a turn already refused and a prompt with no command pass with exit 0 and no output.
-- A reply that opens with a misspelled greeting block before the banner, a reply with the banner twice, and a reply with another block before the banner are each refused, and so is a misspelled greeting on a turn that names no command.
-- The banner once at the top, the full banner, and a block holding a command line pass.
-- The prompt is read past tool results, hook feedback, system reminders and messages of other sessions.
+- A new version refuses a reply without the greeting, holding the banner from Greet, and records nothing.
+- A new version records a reply that shows the greeting.
+- A turn a stop hook refused records a greeting it shows, and asks nothing more.
+- A version greeted already refuses the greeting, and passes a reply without it silently.
+- A worktree is never asked the greeting, and a greeting there on a version greeted already is refused.
+- No record asks nothing and keeps the version, and a first setup's full banner passes.
+- The banner comes from the entry point where it holds one.
+- A reply that opens with a misspelled greeting block before the banner, a reply with the banner twice, a reply with another block before the banner and a misspelled greeting alone are each refused.
+- The greeting once at the top, the full banner, and a block holding a command line pass.
 - The banner in Greet holds no run of two or more spaces and no line past 50 columns.
-- After a command's turn ends, a turn that a task's notification or another session's message starts passes without the greeting, and a turn the director starts with a command is judged.

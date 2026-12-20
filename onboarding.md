@@ -11,7 +11,7 @@ How an agent sets coentrify up in a project. Every step follows one pattern: a d
 
 ## Greet
 
-End by showing the greeting, once, at the top of the command's closing reply. The banner is a visual signal that coentrify ran the command, so the director sees it worked. Show the banner as it is.
+The greeting shows once per new coentrify version, at the top of the first closing reply in the main checkout once the project reaches it, by a first setup or an update. The banner is a visual signal that coentrify did something, so any other reply shows none, since a banner with no news behind it is noise. Show the banner as it is.
 
 ```
 coentrify
@@ -29,7 +29,7 @@ The closing reply of a project's first setup shows the full banner in its place.
 Humans direct. Systems check. Agents work.
 ```
 
-An update the session check starts shows the banner once in the session, at the close of the update, and only when the project was out of date. A check that found nothing shows none, and so does a check after a compaction that names a version an earlier check named.
+An update, whether the director, the session check or the Update Watch starts it, shows the banner at its close, since the project reached a new version. A check that found nothing shows none.
 
 ## Analyze
 
@@ -119,9 +119,9 @@ The entry point is the file an agent reads when a session starts, such as `AGENT
 
 Where the agent can import a file, such as with `@` in `CLAUDE.md`, the entry point imports the index and every standard in the Core Rules, so they load without being asked for, in every agent and subagent.
 
-The entry point also says that a command, or a prompt that means one, ends with the greeting at the top of its closing reply, shown as it is ([Greet](#greet)). The banner stands in a fenced block under that line, so a session shows it without opening another page, and a compaction leaves it where the entry point stays. A prompt that means no command ends with no greeting.
+The entry point also says that the greeting shows at the top of the first closing reply once the project reaches a new coentrify version, shown as it is, and in no other reply ([Greet](#greet)). The banner stands in a fenced block under that line, so a session shows it without opening another page, and a compaction leaves it where the entry point stays.
 
-Where the agent has a stop hook, the Greet Check, a base script in the [tools](tools/overview.md), refuses a command's closing reply without the greeting, wired for Claude Code as a `Stop` hook in `.claude/settings.json`.
+Where the agent has a stop hook, the Greet Check, a base script in the [tools](tools/overview.md), refuses a closing reply in the main checkout that lacks the greeting on a new version, and a greeting on a version greeted already, wired for Claude Code as a `Stop` hook in `.claude/settings.json`.
 
 In the tickets workflow, the entry point also states the chat rule in one line, since a compaction can take The Conductor's page away: the chat points to a ticket by its id, and never repeats what the ticket holds, a question's options above all ([The Conductor](standards/tickets-workflow/the-conductor.md#what-it-says)).
 

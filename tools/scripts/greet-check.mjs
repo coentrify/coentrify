@@ -1,54 +1,34 @@
 #!/usr/bin/env node
-// The Greet Check: holds the greeting at the top of a command's closing reply, as a Claude Code Stop hook.
+// The Greet Check: holds the greeting to one closing reply per new coentrify version, as a Claude Code Stop hook.
 //
 // usage: greet-check.mjs, with the hook's JSON on standard input
 //
-// It reads the turn's prompt, the message the director wrote that started the turn, in the transcript the JSON
-// names, past tool results, hook feedback, system reminders and messages of other sessions. A turn that a task's
-// notification or another session's message started, after the previous turn's last reply, has no prompt. A prompt names a command when it holds
-// a command of more than one word from the commands page, such as coentrify update, as a whole phrase anywhere,
-// case aside, backticks allowed, or the bare coentrify as a line of its own. The closing reply,
-// last_assistant_message or else the transcript's last reply, holds the greeting when it holds the banner's last
-// line. On any turn, a reply whose greeting block is not the banner as it is, stands twice, or stands after
-// another block is refused. Where a command's reply lacks the line, the hook refuses once with exit 2, and its reason holds the banner, read from the
-// fenced block under the entry point's greeting line, or else from Greet in the onboarding page. A turn a stop hook
-// already refused passes, and so does every other turn, silently. A command matched by intent alone, and a
-// follow-up turn inside a command, cannot be told by code and stay the session's judgment.
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+// The greeting means that coentrify did something: a new version reached the project. The version greeted last
+// stands in coentrify-greeted in the git common dir, shared by every worktree, and the version is new where
+// coentrify.json names another one. In the main checkout, a closing reply that lacks the greeting on a new version is
+// refused once with exit 2, its reason holding the banner, and a reply that shows it records the version, also on a
+// turn that goes on after a stop hook's refusal. In any checkout, a reply that shows the greeting on a version
+// greeted already is refused, and a worktree is never asked the greeting. With no record, the version is recorded
+// and nothing is asked, so a first setup shows its full banner and adopting the check asks no greeting. On any turn,
+// a reply whose greeting block is not the banner as it is, stands twice, or stands after another block is refused.
+// The banner is read from the fenced block under the entry point's greeting line, or else from Greet in the
+// onboarding page. The closing reply is last_assistant_message, or else the transcript's last reply.
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { isAbsolute, join } from 'node:path';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 
 const SOURCE = join('node_modules', 'coentrify', 'src');
-const COMMANDS_PAGE = join(SOURCE, 'commands.md');
 const ONBOARDING = join(SOURCE, 'onboarding.md');
 const ENTRY_POINTS = ['CLAUDE.md', 'AGENTS.md'];
-const COMMAND_HEADING = /^## `(coentrify[a-z ]*)`$/gm;
-const BARE = 'coentrify';
+const CONFIG = 'coentrify.json';
+const GREETED = 'coentrify-greeted';
 const FENCE = /```\n([\s\S]*?)\n```/;
 const FENCES = /```[^\n]*\n([\s\S]*?)\n```/g;
 const GREETING_LINE = /^.*\bgreeting\b.*$/im;
 const GREET_SECTION = /^## Greet\n([\s\S]*?)(?=^## )/m;
-const REMINDER = /<system-reminder>[\s\S]*?<\/system-reminder>/g;
-const HOOK_FEEDBACK = /^Stop hook feedback/;
-const END_TURN = 'end_turn';
-
-// The commands the commands page names, read at run time.
-export function commands(page) {
-  return [...page.matchAll(COMMAND_HEADING)].map((match) => match[1]);
-}
-
-const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-// Whether a prompt names a command: a phrase of more than one word anywhere, the bare word as a line of its own.
-export function namesCommand(prompt, names) {
-  return names.some((name) => {
-    if (name === BARE) {
-      return prompt.split('\n').some((line) => line.trim().replace(/^`|`$/g, '').toLowerCase() === BARE);
-    }
-    return new RegExp(`(?<![\\w-])\`?${escape(name).replace(/ /g, '\\s+')}\`?(?![\\w-])`, 'i').test(prompt);
-  });
-}
+const FIX = "The greeting shows once per new coentrify version, at the top of the first closing reply in the main checkout once the project reaches it, exactly as the banner, with no other block before it (the entry point's greeting line, Greet in the onboarding)";
 
 // The banner: the fenced block under the entry point's greeting line, or else the first under Greet.
 export function banner(entryPoint, onboarding) {
@@ -112,32 +92,6 @@ function entries(path) {
 const textOf = (content) =>
   typeof content === 'string' ? content : Array.isArray(content) ? content.filter((part) => part.type === 'text').map((part) => part.text).join('\n') : '';
 
-// The message that started the turn: the earliest one the director wrote after the previous turn's last reply,
-// past tool results, hook feedback, system reminders and messages of other sessions. A turn started by a task's
-// notification or another session's message, with no prompt of the director's, has no prompt, so it passes.
-export function lastPrompt(transcript) {
-  const reversed = [...transcript].reverse();
-  let index = 0;
-  while (index < reversed.length && reversed[index].type === 'assistant') {
-    index += 1;
-  }
-  let started = '';
-  for (const entry of reversed.slice(index)) {
-    if (entry.type === 'assistant' && entry.message?.stop_reason === END_TURN) {
-      break;
-    }
-    if (entry.type !== 'user' || entry.isMeta === true) {
-      continue;
-    }
-    const text = textOf(entry.message?.content).replace(REMINDER, '').trim();
-    if (text === '' || HOOK_FEEDBACK.test(text)) {
-      continue;
-    }
-    started = text;
-  }
-  return started.startsWith('<') ? '' : started;
-}
-
 function lastReply(payload, transcript) {
   if (typeof payload.last_assistant_message === 'string') {
     return payload.last_assistant_message;
@@ -147,30 +101,66 @@ function lastReply(payload, transcript) {
 
 const read = (path) => (existsSync(path) ? readFileSync(path, 'utf8') : undefined);
 
+// What the check asks of a closing reply, if anything, and the version to record: the greeting once per new version
+// in the main checkout, never twice, and never in a worktree.
+export function decide({ shows, version, greeted, main, active }) {
+  if (version === undefined) {
+    return {};
+  }
+  if (greeted === undefined) {
+    return { record: main ? version : undefined };
+  }
+  if (greeted === version) {
+    return shows && !active ? { refuse: `the greeting shows on ${version}, greeted already` } : {};
+  }
+  if (!main) {
+    return {};
+  }
+  if (shows) {
+    return { record: version };
+  }
+  return active ? {} : { refuse: `the project reached coentrify ${version}, and the closing reply lacks the greeting` };
+}
+
+function gitPath(flag) {
+  const result = spawnSync('git', ['rev-parse', flag], { encoding: 'utf8' });
+  const path = (result.stdout ?? '').trim();
+  return result.status === 0 && path !== '' ? (isAbsolute(path) ? path : join(process.cwd(), path)) : null;
+}
+
+const refuse = (reason, text) => {
+  console.error(`Refused: ${reason}. ${FIX}:\n\n\`\`\`\n${text}\n\`\`\``);
+  throw new Exit(2);
+};
+
 if (isEntryPoint(import.meta.url)) {
   const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
-  const page = read(COMMANDS_PAGE);
-  if (payload.stop_hook_active !== true && page !== undefined) {
-    const transcript = entries(payload.transcript_path);
-    const entryPoint = ENTRY_POINTS.map(read).find((text) => text !== undefined);
-    const onboarding = read(ONBOARDING);
-    const text = banner(entryPoint, onboarding);
-    const wrong = text === undefined ? undefined : wrongGreeting(lastReply(payload, transcript), [text, fullBanner(onboarding)].filter(Boolean));
-    if (wrong !== undefined) {
-      console.error(
-        `Refused: ${wrong}. The greeting block opens the reply once, exactly as the banner, with no other block before it (the entry point's greeting line, Greet in the onboarding):\n\n\`\`\`\n` +
-          text +
-          '\n```',
-      );
-      throw new Exit(2);
+  const active = payload.stop_hook_active === true;
+  const onboarding = read(ONBOARDING);
+  const text = banner(ENTRY_POINTS.map(read).find((entry) => entry !== undefined), onboarding);
+  if (text !== undefined) {
+    const reply = lastReply(payload, entries(payload.transcript_path));
+    const wrong = wrongGreeting(reply, [text, fullBanner(onboarding)].filter(Boolean));
+    if (wrong !== undefined && !active) {
+      refuse(wrong, text);
     }
-    if (text !== undefined && namesCommand(lastPrompt(transcript), commands(page)) && !greets(lastReply(payload, transcript), text)) {
-      console.error(
-        "Refused: the prompt named a coentrify command, and the closing reply lacks the greeting. Show the banner once at the top of the command's closing reply, as it is (the entry point's greeting line, Greet in the onboarding):\n\n```\n" +
-          text +
-          '\n```',
-      );
-      throw new Exit(2);
+    const [own, common] = [gitPath('--git-dir'), gitPath('--git-common-dir')];
+    const config = existsSync(CONFIG) ? JSON.parse(readFileSync(CONFIG, 'utf8')) : {};
+    if (common !== null) {
+      const file = join(common, GREETED);
+      const { record, refuse: reason } = decide({
+        shows: greets(reply, text),
+        version: typeof config.version === 'string' ? config.version : undefined,
+        greeted: existsSync(file) ? readFileSync(file, 'utf8').trim() : undefined,
+        main: own === common,
+        active,
+      });
+      if (record !== undefined) {
+        writeFileSync(file, `${record}\n`);
+      }
+      if (reason !== undefined) {
+        refuse(reason, text);
+      }
     }
   }
 }
