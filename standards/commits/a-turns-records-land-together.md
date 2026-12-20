@@ -8,7 +8,10 @@ A commit per record buries the work in bookkeeping. One commit per turn keeps ev
 
 ## How To Apply
 
-- The records take a scope of their own, such as `docs(records)`. A commit that holds the log alone keeps `docs(log)` ([Verify Staging Before Committing](verify-staging-before-committing.md)).
+- The records take a scope of their own, such as `docs(records)`.
+- No commit holds the request log alone. An entry stays open until the turn has another record or a change to commit, and lands with it.
+- The day's close extends the activity log, so the log never needs a commit of its own then. A project without an activity log commits the log alone at the day's close.
+- The Log Alone Check, a base script in the tools, holds the rule at the commit-msg hook, and passes a merge.
 - A turn that writes only records ends with them open in the main checkout, staged by nothing, since every commit runs its checks and nothing reads the records before the next landing.
 - A landing lands with the records open and leaves them untouched ([Landing](../../tools/specs/landing.md#merge)).
 - The open records, with what follows from the landing, are committed in one commit right after it, before the main checks, so the checks run on a clean tree and record their passes.

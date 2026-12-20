@@ -12,7 +12,7 @@ Name what changed, specifically, so the subject tells the change at a glance wit
 
 - Every commit uses Conventional Commits: `type(scope): description`, its types `feat`, `fix`, `chore`, `docs`, `refactor`, `revert`.
 - In the tickets workflow, a commit made for a ticket takes the ticket's id as its scope: `feat(FEAT-123): the upload retries after a dropped connection`.
-- Every other scope is freeform, such as an area or a kind of change: `feat(upload)`, `chore(deps)`, `docs(log)`.
+- Every other scope is freeform, such as an area or a kind of change: `feat(upload)`, `chore(deps)`, `docs(records)`.
 - The description starts with a lowercase letter. A project's commitlint enforces the form.
 - A commit needs no body most of the time. Where a reviewer needs the why, a body adds a paragraph per `-m`, each one line of any length.
 - A project's commitlint turns off `body-max-line-length`, so a paragraph is never wrapped by hand.
