@@ -2,9 +2,9 @@
 
 The work toward 0.8.8.
 
-## Issues Of December 20
+## A Sweep For Overfitting
 
-For the director: #429, drawn suites side by side under one suite lock, which loosens one suite at a time.
+A sweep of the standards and specs for rules fitted to one director or one machine, where the rule holds for any use of the machine, a person's or an agent's, such as a limit set by the director's typing in place of the machine's load.
 
 ## The Thought Walk
 

@@ -1,6 +1,6 @@
 # Quiet Runner
 
-A spec for the script that runs a project's engine for an agent without reaching the director's screen, keyboard or speakers, and runs every suite one at a time on the machine, and for the hook that refuses a run outside it ([Silent Runs](../../standards/gamedev/silent-runs.md)). Each engine starts its own way, so a project writes the runner for its engine, and names it in its testing doc.
+A spec for the script that runs a project's engine for an agent without reaching the director's screen, keyboard or speakers, and runs the suites within the machine's free capacity, and for the hook that refuses a run outside it ([Silent Runs](../../standards/gamedev/silent-runs.md)). Each engine starts its own way, so a project writes the runner for its engine, and names it in its testing doc.
 
 ## What It Does
 
@@ -27,6 +27,13 @@ A spec for the script that runs a project's engine for an agent without reaching
 - In Godot the record is `.godot/imported/<file>-<hash>.md5`, found through the `path` in the asset's `.import` file, and its `source_md5` is the md5 of the source file.
 - A capture run takes the capture lock first, in the repository's shared git folder, and waits while another holds it, so two captures never share the graphics card with the director's window at once. A lock whose process is gone holds nothing.
 - A suite run that starts the engine or another heavy tool, such as a browser suite, an engine's checks or the component stories, takes the suite lock first, in the repository's shared git folder, and waits while another run holds it, so one heavy suite runs on the machine at a time.
+- A run of several suites, such as a run of every suite, holds the suite lock for its span and runs its own suites side by side under it, the longest first.
+- The pool's width follows the machine's free capacity, read before each suite starts: the core count less the load, divided by the load one suite adds, and one at least. Load counts the same whatever process makes it, a person's or an agent's.
+- A suite heavy in memory starts only where free memory holds it, and never beside another heavy one.
+- Drawn suites take a lane of their own, as wide as the graphics card holds: the most drawn suites at once whose frame checks still pass, measured once on the machine. Past it, Godot on Metal prints `timeout waiting for fence`.
+- Headless suites beside a drawn one run under `nice`, so the drawn suite's frames keep their time.
+- A suite that fails beside others runs again alone once the rest are done, and that verdict stands, its first log kept.
+- The testing doc states the load one suite adds and the drawn lane's width, beside the runs that measured them.
 - A check of pages or scripts alone, such as the repository's own checks, the unit run and the type check, takes no lock and runs at once beside a suite.
 - A run that waits names the run that holds the lock at once, to standard error: its process, its command and its working tree. A run started under one that holds the lock runs at once under it.
 - A run that still waits says so again, naming the holder, at an interval under the idle time of any watch on the runner, such as every 30 seconds, so a wait never reads as hung.
@@ -75,6 +82,7 @@ A spec for the script that runs a project's engine for an agent without reaching
 - An asset only touched after the import, or older than it, imports nothing.
 - An asset with no import settings beside it has the project imported before the next run.
 - Two capture runs started together run one after the other.
+- The pool's tests plant each fault, and each fails: suites past the free capacity, drawn suites past their lane, `nice` on a drawn suite, and a rerun beside another suite.
 - A drawn suite started headless refuses within a second, before any lock, naming the suite.
 - With the screen's lock read stubbed to locked, a run that needs a picture refuses within a second, before any lock.
 - The fixed-step setting reaches Godot as `--fixed-fps`.

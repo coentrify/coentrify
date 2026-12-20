@@ -12,6 +12,7 @@ A headless Godot keeps no MultiMesh instance data and draws no picture, so a che
 - A suite is drawn where it reads a MultiMesh's instances, a drawn picture, a baked sprite, the pointer or the mouse.
 - A suite runs headless only where it prints the same passing lines headless as drawn, shown once by running it both ways.
 - The quiet runner refuses a headless run of a drawn suite at once, before any lock, naming the suite and the reason ([Quiet Runner](../../tools/specs/quiet-runner.md)).
+- Drawn suites share the graphics card in the quiet runner's drawn lane, as wide as the card holds, since Godot past it times out on the card's fences.
 
 ## The Check
 
