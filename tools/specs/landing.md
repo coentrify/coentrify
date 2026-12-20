@@ -95,6 +95,8 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A worktree an agent's harness locked with `git worktree lock` is unlocked with `git worktree unlock` once every condition holds: the worktree is clean, its commit is on main, and `git cherry main <branch>` lists no `+`. The script then removes it without `--force`, and its line names the unlock.
 - A cleanup with a doubt unlocks nothing, so the lock stays with what it kept.
 - On any doubt, a change in the worktree or a commit main lacks, the script removes nothing, names what it kept and why, and exits with an error, for the conductor to report to the director.
+- A remote-tracking copy of the branch, a stray push, is read by `git cherry main <copy>` with the branch, and deleted on its remote with it, `git push <remote> --delete <branch>`.
+- A copy gone from the remote already drops its remote-tracking ref alone, and a failed deletion keeps the copy and exits with an error.
 
 ## Pre-Commit
 
@@ -108,7 +110,11 @@ A check runs once on a tree: every step reads the record of the checks that pass
 ## Push
 
 - A push runs no check and passes at once, a version's tag included, so the remote stays as current as the main checkout. The main checks gate every landing, and the tag gate the version.
-- A project keeps no pre-push hook.
+- Where builders work in worktrees of one repository, a pre-push hook refuses a push of any branch but main and the branches `promoted` in `coentrify.json` names, and runs no check ([Parallel Agents](../../standards/tooling/parallel-agents.md#landing)).
+- The hook reads git's lines on its input, `<local ref> <local oid> <remote ref> <remote oid>`, and refuses a line that sends a commit to `refs/heads/<name>` outside that list.
+- A tag passes, and so does a deletion, whose local oid is all zeros, so the cleanup can remove a stray copy.
+- The refusal names Parallel Agents and the fix: keep the branch local, and the conductor lands it.
+- A project whose builders push from repositories of their own keeps no pre-push hook.
 
 ## Tag Gate
 
@@ -175,7 +181,9 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A docs commit whose commit-msg hook refuses the message for its listed paths, such as a scope the archived ticket's id should hold, refuses with no check run and nothing staged, and one the hook passes commits.
 - A docs commit given a renamed page's old and new path commits the rename.
 - A docs commit with another agent's files staged commits its own paths alone, and leaves the others staged.
-- A push of main, or of a tag, runs no check and passes at once, with uncommitted work in the tree, and no pre-push hook stands in the hooks' folder.
+- A push of main, or of a tag, runs no check and passes at once, with uncommitted work in the tree.
+- With builders in worktrees of one repository, a push of `builder-1/feat-1-a-thing` to a scratch bare remote refuses, naming Parallel Agents, and the remote stays without it. A push of main, of a branch `promoted` names, of a tag and a `--delete` pass.
+- A cleanup of a landed branch with a remote copy deletes the copy on the remote with the branch, and one whose copy is gone from the remote drops its remote-tracking ref alone.
 - A commit of a log entry runs only the hygiene specs that read the records, and a hygiene check fails a spec the lists lack.
 - A landing that changes one screen runs the browser specs that pass through it, and one that changes a shared helper runs every spec.
 - A tag gate whose chain fails tags nothing, and one whose chain passes tags the commit, skipping each check the record holds for its tree.

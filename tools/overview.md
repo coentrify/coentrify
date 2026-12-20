@@ -52,7 +52,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 
 A project's agent builds the tools the specs describe in the project's own stack, since each project runs a different app, shell and toolchain. A spec says where the tool runs, what it does, and the cases an implementation has to pass.
 
-- [Landing](specs/landing.md) - a guarded merge of a story, the checks a change reaches with a pass carried across a rebase, a gated docs commit and a scheduled full run on main, for several agents at once, and a pre-push hook that runs the full chain only at a version tag
+- [Landing](specs/landing.md) - a guarded merge of a story, the checks a change reaches with a pass carried across a rebase, a gated docs commit, a tag gate that runs the full chain at a version's close and a scheduled full run on main, for several agents at once, and a pre-push hook that keeps builders' branches local where they share one repository
 - [Pipeline Signal Check](specs/pipeline-signal-check.md) - refuses a signal read inside an observable's pipeline in an Angular app, followed through every call into the project's own code
 - [Frame Time Check](specs/frame-time-check.md) - runs a game's benchmark scene and holds its slowest frames to the frame budget, per system, in a landing's main checks from Alpha on
 - [Planes Audit](specs/planes-audit.md) - stops every model build on two faces in one plane, and names the two parts and the plane

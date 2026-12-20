@@ -40,6 +40,7 @@ Agents that work at the same time should not conflict.
 - The main checks go through the project's main checks script with the checks named as npm scripts, such as the hygiene, types, unit and wiki checks and the development build. A docs landing names hygiene and the wiki at least.
 - A docs commit outside a landing goes through the project's docs commit script, which commits only when every check exits 0. The commit's pre-commit hook runs the hygiene specs its staged files reach, so a commit of one page takes seconds ([Landing](../../tools/specs/landing.md#docs-commit)).
 - A docs commit names neither the whole hygiene suite nor, for pages alone, the wiki build. The next landing's main checks and the tag gate run both, since the pre-commit hook holds every link and page it stages.
+- Where builders work in worktrees of one repository, a builder's branch stays local and is never pushed, since the conductor lands it from the shared repository. Only main and the branches `promoted` in `coentrify.json` names are pushed, and a pre-push hook refuses any other branch ([Landing](../../tools/specs/landing.md#push)).
 - An agent builds only in its own worktree. A build on the main tree runs one at a time through a build lock, so the wiki served from it is never overwritten halfway ([Landing](../../tools/specs/landing.md)).
 - Before a landing, the conductor reads the exit status of every check it ran, the game's checks included, and the closing line of the main checks, never a piped or counted output ([Gate Commits On Exit Codes](../commits/gate-commits-on-exit-codes.md)).
 - After any `git merge --abort`, `git cherry main <branch>` runs before a landing is reported.
@@ -58,6 +59,7 @@ Agents that work at the same time should not conflict.
 - A worktree that holds a change, or a commit main lacks, is reported to the director and never removed.
 - A lock an agent's harness set on its worktree is no doubt on its own: the cleanup unlocks a clean, landed worktree before removing it, and leaves the lock on any other.
 - A branch is deleted only after `git cherry main <branch>` was read for it and every `+` traced to a landing, never by a wider pattern than the branches checked.
+- A remote copy of the branch, a stray push, is read by `git cherry main <copy>` with the branch, and deleted on its remote with it, `git push <remote> --delete <branch>`.
 
 ## Related
 
