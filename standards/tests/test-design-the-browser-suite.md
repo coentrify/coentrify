@@ -15,7 +15,7 @@ A browser case costs the most to run, so a suite that leans on it grows slow, an
 
 ## The Time Budget
 
-- The whole browser suite runs within a time budget the project's testing doc names. A suite past it is cut back, and the budget comes down with each cut, never up ([Suite Budget](../../tools/specs/suite-budget.md)).
+- The whole browser suite runs within a time budget the project's testing doc names per machine, with the worker count it was timed at. A suite past it is cut back, and the budget comes down with each cut, never up ([Suite Budget](../../tools/specs/suite-budget.md)).
 
 ## Related
 

@@ -66,7 +66,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - The project's registry test fails on a check of the main checks that the picking's lists cannot name, naming the check and the list to add it to.
 - A check that builds into the tree, such as the wiki's build, takes the build lock first, in the repository's shared git folder, and waits while another build holds it. A lock whose process is gone holds nothing.
 - A wiki build in a tree without the ignored media a page embeds, a fresh worktree say, first copies each file it lacks from the main tree, cloned where the disk allows. A wiki build copies and never links, since a link would write the worktree's own new take into the main tree's folder.
-- The script prints the five-minute load average and the core count, for the conductor's next agent ([Agent Roles](../../standards/tickets-workflow/agent-roles.md#how-many)).
+- The script prints the machine's load, the five-minute load average where the system keeps one and the CPU use otherwise, and the core count, for the conductor's next agent ([Agent Roles](../../standards/tickets-workflow/agent-roles.md#how-many)).
 - The script's last line follows the load line: `failed: <checks>`, naming every check that failed, or `passed: all <n> checks`, so even the tail of a run shows its verdict ([Gate Commits On Exit Codes](../../standards/commits/gate-commits-on-exit-codes.md)).
 
 ## Docs Commit
@@ -156,7 +156,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - Main checks with no check named refuses. With a passing and a failing check, the script prints both codes and exits with the failure.
 - A passing check prints one line, with its name, its time and its count of cases. A failing check's lines hold its failure and no passing case, and the run names the log of its full output.
 - A landing's output holds a line per step and the count of files its merge changed, never a line per file.
-- Main checks print a line holding the load average and the core count, then the last line. With one failing check, the last line is `failed: <that check>` and the run exits with its code. With every check passing, it is `passed: all <n> checks` and the run exits 0.
+- Main checks print a line holding the machine's load and the core count, then the last line. With one failing check, the last line is `failed: <that check>` and the run exits with its code. With every check passing, it is `passed: all <n> checks` and the run exits 0.
 - Main checks that pass on a clean tree in a worktree, and a merge of that branch on main, print the checks as passed on the landed tree.
 - Main checks on a tree with a change or an untracked file record nothing, name the file and the fix, and a merge after them prints the tree as new.
 - Main checks in a worktree with a linked `node_modules`, ignored as `node_modules`, record their passes.

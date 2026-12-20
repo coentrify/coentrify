@@ -39,14 +39,14 @@ Every message from the director is handled at once, while the work keeps landing
 - The number of agents running at once follows the machine's load and the budget. A cap the director names, on agents or on tokens, holds over the load.
 - `builders` in `coentrify.json`, 3 by default, is the number of builders the machine runs at once, set for the machine.
 - The setting is a hint. The conductor starts a builder past it only as a calculated move, weighing the load, the suite lock and the rebases each landing sends back, and names the reason in its report.
-- A builder waiting on the suite lock adds no load, so the load average alone never shows room past the setting ([Quiet Runner](../../tools/specs/quiet-runner.md)).
+- A builder waiting on a lock adds no load, so the conductor counts the suites waiting beside the load, and the load alone never shows room past the setting ([Quiet Runner](../../tools/specs/quiet-runner.md)).
 - The rest of a go waits, and the next builder starts as one lands.
-- The conductor keeps every builder's slot full while a story with its go waits. At each turn of the director's and each landing, it reads the five-minute load average and starts a builder for each waiting story the free capacity and the `builders` setting allow.
-- The free capacity is the core count less the load, divided by the load one builder adds, read from the builders already running. The load one builder adds, once measured, stands in the workspace docs, so a session's first builders start together from that figure. Until it is measured, the conductor starts one at a time, since the load average lags a burst of starts.
+- The conductor keeps every builder's slot full while a story with its go waits. At each turn of the director's and each landing, it reads the machine's load, the five-minute load average where the system keeps one and the CPU use otherwise, and starts a builder for each waiting story the free capacity and the `builders` setting allow.
+- The free capacity is the core count less the load, divided by the load one builder adds, read from the builders already running. The load one builder adds, once measured, stands in the workspace docs per machine, keyed by the machine's name, so a session's first builders start together from that figure. Until it is measured on the machine, the conductor starts one at a time, since the load average lags a burst of starts.
 - One builder per story. Stories run side by side only where the files they touch are disjoint.
 - A large job, a hundred tickets say, goes to one docs agent with the whole queue, in the background.
 - Read-only lookups the conductor can do itself are done there, without an agent.
-- The suites share the director's machine ([Playwright Parallel Runs](../tooling/playwright-parallel-runs.md)). The worktrees, ports and landing scripts are in [Parallel Agents](../tooling/parallel-agents.md).
+- The suites share the machine with every other process on it ([Playwright Parallel Runs](../tooling/playwright-parallel-runs.md)). The worktrees, ports and landing scripts are in [Parallel Agents](../tooling/parallel-agents.md).
 
 ## Every Brief Says
 

@@ -4,7 +4,7 @@ Suites that load one scene run one after another in one Godot, the scene built a
 
 ## Why
 
-Each whole-game suite pays Godot's start and the first build of its scene, 15 to 20 seconds that no frame step shortens. In one engine the start and the cached resources are paid once, and a later suite's build takes under half the first. A suite run beside others also inherits what the last one left behind, such as a paused tree, so a group holds only with that state put back.
+Each whole-game suite pays Godot's start and the first build of its scene, seconds that no frame step shortens, 15 to 20 in one project. In one engine the start and the cached resources are paid once, and a later suite's build takes under half the first. A suite run beside others also inherits what the last one left behind, such as a paused tree, so a group holds only with that state put back.
 
 ## The Group
 

@@ -9,7 +9,7 @@ A spec for a reporter that holds a whole browser run to the time budget the proj
 
 ## What It Does
 
-- The reporter reads the budget from the testing doc, or from the one setting the doc names.
+- The reporter reads the budget from the testing doc, or from the one setting the doc names, for the machine it runs on, and judges a run at the budget's worker count alone. A machine with no budget of its own prints its time and is unjudged.
 - A whole run past the budget fails, naming its time, the budget, Test Design and the fix: move a check down a layer, or reach a case's moment by seeded state.
 - A whole run within the budget prints its time beside the budget on its last line.
 

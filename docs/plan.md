@@ -2,10 +2,6 @@
 
 The work toward 0.8.9.
 
-## A Sweep For Overfitting
-
-A sweep of the standards and specs for rules fitted to one director or one machine, where the rule holds for any use of the machine, a person's or an agent's, such as a limit set by the director's typing in place of the machine's load.
-
 ## The Thought Walk
 
 The rest of #403, carried from 0.8.8.

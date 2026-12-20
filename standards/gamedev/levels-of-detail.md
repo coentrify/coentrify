@@ -18,7 +18,7 @@ A far object drawn at full detail costs frames for nothing, and a lower level th
 
 Scattered copies, such as grass, rocks and trees, are culled and simplified by groups.
 
-- The copies are grouped in cells, about 32 meters across, so a cell is culled whole.
+- The copies are grouped in cells sized to the view distance and the copies' density, such as 32 meters across, so a cell is culled whole.
 - Each mesh has its own visibility range, long for a big one and short for a small one.
 - A mesh keeps at most about four levels.
 - Past a set level, a mesh casts no shadow, or casts the shadow of a cheaper level.

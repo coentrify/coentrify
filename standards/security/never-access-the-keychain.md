@@ -1,14 +1,14 @@
 # Never Access The Keychain
 
-Never access the director's macOS keychain. Do not run `security find-internet-password`, `security find-generic-password`, `security dump-keychain`, or any other `security` / keychain query, and do not script around them. The keychain is a hard boundary.
+Never access the director's keychain, or any credential store of the system: the macOS keychain, Windows Credential Manager, the Secret Service of Linux, KWallet or `pass`. Do not run `security find-internet-password`, `security dump-keychain`, `cmdkey /list`, `secret-tool lookup` or any other query of such a store, and do not script around them. Every credential store is a hard boundary.
 
 ## Why
 
-The keychain is the director's private credential store. Probing it is an intrusion.
+A system's credential store holds a person's private secrets. Probing it is an intrusion.
 
 ## How To Apply
 
-- A secret a task needs is set up as [Keep Secrets Away From Agents](keep-secrets-away-from-agents.md) says, never taken from the keychain.
+- A secret a task needs is set up as [Keep Secrets Away From Agents](keep-secrets-away-from-agents.md) says, never taken from a credential store.
 
 ## Related
 
