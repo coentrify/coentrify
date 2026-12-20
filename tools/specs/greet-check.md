@@ -29,6 +29,8 @@ The base script of a hook that holds the greeting at the top of a command's clos
 - The bare `coentrify` is matched only as a line of its own, since a sentence names the tool by that word.
 - A reply holds the greeting when it holds the banner's last line, which the full banner of a first setup shares.
 - The banner is read from the fenced block under the entry point's greeting line, or else from Greet in the onboarding page, so the hook follows a change of the banner.
+- A greeting block is a fenced block whose first line is the banner's first line, case aside, or that holds the banner's last line.
+- On any turn, a reply holds at most one greeting block, as its first fenced block, exactly as a banner of Greet, the plain one or the full one of a first setup. A reply that breaks it is refused, and the reason names what broke, the greeting line and Greet, and the fix: the greeting block opens the reply once, exactly as the banner, with no other block before it.
 - A reply without the greeting is refused once, and the reason names the entry point's greeting line and Greet, and holds the banner, fenced, to show as it is.
 - A turn a stop hook already refused passes, and so does every other turn, silently.
 - A command matched by intent alone, and a follow-up turn inside a command, cannot be told by code, and stay the session's judgment.
@@ -40,6 +42,8 @@ The base script of a hook that holds the greeting at the top of a command's clos
 - "coentrify updates", "the coentrify-update script" and "file it with coentrify" pass, and a line of `coentrify` alone is matched.
 - A closing reply without the banner is refused with the banner from the entry point, and from Greet where the entry point holds none.
 - A reply with the plain banner, a reply with the full banner, a turn already refused and a prompt with no command pass with exit 0 and no output.
+- A reply that opens with a misspelled greeting block before the banner, a reply with the banner twice, and a reply with another block before the banner are each refused, and so is a misspelled greeting on a turn that names no command.
+- The banner once at the top, the full banner, and a block holding a command line pass.
 - The prompt is read past tool results, hook feedback, system reminders and messages of other sessions.
 - The banner in Greet holds no run of two or more spaces and no line past 50 columns.
 - After a command's turn ends, a turn that a task's notification or another session's message starts passes without the greeting, and a turn the director starts with a command is judged.

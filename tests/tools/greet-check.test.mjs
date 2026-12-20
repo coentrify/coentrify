@@ -112,3 +112,29 @@ test('the banner in Greet holds no run of spaces and no line past 50 columns', (
   assert.doesNotMatch(PLAIN, / {2}/);
   assert.ok(PLAIN.split('\n').every((line) => line.length <= 50));
 });
+
+const fence = (text) => `\`\`\`\n${text}\n\`\`\``;
+const MISSPELLED = PLAIN.replace('Systems', 'Sytems');
+
+for (const [shape, reply] of Object.entries({
+  'a misspelled block before the banner': `${fence(MISSPELLED)}\n\n${fence(PLAIN)}\n\n${DONE}`,
+  'the banner twice': `${fence(PLAIN)}\n\n${fence(PLAIN)}\n\n${DONE}`,
+  'another block before the banner': `${fence('npm test')}\n\n${fence(PLAIN)}\n\n${DONE}`,
+})) {
+  test(`refuses a reply with ${shape}, naming the fix`, () => {
+    const result = stop('coentrify update', reply);
+    assert.equal(result.status, 2);
+    assert.match(result.output, /The greeting block opens the reply once, exactly as the banner, with no other block before it/);
+    assert.ok(result.output.includes(fence(PLAIN)), result.output);
+  });
+}
+
+test('refuses a wrong greeting on a turn that names no command', () => {
+  assert.equal(stop('any filings', `${fence(MISSPELLED)}\n\n${DONE}`).status, 2);
+});
+
+test('the banner once at the top, the full banner and a block holding a command line pass', () => {
+  assert.equal(stop('coentrify update', `${fence(PLAIN)}\n\n${DONE}\n\n${fence('npm test')}`).status, 0);
+  assert.equal(stop('coentrify', `${fence(FULL)}\n\nThe project is set up.`).status, 0);
+  assert.equal(stop('any filings', `${fence('coentrify update')}\n\n${DONE}`).status, 0);
+});
