@@ -18,15 +18,16 @@ const GREETING = /^## Greet\n\n([\s\S]*?)\n\n```\n([\s\S]*?)^```\n\n[^\n]+\n\n``
 const VERSION_PAGE = /^(\d+\.\d+\.\d+)\.md$/;
 const SUMMARY = /^# .+\n+([^\n]+)/;
 const INSTALL = `npm install --save-dev ${PACKAGE}`;
-const RAISE = `npm install --save-dev ${PACKAGE}@latest`;
+const RAISE = `npm install --save-dev ${PACKAGE}@latest --prefer-online`;
+const raise = (version) => `npm install --save-dev ${PACKAGE}@${version} --prefer-online`;
 const UPDATE_STEP = `bring this project up to date by following coentrify update, ${SOURCE}/commands.md#coentrify-update`;
 const AUTOMATIC = 'automatic';
 const GAME = 'game';
 const EXTRACT_FLAVORS = 'extract-flavors';
 const AUTOMATIC_STEP = `${CONFIG} has update on automatic, the director's setting, so the update runs with no other go. Next step: ${UPDATE_STEP}. With builders at work, the conductor hands it to an agent of its own, and a builder leaves it to the conductor.`;
 const REVIEW_STEP = `${CONFIG} has update on review, the director's setting, so the update waits for their go. Next step: ask for it, then ${UPDATE_STEP}`;
-const RAISE_STEP = `${CONFIG} has update on automatic, the director's setting, so the update runs with no other go. Next step: raise coentrify with ${RAISE}, then ${UPDATE_STEP}`;
-const RAISE_REVIEW_STEP = `${CONFIG} has update on review, the director's setting, so the update waits for their go. Next step: ask for it, then raise coentrify with ${RAISE} and ${UPDATE_STEP}`;
+const RAISE_STEP = (version) => `${CONFIG} has update on automatic, the director's setting, so the update runs with no other go. Next step: raise coentrify with ${raise(version)}, then ${UPDATE_STEP}`;
+const RAISE_REVIEW_STEP = (version) => `${CONFIG} has update on review, the director's setting, so the update waits for their go. Next step: ask for it, then raise coentrify with ${raise(version)} and ${UPDATE_STEP}`;
 const USAGE ='usage: npx coentrify [make-no-mistakes | update | explain | check | game [input] | extract flavors [game] | weigh]';
 const HEADER = `coentrify - spec-driven development, ${WIKI}`;
 const SESSION_NAME_STANDARD = 'name-the-session-after-its-project';
@@ -81,14 +82,15 @@ function sessionDay(moment) {
   return `${day.toLocaleString('en-US', { month: 'short' }).toLowerCase()} ${day.getDate()}`;
 }
 
-// The latest version on npm: the version after --latest, for a test, or else npm's answer within a few seconds.
+// The latest version on npm: the version after --latest, for a test, or else npm's answer within a few seconds,
+// asked past npm's cache, which can hold an older version.
 // Offline, or on any error, the answer is none, and the check says nothing of it.
 function latestVersion(args) {
   const index = args.indexOf(LATEST_FLAG);
   if (index !== -1) {
     return args[index + 1];
   }
-  const result = spawnSync('npm', ['view', PACKAGE, 'version'], { encoding: 'utf8', timeout: LOOKUP_TIMEOUT, shell: process.platform === 'win32' });
+  const result = spawnSync('npm', ['view', PACKAGE, 'version', '--prefer-online'], { encoding: 'utf8', timeout: LOOKUP_TIMEOUT, shell: process.platform === 'win32' });
   const version = (result.stdout ?? '').trim();
   return result.status === 0 && VERSION.test(version) ? version : null;
 }
@@ -180,7 +182,7 @@ function checkVersion(config, args) {
     const latest = latestVersion(args);
     if (latest && compare(latest, installed) > 0 && announce(latest)) {
       console.log(`coentrify: ${latest} is out, and the project and the installed coentrify are at ${installed}.`);
-      console.log(update === AUTOMATIC ? RAISE_STEP : RAISE_REVIEW_STEP);
+      console.log(update === AUTOMATIC ? RAISE_STEP(latest) : RAISE_REVIEW_STEP(latest));
     }
   }
 }

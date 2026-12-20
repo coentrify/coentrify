@@ -2,6 +2,15 @@
 
 The work toward 0.8.10.
 
+## The Update Watch And The Greeting
+
+#438 and #439, taken with the director's go. The greeting shows only where coentrify did something: a new version reached the project.
+
+- #438: a base script, the Update Watch, as a Stop hook in the main checkout. The watch asks npm past its cache at most once an hour, and on `update: automatic` refuses a turn once per newer version, sharing the session check's `coentrify-announced`. The raise names its version past the cache, in the session check and in `coentrify update`.
+- #439: the Greet Check keeps the greeted version in `coentrify-greeted` in the git common dir. On a new version, the main checkout's closing reply shows the greeting once and records it. A greeting on a version greeted already is refused in any checkout, and a worktree is never asked. The prompt is no longer read.
+- The first setup: with no record, a reply that shows the greeting records the version and passes, and a reply without it records the version silently, so the first setup's full banner stands.
+- Greet, the commands page, the entry point's greeting line and the specs follow.
+
 ## The Thought Walk
 
 The rest of #403, carried from 0.8.9.

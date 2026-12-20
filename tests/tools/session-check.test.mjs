@@ -46,10 +46,10 @@ function checkInstalled(config, installed, latest) {
   return result.stdout;
 }
 
-test('with update on automatic, a newer version on npm names the raise with no other go', () => {
+test('with update on automatic, a newer version on npm names the raise to it past the cache, with no other go', () => {
   const output = checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.5');
   assert.match(output, /0\.7\.5 is out, and the project and the installed coentrify are at 0\.7\.0/);
-  assert.match(output, /no other go\. Next step: raise coentrify with npm install --save-dev coentrify@latest/);
+  assert.match(output, /no other go\. Next step: raise coentrify with npm install --save-dev coentrify@0\.7\.5 --prefer-online/);
 });
 
 test('with update on review, a newer version on npm waits for the go', () => {
