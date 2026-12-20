@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.8.9](0.8.9.md) - the work toward 0.8.9
+- [0.8.9](0.8.9.md) - craft terms the agent picks up itself, and the rules fitted to any machine
 - [0.8.8](0.8.8.md) - the Godot module, suites side by side within the machine's free capacity, and a stricter greeting
 - [0.8.7](0.8.7.md) - the player's memory fading by the power law, reflection on beliefs, and walks replayed in code
 - [0.8.6](0.8.6.md) - the dream loop closed, and builders run only the checks a change reaches
