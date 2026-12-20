@@ -3,6 +3,7 @@
 The Docs standards: documentation rules and templates.
 
 - [Application Template](application-template.md) - per-app overview (users, features, views) and architecture
+- [Craft Terms](craft-terms.md) - a craft's techniques named by their established terms, each module keeping a short list
 - [Docs Are Hierarchical, Explicit And Short](docs-are-hierarchical-explicit-and-short.md) - summary, contents with a fitting heading, a heading or page per item, name things outright
 - [Docs Describe Behavior, Not Wiring](docs-describe-behavior-not-wiring.md) - describe behavior, not code wiring
 - [Docs Folder Structure](docs-folder-structure.md) - root overview and architecture. Development, workspace, features. Every record under one records folder

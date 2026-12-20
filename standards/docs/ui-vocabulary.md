@@ -26,6 +26,7 @@ Mobile-style panel that slides up from the bottom and modally covers the lower p
 
 ## Related
 
+- [Craft Terms](craft-terms.md)
 - [Things Of One Kind Are Consistent](../behavior/things-of-one-kind-are-consistent.md)
 - [Docs Describe Behavior, Not Wiring](docs-describe-behavior-not-wiring.md)
 - [Feature Template](feature-template.md)

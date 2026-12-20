@@ -12,6 +12,7 @@ A builder can build from the ticket alone.
 - One line per bullet. A point with parts gets a subsection of its own. Nested bullets are allowed but strongly discouraged.
 - The summary says what should change, with should, since a ticket is a change. The end state in the present tense belongs to the criteria. The summary keeps its articles and reads cold to a human, never like an agent's footnote.
 - Elsewhere articles and filler words go. A concept goes by its name in words, never by a session's or a doc's shorthand.
+- A technique of a craft goes by its established term ([Craft Terms](../docs/craft-terms.md)).
 - An empty section is the dash in backticks, `` `-` ``, since a bare dash renders as an empty bullet.
 - The filer answers each section before the commit, with `` `-` `` where it has nothing to say.
 - A ticket holds every section of its type's set from its filing, so a gap never drops it to the refine list without a word.

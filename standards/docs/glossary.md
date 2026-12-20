@@ -14,5 +14,6 @@ A glossary makes the terms of a project easy to understand, and gives clarity.
 
 ## Related
 
+- [Craft Terms](craft-terms.md)
 - [Documentation Philosophy](documentation-philosophy.md)
 - [Docs Are Hierarchical, Explicit And Short](docs-are-hierarchical-explicit-and-short.md)
