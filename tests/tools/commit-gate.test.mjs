@@ -80,3 +80,71 @@ for (const command of STASHES) {
 for (const command of STASH_READS) {
   test(`${JSON.stringify(command)} passes the stash rule`, () => assert.equal(gate(command), 0));
 }
+
+const AUTOSTASHES = [
+  'git rebase --autostash main',
+  'git pull --rebase --autostash',
+  'git merge --autostash side',
+  'git rebase --no-autostash --autostash main',
+  'git -c rebase.autoStash=true rebase main',
+  'git -c merge.autostash merge side',
+  'git --config-env rebase.autoStash=STASH rebase main',
+  'bash -c "git pull --autostash"',
+  'git config rebase.autoStash true',
+  'git config --global merge.autostash yes',
+  'git config set rebase.autostash true',
+];
+const AUTOSTASH_PASSES = [
+  'git rebase main',
+  'git rebase --autostash --no-autostash main',
+  'git -c rebase.autoStash=false rebase main',
+  'git config --get rebase.autostash',
+  'git config get rebase.autostash',
+  'git config rebase.autostash',
+  'git config --unset rebase.autostash',
+  'git config --unset-all rebase.autostash true',
+  'git config get --value=true rebase.autostash',
+  'git config rebase.autostash false',
+  'echo git rebase --autostash',
+  'git commit -m "never rebase --autostash"',
+];
+
+for (const command of AUTOSTASHES) {
+  test(`${JSON.stringify(command)} refuses as an autostash, naming the fix`, () => {
+    project = new Project();
+    const result = project.hook('commit-gate.mjs', JSON.stringify({ tool_name: 'Bash', tool_input: { command } }));
+    assert.equal(result.status, 2);
+    assert.match(result.output, /autostash.*clean tree.*--no-autostash.*\(Parallel Agents\)/);
+  });
+}
+for (const command of AUTOSTASH_PASSES) {
+  test(`${JSON.stringify(command)} passes the autostash rule`, () => assert.equal(gate(command), 0));
+}
+
+test('in a checkout whose config turns autostash on, a rebase, a pull and a merge refuse, and --no-autostash, a false -c and --continue pass', () => {
+  project = new Project();
+  project.git('config', 'rebase.autoStash', 'true');
+  assert.equal(gate('git rebase main'), 2);
+  assert.equal(gate('git pull'), 2);
+  assert.equal(gate('git merge side'), 0);
+  assert.equal(gate('git rebase --no-autostash main'), 0);
+  assert.equal(gate('git -c rebase.autostash=false rebase main'), 0);
+  assert.equal(gate('git rebase --continue'), 0);
+  project.git('config', 'merge.autostash', 'on');
+  assert.equal(gate('git merge side'), 2);
+  assert.equal(gate('git merge --abort'), 0);
+});
+
+test("a checkout's config is read in the hook input's cwd, and in a -C folder", () => {
+  project = new Project();
+  const other = new Project();
+  try {
+    other.git('config', 'rebase.autostash', 'true');
+    const from = (command, cwd) => project.hook('commit-gate.mjs', JSON.stringify({ tool_name: 'Bash', tool_input: { command }, cwd })).status;
+    assert.equal(from('git rebase main', other.root), 2);
+    assert.equal(from('git rebase main', project.root), 0);
+    assert.equal(from(`git -C ${other.root} rebase main`, project.root), 2);
+  } finally {
+    other.remove();
+  }
+});

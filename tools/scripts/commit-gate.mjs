@@ -13,8 +13,15 @@
 // git stash list and git stash show, since a stash takes every uncommitted edit in the tree, another agent's
 // included. For the stash it reads the simple commands the command runs, a shell's -c script, an eval and a
 // command substitution included, so a command that only names a stash, such as an echo, a grep or a commit
-// message, passes. A refusal exits 2 with its reason, which Claude Code hands back to the agent.
-import { readFileSync } from 'node:fs';
+// message, passes. It refuses the same stash made by autostash: --autostash on a git rebase, pull or merge, the
+// last of --autostash and --no-autostash deciding, rebase.autoStash or merge.autoStash turned on by -c or
+// --config-env, a git config that sets either key to anything but a false value, and a rebase, pull or merge in
+// a checkout whose config turns either key on, unless it passes --no-autostash or -c with the key false. A
+// rebase's or a merge's --continue, --abort, --skip and --quit make no new stash and pass. A refusal exits 2 with
+// its reason, which Claude Code hands back to the agent.
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 import { programWords, simpleCommands } from './shell-words.mjs';
@@ -34,6 +41,16 @@ const STASH_REFUSAL =
   "Refused: git stash takes every uncommitted edit in the tree, another agent's included, and a conflict on its pop loses them. " +
   'Read a file as a commit holds it with `git show <rev>:<path>`, ' +
   'or a whole state with `git worktree add <scratch folder> <rev>`, removed after (Parallel Agents).';
+const AUTOSTASH_REFUSAL =
+  "Refused: autostash stashes every uncommitted edit in the tree, another agent's included, and a conflict on its pop loses them. " +
+  'Commit the change first, or set it aside in a scratch worktree, and run the rebase, pull or merge on a clean tree, ' +
+  'with --no-autostash where the config turns autostash on (Parallel Agents).';
+const AUTOSTASH_KEYS = new Set(['rebase.autostash', 'merge.autostash']);
+const AUTOSTASH_COMMANDS = new Set(['rebase', 'pull', 'merge']);
+const NO_NEW_STASH = new Set(['--continue', '--abort', '--skip', '--quit', '--edit-todo', '--show-current-patch']);
+const FALSE_VALUES = new Set(['false', 'no', 'off', '0', '']);
+const CONFIG_READS = new Set(['get', 'unset', 'list', 'edit', 'rename-section', 'remove-section', '--get', '--get-all', '--get-regexp', '--get-urlmatch', '--get-color', '--get-colorbool', '--unset', '--unset-all', '--list', '-l', '--edit', '-e', '--rename-section', '--remove-section']);
+const CONFIG_OPTIONS_WITH_VALUE = new Set(['-f', '--file', '--blob', '--type', '--default', '--comment', '--value']);
 const GIT_OPTIONS_WITH_VALUE = new Set(['-C', '-c', '--git-dir', '--work-tree', '--namespace', '--super-prefix', '--config-env']);
 const STASH_READS = new Set(['list', 'show']);
 const HEREDOC = /^<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/;
@@ -191,18 +208,106 @@ function stashes(command) {
   });
 }
 
-// The refusals a command earns, none when it is gated.
-export function refusals(command) {
+// A git command's global options, by key and value, and the words from its subcommand on.
+function gitParts(words) {
+  const [program, ...rest] = programWords(words);
+  if (program === undefined || program.slice(program.lastIndexOf('/') + 1) !== 'git') {
+    return undefined;
+  }
+  const options = [];
+  let at = 0;
+  while (at < rest.length && rest[at].startsWith('-')) {
+    const word = rest[at];
+    if (GIT_OPTIONS_WITH_VALUE.has(word)) {
+      options.push([word, rest[at + 1] ?? '']);
+      at += 2;
+    } else {
+      at += 1;
+    }
+  }
+  return { options, command: rest.slice(at) };
+}
+
+// What a -c or --config-env does to the autostash keys a command reads: true, false, or undefined where it
+// names none.
+function overridden(options, keys) {
+  let found;
+  for (const [option, setting] of options) {
+    const [key, ...value] = setting.split('=');
+    if (keys.has(key.toLowerCase())) {
+      found = option === '--config-env' ? true : value.length === 0 || !FALSE_VALUES.has(value.join('=').toLowerCase());
+    }
+  }
+  return found;
+}
+
+// Whether the checkout's config turns one of the keys on, read in the folder the command runs in.
+function configured(folder, keys) {
+  return [...keys].some((key) => {
+    const result = spawnSync('git', ['config', '--type=bool', '--get', key], { cwd: folder, encoding: 'utf8' });
+    return result.status === 0 && result.stdout.trim() === 'true';
+  });
+}
+
+// Whether a git config sets an autostash key to anything but a false value.
+function setsAutostash(words) {
+  const plain = [];
+  for (let at = 0; at < words.length; at += 1) {
+    if (CONFIG_READS.has(words[at])) {
+      return false;
+    }
+    if (CONFIG_OPTIONS_WITH_VALUE.has(words[at])) {
+      at += 1;
+    } else if (!words[at].startsWith('-')) {
+      plain.push(words[at]);
+    }
+  }
+  const [key, value] = plain[0] === 'set' ? plain.slice(1) : plain;
+  return key !== undefined && AUTOSTASH_KEYS.has(key.toLowerCase()) && value !== undefined && !FALSE_VALUES.has(value.toLowerCase());
+}
+
+// Whether the command makes a stash by autostash, in the folder it runs in.
+function autostashes(command, folder) {
+  return simpleCommands(command).some((words) => {
+    const parts = gitParts(words);
+    if (parts === undefined) {
+      return false;
+    }
+    const [subcommand, ...args] = parts.command;
+    if (subcommand === 'config') {
+      return setsAutostash(args);
+    }
+    if (!AUTOSTASH_COMMANDS.has(subcommand) || args.some((arg) => NO_NEW_STASH.has(arg))) {
+      return false;
+    }
+    const flag = args.filter((arg) => arg === '--autostash' || arg === '--no-autostash').at(-1);
+    if (flag !== undefined) {
+      return flag === '--autostash';
+    }
+    const keys = subcommand === 'pull' ? AUTOSTASH_KEYS : new Set([`${subcommand}.autostash`]);
+    const override = overridden(parts.options, keys);
+    if (override !== undefined) {
+      return override;
+    }
+    const at = parts.options.filter(([option]) => option === '-C').reduce((where, [, path]) => resolve(where, path), folder);
+    return existsSync(at) && configured(at, keys);
+  });
+}
+
+// The refusals a command earns, none when it is gated, read in the folder it runs in.
+export function refusals(command, folder = process.cwd()) {
   return [
     ...(ungated(command) ? [REFUSAL] : []),
     ...(unread(command) ? [STAGING_REFUSAL] : []),
     ...(stashes(command) ? [STASH_REFUSAL] : []),
+    ...(autostashes(command, folder) ? [AUTOSTASH_REFUSAL] : []),
   ];
 }
 
 if (isEntryPoint(import.meta.url)) {
   const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
-  const found = refusals(payload.tool_input?.command ?? '');
+  const folder = typeof payload.cwd === 'string' && existsSync(payload.cwd) ? payload.cwd : process.cwd();
+  const found = refusals(payload.tool_input?.command ?? '', folder);
   if (found.length > 0) {
     console.error(found.join('\n'));
     throw new Exit(2);

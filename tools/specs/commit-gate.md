@@ -27,6 +27,17 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 - A command that only names a stash runs none, so an `echo`, a `grep` pattern, a commit message and a heredoc no shell runs pass.
 - The refusal names Parallel Agents and the fix: `git show <rev>:<path>` for a file, `git worktree add <scratch folder> <rev>` for a whole state, removed after.
 
+## Autostash
+
+- The hook refuses the same stash when autostash makes it, read in the simple commands the command runs, as for `git stash`.
+- `--autostash` on `git rebase`, `git pull` and `git merge` refuses, the last of `--autostash` and `--no-autostash` deciding.
+- `rebase.autoStash` or `merge.autoStash` turned on by `-c` or `--config-env` refuses, a key in any letter case.
+- A `git config` that sets either key refuses, in the legacy form and as `git config set`, unless the value is false. A read, an unset and a false value pass.
+- A rebase, a pull or a merge in a checkout whose config turns its key on refuses, unless it passes `--no-autostash` or `-c` with the key false. A pull reads both keys.
+- The checkout is the folder in the hook's input, `cwd`, or the hook's own folder, moved by any `-C` the command passes.
+- A `--continue`, `--abort`, `--skip` or `--quit` makes no new stash and passes.
+- The refusal names Parallel Agents and the fix: commit the change first, or set it aside in a scratch worktree, and run on a clean tree, with `--no-autostash` where the config turns autostash on.
+
 ## The Check
 
 - `npm test && git commit -m x` passes.
@@ -46,4 +57,8 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 - `ls; git tag v1` refuses.
 - Run through a linked folder, as a worktree's linked `node_modules` reaches it, the hook refuses `npm test; git commit -m x`.
 - `git stash`, `git stash pop`, `git -C x stash push`, `bash -c "git stash"`, `eval git stash`, `echo "$(git stash)"`, `env GIT_DIR=.git git stash` and `git stash` in a heredoc `bash` runs refuse, naming the fix.
+- `git rebase --autostash main`, `git pull --rebase --autostash`, `git merge --autostash side`, `git -c rebase.autoStash=true rebase main`, `git -c merge.autostash merge side`, `git --config-env rebase.autoStash=STASH rebase main`, `bash -c "git pull --autostash"`, `git config rebase.autoStash true`, `git config --global merge.autostash yes` and `git config set rebase.autostash true` refuse, naming the fix.
+- `git rebase main`, `git rebase --autostash --no-autostash main`, `git -c rebase.autoStash=false rebase main`, `git config --get rebase.autostash`, `git config get rebase.autostash`, `git config --unset rebase.autostash`, `git config --unset-all rebase.autostash true`, `git config rebase.autostash false`, `echo git rebase --autostash` and a commit message that names it pass.
+- In a checkout with `rebase.autoStash` on, `git rebase main` and `git pull` refuse, while `git merge side`, `--no-autostash`, `-c rebase.autostash=false` and `git rebase --continue` pass. With `merge.autostash` on too, `git merge side` refuses and `git merge --abort` passes.
+- The checkout's config is read in the input's `cwd`, and in a folder `-C` names.
 - `git stash list`, `git stash show -p`, `echo git stash`, `grep -rn "git stash" docs`, `git commit -m "no git stash"`, a commit message in a heredoc that names it, and `gh issue create --body "$(cat <<'EOF' ... EOF)"` naming it pass.

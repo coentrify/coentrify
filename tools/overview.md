@@ -22,6 +22,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Wiki Page Check](specs/wiki-page-check.md) - compiles each page a commit stages the way the wiki build does, and refuses a page the build would fail on
 - [Anchor Check](specs/anchor-check.md) - refuses a link to a missing page, a link whose anchor names no heading on its page, and a ticket's `go` or `feedback` that names no log entry
 - [Attribution Check](specs/attribution-check.md) - refuses a commit message with a line that opens with attribution
+- [Log Alone Check](specs/log-alone-check.md) - refuses a commit that holds the request log alone
 - [Ticket Id Check](specs/ticket-id-check.md) - refuses a commit of code or tests without a ticket's or a story's id as its scope, in the tickets workflow
 - [Coentrify JSON Check](specs/coentrify-json-check.md) - keeps `coentrify.json` true, and refuses a hand edit of a tracked standard
 - [Log Append](specs/log-append.md) - adds a message's time heading to the request log, on the page of its DEV day, which turns at 04:00
@@ -32,12 +33,12 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Walk Replay](specs/walk-replay.md) - runs a thought walk's trace again on a world graph in code, a regression test of the part it walked
 - [Changelog Append](specs/changelog-append.md) - one line in a version's changelog, in a fixed shape
 - [Healing Append](specs/healing-append.md) - one entry in the healing log, in a fixed shape
-- [Commit Gate](specs/commit-gate.md) - refuses a commit that does not hang on its check, one that follows a `git add` in the same command, and a `git stash`
+- [Commit Gate](specs/commit-gate.md) - refuses a commit that does not hang on its check, one that follows a `git add` in the same command, and a `git stash`, autostash included
 - [Wait Gate](specs/wait-gate.md) - refuses a wait that never ends: a loop that polls a process by pattern, with `pgrep -f` or `ps | grep`, or waits on a file with no cap
 - [Chat Options Check](specs/chat-options-check.md) - refuses the end of a turn whose reply lays out a ticket's options, which stand in the ticket
 - [Greet Check](specs/greet-check.md) - holds the greeting to one closing reply per new coentrify version, in the main checkout, and refuses a greeting that is not the banner as it is
 - [Update Watch](specs/update-watch.md) - refuses the end of a turn once per newer coentrify, asked of npm past its cache at most once an hour, and starts the update on `update: automatic`
-- [Push Check](specs/push-check.md) - refuses the end of a turn once while main is ahead of its upstream, with `push` on `automatic`
+- [Push Check](specs/push-check.md) - refuses the end of a turn once while the trunk is ahead of its upstream, with `push` on `automatic`
 - [Wiki Start](specs/wiki-start.md) - starts a keeper at the start of a session that keeps the wiki up between session starts, and serves it at the project's `.local` name where `wikiDomain` asks for it
 - [Suite Watch](specs/suite-watch.md) - a vitest reporter that ends a suite in which nothing moves for its idle time, with exit code 1, naming the cases running
 - [Wiki Address Gate](specs/wiki-address-gate.md) - refuses a browser tool's call that would open the wiki by its `.local` name, and names its localhost address
