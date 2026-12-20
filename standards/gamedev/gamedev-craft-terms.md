@@ -1,0 +1,398 @@
+# Gamedev Craft Terms
+
+The established terms of the crafts the gamedev standards cover, a line each, so a brief names a technique by its term ([Craft Terms](../docs/craft-terms.md)).
+
+## Why
+
+A craft's term points the model at a technique it knows, with its pitfalls and fixes, where a plain description invites a reinvention.
+
+## Topics
+
+- [Aim And Combat](#aim-and-combat) - aiming, hits and close combat
+- [Animation](#animation) - keyframed motion and its passes
+- [Audio](#audio) - sound levels, the mix and music
+- [Captures And Testing](#captures-and-testing) - proof from repeatable runs
+- [Collision And Physics](#collision-and-physics) - the shapes that collide and the step that moves them
+- [Drawing And Composition](#drawing-and-composition) - perspective, depth and pixel art in 2D
+- [Game Design](#game-design) - loops, pacing and the player's experience
+- [Image Quality](#image-quality) - aliasing and its cures
+- [Level Design](#level-design) - layout and finding the way
+- [Levels Of Detail](#levels-of-detail) - cheaper meshes with distance
+- [Lighting And Shadows](#lighting-and-shadows) - lights, shadow maps and their artifacts
+- [Modeling](#modeling) - mesh topology and its faults
+- [Movement And Camera](#movement-and-camera) - jumping, running, driving and the camera that follows
+- [Narrative](#narrative) - story structure and its delivery
+- [Navigation](#navigation) - how characters find their way
+- [Performance](#performance) - frame time, memory and drawing cost
+- [Procedural Generation](#procedural-generation) - worlds built from a seed
+- [Rigging](#rigging) - skeletons, skinning and correctives
+- [Surfaces And Texturing](#surfaces-and-texturing) - UVs, maps and materials
+- [UI](#ui) - menus, the HUD and input response
+- [Visual Effects](#visual-effects) - particles, timing and color of effects
+
+## Aim And Combat
+
+- adhesion - the reticle follows a moving target slightly
+- aim assist - hidden help that makes controller aim feel precise
+- aim friction - aim turns slower while a target is near the reticle
+- animation cancel - a new action ends the current animation early
+- attack tokens - a few tokens limit how many enemies attack at once
+- bullet magnetism - a near miss is bent toward the target
+- cancel window - the frames in which an attack may be canceled
+- hit flash - the target flashes for a frame or two as it is hit
+- hit stop - attacker and target freeze for a few frames on a hit
+- hitbox - the volume of an attack that deals damage
+- hurtbox - the volume of a body that takes damage
+- impact frame - a single drawn frame that marks the hit
+- invincibility frames - a short window after a hit that ignores damage
+- knockback - the target is pushed back along the blow
+- melee magnetism - a swing turns toward the nearest enemy within a cone
+- screen shake - a short nudge of the camera on impact
+- snap to target - the aim jumps to the enemy the stick tilts toward
+- weapon trail - a ribbon drawn along a swing's arc
+
+## Animation
+
+- anticipation - a move against the action that prepares it
+- arcs - natural motion follows curved paths
+- blend - a crossfade from one animation into the next
+- blocking - the key poses alone, stepped, to set the timing
+- breakdown - the pose between two keys that shapes the motion
+- ease in and ease out - motion speeds up from rest and slows into rest
+- follow-through - parts keep moving after the body stops
+- foot locking - a planted foot holds its place on the ground
+- in-betweens - the frames between the key poses
+- key pose - a pose that tells a beat of the action
+- overlapping action - parts of the body move on offset timing
+- polish pass - the last pass of fine detail on a working animation
+- retargeting - an animation moved onto another skeleton
+- root motion - the character's travel driven by the animation itself
+- secondary motion - hair, cloth and props that follow the body
+- spacing - how far a part moves between frames, which sets its speed
+- spline pass - stepped keys turned into smooth interpolated curves
+- sprite sheet - the frames of an animation laid out on a grid
+- squash and stretch - a body deforms to show speed and impact
+- stepped keys - keys held without interpolation
+
+## Audio
+
+- adaptive music - a score that follows the state of play
+- ambience bed - a quiet continuous layer of a place's sound
+- attenuation - a sound gets quieter with distance from the listener
+- diegetic sound - sound that comes from inside the world
+- ducking - one sound lowers the level of another while it plays
+- frequency masking - one sound hides another in the same band
+- headroom - the margin between the loudest peak and clipping
+- horizontal resequencing - music moves between sections as play changes
+- leitmotif - a theme tied to a character or a place that returns
+- loudness - the perceived level of a sound, measured in LUFS
+- mix bus - a channel that groups sounds for one level control
+- pitch randomization - a repeated sound varies its pitch slightly
+- round robin - a pool of variations played in turn
+- stinger - a short musical cue on an event
+- vertical layering - music adds and drops layers with intensity
+
+## Captures And Testing
+
+- benchmark scene - a seeded heaviest scene that is timed
+- deterministic replay - a recorded input plays back to the same result
+- golden image - a stored capture a new one is compared against
+- headless run - the game runs with no window
+- seeded scenario - a start state with fixed random seeds
+- turntable - captures of a model from evenly spaced angles
+- visual regression test - a capture diffed against its golden image
+
+## Collision And Physics
+
+- broad phase - a cheap pass that finds pairs that may touch
+- collision layers and masks - bitmasks of which groups collide with which
+- collision proxy - a simple shape that collides in place of the render mesh
+- compound collider - one body built from several primitive shapes
+- continuous collision detection - sweeps a fast body so it never tunnels through
+- convex decomposition - a concave mesh split into convex pieces
+- fixed timestep - physics steps at a constant rate whatever the frame rate
+- floating origin - the world shifts so play stays near the origin
+- ghost collision - a sliding body snags on an inner edge between pieces
+- heightfield collider - terrain collision read from a height grid
+- primitive collider - a box, sphere or capsule shape
+- rollback - the state is restored and stepped again
+- sleeping - a body at rest stops simulating until something wakes it
+- tunneling - a fast body passes through a thin one between steps
+
+## Drawing And Composition
+
+- atmospheric perspective - far things lose contrast and shift toward the air's color
+- color ramp - an ordered set of colors from dark to bright
+- dithering - a pattern of two colors that suggests a third
+- draw order - which layer is drawn over which
+- foreshortening - a surface shortens as it turns away from the viewer
+- horizon line - the eye level where vanishing points sit
+- hue shifting - a ramp shifts hue as well as value
+- parallax scrolling - farther layers scroll slower than nearer ones
+- silhouette - the outline of a shape that reads on its own
+- value structure - the light and dark pattern seen without color
+- vanishing point - the point where parallel lines in depth meet
+
+## Game Design
+
+- assist mode - options that lower the challenge for any player
+- bad luck protection - the chance of a reward grows with each miss
+- compulsion loop - a habit loop of action and reward
+- core loop - the main repeated cycle of play
+- dynamic difficulty adjustment - the challenge adapts to how the player does
+- emergent gameplay - play that arises from interacting systems
+- first playable - the first build where the core loop can be played
+- flow - full absorption where challenge matches skill
+- greybox - a level built from plain shapes to test layout and play
+- intensity curve - the rise and fall of tension over a level or a game
+- juice - generous feedback across the senses for every action
+- kishotenketsu - a four-beat structure of introduction, development, twist and conclusion
+- playtest - observed play by players to test the design
+- softlock - a state the player cannot progress out of
+- vertical slice - one complete section at final quality
+
+## Image Quality
+
+- aliasing - jagged or flickering edges from sampling below the detail
+- anisotropic filtering - keeps textures sharp at grazing angles
+- FXAA - a cheap post-process edge blur
+- ghosting - trails behind moving objects from temporal reuse
+- mipmapping - prefiltered smaller texture levels for distance
+- MSAA - multisampling at geometry edges
+- sharpening - a filter that restores detail after a soft resolve
+- shimmering - temporal aliasing that flickers as the camera moves
+- SMAA - a post-process antialiasing that finds edge shapes
+- specular aliasing - sparkle on shiny, detailed surfaces
+- supersampling - rendering above the output resolution and scaling down
+- TAA - temporal antialiasing that blends jittered frames over time
+
+## Level Design
+
+- breadcrumbs - small rewards that lead the player along a path
+- critical path - the route a player must take to finish
+- districts - areas with a shared character
+- edges - boundaries the player does not move along
+- environmental storytelling - the space tells the story through what it holds
+- gating - access held back until an ability or a key is found
+- hub and spokes - a central area with paths out to regions
+- landmarks - points of reference seen from afar
+- leading lines - shapes in the scene that draw the eye to a goal
+- loop-back shortcut - a path that opens back to an earlier area
+- nodes - junctions and squares the player enters
+- paths - channels the player moves along
+- sightline - what the player can see from a spot
+- sketch-map test - the player draws the map from memory after play
+- wayfinding - how a player finds the way by reading the world
+- weenie - a tall distant landmark that pulls the player toward it
+
+## Levels Of Detail
+
+- cross-fade - a dithered blend between two levels at a switch
+- draw distance - the range beyond which a mesh is not drawn
+- edge collapse - the simplification step that merges two vertices
+- HLOD - many objects merged into one mesh for distance
+- hysteresis - different switch distances in and out, so a level does not flicker
+- impostor - a camera-facing card that stands in for a far mesh
+- LOD - a lower detail version of a mesh for distance
+- LOD chain - the ordered set of levels from full detail down
+- mesh decimation - automatic polygon reduction
+- popping - a visible jump as a level switches
+- quadric error metric - the error measure most simplifiers minimize
+- screen-space error - simplification error measured in pixels on screen
+- shadow proxy - a cheaper mesh that casts a mesh's shadow
+
+## Lighting And Shadows
+
+- ambient occlusion - darkening where surfaces block ambient light
+- angular diameter - the light's apparent size, which sets shadow softness
+- baked lighting - light precomputed into lightmaps
+- cascade split - the distance where one shadow cascade hands to the next
+- cascaded shadow maps - shadow maps nested by distance from the camera
+- contact shadows - short traced shadows where objects meet a surface
+- directional light - a light whose rays are parallel, such as the sun
+- light probe - a sample of the light at a point for moving objects
+- PCF - percentage-closer filtering that softens shadow map edges
+- penumbra - the soft edge of a shadow
+- peter panning - a shadow detached from its caster by too much bias
+- shadow acne - self-shadowing stripes from too little bias
+- shadow bias - an offset that keeps a surface from shadowing itself
+- shadow map - a depth image from the light that decides what is shaded
+- shadow swimming - shadow edges crawl as the light or camera moves
+- texel snapping - the shadow map moves in whole texels so edges stay still
+
+## Modeling
+
+- apply transforms - bake scale and rotation into the mesh
+- coplanar faces - two faces in one plane, which fight in depth
+- edge flow - loops laid along the forms and the lines of deformation
+- edge loop - a ring of connected edges around a form
+- manifold - a closed surface where every edge joins two faces
+- marching cubes - builds a mesh from a sampled field
+- n-gon - a face with more than four sides
+- normals - the direction a face points, which sets its shading
+- pivot - the point a mesh rotates and scales around
+- pole - a vertex where three or five edges meet
+- quad topology - a mesh built from four-sided faces
+- retopology - a clean, light mesh rebuilt over a dense one
+- signed distance field - a shape stored as distance to its surface
+- smooth union - two distance fields joined with a blended seam
+- subdivision surface - a mesh smoothed by repeated subdivision
+- support loop - an edge loop that holds a crease or a joint's shape
+- vertex relaxation - points moved toward their neighbors for even spacing
+- z-fighting - two surfaces at one depth that flicker
+
+## Movement And Camera
+
+- acceleration and friction - speed builds and bleeds over time for weight
+- apex hang - gravity lowers near the top of a jump
+- camera deadzone - an area where the player moves and the camera holds
+- camera look-ahead - the camera leads in the direction of travel
+- corner correction - a blocked jump is nudged around a corner
+- coyote time - a jump still counts just after leaving a ledge
+- drift - a controlled slide of a vehicle through a turn
+- fast fall - stronger gravity on the way down
+- input buffering - an early press is stored and runs when it can
+- ledge correction - a body that nearly clears a ledge is lifted onto it
+- speed-sensitive steering - the steering angle narrows with speed
+- traction assist - help that keeps the tires from slipping
+- variable jump height - a tap hops and a hold jumps higher
+- wall jump - a jump that kicks off a wall
+
+## Narrative
+
+- branching narrative - a story that splits on the player's choices
+- Chekhov's gun - a detail shown early pays off later
+- emergent narrative - a story that arises from systems and play
+- foreshadowing - hints of what will come
+- frame story - a story told within another story
+- hero's journey - departure, trial and return as a story shape
+- in medias res - a story that opens in the middle of the action
+- kishotenketsu - a four-part shape with a twist in place of conflict
+- ludonarrative harmony - play and story say the same thing
+- nonlinear narrative - events told out of their order
+- show, don't tell - meaning carried by action and image over exposition
+- three-act structure - setup, confrontation and resolution
+- unreliable narrator - a narrator whose account cannot be trusted
+
+## Navigation
+
+- A* - a shortest-path search guided by a distance estimate
+- agent radius - the body width a navigation mesh is baked for
+- local avoidance - agents steer around each other on top of their path
+- max slope - the steepest walkable incline
+- navigation mesh - polygons that mark where an agent can walk
+- off-mesh link - a connection for a jump, a ladder or a door
+- path smoothing - a path pulled tight through the mesh's portals
+- step height - the highest step an agent climbs
+- tiled navigation mesh - a mesh in tiles, rebuilt tile by tile
+
+## Performance
+
+- batching - many draws merged into one draw call
+- data-oriented design - data laid out the way it is processed
+- dirty flag - a value is recomputed only when marked changed
+- draw call - one command to the GPU to draw a mesh
+- frame budget - the time a frame may take, split per system
+- frame time percentile - the slowest frames, such as the 99th percentile
+- frustum culling - skipping what is outside the camera's view
+- GPU instancing - many copies of one mesh drawn in one call
+- hot spot - the code where the profiler finds the time goes
+- object pooling - reusing objects in place of allocating new ones
+- occlusion culling - skipping what is hidden behind other objects
+- overdraw - pixels shaded more than once in a frame
+- shader prewarming - shaders compiled before play to avoid a hitch
+- spatial partition - a grid or a tree that answers what is near
+- streaming - assets loaded in the background during play
+- structure of arrays - an array per field, so a pass reads memory in order
+- texture atlas - many small textures packed into one
+- time slicing - heavy work spread over several frames
+- vertex cache optimization - triangles reordered to reuse transformed vertices
+
+## Procedural Generation
+
+- chunk - a fixed-size piece of the world built on its own
+- coordinate hashing - a chunk's seed from the world seed and its position
+- delta save - a save that holds only what the player changed
+- domain warping - noise coordinates offset by more noise
+- fractal noise - octaves of noise summed for detail at many scales
+- heightmap - a grid of heights that shapes terrain
+- noise - smooth random values such as Perlin or simplex
+- Poisson disk sampling - scattered points with a minimum spacing
+- PRNG - a seeded generator of repeatable random numbers
+- seed - the number a generator builds the same result from
+- world streaming - chunks loaded and unloaded around the viewer
+
+## Rigging
+
+- bind pose - the pose the mesh is skinned in
+- bone roll - the rotation of a bone around its own axis
+- candy-wrapper effect - a twisted joint collapses under linear skinning
+- combination shape - a corrective driven by two shapes at once
+- corrective shape key - a shape blended in to fix a joint's deformation
+- driver - a value that drives a shape or bone from another
+- dual quaternion skinning - skinning that keeps volume in a twist
+- helper bone - an extra bone that keeps a joint's volume
+- IK/FK switch - a limb toggled between goal-driven and rotation-driven control
+- in-between shape - a corrective at a partial angle of a joint
+- influence limit - the most bones that may move one vertex
+- inverse kinematics - joint angles solved from a goal for the end of a limb
+- linear blend skinning - vertices moved by a weighted sum of bone transforms
+- pole vector - the target that sets which way a knee or an elbow points
+- pose space deformation - shapes blended in by the skeleton's pose
+- twist bone - a bone that spreads a limb's roll along its length
+- two-bone IK - an analytic solve for a two-segment limb
+- weight normalization - a vertex's weights scaled to sum to one
+- weight painting - setting how much each bone moves each vertex
+- weight transfer - weights copied from one mesh onto another
+
+## Surfaces And Texturing
+
+- albedo - the base color without light or shadow
+- ambient occlusion map - a map of how much ambient light reaches each point
+- baking - detail from a high mesh projected into a low mesh's maps
+- channel packing - several grayscale maps stored in one texture's channels
+- linear color space - stored values proportional to light, for data maps
+- material instance - a copy of a material with its own parameter values
+- metallic - a map that marks metal from non-metal
+- normal map - a map that fakes surface detail in the lighting
+- PBR - physically based rendering of light and materials
+- roughness - a map of how blurred a surface's reflections are
+- sRGB - the gamma-encoded color space for color maps
+- tangent space - the frame a normal map is stored relative to
+- texel density - texture pixels per unit of surface
+- trim sheet - a texture of reusable strips for many surfaces
+- triplanar mapping - a texture projected from three axes without UVs
+- UV seam - an edge where the UV layout is cut
+- UV unwrapping - flattening a mesh's surface into texture space
+
+## UI
+
+- affordance - a look that shows what can be done with an element
+- diegetic UI - interface that exists inside the world
+- disabled state - an inactive control that still reads
+- Fitts's law - a target is faster to hit when large and near
+- focus navigation - moving between controls with a gamepad or keys
+- Gestalt grouping - nearness and likeness that make items read as one group
+- hover state - a control reacting as the pointer is over it
+- HUD - the information laid over play
+- input latency - the delay from a press to its response
+- layout shift - controls moving as content changes
+- redundant coding - meaning carried by color, shape and sound at once
+- toast - a brief message that disappears on its own
+
+## Visual Effects
+
+- additive blending - colors add for glowing light
+- color over lifetime - a ramp a particle moves through as it ages
+- emitter - the source that spawns particles
+- envelope - the attack, hold and decay of an effect over time
+- flipbook - an animation played from frames in a texture
+- impact flash - a bright frame at the moment of release
+- particle system - many small sprites or meshes simulated together
+- seamless loop - a loop whose end matches its start
+- soft particles - particles that fade where they meet geometry
+- trail - a ribbon left behind a moving point
+
+## Related
+
+- [Craft Terms](../docs/craft-terms.md)

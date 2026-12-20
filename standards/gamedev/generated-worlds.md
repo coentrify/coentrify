@@ -9,13 +9,13 @@ A generated world saved whole grows with every step the player takes, and one wh
 ## The Seed
 
 - The world takes one seed, and the generator rebuilds any part of it from that seed alone ([Design By Decomposition](../behavior/design-by-decomposition.md)).
-- Each chunk's own seed is the world's seed hashed with the chunk's coordinates, never a number drawn in the order the chunks were built.
+- Each chunk's own seed is the world's seed hashed with the chunk's coordinates (coordinate hashing), never a number drawn in the order the chunks were built.
 - Content that crosses a chunk's edge, such as a tree or a cave, is computed from the neighboring chunks' seeds too, so chunks built in any order meet without a seam.
 - A noise or a procedural material is kept as its saved graph with its seeds, and the maps or the baked noise are built from the graph by a command, never edited by hand.
 
 ## The Save
 
-- A save holds the seed and the chunks the player changed, and the generator rebuilds every other chunk.
+- A save holds the seed and the chunks the player changed (a delta save), and the generator rebuilds every other chunk.
 - A change to the generator that would move an unchanged chunk under a save is a change of the save's version, migrated like any other.
 
 ## The Streaming

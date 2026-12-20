@@ -14,6 +14,7 @@ The Tests standards: test design.
 - [Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md) - a change runs the checks its files reach, each case once, a pass carried across a rebase, and every check on main on a schedule
 - [Test Design: The Browser Suite](test-design-the-browser-suite.md) - most checks in unit tests, the browser suite for what needs the running product, reached by seeded state, within its own time budget
 - [Test The System Behind A Mock](test-the-system-behind-a-mock.md) - a spec test of its own for the real system. Where no test can run, a spec and recorded manual tests are the proof
+- [Tests Craft Terms](tests-craft-terms.md) - the established terms of the crafts the Tests standards cover, such as assertions and locators, simulated playtesting, test data
 - [The Gap Analysis Of Docs, Specs And Cases](the-gap-analysis-of-docs-specs-and-cases.md) - every spec line has one case at the lowest level, every case a line, and a check that cannot fail is removed
 - [The Thought Walk](the-thought-walk.md) - a player who knows nothing walks the design in a loop of questions, options and results, its memory in code and each step a small model's
 - [The Thought Walk: Dream Walking](the-thought-walk-dream-walking.md) - the world dreamed up from a seed as the player plays, each outcome the one most entertaining in the long run

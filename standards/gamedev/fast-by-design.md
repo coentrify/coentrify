@@ -20,7 +20,7 @@ Most slowness is designed in, and a design choice made early keeps the work free
 
 ## Data
 
-- A system with many entities keeps them as plain data laid out the way it is walked: an array per field, a typed array for numbers, so a pass reads memory in order.
+- A system with many entities keeps them as plain data laid out the way it is walked: an array per field (structure of arrays), a typed array for numbers, so a pass reads memory in order.
 - A set of flags is one integer and its flags bits: collision layers, input state, an entity's components and a tile's properties, so a test is one operation, `(mask & SOLID) !== 0`.
 - A lookup by name in the frame loop is resolved once, to an index or a reference, at load.
 
@@ -28,7 +28,7 @@ Most slowness is designed in, and a design choice made early keeps the work free
 
 - A question about what is near, such as what a bullet hits or who hears a sound, goes through a spatial partition, such as a grid of cells, never through every pair.
 - Work is done only on what changed: a dirty flag on a transform, a cache on a derived value, an event where a poll would ask every frame.
-- Heavy work, such as pathfinding or a big search, is spread over frames, a slice per frame, or moved off the main thread.
+- Heavy work, such as pathfinding or a big search, is spread over frames, a slice per frame (time slicing), or moved off the main thread.
 - Far, hidden or idle things update less often or sleep, and wake on an event.
 - A simulation whose result the player only watches, such as cloth on a still figure or a wall that crumbles the same way each time, is baked to keyframes, shape keys or a flipbook. A simulation runs live only where play changes it.
 - Script in the frame loop, in an engine's own scripting language, is statically typed, so its virtual machine skips boxing values and looking up calls.

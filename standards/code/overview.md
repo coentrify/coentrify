@@ -2,6 +2,7 @@
 
 The Code standards: rules that hold in any language.
 
+- [Code Craft Terms](code-craft-terms.md) - the established terms of the crafts the Code standards cover, such as comments and naming, design principles, linting
 - [Code Principles](code-principles.md) - single responsibility, compose don't extend, generic types, no caller-identity branching
 - [Escape Hatch Comments](escape-hatch-comments.md) - remove an escape hatch if possible, otherwise a why-comment
 - [Make Impossible States Unrepresentable](make-impossible-states-unrepresentable.md) - one state type with a variant per state and one transition function, never loose boolean flags

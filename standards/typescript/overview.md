@@ -7,3 +7,4 @@ The TypeScript standards: rules for TypeScript.
 - [Casts Prove Their Claim](casts-prove-their-claim.md) - an `as` only after validation, `satisfies` where it fits, a type guard that checks what it names, and no `!` a stricter input removes
 - [No Magic Values](no-magic-values.md) - hoist literals into consts, and use the `as const` and `Enum<T>` pattern, never `enum`
 - [One Artifact Per File](one-artifact-per-file.md) - one type, const or class per file
+- [TypeScript Craft Terms](typescript-craft-terms.md) - the established terms of the crafts the TypeScript standards cover, such as constants, modules, type safety

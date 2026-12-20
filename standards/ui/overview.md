@@ -7,6 +7,7 @@ The UI standards: components and styling.
 - [Pixel-Perfect Design Check](pixel-perfect-design-check.md) - compare app and design side by side at the widths that matter
 - [UI Component Design](ui-component-design.md) - shared ui is pure: inputs, slots, strict BEM
 - [UI Components First](ui-components-first.md) - use existing design-system and shared UI components, and add one rather than roll custom
+- [UI Craft Terms](ui-craft-terms.md) - the established terms of the crafts the UI standards cover, such as component design, design review, state communication
 - [UI Layout Via Slot Composition](ui-layout-via-slot-composition.md) - layout through generic slots, not config props
 - [UI Library Is Domain-Agnostic](ui-library-is-domain-agnostic.md) - ui stays domain-agnostic, and domain maps live in the app layer
 - [UI Refactor: Preserve, Don't Redesign](ui-refactor-preserve-dont-redesign.md) - a ui extraction looks exactly as before, and differences become variants

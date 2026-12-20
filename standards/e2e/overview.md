@@ -3,6 +3,7 @@
 The E2E standards: end-to-end tests.
 
 - [E2E Assert Before Interacting](e2e-assert-before-interacting.md) - assert presence before interacting
+- [E2E Craft Terms](e2e-craft-terms.md) - the established terms of the crafts the E2E standards cover, such as browser automation, mocking, spec organization
 - [E2E Mock Contract](e2e-mock-contract.md) - mock scenario constants shared through one const file
 - [E2E Runs On The Development Build](e2e-runs-on-the-development-build.md) - suites run on the development build, never a production build
 - [E2E Test Conventions](e2e-test-conventions.md) - one spec per feature, use-case titles, @use-case tags

@@ -7,3 +7,4 @@ The Web standards: rules for HTML and CSS.
 - [Hidden Attribute Loses To Display](hidden-attribute-loses-to-display.md) - a hidden-toggled element's display rule yields to `[hidden]`, and its closed state is verified by what is painted
 - [SCSS Shared Partial Imports](scss-shared-partial-imports.md) - shared SCSS partials via `@use '@styles/<name>'`, no alias
 - [Transitions Only On User Toggle](transitions-only-on-user-toggle.md) - transitions only on user toggles, never on load or resize
+- [Web Craft Terms](web-craft-terms.md) - the established terms of the crafts the Web standards cover, such as animation, cascade and display, design tokens and theming

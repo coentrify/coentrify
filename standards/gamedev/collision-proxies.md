@@ -11,7 +11,7 @@ A render mesh is costly to collide against and catches on its own details, so th
 - An asset collides as a few primitives, such as boxes, spheres and capsules, or a few convex pieces, never as its render mesh.
 - The proxy follows the asset's silhouette closely where the player touches it, and loosely elsewhere.
 - The proxy has no holes and no gaps between its pieces.
-- A surface a body slides over, made of several pieces, shares its exact edges with no T-junctions and is one compound body, so a sliding body never snags on an inner edge.
+- A surface a body slides over, made of several pieces, shares its exact edges with no T-junctions and is one compound body, so a sliding body never snags on an inner edge (ghost collision).
 - A proxy is sized in meters at the asset's real size, within the range the physics holds well ([Deterministic Simulation](deterministic-simulation.md)).
 - A vehicle's body collides as one simple box ([Driving Feel](driving-feel.md#collisions)).
 

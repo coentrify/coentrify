@@ -13,7 +13,7 @@ A shadow edge that steps or swims reads as a fault in the whole picture, and a f
 - A sharp light, an angular size of zero, under a high filter stands in where a soft light's penumbra up close is too narrow.
 - The cascades scale with the camera's distance to the player. At human scale with a third-person camera, the nearest shadow cascade reaches about 6 meters, and the next one ends around 24 meters, so the edges near the camera keep their resolution.
 - A nearest cascade of 10 meters or more steps and wobbles within a few meters of the camera.
-- A shadow-casting light moves in rare small steps, never a little every frame, since every move redraws the shadow maps and makes them swim.
+- A shadow-casting light moves in rare small steps, never a little every frame, since every move redraws the shadow maps and makes them swim (shadow swimming).
 - A project's graphics settings check can refuse a soft light under a low filter or with a penumbra too narrow up close, and a nearest cascade past its depth.
 
 ## The Judging

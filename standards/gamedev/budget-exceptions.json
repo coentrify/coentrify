@@ -39,6 +39,10 @@
     "long": true,
     "reason": "the six phases of one stage on one page, each with its gate"
   },
+  "gamedev-craft-terms.md": {
+    "long": true,
+    "reason": "the established terms of every craft the gamedev standards cover, a term a line, a list that never splits well"
+  },
   "gate-check-questions.md": {
     "long": true,
     "reason": "the check questions of every gate in one list, each tied to its law, and the rules that hold the phase pages to them"

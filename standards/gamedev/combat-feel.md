@@ -24,11 +24,11 @@ An attack that must play out before the next press counts feels laggy, a hit tha
 - A swing draws a trail along its arc, so a fast swing reads as a path and never as a jump between two poses.
 - A damage number, where the tone allows numbers, pops up at the hit, hops and blinks out, so the fight never fills with text.
 - An attack's hitbox stands apart from the target's hurtbox, so offense and defense are tuned apart, and one swing lands once on each target ([Invincibility Frames](game-design-patterns.md#invincibility-frames)).
-- A swing turns toward the nearest enemy in the direction the stick points, within a narrow cone, so a blow aimed near an enemy meets it.
+- A swing turns toward the nearest enemy in the direction the stick points, within a narrow cone (melee magnetism), so a blow aimed near an enemy meets it.
 
 ## The Crowd
 
-- Only a few enemies attack at once, each taking a turn, so a crowd reads as a threat and never as a wall of hits.
+- Only a few enemies attack at once, each taking a turn (attack tokens), so a crowd reads as a threat and never as a wall of hits.
 - An enemy off screen holds its attack ([Hidden Mercy](game-design-patterns.md#hidden-mercy)).
 
 ## How To Apply

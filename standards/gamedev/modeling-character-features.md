@@ -14,7 +14,7 @@ A feature extruded from one profile reads as a block from the side and the front
 ## The Points
 
 - A protruding feature's points are laid on a closed version of its surface first, then relaxed into its pockets, such as the nostrils, the sockets and the ear canals.
-- The relax weights each neighbor by its distance plus a constant, so the spacing stays even.
+- The relax (Laplacian smoothing) weights each neighbor by its distance plus a constant, so the spacing stays even.
 
 ## The Flow
 

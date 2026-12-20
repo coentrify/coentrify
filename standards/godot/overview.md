@@ -2,6 +2,7 @@
 
 The Godot standards: what holds for Godot 4 alone, such as its command line in tests, its display servers and the state that outlives a scene. The gamedev standards stay engine-neutral and link here for the how.
 
+- [Godot Craft Terms](godot-craft-terms.md) - the established terms of the crafts the Godot standards cover, such as headless and drawn runs, simulation timing, test isolation
 - [Godot Drawn Runs On A Locked Screen](godot-drawn-runs-on-a-locked-screen.md) - a run that needs a picture refuses at once while the screen is locked
 - [Godot Drawn Suites](godot-drawn-suites.md) - a suite that reads instanced or drawn state runs drawn, and a headless run of one refuses
 - [Godot Suites On A Fixed Step](godot-suites-on-a-fixed-step.md) - whole-game suites step with `--fixed-fps` and time their play by physics steps
