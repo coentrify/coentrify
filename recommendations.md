@@ -34,6 +34,7 @@ A stack module follows the stack the project chose, and never leads the choice.
 - UI - a project with a user interface
 - E2E - a project with a browser interface
 - Electron - an Electron application
+- Godot - a game on Godot 4
 - Tooling - a project with a dev server, a wiki or browser tests
 - Scripts - a project that runs on npm scripts
 - AI - a project that builds with models

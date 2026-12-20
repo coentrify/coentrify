@@ -2,6 +2,10 @@
 
 The work toward 0.8.8.
 
+## Issues Of December 20
+
+For the director: #429, drawn suites side by side under one suite lock, which loosens one suite at a time.
+
 ## The Thought Walk
 
 The rest of #403, carried from 0.8.7.

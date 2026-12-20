@@ -121,7 +121,9 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A script runs every check of the main checks on the main branch's last commit, in a working tree of that commit alone, on a schedule the project's settings name, such as nightly, the net under the picking.
 - The full run skips no check the record holds, so a check the picking missed still runs.
 - A check that fails is filed at once as a bug in the project's workflow, naming the check, the commit and its failure.
-- A check whose bug from an earlier full run is still open is named and never filed again, so one failure stays one bug.
+- The bug's failure lists the suite's distinct lines that carry the runner's failure marker, and where the suite printed none, its last error lines, with the whole log linked. A banner, load timings and passing lines stay in the log.
+- A bug names the suites it holds, in the tickets workflow in its front matter, such as `suites: lighting, saves`, and the full run's own bug lists its suite there.
+- A check that an open bug names, filed by an earlier full run or by hand, is never filed again, and the run prints the bugs that hold it, so one failure stays one bug.
 - A full run takes the build lock as the main checks do, and closes on the same last line.
 - The project's testing doc names the full run's schedule.
 
@@ -184,4 +186,6 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A registry test with a check of the main checks on none of the picking's lists fails, naming the check and the list.
 - A branch whose rebase took in a main change that touches none of a whole-product check's guarded paths lands on the carried pass, and one whose rebase took in a change to a guarded path refuses until the check runs.
 - A full run with a stand-in failing check files one bug, a second full run while that bug is open files none and names it, and a passing full run files nothing.
+- Given a log with a banner, passing lines and two failing lines, the full run's bug lists the two alone.
+- Given an open bug filed by hand that names the failing suite, the full run files nothing.
 - Two runs that build on one tree, started together, both pass: the second waits for the first's build. A lock left by a killed run never stops the next.

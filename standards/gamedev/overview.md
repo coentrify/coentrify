@@ -1,6 +1,6 @@
 # Overview
 
-The Gamedev standards: game development.
+The Gamedev standards: game development, engine-neutral. A game on Godot finds the engine's how in [Godot](../godot/overview.md).
 
 - [2D Visual Design](2d-visual-design.md) - drawn scenes keep one perspective: verticals vertical, edges to the vanishing point, repeats converging, patterns foreshortened. Checked with lines drawn over a capture. A layered figure sets its draw order per view
 - [3D Model Review](3d-model-review.md) - the sweeps a 3D model passes past its stand-in, by its builder and in review: its views, a rigged model's skeleton before its skin, its parts against their references, its joints, its round and small parts, and its faces

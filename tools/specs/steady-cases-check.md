@@ -7,6 +7,7 @@ A spec for the hygiene check that refuses the race sources code can find in a ca
 - A fixed wait in a story or a case, such as a sleep or a timeout given in milliseconds, in place of a wait on the state it checks.
 - A random number a case leaves free, in place of a seeded or a fixed one.
 - A browser case's read of the test runner's own clock, in place of the page's clock or the fake one.
+- A Godot check script that times a play by `Time.get_ticks_msec()` or `Time.get_ticks_usec()`, in place of physics steps ([Godot Suites On A Fixed Step](../../standards/godot/godot-suites-on-a-fixed-step.md)).
 
 ## What It Leaves To Reasoning
 
@@ -15,11 +16,12 @@ A spec for the hygiene check that refuses the race sources code can find in a ca
 ## The Failure
 
 - The failure names the file, the line and the race source.
-- The failure names Building A Ticket and the fix: the case waits on the state it checks, seeds its random numbers and reads the page's clock or the fake one.
+- The failure names Building A Ticket and the fix: the case waits on the state it checks, seeds its random numbers and reads the page's clock or the fake one, or in Godot counts physics steps.
 
 ## The Check
 
 - A case with a fixed wait refuses, naming the line.
 - A case with an unseeded random number refuses, naming the line.
 - A browser case that reads the runner's clock refuses, naming the line.
+- A Godot check script that times a play by `Time.get_ticks_msec()` refuses, naming the line.
 - The same case waiting on the state it checks, with a seeded number and the page's clock, passes.

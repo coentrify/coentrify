@@ -9,6 +9,14 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A window placed off the screen is never the way, since a system can clamp it onto a screen, and an engine can bring it to the front.
 - A run that needs a picture draws every frame with no window, once the scene has stepped, so a recording moves every step. A system skips drawing what nobody can see, and a draw forced before the step shows the step before.
 - Every run is muted.
+- A run of a suite the project's suite list marks drawn, one that reads instanced or drawn state, refuses to start headless, at once, before any lock, naming the suite and the reason ([Godot Drawn Suites](../../standards/godot/godot-drawn-suites.md)).
+- A run that needs a picture reads whether the screen is locked before it waits on any lock, and refuses at once while it is, since a system draws no window on a locked screen. On macOS the session's state holds it, `CGSSessionScreenIsLocked` in `ioreg -n Root -d1 -a` ([Godot Drawn Runs On A Locked Screen](../../standards/godot/godot-drawn-runs-on-a-locked-screen.md)).
+- A run that measures or gates, such as a run of every suite, is taken with the screen awake, and its report says so.
+- A setting of the runner steps a whole-game suite on a fixed frame rate with no wait for the clock, in Godot `--fixed-fps` ([Godot Suites On A Fixed Step](../../standards/godot/godot-suites-on-a-fixed-step.md)).
+- A generation of git-ignored data writes beside the data a record of its inputs: each file under the project it loaded or read, with its hash.
+- The record comes from tracing the generator's reads, such as a module loader hook and a wrapper of file reads for a Node generator, so no list of inputs is kept by hand.
+- Before any engine run, the runner generates the data again where it is missing, has no record, or has an input changed or gone. An input has changed when its file is newer than the record and its hash differs, so fresh data costs file times alone.
+- Runs side by side never generate at once: a suite that rebuilds the data runs first, alone.
 - A run on a stale import imports the project first, headless, and says so, naming each changed asset. A run imports only when the import is stale: an import before every run costs each run seconds, and writes into the main tree's import while the director's editor holds it.
 - An import is stale when it is missing, in a fresh worktree say.
 - An import is stale when a source asset changed after it, such as a model, a texture or a sound exported again. A source asset has changed when its file is newer than the engine's record of its import, and its hash differs from the hash that record holds.
@@ -20,7 +28,11 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A capture run takes the capture lock first, in the repository's shared git folder, and waits while another holds it, so two captures never share the graphics card with the director's window at once. A lock whose process is gone holds nothing.
 - A suite run that starts the engine or another heavy tool, such as a browser suite, an engine's checks or the component stories, takes the suite lock first, in the repository's shared git folder, and waits while another run holds it, so one heavy suite runs on the machine at a time.
 - A check of pages or scripts alone, such as the repository's own checks, the unit run and the type check, takes no lock and runs at once beside a suite.
-- A run that waits names the run that holds the lock: its process, its command and its working tree. A run started under one that holds the lock runs at once under it.
+- A run that waits names the run that holds the lock at once, to standard error: its process, its command and its working tree. A run started under one that holds the lock runs at once under it.
+- A run that still waits says so again, naming the holder, at an interval under the idle time of any watch on the runner, such as every 30 seconds, so a wait never reads as hung.
+- A run checks its caller at an interval, by its parent process, which turns to the init process once the caller ends.
+- A waiting run whose caller is gone stops waiting. A running run whose caller is gone ends its engine, as a run told to end does, and frees its locks.
+- A waiter keeps no file through its wait, and a run that takes a lock sweeps the files of waiters that are gone.
 - A run that ends as hung at its idle time frees the lock with it, and a lock whose process is gone holds nothing.
 - An environment variable the testing doc names sets the repository whose shared git folder holds the locks.
 - A test of the runner, or of a script that takes the suite lock, points the variable at a scratch repository of its own, never the machine's, so it never waits behind a builder's suite. The project's test helper sets it once for every such test.
@@ -63,6 +75,12 @@ A spec for the script that runs a project's engine for an agent without reaching
 - An asset only touched after the import, or older than it, imports nothing.
 - An asset with no import settings beside it has the project imported before the next run.
 - Two capture runs started together run one after the other.
+- A drawn suite started headless refuses within a second, before any lock, naming the suite.
+- With the screen's lock read stubbed to locked, a run that needs a picture refuses within a second, before any lock.
+- The fixed-step setting reaches Godot as `--fixed-fps`.
+- A changed input of generated data, and a changed module the generator imported, each bring a generation. Fresh data stays as it is, data with no record is generated again, and a failing generator stops the run.
+- A waiter under a short idle watch lives while another run holds the lock, by its repeated line, and ends as hung with the repeat planted out.
+- A waiter, and a headless run, whose parent ends stop within the interval, and a killed waiter leaves no file.
 - Two suites of different kinds started together run one after the other, the second naming the first while it waits.
 - A page check started while a live process holds the suite lock finishes at once, and an engine check started then waits for it.
 - A run started inside a run that holds the suite lock starts at once.
