@@ -8,7 +8,7 @@ Each creative choice gets the director's full attention, and the work never idle
 
 ## How To Apply
 
-- The agent asks one creative choice per message, with no other news around it.
+- The agent asks one creative choice per message, and the message holds that choice alone.
 - While a question waits for its answer, other news waits too. A report that cannot wait ends with the question asked again in full.
 - The work goes on while a question waits: the agent builds everything the answer does not decide.
 - The next question is ready before the answer comes, so it follows in the same turn that takes the answer in.
