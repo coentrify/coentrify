@@ -1,6 +1,6 @@
 # Greet Check
 
-The base script of a hook that holds the greeting to one closing reply per new coentrify version, and its spec ([Greet](../../onboarding.md#greet)). The greeting means that coentrify did something, a new version reaching the project, so a banner on any other reply is noise. Each app ends a turn its own way, so the base script serves Claude Code, and another app gets its hook from this spec.
+The base script of a hook that holds the greeting to one closing reply per new coentrify version, and its spec ([Greet](../../onboarding.md#greet)). The greeting means that coentrify did something, a new version reaching the project. Each app ends a turn its own way, so the base script serves Claude Code, and another app gets its hook from this spec.
 
 ## Parts
 

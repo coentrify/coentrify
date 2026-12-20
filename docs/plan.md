@@ -4,7 +4,7 @@ The work toward 0.8.11.
 
 ## The Thought Walk
 
-The rest of #403, carried from 0.8.10.
+The thought walk's parts still to build, carried from 0.8.10.
 
 ### The Player
 
@@ -49,6 +49,12 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 - A player who has learned the game walks a new feature beside a new player, so whether the feature is understood by both is measured.
 - The same player system runs the game's own characters, trained on what simulated players did.
 
+### On A Build
+
+- The walk plays the build through the screen and the product's own inputs.
+- A run leaves a recording, the player's reasoning as its captions, to watch as a playtest.
+- The report scores enjoyment, challenge and difficulty out of 10, each with its reasons.
+
 ### Next
 
-- The proof from the director's project, folded in as lessons.
+- The director's feedback from using the walk, filed as usual.

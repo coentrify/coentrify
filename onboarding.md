@@ -11,7 +11,7 @@ How an agent sets coentrify up in a project. Every step follows one pattern: a d
 
 ## Greet
 
-The greeting shows once per new coentrify version, at the top of the first closing reply in the main checkout once the project reaches it, by a first setup or an update. The banner is a visual signal that coentrify did something, so any other reply shows none, since a banner with no news behind it is noise. Show the banner as it is.
+The greeting shows once per new coentrify version, at the top of the first closing reply in the main checkout once the project reaches it, by a first setup or an update. The banner is a visual signal that coentrify did something. Show the banner as it is.
 
 ```
 coentrify
@@ -29,7 +29,7 @@ The closing reply of a project's first setup shows the full banner in its place.
 Humans direct. Systems check. Agents work.
 ```
 
-An update, whether the director, the session check or the Update Watch starts it, shows the banner at its close, since the project reached a new version. A check that found nothing shows none.
+An update, whether the director, the session check or the Update Watch starts it, shows the banner at its close, since the project reached a new version.
 
 ## Analyze
 
@@ -119,7 +119,7 @@ The entry point is the file an agent reads when a session starts, such as `AGENT
 
 Where the agent can import a file, such as with `@` in `CLAUDE.md`, the entry point imports the index and every standard in the Core Rules, so they load without being asked for, in every agent and subagent.
 
-The entry point also says that the greeting shows at the top of the first closing reply once the project reaches a new coentrify version, shown as it is, and in no other reply ([Greet](#greet)). The banner stands in a fenced block under that line, so a session shows it without opening another page, and a compaction leaves it where the entry point stays.
+The entry point also says that the greeting shows at the top of the first closing reply once the project reaches a new coentrify version, shown as it is ([Greet](#greet)). The banner stands in a fenced block under that line, so a session shows it without opening another page, and a compaction leaves it where the entry point stays.
 
 Where the agent has a stop hook, the Greet Check, a base script in the [tools](tools/overview.md), refuses a closing reply in the main checkout that lacks the greeting on a new version, and a greeting on a version greeted already, wired for Claude Code as a `Stop` hook in `.claude/settings.json`.
 
