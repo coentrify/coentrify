@@ -1,6 +1,6 @@
 # The First Of A Kind Is Shown
 
-The director sees what is new or matters most, and approves its design before it is built. What repeats a kind the director has seen lands under veto.
+The director sees what is new or matters most, and sees its design before it is built. What repeats a kind the director has seen lands under veto.
 
 ## Why
 
@@ -21,9 +21,8 @@ A director asked about every bench stops looking, and one shown the first charac
 - The system of the thing's kind comes before the design, and the parts the design turns up get their tickets after it.
 - The design ticket starts with a round of concepts, as wide as the thing is open ([Concepts Come Before The Design](../behavior/concepts-come-before-the-design.md)).
 - The designer also writes the criteria and how each is tried ([The Test Comes Before The Work](../behavior/the-test-comes-before-the-work.md)).
-- The build ticket waits on the director's approval of the design, and builds what the design holds. A choice the design lacks goes back into the design first.
+- The design is shown before the build, and the build starts with what the director's answer cannot change. Without an answer it goes on under veto, unless the director asked to check that kind beforehand ([Align When You Need To Align](../behavior/align-when-you-need-to-align.md#silence-means-go)). The build ticket builds what the design holds. A choice the design lacks goes back into the design first.
 - A thing that repeats a kind keeps one ticket: a designer fills its Solution, another agent builds from it, and its choices stand under Veto.
-- At `streamer` and `autonomous` agency the design is shown too, and the build goes on under veto ([Creative Agency](../autonomy/creative-agency.md)).
 
 ## Related
 

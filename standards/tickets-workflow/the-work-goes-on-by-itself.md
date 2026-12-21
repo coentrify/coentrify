@@ -10,8 +10,8 @@ Each "keep going" is a stop nobody needed, and the work stands still until the d
 
 - The director can give the go to a goal, such as a phase, an epic or "the harbor, playable".
 - The go covers every ticket the goal needs, those filed later included. What the goal misses, such as a sound nobody filed, is filed and built under the same go.
-- The director's part is then the look: the design of a first of its kind before it is built, and the verdict its kind's level asks for ([Judgment Is Handed Over Per Kind](judgment-is-handed-over-per-kind.md)).
-- What builds on a thing whose verdict waits goes on where a turned down thing is cheap to swap, and waits where it is not.
+- The director's part is then the look: the design of a first of its kind, and the verdict its kind's level asks for ([Judgment Is Handed Over Per Kind](judgment-is-handed-over-per-kind.md)).
+- What builds on a thing whose verdict waits goes on, the parts that would survive a turn-down first.
 - A ticket the goal does not need is filed and waits, unless the director asked for it.
 - A limit the director sets, such as an amount of money or a day, holds before the goal does.
 
@@ -20,7 +20,8 @@ Each "keep going" is a stop nobody needed, and the work stands still until the d
 - A finished ticket is followed by the next one that is ready, in the same turn.
 - While a question waits, everything its answer does not decide is built.
 - A choice that is cheap to undo is never a question: the recommended one is built, under veto.
-- A costly choice waits, however long, and silence is never a yes.
+- A costly choice is shown, and what it does not decide is built first. Without an answer the work goes on with the agent's pick, in the way that is cheapest to swap ([Align When You Need To Align](../behavior/align-when-you-need-to-align.md#silence-means-go)).
+- An act that cannot be undone or that the world sees waits for a yes, however long.
 - When nothing ready is left, the agents groom, test what landed as its user, and polish the weakest thing inside the goal.
 
 ## Getting Unstuck

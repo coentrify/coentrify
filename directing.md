@@ -17,7 +17,7 @@ You decide what is built, the agents build it, and the checks keep it honest. In
 
 ## Your Words
 
-- A go - your approval to build ready work: `FEAT-214 go`, `STORY-8 go`, or one word for all that is ready. An ask is no go. Once work has its go, it is built and lands without asking again. A go can cover a whole goal, such as `one race, playable from start to finish: go`, and the agents work until it is reached.
+- A go - your approval to build ready work: `FEAT-214 go`, `STORY-8 go`, or one word for all that is ready. An ask to make something carries its go: the agent plays back what it understood and starts, and your silence means go. An idea or a doubt is no go. Once work has its go, it is built and lands without asking again. A go can cover a whole goal, such as `one race, playable from start to finish: go`, and the agents work until it is reached.
 - A verdict - you accept a story by using it through on main, with its Done parts beside it: `STORY-8 accepted`. Findings go in the chat as they come, become rework in the story, and the story's go starts the rework.
 - Less or more to look at - each kind of thing is yours to judge until the agent guesses your verdict right three times running. `Stop asking me about cars` and `show me cars again` move it at once.
 - A veto - an agent names every choice it made on its own. Say which choice you want undone. A choice you leave stands.
@@ -71,7 +71,7 @@ Next to the agents, you are the rest of the team. You wear the product owner's h
 - Over-steering - deciding what an agent can settle and you can veto. A choice a small edit undoes is the agent's to make.
 - Under-steering - leaving the vision, the pillars or the laws unsaid. The agents then fill the gaps with the average.
 - Accepting from the chat - the proof lives in the Done parts and the wiki. Use the product before you accept it.
-- A go out of habit - a go covers what it names, and an ask is no go.
+- A go out of habit - a go covers what it names. An ask you only meant as an idea is stopped with a word when it is played back.
 - Fighting the structure - when a rule chafes, change the rule. Working around the rule teaches the agents nothing.
 - An unread Veto - the veto is yours only while you read the list.
 

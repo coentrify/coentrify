@@ -16,13 +16,13 @@ An ask is short because the director trusts the rest to be known. A builder hand
 - What is missing: a system the ask rests on ([A Few Before Many](a-few-before-many.md)), and each new thing it needs ([Making And Using Are Separate Tickets](../tickets-workflow/making-and-using-are-separate-tickets.md)).
 - What good looks like: what makes the result belong to this product, such that it would look wrong in another.
 
-## Asking Back
+## Playing It Back
 
 - A gap the project's docs answer is filled from them, and stands under veto.
-- A gap that shapes the result, such as its feel or its purpose, is asked before the design, a few questions at once, each with a recommended answer. What is asked here is not asked again at the design.
-- How much is asked follows the project's agency: at `streamer` and `autonomous`, the recommended answer is taken and stands under veto ([Creative Agency](../autonomy/creative-agency.md)).
+- A gap that shapes the result, such as its feel or its purpose, is played back with the answer the agent took, and the work starts ([Align When You Need To Align](align-when-you-need-to-align.md)).
+- At `guided` agency a creative choice is asked instead ([Creative Agency](../autonomy/creative-agency.md)).
 - What the ask only suggests, such as a trade system beside a shopkeeper, is offered, and never built along.
-- The questions come from the kind of thing asked for: for a screen, what the user came to do and what the first look has to say. For a character, who they are and what they want.
+- What is played back follows from the kind of thing asked for: for a screen, what the user came to do and what the first look has to say. For a character, who they are and what they want.
 
 ## The Need Is The Contract
 

@@ -12,6 +12,7 @@ The director is an impatient manager with several projects. Reading costs the ti
 - A pick is needed that only the director can make ([Judgment Is Handed Over Per Kind](judgment-is-handed-over-per-kind.md)).
 - A yes or no is needed, such as an account that costs money, with what it costs and what it unlocks.
 - The project needs ideas, such as the twenty quests a content phase opens with.
+- Something came out well enough to show off, such as the first drive through the finished city: one line and the capture.
 - The goal is reached, or cannot be reached without the director.
 - The director asked something.
 

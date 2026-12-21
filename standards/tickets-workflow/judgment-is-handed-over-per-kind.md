@@ -10,7 +10,7 @@ A director who answers "okay, keep going" ten times running has stopped judging.
 
 A kind is a line in the project's scores, such as cars, settings pages or sounds, and has one level.
 
-- Asked: the thing waits for the director's verdict before it counts as done. Every kind starts here.
+- Asked: the thing counts as done at the director's verdict, and the work goes on meanwhile. Every kind starts here.
 - Shown: the thing counts as done at its landing, and is shown under veto.
 - Trusted: the thing counts as done and is named in a line. Code picks one in ten at the landing to show all the same, since a level nobody checks goes stale.
 - A level says who judges the result. Whether a thing may be built is its go ([The Work Goes On By Itself](the-work-goes-on-by-itself.md#a-go-for-a-goal)).
@@ -30,7 +30,7 @@ A kind is a line in the project's scores, such as cars, settings pages or sounds
 - Only a thing the director answered on counts. Silence moves nothing, and a kind that stays at shown costs the director no more than a glance.
 - The agent moves the level itself and names the move for a veto.
 - A veto, or a turned down sample, moves the kind back to asked, and what landed since the last look is looked at again.
-- "Stop asking me about these" moves a kind at once, and so does "show me these again".
+- "Stop asking me about these" or "pick yourself" moves a kind at once, and so does "show me these again".
 
 ## Always Asked
 

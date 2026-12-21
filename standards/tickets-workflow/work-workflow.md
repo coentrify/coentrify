@@ -50,9 +50,9 @@ A finding in the current story's own stretch is fixed in the story ([Building A 
 Everything needs the director's go before it is built: a feature, a bug, docs work, a spike, debt, a rework, and the main session's own small change.
 
 - The go is given at a planning, by id, by a story's id for every ticket in it, or in one word for all that is ready, and the conductor writes its log entry into each ticket's `go` field. A story with its go waits on the planning page until the conductor assigns its builder, which puts it on the plan.
-- An answer to a question on a ticket in flight is its builder's go on. An answer in refinement makes the ticket ready, and its go comes at the planning.
+- An answer to a question on a ticket in flight is its builder's go on. An answer in refinement makes the ticket ready, and its go comes at the planning, unless the ask it was written from carried it.
 - A go for a goal covers every ticket the goal needs, those filed later included ([The Work Goes On By Itself](the-work-goes-on-by-itself.md#a-go-for-a-goal)).
-- An ask is never the go: the ticket written from it goes on the planning page, and only a go and an agent put it on the plan.
+- An ask to make or change something carries its go once it is played back, since silence means go ([Align When You Need To Align](../behavior/align-when-you-need-to-align.md#silence-means-go)). The conductor writes the ask's log entry into the `go` field. An idea, a doubt or a question is no ask, and its ticket waits on the planning page.
 - Once a ticket has its go, it is built and lands without asking again.
 - At `streamer` agency, a ticket carries its go from the words it was written from, and goes on the plan at once ([Creative Agency: Streaming](../autonomy/creative-agency-streaming.md)).
 - A bug or debt ticket filed mid-work into another story that has its go carries that story's go, and the report names it. A feature, docs work or a spike filed that way waits for its own go, unless a goal with its go needs it.

@@ -16,6 +16,7 @@ A pick with its reason says more about the director's taste than any description
 - A wide round goes to the director, all concepts side by side under a number: which is best, and what do you like about it?
 - The rating stays out of the message until the director has picked, since a rating shown first steers the pick. That a rating exists is said.
 - What the director likes in a concept that lost is asked too. A loved part of one can join another as a whole, and two concepts are never averaged.
+- Without an answer the work goes on: first what the pick does not decide, then with the top rated concept, under veto.
 - When none is right, the reasons lead to a new round, never to the least bad.
 
 ## The Taste Profile
