@@ -2,28 +2,6 @@
 
 The work toward 0.8.13.
 
-## Shipping To Steam
-
-#449 asks for a Steam module, so the next game ships to Steam from a setup it can copy.
-
-### Git
-
-- A Git module, a reference for setting up a project, beside Commits.
-- Branching: the branch shapes as flavors, Trunk by default, Release Branches and Environment Branches, set through `trunk` and `promoted`.
-- The Advanced Release Workflow keeps its steps and takes its branch shape from Branching.
-
-### Steam
-
-Waits on the director's go.
-
-- Steam Store Assets: the sizes table with its Steamworks source, a store pack folder with the upload steps, and a size check reading the table.
-- Steam Tags: the first tags name the core experience, a tag whose promise the game breaks stays out, and the similar games check the picks.
-- Steam Achievements: fixed API names, an unlock through the engine's Steam addon, and a run without Steam playing as ever. The GodotSteam specifics go to the Godot module.
-- Steam Depots: a depot per platform in both packages, a launch option per platform, and one config file the upload script reads.
-- Steam Release Branches: each Branching flavor mapped to a private beta branch and the default branch, which goes live by hand alone.
-- Steam Pipeline: the build account and its secret, steamcmd per platform, the deploy action and the build logs on a failure. Pinning and hash checks link their own standards.
-- Base scripts: the upload guard and the store pack size check.
-
 ## The Thought Walk
 
 The thought walk's parts still to build, carried from 0.8.12.

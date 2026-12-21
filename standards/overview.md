@@ -40,6 +40,7 @@ Every module has an overview of its own standards.
 - [Reporting](reporting/overview.md) - reports and proof
 - [Scripts](scripts/overview.md) - npm scripts
 - [Security](security/overview.md) - hard boundaries
+- [Steam](steam/overview.md) - shipping a game on Steam
 - [Simple Workflow](simple-workflow/overview.md) - the work tracked in flat lists
 - [Tests](tests/overview.md) - test design
 - [Tickets Workflow](tickets-workflow/overview.md) - the work tracked in tickets
