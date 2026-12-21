@@ -27,7 +27,8 @@ An issue takes the shape that [File A Change With Coentrify](../standards/behavi
 
 - Every standard a commit changes is named on the page of the version in progress, a link fixed in a rename included.
 - `npm run changelog:standards` writes that list from git, so it is never kept by hand.
-- `npm run hooks:pre-commit` runs the check on the staged files before the commit.
+- `npm run hooks:pre-commit` runs the check on the staged files before the commit. The hook also reads the added lines for a pronoun that opens a sentence, which `lint:standards` alone passes, so the hook is run by hand before a commit is reported.
+- A new version's page is written after `git fetch origin tag v<version>` of the last one. Without the tag the list repeats the last version's changes.
 - A version that needs a project to change its setup names the migration in its summary, such as "a project renames Read First to Core Rules in its index and entry point".
 
 ## The npm Package
