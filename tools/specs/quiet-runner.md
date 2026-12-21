@@ -35,6 +35,7 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A suite that fails beside others runs again alone once the rest are done, and that verdict stands, its first log kept.
 - The testing doc states the load one suite adds, the drawn lane's width and the capture lock's width per machine, keyed by the machine's name, beside the runs that measured them. A machine with no figures of its own measures them, at one wide until it has.
 - A check of pages or scripts alone, such as the repository's own checks, the unit run and the type check, takes no lock and runs at once beside a suite.
+- The suite lock keeps a run log, a line per run with its wait and its hold apart, where a landing's time is measured.
 - A run that waits names the run that holds the lock at once, to standard error: its process, its command and its working tree. A run started under one that holds the lock runs at once under it.
 - A run that still waits says so again, naming the holder, at an interval under the idle time of any watch on the runner, such as every 30 seconds, so a wait never reads as hung.
 - A run checks its caller at an interval, by its parent process, which turns to the init process once the caller ends.

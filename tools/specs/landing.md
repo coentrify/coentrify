@@ -64,6 +64,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A pass of a check that reads no page carries from the branch's tree to the landed tree in the record, since the branch is no parent of the landing commit.
 - On a tree whose commit changed pages alone against its first parent, the script carries the pass of each check that reads no page from the parent tree, naming it, and runs every other check, the wiki build included.
 - The record keeps the commit of each pass. On a tree with no pass of a check recorded, such as a rebase's, the script carries the check's pass from a recorded commit when the files that differ between that commit's tree and the tree it runs on pick no run of the check, naming the commit, and runs the check otherwise ([Test Design: Run What A Change Reaches](../../standards/tests/test-design-run-what-a-change-reaches.md#a-rebase)).
+- The picking judges what changed inside a file first: a script whose code is the same without its comments and blank lines picks no check, a directive comment a tool reads stays code, and a settings file picks by its changed keys through the key map, a key the map lacks picking as the whole file ([Test Design: Run What A Change Reaches](../../standards/tests/test-design-picking-inside-a-file.md)).
 - `--pick <base>` prints the checks the files changed since the base reach, by the same picking a landing runs, and runs none, so a builder runs that list and never every check that might touch the change.
 - A check runs its own cases alone, never another check's, so a landing runs each case once.
 - The project's registry test fails on a check of the main checks that the picking's lists cannot name, naming the check and the list to add it to.
@@ -197,6 +198,8 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - Main checks after a rebase onto a main whose new change reaches none of a check's files carry that check's pass from the commit before the rebase, naming it, and run a check the change reaches.
 - `--pick <base>` after a change to one screen lists the browser specs that pass through it, and after a change to a shared helper lists every spec, and runs none.
 - A registry test with a check of the main checks on none of the picking's lists fails, naming the check and the list.
+- On the project's own settings and a real script, a change of comments and blank lines alone picks no check, a changed directive comment picks as code, a change of the name's key picks no check, a key a check reads picks that check, and a key the map lacks picks as the whole file. With the name's key left out of the map, the name's case fails.
+- A main checks run after a change the picking finds inert carries every pass from the tree before it.
 - A branch whose rebase took in a main change that touches none of a whole-product check's guarded paths lands on the carried pass, and one whose rebase took in a change to a guarded path refuses until the check runs.
 - A full run with a stand-in failing check files one bug, a second full run while that bug is open files none and names it, and a passing full run files nothing.
 - Given a log with a banner, passing lines and two failing lines, the full run's bug lists the two alone.
