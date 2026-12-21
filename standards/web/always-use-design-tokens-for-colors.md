@@ -13,7 +13,7 @@ Every color follows the design system, its themes and its renames included.
 - When a color is dynamic or chosen in TS, the component emits a key or variant, never a hex or a `var(--...)` string, and the SCSS maps that key to the token (a modifier class, an `@each` over a `$key: color.$token` map). SVG `stroke=`/`fill=` presentation attributes can't resolve an SCSS token, so bind a class instead of a style string.
 - A scene drawn in code, such as a canvas, reads its colors from the token layer's object in code.
 - Pick an existing color as it is before any new one: no lightened, darkened or blended shade of a token for a new element when an existing color reads well.
-- A missing token is added to the project's own token layer, never a raw value in its place. Where the design system is large and mature enough to have owners, the gap is surfaced for them ([Library Feedback](../docs/library-feedback.md)).
+- A missing token is added to the project's own token layer, in a ticket of its own and with its role ([A Base Is Made With The Same Care](../behavior/a-base-is-made-with-the-same-care.md)), never a raw value in its place. Where the design system is large and mature enough to have owners, the gap is surfaced for them ([Library Feedback](../docs/library-feedback.md)).
 - Lint against raw hex and the design system's own variables in component code outside the token layer ([Pre-Empt Recurring Code-Review Nits](../code/pre-empt-recurring-code-review-nits.md)).
 - A design system variable used directly bypasses the token layer, and breaks when the design system renames it.
 - A color literal, even one that equals a token, is a magic value per color mode: it drifts from the palette, has to be found again for every new mode, and skips theming.

@@ -25,6 +25,7 @@ A story waits on another story only for code it builds on, naming that code, or 
 
 ## Related
 
+- [Making And Using Are Separate Tickets: One Layer At A Time](making-and-using-are-separate-tickets-one-layer-at-a-time.md)
 - [Work Tracking: Stories](work-tracking-stories.md)
 - [Work Tracking: The Lists](work-tracking-the-lists.md)
 - [Work Tracking: Refinement](work-tracking-refinement.md)

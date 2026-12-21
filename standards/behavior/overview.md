@@ -2,6 +2,7 @@
 
 The Behavior standards: how an agent works and what an agent checks.
 
+- [A Base Is Made With The Same Care](a-base-is-made-with-the-same-care.md) - a color or a texture is a part with a parent, a role and siblings, made on its own, and what could be shared counts as shared at its first use
 - [A Cold Look Judges The Result](a-cold-look-judges-the-result.md) - a fresh agent says what it sees in a result before it knows what was meant, and the design is held against that
 - [A Cold Look Judges The Result: The Open Question](a-cold-look-judges-the-result-the-open-question.md) - three answers with how sure the judge is, from a question that names nothing and offers no choices
 - [A Few Before Many](a-few-before-many.md) - what many things will share is set up with the first of its kind and proven on a few, before the many are made

@@ -56,7 +56,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 - A point that holds for one asset alone stays on its ticket. A choice or a conflict a point raises goes to the director, and a mistake no rule is worth stays an incident.
 - Before it reports, a builder checks an asset against the rules of every layer above it.
 - An asset is designed as a tree of parts from its approach and its references, each part decided against its parent and its children ([Design By Decomposition](../behavior/design-by-decomposition.md)). The asset's ticket holds its approach, its references and its part tree in its Solution before the build, each part with its why and its qualities, and each leaf with its material and texture, and a hygiene check fails a ticket that builds or reworks an asset without its part tree.
-- A part takes a material or a texture the style's library holds first, and a new one joins the library.
+- A part takes a material or a texture the style's library holds first, and a new one is made for the library by itself ([A Base Is Made With The Same Care](../behavior/a-base-is-made-with-the-same-care.md)).
 - The instruction that makes an asset, a prompt or a brief, is written from its layers: the style, the blueprint, the traits, and the qualities and characteristics it aims for, focused on that one asset.
 - What an asset sits on is accepted before the asset is judged: the face before its beard, the room before its chair. A beard is made for the face it sits on, in the detail that face has, and its page names what holds between the two ([A Part Names What It Touches](../behavior/a-part-names-what-it-touches.md)).
 - A layer can be picked from flavors, where flavors for it exist ([Game Flavors](game-flavors.md)).

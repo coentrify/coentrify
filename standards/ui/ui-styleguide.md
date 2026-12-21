@@ -8,7 +8,7 @@ Every component is judged on its own, edges included.
 
 ## How To Apply
 
-- The styleguide starts with the first component, and opens with the design system: the colors, the lettering, the spacing, the shapes and the motion, with the feel they go for ([A Few Before Many](../behavior/a-few-before-many.md)).
+- The styleguide starts with the first component, and opens with the design system: the colors, the lettering, the spacing, the shapes and the motion, with the feel they go for ([A Few Before Many](../behavior/a-few-before-many.md)) and the roles that say which of them go together ([A Base Is Made With The Same Care](../behavior/a-base-is-made-with-the-same-care.md)).
 - Every ui component gets its page as it is built. A new variant lands with its entry.
 - A component's page shows at least:
   - The name

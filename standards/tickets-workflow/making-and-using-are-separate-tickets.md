@@ -12,7 +12,7 @@ What an agent holds in its context sets the quality of its work. A character mad
 - In a game: a character, a prop, a vehicle, a sound set or a screen.
 - In an app: a component, a service that calls an API, a data page or a dialog.
 - A thing the project holds already is reused, and gets no ticket.
-- A part that only ever lives inside one thing, such as the drawer of a desk, belongs to that thing's ticket.
+- A part that makes sense only inside one thing, such as the drawer of a desk, belongs to that thing's ticket. A part that could be shared is a thing, even at its first use ([A Base Is Made With The Same Care](../behavior/a-base-is-made-with-the-same-care.md#shared-by-nature)).
 
 ## Adding To A Thing
 
@@ -20,14 +20,13 @@ What a thing lacks is added to the thing in a ticket of its own, never on the si
 
 ## Splitting The Ask
 
-- The split is made in refinement: each ask is read for every new thing and every addition it names or needs, and each one gets a ticket.
+- The split is made in refinement: each ask is read, a layer at a time, for every new thing and addition it needs, and each one gets a ticket ([One Layer At A Time](making-and-using-are-separate-tickets-one-layer-at-a-time.md)).
 - A scene with a bench, a TV and a plant, none of them made yet, is four tickets: the bench, the TV, the plant, and the scene that places them.
-- A quest with a new character is two tickets at least: the character, then the quest.
 - A page that shows orders from an API is split the same way: the service that fetches them, each new component, then the page that joins them.
 - The ticket that uses a thing names the thing's ticket under Depends On.
 - A thing several stories need is a small story of its own ([Work Tracking: Blocked Stories](work-tracking-blocked-stories.md)).
 - The first of a kind gets a ticket before it, for the system of its kind, and a large set is split in two: a story for a few, then a story for the many ([A Few Before Many](../behavior/a-few-before-many.md)).
-- A new thing or an addition found in the middle of a build becomes a ticket first, and is never made on the side.
+- A new thing or an addition found in the middle of a build becomes a ticket, and is never made on the side.
 
 ## Building The Thing
 
