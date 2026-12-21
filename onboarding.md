@@ -80,6 +80,8 @@ Every choice has a default, and the default is the recommendation. The [recommen
 - A workflow is strongly recommended, since tracking the work is part of coentrify.
 - Healing and updates are automatic, and for a contributor, filing with coentrify waits for the director.
 
+A director with more than one project is asked for a house package, and offered to start one from what two projects share ([House Package](standards/architecture/house-package.md)). The answers in its `defaults.md` are taken as given, and named in the report.
+
 ## Choose
 
 The agent shows the recommendations as one short list. The director accepts a default, picks another option, or overrides with something of the project's own. A part of an adopted standard the agent would leave out is in that list too, as a choice with its reason.
@@ -152,7 +154,7 @@ Where the project adopts [Name The Session After Its Project](standards/behavior
 
 ### Personal Content
 
-What is personal to the director, such as a role or a tone, stays out of the project. The standards travel with the repository, so a cloud session has all of them. For personal content in a cloud session, a setup script in the director's cloud environment writes a personal instructions file.
+What is personal to the director, such as a role or a tone, stays out of the project. The standards travel with the repository, so a cloud session has all of them. For personal content in a cloud session, a setup script in the director's cloud environment writes a personal instructions file. What the director's projects share, a taste included, goes in a house package instead ([House Package](standards/architecture/house-package.md)).
 
 ### The Wiki
 
