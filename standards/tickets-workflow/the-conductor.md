@@ -28,10 +28,17 @@ The director has an always open line to all of the work: every thought goes in a
 
 - The director stops the work with one of four words, each reaching further than the one before. Done or a soft freeze ends most days.
 - Done: nothing is left to do, with no story with its go waiting, no builder at work and nothing to land.
-- Soft freeze: no builder starts, and each builder at work finishes its ticket and lands it.
+- Soft freeze: no builder starts, and each builder at work finishes its ticket. The finished tickets of its story then land, as [Landing At A Soft Freeze](#landing-at-a-soft-freeze) says.
 - Hard freeze: everything is rounded off at once, each builder's work committed on its branch with where it stands noted in its ticket, and main pushed, so the work goes on later, such as after a restart of the machine.
 - Hard stop: everything halts at once.
 - A word to stop that matches none of the four is asked about by these words.
+
+## Landing At A Soft Freeze
+
+- A soft freeze lands as much as it can, a story's finished tickets included, so main is current and anyone can go on from it.
+- A part of a story stays on its branch only where main would suffer: it breaks something without the rest, it opens an area to the user half built with nothing closing it off, or main is live or about to be released.
+- The story stays open with its tickets still to build, and a fresh builder takes them from main ([The Builder](the-builder.md)).
+- A part left on its branch is named in the report, with its reason and the branch noted in its ticket.
 
 ## What It Says
 

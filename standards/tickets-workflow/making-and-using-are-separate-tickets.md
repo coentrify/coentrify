@@ -41,6 +41,7 @@ What a thing lacks is added to the thing in a ticket of its own, never on the si
 
 - [Design By Decomposition](../behavior/design-by-decomposition.md)
 - [The Builder](the-builder.md)
+- [The First Of A Kind Is Shown](the-first-of-a-kind-is-shown.md)
 - [Writing A Ticket](writing-a-ticket.md)
 - [Asset Layers](../gamedev/asset-layers.md)
 - [UI Components First](../ui/ui-components-first.md)

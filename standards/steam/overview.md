@@ -18,4 +18,4 @@ The Steam standards: what a game needs to ship on Steam, from the store page to 
 ### The Release
 
 - [Steam Pipeline](steam-pipeline.md) - the build account, steamcmd on each runner, the guarded upload and its logs
-- [Steam Release Branches](steam-release-branches.md) - each Branching flavor mapped to a private beta branch and the default branch, which goes live by hand
+- [Steam Release Branches](steam-release-branches.md) - builds go to a private beta branch by the Branching flavor, and the accepted build itself is set live by hand

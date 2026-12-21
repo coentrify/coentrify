@@ -9,16 +9,19 @@ Steamworks sets the default branch live by hand alone, so a build reaches player
 ## How To Apply
 
 - A private beta branch, such as `beta`, is made on Steamworks with a password, and it is offered only once a first build is uploaded.
-- The acceptance build uploads to the beta branch and is set live there by the upload.
-- The live build uploads to the default branch, where the upload leaves it, and the director sets it live in Steamworks.
+- The build the director accepts is the build that goes live. No second build is made for the release.
+- The acceptance build is made as a release, its devbox stripped, and uploads to the beta branch, set live there by the upload ([Devbox](../gamedev/devbox.md)).
+- Once accepted, the director sets the same BuildID live on the default branch in Steamworks, and the report names that BuildID.
+- The commit the accepted build came from is the one tagged with the version, and the tag uploads nothing.
+- A change after the acceptance makes a new build, which is accepted again.
 - The Steam Upload Guard refuses to set the default branch live, as Steamworks does ([Steamworks: Uploading To Steam](https://partner.steamgames.com/doc/sdk/uploading)).
 - A git branch or tag that `branches` in `steam.json` leaves out never uploads, so a work branch reaches no player.
 
 ## By Flavor
 
-- [Trunk](../git/branching.md#trunk): a version's tag on main uploads to the default branch, and main itself uploads to the beta branch.
-- [Release Branches](../git/branching.md#release-branches): a release branch uploads to the beta branch, and its version's tag to the default branch.
-- [Environment Branches](../git/branching.md#environment-branches): the acceptance branch uploads to the beta branch, and main to the default branch. The trunk uploads nothing.
+- [Trunk](../git/branching.md#trunk): main uploads to the beta branch, and the commit of the accepted build takes the version's tag.
+- [Release Branches](../git/branching.md#release-branches): a release branch uploads to the beta branch, and the commit of the accepted build takes the version's tag.
+- [Environment Branches](../git/branching.md#environment-branches): the acceptance branch uploads to the beta branch. Main takes the accepted commit and uploads nothing, and neither does the trunk.
 
 ## Related
 
