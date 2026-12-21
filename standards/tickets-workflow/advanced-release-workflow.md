@@ -10,7 +10,7 @@ Users run main, so nothing reaches it before the director accepts it, and work g
 
 - A project names the release workflow it runs in its decisions, and switches from the simplified one ([Parallel Agents](../tooling/parallel-agents.md#landing)) when its product goes live.
 - The branch shape is the Environment Branches flavor, with a release branch per version as its acceptance branch ([Branching](../git/branching.md#environment-branches)).
-- Stories land whole on `develop`, the way the simplified workflow lands them on main: rebased onto it, through the merge script, the main checks green. Where a standard says main for a landing, read `develop`.
+- Stories land on `develop`, whole or in parts by the project's flavor ([Landing Parts Of A Story](../git/landing-parts-of-a-story.md)), the way the simplified workflow lands them on main: rebased onto it, through the merge script, the main checks green. Where a standard says main for a landing, read `develop`.
 - When the director calls a version, `release/<version>` is cut from `develop`.
 - The director accepts the version's stories on the release branch's build ([Work Workflow](work-workflow.md)). A finding becomes a ticket that lands on the release branch, which merges back into `develop` after each landing.
 - Once accepted, the release branch merges into main, tagged `v<version>`, and main goes live ([Changelog Per Version](../records/changelog-per-version.md)).
