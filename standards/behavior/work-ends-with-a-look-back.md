@@ -41,6 +41,7 @@ Every piece of work ends with open questions about how it went, and with a chang
 
 ## Related
 
+- [Stuck Means An Earlier Step](stuck-means-an-earlier-step.md)
 - [Always Make No Mistakes](always-make-no-mistakes.md)
 - [Code Review Compounds Into Patterns And Sweeps](code-review-compounds-into-patterns-and-sweeps.md)
 - [Healing Log](../records/healing-log.md)

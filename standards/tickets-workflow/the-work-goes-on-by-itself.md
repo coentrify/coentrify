@@ -26,9 +26,8 @@ Each "keep going" is a stop nobody needed, and the work stands still until the d
 
 ## Getting Unstuck
 
-- A second fix that fails the same way changes the approach ([Fix The Root Cause](../behavior/fix-the-root-cause.md)).
-- A second approach that fails goes to a fresh agent, with what was tried and none of the earlier reasoning.
-- What still fails is parked with what was tried and what would settle it, and the next ticket is taken.
+- A second try that fails the same way sends the agent back through the earlier steps, then to a fresh agent, then to another way ([Stuck Means An Earlier Step](../behavior/stuck-means-an-earlier-step.md)).
+- What still fails is parked with what was tried and what would settle it, and the next ticket is taken. Where the goal cannot be reached without it, the director hears so.
 
 ## Stopping
 

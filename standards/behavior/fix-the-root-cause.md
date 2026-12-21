@@ -16,6 +16,7 @@ A guard, a retry, a clamp or a swallowed error on a state that should never exis
 
 ## Related
 
+- [Stuck Means An Earlier Step](stuck-means-an-earlier-step.md)
 - [The Quality Of The Question](the-quality-of-the-question.md)
 - [Escape Hatch Comments](../code/escape-hatch-comments.md)
 - [Understand The Need](understand-the-need.md)

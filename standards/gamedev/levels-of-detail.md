@@ -31,6 +31,7 @@ Scattered copies, such as grass, rocks and trees, are culled and simplified by g
 
 ## Related
 
+- [Scope Sets The Work](../behavior/scope-sets-the-work.md)
 - [Fast By Design](fast-by-design.md)
 - [3D Model Review: Build Checks](3d-model-review-build-checks.md)
 - [Asset List Template](asset-list-template.md)

@@ -53,9 +53,11 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Review Changes Before Reporting Done](review-changes-before-reporting-done.md) - before claiming done, check the relevant standards and surface changes you did not make
 - [Review Every Capture Before Reporting](review-every-capture-before-reporting.md) - read every capture for regressions, caption match and unintended shapes, and a motion in every frame
 - [Review Every Capture: Close-Ups And References](review-every-capture-close-ups-and-references.md) - a changed part in close-ups beside its neighbors, compared with its reference, each capture a titled still of its own, and a shading fix probed
+- [Scope Sets The Work](scope-sets-the-work.md) - how near and how often a thing is met says how much work it gets, never a budget of time or tokens, and inside its scope it is done well
 - [Standards Maintenance](standards-maintenance.md) - a periodic sweep for bloat, stale rules, duplicates, drift and dead links, with a word budget per standard. How a standard is added
 - [Standards Maintenance: Adding A Standard](standards-maintenance-adding-a-standard.md) - a rule with a home is added there, a new standard follows the template, and its overview line stands in alphabetical order
 - [Standards Over Skills](standards-over-skills.md) - on conflict with a skill from outside the project, the standard wins. A wrong line goes into a standard, never into the skill
+- [Stuck Means An Earlier Step](stuck-means-an-earlier-step.md) - a step that keeps failing is most often broken by one before it: walk back to the first that does not hold, then a fresh agent, another way and a plain word upward
 - [Sweeps Enumerate Into Tech-Debt First](sweeps-enumerate-into-tech-debt-first.md) - a sweep lists every instance in one debt entry before fixing
 - [Sync The Docs After Every Change](sync-the-docs-after-every-change.md) - after a landing, grep the docs for its terms and fix what went stale. A plan the landing conflicts with goes to the director as a question
 - [The Ask Is Worked Out First](the-ask-is-worked-out-first.md) - every ask is read against the project and its standards, and the need that comes out is what gets built and judged
