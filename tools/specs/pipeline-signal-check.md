@@ -14,10 +14,10 @@ A spec for a check that refuses a signal read inside an observable's pipeline, f
 - The check refuses each call of a value whose type carries Angular's signal brand, the property named for the `SIGNAL` symbol, and each `untracked` handed a signal.
 - A function handed to `computed`, `effect`, `linkedSignal` or `afterRenderEffect` runs in a reactive context of its own, and is skipped.
 - A signal behind a plain function value, such as a callback a class is given, is out of its sight.
-- The failure names the pipe, the chain of calls and the read, then No Signal Read In A Pipeline and the fix: hand the value in through `toObservable` in a `combineLatest`, or read it after the pipeline in a `computed`.
+- The failure names the pipe, the chain of calls and the read, then No Signal Read In A Pipeline and the fix: for state, hand the value in through `toObservable` in a `combineLatest`, for an event, send the value with the event, or read it after the pipeline in a `computed`.
 
 ## The Check
 
 - A read in an operator refuses, and so does a read in a method the operator calls, in another class's method, in a function handed to the operator, in a getter, and inside `untracked`.
-- A value handed in through `combineLatest` passes, and so do a write, a `computed` made inside the pipeline and a read after the pipeline.
+- A value handed in through `combineLatest` or sent with its event passes, and so do a write, a `computed` made inside the pipeline and a read after the pipeline.
 - Each refusal names the pipe, the chain of calls and the read.

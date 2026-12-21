@@ -4,12 +4,12 @@ Inline validation errors (max-length, required, format) should appear when the u
 
 ## Why
 
-Every attempt to submit gets feedback.
+A submit that fails without a word reads as a broken button.
 
 ## How To Apply
 
 - With a reveal on blur alone, Enter routes into a handler that bails without a word, and a send button disabled on `!valid` swallows the click.
-- Submit handler: on invalid input, an empty required field included, call `markAsTouched()`, then return without emitting.
+- Submit handler: on invalid input, an empty required field included, call `markAllAsTouched()` on the form group, or `markAsTouched()` on a lone control, then return without emitting. `markAsTouched()` on a group leaves its fields untouched, so no error shows.
 - Submit button: disable on loading or locked, never on `!formControl.valid`.
 - Whether an empty form disables the submit button is a choice. A button that stays clickable shows what is required on the first click, which is often clearer.
 - Tests: bracket the validation (error not visible after fill, visible after the submit gesture). One gesture is enough per [Gestures In Tests](../tests/gestures-in-tests.md).

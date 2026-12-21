@@ -3,7 +3,7 @@
 The Angular standards: rules for Angular.
 
 - [Angular Craft Terms](angular-craft-terms.md) - the established terms of the crafts the Angular standards cover, such as components and templates, dependency injection, routing
-- [canMatch + Wildcard For Route Access](canmatch-wildcard-for-route-access.md) - canMatch guards plus a `**` wildcard for route access
+- [canMatch + Wildcard For Route Access](canmatch-wildcard-for-route-access.md) - canMatch guards and a `**` wildcard per subtree: the sign-in page keeps the address, and a wrong address shows not found
 - [Interface, Not Abstract Class, For Mock Swap](interface-not-abstract-class-for-mock-swap.md) - real and mock services share an interface, swapped via useClass
 - [No `$any` In Templates](no-any-in-templates.md) - no casts or logic in templates
 - [No Inline Templates](no-inline-templates.md) - templates in sibling .html files

@@ -18,7 +18,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - export preset - a target platform's export settings, kept in `export_presets.cfg`
 - import remap - the `.import` entry that points a source path at its imported resource, so `load()` works in a build
 - imported resource - the engine's own form of an asset, which an export packs in place of the source file
-- include filter - a preset's list of extra files to pack, such as a source file read by its path
+- include filter - a preset's list of extra files to pack, such as a level file Godot does not import
 - PCK - the pack file an export writes, holding the game's resources
 
 ## Headless And Drawn Runs
