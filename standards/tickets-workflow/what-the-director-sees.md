@@ -1,38 +1,48 @@
 # What The Director Sees
 
-The director reads about the product: how it looks, how it works, whether it is proven, how far the goal is and whether anything waits. The tickets carry the work, and stay out of sight until asked for.
+The director hears from a project when there is something to judge, to play or to decide, and otherwise nothing. Progress stands in the wiki, where the director reads it at will.
 
 ## Why
 
-A chat of ticket names tells the director that work happens, and hides the one line that needs an answer.
+The director is an impatient manager with several projects. Reading costs the time that judging needs, and a project that runs well should leave room for the next one.
 
-## A Message
+## When A Message Comes
 
-A message holds these parts in this order, and leaves out a part with nothing in it.
+- A build is ready to play: "Version 0.4 is on Steam. New: the harbor and the first quest. Tell me everything you notice."
+- A pick is needed that only the director can make ([Judgment Is Handed Over Per Kind](judgment-is-handed-over-per-kind.md)).
+- A yes or no is needed, such as an account that costs money, with what it costs and what it unlocks.
+- The project needs ideas, such as the twenty quests a content phase opens with.
+- The goal is reached, or cannot be reached without the director.
+- The director asked something.
 
-- Look at this: the thing itself, as a capture or a place to try it, what to look at, and one question each. A thing not built yet shows its design.
-- Your call: a yes or no only the director can give, such as an account that costs money, with what it costs, what it unlocks and the recommended answer.
-- Now possible: what the product can do that it could not before, a line each, and in a word how it was proven. What is shown under veto has its capture, and things of a trusted kind share one line ([Always Verify Before Reporting Done](../behavior/always-verify-before-reporting-done.md)).
-- How far: the goal, and how many of its phase's Done When lines hold, such as "First Playable: 4 of 7". What is left is named, with what only waits on the director apart. A line that broke counts as open again, and a percentage is never guessed.
-- Stuck: what holds up the goal after a first fix failed, why, and what is being tried.
-- Last line: what waits on the director, or "Nothing waits on you."
+A start, a filing, a landing, a passing check and a fix that failed once make no message.
 
-## The Look
+## The Message
 
-- What the director is asked to look at is what [Judgment Is Handed Over Per Kind](judgment-is-handed-over-per-kind.md) sends, the one that holds up most work first.
-- Things of one kind come together, side by side under numbers, so one answer covers them: "2 and 5, the rest is fine."
-- At most three looks stand in a message. The rest wait on the accept list.
-- A thing is named by what it is, such as the harbor at night. The ticket's id is a link at the end of the line.
+- The first line says what the director has to do. Nothing stands before it.
+- A message fits a phone screen, about 80 words, and is understood by somebody who worked on another project all week.
+- A pick shows the things side by side under plain numbers, each in a few words, with the agent's own pick and its reason: "I went with 2, since you liked the quiet menu." A round of concepts holds the agent's pick back ([Concepts Come Before The Design: The Pick](../behavior/concepts-come-before-the-design-the-pick.md)).
+- A pick that is cheap to undo is built already, so no answer costs nothing.
+- What the agent did, how it was tested and what it learned stay in the ticket, one link away.
+- What was left out or does not work is said where it touches what the director judges, however short the message.
+- What waits is gathered into one message, at most three things, the one that holds up most work first.
 
-## When
+## A Build To Judge
 
-- A message comes when something is worth a look, a goal is reached, something is stuck, or the director speaks.
-- A look that holds up everything goes at once. Others are gathered.
-- A start, a filing by an agent, a merge and a passing check make no message. The lists hold them all.
-- What the director says is answered with what was understood, in the words of the product, so a wrong reading shows at once.
+- Work is gathered into a build worth playing, and shown together, never piece by piece.
+- A build comes with what is new, what to look at and what is known to be unfinished, a line each.
+- The choices the agents made since the last build stand on the build's page for a veto, with the ones the director is likeliest to change named in the message.
+- The director's feedback comes in one go, in any shape. The agents sort it, rework it and bring the next build, without a question per point.
+- Rework is expected. What counts is that the same remark never comes twice.
+
+## Over A Project's Life
+
+- The start asks the most: the pitch, the concepts, the first of each kind.
+- The middle is quiet: builds to judge, and little else.
+- A phase that needs invention, such as content, asks again. The phase gates stand throughout ([Work Tracking: Phases](work-tracking-phases.md)).
 
 ## Related
 
 - [The Conductor](the-conductor.md)
-- [The Done Part](the-done-part.md)
 - [The Work Goes On By Itself](the-work-goes-on-by-itself.md)
+- [The Done Part](the-done-part.md)

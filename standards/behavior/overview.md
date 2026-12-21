@@ -63,3 +63,4 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Use US English Everywhere](use-us-english-everywhere.md) - US spelling everywhere. Convert British spellings when touching them
 - [Verify APIs Against Docs And The Installed Artifact](verify-apis-against-docs-and-the-installed-artifact.md) - when a pinned dependency and its docs disagree, the installed artifact decides, or the dependency is updated. Endpoints are checked against the spec, generated assets against their documented rule
 - [Verify Control Before Rename](verify-control-before-rename.md) - trace a control to its handler before relabeling it
+- [Work Ends With A Look Back](work-ends-with-a-look-back.md) - open questions at the end of every piece of work, a score and what would have made it ten points higher, and a change to what the next agent reads

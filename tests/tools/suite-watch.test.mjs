@@ -1,11 +1,12 @@
 // The cases of the Suite Watch spec, run against the base scripts under vitest.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const WATCH = join(ROOT, 'tools/scripts/suite-watch.mjs');
@@ -22,7 +23,15 @@ afterEach(() => {
 
 const BROWSER =
   "import { playwright } from '@vitest/browser-playwright';\n" +
-  'const browser = { enabled: true, headless: true, provider: playwright(), instances: [{ browser: "chromium" }] };\n';
+  `const browser = { enabled: true, headless: true, provider: playwright(${JSON.stringify(launch())}), instances: [{ browser: "chromium" }] };\n`;
+
+// How the browser starts: Playwright's own build, or the one the machine keeps beside it under the plain name chromium
+// when it holds another build than this Playwright asks for.
+function launch() {
+  const kept = join(process.env.PLAYWRIGHT_BROWSERS_PATH ?? '', 'chromium');
+  const own = existsSync(chromium.executablePath());
+  return own || !process.env.PLAYWRIGHT_BROWSERS_PATH || !existsSync(kept) ? {} : { launchOptions: { executablePath: kept } };
+}
 
 // Runs a suite of one file under the watch, with an idle time of the seconds given, in a browser where asked.
 function suite(cases, idle, { inBrowser = false } = {}) {

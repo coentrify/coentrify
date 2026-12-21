@@ -22,6 +22,11 @@ A mistake is a gap in the instructions and context, never a personal failing of 
 - Strengthen the rule, standard or check: sharpen it, add a check or lint, close the loophole that let the mistake through.
 - A rule you can rationalize around is too weak.
 
+### When The Work Ends
+
+- Look back with open questions: how did it go, from 0 to 100, and what would have made it ten points higher?
+- Change what the next agent reads, and say so in one line ([Work Ends With A Look Back](work-ends-with-a-look-back.md)).
+
 ### A Rule Or A Check
 
 - A judgment call gets an instruction, since prevention is cheaper.

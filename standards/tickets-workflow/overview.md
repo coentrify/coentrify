@@ -12,12 +12,12 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [Somebody Else Tests The Work](somebody-else-tests-the-work.md) - whoever makes something never signs it off: a fresh tester uses it as its user does, from the need and the criteria alone
 - [Stabilize Before Adding](stabilize-before-adding.md) - while stabilizing, only bugs and tweaks. New things go later
 - [The Builder](the-builder.md) - builds one story in a worktree of its own, ticket by ticket, until its landing, a rework getting a fresh builder
-- [The Conductor](the-conductor.md) - the conductor processes every message and builds nothing. The conductor speaks about the product, never in a log of tickets. Whatever it surfaces is filed first, and what stands in a ticket is never repeated
+- [The Conductor](the-conductor.md) - the conductor processes every message and builds nothing. The conductor speaks only when the director is needed, in the words of the product. Whatever it surfaces is filed first, and what stands in a ticket is never repeated
 - [The Done Part](the-done-part.md) - the builder's Done part: a bullet per thing the user can now do, see or hear, each with proof the director opens or does: a capture, a video, a link or where to try it. Never case ids or a tests line. Then the Veto. A long Done part carries a mark
 - [The First Of A Kind Is Shown](the-first-of-a-kind-is-shown.md) - the director approves the design of what is new or matters most before its build, by a designer apart from the builder, and what repeats a kind lands under veto
 - [The Work Goes On By Itself](the-work-goes-on-by-itself.md) - a go for a goal covers the tickets it needs, a question holds up only what its answer decides, and nobody asks whether to go on
 - [Ticket Template](ticket-template.md) - a ticket is one file of sections that each answer one question. The sections each type carries, the front matter fields, the file layout
-- [What The Director Sees](what-the-director-sees.md) - a message is about the product: what to look at, what is now possible, how far the goal is, what is stuck and what waits, never a log of tickets
+- [What The Director Sees](what-the-director-sees.md) - a message comes only when there is something to judge, to play or to decide, says that first and fits a phone screen, and progress stands in the wiki
 - [Work Item Names](work-item-names.md) - work names show type, topic and direction, in Title Case. A changed behavior is named by its end state, subject first
 - [Work Tracking](work-tracking.md) - docs/development: phases and areas over epics over stories over tickets, an id per ticket kept for life, a type that never changes, every list generated from the tickets, archive at the verdict, no status field
 - [Work Tracking: Blocked Stories](work-tracking-blocked-stories.md) - a story waits on a story only for code it builds on, named on its Depends On line, and a state it needs is seeded

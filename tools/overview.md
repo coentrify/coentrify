@@ -35,6 +35,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Healing Append](specs/healing-append.md) - one entry in the healing log, in a fixed shape
 - [Commit Gate](specs/commit-gate.md) - refuses a commit that does not hang on its check, one that follows a `git add` in the same command, and a `git stash`, autostash included
 - [Wait Gate](specs/wait-gate.md) - refuses a wait that never ends: a loop that polls a process by pattern, with `pgrep -f` or `ps | grep`, or waits on a file with no cap
+- [Lesson Check](specs/lesson-check.md) - refuses once the end of a turn that committed work without a look back, and asks how it went, what would have made it better and what the director said, beside the counts of code
 - [Chat Options Check](specs/chat-options-check.md) - refuses the end of a turn whose reply lays out a ticket's options, which stand in the ticket
 - [Greet Check](specs/greet-check.md) - holds the greeting to one closing reply per new coentrify version, in the main checkout, and refuses a greeting that is not the banner as it is
 - [Update Watch](specs/update-watch.md) - refuses the end of a turn once per newer coentrify, asked of npm past its cache at most once an hour, and starts the update on `update: automatic`

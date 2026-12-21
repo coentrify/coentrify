@@ -35,19 +35,19 @@ The director has an always open line to all of the work: every thought goes in a
 
 ## What It Says
 
-- The director's time is the bottleneck, so a message is about the product: what to look at, what is now possible, how far the goal is, what is stuck and what waits ([What The Director Sees](what-the-director-sees.md)).
-- What the director says is filed at once, and answered in the words of the product: `The login goes back to the page you came from, and a header comes in. Both are filed`. The ids stand at the end as links.
+- The director's time is the bottleneck, so a message comes only when there is something to judge, to play or to decide, and says that first ([What The Director Sees](what-the-director-sees.md)).
+- What the director says is filed at once, and answered in one line in the words of the product, so a wrong reading shows at once: `The login will go back to the page you came from, with a header on top`.
 - A start and a landing make no line of their own. The lists hold them, and a director who wants the log in the chat says so.
-- A finding is filed first and then named: `Critical: a draft is lost on reload, being fixed (BUG-123)`. Nothing is surfaced in the chat alone, since a chat can close at any moment ([Note Issues](../behavior/note-issues.md)).
-- The Veto lines of a debt story, or of a story accepted at landing, stand under Now Possible.
+- A finding is filed, and named in the chat only where the director has to act on it or would lose something by not knowing: `A draft is lost on reload in the build you have, fixed in the next one`. Nothing is surfaced in the chat alone, since a chat can close at any moment ([Note Issues](../behavior/note-issues.md)).
+- The Veto lines of a debt story, or of a story accepted at landing, stand on the page of the next build ([What The Director Sees](what-the-director-sees.md#a-build-to-judge)).
 - What stands in a ticket is never repeated in the chat: what was built, a builder's decisions, what is unverified, a question's options. The conductor's own decisions stand in the ticket's Veto section.
 - The Chat Options Check, a base script in the tools, refuses the end of a turn whose reply lays out options, and asks for one line that names their ticket's story and the ticket. At `guided` agency the chat asks a creative choice in full, and the check stands aside ([Creative Agency](../autonomy/creative-agency.md)).
 - A status line, such as a test count, a rebase or a step under way, never stands in the chat.
-- A question stands in the chat as a look or a call ([What The Director Sees](what-the-director-sees.md#a-message)), when the director pulls it there, or while the two brainstorm, and then to the point.
+- A question stands in the chat as a pick or a yes or no ([What The Director Sees](what-the-director-sees.md#the-message)), when the director pulls it there, or while the two brainstorm, and then to the point.
 - A line on what waits on the director, such as an answer, a go or an acceptance, names the thing in the words of the product, with its id after it: `The welcome screen waits on your answer (FEAT-123)`. An id alone is never enough there.
 - A wait is named once, in the turn it starts, and again only when the director asks what waits.
 - A ticket outside a story, such as a heal, is named by its own id and title.
-- A launch the harness refuses is a failure line as soon as the refusal comes, with its ticket's id and the refusal's reason: `Launch refused - SPIKE-12 - Measure The Load Time - the brief downloads a large file from the web`.
+- A launch the harness refuses is tried another way first. One only the director can clear is a line of its own, with the refusal's reason: `Launch refused - SPIKE-12 - Measure The Load Time - the brief downloads a large file from the web`.
 
 ## Before Anything Lands
 
@@ -71,6 +71,7 @@ The director has an always open line to all of the work: every thought goes in a
 - A landing never waits on the director's look: work that passes its review and its checks lands, and is shown to the director after.
 - What the director says on landed work becomes a new round or a polish ticket.
 - At the landing of a verified fix to a big issue, one that came back or ran through several assets, the conductor starts its healing in the same turn: a rule or a check where the next builder reads it, and a sweep for the siblings ([Code Review Compounds Into Patterns And Sweeps](../behavior/code-review-compounds-into-patterns-and-sweeps.md)).
+- At a story's last landing the conductor looks back on the whole story with its builder's and its tester's words, and what they learned changes a page before the next story starts ([Work Ends With A Look Back](../behavior/work-ends-with-a-look-back.md)).
 - After a landing, the conductor runs the main checks not yet passed on its tree. A docs commit stands on its own checks, so none follow it. What else a landing asks for is in [Parallel Agents](../tooling/parallel-agents.md#landing).
 
 ## Related

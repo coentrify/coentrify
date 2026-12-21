@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.9.1](0.9.1.md) - the work toward 0.9.1
+- [0.9.1](0.9.1.md) - judgment handed over per kind, a go for a goal, messages only when the director is needed, concepts before a design, a house package for what projects share, and a look back at the end of the work
 - [0.9.0](0.9.0.md) - the need, the design, the build and the test split over agents, quality scored against the director's own verdicts, and a few proven before the many
 - [0.8.14](0.8.14.md) - one commit per landing, no hashes in a Done part, and the pick judging inside a file
 - [0.8.13](0.8.13.md) - branching as flavors, and a Steam module with its upload guard and store pack check
