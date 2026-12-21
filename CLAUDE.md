@@ -16,6 +16,7 @@ After a compaction, read the Core Rules again.
 
 ## Core Rules
 
+@standards/behavior/a-few-before-many.md
 @standards/behavior/always-make-no-mistakes.md
 @standards/behavior/always-verify-before-reporting-done.md
 @standards/behavior/always-work-from-a-plan.md

@@ -8,7 +8,7 @@ The lore stays the full story, readable in one go, and fifty side characters sti
 
 ## The Kinds
 
-- The kinds are the game's own, such as characters, questlines, places and references. Something new that will come more than once is a kind of its own, and its fields are asked before its first entry is made ([Asset List Template](asset-list-template.md)).
+- The kinds are the game's own, such as characters, questlines, places and references. Something new that will come more than once is a kind of its own, and its fields are asked before its first entry is made ([Asset List Template](asset-list-template.md)). A few entries prove the fields before the rest are written ([A Few Before Many](../behavior/a-few-before-many.md)).
 - The main questline is skeleton, and stays in the lore. Side questlines and side characters are content ([Game Phases: Design](game-phases-design.md#lore)).
 - A key person is skeleton too, and stays in the lore's story as a line and a link. The key person also has an entry of its kind, so every person stands in one list.
 - An entry of a key person answers the fields of its kind, and a field the lore does not answer reads open.

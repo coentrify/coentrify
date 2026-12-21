@@ -26,7 +26,7 @@ The writing lives with the work. The docs sit beside the code, and the standards
 
 Layering is structure in small, dedicated pieces. Layering starts from single responsibility: one piece, one job. A small piece is easier to check and harder to get wrong, and a small piece gives focus.
 
-Every layer rests on the layer below, and is made solid before the next layer goes on top. Layering repeats at every scale, from a whole project down to a single page.
+Every layer rests on the layer below, and is made solid before the next layer goes on top. Layering repeats at every scale, from a whole project down to a single page. What many things will share is a layer too, proven on a few before the many rest on it.
 
 Two layers can be held against each other. A gap between the two layers shows what is missing.
 
@@ -34,6 +34,7 @@ Two layers can be held against each other. A gap between the two layers shows wh
 - One step per change
 - Prerequisites before features
 - Layers checked against each other
+- A few before many
 - Converge only once proven
 
 ## Harmony

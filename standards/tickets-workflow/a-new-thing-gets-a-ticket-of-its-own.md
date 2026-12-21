@@ -22,6 +22,7 @@ What an agent holds in its context sets the quality of its work. A character mad
 - A page that shows orders from an API is split the same way: the service that fetches them, each new component, then the page that joins them.
 - The ticket that uses a thing names the thing's ticket under Depends On.
 - A thing several stories need is a small story of its own ([Work Tracking: Blocked Stories](work-tracking-blocked-stories.md)).
+- The first of a kind gets a ticket before it, for the system of its kind, and a large set is split in two: a story for a few, then a story for the many ([A Few Before Many](../behavior/a-few-before-many.md)).
 - A new thing found in the middle of a build becomes a ticket first, and is never made on the side.
 
 ## Building The Thing

@@ -71,7 +71,7 @@ A ticket is ready to be scheduled and built when every one of these holds. The w
 - Nothing is left for an agent to make up: no number, name or look the director has not decided or seen under Veto.
 - Every question that decides what gets built is answered.
 - The ticket is the smallest piece that gives an actual feature, or one new thing. Anything larger becomes a story of smaller tickets.
-- Every new thing the ticket needs has a ticket of its own ([A New Thing Gets A Ticket Of Its Own](a-new-thing-gets-a-ticket-of-its-own.md)).
+- Every new thing the ticket needs has its own ticket ([A New Thing Gets A Ticket Of Its Own](a-new-thing-gets-a-ticket-of-its-own.md)), and the system it rests on stands ([A Few Before Many](../behavior/a-few-before-many.md)).
 - The ticket belongs to the current phase.
 - The tickets the ticket waits on are named, each of its own story ([Work Tracking: Stories](work-tracking-stories.md)).
 

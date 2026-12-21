@@ -22,11 +22,12 @@ Detail never makes an unclear thing clear, and a decision changed late costs eve
 - A later pass never repairs an earlier one: a structure that does not read goes back to its pass, however much detail waits.
 - A change to the idea goes back to the first pass, its spec, and the passes after it follow.
 
-## The Two Axes
+## The Three Axes
 
 - [Design By Decomposition](design-by-decomposition.md) splits a thing into its parts, in space.
 - Building in passes takes each part from coarse to fine, in time.
-- A thing is decomposed first, and each part then goes through its passes.
+- [A Few Before Many](a-few-before-many.md) takes a kind from its first few to all of them, in number.
+- A thing is decomposed first, and each part then goes through its passes. The first few of a kind go through every pass before the many begin.
 
 ## Instances
 

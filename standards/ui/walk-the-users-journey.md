@@ -8,6 +8,7 @@ Every screen answers the questions the user has.
 
 ## How To Apply
 
+- A screen is designed from the design system, which stands before the first screen ([A Few Before Many](../behavior/a-few-before-many.md)).
 - Write the journey before the screen: who, experiencing what, wanting what, then the user's thoughts in order.
 - A screen is designed as a tree of parts, the page into its regions, a region into its components, a component into its parts, each decided one level up and one level down ([Design By Decomposition](../behavior/design-by-decomposition.md)).
 - Walk the journey for both ways of thinking: the explorer asking what can I do here, and the follower asking what does the product want me to do. A screen serves both: it shows what is possible, and it sets a goal, an empty cart beside the products, say.

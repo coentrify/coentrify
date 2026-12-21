@@ -12,6 +12,7 @@ A feature is built on intent and context, never on guesses.
 - Functional doc at `docs/features/<feature>.md` ([Feature Template](../docs/feature-template.md)).
 - The laws a project adopted are checked against the feature, in a step of their own.
 - Spec at `docs/features/<feature>.spec.md` ([Feature Spec Template](../docs/feature-spec-template.md)).
+- The system the feature rests on, such as the design system, where it is missing or lacks a choice the feature needs ([A Few Before Many](a-few-before-many.md)).
 - E2E tests, failing first ([E2E Test Conventions](../e2e/e2e-test-conventions.md)).
 - Implement use case by use case, in mock state ([Develop Against Mocks](../tooling/develop-against-mocks.md)).
 - Regression-test the affected area.

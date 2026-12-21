@@ -16,7 +16,7 @@ Rests on: [Processing Fluency](../psychology/processing-fluency.md).
 
 ## Shown Together
 
-Everything of one kind is shown in one place: a styleguide, a dev level, a page with every icon. Together, a style can be judged.
+Everything of one kind is shown in one place: a styleguide, a dev level, a page with every icon. Together, a style can be judged, from the first few on ([A Few Before Many](../behavior/a-few-before-many.md)).
 
 Rests on: [Reference Dependence](../psychology/reference-dependence.md).
 

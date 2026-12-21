@@ -6,6 +6,7 @@ The rules, conventions and templates a project adopts. Main stands for the proje
 
 The rules every task follows, in every session. An agent reads them before anything else and again after a compaction, and holds to each one as it would to a check.
 
+- [A Few Before Many](behavior/a-few-before-many.md)
 - [Always Make No Mistakes](behavior/always-make-no-mistakes.md)
 - [Always Verify Before Reporting Done](behavior/always-verify-before-reporting-done.md)
 - [Always Work From A Plan](behavior/always-work-from-a-plan.md)

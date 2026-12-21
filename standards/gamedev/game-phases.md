@@ -25,6 +25,7 @@ The game grows in steady steps, and a mistake is caught while it is still cheap.
 
 ## How To Apply
 
+- A game grows from a few to many: the prototype proves the loop, the demo or the style sample the look, the first playable one of everything, and Development makes the rest ([A Few Before Many](../behavior/a-few-before-many.md)).
 - Concept is loose inside: its phases may overlap and loop back.
 - Concept's phases and Shaping accept at landing, and every other phase by verdict ([Work Workflow](../tickets-workflow/work-workflow.md#acceptance)).
 - For every rule about the current phase, Concept counts as one phase.
