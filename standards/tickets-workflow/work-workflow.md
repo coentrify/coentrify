@@ -57,7 +57,7 @@ Everything needs the director's go before it is built: a feature, a bug, docs wo
 - A bug or debt ticket filed mid-work into another story that has its go carries that story's go, and the report names it. A feature, docs work or a spike filed that way waits for its own go.
 - Automatic healing files a heal ticket that carries its go, and the report names it for a veto ([Work Tracking](work-tracking.md#types)).
 - A violation found mid-change is fixed or noted as [Don't Introduce Tech Debt](../behavior/dont-introduce-tech-debt.md) says, and a noted one becomes a debt ticket.
-- The one exception sits at the end of the path: a debt ticket needs no acceptance.
+- The end of the path holds the exceptions: a debt ticket, a heal and a story accepted at landing need no verdict ([Acceptance](#acceptance)).
 
 ## Definition Of Ready
 

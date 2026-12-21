@@ -2,7 +2,7 @@
 
 The Gamedev standards: game development, engine-neutral. A game on Godot finds the engine's how in [Godot](../godot/overview.md).
 
-- [2D Visual Design](2d-visual-design.md) - drawn scenes keep one perspective: verticals vertical, edges to the vanishing point, repeats converging, patterns foreshortened. Checked with lines drawn over a capture. A layered figure sets its draw order per view
+- [2D Visual Design](2d-visual-design.md) - a scene keeps one projection, and in linear perspective its verticals stay vertical, its edges run to the vanishing point and its repeats converge. Checked with lines drawn over a capture. A layered figure sets its draw order per view
 - [3D Model Review](3d-model-review.md) - the sweeps a 3D model passes past its stand-in, by its builder and in review: its views, a rigged model's skeleton before its skin, its parts against their references, its joints, its round and small parts, and its faces
 - [3D Model Review: Build Checks](3d-model-review-build-checks.md) - the checks a model build runs by code: a shared model diffed against its own change alone, the mesh audit with its budget, and the export round trip into the engine
 - [Aim Feel](aim-feel.md) - for a game where the player aims: friction, adhesion and magnetism around the reticle, tuned per weapon and kept subtle
@@ -26,7 +26,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Driving Feel](driving-feel.md) - for a game with vehicles the player drives: steering that narrows with speed, assists that read intent, and simple collisions
 - [Fast By Design](fast-by-design.md) - from the First Playable on, a game is built fast by design: no allocation in the frame loop, data laid out as it is walked, bitmasks for flag sets, a spatial partition, work only on what changed, batched drawing and nothing loaded during play
 - [Fast By Design: Drawing And Loading](fast-by-design-drawing-and-loading.md) - draw calls batched and instanced, the unseen culled, and everything loaded, compiled and converted ahead of play
-- [Frame Budget](frame-budget.md) - the slowest target device sets the budget, split per system, measured on a benchmark scene at each gate from the First Playable on, and in every landing of runtime code from Alpha on
+- [Frame Budget](frame-budget.md) - the slowest target device sets the budget, split per system, measured on a benchmark scene, headless for the code and drawn for the drawing, at each gate from the First Playable on, and headless in every landing of runtime code from Alpha on
 - [Game Design Laws](game-design-laws.md) - the generic game design laws as an index. A game's laws doc adopts, leaves out or overrides the generic laws by name
 - [Game Design Laws: Companions](game-design-laws-companions.md) - the characters who stand with the player
 - [Game Design Laws: Experience](game-design-laws-experience.md) - what the player lives moment to moment
@@ -78,7 +78,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Game Work Workflow: Design Ticket Types](game-work-workflow-design-ticket-types.md) - Lore and Game tickets, each ending in a decided doc
 - [Gamedev Craft Terms](gamedev-craft-terms.md) - the established terms of the crafts the gamedev standards cover, a `##` per topic, such as lighting, rigging and level design
 - [Gamedev Working Cadence](gamedev-working-cadence.md) - the game day loop, feedback on an open version is a cutoff, the tag gate's full run before the tag, nothing new after a wind-down
-- [Gate Check Questions](gate-check-questions.md) - a few questions per phase gate, each tied to a law, answered with reasoning. The questions prepare the director's call, and make it at `autonomous`
+- [Gate Check Questions](gate-check-questions.md) - a few questions per phase gate, each tied to a law, answered with reasoning. The questions prepare the director's call, and make it at `streamer` and `autonomous`
 - [Generated Worlds](generated-worlds.md) - a world from one seed, each chunk seeded by its coordinates and meeting its neighbors, saved as the player's changes alone and streamed around the viewer
 - [Goal Legibility Check](goal-legibility-check.md) - for a game with objectives the player follows: a check over the objectives' data that each step's target is seen, its prompt true, its walk short and its goal clear, by thresholds from the design
 - [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration

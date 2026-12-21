@@ -4,7 +4,7 @@ The records turns produce are committed together, after a landing, before a buil
 
 ## Why
 
-A commit per record buries the work in bookkeeping. One commit per turn keeps every record, and the history shows the work.
+A commit per record buries the work in bookkeeping. One commit after a landing holds every record since the last, and the history shows the work.
 
 ## How To Apply
 

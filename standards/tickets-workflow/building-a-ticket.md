@@ -30,7 +30,7 @@ The director can trust a ticket that is called done.
 
 A ticket is done only when every one of these holds. Until then the ticket stays on the plan.
 
-- Every acceptance criterion is met and verified, and the spec covers each one.
+- Every acceptance criterion is met and verified, and the spec covers each one. An unmet one holds the call [The Done Part](the-done-part.md) asks for.
 - The cases that touch the change, hygiene, types and the development build are green, each by its own exit code ([Gate Commits On Exit Codes](../commits/gate-commits-on-exit-codes.md)).
 - A whole-product check too slow for every landing, such as an end-to-end run of the main flow, passed on the branch's last commit when the change touches a path it guards ([Landing](../../tools/specs/landing.md#main-checks)).
 - A bug's test reproduces the director's steps with real input and was seen failing before the fix ([A Bug's Test Reproduces With Real Input](../tests/a-bugs-test-reproduces-with-real-input.md)).

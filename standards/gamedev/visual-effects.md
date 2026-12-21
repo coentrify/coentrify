@@ -9,9 +9,9 @@ An effect that pops on and off reads as a glitch, and one drawn from loose rando
 ## The Timing
 
 - An effect plays in phases: an anticipation, a release, a spread, a hold and a decay.
-- The attack is fast and the release slow: the release lands within a frame or two, and the decay takes several times the spread.
+- The start is fast and the end slow: the release lands within a frame or two, and the decay takes several times the spread.
 - The release frame is drawn apart, such as a flash with a white core ([Hitstop And Impact Frame](game-design-patterns.md#hitstop-and-impact-frame)).
-- A hit's effect starts at about 0.3 to 0.8 seconds, and a large effect lingers 2 to 4 seconds, before its playtest.
+- A hit's effect lasts about 0.3 to 0.8 seconds and a large one 2 to 4 seconds, as numbers to start from before a playtest.
 - An effect tied to an action, such as a swing or a cast, exports its wind-up, its hit times and its holds as data, and the game syncs the hold and the animation from that data, never from times set by eye ([Combat Feel](combat-feel.md#the-hit)).
 
 ## The Color

@@ -39,6 +39,8 @@ For a single scalar constant (not a set), annotate its plain type, never `as con
 
 ## Exceptions
 
+The tag of a discriminated union, such as `kind: 'failed'`, stays an inline literal, since the compiler checks every use of it ([Make Impossible States Unrepresentable](../code/make-impossible-states-unrepresentable.md)).
+
 HTML template binding into a typed component input, where the literal is validated at compile time:
 
 ```html

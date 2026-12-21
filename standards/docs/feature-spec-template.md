@@ -4,7 +4,7 @@ One spec per feature, beside its [feature doc](feature-template.md).
 
 ## Purpose
 
-The functional list of use cases a person can run by hand and the e2e file implements as `test()`s, one per stable id. Use cases are functional. "Test case" is reserved for the e2e code.
+The functional list of use cases a person can run by hand and the tests implement, one per stable id. Use cases are functional. "Test case" is reserved for the e2e code.
 
 The spec is the only place use cases and step-by-step scenarios live.
 
@@ -76,9 +76,9 @@ Example:
 - Add the spec entry first, then the test that covers it.
 - When finalizing, audit coverage in both directions: every feature and edge case in the feature doc has at least one use case here, and every use case maps to a feature or edge case there. Close a gap by writing the missing entry or moving the case to the spec that owns it.
 - A use case lives in the spec of its *primary* feature. If a case is really about another feature (e.g. a search behavior that only happens to be exercised through a responsive scenario), move it to that feature's spec - don't duplicate.
-- Not every use case lands as an e2e test. Visual, styling, and a11y assertions (font sizing, border radius, touch-target sizes) belong in the UI / styleguide test layer.
+- Not every use case lands as an e2e test: a case lands once, at the lowest level that can check it ([Test Design: The Browser Suite](../tests/test-design-the-browser-suite.md#the-pyramid)). Visual, styling, and a11y assertions (font sizing, border radius, touch-target sizes) belong in the UI / styleguide test layer.
   - The spec still lists the case. The layer depends on what the case verifies.
-  - The e2e file leaves a comment pointing to the layer that owns a skipped case, and the case in the spec gets a trailing `_Verified at the UI / styleguide layer._` italic note.
+  - The e2e file leaves a comment pointing to the layer that owns a skipped case, and the case in the spec gets a trailing italic note that names the layer, such as `_Verified at the UI / styleguide layer._`.
 - One case = one scenario. If a case has conditional confirms that depend on environment or context ("In production... / In non-production..."), split it - a real test can only run in one mode at a time, and a smashed-together case verifies one branch in any single run.
 
 ## Related
