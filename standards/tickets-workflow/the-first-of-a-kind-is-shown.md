@@ -25,6 +25,7 @@ A director asked about every bench stops looking, and one shown the first charac
 
 ## Related
 
+- [Somebody Else Tests The Work](somebody-else-tests-the-work.md)
 - [A Few Before Many](../behavior/a-few-before-many.md)
 - [Making And Using Are Separate Tickets](making-and-using-are-separate-tickets.md)
 - [Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md)

@@ -25,6 +25,7 @@ Every list is a file in `docs/development/`: `inbox.md`, `todo.md`, `roadmap.md`
 - Pull items from the todo into the plan, each with the need worked out behind it ([The Ask Is Worked Out First](../behavior/the-ask-is-worked-out-first.md)).
 - A new thing an item needs, such as a component or a character, is an item of its own, made first and by itself ([Making And Using Are Separate Tickets](../tickets-workflow/making-and-using-are-separate-tickets.md)).
 - An item that makes many of a kind starts with a few, and the rest is an item after it ([A Few Before Many](../behavior/a-few-before-many.md)).
+- What is made is tested by a fresh agent that did not make it, before the item is done ([Somebody Else Tests The Work](../tickets-workflow/somebody-else-tests-the-work.md)).
 - Pull from the bugs and the debt list into the plan as well.
 - Answer "what's next?" with a recommendation from the lists, in the order of [Dev Tiers](../behavior/dev-tiers.md), and the director picks.
 - What counts as a bug or debt of now depends on where the project is in its lifecycle ([Project Lifecycle](../behavior/project-lifecycle.md)).

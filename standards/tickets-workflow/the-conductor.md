@@ -63,7 +63,7 @@ The director has an always open line to all of the work: every thought goes in a
 - A doubt of taste about a round that meets its criteria, such as how shiny or how loud, goes to the director with the round's stills, named as a doubt in the ticket, below `streamer` agency. The round lands, and the conductor never sends the builder for another round on its own taste, since the round passed over can be the one the director wanted.
 - At `streamer` and `autonomous` agency taste is the conductor's, under veto ([Creative Agency](../autonomy/creative-agency.md)): it may send the builder for another round, and keeps the stills of the round it passed over for the director's veto.
 - The conductor itself reviews the captures the director is shown, never trusting a file name, and hands a wider second sweep, such as a 3D model's, to a review subagent ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
-- A risky story, one that touches the user's data, money, a migration or code that runs alongside other code, gets a verdict from a review subagent that did not build it. The subagent is told to break the change, reruns the proof on the real surface, and returns pass, pass with notes or fail, each finding with its command and its output, which the conductor reruns before the story lands.
+- The conductor starts a tester for each new thing and each story, and lands the work once its findings are settled ([Somebody Else Tests The Work](somebody-else-tests-the-work.md)).
 
 ## Landing
 

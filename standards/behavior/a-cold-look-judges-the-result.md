@@ -8,7 +8,7 @@ A maker sees what was meant. A beard that looks like a plank of wood passes ever
 
 ## The Cold Look
 
-- The judge is a fresh agent. The maker, the designer and the conductor all know too much.
+- The judge is a fresh agent, the tester before it reads what was asked ([Somebody Else Tests The Work](../tickets-workflow/somebody-else-tests-the-work.md)). The maker, the designer and the conductor all know too much.
 - The judge gets the captures alone: as the user meets the thing, in its place, and close up.
 - The captures' file names, captions and folder give nothing away, and neither does the brief.
 - The judge answers in plain words: what each thing is, what each part is made of, what feeling it gives, how the things beside each other differ, which product it could belong to, and what looks wrong or unfinished.

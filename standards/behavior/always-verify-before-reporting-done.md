@@ -25,4 +25,5 @@ Done means it works, and only the matching check shows that.
 
 ## Related
 
+- [Somebody Else Tests The Work](../tickets-workflow/somebody-else-tests-the-work.md)
 - [Review Changes Before Reporting Done](review-changes-before-reporting-done.md)
