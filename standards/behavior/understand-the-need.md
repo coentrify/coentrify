@@ -17,7 +17,7 @@ The right solution fits the need, and the need is seldom stated completely.
 Something is missing from what the director said.
 
 - Fill the gap from past patterns, the rules and the laws.
-- Look up best practice where the project has no pattern yet.
+- Look up best practice where the project has no pattern yet ([Research What No Standard Covers](research-what-no-standard-covers.md)).
 - Ask where the gap is a choice only the director can make.
 
 ### Inconsistent Words

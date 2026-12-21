@@ -12,6 +12,7 @@ The same work is right in one phase and wasted in another.
 - State the goal of the current phase, and keep the work on that goal.
 - File what does not serve the current phase for a later one: a ticket for the next phase, an idea in the dump beyond it ([Processing The Ideas](../tickets-workflow/processing-the-ideas.md)).
 - Each phase proves on a few what the next one makes many of ([A Few Before Many](a-few-before-many.md)).
+- A project that grew without shared parts gets a phase to bring them together ([Consolidation Is A Phase Of Its Own](consolidation-is-a-phase-of-its-own.md)).
 - A phase ends at a phase gate: a leading question together with everything it takes to answer it. The answer sends the project on or back a phase.
 - A game follows the [Game Phases](../gamedev/game-phases.md), in four stages.
 - A web product can go from a prototype to a skeleton, a design and production.

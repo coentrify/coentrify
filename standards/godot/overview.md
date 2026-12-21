@@ -10,3 +10,4 @@ The Godot standards: what holds for Godot 4 alone, such as its command line in t
 - [Godot Suites On A Fixed Step](godot-suites-on-a-fixed-step.md) - whole-game suites step with `--fixed-fps` and time their play by physics steps
 - [Godot Suites Sharing One Engine](godot-suites-sharing-one-engine.md) - suites of one scene run in one engine, with what outlives a scene put back between them
 - [Godot Unit Tests Without A Scene](godot-unit-tests-without-a-scene.md) - a rule over data lives in a class with no Node, tested by a script with no scene
+- [Godot: A Pool Task Never Waits On The Pool](godot-a-pool-task-never-waits-on-the-pool.md) - a load that waits on its own low-priority tasks hangs on a machine with few cores

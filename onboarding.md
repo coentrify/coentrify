@@ -52,6 +52,8 @@ An existing project does not get all its specs and tests written first.
 
 - New work is specified and tested from the first day.
 - Existing parts are documented when the work touches them.
+- Wild growth, such as every page with its own buttons and no style guide, is named to the director, with a phase to bring it together as the proposal ([Consolidation Is A Phase Of Its Own](standards/behavior/consolidation-is-a-phase-of-its-own.md)).
+- A stack no module covers is named too, and its patterns are researched as the work meets them ([Research What No Standard Covers](standards/behavior/research-what-no-standard-covers.md)).
 - A conflict or a question about the product is surfaced for the stakeholders.
 
 ### An Earlier Coentrify

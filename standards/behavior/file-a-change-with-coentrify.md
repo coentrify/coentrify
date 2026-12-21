@@ -22,6 +22,7 @@ What one project learns reaches every project.
 - A point that adds to a filed issue gets a new issue of its own, which links the filed one.
 - A point filed already in full gets a thumbs up at most, and no new issue.
 - A trigger is a mistake that comes back and costs, within the project or across projects. A rule a project keeps for itself is no trigger on its own.
+- A pattern found by research is a trigger as well, once it held on a few and coentrify has nothing on it, a module for a new framework included ([Research What No Standard Covers](research-what-no-standard-covers.md)).
 - A mistake that coentrify's own text or steps cause, at a step every project goes through, comes back across projects, so one time is enough to file it. A mistake the project's own content causes has to come back first.
 - The test: would another project, following the same steps, meet the mistake too?
 - An issue states the trigger, the proposal and the check: what happened, the rule to add, change or loosen and the standards it touches, and whether code could catch it instead, and which.

@@ -2,7 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
-- [0.8.15](0.8.15.md) - the work toward 0.8.15
+- [0.9.0](0.9.0.md) - the need, the design, the build and the test split over agents, quality scored against the director's own verdicts, and a few proven before the many
 - [0.8.14](0.8.14.md) - one commit per landing, no hashes in a Done part, and the pick judging inside a file
 - [0.8.13](0.8.13.md) - branching as flavors, and a Steam module with its upload guard and store pack check
 - [0.8.12](0.8.12.md) - a trunk setting, the log alone check, autostash refused, local builder branches, and the shipped build checked packed

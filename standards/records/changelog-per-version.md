@@ -18,6 +18,7 @@ A changelog says what a version holds: for testing it, for sharing it and for mi
 
 - A version closes on the director's word, and the work merged since the last tag is its batch: the closing commit is tagged `v<version>`.
 - The bump and the next page wait for the next version's first landing, which bumps the app and creates the page with its header.
+- The release's text lists every Veto line of its done tickets under `## Calls To Check While You Play`, or `While You Use It` for an app, since a Veto line nobody reads is no veto. The release script reads the lines from the tickets, and a test plants a ticket with one.
 - An unused version gets deleted.
 
 ## Without Tickets

@@ -12,6 +12,7 @@ An ask is short because the director trusts the rest to be known. A builder hand
 - What it is for: who uses the result, at which moment, and what is better for them afterward ([Understand The Need](understand-the-need.md)).
 - What the standards say about its kind: each standard that covers the kind is read, and what it demands becomes part of the need.
 - What the project says: the pillars, the taste, the design system, the references, and the things of its kind that stand already.
+- What nothing covers: a kind of work with no standard and no example is researched first ([Research What No Standard Covers](research-what-no-standard-covers.md)).
 - What is missing: a system the ask rests on ([A Few Before Many](a-few-before-many.md)), and each new thing it needs ([Making And Using Are Separate Tickets](../tickets-workflow/making-and-using-are-separate-tickets.md)).
 - What good looks like: what makes the result belong to this product, such that it would look wrong in another.
 

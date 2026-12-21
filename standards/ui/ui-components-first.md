@@ -9,6 +9,7 @@ The UI stays one coherent system.
 ## How To Apply
 
 - The first component of a workspace waits for its design system, however small ([A Few Before Many](../behavior/a-few-before-many.md)).
+- Where the pages hold their own buttons and tables, they move to components in a phase of their own ([Consolidation Is A Phase Of Its Own](../behavior/consolidation-is-a-phase-of-its-own.md)).
 - Reach for an existing component first. Verify icon and component names against the package before using.
 - A missing component composed from existing primitives, such as a card with a header and a list, is added to the workspace's shared UI library without asking, in a ticket of its own, and so is a variant an existing component lacks ([Making And Using Are Separate Tickets](../tickets-workflow/making-and-using-are-separate-tickets.md)).
 - Arranging ui components into a page stays in the app layer.

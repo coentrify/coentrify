@@ -18,5 +18,6 @@ Sometimes the right first step is to find out or to try something: that is fine,
 
 ## Related
 
+- [Research What No Standard Covers](../behavior/research-what-no-standard-covers.md)
 - [Work Workflow](work-workflow.md)
 - [Prototype Mode Is Speed First](../behavior/prototype-mode-is-speed-first.md)

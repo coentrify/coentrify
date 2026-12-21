@@ -16,6 +16,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Build In Passes](build-in-passes.md) - work goes from coarse to fine: the idea, its structure, a proof in the real context, its quality and its detail, each pass gated, and detail never repairs an earlier pass
 - [Code Review Compounds Into Patterns And Sweeps](code-review-compounds-into-patterns-and-sweeps.md) - a review finding is a pattern: a review check or a standard through healing, and a sweep ticket
 - [Communication Boundary](communication-boundary.md) - never contact users or testers or speak for the director. A follow-up only the director can do goes on the director tasks
+- [Consolidation Is A Phase Of Its Own](consolidation-is-a-phase-of-its-own.md) - wild growth, such as every page with its own buttons, is brought to one home in a phase that does nothing else
 - [Design By Decomposition](design-by-decomposition.md) - a thing designed in two parts: an approach per part, references from the project's taste and a part tree as its spec, then made from the project's library in stairs, the cheapest step first, and checked against its spec and its source. A craft part rejected twice is researched and rebuilt
 - [Dev Tiers](dev-tiers.md) - the recommended order: build, bugs, debt, features, within the current phase's goal. The director decides, and a pick that skips open bugs or debt gets a reminder
 - [Docs Hold Only What The Director Decided](docs-hold-only-what-the-director-decided.md) - docs hold only what the director decided. Ideas go to chat first
@@ -41,6 +42,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Quality Has A Number](quality-has-a-number.md) - a quality no code can measure is scored beside an accepted thing, the director's verdicts set the bar, and a product keeps one even level
 - [Regular Layered Gap Analysis](regular-layered-gap-analysis.md) - walk the doc, spec, test and code layers both ways. Rules against the code too
 - [Reload The Standards After Compacting](reload-the-standards-after-compacting.md) - after a compaction, read the Core Rules again, by a hook where the agent has one
+- [Research What No Standard Covers](research-what-no-standard-covers.md) - a kind of work nothing covers is researched, proven on a few and written down, and filed where it would help others
 - [Review Changes Before Reporting Done](review-changes-before-reporting-done.md) - before claiming done, check the relevant standards and surface changes you did not make
 - [Review Every Capture Before Reporting](review-every-capture-before-reporting.md) - read every capture for regressions, caption match and unintended shapes, and a motion in every frame
 - [Review Every Capture: Close-Ups And References](review-every-capture-close-ups-and-references.md) - a changed part in close-ups beside its neighbors, compared with its reference, each capture a titled still of its own, and a shading fix probed

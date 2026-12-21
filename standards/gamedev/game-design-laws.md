@@ -64,6 +64,7 @@ The full text is in [Game Design Laws: UI](game-design-laws-ui.md).
 - [No Layout Shifts](game-design-laws-ui.md#no-layout-shifts) - controls never move while the player acts
 - [Same Trigger Both Ways](game-design-laws-ui.md#same-trigger-both-ways) - what opens an interaction closes it
 - [Say What Is Wrong](game-design-laws-ui.md#say-what-is-wrong) - a warning carries its reason
+- [Labels Name, Never Order](game-design-laws-ui.md#labels-name-never-order) - a label names the action and its thing, and leaves the next step to the player
 - [Mouse First](game-design-laws-ui.md#mouse-first) - a PC game plays best on a mouse
 
 ### Story

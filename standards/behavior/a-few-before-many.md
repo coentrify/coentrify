@@ -10,6 +10,7 @@ One button never seems to need a design system, and neither does the alert after
 
 - The first of a kind opens with the questions its kind asks: what it is for, what the next ones will share with it, and how they should look, feel and behave.
 - The answers stand in the kind's system: a design system for a UI, a style and a blueprint for assets, fields for content, a pattern for code.
+- In a project that grew without one, the system is drawn from what stands ([Consolidation Is A Phase Of Its Own](consolidation-is-a-phase-of-its-own.md)).
 - The system starts as small as the first few need. "Just one for now" is never a reason to go without it.
 - An ask whose system is missing gets that said first. "Make a main menu" is met with: which colors, which lettering, which feel?
 - The agent then proposes the system from what the project decided, and names it for a veto ([Flag Every Addition Of Your Own](flag-every-addition-of-your-own.md)). The director need not approve each choice, and sees the system in the first thing made from it ([The First Of A Kind Is Shown](../tickets-workflow/the-first-of-a-kind-is-shown.md)).

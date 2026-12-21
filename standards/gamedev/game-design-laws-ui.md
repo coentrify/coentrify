@@ -56,6 +56,14 @@ A warning says what is wrong. A warning sign alone leaves the player fishing for
 
 Rests on: [Controllability](../psychology/controllability.md).
 
+## Labels Name, Never Order
+
+A label at a thing in the world names the action and the thing it works on, such as Climb The Ladder. A label never orders a step or an input: no "Add water first", no "Click a jar". A device shows its state, and the next step is the player's to find. A goal's title speaks in the game's own voice, never as a reference such as "The round".
+
+A check over the game's texts refuses a label of one word after its key, a line that opens with an input verb such as Click or Press or ends in "first", and a goal's title that opens with "The". An exception carries a comment with its reason.
+
+Rests on: [Processing Fluency](../psychology/processing-fluency.md).
+
 ## Mouse First
 
 Relevant for: PC.
