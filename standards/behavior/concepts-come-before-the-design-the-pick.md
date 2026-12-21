@@ -22,7 +22,7 @@ A pick with its reason says more about the director's taste than any description
 
 - Every pick, turn-down and reason joins the project's taste under its kind, in `docs/design/taste.md` ([Asset Layers](../gamedev/asset-layers.md#the-taste)). A project of any kind keeps one, and what holds across the director's projects moves up to the house package ([House Package](../architecture/house-package.md)).
 - The agent's rating is held against the pick, and a miss is written down with what the agent weighed wrong.
-- Once the agent's top concept was the director's pick three times running for a kind, the agent picks for that kind, shows the others small in the report, and stands under veto. A veto puts the kind back with the director.
+- Once the agent's top concept was the director's pick three times running for a kind, the agent picks for that kind, shows the others small in the report, and stands under veto. A veto puts the kind back with the director. Finished things earn their level the same way ([Judgment Is Handed Over Per Kind](../tickets-workflow/judgment-is-handed-over-per-kind.md)).
 
 ## Related
 

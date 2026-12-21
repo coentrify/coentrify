@@ -14,6 +14,14 @@ The idea is about running coentrify across several devices. The idea can grow in
 
 The order: onboard one project, then more projects, then more devices.
 
+## A Panel Of Judges
+
+Where a verdict needs more eyes than the director's, a panel gives it: people who play or use a build and answer the open question, or a post that asks a community.
+
+- The panel's answers are held against the director's, the way an agent's guess is.
+- A panel can settle whether a thing is understood. Taste stays with the director.
+- A post reaches the world, so each one needs the director's go.
+
 ## Built On Top
 
 A project with docs, specs and recordings can carry more.

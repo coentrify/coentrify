@@ -33,7 +33,7 @@ Asked whether a thing is good, a model says yes. Asked for a bare number, a smal
 
 ## Keeping The Scores
 
-- Each score is kept in `docs/records/quality/<kind>.md`: the thing, its score, its capture, the yardstick, the judge and its model, and the director's verdict.
+- Each score is kept in `docs/records/quality/<kind>.md`: the thing, its score, its capture, the yardstick, the judge and its model, the guess and the director's verdict. The kind's level stands at the top ([Judgment Is Handed Over Per Kind](../tickets-workflow/judgment-is-handed-over-per-kind.md)).
 - Scores of two models are never compared. A new model scores the whole kind again.
 - A sweep over a kind, such as every tree, lists the weakest for the director's pick.
 

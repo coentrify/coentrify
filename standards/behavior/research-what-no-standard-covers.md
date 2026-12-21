@@ -22,6 +22,12 @@ An agent that meets something new without saying so falls back on the most commo
 - What makes the project itself is invented, and the rest follows best practice ([Unique Where It Counts](../architecture/unique-where-it-counts.md)).
 - The research ends in a short pattern: the rule, its reason and one example.
 
+## Before The Director Is Asked
+
+- What others proved is looked up first: how known products solve it, with screenshots, and what research or their users say.
+- What is common settles a question of use, such as where a cart button sits. A question of taste or identity stays the director's.
+- The source is named with the choice, and counts as a reason, never as a verdict.
+
 ## Proving It
 
 - Two ways that differ are tried small where the choice is costly to undo.

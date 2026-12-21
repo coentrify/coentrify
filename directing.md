@@ -17,8 +17,9 @@ You decide what is built, the agents build it, and the checks keep it honest. In
 
 ## Your Words
 
-- A go - your approval to build ready work: `FEAT-214 go`, `STORY-8 go`, or one word for all that is ready. An ask is no go. Once work has its go, it is built and lands without asking again.
+- A go - your approval to build ready work: `FEAT-214 go`, `STORY-8 go`, or one word for all that is ready. An ask is no go. Once work has its go, it is built and lands without asking again. A go can cover a whole goal, such as `one race, playable from start to finish: go`, and the agents work until it is reached.
 - A verdict - you accept a story by using it through on main, with its Done parts beside it: `STORY-8 accepted`. Findings go in the chat as they come, become rework in the story, and the story's go starts the rework.
+- Less or more to look at - each kind of thing is yours to judge until the agent guesses your verdict right three times running. `Stop asking me about cars` and `show me cars again` move it at once.
 - A veto - an agent names every choice it made on its own. Say which choice you want undone. A choice you leave stands.
 - A maybe - say an idea with doubt, and the agent looks into it at once and reports what it found.
 - A name for the work - call it a prototype, a spike or a workshop before it starts. Unnamed, work takes the full path.

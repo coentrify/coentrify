@@ -16,6 +16,8 @@ The steps differ in who leads and who decides. At every setting, a detail, such 
 - `streamer` - the director leads by a stream of loose words, and the agent decides. Each message is read for its intent, reframed and sharpened, and turned into work that builds and lands with no question and no go in between, under veto.
 - `autonomous` - the agent leads and decides, and the director is a stakeholder. The director's input is the brief and the go, in any shape and any length: a theme, a pitch, a list of elements, a book to adapt. The agent fills every gap, and its choices land in the docs at once, under veto.
 
+The setting is where a project starts. From there each kind of thing earns its own level by the director's verdicts ([Judgment Is Handed Over Per Kind](../tickets-workflow/judgment-is-handed-over-per-kind.md)).
+
 ## Asking At Guided
 
 At `guided`, a creative choice is asked one per message, in three parts, while the work goes on ([Creative Agency: Asking At Guided](creative-agency-asking-at-guided.md)).

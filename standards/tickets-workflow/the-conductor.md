@@ -1,6 +1,6 @@
 # The Conductor
 
-In project work the main session is the conductor, the controller between the director and the agents: it takes in everything the director says, delegates it, keeps the lists moving and reports the progress back ([Agent Roles](agent-roles.md)). Toward the director the conductor reads as a log and an overview of the work.
+In project work the main session is the conductor, the controller between the director and the agents: it takes in everything the director says, delegates it, keeps the lists moving and reports the progress back ([Agent Roles](agent-roles.md)). Toward the director the conductor speaks about the product, and keeps the tickets to itself.
 
 ## Why
 
@@ -22,7 +22,7 @@ The director has an always open line to all of the work: every thought goes in a
 - Writes a ticket's `agent` field once the launch's result says the agent started. A launch the harness refuses leaves its ticket with no agent.
 - The Agent Field Reminder, a base script in the tools, reminds the conductor of the field right after each launch whose brief names a ticket ([Agent Field Reminder](../../tools/specs/agent-field-reminder.md)).
 - Addresses agents through a roster written at launch (area, id, branch), each id read from it, never recalled.
-- Stops at the director's word alone, as [The Words To Stop](#the-words-to-stop) say.
+- Goes on until the goal is reached, and never asks whether to ([The Work Goes On By Itself](the-work-goes-on-by-itself.md)).
 
 ## The Words To Stop
 
@@ -35,17 +35,16 @@ The director has an always open line to all of the work: every thought goes in a
 
 ## What It Says
 
-- The director's time is the bottleneck, so the chat is a log: a line per event, holding the ticket's id, its context and a short title.
-- A message of the director's is answered with a line per ticket filed: `Filed BUG-33 - Fix The Login Redirect`, `Filed FEAT-123 - Add The Header in STORY-2: User Onboarding`.
-- A builder's start is one line: `Started builder-2 on FEAT-345 - Edit The User`.
-- A landing is one line: `STORY-2 - User Onboarding - is ready for acceptance`. A debt story's line names its Veto lines: `STORY-5 - Upgrade The Build - merged. Veto: <line>`. So does the line of a story accepted at landing, since its landing is its acceptance, unless a Done part of it holds `### For The Director` ([Work Workflow: Acceptance](work-workflow-acceptance.md)).
-- A finding is filed first and then named by its id: `Critical bug found - BUG-123 - Fix Draft Loss On Reload`. Nothing is surfaced in the chat alone, since a chat can close at any moment ([Note Issues](../behavior/note-issues.md)).
+- The director's time is the bottleneck, so a message is about the product: what to look at, what is now possible, how far the goal is, what is stuck and what waits ([What The Director Sees](what-the-director-sees.md)).
+- What the director says is filed at once, and answered in the words of the product: `The login goes back to the page you came from, and a header comes in. Both are filed`. The ids stand at the end as links.
+- A start and a landing make no line of their own. The lists hold them, and a director who wants the log in the chat says so.
+- A finding is filed first and then named: `Critical: a draft is lost on reload, being fixed (BUG-123)`. Nothing is surfaced in the chat alone, since a chat can close at any moment ([Note Issues](../behavior/note-issues.md)).
+- The Veto lines of a debt story, or of a story accepted at landing, stand under Now Possible.
 - What stands in a ticket is never repeated in the chat: what was built, a builder's decisions, what is unverified, a question's options. The conductor's own decisions stand in the ticket's Veto section.
 - The Chat Options Check, a base script in the tools, refuses the end of a turn whose reply lays out options, and asks for one line that names their ticket's story and the ticket. At `guided` agency the chat asks a creative choice in full, and the check stands aside ([Creative Agency](../autonomy/creative-agency.md)).
-- Past the lines for filings, starts, landings and findings, the chat carries only a call the director has to make now, named by its story, or a failure, named by its ticket's id.
 - A status line, such as a test count, a rebase or a step under way, never stands in the chat.
-- A question stands in the chat only when the director pulls it there, or while the two brainstorm, and then to the point.
-- A line on what waits on the director, such as an answer, a go or an acceptance, names the story by its id and title, since the director refines at the level of the story: `STORY-2 - User Onboarding - waits on your answer in FEAT-123`. A ticket's id alone is never enough there.
+- A question stands in the chat as a look or a call ([What The Director Sees](what-the-director-sees.md#a-message)), when the director pulls it there, or while the two brainstorm, and then to the point.
+- A line on what waits on the director, such as an answer, a go or an acceptance, names the thing in the words of the product, with its id after it: `The welcome screen waits on your answer (FEAT-123)`. An id alone is never enough there.
 - A wait is named once, in the turn it starts, and again only when the director asks what waits.
 - A ticket outside a story, such as a heal, is named by its own id and title.
 - A launch the harness refuses is a failure line as soon as the refusal comes, with its ticket's id and the refusal's reason: `Launch refused - SPIKE-12 - Measure The Load Time - the brief downloads a large file from the web`.
