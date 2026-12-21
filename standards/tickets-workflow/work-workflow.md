@@ -15,7 +15,7 @@ Every message from the director runs through these steps before any work on it s
 - Log the message first ([Request Log](../records/request-log.md)).
 - Split the message into units: one unit is one thing to do, to decide or to remember. Each unit of work goes straight into a ticket, which links its log entry under Source. Nothing sits between the log and the tickets.
 - Classify every unit in the same pass ([Classifying A Unit](#classifying-a-unit)).
-- Turn each unit of work into a ticket that meets the Definition of Ready. A unit that needs no explanation becomes a short ticket, its empty sections `` `-` ``. A ticket holds the director's words parsed, never extended ([Docs Hold Only What The Director Decided](../behavior/docs-hold-only-what-the-director-decided.md)). A unit that cannot be made ready yet becomes a ticket all the same, with its question.
+- Work out the need behind each unit of work ([The Ask Is Worked Out First](../behavior/the-ask-is-worked-out-first.md)), and turn it into a ticket that meets the Definition of Ready. A unit that needs no explanation becomes a short ticket, its empty sections `` `-` ``. A ticket holds the director's words parsed, never extended ([Docs Hold Only What The Director Decided](../behavior/docs-hold-only-what-the-director-decided.md)). A unit that cannot be made ready yet becomes a ticket all the same, with its question.
 - Work the director wants now, however small or urgent, still gets its ticket first, and is built at once.
 - A small item, such as a typo, a line of copy or a fix to one page, is filed as a short ticket into the open story of small items, which one builder holds and lands whole, the director's ask its go. A new item reaches that builder at once, so a small item costs a ticket and a commit, never a builder, a worktree and a landing of its own.
 - A new epic gets its phase ([Work Tracking: Phases](work-tracking-phases.md)). Work that does not serve the current phase's goal is filed for its own phase.
@@ -111,14 +111,7 @@ The director steers, decides and accepts. The agents groom.
 
 ## Acceptance
 
-- A story is accepted at its landing or by the director's verdict, as its phase's `Accept:` line says ([Work Tracking: Phases](work-tracking-phases.md)).
-- By verdict, a landed story waits on the accept list until the director accepts it.
-- At landing, a story is archived as it lands, the way debt is. What the director says on what is seen files new tickets, as findings on an accepted story do.
-- An iterative phase accepts at landing, since a piece changes round by round, and a verdict on each round would pile up and go stale.
-- A story marked `accept: at landing`, such as a workshop, a prototype or a trial, lands accepted in any phase.
-- At `streamer` agency, every story lands accepted, and what its `### For The Director` would ask is shown in the reply, never held on the accept list.
-- A story accepted at landing still waits on the accept list while a Done part holds `### For The Director`: what the director must still see or hear before it counts, such as an approval asked for or a sound unheard ([The Done Part](the-done-part.md)).
-- A hygiene check fails a story accepted at landing that stands on the accept list with no such section.
+A story is accepted at its landing or by the director's verdict, as its phase says ([Work Workflow: Acceptance](work-workflow-acceptance.md)).
 
 ## Spikes, Workshops And Experiments
 

@@ -8,6 +8,7 @@ A feature is built on intent and context, never on guesses.
 
 ## The Pipeline
 
+- The need, worked out from the ask ([The Ask Is Worked Out First](the-ask-is-worked-out-first.md)).
 - Plan ([Always Work From A Plan](always-work-from-a-plan.md)).
 - Functional doc at `docs/features/<feature>.md` ([Feature Template](../docs/feature-template.md)).
 - The laws a project adopted are checked against the feature, in a step of their own.
@@ -16,6 +17,7 @@ A feature is built on intent and context, never on guesses.
 - E2E tests, failing first ([E2E Test Conventions](../e2e/e2e-test-conventions.md)).
 - Implement use case by use case, in mock state ([Develop Against Mocks](../tooling/develop-against-mocks.md)).
 - Regression-test the affected area.
+- A cold look at what the user will see ([A Cold Look Judges The Result](a-cold-look-judges-the-result.md)).
 - Proof: a screenshot, a video, a test run or whatever fits, that tells the director the feature is done and lets the director verify it. Proof the director cannot check is no proof ([Reels And Video Proof](../reporting/reels-and-video-proof.md)).
 
 Small steps keep the focus.

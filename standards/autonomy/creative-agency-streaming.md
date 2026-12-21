@@ -20,7 +20,7 @@ A director who talks while playing or streaming has no time for a question, a pi
 
 - A message becomes tickets in the stories whose stretch they change, each with its go, so the work goes on the plan at once ([Work Workflow](../tickets-workflow/work-workflow.md#the-go)).
 - The latest words come first on the plan, and words that contradict work in flight redirect it.
-- Every story lands accepted, and what its Done part would ask the director is shown in the reply ([Work Workflow](../tickets-workflow/work-workflow.md#acceptance)).
+- Every story lands accepted, and what its Done part would ask the director is shown in the reply ([Work Workflow: Acceptance](../tickets-workflow/work-workflow-acceptance.md)).
 - Builders work on while the stream goes on, and a new message never waits for the last one to land.
 - Every choice of the agent's own lands under veto, and the director's next words are the veto ([Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md)).
 - An act outside the project, such as a publish, a purchase, a deletion of the director's data or a message to a person, still waits for words that clearly ask for it ([Communication Boundary](../behavior/communication-boundary.md)).

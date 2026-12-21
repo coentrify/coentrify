@@ -2,6 +2,7 @@
 
 The Behavior standards: how an agent works and what an agent checks.
 
+- [A Cold Look Judges The Result](a-cold-look-judges-the-result.md) - a fresh agent says what it sees in a result before it knows what was meant, and the design is held against that
 - [A Few Before Many](a-few-before-many.md) - what many things will share is set up with the first of its kind and proven on a few, before the many are made
 - [A Go Before Work Elsewhere](a-go-before-work-elsewhere.md) - never start work in another project, or a session that outlives this one, without an explicit go. "Next is X" names only the topic. Projects come from the director's words, never a recent-folders list
 - [A Maybe Is A Trigger To Investigate](a-maybe-is-a-trigger-to-investigate.md) - an idea the director phrases with uncertainty gets investigated in the same pass, never parked
@@ -47,6 +48,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Standards Over Skills](standards-over-skills.md) - on conflict with a skill from outside the project, the standard wins. A wrong line goes into a standard, never into the skill
 - [Sweeps Enumerate Into Tech-Debt First](sweeps-enumerate-into-tech-debt-first.md) - a sweep lists every instance in one debt entry before fixing
 - [Sync The Docs After Every Change](sync-the-docs-after-every-change.md) - after a landing, grep the docs for its terms and fix what went stale. A plan the landing conflicts with goes to the director as a question
+- [The Ask Is Worked Out First](the-ask-is-worked-out-first.md) - every ask is read against the project and its standards, and the need that comes out is what gets built and judged
 - [The Quality Of The Question](the-quality-of-the-question.md) - an answer is as good as its question. Suspect the question first, and ask a vector question over a binary one
 - [Things Of One Kind Are Consistent](things-of-one-kind-are-consistent.md) - things of one kind share a structure and a behavior, and fit with the rest
 - [Unattended Runs](unattended-runs.md) - a run without the director watching ends on a check written before it starts, never relaxed and never a duration

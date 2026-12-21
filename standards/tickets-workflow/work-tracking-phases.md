@@ -28,7 +28,7 @@ Passed: the verdict, once the gate is called.
 
 - A phase's gate ([Project Lifecycle](../behavior/project-lifecycle.md)) is written as its leading question, with Done When listing what answers it.
 - A hygiene check fails a phase page without its `Gate:` line.
-- A phase's `Accept:` line says how its stories are accepted ([Work Workflow](work-workflow.md#acceptance)). An iterative phase, where a piece changes round by round, accepts `at landing`. A phase that finishes, gated on a set list, accepts `by verdict`, which a phase without the line takes.
+- A phase's `Accept:` line says how its stories are accepted ([Work Workflow: Acceptance](work-workflow-acceptance.md)). An iterative phase, where a piece changes round by round, accepts `at landing`. A phase that finishes, gated on a set list, accepts `by verdict`, which a phase without the line takes.
 - A passed phase carries its `Passed:` line below `Gate:` and `Accept:`, with the verdict. Every check that asks whether a phase has passed reads that line, never the roadmap, which a passed phase leaves ([Work Tracking: The Lists](work-tracking-the-lists.md)).
 - Which epics belong to a phase lives only in each epic's `phase` field. The wiki lists a phase's epics on its page.
 - Work is planned as tickets for the current phase and the next one. What lies further waits as an idea in `docs/ideas/` until its phase is next, since its prerequisites have not checked out yet ([Processing The Ideas](processing-the-ideas.md)). A phase whose work may start earlier says so, as a game's lore does ([Game Work Workflow: Design Ticket Types](../gamedev/game-work-workflow-design-ticket-types.md)).

@@ -38,7 +38,7 @@ A ticket is done only when every one of these holds. Until then the ticket stays
 - Every spec line the ticket touches has its case, and every case its line ([The Gap Analysis Of Docs, Specs And Cases](../tests/the-gap-analysis-of-docs-specs-and-cases.md)).
 - A new hygiene check lands with its implementation, and its builder's report shows the run that failed before the change.
 - The Done part holds proof the director can open and verify ([The Done Part](the-done-part.md), [Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).
-- Visual work meets its Visual Quality points and the project's visual checklist.
+- Visual work meets its Visual Quality points and the project's visual checklist, and has had its cold look ([A Cold Look Judges The Result](../behavior/a-cold-look-judges-the-result.md)).
 - The docs are synced: the feature doc, the spec, and every reference to a changed name ([Sync The Docs After Every Change](../behavior/sync-the-docs-after-every-change.md)). A change is worked into its page, which stays in shape as a whole ([Docs Are Hierarchical, Explicit And Short](../docs/docs-are-hierarchical-explicit-and-short.md#a-page)).
 - No new tech debt: what the change made unused or duplicated is cleaned in the same commit.
 - The agent's own decisions stand under the Done part's Veto ([Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md)).

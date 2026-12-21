@@ -19,6 +19,7 @@ The writing lives with the work. The docs sit beside the code, and the standards
 
 - Write before building
 - Every case verified
+- The need is the contract
 - Demos over status reports
 - Knowledge filed where it belongs
 

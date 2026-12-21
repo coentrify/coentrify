@@ -3,7 +3,7 @@
 The Tickets Workflow standards: the work tracked in tickets.
 
 - [Advanced Release Workflow](advanced-release-workflow.md) - for a live product, stories land on develop, a release branch is accepted, and main holds only what is live
-- [Agent Roles](agent-roles.md) - the conductor runs the agents, a builder per story until its landing, a docs agent for sweeps and queues, a scout for spikes, a designer before a build. The number of agents follows token and machine capacity. A brief reads like a page, a section per subject. No agent names in the docs
+- [Agent Roles](agent-roles.md) - the conductor runs the agents, a builder per story until its landing, a docs agent for sweeps and queues, a scout for spikes, a designer before a build, a judge after it. The number of agents follows token and machine capacity. A brief reads like a page, a section per subject. No agent names in the docs
 - [Building A Ticket](building-a-ticket.md) - the builder's page: work comes from the plan only, one ticket in flight. A ticket lands right, solved now, a follow-up only as a split. The Definition of Done: every criterion met and verified, checks green by exit code, proof in the Done part, docs synced, no new debt, own decisions under Veto, a commit of its own
 - [Making And Using Are Separate Tickets](making-and-using-are-separate-tickets.md) - a new thing, or an addition to one, such as a component, a character or a service, is made alone by a fresh agent, before the ticket that uses it
 - [Making And Using Are Separate Tickets: Adding To A Thing](making-and-using-are-separate-tickets-adding-to-a-thing.md) - an addition goes through the questions the thing went through, in the thing's own language, never a switch for one page
@@ -24,5 +24,6 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [Work Tracking: The Lists](work-tracking-the-lists.md) - every list but the roadmap is generated from the tickets, and a story stands on exactly one: processing, accept, plan, planning or refine
 - [Work Tracking: Which Story](work-tracking-which-story.md) - a ticket joins the story whose stretch of the product it changes, wherever its finding was given
 - [Work Workflow](work-workflow.md) - log -> ticket -> grooming -> the director's go -> plan -> Definition of Done -> the director's verdict -> archive. Debt, heals and stories accepted at landing need no verdict. Where a finding goes. Everything needs a go. Strict, self-tightening
+- [Work Workflow: Acceptance](work-workflow-acceptance.md) - a story accepted at its landing or by the director's verdict, and what still waits on the accept list
 - [Work Workflow: Spikes, Workshops And Experiments](work-workflow-spikes-workshops-and-experiments.md) - a spike, a workshop, a proof of concept or an experiment, each named before it starts, ends in tickets
 - [Writing A Ticket](writing-a-ticket.md) - how a ticket is written: say each fact once, a summary that says what should change, a small ticket, acceptance criteria as spec lines

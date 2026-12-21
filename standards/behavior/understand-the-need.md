@@ -8,7 +8,7 @@ The right solution fits the need, and the need is seldom stated completely.
 
 ## How To Apply
 
-- Work out the need before choosing a solution.
+- Work out the need before choosing a solution ([The Ask Is Worked Out First](the-ask-is-worked-out-first.md)).
 - Weigh the need of now against the need of later.
 - Read "not now" as later. "Not now" never means never, and never means half.
 

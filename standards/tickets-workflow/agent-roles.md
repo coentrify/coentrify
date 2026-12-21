@@ -1,6 +1,6 @@
 # Agent Roles
 
-In project work the main session is the conductor, which runs the other agents. The other roles are the builder, the docs agent, the scout and the designer. Agents go by their role. A name for an agent never enters the docs or the standards.
+In project work the main session is the conductor, which runs the other agents. The other roles are the builder, the docs agent, the scout, the designer and the judge. Agents go by their role. A name for an agent never enters the docs or the standards.
 
 ## Why
 
@@ -30,10 +30,15 @@ Every message from the director is handled at once, while the work keeps landing
 
 - Makes the design of a thing before another agent builds it, in a design ticket or in the Solution of the thing's own ticket ([The First Of A Kind Is Shown](the-first-of-a-kind-is-shown.md)).
 
+## The Judge
+
+- Says what it sees in a result, told nothing of what it should be, and then holds it against the design ([A Cold Look Judges The Result](../behavior/a-cold-look-judges-the-result.md)).
+- Starts fresh for each look, and ends with its answer.
+
 ## Numbers
 
 - An agent's name is its role and a number, such as `builder-3`, which the conductor gives as it starts the agent.
-- A new builder, docs agent, scout or designer takes the lowest number of its role that no live session or running subagent holds, so the number of an archived session or an ended subagent serves again and names stay short.
+- A new builder, docs agent, scout, designer or judge takes the lowest number of its role that no live session or running subagent holds, so the number of an archived session or an ended subagent serves again and names stay short.
 - A number is never the count of the day's agents plus one.
 - A ticket's `agent` field holds the name the agent had while it worked the ticket, and the ticket tells a name used again apart.
 - An agent's session takes the agent's name as its topic ([Name The Session After Its Project](../behavior/name-the-session-after-its-project.md)).

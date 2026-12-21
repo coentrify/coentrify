@@ -22,7 +22,7 @@ Every list is a file in `docs/development/`: `inbox.md`, `todo.md`, `roadmap.md`
 - When the director rants, extract one bullet per topic or idea.
 - Move an item to the todo when the director decides to do it soon, or to the roadmap for later.
 - An item still to be workshopped stays in the inbox until the director decides on it.
-- Pull items from the todo into the plan.
+- Pull items from the todo into the plan, each with the need worked out behind it ([The Ask Is Worked Out First](../behavior/the-ask-is-worked-out-first.md)).
 - A new thing an item needs, such as a component or a character, is an item of its own, made first and by itself ([Making And Using Are Separate Tickets](../tickets-workflow/making-and-using-are-separate-tickets.md)).
 - An item that makes many of a kind starts with a few, and the rest is an item after it ([A Few Before Many](../behavior/a-few-before-many.md)).
 - Pull from the bugs and the debt list into the plan as well.

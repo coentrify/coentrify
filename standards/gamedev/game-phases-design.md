@@ -12,7 +12,7 @@ The world itself: its places, how they connect and how big it is. A world the pl
 
 ## Shaping
 
-Optional, with the Demo, right before it: every piece the demo needs takes its shape, round by round, the look, the assets and the layout. Every story of Shaping is refined and given a go, and accepted at landing ([Work Workflow](../tickets-workflow/work-workflow.md#acceptance)). Gate: are the shapes ready to finish?
+Optional, with the Demo, right before it: every piece the demo needs takes its shape, round by round, the look, the assets and the layout. Every story of Shaping is refined and given a go, and accepted at landing ([Work Workflow: Acceptance](../tickets-workflow/work-workflow-acceptance.md)). Gate: are the shapes ready to finish?
 
 ## Demo
 
