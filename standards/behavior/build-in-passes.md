@@ -27,7 +27,7 @@ Detail never makes an unclear thing clear, and a decision changed late costs eve
 - [Design By Decomposition](design-by-decomposition.md) splits a thing into its parts, in space.
 - Building in passes takes each part from coarse to fine, in time.
 - [A Few Before Many](a-few-before-many.md) takes a kind from its first few to all of them, in number.
-- What a part sits on is accepted before the part is judged, such as a page before its button and a face before its beard.
+- What a part sits on is accepted before the part is judged, such as a page before its button and a face before its beard. The part is then made for what it sits on, in the same style and at the same level of detail.
 - A thing is decomposed first, and each part then goes through its passes. The first few of a kind go through every pass before the many begin.
 
 ## Instances
