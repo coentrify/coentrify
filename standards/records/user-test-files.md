@@ -16,6 +16,7 @@ A user test records what real users did with a version, and the next version is 
 
 ## Related
 
+- [A Suggestion Is A Signal](../behavior/a-suggestion-is-a-signal.md)
 - [Playtest Files](playtest-files.md)
 - [Changelog Per Version](changelog-per-version.md)
 - [Request Log](request-log.md)

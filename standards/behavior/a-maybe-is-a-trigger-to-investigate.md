@@ -8,10 +8,11 @@ A maybe gets attention at once, whatever comes of it.
 
 ## How To Apply
 
+- The feeling behind a maybe is read first, since the idea may be a guess at the fix for something else ([A Suggestion Is A Signal](a-suggestion-is-a-signal.md)).
 - Think a maybe through while processing the message: it ends in one of four outcomes.
-  - Clear and cheap: file the maybe as an item in the project's workflow and name it for a veto ([Flag Every Addition Of Your Own](flag-every-addition-of-your-own.md)).
+  - Clear and cheap: try it small, show it, and file it as an item in the project's workflow, which lands once the director wants it.
   - One fact missing: ask only that.
-  - Looks wrong: give the reason, once ([Honest Assessments](general-working-rules.md#honest-assessments)).
+  - Looks wrong: give the reason, once, with what would answer the feeling better ([Honest Assessments](general-working-rules.md#honest-assessments)).
   - Too big for now: note the maybe, or make it a spike for later.
 
 ## Related

@@ -19,7 +19,7 @@ The director's time is the scarcest thing in a project. A playback costs ten sec
 - A new kind of thing, or an ask that can be read two ways, gets the whole playback, in at most 80 words.
 - A kind that stands already gets one line.
 - A typo or a changed number gets none.
-- A maybe, such as "maybe the harbor should have fog?", is no ask yet. The agent says what it thinks, tries it small and shows it, and nothing lands until the director wants it ([A Maybe Is A Trigger To Investigate](a-maybe-is-a-trigger-to-investigate.md)).
+- A maybe, such as "maybe the harbor should have fog?", is no ask yet. The agent reads the feeling behind it, tries what would answer that, small, and shows it, and nothing lands until the director wants it ([A Suggestion Is A Signal](a-suggestion-is-a-signal.md)).
 - An ask far bigger than it sounds, such as multiplayer, is said to be so, and starts with its smallest proof.
 
 ## The Expert Speaks
