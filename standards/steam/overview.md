@@ -6,6 +6,7 @@ The Steam standards: what a game needs to ship on Steam, from the store page to 
 
 ### The Store
 
+- [Steam Content Survey](steam-content-survey.md) - what Steam asks on mature content and on what generative AI made, answered from a list kept as it is made
 - [Steam Store Assets](steam-store-assets.md) - every capsule, library image, icon and screenshot at its exact size, kept as one store pack
 - [Steam Tags](steam-tags.md) - the first tags name the core experience, and a tag whose promise the game breaks stays out
 

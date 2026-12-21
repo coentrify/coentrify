@@ -16,7 +16,7 @@ A generated world saved whole grows with every step the player takes, and one wh
 ## The Save
 
 - A save holds the seed and the chunks the player changed (a delta save), and the generator rebuilds every other chunk.
-- A change to the generator that would move an unchanged chunk under a save is a change of the save's version, migrated like any other.
+- A change to the generator that would move an unchanged chunk under a save is a change of the save's version, migrated like any other ([Save Games](save-games.md)).
 
 ## The Streaming
 

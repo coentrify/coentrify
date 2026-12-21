@@ -98,6 +98,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Rigging For Animation: Corrective Shapes](rigging-for-animation-corrective-shapes.md) - a hinge and a ball joint keep their volume by computed shapes, blended in by the joint's angle
 - [Rigging For Animation: Inverse Kinematics](rigging-for-animation-inverse-kinematics.md) - a limb is solved in closed form, kept off its straight and folded poses, and smoothed on its goals at a fixed substep
 - [Rigging For Animation: Runtime Checks](rigging-for-animation-runtime-checks.md) - a check in the engine poses a skinned mesh after the modifiers, measures fine detail in millimeters, and binds a skin by bone name
+- [Save Games](save-games.md) - for a game that keeps progress between sessions: a versioned format with migrations, a write that a crash cannot break, a backup, and an old save of every release in the tests
 - [Silent Runs](silent-runs.md) - an agent's runs of a game make no sound and stay off the director's screen and keyboard: muted captures, headless or windowless runs, captures as many at once as the graphics card keeps steady, never the browser pane on a game with sound
 - [Sprite Sheet Frames](sprite-sheet-frames.md) - read frame size and row order from the sheet's pixels
 - [Visual Effects](visual-effects.md) - an effect plays in phases, fast to release and slow to decay, colored by one ramp, drawn from its seed and stepped at a fixed rate

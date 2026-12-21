@@ -2,6 +2,7 @@
 
 The UI standards: components and styling.
 
+- [Accessible By Default](accessible-by-default.md) - every screen works by keyboard, by screen reader, in enough contrast and with less motion
 - [Communicate State](communicate-state.md) - every state is visible, never let error look like empty
 - [Never Obscure Information The User Needs](never-obscure-information-the-user-needs.md) - never collapse distinct states or offer ambiguous choices
 - [Pixel-Perfect Design Check](pixel-perfect-design-check.md) - compare app and design side by side at the widths that matter
