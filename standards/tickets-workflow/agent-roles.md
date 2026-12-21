@@ -58,6 +58,7 @@ Every message from the director is handled at once, while the work keeps landing
 - The director's log entry is cited by the time its append printed, so the log is written before the brief goes out.
 - Never a list of every contradiction the agent finds turned into questions: a question waits until its topic comes into focus ([Understand The Need](../behavior/understand-the-need.md#reason-or-ask)).
 - A technique of a craft by its established term, such as retopology, never a plain description of it ([Craft Terms](../docs/craft-terms.md)).
+- A brief never asks for commit hashes in a Done part ([The Done Part](the-done-part.md)).
 - The director's words and the conductor's own calls are kept apart in the brief ([Docs State Knowledge](../docs/docs-state-knowledge.md)).
 - The director's reference pictures reach the agent as files, each saved as a reference picture of its asset or at a path the brief names, since a description carries the describer's reading, and its errors, into the work ([Asset Layers: Parts And Stand-Ins](../gamedev/asset-layers-parts-and-stand-ins.md#a-real-world-object)). A description in words stands in for no picture.
 - A picture the chat holds no file of is asked from the director as a file, once.

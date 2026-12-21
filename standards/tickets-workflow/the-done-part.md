@@ -18,7 +18,9 @@ The director can tell quickly whether the work is really done.
 - Each capture is framed so the thing the change is about fills the view. A far or small thing gets a close view at a long lens beside the view from where the player stands.
 - A capture is embedded where it is shown, in the Done part or on a page whose section the proof links, by its path from the wiki's source root ([Work Tracking](work-tracking.md#ids)). A bare link to an image file is no proof: the built wiki carries only an image a page embeds. A clip of a motion change is embedded from the local wiki's clips folder ([Captures And Reels](../gamedev/captures-and-reels.md#clips)).
 - No spec case ids, no tests line, no checks and no parts list: those go in the builder's report and the commits. A hygiene check fails a Done part holding a spec case id.
-- A commit a Done part names is one the repository holds. A hygiene check reads each token of 7 to 40 hex digits in a Done part, with a letter and a digit among them and outside a path, a file name or a color, and fails one that `git cat-file -e <id>^{commit}` rejects. The check's failure names the id and [The Builder](the-builder.md).
+- A Done part names no commit hash. A landing squashes its branch's commits into one, so a hash named on the branch is left behind, and `git log --grep <id>` finds the landing ([Commits](../commits/commits.md#ticket-scope)).
+- A hygiene check reads each token of 7 to 40 hex digits a commit adds to a Done part, with a letter and a digit among them and outside a path, a file name or a color, and fails it. The check reads against the page the last commit holds, at its old path for a page moved into the archive, so an archived Done part's older hashes stay.
+- The check's failure names The Done Part, the ticket's id for `git log --grep`, and the fix: drop the hash.
 - Past about 100 words a Done part counts as long. A Done part kept long carries `long-done: true`, which a hygiene check requires, so its length is always a choice. A long Done part never loses an important point.
 - The check's failure names this standard, and says to trim the fluff, the repetition and the fuzzy wording, to mark the Done part `long-done: true` where every point is needed, and never to cut a point, its meaning or its intent ([Prose Style](../behavior/prose-style.md#length)).
 - Veto: each choice the build made that the ticket did not and the director could want undone, in a few words. A departure meets a criterion in full by another way, and is a Veto line. Placement, wording that follows the page and bookkeeping are no decisions.
@@ -32,7 +34,7 @@ The director can tell quickly whether the work is really done.
 - A spike's Proof holds its findings, a line per criterion with how it was checked.
 - A rework's Proof holds a Try it line per route of its Entry Points, the director's route first. A hygiene check fails a rework without the route or its lines.
 - A rework's Done part holds `### Learned`: each rule the round's points became, with its page, or why a point stays on its ticket, such as a point for its asset alone, a choice the director made, or a mistake no rule is worth ([Always Make No Mistakes](../behavior/always-make-no-mistakes.md#the-cost-of-a-rule)). A hygiene check fails a rework without its Learned section.
-- Commits are never listed in a ticket: every commit made for it takes its id as the scope ([Commits](../commits/commits.md#ticket-scope)), so `git log --grep FEAT-214` finds them.
+- Commits are never listed in a ticket: every commit made for it takes its id as the scope ([Commits](../commits/commits.md#ticket-scope)), so `git log --grep FEAT-214` finds them, and a ticket built in a story is found by its story's id.
 
 ## Related
 

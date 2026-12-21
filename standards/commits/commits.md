@@ -22,7 +22,8 @@ Name what changed, specifically, so the subject tells the change at a glance wit
 In a project on the tickets workflow ([Work Tracking](../tickets-workflow/work-tracking.md)):
 
 - Every commit made for a ticket carries its id: its code, its tests, the wiki's tooling, its Done part and its archive move.
-- A story's merge commit takes the story's id as its scope: `feat(STORY-1): users sign up and sign in`. A heal merges under its own id.
+- A landing is one commit on main, its branch squashed, scoped to the id of what the builder built, a ticket's or a story's: `feat(STORY-1): users sign up and sign in`. A story's rework lands as one more, and a heal lands under its own id ([Parallel Agents](../tooling/parallel-agents.md#landing)).
+- A ticket built in a story is found by its story's id, which its `story` field names: `git log --grep STORY-1`.
 - The commit message hook refuses a commit of code or tests without a ticket's or a story's id as its scope, the Ticket Id Check, a base script in the tools.
 - The main session's commits that serve no single ticket, such as a [Request Log](../records/request-log.md) entry, take a freeform scope.
 - A ticket's commits are found by its id, `git log --grep FEAT-123`, never listed in the ticket.

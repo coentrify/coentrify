@@ -31,11 +31,11 @@ Agents that work at the same time should not conflict.
 ## Watching Agents
 
 - An agent with no commit for about half an hour gets a look: its uncommitted files, its suite logs, its servers. A builder polishing a detail or rerunning suites then is stopped and told to close from what it has. A long run of several suites with finished items sitting uncommitted is stopped and split into one commit per item with the touched suite only.
-- Whatever watches for agent commits lists every agent branch by pattern and never marks waiting commits as seen when it restarts. After any restart, list what waits with `git cherry` and land it.
+- Whatever watches for agent commits lists every agent branch by pattern and never marks waiting commits as seen when it restarts. After any restart, list what waits, each branch whose `git merge-tree --write-tree main <branch>` differs from main's tree, and land it.
 
 ## Landing
 
-- A story lands on main whole, once its tickets are done, and again after rework: the simplified release workflow, on the Trunk flavor of [Branching](../git/branching.md#trunk). A live product runs the [Advanced Release Workflow](../tickets-workflow/advanced-release-workflow.md). A story's branch goes through the project's merge script, in a command of its own, never beside anything else. The merge commit takes the story's id as its scope ([Commits](../commits/commits.md#ticket-scope)).
+- A story lands on main whole, once its tickets are done, and again after rework: the simplified release workflow, on the Trunk flavor of [Branching](../git/branching.md#trunk). A live product runs the [Advanced Release Workflow](../tickets-workflow/advanced-release-workflow.md). A branch goes through the project's merge script, in a command of its own, never beside anything else. The script squashes the branch into one commit on main, scoped to the id of what the builder built, a ticket's or a story's, so main reads as each iteration of work that landed ([Commits](../commits/commits.md#ticket-scope)).
 - A check runs once on a tree: the main checks, a docs commit and the pre-commit hook each read the record of the checks that passed, and skip them ([Landing](../../tools/specs/landing.md)).
 - The main checks go through the project's main checks script with the checks named as npm scripts, such as the hygiene, types, unit and wiki checks and the development build. A docs landing names hygiene and the wiki at least.
 - A docs commit outside a landing goes through the project's docs commit script, which commits only when every check exits 0. The commit's pre-commit hook runs the hygiene specs its staged files reach, so a commit of one page takes seconds ([Landing](../../tools/specs/landing.md#docs-commit)).
@@ -43,7 +43,7 @@ Agents that work at the same time should not conflict.
 - Where builders work in worktrees of one repository, a builder's branch stays local and is never pushed, since the conductor lands it from the shared repository. Only main and the branches `promoted` in `coentrify.json` names are pushed, and a pre-push hook refuses any other branch ([Landing](../../tools/specs/landing.md#push)).
 - An agent builds only in its own worktree. A build on the main tree runs one at a time through a build lock, so the wiki served from it is never overwritten halfway ([Landing](../../tools/specs/landing.md)).
 - Before a landing, the conductor reads the exit status of every check it ran, the game's checks included, and the closing line of the main checks, never a piped or counted output ([Gate Commits On Exit Codes](../commits/gate-commits-on-exit-codes.md)).
-- After any `git merge --abort`, `git cherry main <branch>` runs before a landing is reported.
+- After any undone landing, `git merge-tree --write-tree main <branch>` is read before a landing is reported.
 - Before its story merges, the builder rebases the branch onto main and runs the main checks green on its last commit, with nothing beside it, the development build's warnings read. A check whose pass the record holds on the branch's tree before the rebase carries it when main's new change reaches nothing of that check ([Test Design: Run What A Change Reaches](../tests/test-design-run-what-a-change-reaches.md#a-rebase)). The merge script lands a branch main has moved past as it is when main's new change meets nothing the branch changes, no file and no slow check both pick, and names the checks that passed on the tree it lands.
 - A branch whose change meets main's new change goes back to its builder, which rebases it in its own worktree. The conductor never lands a copy, since the ignored videos stand in the builder's worktree alone.
 - A landing that changes the app's shell, its routes, how screens load or what boots first gets the whole browser suite in its builder's worktree before it merges.
@@ -54,12 +54,13 @@ Agents that work at the same time should not conflict.
 - Once a story's landing is reported, the conductor ends the builder's session in the landing's turn, confirms its worktree is gone, then deletes its branch ([The Conductor](../tickets-workflow/the-conductor.md#landing)). Another agent's worktree goes after its final report, never at a landing.
 - Once the session ends, the worktree's removal and the branch's deletion run in one command through the landing's cleanup script, which removes the worktree and deletes the branch under the conditions below, and refuses on any doubt, naming what it kept and why ([Landing](../../tools/specs/landing.md#cleanup)).
 - Ending a session can leave its worktree on disk, so the cleanup reads `git worktree list` afterward.
-- A builder's worktree still listed goes with `git worktree remove` once it is clean and its commit is on main, never with `--force`.
-- `git merge-base --is-ancestor <commit> main` is read before a removal, since git removes a detached worktree whose commit main lacks without a word.
-- A worktree that holds a change, or a commit main lacks, is reported to the director and never removed.
+- A branch has landed when merging it into main changes nothing: `git merge-tree --write-tree main <branch>` prints main's own tree. `git cherry` and `git merge-base --is-ancestor` list a squashed branch's commits as missing.
+- A builder's worktree still listed goes with `git worktree remove` once it is clean and its branch has landed, never with `--force`.
+- Whether the branch has landed is read before a removal, since git removes a detached worktree whose change main lacks without a word.
+- A worktree that holds a change, or a change main lacks, is reported to the director and never removed.
 - A lock an agent's harness set on its worktree is no doubt on its own: the cleanup unlocks a clean, landed worktree before removing it, and leaves the lock on any other.
-- A branch is deleted only after `git cherry main <branch>` was read for it and every `+` traced to a landing, never by a wider pattern than the branches checked.
-- A remote copy of the branch, a stray push, is read by `git cherry main <copy>` with the branch, and deleted on its remote with it, `git push <remote> --delete <branch>`.
+- A branch is deleted only once it has landed, never by a wider pattern than the branches checked.
+- A remote copy of the branch, a stray push, is read by `git merge-tree --write-tree main <copy>` with the branch, and deleted on its remote with it, `git push <remote> --delete <branch>`.
 
 ## Related
 

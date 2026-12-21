@@ -8,7 +8,7 @@ The harness heals on its own, and the director keeps the last word on every chan
 
 ## How To Apply
 
-- An entry is one line: the date, what went wrong, what changed, and the commit. The change is committed first, and its entry follows with the turn's records, naming the change's commit ([A Turn's Records Land Together](../commits/a-turns-records-land-together.md)). `- 2026-11-19 - a commit followed a git add in one command - Verify Staging Before Committing gets a check in the commit gate - 85f1950`
+- An entry is one line: the date, what went wrong, what changed, and the commit. The change is committed first, and its entry follows with the turn's records, naming the change's commit ([A Turn's Records Land Together](../commits/a-turns-records-land-together.md)). A heal built on a branch names its landing commit, so the conductor appends its entry after the landing. `- 2026-11-19 - a commit followed a git add in one command - Verify Staging Before Committing gets a check in the commit gate - 85f1950`
 - An entry goes in through Healing Append, a base script in the tools, so every entry has the same shape and the log can be counted.
 - One entry holds one change. A mistake that changed a rule and a check gets two entries.
 - The director rules on an entry: keep it, change it, or revert it.

@@ -2,10 +2,6 @@
 
 The work toward 0.8.14.
 
-## Issues Of December 21
-
-For the director: #450 and #451 as one change, a landing squashed into one commit, and no commit hash in a Done part.
-
 ## The Thought Walk
 
 The thought walk's parts still to build, carried from 0.8.13.
