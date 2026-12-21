@@ -26,6 +26,7 @@ Use US English Everywhere is a choice. One variant everywhere is what counts, an
 A stack module follows the stack the project chose, and never leads the choice.
 
 - Code - any codebase
+- Git - a project that goes live, or ships from branches of its own
 - Architecture - a codebase with more than one application or layer
 - Tests - a project that has tests, or needs them
 - TypeScript - a TypeScript codebase
