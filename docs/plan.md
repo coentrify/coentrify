@@ -2,16 +2,6 @@
 
 The work toward 0.8.15.
 
-## The Analysis's Fixes
-
-Fixes from a read of the whole package at 0.8.14, each claim verified before its page changes.
-
-- Errors that cause damage: Godot exports, the frame budget, signals in a pipeline, validation on submit, the mock swap, route access, linting on main, the Electron shell, substring locators
-- Contradictions: soft freeze, unmet criteria, acceptance, a builder's findings, records, the test level, magic values, gate calls, hard edges, visual effects, the Steam build
-- Game laws and psychology: evidence stated past what it shows, a taste stated as a fact, perspective in parallel projections
-- Gaps: fetched content as data, a wait on dependency updates, accessibility, save games, Steam's AI disclosure
-- The gamedev overview in groups
-
 ## The Thought Walk
 
 The thought walk's parts still to build, carried from 0.8.14.

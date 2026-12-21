@@ -2,31 +2,28 @@
 
 The Gamedev standards: game development, engine-neutral. A game on Godot finds the engine's how in [Godot](../godot/overview.md).
 
-- [2D Visual Design](2d-visual-design.md) - a scene keeps one projection, and in linear perspective its verticals stay vertical, its edges run to the vanishing point and its repeats converge. Checked with lines drawn over a capture. A layered figure sets its draw order per view
-- [3D Model Review](3d-model-review.md) - the sweeps a 3D model passes past its stand-in, by its builder and in review: its views, a rigged model's skeleton before its skin, its parts against their references, its joints, its round and small parts, and its faces
-- [3D Model Review: Build Checks](3d-model-review-build-checks.md) - the checks a model build runs by code: a shared model diffed against its own change alone, the mesh audit with its budget, and the export round trip into the engine
-- [Aim Feel](aim-feel.md) - for a game where the player aims: friction, adhesion and magnetism around the reticle, tuned per weapon and kept subtle
-- [Animating In Passes](animating-in-passes.md) - a spec, a stepped blocking, a spline pass and a polish, each ending on measured checks and a clip from the game
-- [Antialiasing](antialiasing.md) - chosen per setting from a moving clip and a flicker count, never from stills alone
-- [Asset Layers](asset-layers.md) - assets decided in layers like a feature: the style, the blueprint of a type, the traits of an asset, its spec, its sheet and its files, one dimension at a time. One style connects every list, and every asset is checked in a test world before it is placed
-- [Asset Layers: Parts And Stand-Ins](asset-layers-parts-and-stand-ins.md) - a flat part in named options, a real-world part from its real measures, and a stand-in that stays rough
-- [Asset List Template](asset-list-template.md) - the design of an asset type in a folder: its overview, blueprint and config, the parts its assets share and a page per model, a family nesting its kinds, and how an asset is made in the workspace docs
-- [Asset List Template: Models](asset-list-template-models.md) - a model's page: its role in the summary, its answers under Config by the config's groups, its look under Aesthetics, and the captures its set names
-- [Asset List Template: Starter Configs](asset-list-template-starter-configs.md) - the config a type starts from, per kind of type: character, building, vehicle, machine, outfit, decor and prop
-- [Asset Traits](asset-traits.md) - what the player can do with an asset, picked from a catalog, each with the states it needs and the law it serves, who else uses it, and its states checked against their edge cases
+## Pages
+
+### Phases And Workflow
+
+- [Game Onboarding](game-onboarding.md) - `coentrify game` asks for the mode first, sets the project up, and runs the phases: a jam entry in one sitting, a full game over many sessions with playtests
+- [Game Onboarding: The Run](game-onboarding-the-run.md) - a run as long as its scope, phase by phase to a playable build, its gates called by the director or by the agent at streamer and autonomous
+- [Game Phases](game-phases.md) - a game's phases in four stages, each phase but Post-Release ending at a phase gate, with the greybox and outside playtests
+- [Game Phases: Concept](game-phases-concept.md) - the divergent stage: Idea, Gathering, Outline and Prototype, loose inside and without tickets
+- [Game Phases: Design](game-phases-design.md) - the convergent stage: Lore, World Building, an optional Shaping and Demo before the gameplay is decided, Gameplay, First Playable and Game Design
+- [Game Phases: Development](game-phases-development.md) - Pre-Alpha is functionally complete: every part present, rough allowed, undecided content on the agent's recommendation. Alpha polishes, Beta is for outsiders
+- [Game Phases: Live](game-phases-live.md) - Release, Aftercare and Post-Release. An everlasting project, so Post-Release has no phase gate
+- [Game Work Workflow](game-work-workflow.md) - the game layer on the work workflow: the user is the player, addressed as you, the game's own words, playtests feed intake, Lore and Game ticket types, the four stages in a line each
+- [Game Work Workflow: Design Ticket Types](game-work-workflow-design-ticket-types.md) - Lore and Game tickets, each ending in a decided doc
+- [Gamedev Working Cadence](gamedev-working-cadence.md) - the game day loop, feedback on an open version is a cutoff, the tag gate's full run before the tag, nothing new after a wind-down
+- [Gate Check Questions](gate-check-questions.md) - a few questions per phase gate, each tied to a law, answered with reasoning. The questions prepare the director's call, and make it at `streamer` and `autonomous`
+- [Launch Strategy](launch-strategy.md) - how a game goes out: the quiet launch by default, the other choices, what to weigh, and who sees a demo
+- [Prototype Phase Template](prototype-phase-template.md) - the Prototype phase page: what it tries, the round, the loop mechanism and its balance, what it needs, the questions with the law each tests, and what comes out of it
+
+### Design
+
 - [Audience Profile Template](audience-profile-template.md) - who a game is for, by what binds them and how broad or niche they are, never a persona. The profile rules flavors out and favors others
-- [Captures And Reels](captures-and-reels.md) - proof from scripted captures per item, never by hand, reels on demand, videos untracked in git
-- [Checks Run The Shipped Build](checks-run-the-shipped-build.md) - for a game that ships as an exported build: the whole-game check runs in the packed build on each target platform the project reaches before the upload, and an unreached platform is named unverified
-- [Collision Proxies](collision-proxies.md) - an asset collides through a few simple shapes of its own, never its render mesh, checked by walking into it in the test world
-- [Combat Feel](combat-feel.md) - for a game with close combat: cancels that answer the next press, hits with weight, and a crowd that takes turns
 - [Content Template](content-template.md) - a game's decided content in `docs/content/`, a folder per kind such as characters and questlines: an overview with the kind's fields, and a file per entry that names where it hangs on the skeleton
-- [Depth Cues](depth-cues.md) - parallax shows depth while the camera moves and atmospheric perspective in a still, so a scene uses both, one distance setting each layer's speed and haze
-- [Deterministic Simulation](deterministic-simulation.md) - the simulation plays the same from one seeded scenario: a fixed step, a fixed order, real units near the origin, and a check that runs it twice
-- [Devbox](devbox.md) - a one-key devbox on every scene, on the shared seeded scenarios
-- [Driving Feel](driving-feel.md) - for a game with vehicles the player drives: steering that narrows with speed, assists that read intent, and simple collisions
-- [Fast By Design](fast-by-design.md) - from the First Playable on, a game is built fast by design: no allocation in the frame loop, data laid out as it is walked, bitmasks for flag sets, a spatial partition, work only on what changed, batched drawing and nothing loaded during play
-- [Fast By Design: Drawing And Loading](fast-by-design-drawing-and-loading.md) - draw calls batched and instanced, the unseen culled, and everything loaded, compiled and converted ahead of play
-- [Frame Budget](frame-budget.md) - the slowest target device sets the budget, split per system, measured on a benchmark scene, headless for the code and drawn for the drawing, at each gate from the First Playable on, and headless in every landing of runtime code from Alpha on
 - [Game Design Laws](game-design-laws.md) - the generic game design laws as an index. A game's laws doc adopts, leaves out or overrides the generic laws by name
 - [Game Design Laws: Companions](game-design-laws-companions.md) - the characters who stand with the player
 - [Game Design Laws: Experience](game-design-laws-experience.md) - what the player lives moment to moment
@@ -39,6 +36,13 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Game Design Laws: Values](game-design-laws-values.md) - what a game does to the person playing it
 - [Game Design Laws: World](game-design-laws-world.md) - the world the player moves through
 - [Game Design Patterns](game-design-patterns.md) - named patterns a game uses where they fit, such as the No-Gear level, The Fall, the Kishōtenketsu level, Juice, Hitstop And Impact Frame, Coyote Time And Input Buffer, Invincibility Frames, Hidden Mercy, Acceleration And Friction, Easing, Camera Deadzone, the Pity Timer, Chekhov's Gun, Breadcrumbs, The Body Tells The Story and Ma
+- [Goal Legibility Check](goal-legibility-check.md) - for a game with objectives the player follows: a check over the objectives' data that each step's target is seen, its prompt true, its walk short and its goal clear, by thresholds from the design
+- [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration
+- [Wayfinding](wayfinding.md) - for a world the player finds the way in: paths, edges, districts, nodes and landmarks, strong and clear, after Kevin Lynch. A sketch-map test after a playtest checks it
+- [Weighing A Game](weighing-a-game.md) - `coentrify weigh` reads a game's choices as a whole, at the Game Design gate and before Release: a cost nothing answers, choices that pull against each other, choices left unmade
+
+### Flavors
+
 - [Game Flavors](game-flavors.md) - ready-made strategies per layer of a game, picked, rolled by code, or the game's own, and extracted from a project or a public game. No default taste
 - [Game Flavors: Art Style](game-flavors-art-style.md) - the look of the game at its base, which the style in Asset Layers starts from
 - [Game Flavors: Away Time](game-flavors-away-time.md) - what the world does while the game is closed, from a frozen world to one that moves on
@@ -67,40 +71,67 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Game Flavors: Together](game-flavors-together.md) - who the player plays with, from solo to asynchronous traces
 - [Game Flavors: Tone](game-flavors-tone.md) - the emotional register the game speaks in, a main tone with accents
 - [Game Flavors: World Structure](game-flavors-world-structure.md) - how the world is laid out and opens up, from linear to generated each run
-- [Game Onboarding](game-onboarding.md) - `coentrify game` asks for the mode first, sets the project up, and runs the phases: a jam entry in one sitting, a full game over many sessions with playtests
-- [Game Onboarding: The Run](game-onboarding-the-run.md) - a run as long as its scope, phase by phase to a playable build, its gates called by the director or by the agent at streamer and autonomous
-- [Game Phases](game-phases.md) - a game's phases in four stages, each phase but Post-Release ending at a phase gate, with the greybox and outside playtests
-- [Game Phases: Concept](game-phases-concept.md) - the divergent stage: Idea, Gathering, Outline and Prototype, loose inside and without tickets
-- [Game Phases: Design](game-phases-design.md) - the convergent stage: Lore, World Building, an optional Shaping and Demo before the gameplay is decided, Gameplay, First Playable and Game Design
-- [Game Phases: Development](game-phases-development.md) - Pre-Alpha is functionally complete: every part present, rough allowed, undecided content on the agent's recommendation. Alpha polishes, Beta is for outsiders
-- [Game Phases: Live](game-phases-live.md) - Release, Aftercare and Post-Release. An everlasting project, so Post-Release has no phase gate
-- [Game Work Workflow](game-work-workflow.md) - the game layer on the work workflow: the user is the player, addressed as you, the game's own words, playtests feed intake, Lore and Game ticket types, the four stages in a line each
-- [Game Work Workflow: Design Ticket Types](game-work-workflow-design-ticket-types.md) - Lore and Game tickets, each ending in a decided doc
-- [Gamedev Craft Terms](gamedev-craft-terms.md) - the established terms of the crafts the gamedev standards cover, a `##` per topic, such as lighting, rigging and level design
-- [Gamedev Working Cadence](gamedev-working-cadence.md) - the game day loop, feedback on an open version is a cutoff, the tag gate's full run before the tag, nothing new after a wind-down
-- [Gate Check Questions](gate-check-questions.md) - a few questions per phase gate, each tied to a law, answered with reasoning. The questions prepare the director's call, and make it at `streamer` and `autonomous`
-- [Generated Worlds](generated-worlds.md) - a world from one seed, each chunk seeded by its coordinates and meeting its neighbors, saved as the player's changes alone and streamed around the viewer
-- [Goal Legibility Check](goal-legibility-check.md) - for a game with objectives the player follows: a check over the objectives' data that each step's target is seen, its prompt true, its walk short and its goal clear, by thresholds from the design
-- [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration
+
+### Feel
+
+- [Aim Feel](aim-feel.md) - for a game where the player aims: friction, adhesion and magnetism around the reticle, tuned per weapon and kept subtle
+- [Combat Feel](combat-feel.md) - for a game with close combat: cancels that answer the next press, hits with weight, and a crowd that takes turns
+- [Driving Feel](driving-feel.md) - for a game with vehicles the player drives: steering that narrows with speed, assists that read intent, and simple collisions
 - [Jump Feel](jump-feel.md) - for a game with a jump: the corrections around a plain gravity jump, in 2D and 3D: variable height, fast fall, apex hang, forgiveness at corners, ledges and walls, and squash and dust, with starting numbers
-- [Launch Strategy](launch-strategy.md) - how a game goes out: the quiet launch by default, the other choices, what to weigh, and who sees a demo
+
+### Assets And Models
+
+- [3D Model Review](3d-model-review.md) - the sweeps a 3D model passes past its stand-in, by its builder and in review: its views, a rigged model's skeleton before its skin, its parts against their references, its joints, its round and small parts, and its faces
+- [3D Model Review: Build Checks](3d-model-review-build-checks.md) - the checks a model build runs by code: a shared model diffed against its own change alone, the mesh audit with its budget, and the export round trip into the engine
+- [Asset Layers](asset-layers.md) - assets decided in layers like a feature: the style, the blueprint of a type, the traits of an asset, its spec, its sheet and its files, one dimension at a time. One style connects every list, and every asset is checked in a test world before it is placed
+- [Asset Layers: Parts And Stand-Ins](asset-layers-parts-and-stand-ins.md) - a flat part in named options, a real-world part from its real measures, and a stand-in that stays rough
+- [Asset List Template](asset-list-template.md) - the design of an asset type in a folder: its overview, blueprint and config, the parts its assets share and a page per model, a family nesting its kinds, and how an asset is made in the workspace docs
+- [Asset List Template: Models](asset-list-template-models.md) - a model's page: its role in the summary, its answers under Config by the config's groups, its look under Aesthetics, and the captures its set names
+- [Asset List Template: Starter Configs](asset-list-template-starter-configs.md) - the config a type starts from, per kind of type: character, building, vehicle, machine, outfit, decor and prop
+- [Asset Traits](asset-traits.md) - what the player can do with an asset, picked from a catalog, each with the states it needs and the law it serves, who else uses it, and its states checked against their edge cases
+- [Collision Proxies](collision-proxies.md) - an asset collides through a few simple shapes of its own, never its render mesh, checked by walking into it in the test world
 - [Levels Of Detail](levels-of-detail.md) - each lower level is made from the full one, keeps the silhouette at its switch distance and the same materials, and is captured there
 - [License Beside The File](license-beside-the-file.md) - an outside file, such as a font or a music track, taken on the director's word only, with its maker's license text kept beside it
-- [Light And Shadows](light-and-shadows.md) - a soft light under a high filter, a shallow near cascade and a light that seldom moves, and a shadow judged apart from what it falls on
-- [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, where the director hears it, never guessed
 - [Model Surfaces](model-surfaces.md) - one texel density per tier, seams on hidden edges, color maps sRGB and data maps linear, no occlusion in the base color, and an animated property on each copy's own material
 - [Modeling Character Features](modeling-character-features.md) - a character's features built from their anatomical forms in a smooth union, their points laid on a closed surface and relaxed into the pockets, and poles kept where nothing deforms
-- [Navigation](navigation.md) - a navigation mesh per size class, built from the collision, with links for jumps and doors, rebuilt where the level changes
 - [Own Icons](own-icons.md) - own icon sprite, named by concept, with a wiki index page
-- [Profile Before Optimizing](profile-before-optimizing.md) - an optimization, from Alpha on, starts from the profiler's hot spot, one change at a time, with the numbers before and after in the Done part
-- [Prototype Phase Template](prototype-phase-template.md) - the Prototype phase page: what it tries, the round, the loop mechanism and its balance, what it needs, the questions with the law each tests, and what comes out of it
+- [Sprite Sheet Frames](sprite-sheet-frames.md) - read frame size and row order from the sheet's pixels
+
+### Rigging And Animation
+
+- [Animating In Passes](animating-in-passes.md) - a spec, a stepped blocking, a spline pass and a polish, each ending on measured checks and a clip from the game
 - [Rigging For Animation](rigging-for-animation.md) - a character's skeleton, skinning and corrective shapes keep its joints' volume in a real-time engine: twist bones, the exporter's weight limit, and angle-driven correctives computed from a target
 - [Rigging For Animation: Corrective Shapes](rigging-for-animation-corrective-shapes.md) - a hinge and a ball joint keep their volume by computed shapes, blended in by the joint's angle
 - [Rigging For Animation: Inverse Kinematics](rigging-for-animation-inverse-kinematics.md) - a limb is solved in closed form, kept off its straight and folded poses, and smoothed on its goals at a fixed substep
 - [Rigging For Animation: Runtime Checks](rigging-for-animation-runtime-checks.md) - a check in the engine poses a skinned mesh after the modifiers, measures fine detail in millimeters, and binds a skin by bone name
-- [Save Games](save-games.md) - for a game that keeps progress between sessions: a versioned format with migrations, a write that a crash cannot break, a backup, and an old save of every release in the tests
-- [Silent Runs](silent-runs.md) - an agent's runs of a game make no sound and stay off the director's screen and keyboard: muted captures, headless or windowless runs, captures as many at once as the graphics card keeps steady, never the browser pane on a game with sound
-- [Sprite Sheet Frames](sprite-sheet-frames.md) - read frame size and row order from the sheet's pixels
+
+### The Picture And The Sound
+
+- [2D Visual Design](2d-visual-design.md) - a scene keeps one projection, and in linear perspective its verticals stay vertical, its edges run to the vanishing point and its repeats converge. Checked with lines drawn over a capture. A layered figure sets its draw order per view
+- [Antialiasing](antialiasing.md) - chosen per setting from a moving clip and a flicker count, never from stills alone
+- [Depth Cues](depth-cues.md) - parallax shows depth while the camera moves and atmospheric perspective in a still, so a scene uses both, one distance setting each layer's speed and haze
+- [Light And Shadows](light-and-shadows.md) - a soft light under a high filter, a shallow near cascade and a light that seldom moves, and a shadow judged apart from what it falls on
+- [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, where the director hears it, never guessed
 - [Visual Effects](visual-effects.md) - an effect plays in phases, fast to release and slow to decay, colored by one ramp, drawn from its seed and stepped at a fixed rate
-- [Wayfinding](wayfinding.md) - for a world the player finds the way in: paths, edges, districts, nodes and landmarks, strong and clear, after Kevin Lynch. A sketch-map test after a playtest checks it
-- [Weighing A Game](weighing-a-game.md) - `coentrify weigh` reads a game's choices as a whole, at the Game Design gate and before Release: a cost nothing answers, choices that pull against each other, choices left unmade
+
+### Engine And Performance
+
+- [Deterministic Simulation](deterministic-simulation.md) - the simulation plays the same from one seeded scenario: a fixed step, a fixed order, real units near the origin, and a check that runs it twice
+- [Fast By Design](fast-by-design.md) - from the First Playable on, a game is built fast by design: no allocation in the frame loop, data laid out as it is walked, bitmasks for flag sets, a spatial partition, work only on what changed, batched drawing and nothing loaded during play
+- [Fast By Design: Drawing And Loading](fast-by-design-drawing-and-loading.md) - draw calls batched and instanced, the unseen culled, and everything loaded, compiled and converted ahead of play
+- [Frame Budget](frame-budget.md) - the slowest target device sets the budget, split per system, measured on a benchmark scene, headless for the code and drawn for the drawing, at each gate from the First Playable on, and headless in every landing of runtime code from Alpha on
+- [Generated Worlds](generated-worlds.md) - a world from one seed, each chunk seeded by its coordinates and meeting its neighbors, saved as the player's changes alone and streamed around the viewer
+- [Navigation](navigation.md) - a navigation mesh per size class, built from the collision, with links for jumps and doors, rebuilt where the level changes
+- [Profile Before Optimizing](profile-before-optimizing.md) - an optimization, from Alpha on, starts from the profiler's hot spot, one change at a time, with the numbers before and after in the Done part
+- [Save Games](save-games.md) - for a game that keeps progress between sessions: a versioned format with migrations, a write that a crash cannot break, a backup, and an old save of every release in the tests
+
+### Proof
+
+- [Captures And Reels](captures-and-reels.md) - proof from scripted captures per item, never by hand, reels on demand, videos untracked in git
+- [Checks Run The Shipped Build](checks-run-the-shipped-build.md) - for a game that ships as an exported build: the whole-game check runs in the packed build on each target platform the project reaches before the upload, and an unreached platform is named unverified
+- [Devbox](devbox.md) - a one-key devbox on every scene, on the shared seeded scenarios
+- [Silent Runs](silent-runs.md) - an agent's runs of a game make no sound and stay off the director's screen and keyboard: muted captures, headless or windowless runs, captures as many at once as the graphics card keeps steady, never the browser pane on a game with sound
+
+### Terms
+
+- [Gamedev Craft Terms](gamedev-craft-terms.md) - the established terms of the crafts the gamedev standards cover, a `##` per topic, such as lighting, rigging and level design
