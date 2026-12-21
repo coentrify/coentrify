@@ -8,6 +8,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [A Go Before Work Elsewhere](a-go-before-work-elsewhere.md) - never start work in another project, or a session that outlives this one, without an explicit go. "Next is X" names only the topic. Projects come from the director's words, never a recent-folders list
 - [A Maybe Is A Trigger To Investigate](a-maybe-is-a-trigger-to-investigate.md) - an idea the director phrases with uncertainty gets investigated in the same pass, never parked
 - [A Name Describes Its Unit](a-name-describes-its-unit.md) - a name describes its unit clearly and precisely, neither too broad nor too narrow
+- [A Part Names What It Touches](a-part-names-what-it-touches.md) - a spec names what a part sits on, holds and meets, and a change is tried with those few, one layer up and one down
 - [A Quiet Tree While A Suite Runs](a-quiet-tree-while-a-suite-runs.md) - no source edits while a suite runs on a live dev server
 - [A Suggestion Is A Signal](a-suggestion-is-a-signal.md) - a loose suggestion holds a feeling and a guess at the fix: the feeling is always relevant, it is read more than one way, the cause is found by the expert, and the suggestion is weighed as one fix
 - [A Suggestion Is A Signal: What The Eye Catches First](a-suggestion-is-a-signal-what-the-eye-catches-first.md) - a remark names what was noticed first and hides what lies under it, and faults on several layers mean a layer was dressed up before it held
@@ -60,6 +61,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [The Ask Is Worked Out First](the-ask-is-worked-out-first.md) - every ask is read against the project and its standards, and the need that comes out is what gets built and judged
 - [The Quality Of The Question](the-quality-of-the-question.md) - an answer is as good as its question. Suspect the question first, and ask a vector question over a binary one
 - [The Test Comes Before The Work](the-test-comes-before-the-work.md) - the designer writes each criterion with the way to try it, before the build, and the tester judges by it alone
+- [The Whole Is Looked At](the-whole-is-looked-at.md) - an overview video of the whole product with every release, and in between a look as deep as the change reaches
 - [Things Of One Kind Are Consistent](things-of-one-kind-are-consistent.md) - things of one kind share a structure and a behavior, and fit with the rest
 - [Unattended Runs](unattended-runs.md) - a run without the director watching ends on a check written before it starts, never relaxed and never a duration
 - [Understand The Need](understand-the-need.md) - the need before the solution, and the right solution fitted to the need

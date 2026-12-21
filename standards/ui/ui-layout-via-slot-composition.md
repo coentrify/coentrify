@@ -27,6 +27,7 @@ A layout component stays generic and reusable.
 
 ## Related
 
+- [A Part Names What It Touches](../behavior/a-part-names-what-it-touches.md)
 - [UI Component Design](ui-component-design.md)
 - [Prefer Content Projection Over Props (Angular)](../angular/prefer-content-projection-over-props-angular.md)
 - [UI Library Is Domain-Agnostic](ui-library-is-domain-agnostic.md)

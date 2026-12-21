@@ -31,6 +31,7 @@ A start, a filing, a landing, a passing check and a fix that failed once make no
 ## A Build To Judge
 
 - Work is gathered into a build worth playing, and shown together, never piece by piece.
+- The whole product was looked at first, and its overview video comes with the build ([The Whole Is Looked At](../behavior/the-whole-is-looked-at.md)).
 - A build comes with what is new, what to look at and what is known to be unfinished, a line each.
 - The choices the agents made since the last build stand on the build's page for a veto, with the ones the director is likeliest to change named in the message.
 - The director's feedback comes in one go, in any shape. The agents sort it, rework it and bring the next build, without a question per point.

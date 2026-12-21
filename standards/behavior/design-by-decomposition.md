@@ -43,7 +43,7 @@ A thing designed as one whole leaves its small parts undecided: a surface withou
 
 ### The Spec
 
-- The analysis or the invention ends in the spec: the part tree, each part with its why, its qualities, its material, its texture and its size.
+- The analysis or the invention ends in the spec: the part tree, each part with its why, its qualities, its material, its texture, its size and what it touches ([A Part Names What It Touches](a-part-names-what-it-touches.md)).
 - The build works from the spec. A choice the build needs and the spec lacks goes into the spec first.
 
 ## Part 2: Make

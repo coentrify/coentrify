@@ -12,6 +12,7 @@ Consistency brings expectations, and the expectations hold.
 
 ## Related
 
+- [The Whole Is Looked At](the-whole-is-looked-at.md)
 - [Quality Has A Number](quality-has-a-number.md)
 - [UI Component Design](../ui/ui-component-design.md)
 - [Writing A Ticket](../tickets-workflow/writing-a-ticket.md)
