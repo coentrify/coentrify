@@ -8,19 +8,13 @@ A maker sees what was meant. A beard that looks like a plank of wood passes ever
 
 ## Asking Cold
 
-- The judge has not seen the thing before: a fresh agent, the tester before it reads what was asked ([Somebody Else Tests The Work](../tickets-workflow/somebody-else-tests-the-work.md)), or a small model given the picture alone.
-- The judge gets no standards, no ticket and no design, and the file's name and folder give nothing away.
-- The first question is open: "What is this? First thing that comes to mind."
-- A leading question, such as "Is this a good beard?", is never asked. A model agrees with it, wood or not.
-- The thing is shown as the user meets it, for what it is. A part of it is then cut out by itself, for what it is made of. A whole face makes anything on its chin a beard, and only the cut-out shows that it is wood.
-- The cut-out answers for the material alone, since a good beard without its face is taken for a mat.
-- A second question asks what each part is made of, what feeling it gives, how the things beside each other differ, and which product they belong to.
-- Code or a classifier takes the place of the judge where it was seen to tell a good one from a bad one of the kind. A classifier that only picks from a short list of labels proves little, since a wrong list still gives an answer.
+- The judge has not seen the thing before, and gets no ticket and no design.
+- The judge is asked one open question, with nothing in it that leads, and gives three answers with how sure it is of each ([A Cold Look Judges The Result: The Open Question](a-cold-look-judges-the-result-the-open-question.md)).
 
 ## Against The Design
 
 - The answers are held against the design and its criteria, and the first answer stands as given.
-- A thing named as something else goes back, and so does a material read as another: hair that reads as wood.
+- A thing named as something else goes back, and so does a material that shows up as another in the answers: hair that reads as wood.
 - What a style means to be read loosely, such as a cartoon beard, is asked in that style's terms.
 - Options in a set that the judge cannot tell apart go back.
 - A result that could belong to any product goes back, however clean it is.

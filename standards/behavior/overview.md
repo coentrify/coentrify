@@ -3,6 +3,7 @@
 The Behavior standards: how an agent works and what an agent checks.
 
 - [A Cold Look Judges The Result](a-cold-look-judges-the-result.md) - a fresh agent says what it sees in a result before it knows what was meant, and the design is held against that
+- [A Cold Look Judges The Result: The Open Question](a-cold-look-judges-the-result-the-open-question.md) - three answers with how sure the judge is, from a question that names nothing and offers no choices
 - [A Few Before Many](a-few-before-many.md) - what many things will share is set up with the first of its kind and proven on a few, before the many are made
 - [A Go Before Work Elsewhere](a-go-before-work-elsewhere.md) - never start work in another project, or a session that outlives this one, without an explicit go. "Next is X" names only the topic. Projects come from the director's words, never a recent-folders list
 - [A Maybe Is A Trigger To Investigate](a-maybe-is-a-trigger-to-investigate.md) - an idea the director phrases with uncertainty gets investigated in the same pass, never parked
@@ -16,6 +17,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Build In Passes](build-in-passes.md) - work goes from coarse to fine: the idea, its structure, a proof in the real context, its quality and its detail, each pass gated, and detail never repairs an earlier pass
 - [Code Review Compounds Into Patterns And Sweeps](code-review-compounds-into-patterns-and-sweeps.md) - a review finding is a pattern: a review check or a standard through healing, and a sweep ticket
 - [Communication Boundary](communication-boundary.md) - never contact users or testers or speak for the director. A follow-up only the director can do goes on the director tasks
+- [Concepts Come Before The Design](concepts-come-before-the-design.md) - a few cheap concepts on different ideas, rated against the project and picked by the director, whose reasons build the project's taste
 - [Consolidation Is A Phase Of Its Own](consolidation-is-a-phase-of-its-own.md) - wild growth, such as every page with its own buttons, is brought to one home in a phase that does nothing else
 - [Design By Decomposition](design-by-decomposition.md) - a thing designed in two parts: an approach per part, references from the project's taste and a part tree as its spec, then made from the project's library in stairs, the cheapest step first, and checked against its spec and its source. A craft part rejected twice is researched and rebuilt
 - [Dev Tiers](dev-tiers.md) - the recommended order: build, bugs, debt, features, within the current phase's goal. The director decides, and a pick that skips open bugs or debt gets a reminder

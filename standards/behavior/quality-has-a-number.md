@@ -8,11 +8,12 @@ Asked whether a thing is good, a model says yes. Asked for a bare number, a smal
 
 ## The Score
 
-- The open question comes first, and a thing taken for something else gets no score ([A Cold Look Judges The Result](a-cold-look-judges-the-result.md)).
-- The judge then sees the yardstick, a thing of the kind the director accepted, with its score, and gives the new thing a number on that scale.
-- The question names the kind and the style: a beard, in this drawing style. A cartoon beard is held to cartoon beards.
-- A new judge, a new model included, first scores a good and a bad thing whose verdicts are known, and is used only where it tells them apart.
-- Three runs that differ by more than 10 say the question or the judge is unfit.
+- The open question comes first, and a thing taken for something else gets no score. How sure the judge is of the right answer is kept beside the score ([A Cold Look Judges The Result](a-cold-look-judges-the-result.md)).
+- The judge then sees the yardstick, with its score, and gives the new thing a number on that scale and its reason in a few words.
+- The yardstick is a thing of the kind the director accepted, never one an agent calls good. A wrong yardstick turns the order around: the judge scores the best thing low and says so with the same confidence.
+- The question names what the design asked for and the style: a full beard, in this drawing style. A fine scruffy beard is a poor full one, and more detail than the style has is a fault.
+- A new judge, a new model included, first scores a good and a bad thing the director judged, and is used only where it tells them apart.
+- The score is the middle one of three runs. Runs that land on both sides of the bar settle nothing, and the thing goes to the director.
 - The first of a kind has no yardstick. The director's verdict on it makes one.
 
 ## The Bar
@@ -26,7 +27,7 @@ Asked whether a thing is good, a model says yes. Asked for a bare number, a smal
 ## An Even Level
 
 - A product feels whole when its parts share one level. One great character makes the plain ones beside it look fake.
-- The set is judged together on one sheet: which one falls below the others?
+- The set is judged together on one sheet: which one differs most from the others? The one that differs can be the best of them, so its score beside the yardstick says which side is changed.
 - The weakest are polished first, before anything good is made better.
 - A late addition meets the level of what stands around it, or waits.
 

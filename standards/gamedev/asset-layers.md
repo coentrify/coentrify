@@ -34,6 +34,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 ## The Taste
 
 - The game's taste is the director's, recorded so the agent picks the way the director would: per kind, what fits and what does not, each with its reference and its reason, in `docs/design/taste.md` beside the style.
+- A round of concepts is where most of the taste comes from ([Concepts Come Before The Design](../behavior/concepts-come-before-the-design.md)).
 - A pick the director keeps, overturns or gives joins the taste under its kind, with its reason.
 - Before it picks references for an asset, the agent reads the taste for the asset's kind ([Design By Decomposition](../behavior/design-by-decomposition.md#references)).
 - A taste point that holds for a whole type or the whole game moves up to the blueprint or the style, the highest layer it holds for.
@@ -57,6 +58,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 - An asset is designed as a tree of parts from its approach and its references, each part decided against its parent and its children ([Design By Decomposition](../behavior/design-by-decomposition.md)). The asset's ticket holds its approach, its references and its part tree in its Solution before the build, each part with its why and its qualities, and each leaf with its material and texture, and a hygiene check fails a ticket that builds or reworks an asset without its part tree.
 - A part takes a material or a texture the style's library holds first, and a new one joins the library.
 - The instruction that makes an asset, a prompt or a brief, is written from its layers: the style, the blueprint, the traits, and the qualities and characteristics it aims for, focused on that one asset.
+- What an asset sits on is accepted before the asset is judged: the face before its beard, the room before its chair. A beard is made for the face it sits on, in the detail that face has.
 - A layer can be picked from flavors, where flavors for it exist ([Game Flavors](game-flavors.md)).
 - A blueprint can draw on a reference set, such as the buildings of one real town ([References Stay References](game-design-laws-own-style.md#references-stay-references)).
 - `node node_modules/coentrify/src/tools/scripts/check-assets.mjs` checks the chain: the style fills its fields, every top blueprint links it and fills its lines, every kind's blueprint links its family's, every trait exists, every model answers the configs up its chain under its `## Config`, its states cover its traits, and its page shows no more captures than its set names.
