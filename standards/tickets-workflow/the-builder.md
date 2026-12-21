@@ -1,6 +1,6 @@
 # The Builder
 
-The builder builds one story in a worktree of its own, ticket by ticket, until the story lands. A new thing comes from a fresh agent first ([A New Thing Gets A Ticket Of Its Own](a-new-thing-gets-a-ticket-of-its-own.md)). How the builder builds a ticket is in [Building A Ticket](building-a-ticket.md).
+The builder builds one story in a worktree of its own, ticket by ticket, until the story lands. A new thing comes from a fresh agent first ([Making And Using Are Separate Tickets](making-and-using-are-separate-tickets.md)). How the builder builds a ticket is in [Building A Ticket](building-a-ticket.md).
 
 ## Why
 

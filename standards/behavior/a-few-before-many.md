@@ -38,4 +38,4 @@ One button never seems to need a design system, and neither does the alert after
 - [Build In Passes](build-in-passes.md)
 - [Things Of One Kind Are Consistent](things-of-one-kind-are-consistent.md)
 - [Converge Only Once Proven](../architecture/converge-only-once-proven.md)
-- [A New Thing Gets A Ticket Of Its Own](../tickets-workflow/a-new-thing-gets-a-ticket-of-its-own.md)
+- [Making And Using Are Separate Tickets](../tickets-workflow/making-and-using-are-separate-tickets.md)
