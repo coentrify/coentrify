@@ -27,6 +27,7 @@ An ask is short because the director trusts the rest to be known. A builder hand
 
 - The need is written where the work is tracked: its Why, its acceptance criteria and its Visual Quality in a ticket. The director's own words stay in the log, and what the agent read into them stands under veto.
 - Where the ask makes something new for the user, one criterion at least says what sets the result apart, and fails for a generic answer.
+- Each criterion comes with its test before the build ([The Test Comes Before The Work](the-test-comes-before-the-work.md)).
 - A builder never narrows a criterion, and never takes the ask's words as a way around it. What cannot be met goes back to the conductor before the build goes on.
 - A result that fits the words and misses the need is not done.
 

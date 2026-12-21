@@ -43,6 +43,7 @@ All records sit together under `docs/records/`, one group in the wiki with an `o
 - `docs/records/activity/` - the work done, one file per day ([Activity Log](../records/activity-log.md)).
 - `docs/records/playtests/` - one file per playtest of a game ([Playtest Files](../records/playtest-files.md)).
 - `docs/records/user-tests/` - one file per session with real users ([User Test Files](../records/user-test-files.md)).
+- `docs/records/quality/` - the scores of each kind of thing, one file per kind ([Quality Has A Number](../behavior/quality-has-a-number.md)).
 - `docs/records/changelog/` - one page per version ([Changelog Per Version](../records/changelog-per-version.md)).
 - Any other dated trail a project keeps joins the record folders under `docs/records/`, never at the docs root.
 

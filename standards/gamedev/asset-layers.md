@@ -45,6 +45,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 - A 3D asset passes the sweeps of [3D Model Review](3d-model-review.md) in the test world: its views, its parts against their references, its joints, its round and small parts, and its faces.
 - An asset is placed in the world once it passes in the test world, and a capture from there stands as the proof in its ticket's Done part ([Captures And Reels](captures-and-reels.md)).
 - The made asset's references stand on its page in the docs, where the check against its source is seen. The Done part shows the made asset alone ([The Done Part](../tickets-workflow/the-done-part.md)).
+- An asset is scored in the test world beside the yardstick of its type ([Quality Has A Number](../behavior/quality-has-a-number.md)).
 - The test world stands from the style sample on, and serves every asset type.
 
 ## How To Apply

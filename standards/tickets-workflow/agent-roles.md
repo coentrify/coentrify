@@ -28,6 +28,7 @@ Every message from the director is handled at once, while the work keeps landing
 
 ## The Designer
 
+- Writes what makes the thing good and how that is tried ([The Test Comes Before The Work](../behavior/the-test-comes-before-the-work.md)).
 - Makes the design of a thing before another agent builds it, in a design ticket or in the Solution of the thing's own ticket ([The First Of A Kind Is Shown](the-first-of-a-kind-is-shown.md)).
 
 ## The Tester

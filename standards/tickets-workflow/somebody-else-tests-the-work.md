@@ -8,7 +8,7 @@ A maker tests what was built, by the route it was built for. Somebody else tries
 
 ## What The Tester Gets
 
-- The need and the acceptance criteria, the entry points, and the product running ([The Ask Is Worked Out First](../behavior/the-ask-is-worked-out-first.md)).
+- The need, the acceptance criteria with their tests ([The Test Comes Before The Work](../behavior/the-test-comes-before-the-work.md)), the entry points, and the product running ([The Ask Is Worked Out First](../behavior/the-ask-is-worked-out-first.md)).
 - The builder's report, its Done part and its reasons stay out until the tester has given its own findings.
 - What a person will see gets its cold look first, before the tester reads the criteria ([A Cold Look Judges The Result](../behavior/a-cold-look-judges-the-result.md)).
 

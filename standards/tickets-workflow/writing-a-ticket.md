@@ -36,6 +36,7 @@ A builder can build from the ticket alone.
 
 What must be observably true, from the user's side, for the work to count as done.
 
+- Each criterion can be tried before the build, and fails there ([The Test Comes Before The Work](../behavior/the-test-comes-before-the-work.md)).
 - Where a ticket makes something new for the user, one criterion at least fails for a generic answer ([The Ask Is Worked Out First](../behavior/the-ask-is-worked-out-first.md)).
 - One check per bullet, never compound: "glows while, and stops once" is two criteria.
 - A spec line: the moment, then what you see, "when you open the settings, the volume shows its last value".
