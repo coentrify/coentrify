@@ -23,6 +23,7 @@ Every list is a file in `docs/development/`: `inbox.md`, `todo.md`, `roadmap.md`
 - Move an item to the todo when the director decides to do it soon, or to the roadmap for later.
 - An item still to be workshopped stays in the inbox until the director decides on it.
 - Pull items from the todo into the plan.
+- A new thing an item needs, such as a component or a character, is an item of its own, made first and by itself ([A New Thing Gets A Ticket Of Its Own](../tickets-workflow/a-new-thing-gets-a-ticket-of-its-own.md)).
 - Pull from the bugs and the debt list into the plan as well.
 - Answer "what's next?" with a recommendation from the lists, in the order of [Dev Tiers](../behavior/dev-tiers.md), and the director picks.
 - What counts as a bug or debt of now depends on where the project is in its lifecycle ([Project Lifecycle](../behavior/project-lifecycle.md)).

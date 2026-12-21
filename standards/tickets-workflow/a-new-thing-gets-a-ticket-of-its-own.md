@@ -1,0 +1,41 @@
+# A New Thing Gets A Ticket Of Its Own
+
+A ticket that makes a new thing makes that thing alone, and a fresh agent builds it before the ticket that uses it.
+
+## Why
+
+What an agent holds in its context sets the quality of its work. A character made in the middle of a quest takes whatever attention the quest leaves, and comes out generic.
+
+## What Counts As A New Thing
+
+- A thing is new when the project has none that fits, and it can be named, looked at or used by itself.
+- In a game: a character, a prop, a vehicle, a sound set or a screen.
+- In an app: a component, a service that calls an API, a data page or a dialog.
+- A thing the project holds already is reused, and gets no ticket.
+- A part that only ever lives inside one thing, such as the drawer of a desk, belongs to that thing's ticket.
+
+## Splitting The Ask
+
+- The split is made in refinement: each ask is read for every new thing it names or needs, and each one gets a ticket.
+- A scene with a bench, a TV and a plant, none of them made yet, is four tickets: the bench, the TV, the plant, and the scene that places them.
+- A quest with a new character is two tickets at least: the character, then the quest.
+- A page that shows orders from an API is split the same way: the service that fetches them, each new component, then the page that joins them.
+- The ticket that uses a thing names the thing's ticket under Depends On.
+- A thing several stories need is a small story of its own ([Work Tracking: Blocked Stories](work-tracking-blocked-stories.md)).
+- A new thing found in the middle of a build becomes a ticket first, and is never made on the side.
+
+## Building The Thing
+
+- The conductor starts a fresh agent for the thing, in the story's worktree and on its branch, one agent at work there at a time. The agent ends when its ticket is done.
+- The story's builder takes the tickets that use the thing, and reads its Done part first.
+- The agent's brief holds the thing alone: its ticket, its references, and the pattern or the blueprint of its kind. The story around it stays out.
+- What the story needs of the thing, such as a character that can sit and hand over a letter, stands in the thing's own acceptance criteria.
+- The thing is checked by itself, in the styleguide, the test world or a test of its own, before anything uses it.
+
+## Related
+
+- [Design By Decomposition](../behavior/design-by-decomposition.md)
+- [The Builder](the-builder.md)
+- [Writing A Ticket](writing-a-ticket.md)
+- [Asset Layers](../gamedev/asset-layers.md)
+- [UI Components First](../ui/ui-components-first.md)

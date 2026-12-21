@@ -12,7 +12,7 @@ A story is one layer between the epic and the ticket: the unit the director refi
 - The wiki lists a story's tickets on its page from their `story` field, in three lists: to refine, ready and done. A rework ticket carries a rework mark on the story's page.
 - A story's done list runs newest first, and each line ends with the date and time its ticket was done, read from its landing commit: `` `2026-12-31` `11:23` ``.
 - The director gives a story's go and verdict by its id: `STORY-8 go`, `STORY-8 accepted`.
-- A story is sized to fit one builder's context. A story that does not fit is split in refinement.
+- A story is sized to fit one builder's context, its new things aside. A story that does not fit is split in refinement.
 - A ticket waits only inside its story: its Depends On and its To Refine name tickets of its own story alone, the builder's order. A wait on another story stands on the story's page ([Work Tracking: Blocked Stories](work-tracking-blocked-stories.md)).
 - A hygiene check fails an open ticket whose To Refine or Depends On links an open ticket of another story, and its failure names the fix: the wait moves to the story's page.
 - A story can be blocked on a story, the level the go is given at, for code it builds on alone ([Work Tracking: Blocked Stories](work-tracking-blocked-stories.md)).

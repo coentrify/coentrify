@@ -1,10 +1,10 @@
 # The Builder
 
-The builder builds one story in a worktree of its own, ticket by ticket, until the story lands. How the builder builds a ticket is in [Building A Ticket](building-a-ticket.md).
+The builder builds one story in a worktree of its own, ticket by ticket, until the story lands. A new thing comes from a fresh agent first ([A New Thing Gets A Ticket Of Its Own](a-new-thing-gets-a-ticket-of-its-own.md)). How the builder builds a ticket is in [Building A Ticket](building-a-ticket.md).
 
 ## Why
 
-A story is built whole by one agent, whose context holds that story alone. A builder kept past its landing sits idle while main moves on.
+One agent's context holds one story. A builder kept past its landing sits idle while main moves on.
 
 ## How To Apply
 

@@ -70,7 +70,8 @@ A ticket is ready to be scheduled and built when every one of these holds. The w
 - The ticket's premise was checked against the feature doc and the log: a bug that contradicts a fact the feature doc states is a question for the director, and between two dated words the newest wins.
 - Nothing is left for an agent to make up: no number, name or look the director has not decided or seen under Veto.
 - Every question that decides what gets built is answered.
-- The ticket is the smallest piece that gives an actual feature. Anything larger becomes a story of smaller tickets.
+- The ticket is the smallest piece that gives an actual feature, or one new thing. Anything larger becomes a story of smaller tickets.
+- Every new thing the ticket needs has a ticket of its own ([A New Thing Gets A Ticket Of Its Own](a-new-thing-gets-a-ticket-of-its-own.md)).
 - The ticket belongs to the current phase.
 - The tickets the ticket waits on are named, each of its own story ([Work Tracking: Stories](work-tracking-stories.md)).
 
