@@ -18,6 +18,7 @@ Detail never makes an unclear thing clear, and a decision changed late costs eve
 ## A Pass
 
 - Each pass ends on a gate in the real context: a check, a capture or a playtest, never a look at the parts alone ([Always Verify Before Reporting Done](always-verify-before-reporting-done.md)).
+- The gate is called by an agent other than the maker before the next pass starts, so nothing is dressed up that does not hold yet.
 - A pass that fails its gate is reworked in its own pass, never carried on.
 - A later pass never repairs an earlier one: a structure that does not read goes back to its pass, however much detail waits.
 - A change to the idea goes back to the first pass, its spec, and the passes after it follow.

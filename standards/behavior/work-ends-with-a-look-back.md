@@ -15,6 +15,7 @@ Every piece of work ends with open questions about how it went, and with a chang
 
 ## Answering Them
 
+- Where faults came up on more than one layer, such as the flow and the look, the lowest one names what was never checked before the rest went on top ([What The Eye Catches First](a-suggestion-is-a-signal-what-the-eye-catches-first.md#the-lesson)).
 - The director's messages and the failures are read again first, since an agent remembers the work as smoother than it was.
 - The numbers come from code: how many tries, how many failed runs, how many rounds with the director. What is normal comes from earlier work of the kind.
 - A score of 100 is asked the second question too. Good work has a next step as well.

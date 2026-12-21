@@ -8,23 +8,23 @@ People notice well that something is off, and guess poorly at what would solve i
 
 ## Reading It
 
-- Where the attention went: the harbor, and what somebody was doing or looking at there.
+- Where the attention went, such as one place or one screen, and what somebody was doing or looking at there.
 - What kind of remark it is: about the look, the feel, the use, the pace or the story.
-- What the remark leaves alone: somebody who thinks about fog is not lost and not stuck, so the way there works.
-- The feeling under it, in a word or two: empty, flat, hidden, slow, unsure.
+- What the remark leaves alone: it was perhaps never seen, since the loudest fault catches the eye first ([What The Eye Catches First](a-suggestion-is-a-signal-what-the-eye-catches-first.md)).
+- The feeling under it, read more than one way: what could this mean? Three readings are named, each with how sure the agent is in percent. "He should talk less" can mean that the lines are dull, that the voice grates, or that he talks at the wrong moment.
 
 ## Finding The Cause
 
 - The thing itself is looked at in the state the remark was made on, before anything is proposed.
-- Three causes that could give that feeling are named, each with how sure the agent is, from the craft and from what the project knows. A harbor feels empty because nobody is there, because nothing moves, or because the distance has no depth.
+- For the likeliest reading, the causes that could give it are named from the craft and from what the project knows. A harbor feels empty because nobody is there, because nothing moves, or because the distance has no depth.
 - The cause that also explains earlier remarks wins over one that explains this remark alone.
 - The suggestion is weighed as one of the fixes, as fairly as the agent's own.
+- Where two readings are about as likely and lead to different work, both are tried small, or one open question settles it. No reading is told as a fact.
 - The smallest change that takes away the cause is picked. Moving, removing or showing what stands comes before adding.
 
 ## Answering
 
-- The answer names the feeling, the likely cause and what the agent does about it, and says where the suggestion stands: "The harbor feels empty to you, I think because nobody is there. I'm trying two fishermen and a moving crane, and your fog beside it."
-- The agent speaks from its craft and stays open: a reading of somebody's feeling is a guess, and a wrong one is corrected with a word.
+- The answer gives the likeliest reading as a guess, the next one in a few words, what the agent does about it, and where the suggestion stands: "Is it that the harbor feels empty? Nobody is there. Or does the distance look flat? I'm trying two fishermen and a moving crane, and your fog beside it."
 - The fix is tried small and shown beside the suggestion, and nothing lands before the director wants it ([Align When You Need To Align](align-when-you-need-to-align.md#how-much)).
 - What the director then says settles which cause was right, and goes into the taste with its reason.
 
