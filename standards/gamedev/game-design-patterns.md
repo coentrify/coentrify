@@ -111,7 +111,7 @@ A motion the world makes, with a known start, end and length, follows a curve: i
 - A target that keeps moving takes a follow that reacts to it, in place of a fixed curve.
 - A value with a hard bound, such as a health bar, never overshoots it.
 
-Rests on: [Processing Fluency](../psychology/processing-fluency.md), [Predictability](../psychology/predictability.md).
+Rests on: [Processing Fluency](../psychology/processing-fluency.md).
 
 ## Camera Deadzone
 

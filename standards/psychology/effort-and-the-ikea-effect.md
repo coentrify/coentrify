@@ -11,12 +11,14 @@ Earned progress is worth more to the player than progress handed over, and only 
 - Norton, Mochon and Ariely 2012, The IKEA effect: when labor leads to love, Journal of Consumer Psychology 22(3), 453-460, [doi:10.1016/j.jcps.2011.08.002](https://doi.org/10.1016/j.jcps.2011.08.002). People valued boxes, origami and Lego they built themselves close to an expert's work. The effect vanished when the work was destroyed or left unfinished.
 - Aronson and Mills 1959, The effect of severity of initiation on liking for a group, The Journal of Abnormal and Social Psychology 59(2), 177-181, [doi:10.1037/h0047195](https://doi.org/10.1037/h0047195). The older account, where suffering raised liking. The account rests on one study, and real groups have not shown it well.
 - Kruger, Wirtz, Van Boven and Altermatt 2004, The effort heuristic, Journal of Experimental Social Psychology 40(1), 91-98, [doi:10.1016/S0022-1031(03)00065-9](https://doi.org/10.1016/S0022-1031(03)00065-9). Poems, paintings and armor were rated better when more time and effort seemed to have gone into them.
-- How solid: the IKEA effect is solid. Effort justification is weaker. The effort heuristic rests on a few studies.
+- Pelled, Demetriades and Walter 2025, Labor leads to love, right? A meta-analysis of the IKEA effect, Psychology and Marketing 43(2), 388-400, [doi:10.1002/mar.70064](https://doi.org/10.1002/mar.70064). A moderate effect over 55 effect sizes, steady across tangible and intangible things.
+- Ziano et al. 2023, "The effort heuristic" revisited: mixed results for replications of Kruger et al. (2004)'s Experiments 1 and 2, Collabra: Psychology 9(1), [doi:10.1525/collabra.87489](https://doi.org/10.1525/collabra.87489).
+- How solid: the IKEA effect is solid. Effort justification is weaker. The effort heuristic is mixed: it held for liking and quality, and not for the value in money.
 
 ## Limits
 
 - Neither finding supports grind or punishment as a source of value. The value comes from effort that succeeds.
-- The IKEA effect measured objects. Carrying the IKEA effect to progress in a game is an inference.
+- The IKEA effect was measured mostly on objects. Carrying the IKEA effect to progress in a game is an inference.
 - The effort heuristic is about the effort others see in a maker's work, a separate route from a person's own effort.
 
 ## The Laws On It

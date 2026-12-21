@@ -4,7 +4,7 @@ People form one-sided bonds with figures they meet only through media, and respo
 
 ## Why
 
-A companion, an ally or a rival works through the bond a player forms with it, and no law covers that bond yet.
+A companion, an ally or a rival works through the bond a player forms with it.
 
 ## The Evidence
 

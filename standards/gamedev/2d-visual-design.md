@@ -8,12 +8,13 @@ A scene lands right the first time, without a round of feedback.
 
 ## Perspective
 
-- One horizon and its vanishing points per scene: every object is drawn in them.
+- A scene keeps one projection, and every object is drawn in it. A top-down, isometric or side-on scene has no vanishing point, and its parallel lines stay parallel.
+- The rules on vanishing points hold for a scene in linear perspective: one horizon and its vanishing points for every object.
 - Verticals stay vertical, and the top and bottom edges of a standing object run to the vanishing point, never tilted on their own.
 - A space seen inside another, such as a room through a doorway, takes the outer room's vanishing point.
 - Repeated elements in depth (lights, tiles, a ceiling grid) shrink and converge together, their lines meeting in one point.
 - A pattern on a floor or a ceiling is foreshortened with its surface.
-- The check before landing: the scene's perspective lines drawn over a capture, every edge tested against them.
+- The check before landing: the lines of the scene's projection drawn over a capture, every edge tested against them.
 
 ## Layered Figures
 

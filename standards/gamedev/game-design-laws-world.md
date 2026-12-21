@@ -76,7 +76,7 @@ A set of props recurs in every area of the world, such as its bins, its signs, i
 - The game's own brands ride on the recurring props, such as a soda on every vending machine, and carry the game's voice into every area ([Content Template](content-template.md)).
 - A recurring prop varies per copy within its look ([Dequantization](game-design-laws-own-style.md#dequantization)).
 
-Rests on: [Unity In Variety](../psychology/unity-in-variety.md), [Processing Fluency](../psychology/processing-fluency.md), [Predictability](../psychology/predictability.md).
+Rests on: [Unity In Variety](../psychology/unity-in-variety.md), [Processing Fluency](../psychology/processing-fluency.md).
 
 ## Related
 

@@ -20,7 +20,7 @@ The Psychology standards: findings about people that the game laws rest on, each
 - [Hedonic Adaptation](hedonic-adaptation.md) - the feeling of a gain fades, and a break restores it
 - [Loss Aversion](loss-aversion.md) - a loss weighs about twice a gain, on average
 - [Luminance Contrast](luminance-contrast.md) - text is legible by its difference in brightness from what lies behind it
-- [Memory Reconsolidation](memory-reconsolidation.md) - a recall reopens a memory when what happens differs a little from what was expected, and it is stored again, stronger. A large difference starts a new memory
+- [Memory Reconsolidation](memory-reconsolidation.md) - a recall reopens a memory when what happens differs a little from what was expected, and it is stored again, stronger. A large difference starts a new memory. Mixed evidence in people
 - [Motion Onset](motion-onset.md) - a movement that starts draws the eye, and steady motion does not
 - [Narrative Transportation](narrative-transportation.md) - absorption into a story, fiction as much as fact
 - [Optimal Arousal](optimal-arousal.md) - too little stimulation bores and too much repels, with a peak that differs per person
@@ -39,12 +39,12 @@ The Psychology standards: findings about people that the game laws rest on, each
 - [Reward Prediction Error](reward-prediction-error.md) - a reward better than expected stirs dopamine, and one as expected stirs nothing new
 - [Rewards And Feedback](rewards-and-feedback.md) - expected rewards and controlling feedback lower intrinsic motivation, and feedback that informs raises it
 - [Scarcity](scarcity.md) - scarce things are valued more, when the scarcity is noticed
-- [Shared Experience](shared-experience.md) - a shared experience is felt more strongly, and hardship binds
+- [Shared Experience](shared-experience.md) - people seek to share experiences, and sharing can strengthen the feeling and the bond. Mixed evidence
 - [Similarity](similarity.md) - people are drawn to those like them
 - [Spatial Memory](spatial-memory.md) - people learn where controls are and go there from memory, so a layout keeps its places
 - [The Goal Gradient](the-goal-gradient.md) - effort rises as a goal comes near
 - [The Peak-End Rule](the-peak-end-rule.md) - a short experience is remembered by its peak and its end
 - [The Power Law Of Forgetting](the-power-law-of-forgetting.md) - a memory fades as a power of the time since its last use, and each use adds strength
 - [Unity In Variety](unity-in-variety.md) - a design pleases most with unity and variety at once, and unity weighs more. Moderate evidence
-- [Variable Reward Schedules](variable-reward-schedules.md) - unpredictable rewards keep behavior up, and drive compulsion when paid and random
+- [Variable Reward Schedules](variable-reward-schedules.md) - unpredictable rewards keep behavior up, and spending on paid random ones goes with problem gambling
 - [Wanting Apart From Liking](wanting-apart-from-liking.md) - wanting and liking run on separate systems

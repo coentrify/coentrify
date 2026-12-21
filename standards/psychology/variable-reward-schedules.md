@@ -1,6 +1,6 @@
 # Variable Reward Schedules
 
-A reward that comes after an unpredictable number of actions keeps behavior high and steady, and slow to fade. The same variable schedule is what makes paid random rewards compulsive.
+A reward that comes after an unpredictable number of actions keeps behavior high and steady, and slow to fade. Spending on paid random rewards goes with problem gambling, and the cause is not settled.
 
 ## Why
 

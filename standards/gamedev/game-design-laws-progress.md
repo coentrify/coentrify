@@ -82,7 +82,7 @@ Rests on: [The Goal Gradient](../psychology/the-goal-gradient.md).
 
 Good art has an implicit cadence, and without it there is no harmony ([In Harmony](game-design-laws-own-style.md#in-harmony)). Play runs on a groove: a beat of loops and rewards the player comes to expect, nested in larger ones, bigger and bigger. The first loop is small and teaches the mechanics in miniature ([Adopt, Repeat, Confirm (ARC)](game-design-laws-guidance.md#adopt-repeat-confirm-arc)), and the loop expands as the game goes on. As the mechanics grow familiar, time moves faster and the player has more patience for the next reward, and each reward comes bigger, or feels bigger, to land the same. A steady groove leaves room for a solo that colors it in.
 
-Rests on: [Reward Prediction Error](../psychology/reward-prediction-error.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md), [Reference Dependence](../psychology/reference-dependence.md), [Cognitive Load](../psychology/cognitive-load.md), [Predictability](../psychology/predictability.md).
+Rests on: [Reward Prediction Error](../psychology/reward-prediction-error.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md), [Reference Dependence](../psychology/reference-dependence.md), [Cognitive Load](../psychology/cognitive-load.md).
 
 ## No Softlock
 
