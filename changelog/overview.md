@@ -2,6 +2,7 @@
 
 What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
 
+- [0.8.14](0.8.14.md) - the work toward 0.8.14
 - [0.8.13](0.8.13.md) - branching as flavors, and a Steam module with its upload guard and store pack check
 - [0.8.12](0.8.12.md) - a trunk setting, the log alone check, autostash refused, local builder branches, and the shipped build checked packed
 - [0.8.11](0.8.11.md) - instructions on an output state what it holds, never what it leaves out
