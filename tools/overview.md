@@ -47,6 +47,8 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Reload Core Rules](specs/reload-core-rules.md) - prints the Core Rules after a compaction, whole and under a hook's cap, and names the rest by path
 - [Refuse Wrap-Up Questions](specs/refuse-wrap-up-questions.md) - refuses answer buttons at the end of a turn
 - [Memory Gate](specs/memory-gate.md) - refuses a write into the harness's own memory folder, and points the knowledge to the repository
+- [Steam Upload Guard](specs/steam-upload-guard.md) - checks `steam.json` before a game's upload to Steam, refuses an unset or repeated ID and a work branch, maps a branch or a version's tag to its Steam branch, and prints what the upload sends
+- [Steam Store Pack Check](specs/steam-store-pack-check.md) - holds a game's Steam store pack to the sizes table of Steam Store Assets
 
 ## Specs
 
