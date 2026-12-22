@@ -8,7 +8,7 @@ A small ticket on its fifth try is in trouble, and the first nose anybody makes 
 
 ## The Size
 
-- The sizes are small, medium, large and too large. A ticket too large is split.
+- The sizes are small, medium, large and too large. A ticket too large is split, and a large one is split wherever it can be ([Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md)).
 - A size is never hours, tokens or money, and is never added up into a date. Agents guess time badly, and compare well.
 - The agent names a landed ticket that is about as big: "Medium, like the wardrobe." A project without one starts from a guess, and corrects it after a few.
 - The size stands in the ticket's `size` field, and its reason in a few words under Risks where it is large.
