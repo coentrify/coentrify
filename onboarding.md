@@ -52,6 +52,7 @@ An existing project does not get all its specs and tests written first.
 
 - New work is specified and tested from the first day.
 - Existing parts are documented when the work touches them.
+- An old plan or list is dropped once each open ask on it has a place in the project's workflow. An ask to make something is open until that thing stands, however settled its content is ([Processing The Ideas](standards/tickets-workflow/processing-the-ideas.md)).
 - Wild growth, such as every page with its own buttons and no style guide, is named to the director, with a phase to bring it together as the proposal ([Consolidation Is A Phase Of Its Own](standards/behavior/consolidation-is-a-phase-of-its-own.md)).
 - A stack no module covers is named too, and its patterns are researched as the work meets them ([Research What No Standard Covers](standards/behavior/research-what-no-standard-covers.md)).
 - A conflict or a question about the product is surfaced for the stakeholders.
@@ -150,7 +151,7 @@ Where the project adopts [Name The Session After Its Project](standards/behavior
 
 ### The Decisions
 
-`standards/decisions.md` holds the reasoning behind the choices, in free form: why a standard was adopted or customized, and what to revisit later, such as a module to adopt once the project switches stack.
+`standards/decisions.md` holds the reasoning behind the choices, in free form: why a standard was adopted or customized, and what to revisit later, such as a module to adopt once the project switches stack. A standard or a module that was offered and waits for the director's answer stands under `## Offered`, so no offer drops out of sight.
 
 ### Personal Content
 

@@ -74,3 +74,16 @@ test('an adoption refuses while a file it writes has changes not committed, nami
   assert.equal(result.status, 1);
   assert.match(result.output, /not committed: standards\/ui\/overview\.md\. Commit them first/);
 });
+
+test('the plan names a new standard of a module the project did not adopt, on one line per module', () => {
+  const [oldLogs, newLogs] = [OLD, SOURCE].map((source) => `${source}/standards/logs`);
+  project = setUp('0.1.0').commit({
+    [`${oldLogs}/daily.md`]: page('Daily'),
+    [`${newLogs}/daily.md`]: page('Daily'),
+    [`${newLogs}/weekly.md`]: page('Weekly'),
+    [`${newLogs}/yearly.md`]: page('Yearly'),
+  });
+  const { output } = project.run('coentrify-update.mjs');
+  assert.match(output, /New in a module the project did not adopt, [^\n]*: 1\n- logs: weekly, yearly\n/);
+  assert.match(output, /New modules, worth considering: 0\n/);
+});

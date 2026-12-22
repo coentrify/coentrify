@@ -24,6 +24,7 @@ A pile of a hundred ideas stays findable, and nothing fixes a phase or a design 
 - Everything else waits until its phase is next, or starts earlier where its phase allows it, as a game's lore does ([Work Tracking: Phases](work-tracking-phases.md)). Then the waiting ideas are processed per topic, never per entry, only as deep as the phase's gate needs: every entry of the topic that the gate needs is read, what stands now is kept, and a conflict goes to the director.
 - Before a topic's ticket is refined, each entry it would read is sorted: what its phase decides, or Content. The ticket's acceptance criteria name only what its phase decides.
 - A topic is processed under a ticket of its phase, such as a game's Lore or Game ticket, and ends in a decided doc with the director's verdict.
+- An ask to make something, such as a page or a picture, is settled only once that thing stands. The ask leaves the dump or an old plan once a ticket carries it, however settled its content is. A line in a list of vetoes carries nothing.
 - A processed part leaves the dump and its category pages, apart from a decided entry's line while a detail about it waits. The dump shrinks toward empty, and new ideas keep coming in.
 
 ## Related

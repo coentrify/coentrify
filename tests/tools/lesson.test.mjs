@@ -106,3 +106,22 @@ test('a second lesson on an open kind refuses, and one on a judged kind replaces
   assert.match(read(), /the frame was drawn after the door/);
   assert.match(read(), /^# Lessons\n\n## Windows\n[\s\S]*- Judged: open\n\n## Doors\n/);
 });
+
+test('its writer corrects an open lesson with --correct, which prints the old one, and nobody else does', () => {
+  const correct = (changes) => project.run('lesson.mjs', 'write', PAGE, ...flags({ ...LESSON, ...changes }), '--correct');
+  assert.equal(correct().status, 1);
+  assert.equal(existsSync(join(project.root, PAGE)), false);
+  write();
+  const before = read();
+  assert.match(write().output, /--correct/);
+  const other = correct({ by: 'builder-2' });
+  assert.equal(other.status, 1);
+  assert.equal(read(), before);
+  const own = correct({ cause: 'the frame was drawn after the door' });
+  assert.equal(own.status, 0, own.output);
+  assert.match(own.output, /corrected[^\n]*:\n## Doors\n[\s\S]*no door was held beside a person/);
+  assert.equal(read().match(/^## Doors$/gm).length, 1);
+  assert.match(read(), /the frame was drawn after the door[\s\S]*- Judged: open\n$/);
+  judge('kept: docs/design/door.md');
+  assert.equal(correct().status, 1);
+});

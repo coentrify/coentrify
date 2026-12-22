@@ -52,7 +52,8 @@ With `update` on `automatic`, the director's setting in `coentrify.json`, the se
 - Apply each migration the plan prints that is for the project, oldest first, and name each in the report. A line the project already meets is skipped.
 - Report the changes for a customized standard, and a standard renamed, moved or removed at the source.
 - `--apply` adopts the new standards the plan names as required, as part of the update, since a tracked standard now rests on each, and the report names them. A required standard that shares its name with one of the project's own is shown to the director.
-- Suggest the new standards and modules worth adopting, by name, and surface one that has the same name as one of the project's own.
+- Suggest the new standards and modules worth adopting, by name, the ones in a module the project did not adopt included, and surface one that has the same name as one of the project's own.
+- Each suggestion stands under `## Offered` in `standards/decisions.md` until the director answers, with the version that brought it. A yes is adopted, a no moves to the decisions with its reason, and every update's report names what still waits there.
 - Once the update is committed, adopt the new standards and modules the director accepts in one call, `node node_modules/coentrify/src/tools/scripts/coentrify-update.mjs --adopt <module>[/<standard>]...`. The script copies the adopted standards in with their budget entries, lists them as `tracked`, and brings the links to them back in the tracked standards.
 - An ok in a later session is adopted with the same `--adopt` call, while the project is at the installed version. Work in flight may stay, unless it changes a file the adoption writes.
 - Add the link to an adopted standard by hand in each customized standard the script names, where its source links the adopted one.

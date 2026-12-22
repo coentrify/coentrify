@@ -2,13 +2,13 @@
 // Lesson: writes what a piece of work taught in one fixed form, and records what somebody else judged of it.
 //
 // usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text>
-//                                --better <text> --change <page, ticket or "none: reason">
+//                                --better <text> --change <page, ticket or "none: reason"> [--correct]
 //        lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason">
 //
 // Run from the root of the project. The page is the lessons page, or a ticket with a "### Learned" heading. A lesson
 // is a heading with its kind and a line per part, its last one "Judged: open" until it is judged. Writing a lesson
 // takes away the judged ones of its kind, so a page holds what is open and the last lesson of each kind, and prints
-// the one it replaces. It refuses an empty part, a cause or a change that is only a resolve to be careful, a change
+// the one it replaces. With --correct its writer writes an open lesson again, in full. It refuses an empty part, a cause or a change that is only a resolve to be careful, a change
 // that names no place, a judge who wrote the lesson, and in a ticket a verdict that names a commit. A refusal changes nothing.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -20,12 +20,13 @@ const TITLE = '# Lessons';
 const LEARNED = '### Learned';
 const RULE = '(Work Ends With A Look Back: The Lesson)';
 const USAGE =
-  'usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --better <text> --change <page, ticket or "none: reason">\n' +
+  'usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --better <text> --change <page, ticket or "none: reason"> [--correct]\n' +
   '       lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason">';
 const PARTS = {
   write: ['kind', 'by', 'score', 'happened', 'cause', 'better', 'change'],
   judge: ['kind', 'by', 'verdict'],
 };
+const CORRECT = 'correct';
 const OPEN = '- Judged: open';
 const WRITTEN = /^- Written: (\d{4}-\d{2}-\d{2} \d{2}:\d{2}), by (.+)$/m;
 const HEADING = /^#{1,6} /;
@@ -87,12 +88,16 @@ function read(action) {
   let parsed;
   try {
     const options = Object.fromEntries(PARTS[action].map((name) => [name, { type: 'string' }]));
+    if (action === 'write') {
+      options[CORRECT] = { type: 'boolean' };
+    }
     parsed = parseArgs({ args: process.argv.slice(3), options, allowPositionals: true });
   } catch (error) {
     console.error(`lesson: ${error.message}\n${USAGE}`);
     throw new Exit(2);
   }
-  const { values, positionals } = parsed;
+  const { [CORRECT]: correct = false, ...values } = parsed.values;
+  const { positionals } = parsed;
   if (positionals.length !== 1) {
     console.error(`lesson: ${USAGE}`);
     throw new Exit(2);
@@ -102,10 +107,10 @@ function read(action) {
   if (missing.length > 0) {
     refuse(`${missing.map((name) => `--${name}`).join(', ')} ${missing.length === 1 ? 'is' : 'are'} empty. A lesson answers every part.`);
   }
-  return { page: positionals[0], given };
+  return { page: positionals[0], given, correct };
 }
 
-function write({ page, given }) {
+function write({ page, given, correct }) {
   const { kind, by, score, happened, cause, better, change } = given;
   if (!SCORE.test(score)) {
     refuse('--score is a whole number from 0 to 100.');
@@ -119,8 +124,12 @@ function write({ page, given }) {
   }
   const text = existsSync(page) ? readFileSync(page, 'utf8') : `${TITLE}\n`;
   const before = lessons(text).filter((lesson) => same(lesson.kind, kind));
-  if (before.some((lesson) => lesson.open)) {
-    refuse(`a lesson on ${kind} is still open. Have it judged first, or name this one's kind closer.`);
+  const open = before.find((lesson) => lesson.open);
+  if (correct && (open === undefined || !same(open.by, by))) {
+    refuse(`${page} holds no open lesson on ${kind} by ${by}. Only its writer corrects a lesson, and only until it is judged.`);
+  }
+  if (!correct && open !== undefined) {
+    refuse(`a lesson on ${kind} is still open. Have it judged first, or name this one's kind closer. Its writer corrects it with --${CORRECT}.`);
   }
   const lines = text.split('\n');
   for (const { start, end } of before.toReversed()) {
@@ -136,7 +145,7 @@ function write({ page, given }) {
   mkdirSync(dirname(page), { recursive: true });
   writeFileSync(page, `${head}\n\n${block.join('\n')}\n${tail === '' ? '' : `\n${tail}\n`}`);
   for (const lesson of before) {
-    console.log(`lesson: the last one on ${kind} was, so ask whether its change was too weak:\n${lesson.body}\n`);
+    console.log(`lesson: ${correct ? 'corrected, the one before read' : `the last one on ${kind} was, so ask whether its change was too weak`}:\n${lesson.body}\n`);
   }
   console.log(`lesson: written in ${page}. Somebody other than ${by} judges it: the conductor, or a fresh agent for the conductor's own.`);
 }

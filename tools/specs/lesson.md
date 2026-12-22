@@ -5,7 +5,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 ## The Base Script
 
 - `tools/scripts/lesson.mjs` in the installed package is the script, run from the root of the project. An update brings every change to the script.
-- `node node_modules/coentrify/src/tools/scripts/lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --better <text> --change <page, ticket or "none: reason">` writes a lesson.
+- `node node_modules/coentrify/src/tools/scripts/lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --better <text> --change <page, ticket or "none: reason">` writes a lesson. With `--correct` its writer writes an open lesson again, every part in full.
 - `node node_modules/coentrify/src/tools/scripts/lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason">` records its verdict.
 - A project that needs a script of its own marks `lesson` as `customized` under `checks` in `coentrify.json` and runs its own. An update then reports each change to the base script.
 - The cases under The Check run against the base script in coentrify's own tests.
@@ -18,6 +18,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 - The script refuses an empty part, a score that is no whole number from 0 to 100, and a cause or a change that is only a resolve, such as "be more careful".
 - A change names a link, a path or a ticket's id, or reads `none:` with a reason of four words or more.
 - A second lesson on a kind refuses while the first is open. Written after the verdict, it takes the place of the one before it, which the script prints.
+- With `--correct` the new text takes the place of the writer's own open lesson on the kind, and the script prints the old one. Another name, a judged lesson and no lesson each refuse. Nothing withdraws a lesson: one that turns out wrong is dropped by its judge.
 - A verdict refuses from the name that wrote the lesson, without an open lesson of the kind, and where it is neither `kept:` with a link, a path, a ticket's id or a commit, nor `dropped:` with a reason of four words or more.
 - In a ticket a verdict that names a commit refuses, since a Done part holds no hash.
 - A refusal changes nothing.
@@ -32,3 +33,4 @@ The base script that writes a lesson in one form and records its verdict, and it
 - A verdict with no place, no reason or no open lesson refuses.
 - A verdict that names a commit refuses in a ticket and passes on the lessons page.
 - A second lesson on an open kind refuses, and one on a judged kind replaces it and prints it.
+- `--correct` replaces the writer's open lesson and prints the old one, and refuses for another name, a judged lesson and a page without one.

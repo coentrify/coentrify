@@ -17,7 +17,7 @@
 // - a standard that was renamed, moved or removed at the source
 // - a new standard that a replaced tracked standard now links to, which --apply adopts, unless it shares its
 //   name with a standard of the project's own
-// - a new standard in a module the project adopted, and a new module, worth considering
+// - a new standard in a module the project adopted, one in a module it did not adopt, and a new module, worth considering
 // - the overview line of a customized standard that changed, to show the director
 // - a tool spec that changed, so the project rebuilds what it built from it, apart from the spec of a base
 //   script the project runs tracked, which the update itself brings
@@ -567,6 +567,11 @@ const freshModules = [...new Set(added.map(([module]) => module))]
   .filter((module) => !(module in config.modules) && !isFolder(`${old}/${STANDARDS}/${module}`))
   .sort();
 
+// The new standards of the modules the project left out, by module, so an update names each of them somewhere.
+const freshElsewhere = Object.entries(Object.groupBy(added, ([module]) => module))
+  .filter(([module]) => !(module in config.modules) && !freshModules.includes(module))
+  .sort(([one], [other]) => one.localeCompare(other));
+
 const lineReplace = [];
 const lineReport = [];
 for (const module of [...modules.keys()].sort()) {
@@ -629,6 +634,10 @@ for (const [module, name] of required) {
 console.log(`\nNew in an adopted module, worth considering: ${fresh.length}`);
 for (const [module, name] of fresh) {
   console.log(`- ${module}/${name}, ${title(current, `${STANDARDS}/${module}/${name}.md`)}`);
+}
+console.log(`\nNew in a module the project did not adopt, worth considering where the decisions leave room for it: ${freshElsewhere.length}`);
+for (const [module, standards] of freshElsewhere) {
+  console.log(`- ${module}: ${standards.map(([, name]) => name).join(', ')}`);
 }
 console.log(`\nNew modules, worth considering: ${freshModules.length}`);
 for (const module of freshModules) {

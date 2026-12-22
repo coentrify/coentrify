@@ -7,8 +7,8 @@
 // from coentrify.json, and the log stands in records/log/ under it. The page is picked by the DEV day's
 // date: before 04:00 local time the date is the day before, so a session past midnight stays on its page. A
 // page that does not exist yet opens with its H1, the date and its DEV day, # 2026-09-14 - DEV day 6. The DEV
-// day is counted from git, from the date of the page that carries DEV day 1: the days with a commit since,
-// each turning at 04:00, with the new day counted. A log without such a page starts at DEV day 1. The script
+// day goes on from the newest page that carries one: its day, the days with a commit since, each turning at
+// 04:00, and the new day itself. A log without such a page starts at DEV day 1. The script
 // appends the time heading from the clock, ## HH:MM, and prints the page, for the agent to write the entry
 // under it. When the page's last time heading already carries the minute, it appends nothing, so one minute
 // stays one entry with one anchor, and the agent writes the next message under that entry. --at stands in for the clock. --help prints the usage, and any other argument refuses, both
@@ -25,7 +25,7 @@ const USAGE = 'usage: log-append.mjs [--at <YYYY-MM-DDTHH:MM>], which appends th
 const DAY_TURNS_AT_HOUR = 4;
 const HOUR = 60 * 60 * 1000;
 const PAGE = /^(\d{4}-\d{2}-\d{2})\.md$/;
-const FIRST_DAY = /^# (\d{4}-\d{2}-\d{2}) - DEV day 1\s*$/m;
+const DEV_DAY = /^# \d{4}-\d{2}-\d{2} - DEV day (\d+)\s*$/m;
 const MARKDOWN = '.md';
 const TIME_HEADING = /^## \d{2}:\d{2}\s*$/gm;
 
@@ -57,24 +57,31 @@ function clock() {
   return at;
 }
 
-// The DEV day of a date: the date of the page that carries DEV day 1, the days with a commit since, and the
-// new day itself.
+// The DEV day of a date: the day of the newest page before it that carries one, the days with a commit since,
+// and the new day itself. A history cut short, such as a shallow clone's, still holds the days since that page.
 function devDay(folder, today) {
-  const pages = existsSync(folder) ? readdirSync(folder).filter((file) => PAGE.test(file)) : [];
-  const first = pages
-    .map((file) => readFileSync(join(folder, file), 'utf8').match(FIRST_DAY)?.[1])
-    .find(Boolean);
-  if (first === undefined || first >= today) {
-    return 1;
+  const dates = (existsSync(folder) ? readdirSync(folder) : [])
+    .map((file) => file.match(PAGE)?.[1])
+    .filter((date) => date !== undefined && date < today)
+    .sort()
+    .reverse();
+  for (const newest of dates) {
+    const day = readFileSync(join(folder, `${newest}${MARKDOWN}`), 'utf8').match(DEV_DAY)?.[1];
+    if (day !== undefined) {
+      return Number(day) + commitDays(newest, today) + 1;
+    }
   }
-  const committed = new Set(
-    git(['log', '--format=%at'])
-      .split('\n')
-      .filter(Boolean)
-      .map((seconds) => devDateOf(new Date(Number(seconds) * 1000)))
-      .filter((date) => date > first && date < today),
-  );
-  return 1 + committed.size + 1;
+  return 1;
+}
+
+// The days with a commit between two dates, neither counted.
+function commitDays(from, to) {
+  const days = git(['log', '--format=%at'])
+    .split('\n')
+    .filter(Boolean)
+    .map((seconds) => devDateOf(new Date(Number(seconds) * 1000)))
+    .filter((date) => date > from && date < to);
+  return new Set(days).size;
 }
 
 const moment = clock();

@@ -83,3 +83,18 @@ test('a minute the last heading carries gets no second heading, and the next min
   append('2026-09-14T15:22');
   assert.match(read(page), /A request\.\n\n## 15:22\n$/);
 });
+
+test('without a page of DEV day 1, the count goes on from the newest page that carries a DEV day', () => {
+  project = new Project()
+    .commitAt('2026-09-13T10:00', { [`${LOG}/2026-09-10.md`]: '# 2026-09-10 - day 7\n', [`${LOG}/2026-09-12.md`]: '# 2026-09-12 - DEV day 14\n', [FIRST]: '# 2026-09-13 - DEV day 15\n' })
+    .commitAt('2026-09-14T12:00', { 'a.md': '# A\n' });
+  append('2026-09-15T10:00');
+  assert.match(read(`${LOG}/2026-09-15.md`), /^# 2026-09-15 - DEV day 17\n/);
+});
+
+test('a history cut short, such as a shallow clone, leaves the count standing', () => {
+  project = new Project()
+    .commitAt('2026-09-13T10:00', { [`${LOG}/2026-08-01.md`]: '# 2026-08-01 - DEV day 1\n', [FIRST]: '# 2026-09-13 - DEV day 30\n' });
+  append('2026-09-14T10:00');
+  assert.match(read(`${LOG}/2026-09-14.md`), /^# 2026-09-14 - DEV day 31\n/);
+});
