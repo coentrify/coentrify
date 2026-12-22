@@ -9,7 +9,14 @@ The versions on the way to 1.0.
 - 0.3.x - autonomy as an opt-in: the agent directs and the director is a stakeholder, piloted on games
 - 0.4.x - filings from prototyping a game on a dev machine
 - 0.5.0 - base scripts for the checks of the default tracking, which a project can override, in place of a spec each project builds
-- 1.0.0 - the director is happy with the whole
+- 1.0.0 - a couple of projects run on coentrify for two stable weeks, and the director is happy with the whole
+
+## The Bar For 1.0
+
+- A couple of real projects run on coentrify at the same time, such as a game and a tool.
+- For two weeks, their filings are small: none stops an agent, and no update breaks a project.
+- In those weeks, the agents come to the director to judge, decide or play, and for nothing else.
+- The director is happy with the whole.
 
 ## Next
 
@@ -26,4 +33,5 @@ The versions on the way to 1.0.
 
 ## After 1.0
 
+- Strangers try coentrify: people who never directed an agent each make something of their own, with no help from the director.
 - A release candidate on npm's `next` tag for a version that changes a base script or asks for a migration, which a project updates to on a branch before the release.
