@@ -33,7 +33,7 @@ test('a lesson is written in the form, on a new page and under the ones that sta
   assert.equal(write().status, 0);
   assert.match(
     read(),
-    /^# Lessons\n\n## Doors\n\n- Written: \d{4}-\d{2}-\d{2} \d{2}:\d{2}, by builder-1\n- Score: 60\n- Happened: two of two .*\n- Cause: no door .*\n- Ask first: Who walks .*\?\n- Ten higher: one look .*\n- Change: docs\/design\/door\.md, .*\n- Judged: open\n$/,
+    /^# Lessons\n\n## Doors\n\n- Written: \d{4}-\d{2}-\d{2} \d{2}:\d{2}, by builder-1\n- Score: 60\n- Happened: two of two .*\n- Cause: no door .*\n- Question: Who walks .*\?\n- Ten higher: one look .*\n- Change: docs\/design\/door\.md, .*\n- Judged: open\n$/,
   );
   assert.equal(write({ kind: 'Windows' }).status, 0);
   assert.match(read(), /- Judged: open\n\n## Windows\n\n- Written: /);
@@ -67,7 +67,7 @@ test('no change passes with a reason, and refuses without one', () => {
 
 test('a lesson without a question that would have helped says why', () => {
   assert.equal(write({ question: 'none: the frame broke in transport' }).status, 0);
-  assert.match(read(), /- Ask first: none: the frame broke in transport\n/);
+  assert.match(read(), /- Question: none: the frame broke in transport\n/);
 });
 
 test('the writer never judges, and another name does', () => {

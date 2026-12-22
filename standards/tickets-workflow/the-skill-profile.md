@@ -11,7 +11,6 @@ An agent cannot tell that it is bad at beards. The last three beards that looked
 - A line holds the kind, how agents do at it, how that showed, its known fault, and its way.
 - "Sound effects: poor, three of three turned down, thin and metallic. Way: found in a licensed library, never generated."
 - "Hair: fair, looks like wood from near. Way: made by an agent, with the wood question asked by the tester, and always shown to the director."
-- A line also holds the questions its lessons kept, at most three: "Ask first: from how far is this hair seen, and by whom?" ([The Question To Ask First](../behavior/work-ends-with-a-look-back-the-question-to-ask-first.md)).
 - "Settings pages: good, nine of nine accepted. Way: a simpler model, after the example."
 
 ## The Ways
@@ -35,7 +34,6 @@ An agent proposes a way with its cost. Buying something or asking a person is th
 ## Where It Is Read
 
 - In refinement, before a ticket gets its size and its maker ([A Ticket Has A Size](a-ticket-has-a-size.md)).
-- By the maker, who answers the questions of its kind before the first try.
 - By the tester, who looks for the known fault first.
 - When a concept rests on something agents do badly, the director hears so before the pick.
 

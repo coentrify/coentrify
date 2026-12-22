@@ -15,16 +15,16 @@ Whoever did the work knows what happened, and is the worst judge of what it prov
 - Score: 55
 - Happened: three of three sounds turned down, "thin and metallic"
 - Cause: nobody listened to a reference before the first try
-- Ask first: What does a real one sound like, and where can the director hear it?
+- Question: what does a real one sound like?
 - Ten higher: one sound picked with the director before the rest
-- Change: docs/workspace/skills.md, sounds are found and never generated
+- Change: docs/workspace/skills.md, sounds are found and never generated, each beside a real one
 - Judged: kept: docs/workspace/skills.md, by conductor
 ```
 
 - The heading is the kind of work, so the next one of the kind finds it.
 - Happened holds what was seen: the director's words, a count, a failed run. An opinion is no evidence.
 - Cause names what was missing, a step, a check, a reference or a rule, and never somebody's lack of care. The question is what would have caught it whoever had done the work.
-- Ask first is the question that would have shown the cause before the first try ([The Question To Ask First](work-ends-with-a-look-back-the-question-to-ask-first.md)).
+- Question is the one that would have shown the cause before the first try. The change makes the system answer it ([The Question](work-ends-with-a-look-back-the-question.md)).
 - Ten higher is one concrete thing that would have made the first try better.
 - Change names the place the next agent reads, and what it should say there. Where nothing should change, the part reads `none:` and the reason.
 - Something that went better than usual takes the same form.

@@ -12,7 +12,7 @@ Every piece of work ends with open questions about how it went, and with a chang
 - What would have made it ten points higher?
 - What does the director say about it, in their own words?
 - Which part took the most tries, and how many would be normal?
-- What could have been asked before the start that would have shown it ([The Question To Ask First](work-ends-with-a-look-back-the-question-to-ask-first.md))?
+- Which question, answered before the start, would have led to a better result ([The Question](work-ends-with-a-look-back-the-question.md))?
 
 ## Answering Them
 
@@ -34,7 +34,7 @@ Every piece of work ends with open questions about how it went, and with a chang
 
 ## The Lesson
 
-- The look back ends in a lesson, in one form: what happened, its cause, the question to ask first, what would have made it ten points higher, and the change ([The Lesson](work-ends-with-a-look-back-the-lesson.md)).
+- The look back ends in a lesson, in one form: what happened, its cause, the question nobody asked, what would have made it ten points higher, and the change ([The Lesson](work-ends-with-a-look-back-the-lesson.md)).
 - Whoever did the work writes the lesson, and somebody else judges whether it is true and worth its change.
 - A ticket keeps its lesson in its Done part, and a story's last landing looks back on the whole story ([The Done Part](../tickets-workflow/the-done-part.md)).
 - The report to the director leaves the lesson out, apart from a change made under veto.

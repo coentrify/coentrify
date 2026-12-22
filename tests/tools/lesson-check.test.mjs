@@ -46,7 +46,7 @@ test('committed work with no lesson refuses, with the questions and what code co
   const result = stop('The door opens.', { transcript: [user(START, 'Make a door'), failure(START), failure(START), user(START, 'No, the other way')] });
   assert.equal(result.status, 2);
   assert.match(result.output, /1 commit, 2 messages of the director's and 2 tool calls that failed/);
-  assert.match(result.output, /How did it go, from 0 to 100\? What would have made it ten points higher\?.*What could you have asked before you began.*lesson\.mjs write docs\/records\/lessons\.md --kind .*--question .*work-ends-with-a-look-back-the-lesson\.md/s);
+  assert.match(result.output, /How did it go, from 0 to 100\? What would have made it ten points higher\?.*Which question, answered before you began.*lesson\.mjs write docs\/records\/lessons\.md --kind .*--question .*work-ends-with-a-look-back-the-lesson\.md/s);
 });
 
 test('a lesson written or judged by the script passes, whatever the reply holds', () => {

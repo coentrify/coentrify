@@ -13,7 +13,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 ## What It Does
 
 - The page is the lessons page, `records/lessons.md` in the docs, or a ticket with a `### Learned` heading. A lessons page that does not exist is made with its title.
-- A lesson is a heading with its kind, then a line per part: Written, with the moment and the name, Score, Happened, Cause, Ask first, Ten higher, Change and Judged, which reads `open` until the verdict.
+- A lesson is a heading with its kind, then a line per part: Written, with the moment and the name, Score, Happened, Cause, Question, Ten higher, Change and Judged, which reads `open` until the verdict.
 - In a ticket the lesson stands at the end of `### Learned`, under a `####` heading, and nothing else on the page changes.
 - The script refuses an empty part, a score that is no whole number from 0 to 100, and a cause, a question or a change that is only a resolve, such as "be more careful".
 - A question ends in a question mark, or reads `none:` with a reason of four words or more.

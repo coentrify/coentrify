@@ -12,7 +12,7 @@ What we are after is the answer that fits the need.
 - Ask a vector question over a binary one. "How good is the code?" leaves room for nuance. "Is the code good?" invites a verdict and a debate.
 - Say what the answer is for, so the answer can fit the need.
 
-- A question that would have saved a try is kept, and asked first the next time ([The Question To Ask First](work-ends-with-a-look-back-the-question-to-ask-first.md)).
+- A question that came too late shows where the system should have asked it, and the system is changed ([The Question](work-ends-with-a-look-back-the-question.md)).
 
 ## The Premise
 

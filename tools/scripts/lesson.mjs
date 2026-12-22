@@ -143,7 +143,7 @@ function write({ page, given, correct }) {
   const now = new Date();
   const pad = (number) => String(number).padStart(2, '0');
   const moment = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-  const block = [`${mark}${kind}`, '', `- Written: ${moment}, by ${by}`, `- Score: ${score}`, `- Happened: ${happened}`, `- Cause: ${cause}`, `- Ask first: ${question}`, `- Ten higher: ${better}`, `- Change: ${change}`, OPEN];
+  const block = [`${mark}${kind}`, '', `- Written: ${moment}, by ${by}`, `- Score: ${score}`, `- Happened: ${happened}`, `- Cause: ${cause}`, `- Question: ${question}`, `- Ten higher: ${better}`, `- Change: ${change}`, OPEN];
   const head = lines.slice(0, to).join('\n').replace(/\n*$/, '');
   const tail = lines.slice(to).join('\n').replace(/^\n*/, '').replace(/\n*$/, '');
   mkdirSync(dirname(page), { recursive: true });
