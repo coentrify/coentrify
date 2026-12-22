@@ -15,6 +15,7 @@ Whoever did the work knows what happened, and is the worst judge of what it prov
 - Score: 55
 - Happened: three of three sounds turned down, "thin and metallic"
 - Cause: nobody listened to a reference before the first try
+- Ask first: What does a real one sound like, and where can the director hear it?
 - Ten higher: one sound picked with the director before the rest
 - Change: docs/workspace/skills.md, sounds are found and never generated
 - Judged: kept: docs/workspace/skills.md, by conductor
@@ -23,6 +24,7 @@ Whoever did the work knows what happened, and is the worst judge of what it prov
 - The heading is the kind of work, so the next one of the kind finds it.
 - Happened holds what was seen: the director's words, a count, a failed run. An opinion is no evidence.
 - Cause names what was missing, a step, a check, a reference or a rule, and never somebody's lack of care. The question is what would have caught it whoever had done the work.
+- Ask first is the question that would have shown the cause before the first try ([The Question To Ask First](work-ends-with-a-look-back-the-question-to-ask-first.md)).
 - Ten higher is one concrete thing that would have made the first try better.
 - Change names the place the next agent reads, and what it should say there. Where nothing should change, the part reads `none:` and the reason.
 - Something that went better than usual takes the same form.
@@ -43,12 +45,6 @@ Whoever did the work knows what happened, and is the worst judge of what it prov
 - Does it stand already? A rule that was there and not followed needs a check or a better place, and never a second rule.
 - Is it worth it? A slip that is rare and found quickly is dropped ([A Rule Or A Check](always-make-no-mistakes-a-rule-or-a-check.md#the-cost-of-a-rule)).
 - A lesson is kept, with its change made the way `healing` in `coentrify.json` says, or dropped with a reason. The judge may keep the lesson and choose another change.
-
-## Coming Back
-
-- The page holds the open lessons and the last one of each kind.
-- A new lesson on a kind shows the one before it. The same cause twice means the change was too weak or in the wrong place.
-- A brief for a kind names its last lesson.
 
 ## Related
 

@@ -13,6 +13,7 @@ const LESSON = {
   score: '60',
   happened: 'two of two doors turned down, "too small"',
   cause: 'no door was held beside a person',
+  question: 'Who walks through this door, and how tall are they beside it?',
   better: 'one look in its frame',
   change: 'docs/design/door.md, a door is judged in its frame',
 };
@@ -32,7 +33,7 @@ test('a lesson is written in the form, on a new page and under the ones that sta
   assert.equal(write().status, 0);
   assert.match(
     read(),
-    /^# Lessons\n\n## Doors\n\n- Written: \d{4}-\d{2}-\d{2} \d{2}:\d{2}, by builder-1\n- Score: 60\n- Happened: two of two .*\n- Cause: no door .*\n- Ten higher: one look .*\n- Change: docs\/design\/door\.md, .*\n- Judged: open\n$/,
+    /^# Lessons\n\n## Doors\n\n- Written: \d{4}-\d{2}-\d{2} \d{2}:\d{2}, by builder-1\n- Score: 60\n- Happened: two of two .*\n- Cause: no door .*\n- Ask first: Who walks .*\?\n- Ten higher: one look .*\n- Change: docs\/design\/door\.md, .*\n- Judged: open\n$/,
   );
   assert.equal(write({ kind: 'Windows' }).status, 0);
   assert.match(read(), /- Judged: open\n\n## Windows\n\n- Written: /);
@@ -51,7 +52,7 @@ test('a lesson in a ticket lands under Learned, and the rest stays as it was', (
 });
 
 test('an empty part, a score past 100, a resolve and a change with no place refuse, and make no page', () => {
-  for (const wrong of [{ happened: ' ' }, { score: '101' }, { cause: 'I should be more careful' }, { change: 'docs/a.md, pay more attention' }, { change: 'doors get better' }]) {
+  for (const wrong of [{ happened: ' ' }, { score: '101' }, { cause: 'I should be more careful' }, { change: 'docs/a.md, pay more attention' }, { change: 'doors get better' }, { question: '' }, { question: 'the size of the door' }, { question: 'none:' }, { question: 'Was I careful enough, or should I be more careful?' }]) {
     const result = write(wrong);
     assert.equal(result.status, 1, JSON.stringify(wrong));
     assert.match(result.output, /\(Work Ends With A Look Back: The Lesson\)/);
@@ -62,6 +63,11 @@ test('an empty part, a score past 100, a resolve and a change with no place refu
 test('no change passes with a reason, and refuses without one', () => {
   assert.equal(write({ change: 'none:' }).status, 1);
   assert.equal(write({ change: 'none: the size suited this door alone' }).status, 0);
+});
+
+test('a lesson without a question that would have helped says why', () => {
+  assert.equal(write({ question: 'none: the frame broke in transport' }).status, 0);
+  assert.match(read(), /- Ask first: none: the frame broke in transport\n/);
 });
 
 test('the writer never judges, and another name does', () => {

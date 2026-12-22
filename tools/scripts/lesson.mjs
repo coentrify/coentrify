@@ -2,14 +2,14 @@
 // Lesson: writes what a piece of work taught in one fixed form, and records what somebody else judged of it.
 //
 // usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text>
-//                                --better <text> --change <page, ticket or "none: reason"> [--correct]
+//                                --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason"> [--correct]
 //        lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason">
 //
 // Run from the root of the project. The page is the lessons page, or a ticket with a "### Learned" heading. A lesson
 // is a heading with its kind and a line per part, its last one "Judged: open" until it is judged. Writing a lesson
 // takes away the judged ones of its kind, so a page holds what is open and the last lesson of each kind, and prints
-// the one it replaces. With --correct its writer writes an open lesson again, in full. It refuses an empty part, a cause or a change that is only a resolve to be careful, a change
-// that names no place, a judge who wrote the lesson, and in a ticket a verdict that names a commit. A refusal changes nothing.
+// the one it replaces. With --correct its writer writes an open lesson again, in full. It refuses an empty part, a cause, a question or a change that is only a resolve to be careful, a
+// question that asks nothing, a change that names no place, a judge who wrote the lesson, and in a ticket a verdict that names a commit. A refusal changes nothing.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -20,10 +20,10 @@ const TITLE = '# Lessons';
 const LEARNED = '### Learned';
 const RULE = '(Work Ends With A Look Back: The Lesson)';
 const USAGE =
-  'usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --better <text> --change <page, ticket or "none: reason"> [--correct]\n' +
+  'usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason"> [--correct]\n' +
   '       lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason">';
 const PARTS = {
-  write: ['kind', 'by', 'score', 'happened', 'cause', 'better', 'change'],
+  write: ['kind', 'by', 'score', 'happened', 'cause', 'question', 'better', 'change'],
   judge: ['kind', 'by', 'verdict'],
 };
 const CORRECT = 'correct';
@@ -32,7 +32,7 @@ const WRITTEN = /^- Written: (\d{4}-\d{2}-\d{2} \d{2}:\d{2}), by (.+)$/m;
 const HEADING = /^#{1,6} /;
 const SCORE = /^(?:100|[1-9]?\d)$/;
 const REASON_WORDS = 4;
-const NO_CHANGE = /^none:\s*(.*)$/i;
+const NONE = /^none:\s*(.*)$/i;
 const KEPT = /^kept:\s*(\S.*)$/i;
 const DROPPED = /^dropped:\s*(.*)$/i;
 const RESOLVE = /\b(?:more careful|be careful|careful(?:ly)? next time|try harder|pay(?:ing)? (?:more |closer |better )?attention|remember to)\b/i;
@@ -111,14 +111,18 @@ function read(action) {
 }
 
 function write({ page, given, correct }) {
-  const { kind, by, score, happened, cause, better, change } = given;
+  const { kind, by, score, happened, cause, question, better, change } = given;
   if (!SCORE.test(score)) {
     refuse('--score is a whole number from 0 to 100.');
   }
-  if (RESOLVE.test(cause) || RESOLVE.test(change)) {
+  if ([cause, question, change].some((part) => RESOLVE.test(part))) {
     refuse('a resolve to be careful changes nothing. Name what was missing, and what would have caught it whoever had done the work.');
   }
-  const none = change.match(NO_CHANGE);
+  const unasked = question.match(NONE);
+  if (unasked === null ? !question.endsWith('?') : words(unasked[1]) < REASON_WORDS) {
+    refuse('--question is the question that would have shown the fault before the first try, ending in "?", or says "none:" with its reason.');
+  }
+  const none = change.match(NONE);
   if (none === null ? !PLACE.test(change) : words(none[1]) < REASON_WORDS) {
     refuse('--change names the page, check or ticket the next agent reads, or says "none:" with its reason.');
   }
@@ -139,7 +143,7 @@ function write({ page, given, correct }) {
   const now = new Date();
   const pad = (number) => String(number).padStart(2, '0');
   const moment = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-  const block = [`${mark}${kind}`, '', `- Written: ${moment}, by ${by}`, `- Score: ${score}`, `- Happened: ${happened}`, `- Cause: ${cause}`, `- Ten higher: ${better}`, `- Change: ${change}`, OPEN];
+  const block = [`${mark}${kind}`, '', `- Written: ${moment}, by ${by}`, `- Score: ${score}`, `- Happened: ${happened}`, `- Cause: ${cause}`, `- Ask first: ${question}`, `- Ten higher: ${better}`, `- Change: ${change}`, OPEN];
   const head = lines.slice(0, to).join('\n').replace(/\n*$/, '');
   const tail = lines.slice(to).join('\n').replace(/^\n*/, '').replace(/\n*$/, '');
   mkdirSync(dirname(page), { recursive: true });

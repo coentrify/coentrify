@@ -5,7 +5,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 ## The Base Script
 
 - `tools/scripts/lesson.mjs` in the installed package is the script, run from the root of the project. An update brings every change to the script.
-- `node node_modules/coentrify/src/tools/scripts/lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --better <text> --change <page, ticket or "none: reason">` writes a lesson. With `--correct` its writer writes an open lesson again, every part in full.
+- `node node_modules/coentrify/src/tools/scripts/lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason">` writes a lesson. With `--correct` its writer writes an open lesson again, every part in full.
 - `node node_modules/coentrify/src/tools/scripts/lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason">` records its verdict.
 - A project that needs a script of its own marks `lesson` as `customized` under `checks` in `coentrify.json` and runs its own. An update then reports each change to the base script.
 - The cases under The Check run against the base script in coentrify's own tests.
@@ -13,9 +13,10 @@ The base script that writes a lesson in one form and records its verdict, and it
 ## What It Does
 
 - The page is the lessons page, `records/lessons.md` in the docs, or a ticket with a `### Learned` heading. A lessons page that does not exist is made with its title.
-- A lesson is a heading with its kind, then a line per part: Written, with the moment and the name, Score, Happened, Cause, Ten higher, Change and Judged, which reads `open` until the verdict.
+- A lesson is a heading with its kind, then a line per part: Written, with the moment and the name, Score, Happened, Cause, Ask first, Ten higher, Change and Judged, which reads `open` until the verdict.
 - In a ticket the lesson stands at the end of `### Learned`, under a `####` heading, and nothing else on the page changes.
-- The script refuses an empty part, a score that is no whole number from 0 to 100, and a cause or a change that is only a resolve, such as "be more careful".
+- The script refuses an empty part, a score that is no whole number from 0 to 100, and a cause, a question or a change that is only a resolve, such as "be more careful".
+- A question ends in a question mark, or reads `none:` with a reason of four words or more.
 - A change names a link, a path or a ticket's id, or reads `none:` with a reason of four words or more.
 - A second lesson on a kind refuses while the first is open. Written after the verdict, it takes the place of the one before it, which the script prints.
 - With `--correct` the new text takes the place of the writer's own open lesson on the kind, and the script prints the old one. Another name, a judged lesson and no lesson each refuse. Nothing withdraws a lesson: one that turns out wrong is dropped by its judge.
@@ -28,7 +29,8 @@ The base script that writes a lesson in one form and records its verdict, and it
 - A lesson is written in the form, on a new page and under the ones that stand.
 - A lesson in a ticket lands under `### Learned`, with the rest of the ticket as it was.
 - An empty part, a score of 101, a resolve and a change with no place each refuse, and no page is made.
-- `none:` passes with a reason and refuses without one.
+- A part that asks nothing refuses as the question.
+- `none:` passes as the question or the change with a reason, and refuses without one.
 - The writer's own verdict refuses, and another name's is recorded.
 - A verdict with no place, no reason or no open lesson refuses.
 - A verdict that names a commit refuses in a ticket and passes on the lessons page.

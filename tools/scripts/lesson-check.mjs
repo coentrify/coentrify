@@ -129,8 +129,8 @@ if (isEntryPoint(import.meta.url)) {
       const beside = normal === undefined ? '' : `, where ${normal} is usual here`;
       console.error(
         `Refused: the work ended with no look back. Since the last one: ${count(commits, 'commit', 'commits')}, ${count(messages, 'message', 'messages')} of the director's and ${count(failures(stretch), 'tool call', 'tool calls')} that failed${beside}. ` +
-          'Read them again first. How did it go, from 0 to 100? What would have made it ten points higher? What does the director say about it, in their own words? Which part took the most tries, and how many would be normal? ' +
-          `Then write the lesson: node ${SOURCE}/tools/scripts/${SCRIPT} write ${docs}/${PAGE} --kind "<kind of work>" --by "<your name>" --score <0-100> --happened "<what was seen, with their words or a count>" --cause "<what was missing>" --better "<what would have made it ten points higher>" --change "<the page, check or ticket that should change, or none: the reason>". ` +
+          'Read them again first. How did it go, from 0 to 100? What would have made it ten points higher? What does the director say about it, in their own words? Which part took the most tries, and how many would be normal? What could you have asked before you began, and whom, that would have shown it? What did you learn on the way that you needed at the start? What would have made it faster? ' +
+          `Then write the lesson: node ${SOURCE}/tools/scripts/${SCRIPT} write ${docs}/${PAGE} --kind "<kind of work>" --by "<your name>" --score <0-100> --happened "<what was seen, with their words or a count>" --cause "<what was missing>" --question "<the question that would have shown it before the first try, or none: the reason>" --better "<what would have made it ten points higher>" --change "<the page, check or ticket that should change, or none: the reason>". ` +
           `Somebody else judges it, and the report to the director leaves it out (Work Ends With A Look Back: The Lesson, ${SOURCE}/standards/behavior/work-ends-with-a-look-back-the-lesson.md).`,
       );
       throw new Exit(2);
