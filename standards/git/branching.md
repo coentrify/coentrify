@@ -16,7 +16,7 @@ Each shape fits a stage of a product, and a shape picked on purpose keeps the ho
 
 - A project names its flavor in the decisions of its architecture doc ([Docs Folder Structure](../docs/docs-folder-structure.md)).
 - `trunk` and `promoted` in `coentrify.json` carry the branch names the tools read.
-- A project starts on Trunk and moves to another flavor when the product goes live, or when a store or a deploy needs a branch per build.
+- A project stays on Trunk until a pipeline deploys what it lands to users, or a store needs a branch per build ([The Life Of A Branch](the-life-of-a-branch.md#open-then-guarded)).
 - A pipeline builds from the branches the flavor names, and never from a work branch.
 
 ## Trunk
@@ -43,10 +43,11 @@ Each shape fits a stage of a product, and a shape picked on purpose keeps the ho
 - A promotion merges the branch before it, so the acceptance branch and main hold the trunk's commits.
 - Main holds only what is live, tagged `v<version>`.
 - A fix to what is live branches from main, merges into main tagged as a patch, and merges back into the trunk.
-- `promoted` lists the acceptance branch and main, such as `["acc", "main"]`.
+- `promoted` lists the acceptance branch and main, such as `["acc", "main"]`. A main that changes by pull request alone is left out.
 
 ## Related
 
+- [The Life Of A Branch](the-life-of-a-branch.md)
 - [Advanced Release Workflow](../tickets-workflow/advanced-release-workflow.md)
 - [Adopt, Configure, Override](../architecture/adopt-configure-override.md)
 - [Parallel Agents](../tooling/parallel-agents.md)

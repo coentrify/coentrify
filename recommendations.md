@@ -27,7 +27,7 @@ Use US English Everywhere is a choice. One variant everywhere is what counts, an
 A stack module follows the stack the project chose, and never leads the choice.
 
 - Code - any codebase
-- Git - a project that goes live, or ships from branches of its own
+- Git - a project with a repository on a host such as GitHub, for the shape of its branches and what changes once it goes live
 - Architecture - a codebase with more than one application or layer
 - Tests - a project that has tests, or needs them
 - TypeScript - a TypeScript codebase
@@ -38,7 +38,7 @@ A stack module follows the stack the project chose, and never leads the choice.
 - Electron - an Electron application
 - Godot - a game on Godot 4
 - Steam - a game that ships on Steam
-- Tooling - a project with a dev server, a wiki or browser tests
+- Tooling - a project with a dev server, a wiki, browser tests or a pipeline
 - Scripts - a project that runs on npm scripts
 - AI - a project that builds with models
 

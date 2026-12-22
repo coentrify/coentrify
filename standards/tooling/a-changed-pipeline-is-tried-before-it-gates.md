@@ -15,6 +15,7 @@ A job that runs for the first time on the release itself fails on the release it
 
 ## Related
 
+- [The Pipeline Stands Before It Is Needed](the-pipeline-stands-before-it-is-needed.md)
 - [Thin Wrappers In CI And Hooks](../scripts/thin-wrappers-in-ci-and-hooks.md)
 - [Steam Pipeline](../steam/steam-pipeline.md)
 - [Always Verify Before Reporting Done](../behavior/always-verify-before-reporting-done.md)

@@ -18,5 +18,6 @@ The Tooling standards: development tools.
 - [Read Before You Truncate](read-before-you-truncate.md) - read a file into a variable before opening it for write
 - [Start Playwright On A Clean Port](start-playwright-on-a-clean-port.md) - lsof the e2e port before a run, since reuseExistingServer takes anything
 - [Sweeps Run As Structural Rewrites](sweeps-run-as-structural-rewrites.md) - a sweep is an ast-grep rule on the syntax tree, its diff reviewed, then kept as a lint rule
+- [The Pipeline Stands Before It Is Needed](the-pipeline-stands-before-it-is-needed.md) - a small pipeline from early on, shaped like the live one and holding nobody up, so going live adds a step
 - [Tooling Craft Terms](tooling-craft-terms.md) - the established terms of the crafts the Tooling standards cover, such as codemods, dependency management, docs site
 - [VitePress Wiki](vitepress-wiki.md) - the docs wiki on its own port, open at session start

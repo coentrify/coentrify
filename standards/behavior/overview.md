@@ -4,6 +4,7 @@ The Behavior standards: how an agent works and what an agent checks.
 
 - [A Base Is Made With The Same Care](a-base-is-made-with-the-same-care.md) - a color or a texture is a part with a parent, a role and siblings, made on its own, and what could be shared counts as shared at its first use
 - [A Cold Look Judges The Result](a-cold-look-judges-the-result.md) - a fresh agent says what it sees in a result before it knows what was meant, and the design is held against that
+- [A Cold Look Judges The Result: The Job Of Each Part](a-cold-look-judges-the-result-the-job-of-each-part.md) - a fresh judge says what each part is for and which one could not do its job, a hint that finds the fault no criterion names
 - [A Cold Look Judges The Result: The Open Question](a-cold-look-judges-the-result-the-open-question.md) - three answers with how sure the judge is, from a question that names nothing and offers no choices
 - [A Few Before Many](a-few-before-many.md) - what many things will share is set up with the first of its kind and proven on a few, before the many are made
 - [A Go Before Work Elsewhere](a-go-before-work-elsewhere.md) - never start work in another project, or a session that outlives this one, without an explicit go. "Next is X" names only the topic. Projects come from the director's words, never a recent-folders list
