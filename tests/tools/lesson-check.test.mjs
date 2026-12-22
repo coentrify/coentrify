@@ -117,16 +117,20 @@ test('a folder with no commit and a transcript that is missing pass', () => {
   assert.equal(result.status, 0, result.output);
 });
 
-test('a round of pages asks for one look back, and one file outside the docs asks at once', () => {
-  const pages = (count) => Array.from({ length: count }, (_, index) => `2026-12-07 13:${String(10 + index)}`);
+test('pages of the docs ask only past the usual failed calls, and one other file asks at once', () => {
+  const pages = Array.from({ length: 12 }, (_, index) => `2026-12-07 14:${10 + index}`);
   const docs = { 'docs/design/door.md': 'oak' };
-  assert.equal(stop(REPLY, { files: docs, work: pages(3) }).status, 0);
+  assert.equal(stop(REPLY, { files: docs, work: pages }).status, 0);
   project.remove();
-  const round = stop(REPLY, { files: docs, work: pages(10) });
-  assert.equal(round.status, 2);
-  assert.match(round.output, /10 commits/);
+  const past = [1, 1, 1].flatMap(() => [failure(START), ...lesson(START)]);
+  const after = (failed) => stop(REPLY, { files: docs, work: pages, transcript: [user(START, 'Make a door'), ...past, ...Array.from({ length: failed }, () => failure(LATER))] });
+  assert.equal(after(1).status, 0);
   project.remove();
-  assert.equal(stop(REPLY, { files: { ...docs, 'src/door.js': 'open' }, work: pages(1) }).status, 2);
+  const rough = after(2);
+  assert.equal(rough.status, 2);
+  assert.match(rough.output, /2 tool calls that failed, where 1 is usual here/);
   project.remove();
-  assert.equal(stop(REPLY, { files: { 'docs/design/door.js': 'open' }, work: pages(1) }).status, 2);
+  assert.equal(stop(REPLY, { files: { ...docs, 'src/door.js': 'open' } }).status, 2);
+  project.remove();
+  assert.equal(stop(REPLY, { files: { 'docs/design/door.js': 'open' } }).status, 2);
 });

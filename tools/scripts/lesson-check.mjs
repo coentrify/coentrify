@@ -5,8 +5,8 @@
 //
 // It reads the transcript the JSON names, the reflog of the session's folder and the lessons page. The stretch it
 // judges runs from the last lesson the Lesson script wrote or judged, or from the start of the transcript. Where the
-// stretch holds a commit or a merge that changes a file other than a page of the docs, or ten that change pages
-// outside the records and the development docs, the hook refuses once with exit 2. Its reason holds open questions and what code counted in the stretch: the director's
+// stretch holds a commit or a merge that changes a file other than a page of the docs, or changes such
+// a page outside the records and the development docs after more failed calls than usual, the hook refuses once with exit 2. Its reason holds open questions and what code counted in the stretch: the director's
 // messages and the tool calls that failed, beside the usual number of the session's earlier stretches once there are
 // three. In a session that committed work it also refuses once while a lesson waits more than a day to be judged. A
 // turn a stop hook already refused passes, and so does a pull, since only the folder's own commits stand in its
@@ -21,7 +21,6 @@ const SOURCE = join('node_modules', 'coentrify', 'src');
 const HUMAN = 'human';
 const RECORDS = ['records', 'development'];
 const SECOND = 1000;
-const ROUND = 10;
 const DAY = 24 * 60 * 60 * SECOND;
 const PAGE = 'records/lessons.md';
 const SCRIPT = 'lesson.mjs';
@@ -71,12 +70,12 @@ export function lookBacks(transcript) {
   );
 }
 
-// The commits and merges made in this folder from a moment on that change more than the records, and whether they
-// ask for a look back: one that changes a file other than a page of the docs does, and so does a round of pages.
+// The commits and merges made in this folder from a moment on that change more than the records, and whether one
+// changes a file other than a page of the docs.
 function workSince(moment, docs) {
   const kept = RECORDS.map((folder) => `${docs}/${folder}/`);
   if (git(['rev-list', '--all', '-1']) === '') {
-    return { commits: 0, asks: false };
+    return { commits: 0, beyondPages: false };
   }
   const isPage = (path) => path.startsWith(`${docs}/`) && path.endsWith('.md');
   const work = git(['log', '-g', '--date=unix', '--format=%gd %H %gs', 'HEAD'])
@@ -89,7 +88,7 @@ function workSince(moment, docs) {
         .filter((path) => path !== '' && !kept.some((folder) => path.startsWith(folder))),
     )
     .filter((paths) => paths.length > 0);
-  return { commits: work.length, asks: work.length >= ROUND || work.some((paths) => !paths.every(isPage)) };
+  return { commits: work.length, beyondPages: work.some((paths) => !paths.every(isPage)) };
 }
 
 const failures = (stretch) => stretch.flatMap(parts).filter((part) => part?.type === 'tool_result' && part.is_error === true).length;
@@ -124,13 +123,13 @@ if (isEntryPoint(import.meta.url)) {
     const stretch = transcript.slice(last + 1);
     const since = (entry) => {
       const moment = Date.parse(entry?.timestamp);
-      return Number.isNaN(moment) ? { commits: 0, asks: false } : workSince(moment, docs);
+      return Number.isNaN(moment) ? { commits: 0, beyondPages: false } : workSince(moment, docs);
     };
     const first = transcript.find((entry) => entry.timestamp);
-    const { commits, asks } = since(last === -1 ? first : transcript[last]);
-    if (asks) {
+    const { commits, beyondPages } = since(last === -1 ? first : transcript[last]);
+    const normal = usual(transcript, ends);
+    if (beyondPages || (commits > 0 && failures(stretch) > normal)) {
       const messages = stretch.filter((entry) => entry.type === 'user' && entry.isMeta !== true && entry.origin?.kind === HUMAN && text(entry).replace(REMINDER, '').trim() !== '').length;
-      const normal = usual(transcript, ends);
       const beside = normal === undefined ? '' : `, where ${normal} is usual here`;
       console.error(
         `Refused: the work ended with no look back. Since the last one: ${count(commits, 'commit', 'commits')}, ${count(messages, 'message', 'messages')} of the director's and ${count(failures(stretch), 'tool call', 'tool calls')} that failed${beside}. ` +

@@ -78,3 +78,4 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Work Ends With A Look Back](work-ends-with-a-look-back.md) - open questions at the end of every piece of work, a score and what would have made it ten points higher, and a change to what the next agent reads
 - [Work Ends With A Look Back: The Lesson](work-ends-with-a-look-back-the-lesson.md) - a lesson in one form, what happened, its cause and the change it asks for, written by who did the work and judged by who did not
 - [Work Ends With A Look Back: The Question](work-ends-with-a-look-back-the-question.md) - which question would have led to a better result, and the change to the system that has it answered before the next start
+- [Work Ends With A Look Back: The Signal](work-ends-with-a-look-back-the-signal.md) - a lesson follows a correction, a yes after several rounds, more tries than usual or a piece of work that ends, and never a count of the work

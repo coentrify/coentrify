@@ -17,7 +17,8 @@ The base script of a hook that asks how the work went before a turn that committ
 
 - The hook reads the folder's reflog for the commits, merges, cherry-picks and reverts of the stretch. A pull is no work of the session's.
 - A commit that changes only the records or the development docs asks for no look back.
-- Commits that change pages of the docs alone, such as the director's answers written down one by one, ask for one look back per round of ten. A commit that changes any other file asks at once.
+- Commits that change pages of the docs alone, such as the director's answers written down one by one, ask only where more calls failed in the stretch than the usual number. A commit that changes any other file asks at once.
+- The director's acceptance and a correction ask for a look back too, which no script can hear, so the agent holds that part by the standard.
 - A look back is a call of the [Lesson](lesson.md) script that wrote or judged a lesson, read from the call and its result in the transcript. A call through a package script, such as `npm run lesson`, counts by the line the script prints. A line in a reply counts for nothing, since an app may store a working note in a shape no hook can read.
 - Without a look back after the stretch's last commit the hook refuses once. The reason asks the open questions, gives the script's command with every part of a lesson, and names what code counted in the stretch: the commits, the director's messages and the tool calls that failed.
 - In a session that committed work, a lesson on `records/lessons.md` in the docs that waits more than a day to be judged refuses once a turn, with its kind and the command for the verdict.
@@ -35,6 +36,6 @@ The base script of a hook that asks how the work went before a turn that committ
 - Work after the last look back refuses, and its counts start there.
 - After three look backs, the usual number stands beside the count.
 - A commit of records and development docs alone passes.
-- Three commits of docs pages alone pass and ten refuse once, and one that also changes a code file refuses.
+- Twelve commits of docs pages alone pass, refuse once more calls failed than usual, and refuse at once where one also changes a code file.
 - A turn a stop hook already refused passes.
 - A repository with no commit and a missing transcript pass.
