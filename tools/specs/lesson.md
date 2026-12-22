@@ -12,7 +12,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 
 ## What It Does
 
-- The page is the lessons page, `records/lessons.md` in the docs, or a ticket with a `### Learned` heading. A lessons page that does not exist is made with its title.
+- The page is the lessons page, `records/lessons.md` in the docs, or a ticket with a Done part, whose `### Learned` is made at its end, before `### Issue For Coentrify`, when it is missing. A page of the development docs with no Done part refuses. A lessons page that does not exist is made with its title.
 - A lesson is a heading with its kind, then a line per part: Written, with the moment and the name, Score, Happened, Cause, Question, Ten higher, Change and Judged, which reads `open` until the verdict.
 - In a ticket the lesson stands at the end of `### Learned`, under a `####` heading, and nothing else on the page changes.
 - The script refuses an empty part, a score that is no whole number from 0 to 100, and a cause, a question or a change that is only a resolve, such as "be more careful".
@@ -28,7 +28,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 ## The Check
 
 - A lesson is written in the form, on a new page and under the ones that stand.
-- A lesson in a ticket lands under `### Learned`, with the rest of the ticket as it was.
+- A lesson in a ticket lands under `### Learned`, with the rest of the ticket as it was. A Done part without the heading gets it, and a ticket with no Done part refuses.
 - An empty part, a score of 101, a resolve and a change with no place each refuse, and no page is made.
 - A part that asks nothing refuses as the question.
 - `none:` passes as the question or the change with a reason, and refuses without one.

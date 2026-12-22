@@ -145,3 +145,14 @@ test('the staged check on a commit that touches neither coentrify.json, the pack
   project.stage({ 'package.json': '{}\n' });
   assert.equal(run(true).status, 1);
 });
+
+test("a known record and one of the project's own on disk pass, and an unknown one fails with the known names", () => {
+  setUp({ ...BASE, records: ['log', 'quality', 'lessons', 'recipes'] });
+  assert.match(run().output, /records lists recipes/);
+  project.write('docs/records/recipes.md', '# Recipes\n');
+  assert.equal(run().status, 0, run().output);
+  project.remove();
+  setUp({ ...BASE, records: ['helaing-log'] });
+  assert.equal(run().status, 1);
+  assert.match(run().output, /The known ones are log, .*quality/);
+});

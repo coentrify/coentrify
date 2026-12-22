@@ -22,6 +22,7 @@ After a compaction, read the Core Rules again.
 @standards/behavior/always-work-from-a-plan.md
 @standards/docs/docs-are-hierarchical-explicit-and-short.md
 @standards/docs/docs-state-knowledge.md
+@standards/behavior/every-product-is-made-to-last.md
 @standards/behavior/general-working-rules.md
 @standards/behavior/normal-dashes.md
 @standards/behavior/prose-style.md

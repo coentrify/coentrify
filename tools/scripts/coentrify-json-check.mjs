@@ -5,7 +5,7 @@
 //
 // Run from the root of the project. It fails when the file does not parse, a folder it names is missing, a
 // standard it lists is not on disk, a state is not tracked or customized, a choice holds a value it does not
-// take, filing stands without contributor: true, trunk or promoted names no branch, a check names no base script of the installed package, or a
+// take, a record is neither known nor on disk, filing stands without contributor: true, trunk or promoted names no branch, a check names no base script of the installed package, or a
 // library lacks its source.
 //
 // With --staged, as a step of the pre-commit hook, it reads the staged file, and also refuses a commit that
@@ -30,6 +30,8 @@ const TRACKED = 'tracked';
 const CHOICES = ['automatic', 'review'];
 const CHOICE_KEYS = ['healing', 'filing', 'update', 'push'];
 const AGENCIES = ['manual', 'assisted', 'guided', 'streamer', 'autonomous'];
+const RECORDS = ['log', 'activity', 'changelog', 'healing-log', 'lessons', 'playtests', 'quality', 'user-tests', 'walks'];
+const DEFAULT_DOCS = 'docs';
 const VISIBILITIES = ['private', 'public'];
 const SOURCE_KEY = 'source';
 const DOMAIN = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
@@ -91,6 +93,15 @@ function validate(config) {
   for (const key of CHOICE_KEYS) {
     if (key in config && !CHOICES.includes(config[key])) {
       problems.push(`${key} is ${config[key]}. It takes automatic or review ${READ_IT}`);
+    }
+  }
+  if ('records' in config && !Array.isArray(config.records)) {
+    problems.push(`records is no list. It lists each record kept ${READ_IT}`);
+  }
+  for (const record of Array.isArray(config.records) ? config.records : []) {
+    const place = join(config.folders?.docs ?? DEFAULT_DOCS, 'records', String(record));
+    if (!RECORDS.includes(record) && !existsSync(place) && !existsSync(`${place}${MARKDOWN}`)) {
+      problems.push(`records lists ${record}, which coentrify does not know and which does not stand at ${place}. The known ones are ${RECORDS.join(', ')} ${READ_IT}`);
     }
   }
   if ('filing' in config && config.contributor !== true) {

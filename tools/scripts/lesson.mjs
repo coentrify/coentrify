@@ -5,7 +5,8 @@
 //                                --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason"> [--correct]
 //        lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason">
 //
-// Run from the root of the project. The page is the lessons page, or a ticket with a "### Learned" heading. A lesson
+// Run from the root of the project. The page is the lessons page, or a ticket with a Done part, whose "### Learned"
+// heading is made when it is missing. A lesson
 // is a heading with its kind and a line per part, its last one "Judged: open" until it is judged. Writing a lesson
 // takes away the judged ones of its kind, so a page holds what is open and the last lesson of each kind, and prints
 // the one it replaces. With --correct its writer writes an open lesson again, in full. It refuses an empty part, a cause, a question or a change that is only a resolve to be careful, a
@@ -18,6 +19,9 @@ import { Exit } from './exit.mjs';
 
 const TITLE = '# Lessons';
 const LEARNED = '### Learned';
+const DONE_PART = /^## Done\s*$/;
+const AFTER_LEARNED = /^### Issue For Coentrify\s*$/;
+const WORK_FOLDER = /(?:^|\/)development\//;
 const RULE = '(Work Ends With A Look Back: The Lesson)';
 const USAGE =
   'usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason"> [--correct]\n' +
@@ -84,6 +88,26 @@ const isTicket = (text) => text.split('\n').includes(LEARNED);
 const hasCommit = (text) => (text.match(/(?<![\w./-])[0-9a-f]{7,40}(?![\w/-]|\.\w)/g) ?? []).some((token) => /[a-f]/.test(token) && /\d/.test(token));
 const same = (one, other) => one.toLowerCase() === other.toLowerCase();
 
+// The text of a ticket with its Learned part, made at the end of the Done part when it is missing. A page in the
+// development docs with no Done part refuses, and any other page stays as it is.
+function withLearned(text, page) {
+  const lines = text.split('\n');
+  if (lines.includes(LEARNED)) {
+    return text;
+  }
+  const done = lines.findIndex((line) => DONE_PART.test(line));
+  if (done === -1) {
+    if (WORK_FOLDER.test(page)) {
+      refuse(`${page} holds no Done part. Write it first, under "## Done" with "${LEARNED}".`);
+    }
+    return text;
+  }
+  const next = lines.findIndex((line, index) => index > done && (/^#{1,2} /.test(line) || AFTER_LEARNED.test(line)));
+  const at = next === -1 ? lines.length : next;
+  const head = lines.slice(0, at).join('\n').replace(/\n*$/, '');
+  return `${head}\n\n${LEARNED}\n${next === -1 ? '' : `\n${lines.slice(at).join('\n')}`}`;
+}
+
 function read(action) {
   let parsed;
   try {
@@ -126,7 +150,7 @@ function write({ page, given, correct }) {
   if (none === null ? !PLACE.test(change) : words(none[1]) < REASON_WORDS) {
     refuse('--change names the page, check or ticket the next agent reads, or says "none:" with its reason.');
   }
-  const text = existsSync(page) ? readFileSync(page, 'utf8') : `${TITLE}\n`;
+  const text = withLearned(existsSync(page) ? readFileSync(page, 'utf8') : `${TITLE}\n`, page);
   const before = lessons(text).filter((lesson) => same(lesson.kind, kind));
   const open = before.find((lesson) => lesson.open);
   if (correct && (open === undefined || !same(open.by, by))) {

@@ -44,6 +44,7 @@ A gate that waits on taste stalls an agent, and a question tied to a law turns t
 
 ### World Building
 
+- Is the world built from a picked look and the lore's skeleton? ([A Product Is Seen Before It Is Taken Apart](../behavior/a-product-is-seen-before-it-is-taken-apart.md))
 - Can the player find the way? ([Wayfinding](wayfinding.md))
 - Do dense and sparse, danger and safety set each other off? ([Contrast](game-design-laws-world.md#contrast))
 - Is every route part of a loop, each dead end there on purpose? ([No Dead Ends](game-design-laws-world.md#no-dead-ends))

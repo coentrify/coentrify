@@ -131,3 +131,20 @@ test('its writer corrects an open lesson with --correct, which prints the old on
   judge('kept: docs/design/door.md');
   assert.equal(correct().status, 1);
 });
+
+test('a Done part with no Learned heading gets it, and a ticket with no Done part refuses', () => {
+  const head = '# Make A Door\n\n## Done\n\n### Proof\n\n- Try it: open the door\n';
+  for (const tail of ['', '\n### Issue For Coentrify\n\nNone.\n', '\n## Notes\n\nNone.\n']) {
+    project.write(TICKET, `${head}${tail}`);
+    assert.equal(write({}, TICKET).status, 0);
+    const page = read(TICKET);
+    assert.ok(page.startsWith(`${head}\n### Learned\n\n#### Doors\n\n- Written: `), page);
+    assert.ok(page.endsWith(`- Judged: open\n${tail}`), page);
+  }
+  const bare = '# Make A Door\n\nA door opens.\n';
+  project.write(TICKET, bare);
+  const result = write({}, TICKET);
+  assert.equal(result.status, 1);
+  assert.match(result.output, /no Done part/);
+  assert.equal(read(TICKET), bare);
+});

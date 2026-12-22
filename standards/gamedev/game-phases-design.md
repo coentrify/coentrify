@@ -39,6 +39,7 @@ The world translated into the game's levels and features, represented by docs an
 
 - Lore, World Building and Gameplay lean on each other.
 - When Design starts, the agent asks which is the bigger unknown, the look or the gameplay, and recommends Shaping and a Demo where it is the look.
+- The world is built from the taste and the lore: World Building starts once a look is picked from concepts, in a game whose look matters, and the lore's skeleton stands ([A Product Is Seen Before It Is Taken Apart](../behavior/a-product-is-seen-before-it-is-taken-apart.md)). Until then the work is concepts.
 - Each phase goes only as deep as its gate needs, and leaves the details as Content ([Processing The Ideas](../tickets-workflow/processing-the-ideas.md)).
 - The skeleton they decide is the frame: decided once and kept stable, so content fills its gaps later.
 - The order on this page is the default, and a phase gate may send the game back a phase.

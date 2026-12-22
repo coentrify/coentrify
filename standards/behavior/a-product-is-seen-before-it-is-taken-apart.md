@@ -24,6 +24,7 @@ A list of parts in words hides that nobody has seen the product. Each part is th
 - Each round asks what the director likes, what is missing, and which liked things belong together.
 - The next round shows the combination, with fewer options, until the director says this is it.
 - Each pick joins the taste with its reason, so the next round starts closer.
+- Five to ten rounds over a few sessions are usual, and nobody presses to start building before the style stands.
 - Two rounds that come no closer mean the vibe is in doubt, and the vibe is what the next question is about.
 
 ## Taking It Apart
@@ -33,15 +34,21 @@ A list of parts in words hides that nobody has seen the product. Each part is th
 - A part no picture shows is asked about: is a moment missing, or is the part not needed?
 - The plan of parts links the picked concept, which a hygiene check can hold.
 
+## A Product That Stands
+
+- Repair starts at the vibe as well, and so does an agent's own look over a project: is the vibe written down, is it any good, and does what stands keep to it?
+- A vibe that is missing is read from what the director accepted and confirmed by them. A weak one goes through concepts and rounds before any part is repaired.
+- The repair then goes from the top down: the style, what many parts share, and the parts, the ones that break the vibe first.
+- A bug that needs no look is fixed at once.
+
 ## In Proportion
 
 - A game shows its key moments in Concept, beside the prototype. The pictures ask whether it feels right, and the prototype whether it is fun. Neither waits for the other.
 - A product with no look of its own, such as a library, shows its key moments as the few lines somebody would write with it.
-- A product that stands already has its vibe and its style, read from what the director accepted.
 
 ## Related
 
 - [Concepts Come Before The Design](concepts-come-before-the-design.md)
 - [Design By Decomposition](design-by-decomposition.md)
-- [The Ask Is Worked Out First](the-ask-is-worked-out-first.md)
+- [Every Product Is Made To Last](every-product-is-made-to-last.md)
 - [Game Phases: Concept](../gamedev/game-phases-concept.md)
