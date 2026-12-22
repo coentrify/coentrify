@@ -14,7 +14,9 @@ The versions on the way to 1.0.
 ## The Bar For 1.0
 
 - A couple of real projects run on coentrify at the same time, such as a game and a tool.
-- For two weeks, their filings are small: none stops an agent, and no update breaks a project.
+- For two weeks, the base holds: a filing adds to it or refines it, and none changes the Core Rules, the workflows or the way a project is set up.
+- Filings keep coming, since learning never ends. A high number of filings says nothing against 1.0.
+- In those weeks, nothing filed stops an agent, and no update breaks a project.
 - In those weeks, the agents come to the director to judge, decide or play, and for nothing else.
 - The director is happy with the whole.
 
