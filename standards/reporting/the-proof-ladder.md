@@ -20,7 +20,7 @@ Trying a thing out takes the director minutes, and watching it takes seconds. Wh
 - The question is what the director has to see to say "fine" or "that's wrong". A picture of a door proves nothing about how the door opens.
 - The first of a kind goes one rung higher than the ones after it.
 - What did not come across on one rung is shown one rung higher, never explained in words.
-- Small things of one kind share a proof: six trees are one picture.
+- Small things of one kind share a post: six trees are one picture.
 - What the director cannot see or hear, such as a refactor, gets no proof here. Passing checks are the proof there.
 
 ## The Walkthrough
@@ -36,8 +36,13 @@ A walkthrough is told like a colleague showing a colleague:
 
 A walkthrough has subtitles, so it also works without sound. The feature's overview test gives the footage ([Per-Feature Overview Test](../e2e/per-feature-overview-test.md)).
 
+## Where The Director Looks
+
+Every proof is a post in the Showcase, which the director judges with a tap or out loud ([The Proof Ladder: The Showcase](the-proof-ladder-the-showcase.md)).
+
 ## Related
 
+- [The Proof Ladder: The Showcase](the-proof-ladder-the-showcase.md)
 - [Reels And Video Proof](reels-and-video-proof.md)
 - [What The Director Sees](../tickets-workflow/what-the-director-sees.md)
 - [The First Of A Kind Is Shown](../tickets-workflow/the-first-of-a-kind-is-shown.md)

@@ -9,7 +9,7 @@ Whoever merges a pull request wants to know what is merged, to answer "is that i
 ## The Text
 
 - The summary has a line per thing a user notices and per reported bug that is fixed, in the product's own words, the biggest first. Three to seven lines are usual.
-- Each line is the text version of a proof, which stands in the ticket ([The Proof Ladder](../reporting/the-proof-ladder.md)).
+- Each line is the text version of a post in the Showcase, where the thing itself can be watched ([The Proof Ladder](../reporting/the-proof-ladder.md)).
 - A line names its ticket, so the details are one step away.
 - A migration, a new setting or anything else that has to happen by hand at the release is named under a heading of its own.
 - Refactors, tests and tooling stay in the commits.
