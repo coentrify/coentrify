@@ -56,6 +56,7 @@ rework: FEAT-214             (the landed ticket it redoes, from the director's f
 phase: <phase-slug>          (epics only)
 area: <area-slug>            (epics only, when it has one)
 priority: high               (every ticket but an epic: high, medium, low; the director's call, medium when missing)
+size: medium                 (small, medium or large, beside landed tickets, set in refinement)
 workshop: true               (while it needs a workshop or waits on one)
 last: true                   (a ticket that closes its phase, a phase gate spike say)
 long: true                   (a ticket kept past about 300 words before Done)

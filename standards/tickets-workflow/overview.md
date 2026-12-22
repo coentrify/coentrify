@@ -2,6 +2,7 @@
 
 The Tickets Workflow standards: the work tracked in tickets.
 
+- [A Ticket Has A Size](a-ticket-has-a-size.md) - small, medium or large beside landed tickets, by novelty, complexity, skill and clarity, never in hours, so work far past its normal tries shows early
 - [Advanced Release Workflow](advanced-release-workflow.md) - for a live product, stories land on develop, a release branch is accepted, and main holds only what is live
 - [Agent Roles](agent-roles.md) - the conductor runs the agents, a builder per story until its landing, a docs agent for sweeps and queues, a scout for spikes, a designer before a build, a tester after it. The number of agents follows token and machine capacity. A brief reads like a page, a section per subject. No agent names in the docs
 - [Building A Ticket](building-a-ticket.md) - the builder's page: work comes from the plan only, one ticket in flight. A ticket lands right, solved now, a follow-up only as a split. The Definition of Done: every criterion met and verified, checks green by exit code, proof in the Done part, docs synced, no new debt, own decisions under Veto, a commit of its own
@@ -16,6 +17,8 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [The Conductor](the-conductor.md) - the conductor processes every message and builds nothing. The conductor speaks only when the director is needed, in the words of the product. Whatever it surfaces is filed first, and what stands in a ticket is never repeated
 - [The Done Part](the-done-part.md) - the builder's Done part: a bullet per thing the user can now do, see or hear, each with proof the director opens or does: a capture, a video, a link or where to try it. Never case ids or a tests line. Then the Veto. A long Done part carries a mark
 - [The First Of A Kind Is Shown](the-first-of-a-kind-is-shown.md) - the director sees the design of what is new or matters most before its build, by a designer apart from the builder, and what repeats a kind lands under veto
+- [The Model Fits The Ticket](the-model-fits-the-ticket.md) - the first of a kind goes to the strongest model, since agents copy what stands, and what follows a good example to a simpler one
+- [The Skill Profile](the-skill-profile.md) - what agents do well and badly, a line per kind, and the way it is made: by which model, by a person, found or bought, or always shown to the director
 - [The Work Goes On By Itself](the-work-goes-on-by-itself.md) - a go for a goal covers the tickets it needs, a question holds up only what its answer decides, and nobody asks whether to go on
 - [Ticket Template](ticket-template.md) - a ticket is one file of sections that each answer one question. The sections each type carries, the front matter fields, the file layout
 - [What The Director Sees](what-the-director-sees.md) - a message comes only when there is something to judge, to play or to decide, says that first and fits a phone screen, and progress stands in the wiki

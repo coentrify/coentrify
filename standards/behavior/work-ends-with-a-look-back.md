@@ -17,7 +17,7 @@ Every piece of work ends with open questions about how it went, and with a chang
 
 - Where faults came up on more than one layer, such as the flow and the look, the lowest one names what was never checked before the rest went on top ([What The Eye Catches First](a-suggestion-is-a-signal-what-the-eye-catches-first.md#the-lesson)).
 - The director's messages and the failures are read again first, since an agent remembers the work as smoother than it was.
-- The numbers come from code: how many tries, how many failed runs, how many rounds with the director. What is normal comes from earlier work of the kind.
+- The numbers come from code: how many tries, how many failed runs, how many rounds with the director. What is normal comes from the ticket's size and earlier work of the kind ([A Ticket Has A Size](../tickets-workflow/a-ticket-has-a-size.md)).
 - A score of 100 is asked the second question too. Good work has a next step as well.
 - What went better than usual is a lesson too, and is kept the same way.
 - Feedback that sounds harsh is read for what is true in it. Feedback that does not hold is answered with its reason, never passed over.
@@ -26,7 +26,7 @@ Every piece of work ends with open questions about how it went, and with a chang
 ## From Lesson To Change
 
 - The cause is named, such as "the shared header was never looked for", and never the resolve to be more careful.
-- The change goes to the nearest place the next agent reads: the taste, the design, the criteria, the system of the kind, a check or a standard ([Always Make No Mistakes](always-make-no-mistakes-a-rule-or-a-check.md#a-rule-or-a-check)).
+- The change goes to the nearest place the next agent reads: the taste, the skill profile, the design, the criteria, the system of the kind, a check or a standard ([Always Make No Mistakes](always-make-no-mistakes-a-rule-or-a-check.md#a-rule-or-a-check)).
 - The change is made the way `healing` in `coentrify.json` says, sharpening what stands before anything is added.
 - The change is held against the work it came from: would it have made the first try right?
 - A one-time slip changes nothing, and the look back says so with its reason ([The Cost Of A Rule](always-make-no-mistakes-a-rule-or-a-check.md#the-cost-of-a-rule)).

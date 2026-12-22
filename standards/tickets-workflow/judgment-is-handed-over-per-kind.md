@@ -40,6 +40,7 @@ At every level, these go to the director once the goal needs them:
 - what the product is known by ([The First Of A Kind Is Shown](the-first-of-a-kind-is-shown.md))
 - an act that cannot be undone or that the world sees: money spent, a release, a post, real data deleted, a legal text published. Building what later does so, such as an invoice email, is no such act
 - a change to what the director decided
+- a kind whose line in the skill profile says so ([The Skill Profile](the-skill-profile.md))
 - a score whose three runs do not all clear the bar, or two judges who disagree
 
 ## Related

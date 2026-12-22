@@ -21,11 +21,12 @@ A budget pulls against quality. Work cut short to fit one comes back as rework, 
 
 ## Cost
 
-- Work that takes far more than its scope suggests is a sign that something earlier is wrong ([Stuck Means An Earlier Step](stuck-means-an-earlier-step.md)). The sign starts a look back, and never a cut in quality.
+- Work that takes far more tries than its size suggests is a sign that something earlier is wrong ([A Ticket Has A Size](../tickets-workflow/a-ticket-has-a-size.md)). The sign starts a look back, and never a cut in quality.
 - A limit the director sets, such as an amount of money, is met by a smaller scope that is named to the director, never by thinner work.
 
 ## Related
 
+- [Stuck Means An Earlier Step](stuck-means-an-earlier-step.md)
 - [Understand The Need](understand-the-need.md)
 - [Quality Has A Number](quality-has-a-number.md)
 - [Dev Tiers](dev-tiers.md)

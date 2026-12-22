@@ -11,6 +11,7 @@ One structure lets an agent find the taste or the logo of any house without sear
 ```
 house.md          the way in: who the house is, a line per part
 taste/<kind>.md   what the director likes and turns down, per kind, with reasons
+skills.md         what agents do well and badly, per kind, and how each kind is made
 brand/            the names, the logo in each form, the colors and lettering of the house, and their rules of use
 voice.md          how the house speaks: its tone, its words, the words it never uses
 rules/<topic>.md  the rules every project keeps, each with its reason and its check

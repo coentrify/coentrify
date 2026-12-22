@@ -25,8 +25,8 @@ Agents that work at the same time should not conflict.
 - A check a builder runs before handing over reads the working tree, its untracked files that git does not ignore included, such as the Writing Check with `--worktree` and the builder's paths, and the Names Check with `--worktree` ([Writing Check](../../tools/specs/writing-check.md#where-it-runs), [Names Check](../../tools/specs/names-check.md#where-it-runs)).
 - A pass in a working-tree mode names the count of pages it read, so a pass never reads as covering files the check never saw.
 - Agents commit per item and rebase onto main right after each item's commit, a ticket's landing commit in the tickets workflow and never a checkpoint before it, so main's latest is under the next item. A rebase refuses a dirty tree, so the commit comes first.
-- Builders run on the cheaper model.
-- A brief that fails its check on two runs of the cheaper model goes to the stronger model, and the report says so. Difficulty alone never moves a brief up.
+- A brief goes to the stronger or the simpler model by what its ticket is: the first of a kind to the strongest, and what follows an accepted example to the simpler one ([The Model Fits The Ticket](../tickets-workflow/the-model-fits-the-ticket.md)).
+- A brief that fails its check on two runs of the simpler model goes to the stronger one, and the report says so.
 
 ## Watching Agents
 

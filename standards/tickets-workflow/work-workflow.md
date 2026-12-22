@@ -73,6 +73,7 @@ A ticket is ready to be scheduled and built when every one of these holds. The w
 - Every question that decides what gets built is answered.
 - The ticket is the smallest piece that gives an actual feature, or one new thing. Anything larger becomes a story of smaller tickets.
 - Every new thing or addition the ticket needs has its own ticket ([Making And Using Are Separate Tickets](making-and-using-are-separate-tickets.md)), and the system it rests on stands ([A Few Before Many](../behavior/a-few-before-many.md)).
+- The ticket has its size, and is not too large ([A Ticket Has A Size](a-ticket-has-a-size.md)).
 - The ticket belongs to the current phase.
 - The tickets the ticket waits on are named, each of its own story ([Work Tracking: Stories](work-tracking-stories.md)).
 
