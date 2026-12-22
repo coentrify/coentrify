@@ -148,3 +148,28 @@ test("a checkout's config is read in the hook input's cwd, and in a -C folder", 
     other.remove();
   }
 });
+
+test('a commit sent in one batch after a call that changes something refuses, and one sent alone passes', () => {
+  project = new Project();
+  const call = (id, message, name, input) => ({ type: 'assistant', message: { id: message, content: [{ type: 'tool_use', id, name, input }] } });
+  const result = (id) => ({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id, content: 'ok' }] } });
+  const add = call('a', 'one', 'Bash', { command: 'git add -- a' });
+  const commit = 'git commit -m x';
+  const sent = (entries, { command = commit, id = 'c' } = {}) => {
+    project.write('.git/transcript.jsonl', `${entries.map((entry) => JSON.stringify(entry)).join('\n')}\n{"cut`);
+    return project.hook('commit-gate.mjs', JSON.stringify({ tool_name: 'Bash', tool_use_id: id, transcript_path: `${project.root}/.git/transcript.jsonl`, tool_input: { command } }));
+  };
+  const own = call('c', 'one', 'Bash', { command: commit });
+  const refused = sent([add, own]);
+  assert.equal(refused.status, 2);
+  assert.match(refused.output, /one batch.*Gate Commits On Exit Codes/);
+  assert.equal(sent([add]).status, 0);
+  assert.equal(sent([add, own, result('a')]).status, 2);
+  assert.equal(sent([call('a', 'one', 'Edit', { file_path: 'a' }), own]).status, 2);
+  assert.equal(sent([add, result('a'), call('c', 'two', 'Bash', { command: commit })]).status, 0);
+  assert.equal(sent([add, result('a')]).status, 0);
+  assert.equal(sent([own, call('b', 'one', 'Bash', { command: 'ls' })]).status, 0);
+  assert.equal(sent([call('a', 'one', 'Read', { file_path: 'a' }), own]).status, 0);
+  assert.equal(sent([add, call('c', 'one', 'Bash', { command: 'ls' })], { command: 'ls' }).status, 0);
+  assert.equal(sent([add, call('c', 'one', 'Bash', { command: 'git tag -l' })], { command: 'git tag -l' }).status, 0);
+});

@@ -4,7 +4,8 @@
 //
 // usage: commit-gate.mjs, with the hook's JSON on standard input
 //
-// It reads the command and nothing else. It refuses a git commit or a git tag that runs right after a ;, or
+// It reads the command, and for a commit or a tag the transcript the JSON names. It refuses a commit sent in one
+// batch after a call that can change something, since that call's result was not read. It refuses a git commit or a git tag that runs right after a ;, or
 // follows a check piped into grep, tail or head anywhere before it, since the pipe hides the check's exit
 // code. It refuses a git commit that follows a git add in the same command, since the staged list was not
 // read in between, apart from one form: git add -- <paths> && ... && git commit ... -- <paths>, the same plain
@@ -37,6 +38,9 @@ const STAGING_REFUSAL =
   '`git add -- a b && git diff --cached --name-status && git commit -m ... -- a b`. ' +
   'Or stage in one command, read the staged list with `git diff --cached --name-status`, ' +
   'and commit in the next (Verify Staging Before Committing).';
+const BATCH_REFUSAL =
+  'Refused: this commit went out in one batch with a call before it, whose result nobody has read yet, so it would commit whatever that call left. ' +
+  'Read the result first and send the commit on its own, or join the two with && in one command (Gate Commits On Exit Codes).';
 const STASH_REFUSAL =
   "Refused: git stash takes every uncommitted edit in the tree, another agent's included, and a conflict on its pop loses them. " +
   'Read a file as a commit holds it with `git show <rev>:<path>`, ' +
@@ -45,6 +49,7 @@ const AUTOSTASH_REFUSAL =
   "Refused: autostash stashes every uncommitted edit in the tree, another agent's included, and a conflict on its pop loses them. " +
   'Commit the change first, or set it aside in a scratch worktree, and run the rebase, pull or merge on a clean tree, ' +
   'with --no-autostash where the config turns autostash on (Parallel Agents).';
+const CHANGING_TOOLS = new Set(['Bash', 'Edit', 'MultiEdit', 'Write', 'NotebookEdit']);
 const AUTOSTASH_KEYS = new Set(['rebase.autostash', 'merge.autostash']);
 const AUTOSTASH_COMMANDS = new Set(['rebase', 'pull', 'merge']);
 const NO_NEW_STASH = new Set(['--continue', '--abort', '--skip', '--quit', '--edit-todo', '--show-current-patch']);
@@ -294,6 +299,44 @@ function autostashes(command, folder) {
   });
 }
 
+// Whether the command makes a commit or a tag.
+const commits = (command) =>
+  simpleCommands(command).some((words) => {
+    const [subcommand, ...args] = gitParts(words)?.command ?? [];
+    return subcommand === 'commit' || (subcommand === 'tag' && !TAG_LISTING.test(args.join(' ')));
+  });
+
+// Whether the call was sent in one batch after another that can change something: the calls of one batch share the
+// id of their message in the transcript, and each stands there before the hook of the next one runs.
+function batched(transcript, id) {
+  if (!id || !transcript || !existsSync(transcript)) {
+    return false;
+  }
+  let message;
+  for (const line of readFileSync(transcript, 'utf8').split('\n').toReversed()) {
+    let entry;
+    try {
+      entry = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    const calls = Array.isArray(entry.message?.content) ? entry.message.content.filter((part) => part?.type === 'tool_use').toReversed() : [];
+    for (const call of entry.type === 'assistant' ? calls : []) {
+      if (call.id === id) {
+        message = entry.message.id;
+      } else if (message !== undefined) {
+        if (entry.message.id !== message) {
+          return false;
+        }
+        if (CHANGING_TOOLS.has(call.name)) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
 // The refusals a command earns, none when it is gated, read in the folder it runs in.
 export function refusals(command, folder = process.cwd()) {
   return [
@@ -307,7 +350,11 @@ export function refusals(command, folder = process.cwd()) {
 if (isEntryPoint(import.meta.url)) {
   const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
   const folder = typeof payload.cwd === 'string' && existsSync(payload.cwd) ? payload.cwd : process.cwd();
-  const found = refusals(payload.tool_input?.command ?? '', folder);
+  const command = payload.tool_input?.command ?? '';
+  const found = refusals(command, folder);
+  if (commits(command) && batched(payload.transcript_path, payload.tool_use_id)) {
+    found.push(BATCH_REFUSAL);
+  }
   if (found.length > 0) {
     console.error(found.join('\n'));
     throw new Exit(2);

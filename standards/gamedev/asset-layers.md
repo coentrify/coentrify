@@ -34,6 +34,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 ## The Taste
 
 - The game's taste is the director's, recorded so the agent picks the way the director would: per kind, what fits and what does not, each with its reference and its reason, in `docs/design/taste.md` beside the style.
+- The taste page starts before the first asset, from the picks and remarks the log holds already.
 - A round of concepts is where most of the taste comes from ([Concepts Come Before The Design](../behavior/concepts-come-before-the-design.md)).
 - A pick the director keeps, overturns or gives joins the taste under its kind, with its reason.
 - Before it picks references for an asset, the agent reads the taste for the asset's kind ([Design By Decomposition](../behavior/design-by-decomposition.md#references)).

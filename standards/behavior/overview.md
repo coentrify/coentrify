@@ -11,6 +11,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [A Maybe Is A Trigger To Investigate](a-maybe-is-a-trigger-to-investigate.md) - an idea the director phrases with uncertainty gets investigated in the same pass, never parked
 - [A Name Describes Its Unit](a-name-describes-its-unit.md) - a name describes its unit clearly and precisely, neither too broad nor too narrow
 - [A Part Names What It Touches](a-part-names-what-it-touches.md) - a spec names what a part sits on, holds and meets, and a change is tried with those few, one layer up and one down
+- [A Product Is Seen Before It Is Taken Apart](a-product-is-seen-before-it-is-taken-apart.md) - the vibe in words, the key moments in concepts until one style stands, and the parts listed from the picked pictures
 - [A Quiet Tree While A Suite Runs](a-quiet-tree-while-a-suite-runs.md) - no source edits while a suite runs on a live dev server
 - [A Suggestion Is A Signal](a-suggestion-is-a-signal.md) - a loose suggestion holds a feeling and a guess at the fix: the feeling is always relevant, it is read more than one way, the cause is found by the expert, and the suggestion is weighed as one fix
 - [A Suggestion Is A Signal: What The Eye Catches First](a-suggestion-is-a-signal-what-the-eye-catches-first.md) - a remark names what was noticed first and hides what lies under it, and faults on several layers mean a layer was dressed up before it held

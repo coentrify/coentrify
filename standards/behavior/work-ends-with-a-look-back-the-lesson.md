@@ -33,6 +33,7 @@ Whoever did the work knows what happened, and is the worst judge of what it prov
 
 - The writer runs the Lesson script, which asks for every part and refuses an empty one, a resolve to be more careful and a change with no place ([Lesson](../../tools/specs/lesson.md)).
 - A builder or a tester writes into its ticket's Done part, under `### Learned` ([The Done Part](../tickets-workflow/the-done-part.md)). Work without a ticket goes into `docs/records/lessons.md`.
+- Answers written into the docs one by one are one round, with one look back over all of them.
 - The writer proposes the change, and does not make it.
 - A lesson that states something wrong is corrected by its writer with `--correct`, until it is judged.
 

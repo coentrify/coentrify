@@ -77,9 +77,10 @@ A ticket is one file in its type's folder. A ticket's sections and front matter 
 - A hygiene check fails an open ticket whose story stands in the archive, by id or by slug, and its failure names this page and the fix: a `git mv` of the story back to `stories/`.
 - A dropped ticket is archived at once, and a workshop's ticket once its outcome is ready tickets, so no id is used twice. An epic is archived with its last ticket.
 - An epic of a phase that accepts at landing stays open until its phase's `Passed:` line is written, since its area takes its shape round by round, and is archived then if it holds no open ticket ([Work Tracking: Phases](work-tracking-phases.md)). A hygiene check fails an epic with no open ticket that stands open past its phase's `Passed:` line.
-- Archived tickets are never edited again. More work on an archived ticket's topic, a rework included, is a new ticket.
+- Archived tickets are never edited again, apart from the three small changes named here. More work on an archived ticket's topic, a rework included, is a new ticket.
 - A link in the archive, or in a landed ticket outside the archive, is repointed when the page or the heading it names moves or is renamed, since a dead link fails the wiki's build or the anchor check.
-- Nothing on an archived page or a landed ticket changes but a repointed link's address and the draft for coentrify, which its filed issue's link replaces ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
+- An archived page or a landed ticket takes three changes: a repointed link's address, the draft for coentrify, which its filed issue's link replaces ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)), and an open lesson under `### Learned`, which takes its verdict and its writer's correction through the Lesson script ([The Done Part](the-done-part.md)).
+- A commit check that guards the archive passes the lesson's two changes alone: an open lesson's `Judged: open` line that takes a verdict by a name other than the writer's, and an open lesson its writer wrote again whole. A new lesson, a writer's own verdict and a changed verdict refuse.
 - A check set up after pages were archived holds every ticket from its landing on. Each page archived before the check that the check would fail stays as written, listed by its id in a file the check reads, and the check never asks for a change to it.
 - The project lists those pages when it sets the check up.
 

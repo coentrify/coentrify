@@ -22,6 +22,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 - With `--correct` the new text takes the place of the writer's own open lesson on the kind, and the script prints the old one. Another name, a judged lesson and no lesson each refuse. Nothing withdraws a lesson: one that turns out wrong is dropped by its judge.
 - A verdict refuses from the name that wrote the lesson, without an open lesson of the kind, and where it is neither `kept:` with a link, a path, a ticket's id or a commit, nor `dropped:` with a reason of four words or more.
 - In a ticket a verdict that names a commit refuses, since a Done part holds no hash.
+- The script judges and corrects a lesson on an archived ticket as on an open one.
 - A refusal changes nothing.
 
 ## The Check

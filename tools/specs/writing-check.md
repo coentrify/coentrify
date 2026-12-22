@@ -43,7 +43,9 @@ The base script of a check that holds the shape of what an agent writes in the d
 - The check also refuses an added line on a knowledge page that names one of the project's phases, by the H1 of each page under `development/phases` in the docs, the overview left out, and a link to a phase's page.
 - A phase's name is read as a word in its own case, so "release the button" passes, and a longer name is read whole, so Pre-Alpha is never read as Alpha.
 - A page's own H1 passes, and so does the text of a link to any page but a phase's, such as a Release Checklist, a link's text broken over two lines included.
-- The failure names the fix: state the product alone, and keep what the line says of the phase on the phase's page, no point cut.
+- A phase's word passes in a longer capitalized name, such as the Beta Unit, unless the word beside it is a phase as well. The first word of a sentence makes no name with a phase after it, so "In Beta" refuses, and in a heading, where every word is capitalized, no such name is read.
+- A phase's word passes, in a heading too, in a name that a knowledge page's title or its Also called line holds.
+- The failure names the fix: state the product alone, and keep what the line says of the phase on the phase's page, no point cut. The failure also says that a name that shares the word is linked to its page.
 - A build, a playtest and a ticket stay a judgment, and pass.
 
 ## An Idea Not Decided
@@ -77,6 +79,7 @@ The base script of a check that holds the shape of what an agent writes in the d
 - An added line that only changes a link's address passes, an older line that opens with "It" included.
 - A filed draft's link whose text opens with "Its" passes, and the same link in a draft that waits refuses.
 - With phase pages titled Alpha, Pre-Alpha and Release, an added line "the prices are settled in Alpha" on a feature page refuses, naming the phase and the fix. The same line on a development page or a standard passes, Pre-Alpha is named whole, and a link to a phase's page refuses.
+- With a phase Alpha, "the Alpha Unit", "the Robot Alpha" and a heading with an Also called name such as Uncle Alpha pass. "In Alpha, the shop opens", a heading "The Shop In Alpha" and a line that names the Alpha Unit and then the phase refuse.
 - A page titled Release, a link titled Release Checklist and a link's text broken over two lines pass, and so does an older line that names a phase.
 - An added line "Ideas, not decided:" on a feature doc refuses, naming the page, the line and the phrase. The same line on a page of the ideas passes.
 - An added line "The car no longer has a spoiler" on a design page refuses, naming the page, the line and the words. The same line in a record passes.

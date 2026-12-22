@@ -40,6 +40,8 @@ const PHASES_FOLDER = 'development/phases';
 const INDEX_PAGE = 'overview.md';
 const TITLE = /^# (.+?)\s*$/m;
 const H1 = /^# /;
+const ALIASES = /^- Also called: (.+)$/m;
+const CAPITALIZED = "[A-Z][\\w'-]*";
 const ANY_LINK = /\[([^\]]*)\]\(([^)\s#]*)[^)]*\)/g;
 const MARKDOWN = '.md';
 const DRAFT_HEADING = /^#{1,6}\s+Issue For Coentrify\s*$/;
@@ -186,6 +188,42 @@ const phaseList = phases();
 const phaseByPath = new Map(phaseList.map((phase) => [phase.path, phase.name]));
 const phaseWord = (name) => new RegExp(`(?<![\\w-])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`);
 
+// The names of the knowledge pages, by their titles and Also called lines, that hold a phase's word and more.
+let shared;
+function sharedNames() {
+  shared ??= git(['ls-files', '--', docs])
+    .split('\n')
+    .filter((path) => isKnowledgePage(path, docs, standards))
+    .flatMap((path) => {
+      const text = textOf(path);
+      return [text.match(TITLE)?.[1], ...(text.match(ALIASES)?.[1].split(',') ?? [])];
+    })
+    .map((name) => name?.trim())
+    .filter((name) => name && phaseList.some((phase) => phase.name !== name && phaseWord(phase.name).test(name)))
+    .sort((first, second) => second.length - first.length);
+  return shared;
+}
+
+// The phase a line names, or undefined. A phase's word in the name of a knowledge page is no phase, and neither is
+// one in a longer capitalized name, which a heading in title case cannot show.
+function namedPhase(line) {
+  const keepsPhases = (whole, other) => (phaseList.some(({ name }) => name === other) ? whole : '');
+  const names = (text) => phaseList.find(({ name }) => phaseWord(name).test(text));
+  if (!names(line)) {
+    return undefined;
+  }
+  let left = sharedNames().reduce((text, name) => text.replaceAll(name, ''), line);
+  if (!HEADING.test(line)) {
+    for (const { name } of phaseList) {
+      const word = phaseWord(name).source;
+      left = left
+        .replace(new RegExp(`${word} (${CAPITALIZED})`, 'g'), keepsPhases)
+        .replace(new RegExp(`(?<=[a-z,] )(${CAPITALIZED}) ${word}`, 'g'), keepsPhases);
+    }
+  }
+  return names(left);
+}
+
 // A page with the text of every link to a page that is no phase blanked, its lines kept, and the line of
 // every link to a phase's page.
 function phaseReading(text, page) {
@@ -261,9 +299,9 @@ for (const page of pages) {
       if (!added.has(number) || H1.test(line) || linkedPhases.some(([at]) => at === number)) {
         continue;
       }
-      const named = phaseList.find(({ name }) => phaseWord(name).test(line));
+      const named = namedPhase(line);
       if (named) {
-        problems.push(`${page}:${number}: a knowledge page names the phase ${named.name}. State the product alone, and keep what the line says of the phase on the phase's page, no point cut (Docs State Knowledge, The Product Alone)`);
+        problems.push(`${page}:${number}: a knowledge page names the phase ${named.name}. State the product alone, and keep what the line says of the phase on the phase's page, no point cut. A name that shares the word is linked to its page (Docs State Knowledge, The Product Alone)`);
       }
     }
   }

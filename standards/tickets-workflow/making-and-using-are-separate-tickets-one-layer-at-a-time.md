@@ -8,6 +8,7 @@ A page needs a section, the section a button, the button a color, and the color 
 
 ## Taking It Apart
 
+- A new product is taken apart from its picked pictures ([A Product Is Seen Before It Is Taken Apart](../behavior/a-product-is-seen-before-it-is-taken-apart.md)).
 - The whole layer is listed before anything in it is taken further: the page's sections first, then what all the sections need, then what all of those need.
 - A need that comes up twice is one ticket, and gathers what each place asks of it. One ticket for the status colors serves the warning, the error and the badge.
 - A branch ends at what the project already holds, at a thing local by nature ([A Base Is Made With The Same Care](../behavior/a-base-is-made-with-the-same-care.md#shared-by-nature)), or at a decision.

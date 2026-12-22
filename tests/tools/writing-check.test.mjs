@@ -242,3 +242,21 @@ test('with --worktree and paths, a page outside the paths stays unread', () => {
   const result = project.run('writing-check.mjs', '--worktree', 'docs/features/lamp.md');
   assert.equal(result.status, 0, result.output);
 });
+
+test("a name that shares a word with a phase passes, and the phase beside it refuses", () => {
+  const shop = (line) => {
+    const result = check({ ...PHASES, 'docs/content/robots/alpha-unit.md': '# Old Alpha\n\n- Also called: Uncle Alpha, Bolt\n' }, { 'docs/features/shop.md': `# Shop\n\n${line}\n` });
+    project.remove();
+    return result;
+  };
+  for (const line of ['The shop is run by the Alpha Unit.', 'Alpha Unit runs the shop.', 'Visitors meet the Robot Alpha here.', '## The Shop Of Old Alpha', '## A Word With Uncle Alpha']) {
+    const result = shop(line);
+    assert.equal(result.status, 0, `${line}\n${result.output}`);
+  }
+  for (const line of ['In Alpha, the shop opens.', 'The Alpha Unit works here until Alpha ends.', '## The Shop In Alpha', 'The shop opens in Alpha.', 'The shop opens between Alpha Release dates.']) {
+    const result = shop(line);
+    assert.equal(result.status, 1, line);
+    assert.match(result.output, /A name that shares the word is linked to its page/);
+  }
+  project = new Project();
+});

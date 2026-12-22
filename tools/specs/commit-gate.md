@@ -11,13 +11,15 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 ## Where It Runs
 
 - Before every shell command an agent runs, where the agent's app supports such a hook.
-- The hook reads the command and nothing else, and refuses it with a message that says what to do instead.
+- The hook reads the command, and for a commit or a tag the transcript its input names, and refuses with a message that says what to do instead.
 
 ## What It Does
 
 - The hook refuses a `git commit` or a `git tag` that runs right after a `;`.
 - The hook refuses a `git commit` or a `git tag` that follows a check piped into `grep`, `tail` or `head` anywhere before it in the command, since the pipe hides the check's exit code, saved in a variable or not.
 - The hook refuses a `git commit` that follows a `git add` in the same command, since the staged list was not read in between, apart from one form.
+- The hook refuses a commit or a tag sent in one batch after a call that can change something: a shell command, an edit or a write. The calls of one batch share their message's id in the transcript, and the hook finds its own call there by `tool_use_id`.
+- A call that only reads, such as a file read, and a call that stands after the commit in its batch pass. A call the hook cannot find in the transcript passes too, so another agent's calls never refuse it.
 - The form names the same plain paths after `--` in the add and in the commit, joined by `&&` alone: `git add -- a b && git diff --cached --name-status && git commit -m ... -- a b`. The commit holds those paths alone, whatever else stands in the index, and a bad pathspec stops it at the add.
 - A path in the form is plain: no quote, no glob, no folder ending in `/`, no `.` and no `..`, since each could stage more than its name says.
 - The hook ignores what is quoted, a heredoc body, a command substitution and a comment, so a message with a `;` in it passes.
@@ -41,6 +43,7 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 ## The Check
 
 - `npm test && git commit -m x` passes.
+- `git commit -m x` in one batch after `git add -- a`, or after an edit, refuses, the earlier call's result there or not. The same commit in a message of its own, first in its batch, after a file read, or missing from the transcript passes, and so does `git tag -l` after an add.
 - `npm test; git commit -m x` refuses.
 - `npm test | tail -3 && git commit -m x` refuses.
 - `npm test >check.log 2>&1; rc=$?; [ $rc -eq 0 ] && git commit -m x` passes.

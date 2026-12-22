@@ -116,3 +116,17 @@ test('a folder with no commit and a transcript that is missing pass', () => {
   const result = project.hook('lesson-check.mjs', JSON.stringify({ ...input, transcript_path: join(project.root, '.git', 'one.jsonl') }));
   assert.equal(result.status, 0, result.output);
 });
+
+test('a round of pages asks for one look back, and one file outside the docs asks at once', () => {
+  const pages = (count) => Array.from({ length: count }, (_, index) => `2026-12-07 13:${String(10 + index)}`);
+  const docs = { 'docs/design/door.md': 'oak' };
+  assert.equal(stop(REPLY, { files: docs, work: pages(3) }).status, 0);
+  project.remove();
+  const round = stop(REPLY, { files: docs, work: pages(10) });
+  assert.equal(round.status, 2);
+  assert.match(round.output, /10 commits/);
+  project.remove();
+  assert.equal(stop(REPLY, { files: { ...docs, 'src/door.js': 'open' }, work: pages(1) }).status, 2);
+  project.remove();
+  assert.equal(stop(REPLY, { files: { 'docs/design/door.js': 'open' }, work: pages(1) }).status, 2);
+});

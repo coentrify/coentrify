@@ -18,6 +18,10 @@ The rest of `docs/overview.md` during Concept, made from the ideas: the story, t
 
 Trying things: a greybox, the outline and the size of the map, features. A prototype is thrown away. A prototype's phase page follows the [Prototype Phase Template](prototype-phase-template.md). Gate: is the core loop fun in a greybox? ([Loop First](game-design-laws-experience.md#loop-first))
 
+## The Look
+
+A game whose look matters shows its vibe and its key moments as concepts in this stage, beside the prototype, until one style stands ([A Product Is Seen Before It Is Taken Apart](../behavior/a-product-is-seen-before-it-is-taken-apart.md)).
+
 ## How To Apply
 
 - Concept is a dump of ideas, and unorganized by nature. Concept's material is parsed from the director's prompts and brainstorms into `docs/ideas/`.
