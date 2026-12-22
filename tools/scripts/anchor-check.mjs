@@ -20,7 +20,8 @@
 //   resolves it: by its path, with .md or .html, or as a folder's index.md or overview.md. A link to an id no
 //   page carries refuses as well.
 // - A link from the wiki's root resolves the way the wiki resolves it: under the docs first, then under the
-//   project's root, where the wiki serves the standards and any other root page, with / as the front page.
+//   project's root, where the wiki serves the standards and any other root page, with / as the front page. A copy
+//   of the standards under the docs that git ignores is passed over, since it falls behind the standards.
 // - A link to a file other than a page, such as an image, a link to another site and a relative link that
 //   leaves the project pass unread.
 // - A commit that touches no page under the docs or the standards, and not coentrify.json, ends the check at once.
@@ -113,10 +114,16 @@ function bases(address, page) {
   return address.startsWith('/') ? [posix.join(docs, address), posix.join('.', address)] : [posix.join(posix.dirname(page), address)];
 }
 
+// Whether a path lies in a copy of the standards under the docs that git ignores, which a wiki may make for
+// itself and which falls behind the standards.
+const COPY = posix.join(docs, standards);
+const copyIsKept = git(['ls-files', '--cached', '--others', '--exclude-standard', '--', COPY]) !== '';
+const inIgnoredCopy = (path) => !copyIsKept && path.startsWith(`${COPY}/`);
+
 // The page a link's address names, with or without .md, by its .html name, or as a folder's index or overview,
 // or undefined when no page has it.
 function target(address, page) {
-  for (const path of bases(address, page)) {
+  for (const path of bases(address, page).filter((base) => !inIgnoredCopy(base))) {
     const stem = path.endsWith(HTML) ? path.slice(0, -HTML.length) : path;
     const found = [stem, `${stem}${MARKDOWN}`, ...FOLDER_PAGES.map((file) => posix.join(stem, file))].find(
       (candidate) => existsSync(candidate) && statSync(candidate).isFile() && candidate.endsWith(MARKDOWN),

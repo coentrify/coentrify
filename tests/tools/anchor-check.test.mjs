@@ -195,3 +195,19 @@ test('a commit that touches no page under the docs or the standards, and not coe
   assert.equal(refused.status, 1);
   assert.match(refused.output, /links \/features\/upload/);
 });
+
+test('a copy of the standards under the docs that git ignores is never read in place of the standards', () => {
+  const pages = {
+    '.gitignore': 'docs/standards/\n',
+    'docs/standards/commits/commits.md': '# Commits\n\n## Old Size\n',
+    'docs/standards/commits/gone.md': '# Gone\n',
+    'standards/commits/commits.md': '# Commits\n\n## Size\n',
+  };
+  const passed = check({ ...pages, 'docs/features/lamp.md': '# Lamp\n\n[Size](/standards/commits/commits#size)\n' });
+  assert.equal(passed.status, 0, passed.output);
+  project.remove();
+  const refused = check({ ...pages, 'docs/features/lamp.md': '# Lamp\n\n[Old](/standards/commits/commits#old-size) and [Gone](/standards/commits/gone)\n' });
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /#old-size, which names no heading of standards\/commits\/commits\.md/);
+  assert.match(refused.output, /links \/standards\/commits\/gone, and no page stands/);
+});
