@@ -13,6 +13,7 @@ Users run main, so nothing reaches it before the director accepts it, and work g
 - Stories land on `develop`, whole or in parts by the project's flavor ([Landing Parts Of A Story](../git/landing-parts-of-a-story.md)), the way the simplified workflow lands them on main: rebased onto it, through the merge script, the main checks green. Where a standard says main for a landing, read `develop`.
 - When the director calls a version, `release/<version>` is cut from `develop`.
 - The director accepts the version's stories on the release branch's build ([Work Workflow](work-workflow.md)). A finding becomes a ticket that lands on the release branch, which merges back into `develop` after each landing.
+- Where the director merges the release branch by a pull request, its text follows [The Release Pull Request](the-release-pull-request.md).
 - Once accepted, the release branch merges into main, tagged `v<version>`, and main goes live ([Changelog Per Version](../records/changelog-per-version.md)).
 - A fix to what is live branches from main as `hotfix/<version>`, merges into main tagged as a patch, and back into `develop`.
 
