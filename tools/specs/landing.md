@@ -12,11 +12,21 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A landing prints a line per step, and the files its landing commit changed by count, the merge's own output in a log it names.
 - An agent reads one line for a pass, and the failure alone for a failure, so a long pass costs no tokens and buries nothing.
 
+## Branches, Paths And Environment
+
+- Every script names a branch by its full ref, `refs/heads/<name>`, in each git command that takes a ref, since a tag with the branch's name wins over the short name. A command that takes a branch name alone, such as `git branch -D`, gets the name.
+- Every list of paths is read from git with `-z`, since git quotes a path with an accent or another special character without it.
+- An embed's address is decoded before it is compared with a file, such as `%20` for a space.
+- Every git command and every step runs without the caller's `GIT_*` variables, such as `GIT_DIR` and `GIT_WORK_TREE`, which would point the command at another repository. The commit's hooks alone get the ones git sets for them.
+
 ## Merge
 
 - The script lands one branch as one commit on the main branch, `git merge --squash` then a commit: main its one parent, the branch's change its change, and the message it is given its whole message, scoped to the id of what the builder built, a ticket's or a story's ([Commits](../../standards/commits/commits.md#ticket-scope)).
 - Main then reads as each iteration of work that landed, a story's rework landing as one more commit.
-- A landing commit that a hook refuses is undone with `git reset --merge`, so main and the index are as they were and the open records stay, and the script refuses, naming the hook and its output.
+- The commit is made from an index of its own, a copy taken once the squash and its steps are staged and named by `GIT_INDEX_FILE`. A record another agent stages while a hook runs then stays staged, and out of the landing's commit.
+- A landing commit that a hook refuses is undone by restoring the paths the squash touched, in the index and the working tree, with `git restore --source=HEAD --staged --worktree`. Main is as it was, and every other change stays, a record staged meanwhile included. `git reset --merge` would wipe that record. The script refuses, naming the hook and its output.
+- The script refuses where a path the branch adds stands in the main checkout outside git, an ignored file included, naming the file, since git writes over an ignored file without a word. A video follows its own rule.
+- The script refuses a branch whose worktree stands on a detached head that holds commits the branch lacks, naming the commits and the fix: the builder moves the branch onto them. `git worktree list` names no branch for such a worktree, so the script finds it by its folder or by the branch its head descends from.
 - The script passes the branch's tree to the commit's hooks in its environment, so the pre-commit hook skips each check the record holds for the branch's tree, and the commit-msg hook leaves the landing's message to the landing, which checked its form ([Pre-Commit](#pre-commit)).
 - A branch that does not hold the latest main lands as it is when main's new change meets nothing the branch changes, and the landing names how many files it took in.
 - The two changes meet at a file both change, at a file outside the pages and the product's own folder on each side, such as the package manifest on one and a build setting on the other, or at a slow check both pick, by the picking `--pick` prints.
@@ -60,6 +70,8 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A failed check prints its failures alone, its full output in a log whose place the script prints ([Output](#output)). The script exits with the failure.
 - The script records each check that exited 0 against the tree it ran on, only where the working tree held nothing past its commit, untracked files included, at the run's start and at its end. The record stands in the repository's shared git folder, so a run in a builder's worktree is read where the branch lands.
 - A run that records nothing names what the tree held past its commit, and the fix: commit it, or ignore it, a linked `node_modules` as `node_modules` with no trailing slash.
+- A check that fails is recorded as failed against its tree and its commit, and replaces a pass recorded there. A pass of the check on that tree replaces the failure.
+- No pass is carried past a failure: where the check failed on a tree whose difference from this one picks no run of it, the check runs. The tag gate reads the record the same way.
 - The script skips each check the record holds as passed on the tree it runs on, and names it. `--rerun` runs every check named, recorded or not.
 - A pass of a check that reads no page carries from the branch's tree to the landed tree in the record, since the branch is no parent of the landing commit.
 - On a tree whose commit changed pages alone against its first parent, the script carries the pass of each check that reads no page from the parent tree, naming it, and runs every other check, the wiki build included.
@@ -76,6 +88,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 ## Docs Commit
 
 - The script refuses every call it can tell wrong before its first check runs, so a wrong call costs no check's time.
+- The script refuses while a landing holds the lock, before its first check and again before its commit, and names the fix: run it again once the landing is done.
 - Before its first check, the script runs the commit-msg hook on its message, against a temporary index of the last commit with the listed paths staged, the way the commit stages them, through `GIT_INDEX_FILE`, so the real index stays as it was. A refusal names the hook's output and says no check ran. A repository with no commit-msg hook runs none.
 - The script runs every check it is given, then stages the paths it is given and commits them with the message, only when every check exits 0.
 - A listed path that is gone, such as a renamed page's old path, is staged as its deletion. A path that is not there and git does not know refuses.
@@ -94,13 +107,17 @@ A check runs once on a tree: every step reads the record of the checks that pass
 ## Cleanup
 
 - The script takes a landed branch and runs the cleanup [Parallel Agents](../../standards/tooling/parallel-agents.md#cleanup) asks for, in one command, once the conductor has ended the builder's session.
-- A branch has landed when merging it into main changes nothing: `git merge-tree --write-tree main <branch>` prints main's own tree. `git cherry` and `git merge-base --is-ancestor` list a squashed branch's commits as missing, so the cleanup never reads them.
+- A branch has landed when merging it into main changes nothing: `git merge-tree --write-tree main refs/heads/<branch>` prints main's own tree. `git cherry` and `git merge-base --is-ancestor` list a squashed branch's commits as missing, so the cleanup never reads them.
 - The script removes the branch's worktree where `git worktree list` still names it, only when the worktree is clean and its branch has landed, and never with `--force`.
 - The script deletes the branch only when it has landed.
 - A worktree an agent's harness locked with `git worktree lock` is unlocked with `git worktree unlock` once every condition holds: the worktree is clean and its branch has landed. The script then removes it without `--force`, and its line names the unlock.
 - A cleanup with a doubt unlocks nothing, so the lock stays with what it kept.
 - On any doubt, a change in the worktree or a commit main lacks, the script removes nothing, names what it kept and why, and exits with an error, for the conductor to report to the director.
-- A remote-tracking copy of the branch, a stray push, is read by `git merge-tree --write-tree main <copy>` with the branch, and deleted on its remote with it, `git push <remote> --delete <branch>`.
+- The cleanup keeps a worktree that holds another worktree in a folder of its own, ignored or not, and names both, since `git worktree remove` deletes the inner one with it. The paths of `git worktree list` show it.
+- The cleanup keeps a worktree on a detached head that holds a commit main lacks, by the same reading as the branch.
+- An ignored video in the worktree that a page of the branch embeds and the main tree lacks is a doubt, so the only copy never goes with the worktree.
+- A remote copy of the branch, a stray push, is read at the commit `git ls-remote <remote> refs/heads/<branch>` returns, fetched first where the repository lacks it. The remote-tracking ref can be older than the remote.
+- The copy is read by `git merge-tree --write-tree main <commit>` with the branch, and deleted on its remote at that commit alone, `git push <remote> --force-with-lease=refs/heads/<branch>:<commit> :refs/heads/<branch>`, so a commit pushed meanwhile is kept.
 - A copy gone from the remote already drops its remote-tracking ref alone, and a failed deletion keeps the copy and exits with an error.
 
 ## Pre-Commit
@@ -156,6 +173,9 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A merge with a log entry open lands, the entry still open and in no commit.
 - A merge with a staged record, or with an open record its branch changes too, refuses and changes nothing.
 - A merge of a branch whose package scripts exist only in a newer package installs the packages before its commit, and lands. A landing commit a hook refuses leaves main, the index and an open record as they were, with the hook's output in the refusal.
+- A record a hook stages in the main checkout during the landing commit is in no commit and still staged, once with the commit passing and once with a hook refusing it.
+- A merge of a branch that adds `data/heights.bin`, which stands ignored in the main checkout, refuses, names the file and leaves it as it was.
+- With `GIT_DIR` and `GIT_WORK_TREE` naming another repository, a landing, a cleanup and the main checks do what they do without them, and the other repository is as it was.
 - A merge that changes a listed input runs its step in the main checkout, and a line names it. A merge that changes no listed input runs no step. A step that exits with an error makes the landing exit with an error and print the step's output.
 - A landing whose branch changes a file a slow check reads runs that check in a scratch copy, prints its heartbeat, and leaves the tracked tree as it was. A landing that changes none of its files runs none.
 - A slow check that fails names its error line, its log and the fix, and the landing refuses.
@@ -164,6 +184,11 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A branch that touches no guarded path lands with no run of the check.
 - A merge of a branch with a worktree ends with a line naming the session to end and the cleanup command for the branch.
 - A cleanup of a squashed branch with a clean worktree removes the worktree and deletes the branch, and so does a cleanup of a rebased copy of a landed branch. A cleanup keeps a branch with a change main lacks. A cleanup whose worktree holds a change, or whose branch holds a change main lacks, removes nothing, names what it kept and exits with an error.
+- With a tag `lamp` on main and an unlanded branch `lamp`, the cleanup removes nothing, and a landing of the branch lands the branch's change.
+- A cleanup of a landed branch whose remote copy got a commit after the last fetch keeps the copy, names it and exits with an error.
+- A cleanup of a landed branch whose worktree holds another worktree in an ignored folder removes nothing, and names both.
+- A cleanup whose worktree is on a detached head past the branch removes nothing, and a landing of that branch refuses, naming the commits.
+- A cleanup whose worktree holds the only copy of an embedded `café.mp4` removes nothing.
 - A cleanup of a landed branch whose clean worktree is locked unlocks it, removes it and deletes the branch, naming the unlock. A cleanup whose locked worktree holds a change removes nothing and leaves the lock in place.
 - Main checks with no check named refuses. With a passing and a failing check, the script prints both codes and exits with the failure.
 - A passing check prints one line, with its name, its time and its count of cases. A failing check's lines hold its failure and no passing case, and the run names the log of its full output.
@@ -174,6 +199,8 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - Main checks in a worktree with a linked `node_modules`, ignored as `node_modules`, record their passes.
 - Main checks run twice on a clean tree run each check once, and the second run names each check it skips. With `--rerun`, the second run runs every check.
 - Main checks after a commit of pages alone skip a check that reads no page and passed on the parent tree, naming it, and run every page check. After any other commit, they run it.
+- Main checks where a check passed on one tree, then failed on a tree that differs by a file the check does not read, run the check again on a third such tree, and a tag gate there tags nothing while the check fails.
+- A docs commit while a landing holds the lock refuses, naming the fix, and commits nothing.
 - A docs commit followed by the main checks on its tree runs each check once.
 - A landing commit runs none of the pre-commit checks its branch's main checks passed on its tree, and the landed tree carries the branch's pass of a check that reads no page.
 - A docs commit with a failing check prints the check's output, then the line naming it, and commits nothing.
@@ -194,6 +221,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A landing that changes one screen runs the browser specs that pass through it, and one that changes a shared helper runs every spec.
 - A tag gate whose chain fails tags nothing, and one whose chain passes tags the commit, skipping each check the record holds for its tree.
 - Given a branch whose page embeds `/media/door-opens.mp4`, recorded in its worktree, the landing copies it and names it, and the main tree's wiki build passes. A take of another video the branch never embedded leaves the main tree's own in place.
+- Given a page that embeds `/media/caf%C3%A9%20door.mp4`, recorded in the branch's worktree as `café door.mp4`, the landing copies the file and names it.
 - Given a page that embeds a video from an ignored folder, a wiki build in a fresh worktree copies the file and passes, and the main tree's folder is as it was.
 - Main checks after a rebase onto a main whose new change reaches none of a check's files carry that check's pass from the commit before the rebase, naming it, and run a check the change reaches.
 - `--pick <base>` after a change to one screen lists the browser specs that pass through it, and after a change to a shared helper lists every spec, and runs none.
