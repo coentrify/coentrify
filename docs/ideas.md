@@ -20,7 +20,7 @@ The director says the name of coentrify, a full screen opens on the TV, and a ho
 
 - The host leads: asks, shows two or three directions, follows the reaction and shows the next.
 - While work goes on, the screen shows it being made, such as the tree that is modeled right now, and what comes next.
-- The Showcase is the first room of it: the things to judge, the host's face and the orders are there ([Showcase](../tools/specs/showcase.md)).
+- The Showcase is the first room of it: a page to judge what was made, with the host's face and the orders.
 - A live conversation needs a voice model that listens and speaks at once, knows what is on screen and steers the page by the same orders.
 - An office to walk through is another room on the same posts: every agent has a desk with its current work on a screen, and shows it to whoever walks in.
 
