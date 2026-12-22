@@ -24,6 +24,8 @@ const SECOND = 1000;
 const DAY = 24 * 60 * 60 * SECOND;
 const PAGE = 'records/lessons.md';
 const SCRIPT = 'lesson.mjs';
+// A call of the script by its name, or through a package script, whose output tells whether it was the Lesson script.
+const CALL = /lesson\.mjs|\b(?:npm|pnpm|yarn|bun)\b/;
 const STRETCHES_FOR_USUAL = 3;
 const REFLOG_LINE = /^\S+@\{(\d+)\} (\S+) (.*)$/;
 const OWN_WORK = /^(?:commit|merge|cherry-pick|revert)\b/;
@@ -60,7 +62,7 @@ export function lookBacks(transcript) {
   const calls = new Set(
     transcript
       .flatMap(parts)
-      .filter((part) => part?.type === 'tool_use' && String(part.input?.command ?? '').includes(SCRIPT))
+      .filter((part) => part?.type === 'tool_use' && CALL.test(String(part.input?.command ?? '')))
       .map((part) => part.id),
   );
   return transcript.flatMap((entry, index) =>

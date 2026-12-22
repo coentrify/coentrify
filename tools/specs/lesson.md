@@ -6,7 +6,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 
 - `tools/scripts/lesson.mjs` in the installed package is the script, run from the root of the project. An update brings every change to the script.
 - `node node_modules/coentrify/src/tools/scripts/lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --better <text> --change <page, ticket or "none: reason">` writes a lesson.
-- `node node_modules/coentrify/src/tools/scripts/lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page or commit" or "dropped: reason">` records its verdict.
+- `node node_modules/coentrify/src/tools/scripts/lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason">` records its verdict.
 - A project that needs a script of its own marks `lesson` as `customized` under `checks` in `coentrify.json` and runs its own. An update then reports each change to the base script.
 - The cases under The Check run against the base script in coentrify's own tests.
 
@@ -19,6 +19,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 - A change names a link, a path or a ticket's id, or reads `none:` with a reason of four words or more.
 - A second lesson on a kind refuses while the first is open. Written after the verdict, it takes the place of the one before it, which the script prints.
 - A verdict refuses from the name that wrote the lesson, without an open lesson of the kind, and where it is neither `kept:` with a link, a path, a ticket's id or a commit, nor `dropped:` with a reason of four words or more.
+- In a ticket a verdict that names a commit refuses, since a Done part holds no hash.
 - A refusal changes nothing.
 
 ## The Check
@@ -29,4 +30,5 @@ The base script that writes a lesson in one form and records its verdict, and it
 - `none:` passes with a reason and refuses without one.
 - The writer's own verdict refuses, and another name's is recorded.
 - A verdict with no place, no reason or no open lesson refuses.
+- A verdict that names a commit refuses in a ticket and passes on the lessons page.
 - A second lesson on an open kind refuses, and one on a judged kind replaces it and prints it.

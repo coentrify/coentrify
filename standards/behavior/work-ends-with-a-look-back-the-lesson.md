@@ -35,8 +35,8 @@ Whoever did the work knows what happened, and is the worst judge of what it prov
 
 ## Judging It
 
-- The conductor judges what the other agents learned, at the landing. The conductor's own lesson goes to a fresh agent that gets the lesson and the work, without the talk around it. The conductor records that agent's verdict under its name.
-- The script refuses a judge who wrote the lesson.
+- The conductor judges what the other agents learned, within a day of the landing. The conductor's own lesson goes to a fresh agent that gets the lesson and the work, without the talk around it. The conductor records that agent's verdict under its name.
+- The script refuses a judge who wrote the lesson, and in a ticket a verdict that names a commit, since [The Done Part](../tickets-workflow/the-done-part.md) holds none.
 - Is it true? The judge looks at what happened itself, and not at the lesson's account of it.
 - Is it the cause? Would the change have made the first try right, or does the fault sit a step earlier ([Stuck Means An Earlier Step](stuck-means-an-earlier-step.md))?
 - Does it stand already? A rule that was there and not followed needs a check or a better place, and never a second rule.

@@ -85,6 +85,15 @@ test('a verdict with no place, no reason or no open lesson refuses', () => {
   assert.equal(judge('kept: docs/design/door.md').status, 1);
 });
 
+test('a verdict that names a commit refuses in a ticket and passes on the lessons page', () => {
+  project.write(TICKET, '# Make A Door\n\n## Done\n\n### Learned\n');
+  write({}, TICKET);
+  assert.match(judge('kept: 3faa6b8', 'conductor', TICKET).output, /a ticket names no commit/);
+  assert.equal(judge('kept: docs/design/door.md', 'conductor', TICKET).status, 0);
+  write();
+  assert.equal(judge('kept: 3faa6b8').status, 0);
+});
+
 test('a second lesson on an open kind refuses, and one on a judged kind replaces it and prints it', () => {
   write();
   write({ kind: 'Windows' });

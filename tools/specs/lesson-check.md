@@ -17,7 +17,7 @@ The base script of a hook that asks how the work went before a turn that committ
 
 - The hook reads the folder's reflog for the commits, merges, cherry-picks and reverts of the stretch. A pull is no work of the session's.
 - A commit that changes only the records or the development docs asks for no look back.
-- A look back is a call of the [Lesson](lesson.md) script that wrote or judged a lesson, read from the call and its result in the transcript. A line in a reply counts for nothing, since an app may store a working note in a shape no hook can read.
+- A look back is a call of the [Lesson](lesson.md) script that wrote or judged a lesson, read from the call and its result in the transcript. A call through a package script, such as `npm run lesson`, counts by the line the script prints. A line in a reply counts for nothing, since an app may store a working note in a shape no hook can read.
 - Without a look back after the stretch's last commit the hook refuses once. The reason asks the four open questions, gives the script's command with every part of a lesson, and names what code counted in the stretch: the commits, the director's messages and the tool calls that failed.
 - In a session that committed work, a lesson on `records/lessons.md` in the docs that waits more than a day to be judged refuses once a turn, with its kind and the command for the verdict.
 - After three look backs in a session, the middle number of failed calls in their stretches stands beside the count as the usual one.
@@ -27,7 +27,7 @@ The base script of a hook that asks how the work went before a turn that committ
 ## The Check
 
 - Committed work with no look back refuses, with the questions and the counts.
-- A lesson written or judged by the script passes.
+- A lesson written or judged by the script passes, called by its name or through a package script.
 - A call the script refused, a command that only reads the script and a `Learned:` line in the reply refuse.
 - A lesson open for more than a day refuses with its kind. One that is judged or newer passes, and so does a session without work of its own.
 - A turn with no commit since the start or the last look back passes.

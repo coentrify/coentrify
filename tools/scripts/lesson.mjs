@@ -3,13 +3,13 @@
 //
 // usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text>
 //                                --better <text> --change <page, ticket or "none: reason">
-//        lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page or commit" or "dropped: reason">
+//        lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason">
 //
 // Run from the root of the project. The page is the lessons page, or a ticket with a "### Learned" heading. A lesson
 // is a heading with its kind and a line per part, its last one "Judged: open" until it is judged. Writing a lesson
 // takes away the judged ones of its kind, so a page holds what is open and the last lesson of each kind, and prints
 // the one it replaces. It refuses an empty part, a cause or a change that is only a resolve to be careful, a change
-// that names no place, and a judge who wrote the lesson. A refusal changes nothing.
+// that names no place, a judge who wrote the lesson, and in a ticket a verdict that names a commit. A refusal changes nothing.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -21,7 +21,7 @@ const LEARNED = '### Learned';
 const RULE = '(Work Ends With A Look Back: The Lesson)';
 const USAGE =
   'usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --better <text> --change <page, ticket or "none: reason">\n' +
-  '       lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page or commit" or "dropped: reason">';
+  '       lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason">';
 const PARTS = {
   write: ['kind', 'by', 'score', 'happened', 'cause', 'better', 'change'],
   judge: ['kind', 'by', 'verdict'],
@@ -78,6 +78,9 @@ export function lessons(text) {
   return found;
 }
 
+const isTicket = (text) => text.split('\n').includes(LEARNED);
+// A hash with a letter and a digit among its hex, outside a path, a file name or an id.
+const hasCommit = (text) => (text.match(/(?<![\w./-])[0-9a-f]{7,40}(?![\w/-]|\.\w)/g) ?? []).some((token) => /[a-f]/.test(token) && /\d/.test(token));
 const same = (one, other) => one.toLowerCase() === other.toLowerCase();
 
 function read(action) {
@@ -152,6 +155,9 @@ function judge({ page, given }) {
   const dropped = verdict.match(DROPPED);
   if (kept === null ? dropped === null || words(dropped[1]) < REASON_WORDS : !PLACE.test(kept[1]) && !COMMIT.test(kept[1])) {
     refuse('--verdict reads "kept:" with the page or the commit of the change, or "dropped:" with its reason.');
+  }
+  if (kept !== null && isTicket(text) && hasCommit(kept[1])) {
+    refuse('a ticket names no commit. The verdict names the page or the ticket that changed.');
   }
   const lines = text.split('\n');
   lines[lines.indexOf(OPEN, lesson.start)] = `- Judged: ${verdict}, by ${by}`;

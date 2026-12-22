@@ -52,6 +52,8 @@ test('committed work with no lesson refuses, with the questions and what code co
 test('a lesson written or judged by the script passes, whatever the reply holds', () => {
   assert.equal(stop(REPLY, { transcript: [user(START, 'Make a door'), ...lesson(LATER)] }).status, 0);
   project.remove();
+  assert.equal(stop(REPLY, { transcript: [user(START, 'Make a door'), ...lesson(LATER, { command: 'npm run lesson -- write', output: `\n> game@1.0.0 lesson\n\nlesson: written in ${PAGE}.` })] }).status, 0);
+  project.remove();
   assert.equal(stop(REPLY, { transcript: [user(START, 'Make a door'), ...lesson(LATER, { output: [{ type: 'text', text: `lesson: judged in ${PAGE}.` }] })] }).status, 0);
 });
 
