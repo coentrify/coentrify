@@ -4,7 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.9
 
-- [0.9.7](0.9.7.md) - the work toward 0.9.7
+- [0.9.7](0.9.7.md) - a screen that asks one thing, texts that say what a thing does, a remark briefed with its limit, and no script left spinning
 - [0.9.6](0.9.6.md) - high quality as a Core Rule, a product felt and seen before it is split into parts, repair that starts at the vibe, lessons that follow a signal, and no commit in a batch
 - [0.9.5](0.9.5.md) - a lesson whose question changes the system, an ask that names how good the result has to be, main open until a pipeline deploys it, a pipeline that stands early, and a landing that loses no work
 - [0.9.4](0.9.4.md) - proof on the lowest rung the director can judge by watching, a release told in a short summary, a lean changelog index, and migrations the update prints
