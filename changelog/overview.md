@@ -4,7 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.9
 
-- [0.9.4](0.9.4.md) - the work toward 0.9.4
+- [0.9.4](0.9.4.md) - proof on the lowest rung the director can judge by watching, a release told in a short summary, a lean changelog index, and migrations the update prints
 - [0.9.3](0.9.3.md) - quality rests on the system, a size per ticket, the model picked by the ticket, a skill profile, small tickets as a relay, and one form for a lesson
 - [0.9.2](0.9.2.md) - silence means go, a suggestion read as a signal, an ask taken apart layer by layer, scope in place of budgets, and the whole looked at with every release
 - [0.9.1](0.9.1.md) - judgment handed over per kind, a go for a goal, messages only when the director is needed, concepts before a design, a house package for what projects share, and a look back at the end of the work
