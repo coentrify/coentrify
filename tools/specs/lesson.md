@@ -1,0 +1,32 @@
+# Lesson
+
+The base script that writes a lesson in one form and records its verdict, and its spec ([Work Ends With A Look Back: The Lesson](../../standards/behavior/work-ends-with-a-look-back-the-lesson.md)).
+
+## The Base Script
+
+- `tools/scripts/lesson.mjs` in the installed package is the script, run from the root of the project. An update brings every change to the script.
+- `node node_modules/coentrify/src/tools/scripts/lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --better <text> --change <page, ticket or "none: reason">` writes a lesson.
+- `node node_modules/coentrify/src/tools/scripts/lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page or commit" or "dropped: reason">` records its verdict.
+- A project that needs a script of its own marks `lesson` as `customized` under `checks` in `coentrify.json` and runs its own. An update then reports each change to the base script.
+- The cases under The Check run against the base script in coentrify's own tests.
+
+## What It Does
+
+- The page is the lessons page, `records/lessons.md` in the docs, or a ticket with a `### Learned` heading. A lessons page that does not exist is made with its title.
+- A lesson is a heading with its kind, then a line per part: Written, with the moment and the name, Score, Happened, Cause, Ten higher, Change and Judged, which reads `open` until the verdict.
+- In a ticket the lesson stands at the end of `### Learned`, under a `####` heading, and nothing else on the page changes.
+- The script refuses an empty part, a score that is no whole number from 0 to 100, and a cause or a change that is only a resolve, such as "be more careful".
+- A change names a link, a path or a ticket's id, or reads `none:` with a reason of four words or more.
+- A second lesson on a kind refuses while the first is open. Written after the verdict, it takes the place of the one before it, which the script prints.
+- A verdict refuses from the name that wrote the lesson, without an open lesson of the kind, and where it is neither `kept:` with a link, a path, a ticket's id or a commit, nor `dropped:` with a reason of four words or more.
+- A refusal changes nothing.
+
+## The Check
+
+- A lesson is written in the form, on a new page and under the ones that stand.
+- A lesson in a ticket lands under `### Learned`, with the rest of the ticket as it was.
+- An empty part, a score of 101, a resolve and a change with no place each refuse, and no page is made.
+- `none:` passes with a reason and refuses without one.
+- The writer's own verdict refuses, and another name's is recorded.
+- A verdict with no place, no reason or no open lesson refuses.
+- A second lesson on an open kind refuses, and one on a judged kind replaces it and prints it.

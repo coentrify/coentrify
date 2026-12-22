@@ -1,0 +1,99 @@
+// The cases of the Lesson spec, run against the base script.
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterEach, beforeEach, test } from 'node:test';
+import { Project } from './project.mjs';
+
+const PAGE = 'docs/records/lessons.md';
+const TICKET = 'docs/development/tickets/feat-1.md';
+const LESSON = {
+  kind: 'Doors',
+  by: 'builder-1',
+  score: '60',
+  happened: 'two of two doors turned down, "too small"',
+  cause: 'no door was held beside a person',
+  better: 'one look in its frame',
+  change: 'docs/design/door.md, a door is judged in its frame',
+};
+
+let project;
+beforeEach(() => {
+  project = new Project();
+});
+afterEach(() => project.remove());
+
+const flags = (parts) => Object.entries(parts).flatMap(([name, value]) => [`--${name}`, value]);
+const write = (changes = {}, page = PAGE) => project.run('lesson.mjs', 'write', page, ...flags({ ...LESSON, ...changes }));
+const judge = (verdict, by = 'conductor', page = PAGE, kind = 'Doors') => project.run('lesson.mjs', 'judge', page, ...flags({ kind, by, verdict }));
+const read = (page = PAGE) => readFileSync(join(project.root, page), 'utf8');
+
+test('a lesson is written in the form, on a new page and under the ones that stand', () => {
+  assert.equal(write().status, 0);
+  assert.match(
+    read(),
+    /^# Lessons\n\n## Doors\n\n- Written: \d{4}-\d{2}-\d{2} \d{2}:\d{2}, by builder-1\n- Score: 60\n- Happened: two of two .*\n- Cause: no door .*\n- Ten higher: one look .*\n- Change: docs\/design\/door\.md, .*\n- Judged: open\n$/,
+  );
+  assert.equal(write({ kind: 'Windows' }).status, 0);
+  assert.match(read(), /- Judged: open\n\n## Windows\n\n- Written: /);
+});
+
+test('a lesson in a ticket lands under Learned, and the rest stays as it was', () => {
+  const head = '# Make A Door\n\nA door opens.\n\n## Done\n\n### Proof\n\n- Try it: open the door\n\n### Learned\n';
+  const tail = '\n### Issue For Coentrify\n\nNone.\n';
+  project.write(TICKET, `${head}${tail}`);
+  assert.equal(write({}, TICKET).status, 0);
+  const page = read(TICKET);
+  assert.ok(page.startsWith(`${head}\n#### Doors\n\n- Written: `), page);
+  assert.ok(page.endsWith(`- Judged: open\n${tail}`), page);
+  assert.equal(judge('dropped: the frame was a slip', 'conductor', TICKET).status, 0);
+  assert.ok(read(TICKET).endsWith(`- Judged: dropped: the frame was a slip, by conductor\n${tail}`), read(TICKET));
+});
+
+test('an empty part, a score past 100, a resolve and a change with no place refuse, and make no page', () => {
+  for (const wrong of [{ happened: ' ' }, { score: '101' }, { cause: 'I should be more careful' }, { change: 'docs/a.md, pay more attention' }, { change: 'doors get better' }]) {
+    const result = write(wrong);
+    assert.equal(result.status, 1, JSON.stringify(wrong));
+    assert.match(result.output, /\(Work Ends With A Look Back: The Lesson\)/);
+  }
+  assert.equal(existsSync(join(project.root, PAGE)), false);
+});
+
+test('no change passes with a reason, and refuses without one', () => {
+  assert.equal(write({ change: 'none:' }).status, 1);
+  assert.equal(write({ change: 'none: the size suited this door alone' }).status, 0);
+});
+
+test('the writer never judges, and another name does', () => {
+  write();
+  const before = read();
+  const own = judge('kept: docs/design/door.md', 'Builder-1');
+  assert.equal(own.status, 1);
+  assert.match(own.output, /Whoever learned it never judges it/);
+  assert.equal(read(), before);
+  assert.equal(judge('kept: 85f1950').status, 0);
+  assert.match(read(), /- Judged: kept: 85f1950, by conductor\n$/);
+});
+
+test('a verdict with no place, no reason or no open lesson refuses', () => {
+  write();
+  for (const verdict of ['kept: yes', 'dropped: no', 'fine']) {
+    assert.equal(judge(verdict).status, 1, verdict);
+  }
+  assert.equal(judge('kept: docs/design/door.md', 'conductor', PAGE, 'Windows').status, 1);
+  assert.equal(judge('kept: docs/design/door.md').status, 0);
+  assert.equal(judge('kept: docs/design/door.md').status, 1);
+});
+
+test('a second lesson on an open kind refuses, and one on a judged kind replaces it and prints it', () => {
+  write();
+  write({ kind: 'Windows' });
+  assert.equal(write().status, 1);
+  judge('kept: docs/design/door.md');
+  const result = write({ cause: 'the frame was drawn after the door' });
+  assert.equal(result.status, 0);
+  assert.match(result.output, /too weak:\n## Doors\n[\s\S]*no door was held beside a person/);
+  assert.equal(read().match(/^## Doors$/gm).length, 1);
+  assert.match(read(), /the frame was drawn after the door/);
+  assert.match(read(), /^# Lessons\n\n## Windows\n[\s\S]*- Judged: open\n\n## Doors\n/);
+});

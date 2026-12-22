@@ -27,17 +27,18 @@ Every piece of work ends with open questions about how it went, and with a chang
 
 - The cause is named, such as "the shared header was never looked for", and never the resolve to be more careful.
 - The change goes to the nearest place the next agent reads: the taste, the skill profile, the design, the criteria, the system of the kind, a check or a standard ([Always Make No Mistakes](always-make-no-mistakes-a-rule-or-a-check.md#a-rule-or-a-check)).
-- The change is made the way `healing` in `coentrify.json` says, sharpening what stands before anything is added.
+- The change is proposed in the lesson, and made once the lesson is kept, the way `healing` in `coentrify.json` says, sharpening what stands before anything is added.
 - The change is held against the work it came from: would it have made the first try right?
-- A one-time slip changes nothing, and the look back says so with its reason ([The Cost Of A Rule](always-make-no-mistakes-a-rule-or-a-check.md#the-cost-of-a-rule)).
-- The next brief for that kind of work names the last look back. A lesson that comes back means its change was too weak.
+- A one-time slip changes nothing, and the lesson says so with its reason ([The Cost Of A Rule](always-make-no-mistakes-a-rule-or-a-check.md#the-cost-of-a-rule)).
+- The next brief for that kind of work names the last lesson. A lesson that comes back means its change was too weak.
 
-## The Line
+## The Lesson
 
-- The look back is one line in a working note, never in the report to the director: `Learned: 62. Opening the profile page first would have made it 72. The page design now names the shared header ([Pages](pages.md)).`
-- Where nothing changed, the last part reads `No change:` and the reason.
-- A ticket keeps its line in its Done part under `### Learned`, and a story's last landing looks back on the whole story ([The Done Part](../tickets-workflow/the-done-part.md)).
-- The Lesson Check, a base script in the tools, refuses once the end of a turn that committed work with no such line since its last commit, and puts the questions and the counts in front of the agent ([Lesson Check](../../tools/specs/lesson-check.md)).
+- The look back ends in a lesson, in one form: what happened, its cause, what would have made it ten points higher, and the change it asks for ([The Lesson](work-ends-with-a-look-back-the-lesson.md)).
+- Whoever did the work writes the lesson, and somebody else judges whether it is true and worth its change.
+- A ticket keeps its lesson in its Done part, and a story's last landing looks back on the whole story ([The Done Part](../tickets-workflow/the-done-part.md)).
+- The report to the director leaves the lesson out, apart from a change made under veto.
+- The Lesson Check, a base script in the tools, refuses once the end of a turn that committed work with no lesson since its last commit, and puts the questions and the counts in front of the agent ([Lesson Check](../../tools/specs/lesson-check.md)).
 
 ## Related
 

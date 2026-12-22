@@ -68,6 +68,7 @@ The director has an always open line to all of the work: every thought goes in a
 
 - A landing runs in one turn, in the order the merge script's last line gives: the merge, the end of the builder's session, then the cleanup script ([Parallel Agents](../tooling/parallel-agents.md#cleanup)).
 - A builder's session left live holds its number, so the next builder takes a higher one ([Agent Roles](agent-roles.md#numbers)).
+- The conductor judges each lesson in the Done parts, and records its verdict ([Work Ends With A Look Back: The Lesson](../behavior/work-ends-with-a-look-back-the-lesson.md#judging-it)).
 - A landing never waits on the director's look: work that passes its review and its checks lands, and is shown to the director after.
 - What the director says on landed work becomes a new round or a polish ticket.
 - At the landing of a verified fix to a big issue, one that came back or ran through several assets, the conductor starts its healing in the same turn: a rule or a check where the next builder reads it, and a sweep for the siblings ([Code Review Compounds Into Patterns And Sweeps](../behavior/code-review-compounds-into-patterns-and-sweeps.md)).

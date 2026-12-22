@@ -1,0 +1,169 @@
+#!/usr/bin/env node
+// Lesson: writes what a piece of work taught in one fixed form, and records what somebody else judged of it.
+//
+// usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text>
+//                                --better <text> --change <page, ticket or "none: reason">
+//        lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page or commit" or "dropped: reason">
+//
+// Run from the root of the project. The page is the lessons page, or a ticket with a "### Learned" heading. A lesson
+// is a heading with its kind and a line per part, its last one "Judged: open" until it is judged. Writing a lesson
+// takes away the judged ones of its kind, so a page holds what is open and the last lesson of each kind, and prints
+// the one it replaces. It refuses an empty part, a cause or a change that is only a resolve to be careful, a change
+// that names no place, and a judge who wrote the lesson. A refusal changes nothing.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { parseArgs } from 'node:util';
+import { isEntryPoint } from './docs-checks.mjs';
+import { Exit } from './exit.mjs';
+
+const TITLE = '# Lessons';
+const LEARNED = '### Learned';
+const RULE = '(Work Ends With A Look Back: The Lesson)';
+const USAGE =
+  'usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --better <text> --change <page, ticket or "none: reason">\n' +
+  '       lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page or commit" or "dropped: reason">';
+const PARTS = {
+  write: ['kind', 'by', 'score', 'happened', 'cause', 'better', 'change'],
+  judge: ['kind', 'by', 'verdict'],
+};
+const OPEN = '- Judged: open';
+const WRITTEN = /^- Written: (\d{4}-\d{2}-\d{2} \d{2}:\d{2}), by (.+)$/m;
+const HEADING = /^#{1,6} /;
+const SCORE = /^(?:100|[1-9]?\d)$/;
+const REASON_WORDS = 4;
+const NO_CHANGE = /^none:\s*(.*)$/i;
+const KEPT = /^kept:\s*(\S.*)$/i;
+const DROPPED = /^dropped:\s*(.*)$/i;
+const RESOLVE = /\b(?:more careful|be careful|careful(?:ly)? next time|try harder|pay(?:ing)? (?:more |closer |better )?attention|remember to)\b/i;
+// What names a place: a link, a path with a folder or an extension, or a ticket's id.
+const PLACE = /\]\([^)]+\)|[\w.-]+\/[\w./-]+|[\w-]+\.(?:md|m?[jt]sx?|json|gd|py|ya?ml|css|scss|html)\b|\b[A-Z]{2,}-\d+\b/;
+const COMMIT = /\b[0-9a-f]{7,40}\b/;
+
+// What the script prints once it wrote or judged a lesson, which the Lesson Check reads in the transcript.
+export const DONE = /^lesson: (?:written|judged) in /m;
+
+const words = (text) => text.split(/\s+/).filter(Boolean).length;
+
+function refuse(message) {
+  console.error(`lesson: ${message} ${RULE}`);
+  throw new Exit(1);
+}
+
+// The lines a page's lessons stand in and the marks of their headings: a ticket's Learned part, or the whole page.
+function area(lines) {
+  const learned = lines.indexOf(LEARNED);
+  if (learned === -1) {
+    return { from: 0, to: lines.length, mark: '## ' };
+  }
+  const next = lines.findIndex((line, index) => index > learned && /^#{1,3} /.test(line));
+  return { from: learned + 1, to: next === -1 ? lines.length : next, mark: '#### ' };
+}
+
+// The lessons of a page, each with its kind, its lines' range, when it was written, by whom, and whether it is open.
+export function lessons(text) {
+  const lines = text.split('\n');
+  const { from, to, mark } = area(lines);
+  const found = [];
+  for (let start = from; start < to; start += 1) {
+    if (lines[start].startsWith(mark)) {
+      const next = lines.findIndex((line, index) => index > start && HEADING.test(line));
+      const end = next === -1 ? to : Math.min(next, to);
+      const body = lines.slice(start, end);
+      const written = body.join('\n').match(WRITTEN);
+      if (written !== null) {
+        found.push({ kind: lines[start].slice(mark.length).trim(), start, end, at: written[1], by: written[2].trim(), open: body.includes(OPEN), body: body.join('\n').trim() });
+      }
+    }
+  }
+  return found;
+}
+
+const same = (one, other) => one.toLowerCase() === other.toLowerCase();
+
+function read(action) {
+  let parsed;
+  try {
+    const options = Object.fromEntries(PARTS[action].map((name) => [name, { type: 'string' }]));
+    parsed = parseArgs({ args: process.argv.slice(3), options, allowPositionals: true });
+  } catch (error) {
+    console.error(`lesson: ${error.message}\n${USAGE}`);
+    throw new Exit(2);
+  }
+  const { values, positionals } = parsed;
+  if (positionals.length !== 1) {
+    console.error(`lesson: ${USAGE}`);
+    throw new Exit(2);
+  }
+  const given = Object.fromEntries(Object.entries(values).map(([name, value]) => [name, value.replace(/\s+/g, ' ').trim()]));
+  const missing = PARTS[action].filter((name) => !given[name]);
+  if (missing.length > 0) {
+    refuse(`${missing.map((name) => `--${name}`).join(', ')} ${missing.length === 1 ? 'is' : 'are'} empty. A lesson answers every part.`);
+  }
+  return { page: positionals[0], given };
+}
+
+function write({ page, given }) {
+  const { kind, by, score, happened, cause, better, change } = given;
+  if (!SCORE.test(score)) {
+    refuse('--score is a whole number from 0 to 100.');
+  }
+  if (RESOLVE.test(cause) || RESOLVE.test(change)) {
+    refuse('a resolve to be careful changes nothing. Name what was missing, and what would have caught it whoever had done the work.');
+  }
+  const none = change.match(NO_CHANGE);
+  if (none === null ? !PLACE.test(change) : words(none[1]) < REASON_WORDS) {
+    refuse('--change names the page, check or ticket the next agent reads, or says "none:" with its reason.');
+  }
+  const text = existsSync(page) ? readFileSync(page, 'utf8') : `${TITLE}\n`;
+  const before = lessons(text).filter((lesson) => same(lesson.kind, kind));
+  if (before.some((lesson) => lesson.open)) {
+    refuse(`a lesson on ${kind} is still open. Have it judged first, or name this one's kind closer.`);
+  }
+  const lines = text.split('\n');
+  for (const { start, end } of before.toReversed()) {
+    lines.splice(start, end - start);
+  }
+  const { to, mark } = area(lines);
+  const now = new Date();
+  const pad = (number) => String(number).padStart(2, '0');
+  const moment = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const block = [`${mark}${kind}`, '', `- Written: ${moment}, by ${by}`, `- Score: ${score}`, `- Happened: ${happened}`, `- Cause: ${cause}`, `- Ten higher: ${better}`, `- Change: ${change}`, OPEN];
+  const head = lines.slice(0, to).join('\n').replace(/\n*$/, '');
+  const tail = lines.slice(to).join('\n').replace(/^\n*/, '').replace(/\n*$/, '');
+  mkdirSync(dirname(page), { recursive: true });
+  writeFileSync(page, `${head}\n\n${block.join('\n')}\n${tail === '' ? '' : `\n${tail}\n`}`);
+  for (const lesson of before) {
+    console.log(`lesson: the last one on ${kind} was, so ask whether its change was too weak:\n${lesson.body}\n`);
+  }
+  console.log(`lesson: written in ${page}. Somebody other than ${by} judges it: the conductor, or a fresh agent for the conductor's own.`);
+}
+
+function judge({ page, given }) {
+  const { kind, by, verdict } = given;
+  const text = existsSync(page) ? readFileSync(page, 'utf8') : '';
+  const lesson = lessons(text).find((one) => one.open && same(one.kind, kind));
+  if (lesson === undefined) {
+    refuse(`${page} holds no open lesson on ${kind}.`);
+  }
+  if (same(lesson.by, by)) {
+    refuse(`${by} wrote this lesson. Whoever learned it never judges it.`);
+  }
+  const kept = verdict.match(KEPT);
+  const dropped = verdict.match(DROPPED);
+  if (kept === null ? dropped === null || words(dropped[1]) < REASON_WORDS : !PLACE.test(kept[1]) && !COMMIT.test(kept[1])) {
+    refuse('--verdict reads "kept:" with the page or the commit of the change, or "dropped:" with its reason.');
+  }
+  const lines = text.split('\n');
+  lines[lines.indexOf(OPEN, lesson.start)] = `- Judged: ${verdict}, by ${by}`;
+  writeFileSync(page, lines.join('\n'));
+  console.log(`lesson: judged in ${page}.`);
+}
+
+if (isEntryPoint(import.meta.url)) {
+  const action = process.argv[2];
+  if (!Object.hasOwn(PARTS, action ?? '')) {
+    console.error(`lesson: ${USAGE}`);
+    throw new Exit(2);
+  }
+  (action === 'write' ? write : judge)(read(action));
+}
