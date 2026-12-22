@@ -15,38 +15,39 @@ The script behind the page on which the director judges what was made, and its s
 
 ## The Page
 
-- One thing fills the screen, its title or its question on top.
-- Up and down goes to another thing, by scrolling, by the arrow keys or by the strip at the bottom.
-- Sideways goes to another version of the same thing, the takes before it included.
-- Things not seen yet stand first, marked with a dot. A tag shows one kind alone, and All Together lays everything side by side.
-- A 3D model turns by dragging, from under it to on top, comes closer, and does what it can do, such as open its door, with a tap.
+- The project stands on the left: a folder per tag, the things in it, and an archive of what is done. The thing on screen is lit up in it, and a tap goes to any of them. On a phone it slides in from a button.
+- The things to judge stand under each other in the same order, and scroll the way any page does. The page moves by itself only for an order, a tap on the left, or Play.
+- Overview lays everything side by side.
+- A card reads from the top: the title or the question, one line about it, the thing itself large, and the buttons.
+- A 3D model turns by dragging, from under it to on top, and does what it can do, such as open its door, with a tap.
+- Plus and minus, or two fingers, bring a model closer. Any picture, clip or model opens large, where the wheel zooms to the point under the pointer.
 - A clip has a play button and a slider that goes to any moment of it.
-- After the last thing the page says that was everything, and that what was said is saved.
+- The takes before stand behind the button Before, each with what was said about them.
 
 ## Judging
 
-- A thumbs up or down judges a thing with one tap, or with the keys G and N, and the next thing comes by itself.
+- A thumbs up is one tap. The thing is done, leaves the page and goes to the archive, with an undo beside the host. In the archive it is still there to look at and to bring back.
+- A thumbs down keeps the thing on the page, marked as being redone, until its new take comes.
+- Versions of one picture or model stand in a row under a large one. A tap shows a version large, and This One picks it. Sounds stand below each other, each with its own button.
+- None, Make New Ones turns down all of them.
 - The maker's own doubts stand under a thing as short lines, the likeliest flaw first. A tap on one says it is wrong, and a second tap takes that back.
-- Versions of one thing stand side by side, sounds below each other. A tap on a version picks it and lights it up, and None, Make New Ones turns down all of them.
-- A new take shows what was said about the one before.
 
 ## The Host
 
-- A face at the bottom greets the director, says what is asked of them and answers.
-- An order is done at once, typed or spoken: "show me the trees", "next", "the old one", "number two", "from below", "open the door", "show me everything".
+- A face at the bottom answers in a few words that go away by themselves. Only Play lets it speak aloud, so it never talks over the director.
+- An order is done at once, typed or spoken: "show me the trees", "next", "the old one", "number two", "closer", "open the door", "undo", "show me everything".
 - A phrase that is more than an order, such as "the trees are too dark", is kept as a remark. The orders are matched in code, so none waits for a model.
-- The host speaks after a typed order, and only writes while Talk is on, so it never talks over the director.
 
 ## Talking
 
-- Talk keeps listening while the director goes from thing to thing, and each phrase is saved with the thing on screen as it was said.
+- Talk keeps listening while the director scrolls from thing to thing, and each phrase is saved with the thing on screen as it was said.
 - A phrase spoken across two things is split at the word where the screen changed.
 - The page served on this machine uses the browser's own speech recognition, which in some browsers sends the sound to the browser's maker. Where the browser has none, the button is not there, and typing works.
 
 ## Playing
 
 - Play goes through everything by itself. Each line is told and stands on the screen, and each clip and sound plays to its end.
-- Going to another thing by hand goes on from there.
+- Scrolling by hand ends it.
 - Play never leaves a thing while the director is talking or typing about it, and tells its lines without a voice while Talk is on.
 
 ## What It Keeps
@@ -66,6 +67,7 @@ The script behind the page on which the director judges what was made, and its s
 - A comment is kept and printed once, and again with `--all`.
 - A doubt is confirmed and taken back, and a doubt nobody posted refuses.
 - A dropped thing leaves the page, and a new post brings it back.
+- A done thing is brought back, and the feed names its project.
 - A verdict is kept on a thing or on one of its versions. An unknown verdict and a version that does not exist refuse.
 - A comment from another site, for an unknown post, or without words refuses.
 - A look is kept with its moment.

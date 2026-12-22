@@ -11,7 +11,7 @@ The director's part is to look and react. Finding the words, the ticket and the 
 - A post has the thing as its title and the kind of thing as a tag. A line is added only for what the eye misses.
 - The maker names what it doubts most about the thing, two to five short lines, so the director taps the flaw that is there in place of finding words for it.
 - A 3D thing is posted as its model, so the director turns it by hand.
-- A question of taste, such as three trees, five colors or three takes of a voice, is one post with the versions side by side under plain numbers. The agent's own pick stays out of it ([Concepts Come Before The Design: The Pick](../behavior/concepts-come-before-the-design-the-pick.md)).
+- A question of taste, such as three trees, five colors or three takes of a voice, is one post with its versions, none of them named or marked. The agent's own pick stays out of it ([Concepts Come Before The Design: The Pick](../behavior/concepts-come-before-the-design-the-pick.md)).
 - An agent that did not make the thing looks at stills of the clip before it is posted ([Reels And Video Proof](reels-and-video-proof.md)).
 - A post waits for nobody. No verdict means the work goes on.
 

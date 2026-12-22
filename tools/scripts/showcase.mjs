@@ -17,7 +17,7 @@
 // was on screen when, to lay beside a call's record. "export" writes the page as files, to publish it elsewhere.
 import { appendFileSync, copyFileSync, createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join } from 'node:path';
+import { basename, extname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { isEntryPoint } from './docs-checks.mjs';
@@ -47,7 +47,7 @@ const VIDEOS = { '.mp4': 'video/mp4', '.webm': 'video/webm' };
 const SOUNDS = { '.mp3': 'audio/mpeg', '.wav': 'audio/wav' };
 const MODELS = { '.glb': 'model/gltf-binary' };
 const TYPES = { ...IMAGES, ...SOUNDS, ...VIDEOS, ...MODELS };
-const VERDICTS = { good: 'good', bad: 'not good', new: 'none of them, make new ones', pick: 'this one', off: 'wrong', fine: 'fine after all' };
+const VERDICTS = { good: 'good', bad: 'not good', new: 'none of them, make new ones', pick: 'this one', off: 'wrong', fine: 'fine after all', open: 'not done yet, brought back' };
 const DOUBT_VERDICTS = ['off', 'fine'];
 const LOCAL = '127.0.0.1';
 const PORT = 4747;
@@ -112,7 +112,7 @@ function feed() {
       const said = comments.filter(({ post: id }) => earlier.some((other) => other.id === id)).map(inWords);
       return { ...one, before: earlier.filter((other) => !other.dropped).reverse().map(({ id, media }) => ({ id, media })), said };
     });
-  return { posts, comments };
+  return { project: basename(process.cwd()), posts, comments };
 }
 
 // A thing the director wants gone leaves the page, and stands in the posts so what was said of it keeps its name.
@@ -136,10 +136,10 @@ function exportTo(folder) {
   if (folder === undefined || existsSync(folder)) {
     refuse('an export goes to a folder that does not exist yet');
   }
-  const { posts } = feed();
+  const { project, posts } = feed();
   mkdirSync(join(folder, 'media'), { recursive: true });
   copyFileSync(PAGE, join(folder, 'index.html'));
-  writeFileSync(join(folder, 'feed.json'), JSON.stringify({ posts, comments: [] }));
+  writeFileSync(join(folder, 'feed.json'), JSON.stringify({ project, posts, comments: [] }));
   for (const file of posts.flatMap(({ media, before }) => [...media, ...before.flatMap((take) => take.media)])) {
     copyFileSync(join(MEDIA, file), join(folder, 'media', file));
   }

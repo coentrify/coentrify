@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { request } from 'node:http';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { Project } from './project.mjs';
@@ -164,4 +164,13 @@ test('a dropped thing leaves the page, and comes back with a new post', async ()
   assert.deepEqual(await titles(), ['Oak']);
   post('Willow again', 'still', 'tree.png', '--thing', 'willow');
   assert.deepEqual(await titles(), ['Oak', 'Willow again']);
+});
+
+test('a done thing is brought back, and the feed names its project', async () => {
+  post('Oak', 'still', 'tree.png');
+  const port = await serve();
+  await comment(port, { post: 1, verdict: 'good' });
+  assert.equal((await comment(port, { post: 1, verdict: 'open' })).status, 201);
+  assert.match(run('comments').output, /good\n.*not done yet, brought back/);
+  assert.equal(JSON.parse((await call(port, '/feed.json')).text).project, basename(project.root));
 });
