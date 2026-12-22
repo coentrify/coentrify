@@ -1,6 +1,6 @@
 # What The Director Sees
 
-The director hears from a project when there is something to judge, to play or to decide, and otherwise nothing. Progress stands in the wiki, where the director reads it at will.
+The director hears from a project when there is something to judge, to play or to decide, and otherwise nothing. Progress stands in the wiki and what was made in the Showcase, where the director looks at will.
 
 ## Why
 
@@ -30,6 +30,7 @@ A start, a filing, a landing, a passing check and a fix that failed once make no
 
 ## A Build To Judge
 
+- What can be judged by watching is posted as it lands, and makes no message ([The Proof Ladder](../reporting/the-proof-ladder.md)).
 - Work is gathered into a build worth playing, and shown together, never piece by piece.
 - The whole product was looked at first, and its overview video comes with the build ([The Whole Is Looked At](../behavior/the-whole-is-looked-at.md)).
 - A build comes with what is new, what to look at and what is known to be unfinished, a line each.

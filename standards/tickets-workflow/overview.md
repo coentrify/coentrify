@@ -19,7 +19,7 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [The Done Part](the-done-part.md) - the builder's Done part: a bullet per thing the user can now do, see or hear, each with proof the director opens or does: a capture, a video, a link or where to try it. Never case ids or a tests line. Then the Veto. A long Done part carries a mark
 - [The First Of A Kind Is Shown](the-first-of-a-kind-is-shown.md) - the director sees the design of what is new or matters most before its build, by a designer apart from the builder, and what repeats a kind lands under veto
 - [The Model Fits The Ticket](the-model-fits-the-ticket.md) - the first of a kind goes to the strongest model, since agents copy what stands, and what follows a good example to a simpler one
-- [The Release Pull Request](the-release-pull-request.md) - what the director reads before a version goes live: what you will notice, what to try, what could be off and what needs a decision
+- [The Release Pull Request](the-release-pull-request.md) - what is in a version that goes live, a short summary above its commits, and the director's merge as the gate
 - [The Skill Profile](the-skill-profile.md) - what agents do well and badly, a line per kind, and the way it is made: by which model, by a person, found or bought, or always shown to the director
 - [The Work Goes On By Itself](the-work-goes-on-by-itself.md) - a go for a goal covers the tickets it needs, a question holds up only what its answer decides, and nobody asks whether to go on
 - [Ticket Template](ticket-template.md) - a ticket is one file of sections that each answer one question. The sections each type carries, the front matter fields, the file layout

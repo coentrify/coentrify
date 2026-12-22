@@ -1,6 +1,6 @@
 # Reels And Video Proof
 
-A reel is footage of the product in use or proof that an implementation works, recorded from code on seeded scenarios, never by hand. A still is the cheaper proof. A video earns its place when motion, sound or timing is the point.
+A reel is footage of the product in use or proof that an implementation works, recorded from code on seeded scenarios, never by hand. A still is the cheaper proof. A video earns its place when motion, sound or timing is the point ([The Proof Ladder](the-proof-ladder.md)).
 
 ## Why
 

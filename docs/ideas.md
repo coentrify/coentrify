@@ -14,6 +14,18 @@ The idea is about running coentrify across several devices. The idea can grow in
 
 The order: onboard one project, then more projects, then more devices.
 
+## Mission Control
+
+The director says the name of coentrify, a full screen opens on the TV, and a host is there: "What do you want to make?" From then on the director leans back, looks and talks, from the first idea of a game or a movie to the finished thing.
+
+- The host leads: asks, shows two or three directions, follows the reaction and shows the next.
+- While work goes on, the screen shows it being made, such as the tree that is modeled right now, and what comes next.
+- The Showcase is the first room of it: the things to judge, the host's face and the orders are there ([Showcase](../tools/specs/showcase.md)).
+- A live conversation needs a voice model that listens and speaks at once, knows what is on screen and steers the page by the same orders.
+- An office to walk through is another room on the same posts: every agent has a desk with its current work on a screen, and shows it to whoever walks in.
+
+The order: the Showcase proves itself on a real project, then the live voice, then the start from nothing, then the view of the work in progress.
+
 ## A Panel Of Judges
 
 Where a verdict needs more eyes than the director's, a panel gives it: people who play or use a build and answer the open question, or a post that asks a community.
