@@ -8,6 +8,7 @@ Recommendations and considerations for adopting coentrify.
 - Wiki - whether the docs are served as a wiki
 - Healing - who strengthens the harness after a mistake
 - Folders - where the docs and the standards go
+- Studio - a page to judge the work on, an option
 
 ## Standards
 
@@ -112,3 +113,7 @@ The session check notices when the installed coentrify is newer than the project
 
 - `docs` - the docs
 - `standards` - the standards
+
+## Studio
+
+[Coentrify Studio](https://github.com/coentrify/studio) is a page where the director judges what the agents made ([The Proof Ladder](standards/reporting/the-proof-ladder.md#studio)). Studio is an option and no recommendation yet, since it is new. An onboarding mentions Studio at most, and never sets it up without the director's word.

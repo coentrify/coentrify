@@ -5,7 +5,7 @@ The work toward 0.9.5.
 ## Proof On A Real Game
 
 - One of the director's games runs on 0.9.4, and every time the director has to step in is counted, with its cause.
-- [Studio](https://github.com/coentrify/studio), where the director judges what was made, grows in a repository of its own, as a second project that runs on coentrify. The Proof Ladder points at Studio once a project can install it.
+- [Studio](https://github.com/coentrify/studio), where the director judges what was made, grows in a repository of its own, as a second project that runs on coentrify. The Proof Ladder names Studio as an option, and coentrify recommends Studio once it is stable.
 - The rules new in 0.9.2 and 0.9.3 are watched on it: whether a small ask stays small, and whether the agents judge well what is shared by nature.
 - The numbers that are guesses are tuned on it: three right guesses to shown, ten to trusted, one in ten sampled, and twice the normal tries for out of bounds.
 - The concept round is run with real sketches, and the scores are tried on a 3D asset.
