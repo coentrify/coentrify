@@ -25,6 +25,7 @@ A capture is proof, so it is checked before the director sees it.
 
 ## Related
 
+- [Everything On A Screen Earns Its Place](../ui/everything-on-a-screen-earns-its-place.md)
 - [Review Every Capture: Close-Ups And References](review-every-capture-close-ups-and-references.md)
 - [Pixel-Perfect Design Check](../ui/pixel-perfect-design-check.md)
 - [Always Verify Before Reporting Done](always-verify-before-reporting-done.md)

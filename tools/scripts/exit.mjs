@@ -11,6 +11,17 @@ export class Exit extends Error {
   }
 }
 
+// Once the reader of the output is gone, each print fails with EPIPE. Nobody is left to tell, so the print is dropped
+// and the script goes on to its end. Handled on the stream, the failure never reaches the handler of every other
+// error, whose own print would fail again without end.
+for (const output of [process.stdout, process.stderr]) {
+  output.on('error', (error) => {
+    if (error.code !== 'EPIPE') {
+      throw error;
+    }
+  });
+}
+
 process.on('uncaughtException', (error) => {
   if (error instanceof Exit) {
     process.exitCode = error.code;

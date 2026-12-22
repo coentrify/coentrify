@@ -34,7 +34,7 @@ Rests on: [Luminance Contrast](../psychology/luminance-contrast.md).
 
 ## Grouped At A Glance
 
-What belongs together looks together, and what matters stands out ([Visual Grouping](../ui/visual-grouping.md)). A HUD, a menu and an inventory group by nearness, likeness and a shared panel, and what changes together moves together. In the world, the player, a threat and what can be used stand as figure against the ground, each by a silhouette and a value of its own ([Depth Cues](depth-cues.md)).
+What belongs together looks together, and what matters stands out ([Visual Grouping](../ui/visual-grouping.md)). A HUD, a menu and an inventory group by nearness, likeness and a shared panel, and what changes together moves together. A menu asks one thing at a time ([A Screen Asks One Thing](../ui/a-screen-asks-one-thing.md)). In the world, the player, a threat and what can be used stand as figure against the ground, each by a silhouette and a value of its own ([Depth Cues](depth-cues.md)).
 
 Rests on: [Perceptual Grouping](../psychology/perceptual-grouping.md).
 
@@ -58,7 +58,7 @@ Rests on: [Controllability](../psychology/controllability.md).
 
 ## Labels Name, Never Order
 
-A label at a thing in the world names the action and the thing it works on, such as Climb The Ladder. A label never orders a step or an input: no "Add water first", no "Click a jar". A device shows its state, and the next step is the player's to find. A goal's title speaks in the game's own voice, never as a reference such as "The round".
+A label at a thing in the world names the action and the thing it works on, such as Climb The Ladder. A label never orders a step or an input: no "Add water first", no "Click a jar". A device shows its state, and the next step is the player's to find. A goal's title speaks in the game's own voice, never as a reference such as "The round". An ability's or an item's text says what it does, with its number, and flavor stands apart from it ([Everything On A Screen Earns Its Place](../ui/everything-on-a-screen-earns-its-place.md#what-a-thing-does)).
 
 A check over the game's texts refuses a label of one word after its key, a line that opens with an input verb such as Click or Press or ends in "first", and a goal's title that opens with "The". An exception carries a comment with its reason.
 
