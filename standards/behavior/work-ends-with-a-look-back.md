@@ -26,10 +26,10 @@ Every piece of work ends with open questions about how it went, and with a chang
 ## From Lesson To Change
 
 - The cause is named, such as "the shared header was never looked for", and never the resolve to be more careful.
-- The change goes to the nearest place the next agent reads: the taste, the design, the criteria, the system of the kind, a check or a standard ([Always Make No Mistakes](always-make-no-mistakes.md#a-rule-or-a-check)).
+- The change goes to the nearest place the next agent reads: the taste, the design, the criteria, the system of the kind, a check or a standard ([Always Make No Mistakes](always-make-no-mistakes-a-rule-or-a-check.md#a-rule-or-a-check)).
 - The change is made the way `healing` in `coentrify.json` says, sharpening what stands before anything is added.
 - The change is held against the work it came from: would it have made the first try right?
-- A one-time slip changes nothing, and the look back says so with its reason ([The Cost Of A Rule](always-make-no-mistakes.md#the-cost-of-a-rule)).
+- A one-time slip changes nothing, and the look back says so with its reason ([The Cost Of A Rule](always-make-no-mistakes-a-rule-or-a-check.md#the-cost-of-a-rule)).
 - The next brief for that kind of work names the last look back. A lesson that comes back means its change was too weak.
 
 ## The Line

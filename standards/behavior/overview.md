@@ -14,7 +14,8 @@ The Behavior standards: how an agent works and what an agent checks.
 - [A Suggestion Is A Signal](a-suggestion-is-a-signal.md) - a loose suggestion holds a feeling and a guess at the fix: the feeling is always relevant, it is read more than one way, the cause is found by the expert, and the suggestion is weighed as one fix
 - [A Suggestion Is A Signal: What The Eye Catches First](a-suggestion-is-a-signal-what-the-eye-catches-first.md) - a remark names what was noticed first and hides what lies under it, and faults on several layers mean a layer was dressed up before it held
 - [Align When You Need To Align](align-when-you-need-to-align.md) - otherwise it's fine: the agent plays back what it understood in a few lines and starts, and silence means go
-- [Always Make No Mistakes](always-make-no-mistakes.md) - use your standards, own mistakes and strengthen the harness with a rule or check
+- [Always Make No Mistakes](always-make-no-mistakes.md) - mistakes are expected and the system catches them, never an agent's care, and one that gets through strengthens the harness
+- [Always Make No Mistakes: A Rule Or A Check](always-make-no-mistakes-a-rule-or-a-check.md) - what code can detect gets a check, a judgment call gets an instruction, and a rare mistake found quickly gets neither
 - [Always Verify Before Reporting Done](always-verify-before-reporting-done.md) - run the check that matches the change before claiming done
 - [Always Work From A Plan](always-work-from-a-plan.md) - work that survives the session or grows out of scope gets a written plan. In a project all work follows the project's workflow
 - [Anchor Edits After Formatting](anchor-edits-after-formatting.md) - no write while a commit hook runs, check every anchor of a batch first, no edit by line number after a formatter
