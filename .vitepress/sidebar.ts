@@ -20,7 +20,10 @@ const ROOT_PAGE_ORDER: readonly string[] = [
 const FOLDER_OVERVIEW: string = 'overview.md';
 const FOLDER_OVERVIEW_TEXT: string = 'Overview';
 const FOLDER_PAGE_ORDER: readonly string[] = [FOLDER_OVERVIEW];
-const NEWEST_FIRST_FOLDERS: readonly string[] = ['changelog'];
+const CHANGELOG_FOLDER: string = 'changelog';
+const NEWEST_FIRST_FOLDERS: readonly string[] = [CHANGELOG_FOLDER, join(CHANGELOG_FOLDER, 'migrations')];
+const VERSION_TITLE: RegExp = /^(\d+\.\d+)\.\d+$/;
+const SERIES_TITLE: RegExp = /^\d+\.\d+$/;
 const TITLE_PATTERN: RegExp = /^# (.+)$/m;
 const FOLDER_TITLES: Readonly<Record<string, string>> = {
   ai: 'AI',
@@ -56,6 +59,21 @@ function pageLink(relativePath: string): string {
     return '/';
   }
   return `/${relativePath.slice(0, -MARKDOWN_EXTENSION.length)}`;
+}
+
+// The changelog's pages with each earlier series' versions folded under the page of their series.
+function underSeries(pages: readonly DefaultTheme.SidebarItem[]): DefaultTheme.SidebarItem[] {
+  const series: Set<string> = new Set(
+    pages.map((page: DefaultTheme.SidebarItem): string => page.text ?? '').filter((text: string): boolean => SERIES_TITLE.test(text)),
+  );
+  const seriesOf = (page: DefaultTheme.SidebarItem): string | undefined => (page.text ?? '').match(VERSION_TITLE)?.[1];
+  return pages
+    .filter((page: DefaultTheme.SidebarItem): boolean => !series.has(seriesOf(page) ?? ''))
+    .map((page: DefaultTheme.SidebarItem): DefaultTheme.SidebarItem =>
+      series.has(page.text ?? '')
+        ? { ...page, collapsed: true, items: pages.filter((version: DefaultTheme.SidebarItem): boolean => seriesOf(version) === page.text) }
+        : page,
+    );
 }
 
 function folderItems(
@@ -105,7 +123,7 @@ function folderItems(
     )
     .filter((group: DefaultTheme.SidebarItem): boolean => (group.items?.length ?? 0) > 0);
 
-  return [...pages, ...groups];
+  return [...(relativeFolder === CHANGELOG_FOLDER ? underSeries(pages) : pages), ...groups];
 }
 
 export function buildSidebar(root: string, excluded: readonly string[]): DefaultTheme.SidebarItem[] {

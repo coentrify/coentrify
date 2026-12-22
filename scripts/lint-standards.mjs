@@ -7,6 +7,8 @@ const STANDARDS_FOLDER = 'standards';
 const INDEX_PAGE = 'overview.md';
 const CHANGELOG_FOLDER = 'changelog';
 const MARKDOWN_EXTENSION = '.md';
+const MIGRATIONS_FOLDER = `${CHANGELOG_FOLDER}/migrations`;
+const NO_MIGRATION = /^- Migration: none$/m;
 const VERSION_PAGE = new RegExp(`^${CHANGELOG_FOLDER}/(\\d+)\\.(\\d+)\\.(\\d+)\\${MARKDOWN_EXTENSION}$`);
 const STAGED_FLAG = '--staged';
 const OVERVIEW_LINE = /^- \[([^\]]+)\]\([^)]*\.md\)/;
@@ -440,10 +442,32 @@ function changelogErrors() {
       (heading) => `${page} holds "${heading}" twice: keep the list npm run changelog:standards writes, and never write a module's list by hand (Contributions)`,
     );
   });
-  return [
-    ...pages.filter((page) => !index.includes(`(${page.slice(CHANGELOG_FOLDER.length + 1)})`)).map((page) => `${page} is not listed in ${CHANGELOG_FOLDER}/${INDEX_PAGE}`),
-    ...doubled,
-  ];
+  // The index holds the versions of the newest series alone and a line per earlier series, whose page lists its versions.
+  const listed = (page, text) => text.includes(`(${page.slice(CHANGELOG_FOLDER.length + 1)})`);
+  const series = (page) => page.slice(0, page.lastIndexOf('.', page.length - MARKDOWN_EXTENSION.length - 1));
+  const newest = pages.length === 0 ? undefined : series(pages[0]);
+  const misplaced = pages.flatMap((page) => {
+    const home = series(page) === newest ? `${CHANGELOG_FOLDER}/${INDEX_PAGE}` : `${series(page)}${MARKDOWN_EXTENSION}`;
+    const text = existsSync(home) ? readFileSync(home, 'utf8') : '';
+    return [
+      ...(listed(page, text) ? [] : [`${page} is not listed in ${home}`]),
+      ...(series(page) !== newest && listed(page, index) ? [`${CHANGELOG_FOLDER}/${INDEX_PAGE} lists ${page}, of an earlier series: move its line to ${home}, and give the series one line under Earlier`] : []),
+    ];
+  });
+  const homeless = [...new Set(pages.map(series))]
+    .filter((name) => name !== newest && !listed(`${name}${MARKDOWN_EXTENSION}`, index))
+    .map((name) => `${name}${MARKDOWN_EXTENSION} is not listed in ${CHANGELOG_FOLDER}/${INDEX_PAGE}`);
+  // The version in progress says what a project does to reach it, on a migration page or by the word none.
+  const [latest] = pages;
+  const migration = latest?.replace(`${CHANGELOG_FOLDER}/`, `${MIGRATIONS_FOLDER}/`);
+  const silent =
+    latest === undefined || existsSync(migration) || NO_MIGRATION.test(readFileSync(latest, 'utf8'))
+      ? []
+      : [`${latest} says nothing of a migration: write ${migration}, or the line "- Migration: none" once nothing in a project's own setup changes (Contributions)`];
+  const strays = (existsSync(MIGRATIONS_FOLDER) ? readdirSync(MIGRATIONS_FOLDER) : [])
+    .filter((file) => file !== INDEX_PAGE && !pages.includes(`${CHANGELOG_FOLDER}/${file}`))
+    .map((file) => `${MIGRATIONS_FOLDER}/${file} names no version of the changelog`);
+  return [...misplaced, ...homeless, ...silent, ...strays, ...doubled];
 }
 
 function stagedPaths(filter) {

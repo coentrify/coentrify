@@ -1,105 +1,23 @@
 # Changelog
 
-What changed in each version of coentrify. A version has a page of its own, which opens with its summary. The summary is also the text of its release.
+What changed in each version of coentrify. A version's page opens with its summary, which is also the text of its release, and lists the standards it changed. What a project does to reach a version stands in the [migrations](migrations/overview.md).
+
+## 0.9
 
 - [0.9.4](0.9.4.md) - the work toward 0.9.4
 - [0.9.3](0.9.3.md) - quality rests on the system, a size per ticket, the model picked by the ticket, a skill profile, small tickets as a relay, and one form for a lesson
 - [0.9.2](0.9.2.md) - silence means go, a suggestion read as a signal, an ask taken apart layer by layer, scope in place of budgets, and the whole looked at with every release
 - [0.9.1](0.9.1.md) - judgment handed over per kind, a go for a goal, messages only when the director is needed, concepts before a design, a house package for what projects share, and a look back at the end of the work
 - [0.9.0](0.9.0.md) - the need, the design, the build and the test split over agents, quality scored against the director's own verdicts, and a few proven before the many
-- [0.8.14](0.8.14.md) - one commit per landing, no hashes in a Done part, and the pick judging inside a file
-- [0.8.13](0.8.13.md) - branching as flavors, and a Steam module with its upload guard and store pack check
-- [0.8.12](0.8.12.md) - a trunk setting, the log alone check, autostash refused, local builder branches, and the shipped build checked packed
-- [0.8.11](0.8.11.md) - instructions on an output state what it holds, never what it leaves out
-- [0.8.10](0.8.10.md) - the greeting once per new version, and the Update Watch for long sessions
-- [0.8.9](0.8.9.md) - craft terms the agent picks up itself, and the rules fitted to any machine
-- [0.8.8](0.8.8.md) - the Godot module, suites side by side within the machine's free capacity, and a stricter greeting
-- [0.8.7](0.8.7.md) - the player's memory fading by the power law, reflection on beliefs, and walks replayed in code
-- [0.8.6](0.8.6.md) - the dream loop closed, and builders run only the checks a change reaches
-- [0.8.5](0.8.5.md) - dream walking, a world dreamed from a seed as the player plays, and the thought walk split into its parts
-- [0.8.4](0.8.4.md) - the thought walk calibrated on a repeated task and a dead end: habits, and dead ends given up
-- [0.8.3](0.8.3.md) - the filings of 0.8.2's last days: the wrap-up hook on the desktop app, a long quiet run kept live, and shadow edges judged up close
-- [0.8.2](0.8.2.md) - the thought walk's player remembers, learns skills, struggles, and walks as a persona
-- [0.8.1](0.8.1.md) - the filings of 0.8.0's last days, a story's own findings fixed in it, and the knowledge kept in the repository
-- [0.8.0](0.8.0.md) - the thought walk: a player who knows nothing walks the design in baby steps
-- [0.7.8](0.7.8.md) - a session check after a compaction that names each newer version once, the session's role, and every message logged
-- [0.7.7](0.7.7.md) - work built in passes from coarse to fine, animation made in passes, and the player's own hands in a first-person view
-- [0.7.6](0.7.6.md) - a machine that runs on its own, and a builder that takes its next story where no fresh session starts
-- [0.7.5](0.7.5.md) - what an engineering skills set taught: root causes, unattended runs, vetted numbers and rerunnable scripts
-- [0.7.4](0.7.4.md) - generated worlds, deterministic simulation, navigation, scatter and mesh optimization
-- [0.7.3](0.7.3.md) - visual effects, the gap analysis method, removed specs named, and an adoption beside work in flight
-- [0.7.2](0.7.2.md) - a round of four filings: light and shadows, antialiasing in motion, steady cases by reasoning and the gap analysis
-- [0.7.1](0.7.1.md) - the door problem, a fast browser suite, repeat runs, inverse kinematics and visual grouping
-- [0.7.0](0.7.0.md) - the model pipeline from export to the engine, collision proxies, levels of detail, depth cues and a hit's knockback
-- [0.6.16](0.6.16.md) - a round of eight filings: runtime skinning checks, the Names Check on a working tree, an answered question never asked again, and each capture a titled still of its own
-- [0.6.15](0.6.15.md) - a round of five filings: a shared model diffed against one's own change alone, parallel builders on separate features, and slow domain checks at landing
-- [0.6.14](0.6.14.md) - a round of three filings: a capture sheet names each picture of a still, and a builder never touches the index
-- [0.6.13](0.6.13.md) - a round of nine filings: each picture of a still named, Caddy's start no longer hangs Wiki Start, and a new check fails once before it is trusted
-- [0.6.12](0.6.12.md) - a round of six filings: a lean chat log, a wait on the director named once, and modeling a character's features
-- [0.6.11](0.6.11.md) - a round of two filings: the Suite Watch's setup file in a browser run, and a stash refused only where it runs
-- [0.6.10](0.6.10.md) - a round of eleven filings: a layered figure sets its draw order per view, no stash on a shared tree, research after a second rejection, current dependencies, and rigging for animation
-- [0.6.9](0.6.9.md) - a round of eleven filings: a recording reads its stalls from a pulse, lean test cases, a fixed part reviewed with its neighbors against an image, a rig skeleton first, and three checks fixed for worktrees and heredocs
-- [0.6.8](0.6.8.md) - a round of two filings: a picture run opens no window, and a crash fails its run
-- [0.6.7](0.6.7.md) - a round of ten filings: the refine list holds stories alone, a landing ends its builder's session, and a builders setting
-- [0.6.6](0.6.6.md) - a round of six filings: the session's name, the wiki's `.local` name, docs commits that run only the hygiene specs they reach, a plain banner a Stop hook holds, and tickets in the story they change
-- [0.6.5](0.6.5.md) - a round of two filings on code that holds its own shape
-- [0.6.4](0.6.4.md) - a round of six filings on the pace of checks
-- [0.6.3](0.6.3.md) - a round of one filing: a keeper holds the wiki and its local name up between session starts
-- [0.6.2](0.6.2.md) - a round of five filings: the wiki opened by its localhost address, acceptance at landing on every page, overviews in order, scripts that end as their event loop drains, and a cleanup that unlocks
-- [0.6.1](0.6.1.md) - a round of four filings: the story named on a wait, the lowest free agent number, an epic open until its gate, and the Wiki Start hook with an opt-in local domain
-- [0.6.0](0.6.0.md) - speed, of the work and of the product
-- [0.5.12](0.5.12.md) - every wait holds a cap, and the Wait Gate refuses a wait on a file with none
-- [0.5.11](0.5.11.md) - the Quiet Runner's cap warning names where the cap lives, and the environment variable as no fix
-- [0.5.10](0.5.10.md) - the feel of aiming, fighting and driving: Aim Feel, Combat Feel, Driving Feel and the Hidden Mercy pattern
-- [0.5.9](0.5.9.md) - Jump Feel: the corrections around a plain jump, in 2D and 3D, with starting numbers
-- [0.5.8](0.5.8.md) - how a claim is known: checked, seen, known or argued on every claim in a report, and the spine of a design
-- [0.5.7](0.5.7.md) - a round of filings on landing and on the conductor's pace: the archive read right by the Ticket Id Check, every builder slot kept full, and the director's four words to stop
-- [0.5.6](0.5.6.md) - a round of filings on review: every oddity written down before it is judged, an agreed stage checked against its reference again, and 3D Model Review
-- [0.5.5](0.5.5.md) - a round of filings from using 0.5.4: a clean docs commit, reference pictures as files, a story blocked only for code and started at its blocker's landing, iconic references taken whole, and No Signal Read In A Pipeline
-- [0.5.4](0.5.4.md) - design in two parts, game feel and a round of filings: an approach per part, the taste and the library, stairs beyond shape, game-feel patterns, Smooth At Any Frame Rate, and Unity In Variety with Recurring Props
-- [0.5.3](0.5.3.md) - Design By Decomposition and a round of filings: a part tree with a why for each part, Dequantization, Hitstop And Impact Frame, a main character linked once per page, the Core Rules under a hook's cap, and a Chat Options Check
-- [0.5.2](0.5.2.md) - a round of filings from using 0.5.1: aliases for every name an entry goes by, a code span split over lines read as code, a Wait Gate, a verdict line on the main checks, a landing that asks for its tickets' Done parts, and a review point that becomes a rule
-- [0.5.1](0.5.1.md) - a round of filings from installing 0.5.0: the base scripts fixed on real projects, a Names Check that links every entry's name, a phase, a path or a command refused on a knowledge page, a dead link refused before the push, and content processed once its skeleton stands
-- [0.5.0](0.5.0.md) - base scripts for the checks: the checks, the appends and the Claude Code hooks run from the installed package, each tracked or customized under `checks` in `coentrify.json`
-- [0.4.9](0.4.9.md) - a round of filings and a sweep for the cold reader: every page written for a reader with no context, decisions alone on a knowledge page, a check's failure that names its fix, a type's design as blueprint, config and models, a builder that ends at its landing, and an image check
-- [0.4.8](0.4.8.md) - a round about how a page reads: the two docs rules as Core Rules, a section per subject, references that name their thing, the product alone on a knowledge page, a Writing Check, a budget that never cuts wording, and a type's design as a folder
-- [0.4.7](0.4.7.md) - a round of filings from prototyping: a passed phase's verdict on its page, what git ignores brought into a fresh worktree, and a hook that refuses an engine run outside the quiet runner
-- [0.4.6](0.4.6.md) - a round of filings from prototyping: no ticket or dump entry on a knowledge page, a short Outline, a roadmap from the current phase, linked flavors, and the asset docs split into design pages and a page per asset
-- [0.4.5](0.4.5.md) - a round of filings from prototyping: an ask as a criterion, a proof reviewed in the file the director gets, the Demo, how an asset sounds and what the player sets, parts and stand-ins, and a license beside an outside file
-- [0.4.4](0.4.4.md) - a meta spec per asset type that every entry answers, with starters per type, what a type leaves out on purpose, a new kind's meta spec asked first, and brands as a content kind
-- [0.4.3](0.4.3.md) - Work Tracking split into parts, the sheet as a new asset layer, No Dead Ends, a plain push and a cheap pre-push hook, clips and captures that reach the director, and runs off the director's screen
-- [0.4.2](0.4.2.md) - a round of filings: time in a browser case, waiting drafts on the refine list, a rework checked from the director's route, every ticket in a story, and what the last playtest has not seen
-- [0.4.1](0.4.1.md) - the phase gates and the rest of the filings from prototyping: a vertical slice, a gate called on its purpose with a sweep of the standards, a push setting, a draft's home, and Away Time
-- [0.4.0](0.4.0.md) - the first filings from prototyping a game on a dev machine: required standards in an update, checks recorded per tree, the work in progress on the plan, and a test world for assets
-- [0.3.13](0.3.13.md) - a round of filings: the DEV day as a standard with a log append spec, the gate on exit codes advised, epics and stories by id, and phase pages held to their gates
-- [0.3.12](0.3.12.md) - content apart from the skeleton: a folder per kind, each phase only as deep as its gate, and only skeleton questions for the director
-- [0.3.11](0.3.11.md) - at guided, one creative choice per message: its context, the options and the recommendation
-- [0.3.10](0.3.10.md) - an anchor check, so every link to a log entry lands on its heading
-- [0.3.9](0.3.9.md) - a round of filings from the first runs: the install in the director's words, the engine from the game's needs, a trigger across projects, and five new flavors
-- [0.3.8](0.3.8.md) - the greeting moves to the end of a command, at the top of its closing reply
-- [0.3.7](0.3.7.md) - a round of filings: a turn's records in one commit, and two flavors an extract found, Taste Of Power and Open Order
-- [0.3.6](0.3.6.md) - the gameplay side of our creative sweep: seven flavor layers, eight patterns, an extraction that matches the catalog first, and `coentrify weigh`
-- [0.3.5](0.3.5.md) - the story side of our creative sweep: ten flavor layers and the law Recognizable With Tension
-- [0.3.4](0.3.4.md) - eight new flavor layers with their weights, the law No Softlock, and filings that tell nothing of their project
-- [0.3.3](0.3.3.md) - a round of filings under a new filter, structural mistakes get standards, and a casual greeting
-- [0.3.2](0.3.2.md) - memory reconsolidation, a twist for ARC's Repeat, and names from the maker's own circle
-- [0.3.1](0.3.1.md) - a round of filings: an attribution check, the ticket's id as the scope, the greeting back to its essence, and issue links printed by code
-- [0.3.0](0.3.0.md) - autonomy as an opt-in, piloted on games: the agency dial, flavors, gate questions, an audience, assets in layers, and `coentrify game`
-- [0.2.4](0.2.4.md) - a round of filings: adopting in an update, budget lists that follow the source, a greeting always in view, and filing by link
-- [0.2.3](0.2.3.md) - the advanced release workflow for a live product, a list per asset type, the scripts in Node, and the Proof page as one table
-- [0.2.2](0.2.2.md) - Ma as a game design pattern, and a round of filings from projects at work
-- [0.2.1](0.2.1.md) - the game laws checked against what is known about people
-- [0.2.0](0.2.0.md) - the first round from a second project: the greeting first, proof from a fresh session, Contrast through time, and anchors that hold in the wiki
-- [0.1.4](0.1.4.md) - game design patterns, starting with the No-Gear level
-- [0.1.3](0.1.3.md) - a template for the Prototype phase page, and lore that starts from the first ideas
-- [0.1.2](0.1.2.md) - ideas wait in a dump until their phase is next, three new game laws, and wayfinding
-- [0.1.1](0.1.1.md) - two new game laws, filing without hesitation, and an update that runs by itself
-- [0.1.0](0.1.0.md) - coentrify ships as an npm package, installed as a dev dependency
-- [0.0.8](0.0.8.md) - a second sweep of every page: a story lands whole, secrets stay away from agents, and every decision of an agent's own is named
-- [0.0.7](0.0.7.md) - a sweep of every page, a first prompt with the source, and the first round on hard traps
-- [0.0.6](0.0.6.md) - healing is a choice in the onboarding, every rule has one home, and the tools are specs
-- [0.0.5](0.0.5.md) - every Why says why its rule is needed
-- [0.0.4](0.0.4.md) - every standard has a Why
-- [0.0.3](0.0.3.md) - the tool facts are vetted against current models
-- [0.0.2](0.0.2.md) - the standards are vetted against current models for the first time
-- [0.0.1](0.0.1.md) - the first version of coentrify
+
+## Earlier
+
+- [0.8](0.8.md) - the thought walk, Steam and branching
+- [0.7](0.7.md) - the player's mind, craft terms and a session check that updates
+- [0.6](0.6.md) - the speed of the work, of its checks and of the product
+- [0.5](0.5.md) - base scripts for the checks, run from the package
+- [0.4](0.4.md) - filings from prototyping a game, and how a page reads
+- [0.3](0.3.md) - autonomy as an opt-in, flavors and the commit form
+- [0.2](0.2.md) - a second project, the update script in Node
+- [0.1](0.1.md) - the npm package, and the first rounds from a real project
+- [0.0](0.0.md) - the standards move in and are swept twice

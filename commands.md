@@ -40,7 +40,7 @@ With `update` on `automatic`, the director's setting in `coentrify.json`, the se
 
 - In the tickets workflow, file a heal ticket first, commit the update under its id, and land it archived like any heal ticket ([Work Tracking](standards/tickets-workflow/work-tracking.md)).
 - Raise coentrify past npm's cache, which can resolve an older version: to the version the session check or the Update Watch names, `npm install --save-dev coentrify@<version> --prefer-online`, or else to the latest, `npm install --save-dev coentrify@latest --prefer-online`. An update started for an installed coentrify newer than the project raises nothing.
-- Run the update script from the installed package for the plan, `node node_modules/coentrify/src/tools/scripts/coentrify-update.mjs`, and read the [changelog](changelog/overview.md) from the project's version on. The script fetches the project's version from npm to compare with.
+- Run the update script from the installed package for the plan, `node node_modules/coentrify/src/tools/scripts/coentrify-update.mjs`. The plan opens with the [migrations](changelog/migrations/overview.md) from the project's version on, so no changelog page has to be read. The script fetches the project's version from npm to compare with.
 - A project from before 0.1.0 sets coentrify up again, the way the [onboarding](onboarding.md#an-earlier-coentrify) says for an earlier coentrify.
 - Read `standards/decisions.md` for the reasoning behind the earlier choices.
 - With `update` on `review`, show the director a changed rule in a tracked standard before it is replaced. With `automatic`, the changed rule is replaced at once, and the report names it.
@@ -49,7 +49,7 @@ With `update` on `automatic`, the director's setting in `coentrify.json`, the se
 - Run the unlink script again, since a replaced standard brings its links back. The script reads the project's standards folder from `coentrify.json`.
 - Rebuild each check or helper whose spec the plan names as changed, and remove each one whose spec the plan names as removed.
 - Bring each customized check in line with its base script, where the plan names the base script as changed. A tracked check needs nothing, since its base script runs from the installed package.
-- Apply each setup change the changelog names since the project's version, the way the onboarding now reads.
+- Apply each migration the plan prints that is for the project, oldest first, and name each in the report. A line the project already meets is skipped.
 - Report the changes for a customized standard, and a standard renamed, moved or removed at the source.
 - `--apply` adopts the new standards the plan names as required, as part of the update, since a tracked standard now rests on each, and the report names them. A required standard that shares its name with one of the project's own is shown to the director.
 - Suggest the new standards and modules worth adopting, by name, and surface one that has the same name as one of the project's own.

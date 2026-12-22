@@ -12,7 +12,8 @@ The checks this repository runs on itself.
 - `npm run lint:standards` fails on a semicolon in prose, a filler word such as `genuinely` or `truly`, and a British spelling, outside code, on every markdown page as well. A line with a DOI is a citation, which quotes a title as published, so its spelling passes.
 - `npm run lint:standards` also fails on a standard that does not open with its rule, a Why that is not the first section, and a standard that does not end with Related.
 - `npm run lint:standards -- --budget` prints every standard past its word budget: 600 for a standard, 1,200 for a template and 3,000 for a hub. A page that a module's `budget-exceptions.json` lists with `long: true` and its reason is kept long, and passes at any length. The budget message names the fix: split the standard into a part page or mark it long, and never cut its wording to make room.
-- Every version has a page in `changelog/`, and `npm run lint:standards` fails when the overview there does not list it.
+- Every version has a page in `changelog/`, and `npm run lint:standards` fails when the overview there, or the page of an earlier series, does not list it.
+- The version in progress has a migration page or says `- Migration: none`, and `npm run lint:standards` fails without either.
 - The pre-commit hook refuses a commit that changes a standard without naming it on the page of the latest version.
 - The pre-commit hook also refuses an added line on a markdown page, the changelog aside, on which a sentence or a list item opens with a personal pronoun: it, its, they, their, them, he, she, his or her. An older line passes until a commit touches it.
 - `npm run changelog:standards` writes that list, and the line that counts it, from what changed since the last tag. With `-- --check` the command only fails when the page does not match.

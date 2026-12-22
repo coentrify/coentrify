@@ -46,6 +46,19 @@ test('the plan names a removed spec by its old path, under a heading of its own'
   assert.doesNotMatch(result.output, /\/dev\/null/);
 });
 
+test('the plan opens with the migrations after the project, up to the installed version, oldest first', () => {
+  const migration = (version) => ({ [`${SOURCE}/changelog/migrations/${version}.md`]: `# Migration To ${version}\n\n- Every project - set ${version}\n` });
+  project = setUp('0.1.0').commit({ [`${SOURCE}/changelog/migrations/overview.md`]: '# Migrations\n\n- A line of the index\n', ...['0.1.0', '0.1.2', '0.1.10', '0.2.0', '0.3.0'].map(migration).reduce((all, one) => ({ ...all, ...one })) });
+  const { output } = project.run('coentrify-update.mjs');
+  assert.match(output, /Migrations, [^\n]*: 3\nTo 0\.1\.2, [^\n]*:\n- Every project - set 0\.1\.2\nTo 0\.1\.10, [^\n]*:\n[^\n]*\nTo 0\.2\.0, /);
+  assert.doesNotMatch(output, /set 0\.1\.0|set 0\.3\.0|line of the index/);
+});
+
+test('a package without migrations plans none', () => {
+  project = setUp('0.1.0');
+  assert.match(project.run('coentrify-update.mjs').output, /Migrations, [^\n]*: 0\n/);
+});
+
 test('an adoption runs beside changes to files it does not write, and names a customized standard whose source links it', () => {
   project = setUp('0.2.0');
   project.write('docs/notes.md', '# Notes\n').write('standards/ui/gamma.md', page('Gamma', '\nOur own words, in flight.\n'));

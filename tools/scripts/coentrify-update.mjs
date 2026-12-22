@@ -12,6 +12,7 @@
 // its line in the module's overview and its entry in the module's budget list, adopts each new standard a
 // replaced tracked standard now rests on, with its overview line and its budget entry, and writes the new
 // version to coentrify.json. The rest stays with the agent, as the plan says:
+// - the migrations between the two versions, oldest first: what the project changes in its own setup
 // - a customized standard that changed, to show the director
 // - a standard that was renamed, moved or removed at the source
 // - a new standard that a replaced tracked standard now links to, which --apply adopts, unless it shares its
@@ -50,6 +51,8 @@ const TARBALL_ROOT = 'package';
 const STANDARDS = 'standards';
 const SPECS = 'tools/specs';
 const BASE_SCRIPTS = 'tools/scripts';
+const MIGRATIONS = 'changelog/migrations';
+const MIGRATION_PAGE = /^(\d+\.\d+\.\d+)\.md$/;
 const SCRIPT = '.mjs';
 const CUSTOMIZED = 'customized';
 const INDEX_PAGE = 'overview.md';
@@ -590,7 +593,19 @@ const ownChecks = Object.keys(checks)
   .filter((script) => changedScripts.has(script));
 const diff = (path) => `git diff --no-index ${old}/${path} ${current}/${path}`;
 
+// The migrations of the versions after the project's, up to the installed one, oldest first, with their lines.
+const migrations = (isFolder(`${current}/${MIGRATIONS}`) ? readdirSync(`${current}/${MIGRATIONS}`) : [])
+  .map((file) => file.match(MIGRATION_PAGE)?.[1])
+  .filter((version) => version !== undefined && compareVersions(version, start) > 0 && compareVersions(version, end) <= 0)
+  .sort(compareVersions)
+  .map((version) => [version, readFileSync(`${current}/${MIGRATIONS}/${version}${MARKDOWN}`, 'utf8').split('\n').filter((line) => line.startsWith('- '))]);
+
 console.log(`# Update from ${start} to ${end}\n`);
+console.log(`Migrations, what the project changes in its own setup, a later line holding over an earlier one: ${migrations.length}`);
+for (const [version, lines] of migrations) {
+  console.log([`To ${version}, ${MIGRATIONS}/${version}${MARKDOWN}:`, ...lines].join('\n'));
+}
+console.log('');
 console.log(`Replace, tracked and changed: ${replace.length}`);
 for (const [module, name] of replace) {
   console.log(`- ${module}/${name}`);

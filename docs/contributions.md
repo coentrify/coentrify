@@ -30,7 +30,15 @@ An issue takes the shape that [File A Change With Coentrify](../standards/behavi
 - `npm run changelog:standards` writes that list from git, so it is never kept by hand.
 - `npm run hooks:pre-commit` runs the check on the staged files before the commit. The hook also reads the added lines for a pronoun that opens a sentence, which `lint:standards` alone passes, so the hook is run by hand before a commit is reported.
 - A new version's page is written after `git fetch origin tag v<version>` of the last one. Without the tag the list repeats the last version's changes.
-- A version that needs a project to change its setup names the migration in its summary, such as "a project renames Read First to Core Rules in its index and entry point".
+- `changelog/overview.md` lists the versions of the newest series alone. When a new series begins, the lines of the one before move to its own page, `changelog/0.9.md` say, and the index keeps one line for it under Earlier.
+
+## Migrations
+
+- A change a project has to make in its own setup stands in `changelog/migrations/<version>.md`: a hook to wire, a setting, a page to move, a hygiene check to add. The update prints those lines, so an update reads nothing else of the changelog.
+- A line opens with the projects it is for, then says what to do: "Claude Code - wire the Update Watch as a `Stop` hook".
+- A new hook or check is always a migration, since no update wires it.
+- A changed spec is none, since the update names it by itself.
+- A version that asks for nothing says `- Migration: none` on its page. `npm run lint:standards` fails while the version in progress says neither.
 
 ## The npm Package
 
