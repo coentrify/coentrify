@@ -11,6 +11,7 @@ A pipeline built in the week of the launch fails in the week of the launch. One 
 - One workflow with a job per check runs the project's own `ci:` scripts, the same ones an agent runs ([Thin Wrappers In CI And Hooks](../scripts/thin-wrappers-in-ci-and-hooks.md)).
 - The workflow runs on a push to the trunk and on a pull request, so the checks have a name and a history on the day they become required.
 - The pipeline runs on a clean machine, which shows what works on the developer's machine alone.
+- A run that is paid for has a start and a limit of its own ([A Hosted Run Is Spending](a-hosted-run-is-spending.md)).
 - A run follows the push and holds up no landing. A red run is a bug, and is fixed before new work lands.
 - Every action is pinned to its commit, the workflow's token can only read, each job has a timeout, and a newer push cancels an older run.
 
