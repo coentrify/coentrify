@@ -2,6 +2,14 @@
 
 The work toward 0.9.10.
 
+## Toward 0.10
+
+- Keys before promises, in Security: an agent gets only the access its job needs, a tool it does not need is absent, an act that cannot be undone is stopped outside the agent, and no unwatched agent holds private data, strangers' text and a way to send at once. What each machine and token reaches is written down and read as a whole at a phase gate.
+- A kept lesson is checked again at the next work of its kind: the mistake stayed away, or the rule changes or goes.
+- Standing jobs: one list of upkeep, such as the standards sweep, the layered gap analysis and reading the healing log, each with its role, its trigger and when it last ran, and code that names a late one.
+- A number that becomes a target can be reached without the work being good: a few lines in Quality Has A Number and Judgment Is Handed Over Per Kind, such as three right guesses that were all easy.
+- Between agents, an objection names a harm. The director's taste needs none.
+
 ## Proof On A Real Game
 
 - One of the director's games runs on 0.9.5, and every time the director has to step in is counted, with its cause.
