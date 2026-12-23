@@ -12,7 +12,7 @@ Care fades in a long task or a hurry, and nobody notices when. A check stays the
 
 ### Before The Work
 
-- Read the relevant standards before acting, not after being corrected.
+- Read the relevant standards before acting, not after being corrected. The work names the few that matter most ([Work Names Its Standards](work-names-its-standards.md)).
 - Plan as if each step will go wrong somewhere, and name what would show it before the next step rests on it.
 - A step where only care stands between a mistake and the user is a hole. Close it, or name it to the director.
 - Where a mistake would cost much, two catches of a different kind stand behind each other, such as a test and a fresh tester.

@@ -17,6 +17,7 @@ A plan in a file lets any other session or agent continue from where the previou
 ### Working From The Plan
 
 - Work from the plan, even one you wrote.
+- An item names the few standards it must follow ([Work Names Its Standards](work-names-its-standards.md)).
 - Read the plan before starting, and update it as you go.
 - A plan holds what was asked and decided. A doubt goes to the director, never into the plan as a gate.
 - A plan shrinks toward empty per [Plans Vs Persistent Files](../simple-workflow/plans-vs-persistent-files.md).
