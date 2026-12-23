@@ -60,6 +60,7 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 
 ### On A Build
 
+- The walk in phases is tried on a real product: how many walks a memory needs before it says more than one player's luck, and whether the memory should forget what a person would between two sittings.
 - A base script for a walk through the screen, with a small adapter per product: the turns, the journal and the refusal of a report without its two closing answers. One project has such a player, and its shape is taken from there once a planted gap has been found with it.
 - The walk plays the build through the screen and the product's own inputs.
 - A run leaves a recording, the player's reasoning as its captions, to watch as a playtest.

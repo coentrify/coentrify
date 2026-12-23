@@ -21,6 +21,7 @@ The Tests standards: test design.
 - [The Thought Walk](the-thought-walk.md) - a player who knows nothing walks the design in a loop of questions, options and results, its memory in code and each step a small model's
 - [The Thought Walk: Dream Walking](the-thought-walk-dream-walking.md) - the world dreamed up from a seed as the player plays, each outcome the one most entertaining in the long run
 - [The Thought Walk: Findings](the-thought-walk-findings.md) - the trace read by code into the tension and the findings, each refined so its answer fits the product
+- [The Thought Walk: In Phases](the-thought-walk-in-phases.md) - a long product walked phase by phase, each player starting from a saved state with the memory of the ones before
 - [The Thought Walk: Personas](the-thought-walk-personas.md) - a kind of player, a short list of flavor picks given only to the step that picks what to chase
 - [The Thought Walk: Readers Of Stills](the-thought-walk-readers-of-stills.md) - several cold readers each judge a few pictures of one stretch in minutes, before and after a change
 - [The Thought Walk: Signals](the-thought-walk-signals.md) - every finding a signal, refined toward the design, the visuals, the HUD, the context, the persona or the walk itself

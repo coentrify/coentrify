@@ -15,6 +15,10 @@ const BLOCK_START = /^\s*(?:$|#{1,6}\s|[-*+]\s|\d+[.)]\s|>|\|)/;
 const LINK_ADDRESS = /\]\([^)]*\)/g;
 const HUNK_HEAD = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/;
 const NO_KNOWLEDGE_FOLDERS = new Set(['development', 'records', 'workspace', 'ideas']);
+// The id prefixes of the tickets, a game's design tickets among them (Work Tracking, Game Work Workflow: Design
+// Ticket Types), and of the items that hold tickets.
+export const TICKET_PREFIXES = ['FEAT', 'BUG', 'DEBT', 'HEAL', 'DOCS', 'SPIKE', 'GAME', 'LORE'];
+export const PARENT_PREFIXES = ['EPIC', 'STORY'];
 const UNREAD_FOLDERS = ['records', 'development/archive'];
 const FRONT_PAGE = 'index.md';
 const MARKDOWN = '.md';

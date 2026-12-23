@@ -18,6 +18,7 @@ Checks prove the parts, and all of them can be green while a newcomer stands los
 ## The Brief
 
 - The player reads no file, no page and no code, and is told nothing of the project.
+- A long product is walked in phases, and each player starts with the memory of the ones before ([The Thought Walk: In Phases](the-thought-walk-in-phases.md)).
 - The brief holds the acts, the keys any product of the kind uses, and the goal in the product's own words, such as "do what the list on the screen asks". No person, place or step is named.
 - A player stuck at one thing for five turns says so, and is told only to go on.
 

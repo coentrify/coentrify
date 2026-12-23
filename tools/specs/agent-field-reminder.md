@@ -16,7 +16,7 @@ The base script of a hook that reminds the conductor, right after a launch, to w
 
 ## What It Does
 
-- The hook reads every text value of the call's input, at any depth, and finds the ids of the workflow's types: FEAT, BUG, DEBT, HEAL, DOCS, SPIKE, EPIC and STORY, a dash and a number.
+- The hook reads every text value of the call's input, at any depth, and finds the ids of the workflow's types: FEAT, BUG, DEBT, HEAL, DOCS, SPIKE, GAME, LORE, EPIC and STORY, a dash and a number.
 - A launch that names an id answers with one line of `additionalContext`: write the started agent's name into the `agent` field of each ticket it was given, on main, before the turn ends, naming the ids once each.
 - A launch that names no id, such as a search subagent, gets no line.
 - The hook reminds and never refuses: a `Stop` check would have to tell the tickets a brief gives from the ones it only links.
@@ -24,4 +24,5 @@ The base script of a hook that reminds the conductor, right after a launch, to w
 ## The Check
 
 - A launch whose brief names STORY-12, FEAT-214 twice and BUG-31 answers with one line that names STORY-12, FEAT-214 and BUG-31 once each and The Conductor. A word such as UTF-8 names no ticket.
+- A launch whose brief names GAME-4 and LORE-7 names both.
 - A launch that names no ticket prints nothing, and so does a launch in a project on another workflow.

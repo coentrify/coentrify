@@ -16,6 +16,7 @@ An agent opens a page only when it knows it needs one. A button gets built witho
 | `bug` | A fix | [Fix The Root Cause](fix-the-root-cause.md), [A Bug's Test Reproduces With Real Input](../tests/a-bugs-test-reproduces-with-real-input.md) |
 | `outside-data` | Data from a service, a file or a user | [Parse At The Boundary](../code/parse-at-the-boundary.md), [Make Impossible States Unrepresentable](../code/make-impossible-states-unrepresentable.md) |
 | `e2e` | An end-to-end test | [E2E Test Conventions](../e2e/e2e-test-conventions.md), [E2E Tests Must Demonstrate Behavior](../e2e/e2e-tests-must-demonstrate-behavior.md) |
+| `game-design` | The design of a game or a part of it | [Game Design Laws](../gamedev/game-design-laws.md), [Game Flavors](../gamedev/game-flavors.md), [Game Design Patterns](../gamedev/game-design-patterns.md) |
 | `asset` | An asset of a game | [Asset Layers](../gamedev/asset-layers.md), [Quality Has A Number](quality-has-a-number.md) |
 
 - A project adds to a set, or makes one, under `tags` in `coentrify.json`, such as its own design system under `component` ([coentrify.json](../../coentrify-json.md#the-file)).

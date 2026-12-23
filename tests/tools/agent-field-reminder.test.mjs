@@ -27,3 +27,7 @@ test('a launch that names no ticket, and one in a project on another workflow, p
   project.remove();
   assert.equal(launch('Build FEAT-214', { workflow: 'simple' }).output, '');
 });
+
+test('a launch whose brief names a Game and a Lore ticket names both', () => {
+  assert.match(JSON.parse(launch('Design GAME-4 and LORE-7').output).hookSpecificOutput.additionalContext, /: GAME-4, LORE-7\./);
+});

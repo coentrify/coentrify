@@ -134,3 +134,21 @@ test('a project without the page and without sets prints nothing on a read and p
   assert.equal(read().output, '');
   assert.equal(project.run(SCRIPT, '--staged').status, 0);
 });
+
+test('a Game and a Lore ticket are read and held like any other kind', () => {
+  setUp();
+  for (const id of ['GAME-4', 'LORE-7']) {
+    project.commit({ [TICKET]: ticket('tags: component').replace('FEAT-12', id) });
+    assert.match(said(read()), new RegExp(`${id}.*standards/ui/components-first\\.md`), id);
+    project.stage({ [TICKET]: ticket('tags: buton').replace('FEAT-12', id) });
+    assert.equal(project.run(SCRIPT, '--staged').status, 1, id);
+  }
+});
+
+test('an epic and a story get no line', () => {
+  setUp();
+  for (const id of ['EPIC-1', 'STORY-2']) {
+    project.commit({ [TICKET]: ticket('tags: component\ngo: 2026-10-23#1405').replace('FEAT-12', id) });
+    assert.equal(read().output, '', id);
+  }
+});

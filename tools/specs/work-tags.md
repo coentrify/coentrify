@@ -26,7 +26,7 @@ The base script that turns a ticket's tags into the standards its work must foll
 ## The Hook
 
 - A read of a ticket, by the Read tool or by a command that shows files, such as `cat` or `sed`, answers with one line of `additionalContext`: the standards of the ticket's tags, to read in full first.
-- A ticket is a page whose front matter holds an `id` of a ticket's type. An epic, a story, an archived ticket and any other page get no line.
+- A ticket is a page whose front matter holds an `id` of a ticket's type, a game's Game and Lore tickets included. An epic, a story, an archived ticket and any other page get no line.
 - A ticket with its go and no `tags` is named, with the known tags. A ticket without a go gets no line, and neither does `tags: none`.
 - An unknown tag is named, with the known ones.
 - The files are found from the ticket up, so a ticket in a worktree is answered by the worktree's own.
@@ -45,6 +45,7 @@ The base script that turns a ticket's tags into the standards its work must foll
 - A set in `coentrify.json` adds to the table's set, and a new tag there makes one.
 - A tagged ticket read by the Read tool, by `cat` and by `sed` after a `cd` answers with its standards.
 - A ticket with its go and no tags is named. One without a go, and one tagged `none`, get no line.
+- A Game and a Lore ticket are answered and refused like any other, and an epic and a story get no line.
 - A page that is no ticket, an archived ticket, a `git add` of a ticket and a missing file get no line.
 - A ticket read in a worktree is answered from the worktree.
 - A commit of a ticket with an unknown tag refuses, and one with known tags or none passes.

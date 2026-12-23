@@ -12,7 +12,7 @@
 // are found from the ticket up, so a worktree answers from its own. The hook reminds and never refuses.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, posix, relative, sep } from 'node:path';
-import { isEntryPoint, stagedChanges, stagedText } from './docs-checks.mjs';
+import { TICKET_PREFIXES, isEntryPoint, stagedChanges, stagedText } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 
 const PROJECT_FILE = 'coentrify.json';
@@ -22,7 +22,7 @@ const NONE = 'none';
 const ROW = /^\|\s*`([a-z0-9-]+)`\s*\|(.*)$/;
 const LINK = /\]\(([^)#\s]+\.md)(?:#[^)\s]*)?\)/g;
 const FRONT = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
-const ID = /^(?:FEAT|BUG|DEBT|HEAL|DOCS|SPIKE)-\d+$/;
+const ID = new RegExp(`^(?:${TICKET_PREFIXES.join('|')})-\\d+$`);
 const ARCHIVE = 'development/archive/';
 // A command that shows a file, and the words of one that can name a markdown file.
 const SHOWS = /(?:^|[\s;&|(])(?:cat|head|tail|sed|less|more|bat|awk)\s/;

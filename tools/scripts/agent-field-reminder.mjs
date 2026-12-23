@@ -7,15 +7,15 @@
 //
 // It reads workflow in coentrify.json, and stays silent unless the project is on the tickets workflow. It reads
 // every text value of the call's input, at any depth, and finds the ids of the workflow's types: FEAT, BUG,
-// DEBT, HEAL, DOCS, SPIKE, EPIC and STORY, a dash and a number. A call whose input names one answers with one
+// DEBT, HEAL, DOCS, SPIKE, GAME, LORE, EPIC and STORY, a dash and a number. A call whose input names one answers with one
 // line of additionalContext that names the ids, and a call that names none, a search subagent say, prints
 // nothing. A reminder, never a refusal: it always exits 0, and a call the harness refused runs no
 // PostToolUse hook.
 import { existsSync, readFileSync } from 'node:fs';
-import { isEntryPoint } from './docs-checks.mjs';
+import { PARENT_PREFIXES, TICKET_PREFIXES, isEntryPoint } from './docs-checks.mjs';
 
 const TICKETS = 'tickets';
-const ID = /(?<![\w-])(?:FEAT|BUG|DEBT|HEAL|DOCS|SPIKE|EPIC|STORY)-\d+(?![\w-])/g;
+const ID = new RegExp(`(?<![\\w-])(?:${[...TICKET_PREFIXES, ...PARENT_PREFIXES].join('|')})-\\d+(?![\\w-])`, 'g');
 
 // The matcher a project wires the hook under: the Agent tool, and a desktop app's session start.
 export const MATCHER = 'Agent|Task|mcp__.*start_session';
