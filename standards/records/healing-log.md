@@ -14,7 +14,7 @@ The harness heals on its own, and the director keeps the last word on every chan
 - The director rules on an entry: keep it, change it, or revert it.
 - A ruled entry leaves the log, and git keeps it ([Remove Completed Items From Docs](../simple-workflow/remove-completed-items-from-docs.md)).
 - A change that holds beyond the project is filed with coentrify as [File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md) says, without waiting for the ruling when `filing` is automatic.
-- The log is read as a whole now and then. A trigger that comes back points at a rule that is still too weak.
+- The log is read as a whole at the project's upkeep, with the entries git keeps ([Upkeep Has Its Moment](../behavior/upkeep-has-its-moment.md)). A trigger that comes back points at a rule that is still too weak ([Did It Help](../behavior/always-make-no-mistakes-a-rule-or-a-check.md#did-it-help)).
 - Healing on `review` files the change in the workflow, and writes no entry.
 
 ## Related

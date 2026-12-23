@@ -27,6 +27,14 @@ A check holds every time and an instruction only guides, and both cost something
 - A deliberate concession leaves the tension in place, and is mitigated with a written exception or consideration.
 - Most of the time, strengthen the harness.
 
+## Did It Help
+
+A rule is kept on a judgment that it would have caught the mistake. The work after it shows whether it did.
+
+- A mistake that comes back although its rule stood is the proof against the rule. The first question is whether the rule was read. An unread rule changes its place, and a read one its form, such as an instruction that gets a check. Neither is said again louder.
+- A rule that keeps costing more than its mistake did is taken back the way it came in, as `healing` says.
+- One piece of work without the mistake proves nothing, since most mistakes are rare. The rule then simply stands.
+
 ## Related
 
 - [Always Make No Mistakes](always-make-no-mistakes.md)

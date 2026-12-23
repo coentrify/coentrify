@@ -37,3 +37,12 @@ One real mistake, the standard it became, and the next session not repeating it.
 ## Edge Cases That No Longer Happen
 
 A bug from real use becomes an edge case the tests guard. Over time some of those cases can no longer happen, and the tests grow heavy with them. Something to watch for, and maybe a standard.
+
+## Work Finds Its Agent
+
+A conductor who hands out every ticket has to know what each agent knows. The other way around, a need is posted where all agents see it, and the one it touches most steps up.
+
+- In a study of agents searching large piles of data, helpers who volunteered did 13 to 57 percent better than the best other setup, a central controller among them (Salemi et al., arXiv 2510.01285). Each helper there held files the controller could not see.
+- Coentrify's agents all read the same repository, so the gain may be nothing. The place to look is where agents hold something different, such as a long context on one part of the product.
+- A trial: the same ten tickets, once assigned and once claimed, by agents who each worked on another part before, counted in rework and tokens.
+- A signal that nobody claims grows louder, so nothing is left lying.

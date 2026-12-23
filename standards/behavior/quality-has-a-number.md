@@ -14,6 +14,7 @@ Asked whether a thing is good, a model says yes. Asked for a bare number, a smal
 - The question names what the design asked for and the style: a full beard, in this drawing style. A fine scruffy beard is a poor full one, and more detail than the style has is a fault.
 - A new judge, a new model included, first scores a good and a bad thing the director judged, and is used only where it tells them apart.
 - The score is the middle one of three runs. Runs that land on both sides of the bar settle nothing, and the thing goes to the director.
+- A thing reworked twice on one judge's reasons goes to a judge who saw none of it, since rework can learn to please a judge.
 - The first of a kind has no yardstick. The director's verdict on it makes one.
 
 ## The Bar

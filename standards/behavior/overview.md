@@ -60,7 +60,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Review Every Capture Before Reporting](review-every-capture-before-reporting.md) - read every capture for regressions, caption match and unintended shapes, and a motion in every frame
 - [Review Every Capture: Close-Ups And References](review-every-capture-close-ups-and-references.md) - a changed part in close-ups beside its neighbors, compared with its reference, each capture a titled still of its own, and a shading fix probed
 - [Scope Sets The Work](scope-sets-the-work.md) - how near and how often a thing is met says how much work it gets, never a budget of time or tokens, and inside its scope it is done well
-- [Standards Maintenance](standards-maintenance.md) - a periodic sweep for bloat, stale rules, duplicates, drift and dead links, with a word budget per standard. How a standard is added
+- [Standards Maintenance](standards-maintenance.md) - a sweep at the project's upkeep for bloat, stale rules, duplicates, drift and dead links, with a word budget per standard. How a standard is added
 - [Standards Maintenance: Adding A Standard](standards-maintenance-adding-a-standard.md) - a rule with a home is added there, a new standard follows the template, and its overview line stands in alphabetical order
 - [Standards Over Skills](standards-over-skills.md) - on conflict with a skill from outside the project, the standard wins. A wrong line goes into a standard, never into the skill
 - [Stuck Means An Earlier Step](stuck-means-an-earlier-step.md) - a step that keeps failing is most often broken by one before it: walk back to the first that does not hold, then a fresh agent, another way and a plain word upward
@@ -73,6 +73,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Things Of One Kind Are Consistent](things-of-one-kind-are-consistent.md) - things of one kind share a structure and a behavior, and fit with the rest
 - [Unattended Runs](unattended-runs.md) - a run without the director watching ends on a check written before it starts, never relaxed and never a duration
 - [Understand The Need](understand-the-need.md) - the need before the solution, and the right solution fitted to the need
+- [Upkeep Has Its Moment](upkeep-has-its-moment.md) - upkeep hangs on a phase gate or a month's first work, never on "now and then"
 - [Use US English Everywhere](use-us-english-everywhere.md) - US spelling everywhere. Convert British spellings when touching them
 - [Verify APIs Against Docs And The Installed Artifact](verify-apis-against-docs-and-the-installed-artifact.md) - when a pinned dependency and its docs disagree, the installed artifact decides, or the dependency is updated. Endpoints are checked against the spec, generated assets against their documented rule
 - [Verify Control Before Rename](verify-control-before-rename.md) - trace a control to its handler before relabeling it

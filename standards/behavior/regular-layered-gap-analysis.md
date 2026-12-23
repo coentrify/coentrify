@@ -1,6 +1,6 @@
 # Regular Layered Gap Analysis
 
-The workspace is layered in more than one dimension, and the layers drift apart unless checked. Periodically walk the layers, step by step, looking for inconsistencies.
+The workspace is layered in more than one dimension, and the layers drift apart unless checked. At the project's upkeep the layers are walked, step by step, looking for inconsistencies ([Upkeep Has Its Moment](upkeep-has-its-moment.md)).
 
 ## Why
 

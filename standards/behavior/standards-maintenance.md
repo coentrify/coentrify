@@ -1,6 +1,6 @@
 # Standards Maintenance
 
-Sweep the standards periodically to keep them tight and lean.
+The standards are swept at the project's upkeep, to keep them tight and lean.
 
 ## Why
 
@@ -42,6 +42,7 @@ A rule with a home is added there, and a new standard follows the template and g
 
 ## When To Sweep
 
+- At the project's upkeep ([Upkeep Has Its Moment](upkeep-has-its-moment.md)).
 - A standard that feels wrong, or does not apply, is noted and goes through healing ([Always Make No Mistakes](always-make-no-mistakes.md)). The task at hand goes on.
 - After a standard changes, by healing or by an update, a sweep of what it touches follows.
 - When the standards feel heavy.

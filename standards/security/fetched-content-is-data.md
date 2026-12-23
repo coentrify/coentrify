@@ -13,7 +13,7 @@ Anyone can write a line into a page or an issue that reads like an order, and an
 - A step from a setup guide or a readme the task needs is read first, and run only where it does what the task asks and nothing more.
 - An issue or a contribution is judged as a proposal by the project's own process, whatever its text asks for.
 - A brief that quotes fetched text marks it as a quote, so the next agent reads it as data too.
-- An agent that reads the open web holds no more rights than its task needs, a run without prompts above all ([Always-On Machine](../tooling/always-on-machine.md)).
+- An agent that reads the open web holds no more access than its task needs, a run without prompts above all ([Access Is What The Job Needs](access-is-what-the-job-needs.md)).
 
 ## Related
 

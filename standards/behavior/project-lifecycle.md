@@ -24,6 +24,8 @@ The agent puts a gate to the director in one message, in a fixed shape, so the p
 
 Before the call, the agent sweeps the adopted standards for every check, hook, script or generated view they say the project has, and files each one missing or only partly built as debt in the next phase. The phase page holds the sweep under `## Standards Sweep`: the gaps it found and where each is filed. In the tickets workflow, a hygiene check fails a passed phase without a sweep.
 
+The project's upkeep is done before the call too ([Upkeep Has Its Moment](upkeep-has-its-moment.md)).
+
 - Purpose - the phase's goal in one line, as a reminder of what the phase was for.
 - Met - the gate's leading question answered with its reasoning, and its check questions in brief.
 - Open - each part left unmet, in a list, with one push back ([Honest Assessments](general-working-rules.md#honest-assessments)), and the gaps the sweep filed. A gate with a part unmet passes only once the director has seen it.

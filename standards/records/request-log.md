@@ -23,7 +23,7 @@ Every doc and ticket can be checked against the words that produced it.
 - Past entries only get typo fixes.
 - New understanding gets a new entry.
 - A log entry is committed once, with the other open records, in the same commit as what was parsed from it, never ahead of a brief or a reply ([A Turn's Records Land Together](../commits/a-turns-records-land-together.md)).
-- The raw chat transcripts stay where the tool keeps them, on disk and uncommitted. The log is the curated record. Now and then a debt ticket schedules a gap analysis of the raw transcripts against the log and the docs, looking for interpretation errors.
+- The raw chat transcripts stay where the tool keeps them, on disk and uncommitted. The log is the curated record. The project's upkeep holds the raw transcripts against the log and the docs, looking for interpretation errors ([Upkeep Has Its Moment](../behavior/upkeep-has-its-moment.md)).
 
 ## Related
 
