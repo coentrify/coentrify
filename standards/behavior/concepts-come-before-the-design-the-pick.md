@@ -14,7 +14,7 @@ A pick with its reason says more about the director's taste than any description
 ## The Director's Pick
 
 - A wide round goes to the director, all concepts side by side under a number: which is best, and what do you like about it?
-- One pick goes out at a time, in a message of its own, and the next one follows the answer.
+- One pick goes out at a time, in a message of its own, and the next one follows the answer ([One Thing At A Time](one-thing-at-a-time.md)).
 - The message says in a line where the thing sits in the product and what the user does there, so the pick can be made from the message alone.
 - The rating stays out of the message until the director has picked, since a rating shown first steers the pick. That a rating exists is said.
 - What the director likes in a concept that lost is asked too. A loved part of one can join another as a whole, and two concepts are never averaged.

@@ -4,7 +4,7 @@ A screen puts one question to the user, and shows what helps to answer it. A sec
 
 ## Why
 
-A screen drawn with everything a decision touches leaves the user to find out what is being asked. No layout repairs that, and rounds of polish go by before anybody cuts the screen in two.
+A screen drawn with everything a decision touches leaves the user to find out what is being asked. No layout repairs that, and rounds of polish go by before anybody cuts the screen in two. Two questions at once also cost the attention of a switch between them ([The Cost Of Switching](../psychology/the-cost-of-switching.md)).
 
 ## The Question
 

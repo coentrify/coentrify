@@ -42,6 +42,7 @@ The Psychology standards: findings about people that the game laws rest on, each
 - [Shared Experience](shared-experience.md) - people seek to share experiences, and sharing can strengthen the feeling and the bond. Mixed evidence
 - [Similarity](similarity.md) - people are drawn to those like them
 - [Spatial Memory](spatial-memory.md) - people learn where controls are and go there from memory, so a layout keeps its places
+- [The Cost Of Switching](the-cost-of-switching.md) - a change of task costs time and care, and part of the attention stays with what was left
 - [The Goal Gradient](the-goal-gradient.md) - effort rises as a goal comes near
 - [The Peak-End Rule](the-peak-end-rule.md) - a short experience is remembered by its peak and its end
 - [The Power Law Of Forgetting](the-power-law-of-forgetting.md) - a memory fades as a power of the time since its last use, and each use adds strength

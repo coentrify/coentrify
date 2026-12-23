@@ -26,7 +26,7 @@ A start, a filing, a landing, a passing check and a fix that failed once make no
 - A pick that is cheap to undo is built already, so no answer costs nothing.
 - What the agent did, how it was tested and what it learned stay in the ticket, one link away.
 - What was left out or does not work is said where it touches what the director judges, however short the message.
-- What waits is gathered into one message, at most three things, the one that holds up most work first. A pick between concepts goes out alone.
+- A message asks for one thing, the one that holds up most work first, and says how many wait. The next one follows the answer ([One Thing At A Time](../behavior/one-thing-at-a-time.md)).
 
 ## A Build To Judge
 
