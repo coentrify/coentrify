@@ -29,7 +29,7 @@ A builder can build from the ticket alone.
 - A small ticket is always better ([Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md)): it is built better, is easy to place, waits on less, is fast to build and easy to accept.
 - The Current Situation is written first. A ticket asking for something built already shows it in the Current Situation and never reaches the plan.
 - Left Out holds decisions only. Something built already or decided elsewhere is refined away. An unsure split is a Question.
-- A ticket is functional. Tests, specs, docs and code are the Definition of Done and the builder's. The Standards section alone names how the work is made, by links and nothing else.
+- A ticket is functional. Tests, specs, docs and code are the Definition of Done and the builder's.
 - A ticket describes the work. The product is described in its feature docs, which a feature ticket updates. A part not built yet carries a `(Not Yet Implemented)` mark with its ticket's link. A hygiene check flags a mark without a ticket or with an archived one, the cue to update the doc.
 
 ## Acceptance Criteria

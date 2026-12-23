@@ -55,6 +55,7 @@ The onboarding writes `coentrify.json`, and the director changes it after.
 - `libraries` - left out by default. Each library the project contributes to, by name, with its `source` and a `filing` of its own, which takes the values of the project's `filing` ([Library Feedback](standards/docs/library-feedback.md))
 - `visibility` - `private` or `public`, the director's setting, left out by default, which reads as `public`. Only a private repository keeps reference pictures ([Asset Layers: Parts And Stand-Ins](standards/gamedev/asset-layers-parts-and-stand-ins.md#a-real-world-object)). A repository that turns public publishes its history, the reference pictures in it included.
 - `checks` - every base script the project runs from the installed package, by name, with its state, as a standard has one ([Tools](tools/overview.md#base-scripts))
+- `tags` - left out by default. The project's own pages per kind of work, a list of paths from the root per tag, such as `{ "component": ["docs/design-system.md"] }`, which add to the sets of the standards ([Work Names Its Standards](standards/behavior/work-names-its-standards.md))
 - `wikiDomain` - left out by default. Set to a name of lowercase letters, digits and hyphens, such as `lamp`, the wiki is also served at `http://lamp.local` on the local network, phones included ([VitePress Wiki](standards/tooling/vitepress-wiki.md#the-domain))
 - `builders` - left out by default, which means 3. The number of builders the machine runs at once, a hint the conductor goes past only as a calculated move ([Agent Roles](standards/tickets-workflow/agent-roles.md#how-many))
 - `imageCapKb` - left out by default, which means 300. The size cap of a tracked image in the docs, in KB of 1,000 bytes ([Docs Folder Structure](standards/docs/docs-folder-structure.md#images))
@@ -91,6 +92,7 @@ The Coentrify JSON Check, a base script in the [tools](tools/overview.md), keeps
 - `agency` is `manual`, `assisted`, `guided`, `streamer` or `autonomous`.
 - `visibility` is `private` or `public`.
 - A check under `checks` is `tracked` or `customized`, and names a base script the installed package holds.
+- `tags` holds a list of pages on disk per tag.
 - `builders` is a positive whole number.
 - `trunk` is a branch name, and `promoted` a list of them.
 - `imageCapKb` is a positive number.

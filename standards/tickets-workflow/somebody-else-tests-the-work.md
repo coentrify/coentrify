@@ -16,7 +16,7 @@ A maker tests what was built, by the route it was built for. Somebody else tries
 
 - Uses the work the way its user does, with real input, from each entry point: a page through the screen, a service through its calls.
 - Tries each criterion, then what the criteria leave out: the wrong input, the step back, the double click, the empty and the full state.
-- Reads the change for what use cannot show: an access check left out, a case no test holds, a standard not followed, the ticket's own first.
+- Reads the change for what use cannot show: an access check left out, a case no test holds, a standard not followed, those of the ticket's tags first.
 - Returns pass or fail per criterion and each finding with the steps that show it. A finding nobody can repeat is a doubt, named as one.
 - A finding that harms the user, their data or main holds the landing, though every criterion passes. Any other is fixed or filed ([Building A Ticket](building-a-ticket.md#a-ticket-lands-right)).
 - Changes nothing. A fix is the builder's, and the tester tries it again after.

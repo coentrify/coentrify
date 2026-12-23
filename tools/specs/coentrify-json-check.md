@@ -18,6 +18,7 @@ The base script of the check that keeps a project's `coentrify.json` true, and i
 - The check fails on a `visibility` other than `private` or `public`.
 - The check fails on a check under `checks` whose state is not `tracked` or `customized`, or whose name is no base script in the installed package, on a `builders` that is not a positive whole number, on an `imageCapKb` that is not a positive number, and on a `wikiDomain` that is not lowercase letters, digits and hyphens.
 - The check fails on a name under `records` that is neither a record coentrify knows nor one that stands in the docs under `records/`, and names the known ones.
+- The check fails on a `tags` that is no table, on a tag that is not lowercase letters, digits and hyphens, and on a tag whose pages are no list or not on disk.
 - The check fails on a library under `libraries` without a `source`, or with a `filing` other than `automatic` or `review`.
 - As a pre-commit step the check also refuses a commit that changes a tracked standard by hand. The commit passes once the state is `customized`, or when the commit changes the version, as an update does.
 - A commit that adopts a standard passes the same way: the staged file lists a standard that the last commit's does not, a module's `source` key aside, since an adoption brings the links to it back in the tracked standards.
@@ -31,6 +32,7 @@ The base script of the check that keeps a project's `coentrify.json` true, and i
 - A missing folder, a missing standard, a state of `draft`, a `healing` of `sometimes`, an `update` of `daily`, a `push` of `always`, an `agency` of `wild`, a `visibility` of `internal`, a check of `on`, a `builders` of `0` or `2.5`, an `imageCapKb` of `-1` or a `wikiDomain` of `My Wiki` fails.
 - A check under `checks` named `spell-check`, which the installed package does not hold, fails.
 - `records` with `quality`, `lessons` and a record of the project's own that stands on disk passes, and with `helaing-log` fails.
+- `tags` with pages on disk passes, and fails with a missing page, no list, or a tag of `My Tag`.
 - `filing` without `contributor: true` fails.
 - A library with a `source` and a `filing` passes, and one without a `source` fails.
 - A commit that edits a tracked standard by hand refuses, and passes once its state is `customized`.

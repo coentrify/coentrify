@@ -24,6 +24,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Attribution Check](specs/attribution-check.md) - refuses a commit message with a line that opens with attribution
 - [Log Alone Check](specs/log-alone-check.md) - refuses a commit that holds the request log alone
 - [Ticket Id Check](specs/ticket-id-check.md) - refuses a commit of code or tests without a ticket's or a story's id as its scope, in the tickets workflow
+- [Work Tags](specs/work-tags.md) - turns a ticket's tags into the few standards its work must follow, names them when an agent reads the ticket, and refuses an unknown tag in a commit
 - [Coentrify JSON Check](specs/coentrify-json-check.md) - keeps `coentrify.json` true, and refuses a hand edit of a tracked standard
 - [Log Append](specs/log-append.md) - adds a message's time heading to the request log, on the page of its DEV day, which turns at 04:00
 - [Logged Message Check](specs/logged-message-check.md) - refuses the end of a turn once while the director's latest message has no request log entry

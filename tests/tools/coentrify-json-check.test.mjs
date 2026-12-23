@@ -29,6 +29,11 @@ test('a file that names its folders and lists standards on disk passes', () => {
   assert.equal(run().status, 0, run().output);
 });
 
+test('a tag with its pages on disk passes', () => {
+  setUp({ ...BASE, tags: { component: ['docs/index.md', 'standards/behavior/rule.md'] } });
+  assert.equal(run().status, 0, run().output);
+});
+
 test('every agency the setting names passes', () => {
   for (const agency of ['manual', 'assisted', 'guided', 'streamer', 'autonomous']) {
     setUp({ ...BASE, agency });
@@ -60,6 +65,10 @@ test('every value the file does not take fails', () => {
     { visibility: 'internal' },
     { checks: { 'writing-check': 'on' } },
     { imageCapKb: -1 },
+    { tags: ['component'] },
+    { tags: { component: 'docs/index.md' } },
+    { tags: { 'My Tag': ['docs/index.md'] } },
+    { tags: { component: ['docs/missing.md'] } },
     { builders: 0 },
     { builders: 2.5 },
     { wikiDomain: 'My Wiki' },

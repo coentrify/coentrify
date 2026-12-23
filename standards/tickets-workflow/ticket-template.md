@@ -21,7 +21,6 @@ A ticket's filename is the slug of its name ([Work Item Names](work-item-names.m
 | How do we get there? | Solution | the strategy at the ticket's focus level, a short task per bullet, worked out before the build, never the criteria again, never code or tests |
 | What will the user read? | Content, under Solution | every text that ends up in the product, exactly as it will read |
 | How must it look? | Visual Quality | the ticket's own visual points. The generic visual points sit in the project's visual checklist, which the Definition of Done points to |
-| Which rules must it follow? | Standards | the few standards its builder reads first, linked ([Work Names Its Standards](../behavior/work-names-its-standards.md)) |
 | What did an agent decide? | Veto | a decision per bullet, each checked in refinement for what it implies |
 | Can we split it, or leave something out? | Left Out | each part split off into a ticket of its own, or left out with its reason |
 | What could go wrong? | Risks | each risk with its mitigation, decided in refinement: a step inside the ticket when it is small and relevant, a design risk mitigated by design say, otherwise the ticket that closes the gap. A mitigation never grows the ticket's work ([Building A Ticket](building-a-ticket.md#a-ticket-lands-right)) |
@@ -41,7 +40,7 @@ Every section of a type's set stands in every ticket of that type, `` `-` `` whe
 | Entry Points | yes | yes | - | - | yes | - | - |
 | Content | yes | yes | - | - | - | - | - |
 | Visual Quality | yes | yes | - | - | - | - | - |
-| Standards, Veto, Left Out, Risks, Depends On | yes | yes | yes | yes | yes | yes | - |
+| Veto, Left Out, Risks, Depends On | yes | yes | yes | yes | yes | yes | - |
 | Done: Proof and Veto | yes | yes | yes | yes | yes | yes | - |
 
 `## Question` and `## To Refine` stand only while one is open, so their presence keeps a ticket on the refine list.
@@ -57,6 +56,7 @@ rework: FEAT-214             (the landed ticket it redoes, from the director's f
 phase: <phase-slug>          (epics only)
 area: <area-slug>            (epics only, when it has one)
 priority: high               (every ticket but an epic: high, medium, low; the director's call, medium when missing)
+tags: component, form        (its kinds of work, which name the standards read first: Work Names Its Standards)
 size: medium                 (small, medium or large, beside landed tickets, set in refinement)
 workshop: true               (while it needs a workshop or waits on one)
 last: true                   (a ticket that closes its phase, a phase gate spike say)
@@ -80,7 +80,6 @@ What should change, in one or two plain sentences.
 ## Solution
 ### Content
 ## Visual Quality
-## Standards
 ## Veto
 ## Left Out
 ## Risks
@@ -99,6 +98,7 @@ The `epic` and `story` fields name their epic and story by id, never by name, so
 
 ## Related
 
+- [Work Names Its Standards](../behavior/work-names-its-standards.md)
 - [Writing A Ticket](writing-a-ticket.md)
 - [Work Tracking](work-tracking.md)
 - [Work Item Names](work-item-names.md)

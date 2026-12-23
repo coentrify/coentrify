@@ -133,6 +133,23 @@ function validate(config) {
   if ('promoted' in config && !(Array.isArray(config.promoted) && config.promoted.every(isBranch))) {
     problems.push(`promoted is ${JSON.stringify(config.promoted)}. It takes a list of branch names, such as ["acc", "main"] ${READ_IT}`);
   }
+  if ('tags' in config && (config.tags === null || typeof config.tags !== 'object' || Array.isArray(config.tags))) {
+    problems.push(`tags is no table. It names a list of pages per tag ${READ_IT}`);
+  } else {
+    for (const [tag, pages] of Object.entries(config.tags ?? {})) {
+      if (!DOMAIN.test(tag)) {
+        problems.push(`the tag ${tag} is no name of lowercase letters, digits and hyphens ${READ_IT}`);
+      }
+      if (!Array.isArray(pages)) {
+        problems.push(`the tag ${tag} holds no list of pages ${READ_IT}`);
+      }
+      for (const page of Array.isArray(pages) ? pages : []) {
+        if (typeof page !== 'string' || !existsSync(page)) {
+          problems.push(`the tag ${tag} names ${page}, which is not on disk. Write its path from the root of the project ${READ_IT}`);
+        }
+      }
+    }
+  }
   if ('imageCapKb' in config && !(typeof config.imageCapKb === 'number' && config.imageCapKb > 0)) {
     problems.push(`imageCapKb is ${config.imageCapKb}. It takes a positive number of KB ${READ_IT}`);
   }
