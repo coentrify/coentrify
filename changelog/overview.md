@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.9
 
+- [0.9.10](0.9.10.md) - the work toward 0.9.10
 - [0.9.9](0.9.9.md) - one thing at a time for whoever judges, resting on what a switch of task costs
 - [0.9.8](0.9.8.md) - an update that adopts what a migration asks for, a lesson kept only once its change is made, concepts of a live view shown at their hardest, and appends that merge without a conflict
 - [0.9.7](0.9.7.md) - a screen that asks one thing, texts that say what a thing does, a remark briefed with its limit, and no script left spinning
