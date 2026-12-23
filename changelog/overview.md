@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.10
 
+- [0.10.2](0.10.2.md) - the work toward 0.10.2
 - [0.10.1](0.10.1.md) - a cold player that plays the running product by its picture alone, walks that end on what would have helped, and a wiki that stays fast as it grows
 - [0.10.0](0.10.0.md) - tags that name the standards a piece of work must follow, access held to what the job needs, upkeep that has its moment, and a rule judged by what comes back
 
