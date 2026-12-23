@@ -10,6 +10,7 @@ A maker sees what was meant. A beard that looks like a plank of wood passes ever
 
 - The judge has not seen the thing before, and gets no ticket and no design.
 - The judge is asked one open question, with nothing in it that leads, and gives three answers with how sure it is of each ([A Cold Look Judges The Result: The Open Question](a-cold-look-judges-the-result-the-open-question.md)).
+- A thing that appears in several places is shown first where the least explains it. A picture that gives the answer away judges nothing.
 
 ## Against The Design
 

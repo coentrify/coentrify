@@ -17,6 +17,7 @@ A solver fails at a few poses alone, such as a limb stretched straight, and a fl
 
 - Smoothing runs on the goals, the target, the pole and the twist, never on the solved bones, so the solved chain stays joined.
 - Smoothing steps at a fixed substep, so a motion looks the same at any frame rate.
+- A hand that holds a thing is solved together with it ([A Thing Stays In The Hand](a-thing-stays-in-the-hand.md)).
 
 ## The Check
 

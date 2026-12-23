@@ -31,6 +31,7 @@ Timing or a pose that is unclear in its plain state stays unclear under any deta
 
 ## Who Judges
 
+- A clip is judged against how a person would do it, at full speed and slowed down ([Motion Is Judged In Motion](motion-is-judged-in-motion.md)).
 - A gate's checks run as tests, and a pass with a failing check goes back.
 - Whether the timing reads and the pose has appeal is taste: the agent judges it from the clip at `streamer` and `autonomous`, under veto, and asks the director at the other agencies ([Creative Agency](../autonomy/creative-agency.md)).
 

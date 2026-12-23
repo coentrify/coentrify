@@ -8,7 +8,7 @@ An agent that meets something new without saying so falls back on the most commo
 
 ## Noticing The Gap
 
-- A gap is a kind of work with no standard, no system and no earlier example in the project, such as the first page in a framework no module covers.
+- A gap is a kind of work with no standard, no system and no earlier example in the project, such as the first page in a framework no module covers, or a new way the product behaves.
 - The gap is named in one line before the work: what is missing, and what the agent will find out.
 - In an empty project everything is a gap. The one the work at hand rests on is researched, and the rest wait until work meets them.
 - A module of coentrify that the project never adopted is looked at first.

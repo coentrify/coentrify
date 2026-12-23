@@ -31,6 +31,7 @@ Checks know where everything is, so none of them asks what a newcomer can see. A
 
 ## Related
 
+- [A Goal Is One Simple Step](a-goal-is-one-simple-step.md)
 - [Wayfinding](wayfinding.md)
 - [Game Onboarding](game-onboarding.md)
 - [Game Design Laws: Guidance](game-design-laws-guidance.md)

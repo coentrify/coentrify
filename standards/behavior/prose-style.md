@@ -17,6 +17,7 @@ Patterned prose reads as machine output and annoys the reader. The writing shoul
 - A word the context already gives is dropped: the module, the title or the heading above. A law in the game laws never says game.
 - Reports to the director are brief, a helicopter view: what changed, what needs the director's call. Detail only on request.
 - Brevity never cuts a call that waits on the director, and an item that waits never reads as done.
+- A proposal is written in whole sentences that say who does what ([Prose Style: Proposals](prose-style-proposals.md)).
 - In a procedure, the condition or the warning stands before the step it guards.
 
 ## Length

@@ -32,3 +32,4 @@ The Tests standards: test design.
 - [The Thought Walk: The Player](the-thought-walk-player.md) - one loop of baby steps, a memory in code, and a fresh brief to a small model at every step
 - [The Thought Walk: The Replay](the-thought-walk-replay.md) - a walk on a world graph run again in code, a regression test of the part it walked
 - [The Thought Walk: The Screen](the-thought-walk-the-screen.md) - a cold player plays the running product by its picture alone, through real inputs
+- [The Thought Walk: Two Reports](the-thought-walk-two-reports.md) - what happened and what it may mean are told apart, and nothing is a full answer to a signal

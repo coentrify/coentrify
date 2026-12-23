@@ -26,6 +26,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Code Review Compounds Into Patterns And Sweeps](code-review-compounds-into-patterns-and-sweeps.md) - a review finding is a pattern: a review check or a standard through healing, and a sweep ticket
 - [Communication Boundary](communication-boundary.md) - never contact users or testers or speak for the director. A follow-up only the director can do goes on the director tasks
 - [Concepts Come Before The Design](concepts-come-before-the-design.md) - everything new starts as a few cheap concepts, as far apart as its surroundings leave open, and the director's picks build the project's taste
+- [Concepts Come Before The Design: How A Product Behaves](concepts-come-before-the-design-how-a-product-behaves.md) - a flow, a system or a set of rules is researched first, and each concept is a short story of what a user does
 - [Concepts Come Before The Design: The Pick](concepts-come-before-the-design-the-pick.md) - the agent's rating waits until the director has picked, and each reason joins the taste, until the agent picks for that kind under veto
 - [Consolidation Is A Phase Of Its Own](consolidation-is-a-phase-of-its-own.md) - wild growth, such as every page with its own buttons, is brought to one home in a phase that does nothing else
 - [Design By Decomposition](design-by-decomposition.md) - a thing designed in two parts: an approach per part, references from the project's taste and a part tree as its spec, then made from the project's library in stairs, the cheapest step first, and checked against its spec and its source. A craft part rejected twice is researched and rebuilt
@@ -51,6 +52,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Project Lifecycle](project-lifecycle.md) - a project is in one phase at a time, the phase decides what matters now, and a phase gate ends it, called in one message: its purpose, whether it is met, what is open, and ready to move on
 - [Propagate Renames And Convention Changes Everywhere](propagate-renames-and-convention-changes-everywhere.md) - a rename updates every reference in the same change, grep before and after. A new concept greps the rules it bends, beyond its own name. A changed convention updates the pages that state it, and its occurrences go to a sweep
 - [Prose Style](prose-style.md) - no AI sentence patterns. Calm, concrete, varied. Reports brief
+- [Prose Style: Proposals](prose-style-proposals.md) - a proposal is written in whole sentences that say who does what
 - [Prototype Mode Is Speed First](prototype-mode-is-speed-first.md) - prototyping means speed: no tests, kept apart from the product's code, run it and share the link
 - [Quality Has A Number](quality-has-a-number.md) - a quality no code can measure is scored beside an accepted thing, the director's verdicts set the bar, and a product keeps one even level
 - [Regular Layered Gap Analysis](regular-layered-gap-analysis.md) - walk the doc, spec, test and code layers both ways. Rules against the code too

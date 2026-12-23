@@ -47,6 +47,7 @@ Agents that work at the same time should not conflict.
 - Before its story merges, the builder rebases the branch onto main and runs the main checks green on its last commit, with nothing beside it, the development build's warnings read. A check whose pass the record holds on the branch's tree before the rebase carries it when main's new change reaches nothing of that check ([Test Design: Run What A Change Reaches](../tests/test-design-run-what-a-change-reaches.md#a-rebase)). The merge script lands a branch main has moved past as it is when main's new change meets nothing the branch changes, no file and no slow check both pick, and names the checks that passed on the tree it lands.
 - A branch whose change meets main's new change goes back to its builder, which rebases it in its own worktree. The conductor never lands a copy, since the ignored videos stand in the builder's worktree alone.
 - A landing that changes the app's shell, its routes, how screens load or what boots first gets the whole browser suite in its builder's worktree before it merges.
+- Two branches whose long check runs play at once land as one ([Parallel Agents: Joint Landings](parallel-agents-joint-landings.md)).
 - A docs commit that adds spec cases lands together with the commit tagging their tests.
 
 ## Cleanup

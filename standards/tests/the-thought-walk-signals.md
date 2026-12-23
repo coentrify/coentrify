@@ -17,6 +17,7 @@ Scores say that a player is lost, and never what it missed. Every walk and every
 
 ## The Need Before The Fix
 
+- What happened is reported apart from what it may mean ([The Thought Walk: Two Reports](the-thought-walk-two-reports.md)).
 - A finding is written as its need first, such as "a visitor cannot tell which door is theirs".
 - The player's own idea stands under the need as one way to meet it, beside at least one other ([A Suggestion Is A Signal](../behavior/a-suggestion-is-a-signal.md)).
 - A key or a control the player tries, and that does nothing, shows what the player took for granted, and is a finding too.

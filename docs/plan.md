@@ -11,6 +11,13 @@ The work toward 0.10.3.
 - The concept round is run with real sketches, and the scores are tried on a 3D asset.
 - A first house package is made from what two of the director's games share.
 
+## Checks The Filings Ask For
+
+- A bug's branch that adds a new asset, a new component or a page of its kind is refused, with the hint to give the new thing a ticket.
+- The landing script names a long check run under way on another branch before it lands one.
+- A joint landing of two stories is walked through the landing script, which squashes one branch into one commit.
+- How hosted runs are started and what they may cost waits for the director's word (issue 503).
+
 ## The Thought Walk
 
 The thought walk's parts still to build, carried from 0.9.3.

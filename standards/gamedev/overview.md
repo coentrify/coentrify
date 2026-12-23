@@ -22,6 +22,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 
 ### Design
 
+- [A Goal Is One Simple Step](a-goal-is-one-simple-step.md) - for a game that writes its goals out for the player: one verb and one thing, and the rest is found out in the world
 - [Audience Profile Template](audience-profile-template.md) - who a game is for, by what binds them and how broad or niche they are, never a persona. The profile rules flavors out and favors others
 - [Content Template](content-template.md) - a game's decided content in `docs/content/`, a folder per kind such as characters and questlines: an overview with the kind's fields, and a file per entry that names where it hangs on the skeleton
 - [Game Design Laws](game-design-laws.md) - the generic game design laws as an index. A game's laws doc adopts, leaves out or overrides the generic laws by name
@@ -99,7 +100,9 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 
 ### Rigging And Animation
 
+- [A Thing Stays In The Hand](a-thing-stays-in-the-hand.md) - a held thing and its hand are solved as one, one of them leading
 - [Animating In Passes](animating-in-passes.md) - a spec, a stepped blocking, a spline pass and a polish, each ending on measured checks and a clip from the game
+- [Motion Is Judged In Motion](motion-is-judged-in-motion.md) - a body is judged in a clip, at full speed and at a quarter of it, against how a person would do it
 - [Rigging For Animation](rigging-for-animation.md) - a character's skeleton, skinning and corrective shapes keep its joints' volume in a real-time engine: twist bones, the exporter's weight limit, and angle-driven correctives computed from a target
 - [Rigging For Animation: Corrective Shapes](rigging-for-animation-corrective-shapes.md) - a hinge and a ball joint keep their volume by computed shapes, blended in by the joint's angle
 - [Rigging For Animation: Inverse Kinematics](rigging-for-animation-inverse-kinematics.md) - a limb is solved in closed form, kept off its straight and folded poses, and smoothed on its goals at a fixed substep
