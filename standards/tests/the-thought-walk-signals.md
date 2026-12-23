@@ -6,6 +6,29 @@ How a thought walk's findings are refined: every finding is a signal, and refine
 
 A finding answered without refinement can fit the walk and miss the product.
 
+## The Closing Questions
+
+Scores say that a player is lost, and never what it missed. Every walk and every reader of stills ends with two questions:
+
+- Which one line or place lost you most?
+- What one thing in the product would have helped you there?
+
+"One" makes the player choose, and "in the product" keeps the answer off a manual or a hint from outside. The answer shows what the player expected to find.
+
+## The Need Before The Fix
+
+- A finding is written as its need first, such as "a visitor cannot tell which door is theirs".
+- The player's own idea stands under the need as one way to meet it, beside at least one other ([A Suggestion Is A Signal](../behavior/a-suggestion-is-a-signal.md)).
+- A key or a control the player tries, and that does nothing, shows what the player took for granted, and is a finding too.
+
+## The Tally Across Walks
+
+- One page holds a line per need: how many players met it, out of how many came to that place, what it cost in turns, and its ticket.
+- The people who play, the director first, are counted on the same page. What a person trips over and no walk did shows what the walks miss.
+- A player who got past a need by luck counts as having met it.
+- A rare stumble that costs a quarter of a walk can go before a common one that costs a glance.
+- The counts come from the walks' journals. Whether two stumbles are one need is a judgment.
+
 ## Refinement
 
 - Everything a walk finds is a signal, and refinement names what it points at: the game design, the visuals, the HUD, the context, the match of the persona to the game, or the walk's own setup.

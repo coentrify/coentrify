@@ -22,6 +22,7 @@ The Tests standards: test design.
 - [The Thought Walk: Dream Walking](the-thought-walk-dream-walking.md) - the world dreamed up from a seed as the player plays, each outcome the one most entertaining in the long run
 - [The Thought Walk: Findings](the-thought-walk-findings.md) - the trace read by code into the tension and the findings, each refined so its answer fits the product
 - [The Thought Walk: Personas](the-thought-walk-personas.md) - a kind of player, a short list of flavor picks given only to the step that picks what to chase
+- [The Thought Walk: Readers Of Stills](the-thought-walk-readers-of-stills.md) - several cold readers each judge a few pictures of one stretch in minutes, before and after a change
 - [The Thought Walk: Signals](the-thought-walk-signals.md) - every finding a signal, refined toward the design, the visuals, the HUD, the context, the persona or the walk itself
 - [The Thought Walk: Skills](the-thought-walk-skills.md) - a move that works alike twice, run again as a habit with no model call for the pick
 - [The Thought Walk: Struggle](the-thought-walk-struggle.md) - frustration from tries that answer nothing, boredom from results that repeat, and a question given up
@@ -29,3 +30,4 @@ The Tests standards: test design.
 - [The Thought Walk: The Memory](the-thought-walk-memory.md) - a few questions and facts on the mind, the rest in long-term memory, recalled by a cue
 - [The Thought Walk: The Player](the-thought-walk-player.md) - one loop of baby steps, a memory in code, and a fresh brief to a small model at every step
 - [The Thought Walk: The Replay](the-thought-walk-replay.md) - a walk on a world graph run again in code, a regression test of the part it walked
+- [The Thought Walk: The Screen](the-thought-walk-the-screen.md) - a cold player plays the running product by its picture alone, through real inputs

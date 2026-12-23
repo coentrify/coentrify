@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { defineConfig } from 'vitepress';
+import { closedFolders } from './closed-folders';
 import { buildSidebar } from './sidebar';
 import { sidebarRefresh } from './sidebar-refresh';
 import { headingSlug } from '../tools/scripts/heading-slug.mjs';
@@ -35,6 +36,7 @@ export default defineConfig({
     'readme.md': 'index.md',
   },
   cleanUrls: true,
+  metaChunk: true,
   lastUpdated: true,
   markdown: {
     anchor: { slugify: headingSlug },
@@ -51,7 +53,7 @@ export default defineConfig({
     ],
   },
   vite: {
-    plugins: [sidebarRefresh(ROOT, [...EXCLUDED_FOLDERS, ...EXCLUDED_PAGES])],
+    plugins: [closedFolders(), sidebarRefresh(ROOT, [...EXCLUDED_FOLDERS, ...EXCLUDED_PAGES])],
     server: {
       port: WIKI_PORT,
       strictPort: true,

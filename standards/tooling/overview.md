@@ -21,3 +21,4 @@ The Tooling standards: development tools.
 - [The Pipeline Stands Before It Is Needed](the-pipeline-stands-before-it-is-needed.md) - a small pipeline from early on, shaped like the live one and holding nobody up, so going live adds a step
 - [Tooling Craft Terms](tooling-craft-terms.md) - the established terms of the crafts the Tooling standards cover, such as codemods, dependency management, docs site
 - [VitePress Wiki](vitepress-wiki.md) - the docs wiki on its own port, open at session start
+- [VitePress Wiki: A Large Wiki](vitepress-wiki-a-large-wiki.md) - no page carries the whole sidebar and git is read once, so a build stays fast as the wiki grows
