@@ -24,6 +24,7 @@ A model's finish lives in its joints, its round parts and its small parts, which
 - The joints: no gap, step, ledge, overlap or clipping where two parts meet, checked from two views at least, and from the angles the player sees.
 - A part laid on a face, such as a chevron on a sign, stands a small offset off that face or is cut into it, never in the same plane.
 - The round parts: round and unstretched in a view square to their own surface, with no facet showing at the viewing distance.
+- The soft parts, such as a full bag: curved, with no flat face or hard edge, unless the style facets everything.
 - The small parts: their reference's shape, never a box standing in.
 - The faces: no two faces fighting at one depth, in any light.
 - The checks a build runs by code, the diff of a shared model and the Planes Audit, are in [3D Model Review: Build Checks](3d-model-review-build-checks.md).
