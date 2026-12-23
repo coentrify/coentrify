@@ -21,6 +21,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 - A second lesson on a kind refuses while the first is open. Written after the verdict, it takes the place of the one before it, which the script prints.
 - With `--correct` the new text takes the place of the writer's own open lesson on the kind, and the script prints the old one. Another name, a judged lesson and no lesson each refuse. Nothing withdraws a lesson: one that turns out wrong is dropped by its judge.
 - A verdict refuses from the name that wrote the lesson, without an open lesson of the kind, and where it is neither `kept:` with a link, a path, a ticket's id or a commit, nor `dropped:` with a reason of four words or more.
+- A `kept:` verdict that names files or folders refuses while none of them has changed: in the working tree, on the branch, or in a commit since a day before the lesson was written. The refusal names them and the fix: make the change, or file it as a ticket and name the ticket. A verdict that names a ticket, an issue or a commit has its change there, and passes.
 - In a ticket a verdict that names a commit refuses, since a Done part holds no hash.
 - The script judges and corrects a lesson on an archived ticket as on an open one.
 - A refusal changes nothing.
@@ -29,6 +30,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 
 - A lesson is written in the form, on a new page and under the ones that stand.
 - A lesson in a ticket lands under `### Learned`, with the rest of the ticket as it was. A Done part without the heading gets it, and a ticket with no Done part refuses.
+- A kept verdict on an unchanged page refuses and changes nothing. One on a page changed in the working tree or in a commit since, one that names a ticket or an issue, and a dropped one pass.
 - An empty part, a score of 101, a resolve and a change with no place each refuse, and no page is made.
 - A part that asks nothing refuses as the question.
 - `none:` passes as the question or the change with a reason, and refuses without one.

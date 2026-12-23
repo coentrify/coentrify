@@ -44,7 +44,7 @@ Whoever did the work knows what happened, and is the worst judge of what it prov
 - Is it the cause? Would the change have made the first try right, or does the fault sit a step earlier ([Stuck Means An Earlier Step](stuck-means-an-earlier-step.md))?
 - Does it stand already? A rule that was there and not followed needs a check or a better place, and never a second rule.
 - Is it worth it? A slip that is rare and found quickly is dropped ([A Rule Or A Check](always-make-no-mistakes-a-rule-or-a-check.md#the-cost-of-a-rule)).
-- A lesson is kept, with its change made the way `healing` in `coentrify.json` says, or dropped with a reason. The judge may keep the lesson and choose another change.
+- A lesson is kept once its change is made, the way `healing` in `coentrify.json` says, or filed as a ticket, and else dropped with a reason. The script refuses a kept one whose page never changed. The judge may keep the lesson and choose another change.
 
 ## Related
 

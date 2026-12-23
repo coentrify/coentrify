@@ -27,6 +27,7 @@ A project without tickets keeps the list through Changelog Append, a base script
 
 - The page holds one `## Changed` list.
 - Every landing appends one line at the bottom, ending in its time: ``- <what changed> `HH:MM` ``.
+- `.gitattributes` gives the pages `merge=union`, so branches that each append a line land without a conflict ([Changelog Append](../../tools/specs/changelog-append.md)). A union keeps both sides' lines, so a line one side took out can come back: the page is read once after a rebase, and a log whose lines are taken out, such as the healing log, never gets it.
 - No line is written free hand.
 - The script refuses a second bullet, a semicolon that chains two items, and a line without its time.
 

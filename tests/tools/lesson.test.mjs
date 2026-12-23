@@ -20,7 +20,7 @@ const LESSON = {
 
 let project;
 beforeEach(() => {
-  project = new Project();
+  project = new Project().write('docs/design/door.md', '# Door\n');
 });
 afterEach(() => project.remove());
 
@@ -147,4 +147,30 @@ test('a Done part with no Learned heading gets it, and a ticket with no Done par
   assert.equal(result.status, 1);
   assert.match(result.output, /no Done part/);
   assert.equal(read(TICKET), bare);
+});
+
+test('a lesson is kept once a place it names has changed, and refuses while none has', () => {
+  project.commitAt('2026-01-05 10:00', { 'docs/design/door.md': '# Door\n', 'docs/design/frame.md': '# Frame\n' });
+  write();
+  const before = read();
+  for (const verdict of ['kept: docs/design/door.md', 'kept: [Door](/design/door), as proposed', 'kept: door.md and docs/design/frame.md']) {
+    const refused = judge(verdict);
+    assert.equal(refused.status, 1, verdict);
+    assert.match(refused.output, /ha(?:s|ve) not changed[^\n]*Make the change first, or file it as a ticket and name the ticket/);
+    assert.equal(read(), before);
+  }
+  const takes = (verdict) => {
+    const result = judge(verdict);
+    assert.equal(result.status, 0, `${verdict}: ${result.output}`);
+    write();
+  };
+  takes('kept: FEAT-12 holds the change');
+  takes('kept: https://github.com/one/two/issues/12');
+  takes('dropped: the frame was a slip');
+  project.write('docs/design/door.md', '# Door\n\nJudged in its frame.\n');
+  takes('kept: docs/design/door.md');
+  takes('kept: [Door](/design/door), as proposed');
+  project.commit({});
+  takes('kept: door.md and docs/design/frame.md');
+  assert.equal(judge('kept: docs/design/oor.md').status, 1);
 });

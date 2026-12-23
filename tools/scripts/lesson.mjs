@@ -10,7 +10,9 @@
 // is a heading with its kind and a line per part, its last one "Judged: open" until it is judged. Writing a lesson
 // takes away the judged ones of its kind, so a page holds what is open and the last lesson of each kind, and prints
 // the one it replaces. With --correct its writer writes an open lesson again, in full. It refuses an empty part, a cause, a question or a change that is only a resolve to be careful, a
-// question that asks nothing, a change that names no place, a judge who wrote the lesson, and in a ticket a verdict that names a commit. A refusal changes nothing.
+// question that asks nothing, a change that names no place, a judge who wrote the lesson, a kept verdict whose places
+// have not changed since the day before the lesson or on the branch, and in a ticket a verdict that names a commit. A refusal changes nothing.
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -42,6 +44,11 @@ const DROPPED = /^dropped:\s*(.*)$/i;
 const RESOLVE = /\b(?:more careful|be careful|careful(?:ly)? next time|try harder|pay(?:ing)? (?:more |closer |better )?attention|remember to)\b/i;
 // What names a place: a link, a path with a folder or an extension, or a ticket's id.
 const PLACE = /\]\([^)]+\)|[\w.-]+\/[\w./-]+|[\w-]+\.(?:md|m?[jt]sx?|json|gd|py|ya?ml|css|scss|html)\b|\b[A-Z]{2,}-\d+\b/;
+// A file or a folder a verdict names, by a link's address, a path or a file's name.
+const NAMED = /\]\(([^)#\s]+)[^)]*\)|((?:[\w.-]+\/)+[\w.-]*|[\w-]+\.(?:md|m?[jt]sx?|json|gd|py|ya?ml|css|scss|html)\b)/g;
+const FILED = /https?:\/\/|#\d+\b|\b[A-Z]{2,}-\d+\b/;
+const DAY = 24 * 60 * 60 * 1000;
+const TRUNK = 'main';
 const COMMIT = /\b[0-9a-f]{7,40}\b/;
 
 // What the script prints once it wrote or judged a lesson, which the Lesson Check reads in the transcript.
@@ -175,7 +182,40 @@ function write({ page, given, correct }) {
   for (const lesson of before) {
     console.log(`lesson: ${correct ? 'corrected, the one before read' : `the last one on ${kind} was, so ask whether its change was too weak`}:\n${lesson.body}\n`);
   }
-  console.log(`lesson: written in ${page}. Somebody other than ${by} judges it: the conductor, or a fresh agent for the conductor's own.`);
+  console.log(`lesson: written in ${page}. Somebody other than ${by} judges it: the conductor, or a fresh agent for the conductor's own, and makes the change before keeping it.`);
+}
+
+// The files changed in the working tree, on the branch, or in a commit since a day before the lesson was written, or
+// undefined outside a repository.
+function changedSince(at) {
+  const git = (...args) => spawnSync('git', ['-c', 'core.quotepath=false', ...args], { encoding: 'utf8' });
+  if (git('rev-parse', '--git-dir').status !== 0) {
+    return undefined;
+  }
+  const since = new Date(Date.parse(at.replace(' ', 'T')) - DAY).toISOString();
+  const trunk = existsSync('coentrify.json') ? (JSON.parse(readFileSync('coentrify.json', 'utf8')).trunk ?? TRUNK) : TRUNK;
+  const log = ['log', '-m', '--first-parent', '--name-only', '--format='];
+  return [
+    git('ls-files', '--modified', '--others', '--exclude-standard'),
+    git('diff', '--cached', '--name-only'),
+    git(...log, `--since=${since}`, 'HEAD'),
+    git(...log, `${trunk}..HEAD`),
+  ].flatMap(({ status, stdout }) => (status === 0 ? stdout.split('\n').filter(Boolean) : []));
+}
+
+// The files and folders a verdict names, when none of them changed. A verdict that names a ticket, an issue or a
+// commit has its change there, and one whose place changed holds.
+function unchanged(verdict, lesson, page) {
+  if (FILED.test(verdict) || hasCommit(verdict)) {
+    return [];
+  }
+  const named = [...verdict.matchAll(NAMED)].map((match) => (match[1] ?? match[2]).replace(/^(?:\.{0,2}\/)+/, '').replace(/[./]+$/, '')).filter(Boolean);
+  const changed = named.length === 0 ? undefined : changedSince(lesson.at);
+  if (changed === undefined) {
+    return [];
+  }
+  const holds = (name) => changed.some((path) => path !== page && [`/${path}/`, `/${path.replace(/\.md$/, '')}/`].some((whole) => whole.includes(`/${name}/`)));
+  return named.some(holds) ? [] : named;
 }
 
 function judge({ page, given }) {
@@ -195,6 +235,10 @@ function judge({ page, given }) {
   }
   if (kept !== null && isTicket(text) && hasCommit(kept[1])) {
     refuse('a ticket names no commit. The verdict names the page or the ticket that changed.');
+  }
+  const still = kept === null ? [] : unchanged(kept[1], lesson, page);
+  if (still.length > 0) {
+    refuse(`${still.join(', ')} ${still.length === 1 ? 'has' : 'have'} not changed since the lesson, so the change is a proposal still. Make the change first, or file it as a ticket and name the ticket.`);
   }
   const lines = text.split('\n');
   lines[lines.indexOf(OPEN, lesson.start)] = `- Judged: ${verdict}, by ${by}`;

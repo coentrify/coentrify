@@ -1,5 +1,7 @@
 // The removed specs of the update plan, and the adoption beside work in flight, run against the base script.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
 import { Project } from './project.mjs';
 
@@ -86,4 +88,21 @@ test('the plan names a new standard of a module the project did not adopt, on on
   const { output } = project.run('coentrify-update.mjs');
   assert.match(output, /New in a module the project did not adopt, [^\n]*: 1\n- logs: weekly, yearly\n/);
   assert.match(output, /New modules, worth considering: 0\n/);
+});
+
+test('a new standard a migration asks every project for is required, and --apply adopts it', () => {
+  const beta = '[Beta](../../standards/ui/beta.md)';
+  const migrations = (version, line) => ({ [`${SOURCE}/changelog/migrations/${version}.md`]: `# Migration To ${version}\n\n${line}\n` });
+  project = setUp('0.1.0').commit(migrations('0.2.0', `- Every project - add Beta to the Core Rules (${beta})`));
+  const plan = project.run('coentrify-update.mjs');
+  assert.match(plan.output, /New and required, [^\n]*: 1\n- ui\/beta/);
+  assert.match(plan.output, /New in an adopted module, worth considering: 0/);
+  const applied = project.run('coentrify-update.mjs', '--apply');
+  assert.equal(applied.status, 0, applied.output);
+  assert.equal(JSON.parse(readFileSync(join(project.root, 'coentrify.json'), 'utf8')).modules.ui.beta, 'tracked');
+  for (const [version, line] of [['0.2.0', `- Every project with a look - read Beta (${beta})`], ['0.1.0', `- Every project - add Beta (${beta})`]]) {
+    project.remove();
+    project = setUp('0.1.0').commit(migrations(version, line));
+    assert.match(project.run('coentrify-update.mjs').output, /New in an adopted module, worth considering: 1\n- ui\/beta/, line);
+  }
 });

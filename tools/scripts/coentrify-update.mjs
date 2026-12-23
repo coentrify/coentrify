@@ -10,12 +10,12 @@
 //
 // Without --apply it prints the plan. With --apply it also replaces every tracked standard that changed,
 // its line in the module's overview and its entry in the module's budget list, adopts each new standard a
-// replaced tracked standard now rests on, with its overview line and its budget entry, and writes the new
+// replaced tracked standard now rests on or a migration asks every project for, with its overview line and its budget entry, and writes the new
 // version to coentrify.json. The rest stays with the agent, as the plan says:
 // - the migrations between the two versions, oldest first: what the project changes in its own setup
 // - a customized standard that changed, to show the director
 // - a standard that was renamed, moved or removed at the source
-// - a new standard that a replaced tracked standard now links to, which --apply adopts, unless it shares its
+// - a new standard that a replaced tracked standard now links to, or that a migration asks every project for, which --apply adopts, unless it shares its
 //   name with a standard of the project's own
 // - a new standard in a module the project adopted, one in a module it did not adopt, and a new module, worth considering
 // - the overview line of a customized standard that changed, to show the director
@@ -53,6 +53,7 @@ const SPECS = 'tools/specs';
 const BASE_SCRIPTS = 'tools/scripts';
 const MIGRATIONS = 'changelog/migrations';
 const MIGRATION_PAGE = /^(\d+\.\d+\.\d+)\.md$/;
+const EVERY_PROJECT = '- Every project - ';
 const SCRIPT = '.mjs';
 const CUSTOMIZED = 'customized';
 const INDEX_PAGE = 'overview.md';
@@ -560,8 +561,6 @@ const gone = removed.filter((before) => adopted(...before));
 const linksTo = ([fromModule, fromName], standard) =>
   textLinks(readFileSync(`${current}/${STANDARDS}/${fromModule}/${fromName}${MARKDOWN}`, 'utf8'), fromModule, standard);
 const newcomers = added.filter(([module]) => modules.has(module));
-const required = newcomers.filter((standard) => replace.some((from) => linksTo(from, standard)));
-const fresh = newcomers.filter((standard) => !required.includes(standard));
 const packageModules = moduleLines(current);
 const freshModules = [...new Set(added.map(([module]) => module))]
   .filter((module) => !(module in config.modules) && !isFolder(`${old}/${STANDARDS}/${module}`))
@@ -605,6 +604,13 @@ const migrations = (isFolder(`${current}/${MIGRATIONS}`) ? readdirSync(`${curren
   .sort(compareVersions)
   .map((version) => [version, readFileSync(`${current}/${MIGRATIONS}/${version}${MARKDOWN}`, 'utf8').split('\n').filter((line) => line.startsWith('- '))]);
 
+// A new standard a migration asks every project for is required too, since the project's own setup now names it.
+const asked = migrations.flatMap(([, lines]) => lines).filter((line) => line.startsWith(EVERY_PROJECT));
+const required = newcomers.filter(
+  (standard) => replace.some((from) => linksTo(from, standard)) || asked.some((line) => line.includes(`/${STANDARDS}/${standard.join('/')}${MARKDOWN}`)),
+);
+const fresh = newcomers.filter((standard) => !required.includes(standard));
+
 console.log(`# Update from ${start} to ${end}\n`);
 console.log(`Migrations, what the project changes in its own setup, a later line holding over an earlier one: ${migrations.length}`);
 for (const [version, lines] of migrations) {
@@ -627,7 +633,7 @@ console.log(`\nRemoved at the source: ${gone.length}`);
 for (const [module, name] of gone) {
   console.log(`- ${module}/${name}`);
 }
-console.log(`\nNew and required, a replaced tracked standard now rests on it, adopted with --apply: ${required.length}`);
+console.log(`\nNew and required, a replaced tracked standard rests on it or a migration asks every project for it, adopted with --apply: ${required.length}`);
 for (const [module, name] of required) {
   console.log(`- ${module}/${name}, ${title(current, `${STANDARDS}/${module}/${name}.md`)}`);
 }

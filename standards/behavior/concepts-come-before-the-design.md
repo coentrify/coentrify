@@ -12,6 +12,7 @@ The first idea is seldom the best one, and a worked-out idea is hard to let go. 
 - Each concept is a strategy of its own that fits a sentence, or a flavor of its own where the project has flavors for it. Five versions of one idea are one concept.
 - A concept is as cheap as shows the idea: a sketch, a rough layout, a few lines of text. All of them reach the same finish, so none wins on polish.
 - Each concept draws on what the project decided: its pillars, its flavors, its style and what the director liked before. In a wide round, one reaches past what is expected.
+- A concept of a live view carries small proofs beside it, never a second polish: the user's own color at its hardest, the smallest screen, and the time one full redraw takes. A cold look refuses one that lacks them.
 - A concept that a cold look cannot read is redrawn or dropped before it is shown ([A Cold Look Judges The Result](a-cold-look-judges-the-result.md)).
 - The concepts of a round share the product's vibe and differ in strategy. A round that looks for the vibe itself says so ([A Product Is Seen Before It Is Taken Apart](a-product-is-seen-before-it-is-taken-apart.md#the-vibe)).
 
