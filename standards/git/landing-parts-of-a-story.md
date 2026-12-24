@@ -17,6 +17,7 @@ A project names its flavor in the decisions of its architecture doc, beside its 
 
 - At a soft freeze, every finished part that can land does ([The Conductor](../tickets-workflow/the-conductor.md#the-words-to-stop)).
 - On other days, a part lands early where others gain by it, such as a component another story waits on. Otherwise the story lands at its end, in one landing.
+- In a run of one kind, each item lands as it is done ([A Run Of One Kind](../tickets-workflow/a-run-of-one-kind.md)).
 - A part is one or more finished tickets, each with its Done part, and passes the same checks as any landing.
 
 ## What Can Land

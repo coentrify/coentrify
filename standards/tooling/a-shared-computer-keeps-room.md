@@ -8,7 +8,7 @@ The test runs and model builds of several agents side by side can take more memo
 
 ## Memory First
 
-- A heavy run starts only while the machine has the memory for it, by the most that command held in earlier runs, and some gigabytes always stay free.
+- A heavy run starts only while the machine has the memory for it, by the most that command held in earlier runs, and a quarter of the machine's memory always stays free.
 - A run with nothing beside it always starts, so nothing waits forever.
 - On a Mac, `ps` leaves compressed memory out and can show a build of 8 GB as 200 MB. `top` shows the real figure.
 
@@ -19,11 +19,14 @@ The test runs and model builds of several agents side by side can take more memo
 
 ## While The Person Is There
 
-- The last touch of the keyboard or the mouse tells whether the person is at the computer, and fewer runs play at once while they are.
+- The last touch of the keyboard or the mouse tells whether the person is at the computer, and one heavy run at a time plays while they are.
+- A heavy run plays at a low priority, so the person's own programs go first.
 - Only the time since that touch is read, never what was typed or clicked.
 
 ## Nothing Outlives Its Caller
 
+- An agent ends every run it started before it reports, and names one it could not end.
+- A run at twice the longest time it ever took is ended and reported.
 - A run looks for its caller itself, and ends with the caller, along with everything the run started.
 - One command shows what runs, since when, for whom and with how much memory.
 

@@ -25,6 +25,8 @@ One button never seems to need a design system, and neither does the alert after
 
 ## The Many
 
+- The many start once the last few came out right with no change to the system. While there is still back and forth, the work stays at one or a couple, since rework costs more than going slowly.
+- Each of the many is a ticket of its own, built in short runs ([A Run Of One Kind](../tickets-workflow/a-run-of-one-kind.md)).
 - The many take every shared choice from the system. A choice the system lacks goes into the system first.
 - A shared choice is changed in the system, so it reaches everything made from it.
 - Polish waits until what lies under it holds, so nothing is polished twice.

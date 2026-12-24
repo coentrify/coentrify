@@ -18,7 +18,7 @@ The work toward 0.10.4.
 - A joint landing of two stories is walked through the landing script, which squashes one branch into one commit.
 - A base script ranks the files by how often they changed times how long the checks they picked ran.
 - Starting one more builder is refused while two branches wait to land, with a way to set a branch aside.
-- Whether a landing holds one ticket alone waits for the director's word (issue 508).
+- A base script keeps room on a person's computer: a hook refuses a heavy run while memory is short or the person is there with one already playing, and one command lists what runs. The rule alone came back several times.
 
 ## The Thought Walk
 

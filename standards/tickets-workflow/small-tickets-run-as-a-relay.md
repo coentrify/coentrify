@@ -27,10 +27,10 @@ The smaller the ask, the better the result: an agent that only builds a skeleton
 
 ## Staying Fast
 
-- What does not grow with the work is done once per story: the worktree, the setup, the full suite, the landing, the verdict.
+- What does not grow with the work is done once per story: the worktree, the setup, the full suite, the landing, the verdict. In [A Run Of One Kind](a-run-of-one-kind.md) each item lands by itself.
 - What is done per ticket is only what catches its own mistake: its criteria, the checks its files reach, and its commit.
 - A small ticket is written in a few lines, and an empty section takes a dash.
-- Tickets of one kind run through one agent in a row while each stays small, since the setup is paid once. A new thing gets its fresh agent ([Making And Using Are Separate Tickets](making-and-using-are-separate-tickets.md)).
+- Tickets of one kind run through one agent in a row, up to ten, since the setup is paid once. A new thing gets its fresh agent ([Making And Using Are Separate Tickets](making-and-using-are-separate-tickets.md)).
 - What people or agents do the same way on every ticket is done by code.
 - Where the work around small tickets takes longer than the work in them, the ceremony is made cheaper: moved to the story, automated or run side by side. A check that catches mistakes is never dropped for speed, and tickets are never made larger to save on ceremony.
 - The director sees the story and never the pieces ([What The Director Sees](what-the-director-sees.md)).

@@ -10,7 +10,8 @@ An agent that cannot hear can prove a sound's loudness and pitch, and still hand
 
 ## Finding
 
-- Several recordings with a free license are found for each sound, each with its author, license, length and rating.
+- A recording comes from a free source, or is recorded by the director or by people who work with the director.
+- From a free source, several recordings are found for each sound, each with its author, license, length and rating.
 - The license allows use in a game that is sold.
 - Sounds of one action come from one author or one room where possible, so they fit together.
 

@@ -3,6 +3,7 @@
 The Tickets Workflow standards: the work tracked in tickets.
 
 - [A Bug Is A Signal](a-bug-is-a-signal.md) - a bug delivers its problem and the tickets that follow, and makes nothing new itself
+- [A Run Of One Kind](a-run-of-one-kind.md) - many things of one kind are a ticket each, up to ten in a row by one builder, each landing by itself, once the kind is established
 - [A Ticket Has A Size](a-ticket-has-a-size.md) - small, medium or large beside landed tickets, by novelty, complexity, skill and clarity, never in hours, so work far past its normal tries shows early
 - [Advanced Release Workflow](advanced-release-workflow.md) - for a live product, stories land on develop, a release branch is accepted, and main holds only what is live
 - [Agent Roles](agent-roles.md) - the conductor runs the agents, a builder per story until its landing, a docs agent for sweeps and queues, a scout for spikes, a designer before a build, a tester after it. The number of agents follows token and machine capacity. A brief reads like a page, a section per subject. No agent names in the docs

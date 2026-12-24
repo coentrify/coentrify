@@ -6,7 +6,7 @@ No spoken line holds a price, an amount, a rank or a time the game sets. The lin
 
 ## Why
 
-A figure in a line is said twice, sounds like a manual, and goes stale in every language the day the balance changes.
+The player stays inside the scene when a character talks the way people do, and the figure waits on the screen, such as in the shop. A figure in a line is said twice, sounds like a manual, and goes stale in every language the day the balance changes.
 
 ## The Line
 
@@ -15,7 +15,7 @@ A figure in a line is said twice, sounds like a manual, and goes stale in every 
 
 ## What May Stay
 
-- A number that is only a joke, and that no system of the game owns.
+- A number that belongs to a character's bit: "Do you know what this jacket cost me? A hundred dollars! Can you believe it?" The player never has to act on it.
 - A number that is itself the clue, such as a door's code heard once.
 
 ## The Check

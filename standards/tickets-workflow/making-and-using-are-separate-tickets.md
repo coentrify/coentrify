@@ -30,7 +30,7 @@ What a thing lacks is added to the thing in a ticket of its own, never on the si
 
 ## Building The Thing
 
-- The conductor starts a fresh agent for the thing, in the story's worktree and on its branch, one agent at work there at a time. The agent ends when its ticket is done.
+- The conductor starts a fresh agent for the thing, in the story's worktree and on its branch, one agent at work there at a time. The agent ends when its ticket is done, or goes on in [A Run Of One Kind](a-run-of-one-kind.md).
 - The story's builder takes the tickets that use the thing, and reads its Done part first.
 - The agent's brief holds the thing alone: its ticket, its references, and the pattern or the blueprint of its kind. The story around it stays out.
 - What the story needs of the thing, such as a character that can sit and hand over a letter, stands in the thing's own acceptance criteria.
