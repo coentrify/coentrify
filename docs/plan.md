@@ -11,6 +11,10 @@ The work toward 0.10.5.
 - The concept round is run with real sketches, and the scores are tried on a 3D asset.
 - A first house package is made from what two of the director's games share.
 
+## To Remind The Director Of
+
+- The merged branches on GitHub are deleted from the director's own computer, since a cloud session is refused. The director is reminded at the start of the next session, or once an agent runs on that computer. The branches are the ones `git for-each-ref --merged=origin/main` names, main left out. Six old ones that git cannot confirm are looked at after.
+
 ## Checks The Filings Ask For
 
 - A bug's branch that adds a new asset, a new component or a page of its kind is refused, with the hint to give the new thing a ticket.
