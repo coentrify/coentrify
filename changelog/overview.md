@@ -4,7 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.10
 
-- [0.10.4](0.10.4.md) - the work toward 0.10.4
+- [0.10.4](0.10.4.md) - Room, a guard that keeps heavy runs from filling a computer, builders kept to one small ticket at a time, and ready work landing first
 - [0.10.3](0.10.3.md) - bugs that make nothing new, concepts for how a product behaves, a walk's two reports, motion judged in motion, and hosted runs as spending
 - [0.10.2](0.10.2.md) - a long product walked in phases with a memory handed over, and work tags for a game's design tickets
 - [0.10.1](0.10.1.md) - a cold player that plays the running product by its picture alone, walks that end on what would have helped, and a wiki that stays fast as it grows
