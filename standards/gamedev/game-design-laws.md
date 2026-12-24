@@ -75,6 +75,7 @@ The full text is in [Game Design Laws: Story](game-design-laws-story.md).
 - [Embedded Relevance](game-design-laws-story.md#embedded-relevance) - the experience is the message, never inserted or politicized
 - [Worth Reading](game-design-laws-story.md#worth-reading) - for dialog: a missed line stays missed
 - [Dialog Gives Context](game-design-laws-story.md#dialog-gives-context) - dialog accompanies the screen as narrative and gives context, never instructions
+- [Dialog Holds No Figures](game-design-laws-story.md#dialog-holds-no-figures) - for dialog: a line gives the feeling of a price or a time, and the screen shows the figure
 - [Recognizable With Tension](game-design-laws-story.md#recognizable-with-tension) - a type the player knows at a glance, with a true detail that pulls against it
 - [Make Yourself](game-design-laws-story.md#make-yourself) - for a player character: the player can represent themselves
 
@@ -120,7 +121,7 @@ The full text is in [Game Design Laws: Own Style](game-design-laws-own-style.md)
 - [No Asset Flips](game-design-laws-own-style.md#no-asset-flips) - every asset is the game's own
 - [Blueprint First](game-design-laws-own-style.md#blueprint-first) - things of one kind come from one blueprint
 - [Shown Together](game-design-laws-own-style.md#shown-together) - everything of one kind is shown in one place
-- [Generate, Never Reuse](game-design-laws-own-style.md#generate-never-reuse) - generate an asset, never reuse a pack, music aside
+- [Generate, Never Reuse](game-design-laws-own-style.md#generate-never-reuse) - generate an asset, never reuse a pack, music and the sounds of real things aside
 - [Dequantization](game-design-laws-own-style.md#dequantization) - every copy of an asset varies organically within its look, its wear and tear above all
 - [Unique Where It Counts](game-design-laws-own-style.md#unique-where-it-counts) - unique in what makes the game, best practice for the rest
 - [References Stay References](game-design-laws-own-style.md#references-stay-references) - a parody, a spin or a nod, never a copy

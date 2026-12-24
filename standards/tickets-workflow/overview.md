@@ -12,6 +12,7 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [Making And Using Are Separate Tickets: Adding To A Thing](making-and-using-are-separate-tickets-adding-to-a-thing.md) - an addition goes through the questions the thing went through, in the thing's own language, never a switch for one page
 - [Making And Using Are Separate Tickets: One Layer At A Time](making-and-using-are-separate-tickets-one-layer-at-a-time.md) - an ask is taken apart layer by layer down to what stands or a decision, only what needs an open answer waits, and a thing missed mid-build gets a stand-in and a ticket
 - [Processing The Ideas](processing-the-ideas.md) - raw ideas wait in a dump in docs/ideas, with a page per category, sorted by phase, and are processed per topic once their phase is next
+- [Ready Work Goes First](ready-work-goes-first.md) - no builder starts while two branches wait to land, and one branch at a time plays its full run
 - [Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md) - large work is split wherever each piece can be checked alone, each hands over to the next at once, and ceremony is paid once per story
 - [Somebody Else Tests The Work](somebody-else-tests-the-work.md) - whoever makes something never signs it off: a fresh tester uses it as its user does, from the need and the criteria alone
 - [Stabilize Before Adding](stabilize-before-adding.md) - while stabilizing, only bugs and tweaks. New things go later

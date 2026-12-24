@@ -31,7 +31,7 @@ Builders working at once wait on slow checks that start the whole product, such 
 - A change to a file everything rests on, such as the app's shell or the runner's config, runs the whole-product checks.
 - A builder runs the pick, the same list a landing runs, never every check that might touch the change.
 - A registry test fails on a check the pick cannot name, so no check falls outside the picking.
-- The pick judges what changed inside a file before it follows the file's references ([Test Design: Picking Inside A File](test-design-picking-inside-a-file.md)).
+- The pick judges what changed inside a file before it follows the file's references ([Test Design: Picking Inside A File](test-design-picking-inside-a-file.md)), and a list by its entries ([Test Design: Picking Inside A List](test-design-picking-inside-a-list.md)).
 
 ## A Rebase
 

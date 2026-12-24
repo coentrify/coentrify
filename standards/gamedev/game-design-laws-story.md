@@ -39,6 +39,14 @@ Dialog accompanies what is on screen as its narrative: it gives the player the c
 
 Rests on: [Cognitive Load](../psychology/cognitive-load.md), [Narrative Transportation](../psychology/narrative-transportation.md).
 
+## Dialog Holds No Figures
+
+Relevant for: dialog.
+
+A line gives the feeling of a price or a time, and the screen the figure ([Dialog Holds No Figures](dialog-holds-no-figures.md)).
+
+Rests on: [Cognitive Load](../psychology/cognitive-load.md).
+
 ## Recognizable With Tension
 
 A character, a situation, an item or a building reads at a glance as something the player knows, and carries a specific, true detail or two that pull against it: the recognition makes it land, and the tension makes it funny or touching. A self-insert the player cannot read, and a message forced in, carry neither recognition nor tension ([Embedded Relevance](#embedded-relevance)).

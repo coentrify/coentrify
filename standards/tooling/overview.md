@@ -4,6 +4,7 @@ The Tooling standards: development tools.
 
 - [A Changed Pipeline Is Tried Before It Gates](a-changed-pipeline-is-tried-before-it-gates.md) - a changed CI workflow passes a run that ships nothing before a release rests on it
 - [A Hosted Run Is Spending](a-hosted-run-is-spending.md) - a paid run starts at one agreed moment, an extra one on the director's go, and stored builds are deleted after a few days
+- [A Shared Computer Keeps Room](a-shared-computer-keeps-room.md) - on a person's own computer a heavy run waits for free memory, large tools go one at a time, and a run ends with its caller
 - [Always-On Machine](always-on-machine.md) - a machine kept for the agent that never sleeps, restarts on its own, signs in with a long-lived token, runs without prompts and holds nothing that cannot be lost
 - [Browser Captures Go To Disk](browser-captures-go-to-disk.md) - base64 captures go to disk through a script, never by hand
 - [Check Where A Pane Click Landed](check-where-a-pane-click-landed.md) - check where a pane click landed before calling a control broken

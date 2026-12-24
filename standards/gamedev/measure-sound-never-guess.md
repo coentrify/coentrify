@@ -22,6 +22,7 @@ Every sound sits at the right level beside the others.
 
 ## Related
 
+- [Sounds Are Found Before They Are Made](sounds-are-found-before-they-are-made.md)
 - [Captures And Reels](captures-and-reels.md)
 - [Game Design Laws: Experience](game-design-laws-experience.md)
 - [Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)

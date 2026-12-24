@@ -8,6 +8,8 @@ Each landing changes the trunk under the other branch, so both play their long r
 
 ## The Joint Branch
 
+- A joint landing is the way out once two long runs already play. A branch that has not started its run waits for its turn ([Ready Work Goes First](../tickets-workflow/ready-work-goes-first.md)).
+- Two branches join, never more, so one red line never holds many finished tickets.
 - One agent holds the joint branch, and the other hands its commits over.
 - Every check the joined changes reach plays once, on the joint branch's head.
 

@@ -25,6 +25,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [A Goal Is One Simple Step](a-goal-is-one-simple-step.md) - for a game that writes its goals out for the player: one verb and one thing, and the rest is found out in the world
 - [Audience Profile Template](audience-profile-template.md) - who a game is for, by what binds them and how broad or niche they are, never a persona. The profile rules flavors out and favors others
 - [Content Template](content-template.md) - a game's decided content in `docs/content/`, a folder per kind such as characters and questlines: an overview with the kind's fields, and a file per entry that names where it hangs on the skeleton
+- [Dialog Holds No Figures](dialog-holds-no-figures.md) - for dialog: a line gives the feeling of a price or a time, and the screen shows the figure
 - [Game Design Laws](game-design-laws.md) - the generic game design laws as an index. A game's laws doc adopts, leaves out or overrides the generic laws by name
 - [Game Design Laws: Companions](game-design-laws-companions.md) - the characters who stand with the player
 - [Game Design Laws: Experience](game-design-laws-experience.md) - what the player lives moment to moment
@@ -115,6 +116,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Depth Cues](depth-cues.md) - parallax shows depth while the camera moves and atmospheric perspective in a still, so a scene uses both, one distance setting each layer's speed and haze
 - [Light And Shadows](light-and-shadows.md) - a soft light under a high filter, a shallow near cascade and a light that seldom moves, and a shadow judged apart from what it falls on
 - [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, where the director hears it, never guessed
+- [Sounds Are Found Before They Are Made](sounds-are-found-before-they-are-made.md) - for a game with sound effects: the sound of a real thing is a recording the director picks by ear, and code makes the rest
 - [Visual Effects](visual-effects.md) - an effect plays in phases, fast to release and slow to decay, colored by one ramp, drawn from its seed and stepped at a fixed rate
 
 ### Engine And Performance

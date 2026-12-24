@@ -29,7 +29,7 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A suite run that starts the engine or another heavy tool, such as a browser suite, an engine's checks or the component stories, takes the suite lock first, in the repository's shared git folder, and waits while the lock is full. The lock admits a suite while the machine's free capacity holds one more, read as the suite starts, and one at a time until the load one suite adds is measured.
 - A run of several suites, such as a run of every suite, runs its own suites side by side, the longest first, each taking a place in the suite lock as the free capacity allows.
 - The pool's width follows the machine's free capacity, read before each suite starts: the core count less the load, divided by the load one suite adds, and one at least. Load counts the same whatever process makes it, a person's or an agent's.
-- A suite heavy in memory starts only where free memory holds it, and never beside another heavy one.
+- A suite heavy in memory starts only where free memory holds it, by the most memory that suite held in earlier runs, and never beside another heavy one.
 - Drawn suites take a lane of their own, as wide as the graphics card holds: the most drawn suites at once whose frame checks still pass, measured once on the machine. Past it, the engine stalls on the card's fences ([Godot Drawn Suites](../../standards/godot/godot-drawn-suites.md)).
 - Headless suites beside a drawn one run under `nice`, so the drawn suite's frames keep their time.
 - A suite that fails beside others runs again alone once the rest are done, and that verdict stands, its first log kept.

@@ -22,7 +22,7 @@ Rests on: [Reference Dependence](../psychology/reference-dependence.md).
 
 ## Generate, Never Reuse
 
-Making an asset is a commodity now. Generate your own, and never reuse a pack. Assets generated from one origin are the game's own and more harmonic: they share a coherent vibe, which deepens immersion. Music is the exception: a track may come from a library, licensed for the game, unless the music is where the game is unique ([Unique Where It Counts](#unique-where-it-counts)). A material, a texture or a part the game made is reused across its assets, which keeps them in one style ([Design By Decomposition](../behavior/design-by-decomposition.md#part-2-make)). A store may ask what AI made ([Steam Content Survey](../steam/steam-content-survey.md)).
+Making an asset is a commodity now. Generate your own, and never reuse a pack. Assets generated from one origin are the game's own and more harmonic: they share a coherent vibe, which deepens immersion. Music and sounds are the exceptions. A music track may come from a library, licensed for the game, unless the music is where the game is unique ([Unique Where It Counts](#unique-where-it-counts)). The sound of a real thing is a recording, found before it is made ([Sounds Are Found Before They Are Made](sounds-are-found-before-they-are-made.md)). A material, a texture or a part the game made is reused across its assets, which keeps them in one style ([Design By Decomposition](../behavior/design-by-decomposition.md#part-2-make)). A store may ask what AI made ([Steam Content Survey](../steam/steam-content-survey.md)).
 
 Rests on: [Presence](../psychology/presence.md), [Processing Fluency](../psychology/processing-fluency.md).
 

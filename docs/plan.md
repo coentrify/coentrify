@@ -16,6 +16,9 @@ The work toward 0.10.4.
 - A bug's branch that adds a new asset, a new component or a page of its kind is refused, with the hint to give the new thing a ticket.
 - The landing script names a long check run under way on another branch before it lands one.
 - A joint landing of two stories is walked through the landing script, which squashes one branch into one commit.
+- A base script ranks the files by how often they changed times how long the checks they picked ran.
+- Starting one more builder is refused while two branches wait to land, with a way to set a branch aside.
+- Whether a landing holds one ticket alone waits for the director's word (issue 508).
 
 ## The Thought Walk
 
