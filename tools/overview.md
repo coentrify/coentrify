@@ -36,6 +36,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Healing Append](specs/healing-append.md) - one entry in the healing log, in a fixed shape
 - [Commit Gate](specs/commit-gate.md) - refuses a commit that does not hang on its check, one that follows a `git add` in the same command, and a `git stash`, autostash included
 - [Wait Gate](specs/wait-gate.md) - refuses a wait that never ends: a loop that polls a process by pattern, with `pgrep -f` or `ps | grep`, or waits on a file with no cap
+- [Room](specs/room.md) - starts a heavy command only while the computer has room for it, ends it with its caller, lists what plays, and refuses a heavy command started another way
 - [Lesson](specs/lesson.md) - writes what a piece of work taught in one form, and records the verdict of somebody who did not write it
 - [Lesson Check](specs/lesson-check.md) - refuses once the end of a turn that committed work without a look back, and asks how it went, what would have made it better and what the director said, beside the counts of code
 - [Chat Options Check](specs/chat-options-check.md) - refuses the end of a turn whose reply lays out a ticket's options, which stand in the ticket

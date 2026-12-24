@@ -18,7 +18,7 @@ The work toward 0.10.4.
 - A joint landing of two stories is walked through the landing script, which squashes one branch into one commit.
 - A base script ranks the files by how often they changed times how long the checks they picked ran.
 - Starting one more builder is refused while two branches wait to land, with a way to set a branch aside.
-- A base script keeps room on a person's computer: a hook refuses a heavy run while memory is short or the person is there with one already playing, and one command lists what runs. The rule alone came back several times.
+- Room is tried on a Mac: what `memory_pressure`, `top` and `ioreg` print there, and whether a quarter of the memory and five minutes away are the right numbers.
 
 ## The Thought Walk
 

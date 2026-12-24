@@ -10,6 +10,7 @@ The test runs and model builds of several agents side by side can take more memo
 
 - A heavy run starts only while the machine has the memory for it, by the most that command held in earlier runs, and a quarter of the machine's memory always stays free.
 - A run with nothing beside it always starts, so nothing waits forever.
+- A command nobody measured yet runs alone the first time.
 - On a Mac, `ps` leaves compressed memory out and can show a build of 8 GB as 200 MB. `top` shows the real figure.
 
 ## One Lock For The Large Tools
@@ -26,9 +27,15 @@ The test runs and model builds of several agents side by side can take more memo
 ## Nothing Outlives Its Caller
 
 - An agent ends every run it started before it reports, and names one it could not end.
-- A run at twice the longest time it ever took is ended and reported.
+- A run past twice the longest time it ever took, and past ten minutes, is ended and reported.
 - A run looks for its caller itself, and ends with the caller, along with everything the run started.
 - One command shows what runs, since when, for whom and with how much memory.
+
+## The Room Script
+
+- Room, a base script in the tools, holds these rules, and its hook refuses a heavy command started another way ([Room](../../tools/specs/room.md)).
+- A project names its heavy commands under `room` in `coentrify.json` ([coentrify.json](../../coentrify-json.md)).
+- A project whose engine has a runner of its own starts that runner through Room.
 
 ## Related
 

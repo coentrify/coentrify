@@ -33,6 +33,7 @@ const AGENCIES = ['manual', 'assisted', 'guided', 'streamer', 'autonomous'];
 const RECORDS = ['log', 'activity', 'changelog', 'healing-log', 'lessons', 'playtests', 'quality', 'user-tests', 'walks'];
 const DEFAULT_DOCS = 'docs';
 const VISIBILITIES = ['private', 'public'];
+const ROOM_KEYS = ['heavy', 'whole'];
 const SOURCE_KEY = 'source';
 const DOMAIN = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
 const DEFAULT_PACKAGE = 'coentrify';
@@ -147,6 +148,19 @@ function validate(config) {
         if (typeof page !== 'string' || !existsSync(page)) {
           problems.push(`the tag ${tag} names ${page}, which is not on disk. Write its path from the root of the project ${READ_IT}`);
         }
+      }
+    }
+  }
+  if ('room' in config) {
+    const lists = Object.entries(config.room ?? {});
+    if (config.room === null || typeof config.room !== 'object' || Array.isArray(config.room) || lists.length === 0) {
+      problems.push(`room is no table. It names the heavy commands under heavy, and the ones that take the whole machine under whole ${READ_IT}`);
+    }
+    for (const [name, commands] of Array.isArray(config.room) ? [] : lists) {
+      if (!ROOM_KEYS.includes(name)) {
+        problems.push(`room holds ${name}. It takes heavy and whole ${READ_IT}`);
+      } else if (!Array.isArray(commands) || !commands.every((command) => typeof command === 'string' && command.trim() !== '')) {
+        problems.push(`${name} under room is no list of commands. Name each by its first words, such as "npm run test:e2e" ${READ_IT}`);
       }
     }
   }
