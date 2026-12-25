@@ -2,13 +2,9 @@
 
 The work toward 0.10.6.
 
-## Proof On A Real Game
+## To Build From Real Projects
 
-- One of the director's games runs on 0.9.5, and every time the director has to step in is counted, with its cause.
 - [Studio](https://github.com/coentrify/studio), where the director judges what was made, grows in a repository of its own, as a second project that runs on coentrify. The Proof Ladder names Studio as an option, and coentrify recommends Studio once it is stable.
-- The rules new in 0.9.2 and 0.9.3 are watched on it: whether a small ask stays small, and whether the agents judge well what is shared by nature.
-- The numbers that are guesses are tuned on it: three right guesses to shown, ten to trusted, one in ten sampled, and twice the normal tries for out of bounds.
-- The concept round is run with real sketches, and the scores are tried on a 3D asset.
 - A first house package is made from what two of the director's games share.
 
 ## To Remind The Director Of
@@ -19,10 +15,8 @@ The work toward 0.10.6.
 
 - A bug's branch that adds a new asset, a new component or a page of its kind is refused, with the hint to give the new thing a ticket.
 - The landing script names a long check run under way on another branch before it lands one.
-- A joint landing of two stories is walked through the landing script, which squashes one branch into one commit.
 - A base script ranks the files by how often they changed times how long the checks they picked ran.
 - Starting one more builder is refused while two branches wait to land, with a way to set a branch aside.
-- Room is tried on a Mac: what `memory_pressure`, `top` and `ioreg` print there, and whether a quarter of the memory and five minutes away are the right numbers.
 
 ## The Thought Walk
 
@@ -73,7 +67,6 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 
 ### On A Build
 
-- The walk in phases is tried on a real product: how many walks a memory needs before it says more than one player's luck, and whether the memory should forget what a person would between two sittings.
 - A base script for a walk through the screen, with a small adapter per product: the turns, the journal and the refusal of a report without its two closing answers. One project has such a player, and its shape is taken from there once a planted gap has been found with it.
 - The walk plays the build through the screen and the product's own inputs.
 - A run leaves a recording, the player's reasoning as its captions, to watch as a playtest.

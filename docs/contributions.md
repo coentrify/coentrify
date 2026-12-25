@@ -62,6 +62,7 @@ This repository has no `coentrify.json` of its own, so a harness change here is 
 - Apply format conventions mechanically.
 - Surface improvement opportunities before acting, not as justification after.
 - First pass: get the essence right. Edge cases come back if they bite during use.
+- A released change is tried by the projects that run on it, and what is off comes back as a filing. The plan holds what is still to build, and never a trial to run.
 - Standards are living docs. Revisit a standard when it does not fit.
 
 ## The Audit
