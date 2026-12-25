@@ -206,19 +206,25 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - ambient occlusion - darkening where surfaces block ambient light
 - angular diameter - the light's apparent size, which sets shadow softness
 - baked lighting - light precomputed into lightmaps
+- bloom - a soft glow that spreads from the brightest parts of the picture
 - cascade split - the distance where one shadow cascade hands to the next
 - cascaded shadow maps - shadow maps nested by distance from the camera
+- caustics - moving patterns of light focused by water or glass
 - contact shadows - short traced shadows where objects meet a surface
 - directional light - a light whose rays are parallel, such as the sun
 - light probe - a sample of the light at a point for moving objects
 - PCF - percentage-closer filtering that softens shadow map edges
 - penumbra - the soft edge of a shadow
 - peter panning - a shadow detached from its caster by too much bias
+- planar reflection - the scene drawn again, mirrored, for one flat surface such as a lake
+- rim light - a bright edge that lifts a shape off its background
 - shadow acne - self-shadowing stripes from too little bias
 - shadow bias - an offset that keeps a surface from shadowing itself
 - shadow map - a depth image from the light that decides what is shaded
 - shadow swimming - shadow edges crawl as the light or camera moves
 - texel snapping - the shadow map moves in whole texels so edges stay still
+- tone mapping - the curve that fits a scene's range of light to the screen, such as ACES or AgX
+- volumetric fog - haze that light shows through, with shafts and shadows in it
 
 ## Modeling
 
@@ -351,13 +357,17 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - ambient occlusion map - a map of how much ambient light reaches each point
 - baking - detail from a high mesh projected into a low mesh's maps
 - channel packing - several grayscale maps stored in one texture's channels
+- emissive - a surface that shines by itself
+- Fresnel effect - a surface reflects more the flatter the angle it is seen at
 - linear color space - stored values proportional to light, for data maps
 - material instance - a copy of a material with its own parameter values
 - metallic - a map that marks metal from non-metal
 - normal map - a map that fakes surface detail in the lighting
 - PBR - physically based rendering of light and materials
+- procedural noise texture - wear and variation computed in the material, with no image
 - roughness - a map of how blurred a surface's reflections are
 - sRGB - the gamma-encoded color space for color maps
+- subsurface scattering - light that enters a surface and leaves it nearby, as in skin, leaves and wax
 - tangent space - the frame a normal map is stored relative to
 - texel density - texture pixels per unit of surface
 - trim sheet - a texture of reusable strips for many surfaces

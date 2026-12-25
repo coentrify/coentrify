@@ -25,6 +25,7 @@ A shadow edge that steps or swims reads as a fault in the whole picture, and a f
 
 ## Related
 
+- [The Look Of A Scene](the-look-of-a-scene.md)
 - [Antialiasing](antialiasing.md)
 - [Captures And Reels](captures-and-reels.md)
 - [Frame Budget](frame-budget.md)

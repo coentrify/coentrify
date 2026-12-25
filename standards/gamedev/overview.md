@@ -117,6 +117,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Light And Shadows](light-and-shadows.md) - a soft light under a high filter, a shallow near cascade and a light that seldom moves, and a shadow judged apart from what it falls on
 - [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, where the director hears it, never guessed
 - [Sounds Are Found Before They Are Made](sounds-are-found-before-they-are-made.md) - for a game with sound effects: the sound of a real thing is a recording the director picks by ear, and code makes the rest
+- [The Look Of A Scene](the-look-of-a-scene.md) - for a 3D game: rendering techniques picked for the style, added one at a time in an order, and kept only where the picture is better
 - [Visual Effects](visual-effects.md) - an effect plays in phases, fast to release and slow to decay, colored by one ramp, drawn from its seed and stepped at a fixed rate
 
 ### Engine And Performance

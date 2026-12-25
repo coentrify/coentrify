@@ -1,0 +1,37 @@
+# The Look Of A Scene
+
+Relevant for: a 3D game.
+
+The rendering techniques that make a 3D scene look rich are picked for the game's own style, added one at a time in an order, and kept only where the picture is better with them.
+
+## Why
+
+A model reaches for bloom, fog and a filmic curve all at once, so its games look alike and run slowly. A plain scene with the right light beats a flat one under ten effects.
+
+## Picked For The Style
+
+- The art style decides which techniques belong ([Game Flavors: Art Style](game-flavors-art-style.md)). A realistic game asks for most of them. A flat, stylized one may want soft shadows and a tint of fog, and nothing on its surfaces.
+- A technique answers something the scene shows: caustics under water, planar reflection on a calm lake, subsurface scattering in skin, leaves or wax.
+- The picks stand in the game's style with their strength, so every scene shares them ([A Few Before Many](../behavior/a-few-before-many.md)).
+
+## The Order
+
+1. The tone mapping curve comes first, since it shifts every color judged after it.
+2. The light and its shadows follow, on plain gray shapes ([Light And Shadows](light-and-shadows.md)).
+3. The surfaces come next: roughness that varies, then a normal map, then procedural noise for wear ([Model Surfaces](model-surfaces.md)).
+4. Ambient occlusion then settles things on the ground, faint enough that nobody sees it as dirt.
+5. The air is fog, by distance ([Depth Cues](depth-cues.md)).
+6. The glow is last: emissive surfaces and bloom, on real light sources alone.
+
+## Judging It
+
+- Each technique is judged with it on and off, side by side, in the game, from the player's camera, by day and by night where the game has both.
+- A technique nobody can tell from its absence is left out.
+- A technique the eye goes to before the game is turned down.
+- The cost of each is measured on the benchmark scene, and a costly one is a graphics setting ([Frame Budget](frame-budget.md)).
+
+## Related
+
+- [Visual Effects](visual-effects.md)
+- [Antialiasing](antialiasing.md)
+- [Asset Layers](asset-layers.md)
