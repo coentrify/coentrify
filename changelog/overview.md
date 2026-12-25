@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.10
 
+- [0.10.6](0.10.6.md) - the work toward 0.10.6
 - [0.10.5](0.10.5.md) - the look of a 3D scene: rendering techniques picked for the game's style, added in an order and judged on and off
 - [0.10.4](0.10.4.md) - Room, a guard that keeps heavy runs from filling a computer, builders kept to one small ticket at a time, and ready work landing first
 - [0.10.3](0.10.3.md) - bugs that make nothing new, concepts for how a product behaves, a walk's two reports, motion judged in motion, and hosted runs as spending
