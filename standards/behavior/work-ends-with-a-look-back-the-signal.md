@@ -19,7 +19,17 @@ Ten good answers written down teach nothing, and one "no, that is not it" teache
 - Praise is asked too: what made this right, and does the next of its kind get it by rule?
 - The answer goes to the place the next agent reads, or reads `none:` with its reason, since a slip that is rare and found quickly earns no rule ([The Cost Of A Rule](always-make-no-mistakes-a-rule-or-a-check.md#the-cost-of-a-rule)).
 - What holds beyond the project is filed or waits, the way a lesson does ([Beyond The Project](work-ends-with-a-look-back-beyond-the-project.md)).
-- The day's close lists the feedback that led to no rule, each with its reason.
+- The day's close lists the feedback that led to no rule, each with its reason, read off the lines that say `none:`.
+
+## The Lesson Line
+
+In a project that keeps the request log, the entry of each message ends with its answer, a line for each piece of feedback:
+
+- `Lesson: [the rule](its address)` for a rule, a check, a page or a filing that now holds it.
+- `Lesson: none: the reason` where the feedback earns no rule.
+- `Lesson: -` where the message holds no feedback, such as a go-ahead or a question.
+
+The Logged Message Check, a base script in the tools, refuses the end of a turn once while the line is missing or says nothing ([Logged Message Check](../../tools/specs/logged-message-check.md)). The check cannot tell feedback from a go-ahead, so a dash on real feedback is the agent's own miss.
 
 ## No Signal
 

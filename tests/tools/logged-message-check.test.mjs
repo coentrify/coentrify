@@ -34,7 +34,7 @@ function stop(transcript, { page, active = false, settings = KEEPS_LOG, worktree
   return project.hook('logged-message-check.mjs', JSON.stringify(input));
 }
 
-const PAGE = (...times) => ({ name: '2026-12-07.md', text: `# 2026-12-07 - DEV day 4\n\n${times.map((time) => `## ${time}\n\n- a message\n`).join('\n')}` });
+const PAGE = (...times) => ({ name: '2026-12-07.md', text: `# 2026-12-07 - DEV day 4\n\n${times.map((time) => `## ${time}\n\n- a message\n\nLesson: -\n`).join('\n')}` });
 
 test('a page without the minute refuses, and names The Request Log and Log Append', () => {
   const result = stop([user('2026-12-07T13:05:00Z', HUMAN)], { page: PAGE('12:00') });
@@ -104,4 +104,61 @@ test('an entry of system reminders alone, or a shell command typed into the chat
 
 test('a project that keeps no request log passes', () => {
   assert.equal(stop([user('2026-12-07T13:05:00Z', HUMAN)], { settings: { records: ['changelog'] } }).status, 0);
+});
+
+// A page of entries, each a time and its lines.
+const ENTRIES = (...entries) => ({ name: '2026-12-07.md', text: `# 2026-12-07 - DEV day 4\n\n${entries.map(([time, ...lines]) => `## ${time}\n\n- a message\n${lines.join('\n')}\n`).join('\n')}` });
+const MESSAGE = [user('2026-12-07T13:05:00Z', HUMAN)];
+
+test('an entry with no lesson line refuses, and the reason names the time and the three answers', () => {
+  const result = stop(MESSAGE, { page: ENTRIES(['13:05']) });
+  assert.equal(result.status, 2);
+  assert.match(result.output, /13:05.*Lesson: \[.*Lesson: none: .*Lesson: -.*work-ends-with-a-look-back-the-signal\.md/s);
+});
+
+test('a link, an address, a reason and a dash each answer', () => {
+  for (const lesson of ['[Labels](../../design/labels.md)', 'https://example.com/issues/12', 'none: rare, and found within the minute', '-']) {
+    assert.equal(stop(MESSAGE, { page: ENTRIES(['13:05', `Lesson: ${lesson}`]) }).status, 0, lesson);
+    project.remove();
+    assert.equal(stop(MESSAGE, { page: ENTRIES(['13:05', `- Lesson: ${lesson}`]) }).status, 0, `in the list: ${lesson}`);
+    project.remove();
+  }
+});
+
+test('an answer that says nothing refuses', () => {
+  for (const lesson of ['', 'none', 'none yet', 'none:', 'none: -', 'noted', 'will do better']) {
+    assert.equal(stop(MESSAGE, { page: ENTRIES(['13:05', `Lesson: ${lesson}`]) }).status, 2, lesson);
+    project.remove();
+  }
+});
+
+test('one good answer never hides an empty one beside it', () => {
+  assert.equal(stop(MESSAGE, { page: ENTRIES(['13:05', 'Lesson: [Labels](labels.md)', 'Lesson: none']) }).status, 2);
+});
+
+test('each message of the session is asked, and the entries before the first lesson line are left alone', () => {
+  const three = ['12:00', '12:30', '13:05'].map((time) => user(`2026-12-07T${time}:00Z`, HUMAN));
+  const skipped = stop(three, { page: ENTRIES(['12:00', 'Lesson: -'], ['12:30'], ['13:05', 'Lesson: -']) });
+  assert.equal(skipped.status, 2);
+  assert.match(skipped.output, /12:30/);
+  assert.doesNotMatch(skipped.output, /13:05/);
+  project.remove();
+  assert.equal(stop(three, { page: ENTRIES(['12:00'], ['12:30'], ['13:05', 'Lesson: -']) }).status, 0);
+});
+
+test('an entry of another session is not asked', () => {
+  const page = ENTRIES(['12:00', 'Lesson: -'], ['12:30'], ['13:05', 'Lesson: -']);
+  assert.equal(stop([user('2026-12-07T12:00:00Z', HUMAN), ...MESSAGE], { page }).status, 0);
+});
+
+test('two messages logged together under a later heading are asked there', () => {
+  const both = [user('2026-12-07T13:04:00Z', HUMAN), ...MESSAGE];
+  assert.equal(stop(both, { page: ENTRIES(['13:06', 'Lesson: -']) }).status, 0);
+  project.remove();
+  assert.equal(stop(both, { page: ENTRIES(['13:06']) }).status, 2);
+});
+
+test('a page with Windows line ends is read the same', () => {
+  const page = ENTRIES(['13:05', 'Lesson: -']);
+  assert.equal(stop(MESSAGE, { page: { ...page, text: page.text.replaceAll('\n', '\r\n') } }).status, 0);
 });

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The Logged Message Check: refuses the end of a turn once while the director's latest message has no request
-// log entry, as a Claude Code Stop hook.
+// log entry, or an entry that does not say what the message taught, as a Claude Code Stop hook.
 //
 // usage: logged-message-check.mjs, with the hook's JSON on standard input
 //
@@ -11,7 +11,10 @@
 // own, are no message of the director's, and a transcript without the field passes. The message's moment is read in local time, and its page is the one of
 // its DEV day, which turns at 04:00, in records/log/ under the docs folder. The page holds the entry when it has
 // a time heading at the message's minute or later in the DEV day. Where it has none, the hook refuses once with
-// exit 2, and its reason names The Request Log and the fix. A turn a stop hook already refused passes. The hook
+// exit 2, and its reason names The Request Log and the fix. The entry of each message this session heard that day
+// also says what the message taught, on a line of its own: "Lesson:" with a link to the rule or the filing, "none:"
+// with a reason, or a dash where the message holds no feedback. The entries before the page's first such line are left
+// alone, apart from the latest message's, so a project is asked from its next message on. A turn a stop hook already refused passes. The hook
 // judges the session's folder, the cwd in the hook's input. In a linked worktree it reads the log of the main
 // checkout, the folder of the git common dir, since the log is kept there, and passes when that checkout is not on
 // disk.
@@ -28,6 +31,9 @@ const HUMAN = 'human';
 const DAY_TURNS_AT_HOUR = 4;
 const MINUTES_IN_DAY = 24 * 60;
 const TIME_HEADING = /^## (\d{2}):(\d{2})\s*$/gm;
+const LESSON = /^(?:[-*] )?Lesson:[ \t]*(.*?)[ \t]*$/gm;
+// What answers a lesson line: a dash, a link or an address, or "none:" with a reason in words.
+const ANSWER = /^(?:-|`-`|.*\]\([^)\s]+\).*|.*https?:\/\/\S+.*|none:.*[\p{L}\p{N}].*)$/u;
 const REMINDER = /<system-reminder>[\s\S]*?<\/system-reminder>/g;
 // The tags the app wraps a shell command the director types, and its output, in.
 const APP_TAG = /^<(bash-input|bash-stdout|bash-stderr|local-command-stdout|local-command-stderr)>/;
@@ -52,6 +58,29 @@ export function logged(page, minute) {
   return [...page.matchAll(TIME_HEADING)].some((match) => sinceTurn(Number(match[1]), Number(match[2])) >= minute);
 }
 
+// The entries of a page in their order: the time of each, its minute in the DEV day and what its lesson lines say.
+function entriesOf(page) {
+  const headings = [...page.matchAll(TIME_HEADING)];
+  return headings.map((match, index) => ({
+    time: `${match[1]}:${match[2]}`,
+    minute: sinceTurn(Number(match[1]), Number(match[2])),
+    lessons: [...page.slice(match.index + match[0].length, headings[index + 1]?.index).matchAll(LESSON)].map((lesson) => lesson[1]),
+  }));
+}
+
+// The times of the entries that do not say what their message taught, for the minutes of the messages heard, the
+// latest last.
+export function unanswered(page, minutes) {
+  const all = entriesOf(page);
+  const first = all.findIndex(({ lessons }) => lessons.length > 0);
+  const latest = all.findIndex(({ minute }) => minute >= minutes.at(-1));
+  const heard = new Set(minutes.map((minute) => all.findIndex((entry) => entry.minute >= minute)));
+  return all
+    .filter((entry, index) => heard.has(index) && (index === latest || (first !== -1 && index > first)))
+    .filter(({ lessons }) => lessons.length === 0 || !lessons.every((lesson) => ANSWER.test(lesson)))
+    .map(({ time }) => time);
+}
+
 // The words of an entry, its system reminders taken out.
 function words(entry) {
   const content = entry.message?.content;
@@ -68,11 +97,9 @@ const spoken = (line) => {
   return text !== '' && !APP_TAG.test(text);
 };
 
-// The moment of the director's latest message: the last user entry of kind human that holds the director's words.
-export function latestMessage(transcript) {
-  const entry = transcript.findLast(spoken);
-  const moment = entry === undefined ? undefined : new Date(entry.timestamp);
-  return moment === undefined || Number.isNaN(moment.getTime()) ? undefined : moment;
+// The moments of the director's messages: the user entries of kind human that hold the director's words.
+export function messages(transcript) {
+  return transcript.filter(spoken).map((entry) => new Date(entry.timestamp)).filter((moment) => !Number.isNaN(moment.getTime()));
 }
 
 function entries(path) {
@@ -121,13 +148,21 @@ if (isEntryPoint(import.meta.url)) {
     process.chdir(home);
   }
   if (home !== null && keepsLog()) {
-    const moment = latestMessage(entries(payload.transcript_path));
-    if (moment !== undefined) {
-      const { page, time, minute } = entryOf(moment);
+    const heard = messages(entries(payload.transcript_path)).map(entryOf);
+    if (heard.length > 0) {
+      const { page, time, minute } = heard.at(-1);
       const path = join(project().docs, LOG_FOLDER, page);
-      if (!existsSync(path) || !logged(readFileSync(path, 'utf8'), minute)) {
+      const text = existsSync(path) ? readFileSync(path, 'utf8') : '';
+      if (!logged(text, minute)) {
         console.error(
           `Refused: the director's message of ${time} has no entry in the request log, ${path}. Every message is logged before the turn ends (The Request Log, ${SOURCE}/standards/records/request-log.md). Run Log Append, node ${SOURCE}/tools/scripts/log-append.mjs, write the entry under the heading it prints, then end the turn.`,
+        );
+        throw new Exit(2);
+      }
+      const open = unanswered(text, heard.filter((message) => message.page === page).map((message) => message.minute));
+      if (open.length > 0) {
+        console.error(
+          `Refused: the entry of ${open.join(', ')} in ${path} does not say what the message taught. Ask of each piece of feedback what would have caught it before the director saw it, then end the entry with a line for each: "Lesson: [the rule or the filing](its address)", "Lesson: none: <the reason>", or "Lesson: -" where the message holds no feedback (Work Ends With A Look Back: The Signal, ${SOURCE}/standards/behavior/work-ends-with-a-look-back-the-signal.md).`,
         );
         throw new Exit(2);
       }

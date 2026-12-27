@@ -29,7 +29,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Work Tags](specs/work-tags.md) - turns a ticket's tags into the few standards its work must follow, names them when an agent reads the ticket, and refuses an unknown tag in a commit
 - [Coentrify JSON Check](specs/coentrify-json-check.md) - keeps `coentrify.json` true, and refuses a hand edit of a tracked standard
 - [Log Append](specs/log-append.md) - adds a message's time heading to the request log, on the page of its DEV day, which turns at 04:00
-- [Logged Message Check](specs/logged-message-check.md) - refuses the end of a turn once while the director's latest message has no request log entry
+- [Logged Message Check](specs/logged-message-check.md) - refuses the end of a turn once while the director's latest message has no request log entry, or an entry that does not say what the message taught
 - [Thought Walk](specs/thought-walk.md) - runs a player who knows nothing through a game's design in baby steps, its memory in code and each step a fresh brief to a small model of the project's choice
 - [World Graph](specs/world-graph.md) - compiles one part of a game's design, a module or a feature, into a graph a thought walk queries, dropping each node the design does not hold
 - [Walk Tally](specs/walk-tally.md) - prints the findings of a thought walk's trace: the tension, the questions left open, forgotten or stalled, the concerns, the surprises, the parts left undefined and the repeated acts
