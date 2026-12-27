@@ -26,7 +26,7 @@ A button and a chip can both take their values from the style guide and still lo
 
 - What decides is whether a thing could be shared, never whether it already is. The first button is used once, and is a button all the same.
 - Shared by nature: a color, a lettering, a material, a control, a sound of a kind, a way of moving.
-- Local by nature: what makes no sense outside its one thing, such as the tray in a desk's drawer. The tray is made with its desk, and its wood comes from the shared materials.
+- Local by nature: what makes no sense outside its one thing, such as the tray in a desk's drawer. The tray is made with its desk, and its wood comes from the shared materials. Local saves a ticket and never a layer ([Take It Apart Down To The Base](take-it-apart-down-to-the-base.md#what-is-no-end)).
 - "Just this once" never makes a shared thing local. An agent in doubt treats the thing as shared.
 
 ## Related

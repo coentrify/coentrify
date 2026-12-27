@@ -28,7 +28,7 @@ The base script that starts a heavy command only while the computer has room for
 - What a command leaves behind when it finishes ends with it.
 - A run past twice the longest time it ever took, and past ten minutes, is ended with exit code 124.
 - A run started inside a run starts at once, since its room is already counted.
-- Each run that ends by itself leaves its measure: the most memory its processes held together, and, where it passed, how long it took.
+- Each run that ends by itself leaves its measure: the most memory its processes held together, and, where it passed, how long it took. A run that is over before its memory can be read leaves none.
 
 ## The Notes
 

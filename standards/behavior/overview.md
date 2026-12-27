@@ -69,6 +69,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Stuck Means An Earlier Step](stuck-means-an-earlier-step.md) - a step that keeps failing is most often broken by one before it: walk back to the first that does not hold, then a fresh agent, another way and a plain word upward
 - [Sweeps Enumerate Into Tech-Debt First](sweeps-enumerate-into-tech-debt-first.md) - a sweep lists every instance in one debt entry before fixing
 - [Sync The Docs After Every Change](sync-the-docs-after-every-change.md) - after a landing, grep the docs for its terms and fix what went stale. A plan the landing conflicts with goes to the director as a question
+- [Take It Apart Down To The Base](take-it-apart-down-to-the-base.md) - the same question of every part and of every part of it, until each branch ends at a base, and the work starts there
 - [The Ask Is Worked Out First](the-ask-is-worked-out-first.md) - every ask is read against the project and its standards, and the need that comes out is what gets built and judged
 - [The Quality Of The Question](the-quality-of-the-question.md) - an answer is as good as its question. Suspect the question first, and ask a vector question over a binary one
 - [The Test Comes Before The Work](the-test-comes-before-the-work.md) - the designer writes each criterion with the way to try it, before the build, and the tester judges by it alone

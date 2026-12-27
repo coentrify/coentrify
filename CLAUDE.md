@@ -28,5 +28,6 @@ After a compaction, read the Core Rules again.
 @standards/behavior/prose-style.md
 @standards/behavior/review-changes-before-reporting-done.md
 @standards/behavior/shift-left.md
+@standards/behavior/take-it-apart-down-to-the-base.md
 @standards/behavior/understand-the-need.md
 @standards/behavior/use-us-english-everywhere.md

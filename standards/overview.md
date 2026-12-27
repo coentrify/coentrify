@@ -18,6 +18,7 @@ The rules every task follows, in every session. An agent reads them before anyth
 - [Prose Style](behavior/prose-style.md)
 - [Review Changes Before Reporting Done](behavior/review-changes-before-reporting-done.md)
 - [Shift Left](behavior/shift-left.md)
+- [Take It Apart Down To The Base](behavior/take-it-apart-down-to-the-base.md)
 - [Understand The Need](behavior/understand-the-need.md)
 - [Use US English Everywhere](behavior/use-us-english-everywhere.md)
 

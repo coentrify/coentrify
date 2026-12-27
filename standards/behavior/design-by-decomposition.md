@@ -35,7 +35,7 @@ A thing designed as one whole leaves its small parts undecided: a surface withou
 
 ### The Part Tree
 
-- The thing is decomposed into a tree of parts, down to the parts the build makes.
+- The thing is decomposed into a tree of parts, each branch down to its base ([Take It Apart Down To The Base](take-it-apart-down-to-the-base.md)).
 - Each part first answers why it is like this and what qualities it has. The answers grow more specific toward the leaves: the whole thing's why is broad, and a leaf's is narrow and concrete.
 - A part's material, texture and size follow from its why and its qualities, never the other way round. A porch exists to shelter the door and to be stood on outdoors, so it is sheltered, walked on and weathered, and its floor, walked on outdoors under a roof, is worn planks.
 - Each part is decided against its parent and its children alone: its material, its texture, its size, how it sits in its parent and how it holds its children.

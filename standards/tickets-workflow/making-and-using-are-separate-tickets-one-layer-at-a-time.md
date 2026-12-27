@@ -1,6 +1,6 @@
 # Making And Using Are Separate Tickets: One Layer At A Time
 
-An ask is taken apart one layer at a time, until each branch ends at something that stands or at a decision. Only what needs an open answer waits for it. What counts as a new thing is in [Making And Using Are Separate Tickets](making-and-using-are-separate-tickets.md).
+An ask is taken apart one layer at a time, until each branch ends at its base ([Take It Apart Down To The Base](../behavior/take-it-apart-down-to-the-base.md)). Only what needs an open answer waits for it. What counts as a new thing is in [Making And Using Are Separate Tickets](making-and-using-are-separate-tickets.md).
 
 ## Why
 
@@ -12,7 +12,7 @@ A page needs a section, the section a button, the button a color, and the color 
 - A new product is taken apart from its picked pictures ([A Product Is Seen Before It Is Taken Apart](../behavior/a-product-is-seen-before-it-is-taken-apart.md)).
 - The whole layer is listed before anything in it is taken further: the page's sections first, then what all the sections need, then what all of those need.
 - A need that comes up twice is one ticket, and gathers what each place asks of it. One ticket for the status colors serves the warning, the error and the badge.
-- A branch ends at what the project already holds, at a thing local by nature ([A Base Is Made With The Same Care](../behavior/a-base-is-made-with-the-same-care.md#shared-by-nature)), or at a decision.
+- A thing local by nature stays in its parent's ticket, and its branch goes on to what it is made of ([A Base Is Made With The Same Care](../behavior/a-base-is-made-with-the-same-care.md#shared-by-nature)).
 - A decision that follows from the taste, the docs or the craft and is cheap to change is made by the agent, under veto.
 - Any other goes to the director as one question with the agent's own pick, and names what hangs on it. Twelve tickets that wait on one feel are one question.
 

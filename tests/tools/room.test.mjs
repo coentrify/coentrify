@@ -135,7 +135,7 @@ test('the hook passes a heavy command through the script, and a project without 
 // Real runs.
 test('a run passes its output and its exit code on, and leaves its measure', () => {
   setUp();
-  const result = run('--', 'node', 'heavy.mjs');
+  const result = run('--', 'node', 'heavy.mjs', '1500');
   assert.equal(result.status, 0);
   assert.match(result.output, /played/);
   const notes = JSON.parse(readFileSync(join(project.root, 'room-notes', 'measures.json'), 'utf8'));
