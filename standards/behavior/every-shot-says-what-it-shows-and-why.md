@@ -12,6 +12,16 @@ A storyboard that asks for the time, the camera and the line never asks for the 
 - Why: what the viewer knows, feels or expects afterward that was not there before.
 - A reason names something of this story, such as where the world ends, who wants what or where the eye can rest. "Sets the mood" goes back until it says which mood and what for.
 
+## In A Moving Picture
+
+A shot of a film, a trailer or a cutscene that gives its whole picture in the first frame leaves nothing to watch for, however good its reason. The storyboard says three more things about each shot:
+
+- Holds back: what the first frame keeps from the viewer, and the moment the shot gives it. A shot of a lighthouse starts on a wet hand rail, follows it up, and finds the lamp dark.
+- Moves: where the camera starts and ends, and why it moves. A drift with no reason goes, and a camera that stands still says why as well.
+- Carries over: the movement, the shape or the sound that the cut hands to the next shot.
+
+A title or a name comes in after the first picture has stood alone for a moment.
+
 ## The Test
 
 - The shot is taken out and the scene told again. Where nothing is missing, the shot goes.

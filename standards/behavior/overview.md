@@ -37,7 +37,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Don't Filter Data Without A Spec](dont-filter-data-without-a-spec.md) - never drop data unless the exclusion is specced and tested
 - [Don't Introduce Tech Debt](dont-introduce-tech-debt.md) - new code follows conventions even when neighbors don't. Fix what your change caused
 - [Every Product Is Made To Last](every-product-is-made-to-last.md) - high quality is the level from the first ask on, nothing is temporary unless the director says so, and slop is never made
-- [Every Shot Says What It Shows And Why](every-shot-says-what-it-shows-and-why.md) - two lines under each shot, slide or step, and one with no reason of its own goes
+- [Every Shot Says What It Shows And Why](every-shot-says-what-it-shows-and-why.md) - two lines under each shot, slide or step, and one with no reason of its own goes, and a moving shot also says what it holds back
 - [Feature Workflow](feature-workflow.md) - plan -> doc -> laws -> spec -> failing e2e -> implement -> regression -> proof the director can verify
 - [Feedback Starts A Dive](feedback-starts-a-dive.md) - a remark on a story, a system or a feel is thought through and argued against before anything comes back, and a small fix stays quick
 - [File A Change With Coentrify](file-a-change-with-coentrify.md) - a contributor files a harness change that holds beyond its project, and creates the issue itself: one point per issue, without project details
