@@ -4,7 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.10
 
-- [0.11.7](0.11.7.md) - the work toward 0.11.7
+- [0.11.7](0.11.7.md) - the music of a win grows from one motif, fits the track under it, and keeps some tension while the game goes on
 - [0.11.6](0.11.6.md) - each log entry says what the director's message taught: a rule, a filing, or why neither
 - [0.11.5](0.11.5.md) - a moving shot says what it holds back, why the camera moves and what the cut carries over
 - [0.11.4](0.11.4.md) - spoken lines that talk to somebody, refusals explained and nothing warned, placing feedback that starts from the least, and a hold judged up close

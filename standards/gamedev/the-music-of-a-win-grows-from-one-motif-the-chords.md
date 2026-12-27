@@ -14,13 +14,14 @@ I is the home chord of the key, and IV and V are the chords on its fourth and fi
 
 | Ending | Chords | Says | Fits |
 | --- | --- | --- | --- |
-| Perfect cadence | V to I | finished | a task done |
-| Half cadence | ends on V | to be continued | one step of many |
+| Perfect cadence | V to I | finished | the last win, with nothing after it |
+| Half cadence | ends on V | to be continued | a mission done, with the next one waiting |
 | Deceptive cadence | V to a chord other than I | not what you thought | a twist, a win with a catch |
 | Plagal cadence | IV to I | a soft amen | a rest, a save, a farewell |
 | Picardy third | a piece in minor ends on its major home chord | light at last | the end of a long story |
 | Flat six, flat seven, one | bVI, bVII, I | triumph, a run-up and a landing | a chapter won |
 
+- A win in the middle of a game keeps some tension ([The Music Of A Win Keeps Some Tension](the-music-of-a-win-keeps-some-tension.md)).
 - The strongest ending is kept for the rarest win.
 - In a minor key, the run-up of flat six and flat seven can land on the major home chord.
 

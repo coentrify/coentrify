@@ -12,7 +12,7 @@ Pieces made one at a time differ in their instruments and share everything else.
 
 - The wins are listed first, from the smallest and most frequent to the largest and rarest. The list says which get music at all, and a win that took no effort gets a sound at most.
 - The motif comes from the game's own theme, where the game has one.
-- A larger win plays more of the motif: more notes, more voices, more time and a stronger ending ([The Chords](the-music-of-a-win-grows-from-one-motif-the-chords.md)).
+- A larger win plays more of the motif: more notes, more voices, more time and a stronger ending. A win with more to come after it keeps some tension ([Tension](the-music-of-a-win-keeps-some-tension.md), [The Chords](the-music-of-a-win-grows-from-one-motif-the-chords.md)).
 - The smallest win is the shortest and the softest, since it is heard the most, and it varies a little each time ([Soft Sound](game-design-laws-experience.md#soft-sound)).
 - Where two pieces would play at once, the larger one plays alone.
 
