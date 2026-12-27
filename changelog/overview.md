@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.10
 
+- [0.11.1](0.11.1.md) - the work toward 0.11.1
 - [0.11.0](0.11.0.md) - work taken apart down to its base and checked as early as it can be, lessons that reach the source, a desk for what waits for the director, and fun beside the stumbles of a walk
 
 ## Earlier
