@@ -12,7 +12,6 @@ The work toward 0.10.6.
 - A bug's branch that adds a new asset, a new component or a page of its kind is refused, with the hint to give the new thing a ticket.
 - The landing script names a long check run under way on another branch before it lands one.
 - A base script ranks the files by how often they changed times how long the checks they picked ran.
-- Starting one more builder is refused while two branches wait to land, with a way to set a branch aside.
 
 ## The Thought Walk
 

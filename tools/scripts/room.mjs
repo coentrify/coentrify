@@ -331,8 +331,7 @@ function claim(words, wanted) {
   });
 }
 
-async function watch({ child, file }, wanted) {
-  const caller = process.ppid;
+async function watch({ child, file }, wanted, caller) {
   const began = Date.now();
   const longest = read(MEASURES)?.[wanted.key]?.longest;
   const limit = longest === undefined ? Infinity : Math.max(longest * LONGEST_FACTOR, LEAST_LIMIT_SECONDS) * 1000;
@@ -394,13 +393,15 @@ async function run(words, waitMinutes) {
     const inner = spawnSync(words[0], words.slice(1), { stdio: 'inherit' });
     return inner.error ? NOT_FOUND : inner.status ?? 1;
   }
+  // Read before anything else, since a caller that goes while the run starts leaves another parent behind.
+  const caller = process.ppid;
   const wanted = describe(words);
   const until = Date.now() + waitMinutes * 60_000;
   let said = 0;
   for (;;) {
     const claimed = await claim(words, wanted);
     if (claimed.child) {
-      return watch(claimed, wanted);
+      return watch(claimed, wanted, caller);
     }
     if (Date.now() >= until) {
       console.error(`room: ${claimed.reason}. Do other work first, or wait for room with \`--wait 20\`. \`room.mjs --list\` shows what plays ${STANDARD}`);
@@ -410,7 +411,6 @@ async function run(words, waitMinutes) {
       said = Date.now();
       console.error(`room: waits, since ${claimed.reason}`);
     }
-    const caller = process.ppid;
     await pause(WAIT_MS);
     if (process.ppid !== caller) {
       return 128 + SIGNALS.SIGHUP;

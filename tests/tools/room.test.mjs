@@ -2,7 +2,7 @@
 // notes in a folder of the test's own.
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, test } from 'node:test';
@@ -176,6 +176,19 @@ test('a run whose caller is gone ends', async () => {
   setUp();
   project.write('caller.mjs', `import { spawn } from 'node:child_process'; spawn(process.execPath, [${JSON.stringify(PATH)}, '--', 'node', 'heavy.mjs', '60000'], { stdio: ['ignore', 'inherit', 'inherit'] });`);
   const caller = spawn(process.execPath, ['caller.mjs'], { cwd: project.root, env: { ...process.env, ...variables() }, stdio: ['ignore', 'pipe', 'inherit'] });
+  started.push(caller);
+  const pid = await new Promise((resolve) => caller.stdout.once('data', (text) => resolve(Number(String(text).match(/\d+/)[0]))));
+  caller.kill('SIGKILL');
+  assert.ok(await gone(pid));
+});
+test('a run whose caller goes as it starts ends', async () => {
+  setUp();
+  const real = spawnSync('which', ['ps'], { encoding: 'utf8' }).stdout.trim();
+  project.write('bin/ps', `#!/bin/sh\nsleep 0.5\nexec ${real} "$@"\n`);
+  chmodSync(join(project.root, 'bin/ps'), 0o755);
+  project.write('caller.mjs', `import { spawn } from 'node:child_process'; spawn(process.execPath, [${JSON.stringify(PATH)}, '--', 'node', 'heavy.mjs', '60000'], { stdio: ['ignore', 'inherit', 'inherit'] });`);
+  const env = { ...process.env, ...variables(), PATH: `${join(project.root, 'bin')}:${process.env.PATH}` };
+  const caller = spawn(process.execPath, ['caller.mjs'], { cwd: project.root, env, stdio: ['ignore', 'pipe', 'inherit'] });
   started.push(caller);
   const pid = await new Promise((resolve) => caller.stdout.once('data', (text) => resolve(Number(String(text).match(/\d+/)[0]))));
   caller.kill('SIGKILL');

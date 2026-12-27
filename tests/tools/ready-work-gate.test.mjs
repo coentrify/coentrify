@@ -1,0 +1,149 @@
+// The cases of the Ready Work Gate spec, run against the base script as a Claude Code hook and by hand.
+import assert from 'node:assert/strict';
+import { afterEach, test } from 'node:test';
+import { Project } from './project.mjs';
+
+const SCRIPT = 'ready-work-gate.mjs';
+const FEATURES = 'docs/development/features';
+const DONE = '\n## Done\n\n### Proof\n\n- The button saves: [Settings](/settings)\n';
+const REFUSED = 2;
+
+let project;
+afterEach(() => {
+  project?.remove();
+  project = undefined;
+});
+
+const page = (id, { story = 'STORY-1', go = true, done = '', fields = '' } = {}) =>
+  `---\nid: ${id}\n${story ? `story: ${story}\n` : ''}${go ? 'go: 2026-10-23#1405\n' : ''}${fields}---\n\n# Name Of ${id}\n${done}`;
+const at = (id) => `${FEATURES}/${id.toLowerCase()}.md`;
+
+function setUp(pages, settings = {}) {
+  project = new Project({ workflow: 'tickets', ...settings });
+  project.commit(Object.fromEntries(Object.entries(pages).map(([id, options]) => [at(id), page(id, options)])));
+}
+
+// Commits pages on a branch of their own, and goes back to the trunk.
+function build(branch, pages, trunk = 'main') {
+  project.git('switch', '-q', '-c', branch, trunk);
+  project.commit(Object.fromEntries(Object.entries(pages).map(([id, options]) => [at(id), page(id, options)])));
+  project.git('switch', '-q', trunk);
+}
+
+const launch = (input) => project.hook(SCRIPT, JSON.stringify({ tool_name: 'Agent', tool_input: input }), 'hook');
+const builder = (prompt = 'Build STORY-9.') => launch({ description: 'builder-4', prompt });
+
+function assertRefused(result, ...words) {
+  assert.equal(result.status, REFUSED, result.output);
+  for (const word of words) {
+    assert.ok(result.output.includes(word), `${word} in ${result.output}`);
+  }
+}
+
+test('one finished branch refuses the next builder, and names what waits and the ways out', () => {
+  setUp({ 'FEAT-1': {} });
+  build('story-1', { 'FEAT-1': { done: DONE } });
+  assertRefused(builder(), 'story-1', 'FEAT-1', 'aside:', 'Ready Work Goes First');
+});
+
+test('a branch whose story still has a ticket with its go to build is at work, and refuses nothing', () => {
+  setUp({ 'FEAT-1': {}, 'FEAT-2': {} });
+  build('story-1', { 'FEAT-1': { done: DONE } });
+  assert.equal(builder().status, 0);
+});
+
+test('a ticket of the story without a go, or of another story, holds nothing up', () => {
+  setUp({ 'FEAT-1': {}, 'FEAT-2': { go: false }, 'FEAT-3': { story: 'STORY-10' } });
+  build('story-1', { 'FEAT-1': { done: DONE } });
+  assertRefused(builder(), 'story-1');
+});
+
+test('a ticket outside a story waits by itself', () => {
+  setUp({ 'BUG-1': { story: '' }, 'BUG-2': { story: '' } });
+  build('bug-1', { 'BUG-1': { story: '', done: DONE } });
+  assertRefused(builder(), 'BUG-1');
+});
+
+test('an empty Done part, and one with no Proof, are not finished', () => {
+  setUp({ 'FEAT-1': {} });
+  build('a', { 'FEAT-1': { done: '\n## Done\n' } });
+  build('b', { 'FEAT-1': { done: '\n## Done\n\n### Proof\n\n### Veto\n\n- A pick\n' } });
+  build('c', { 'FEAT-1': { done: '\n## Done\n\n### Proof\n\n`-`\n' } });
+  assert.equal(builder().status, 0);
+});
+
+test('a branch landed by a squash waits no more, also once the trunk moved on or archived the ticket', () => {
+  setUp({ 'FEAT-1': {} });
+  build('story-1', { 'FEAT-1': { done: DONE } });
+  project.git('rm', '-q', at('FEAT-1'));
+  project.commit({ 'docs/development/archive/features/feat-1.md': page('FEAT-1', { done: `${DONE}\n### Learned\n\n- More\n` }) });
+  assert.equal(builder().status, 0);
+});
+
+test('a branch set aside in its ticket waits no more, written on the trunk before its commit', () => {
+  setUp({ 'FEAT-1': {} });
+  build('story-1', { 'FEAT-1': { done: DONE } });
+  project.write(at('FEAT-1'), page('FEAT-1', { fields: 'aside:\n' }));
+  assertRefused(builder(), 'story-1');
+  project.write(at('FEAT-1'), page('FEAT-1', { fields: 'aside: main is red\n' }));
+  assert.equal(builder().status, 0);
+});
+
+test('a builder for the waiting work itself starts', () => {
+  setUp({ 'FEAT-1': {} });
+  build('story-1', { 'FEAT-1': { done: DONE } });
+  assert.equal(builder('Fix what the checks found on FEAT-1.').status, 0);
+  assert.equal(builder('Take over STORY-1 in its worktree.').status, 0);
+  assertRefused(builder('Build STORY-11 and FEAT-12.'), 'story-1');
+});
+
+test('only a builder is held back, by a session start as well', () => {
+  setUp({ 'FEAT-1': {} });
+  build('story-1', { 'FEAT-1': { done: DONE } });
+  for (const input of [
+    { description: 'tester-2 for builder-1', prompt: 'Test STORY-9.' },
+    { description: 'Find the save button', prompt: 'Search the code. A builder needs it.' },
+    { subagent_type: 'Explore', description: 'healer-3', prompt: 'Main is red.' },
+  ]) {
+    assert.equal(launch(input).status, 0, input.description);
+  }
+  assertRefused(launch({ title: 'Shop - dec 27 - builder-2', prompt: 'Build STORY-9.' }), 'story-1');
+  assertRefused(launch({ description: 'Build the cart', prompt: '# Builder-2\n\nBuild STORY-9.' }), 'story-1');
+});
+
+test('the trunk the project names is the one read, and a promoted branch never waits', () => {
+  setUp({ 'FEAT-1': {} }, { trunk: 'dev', promoted: ['acc'] });
+  project.git('branch', '-m', 'dev');
+  build('acc', { 'FEAT-1': { done: DONE } }, 'dev');
+  assert.equal(builder().status, 0);
+  build('story-1', { 'FEAT-1': { done: DONE } }, 'dev');
+  assertRefused(builder(), 'story-1');
+});
+
+test('the answer is the same from a worktree', () => {
+  setUp({ 'FEAT-1': {} });
+  build('story-1', { 'FEAT-1': { done: DONE } });
+  project.git('worktree', 'add', '-q', 'tree', '-b', 'other');
+  const result = project.withinIn('tree', {}, SCRIPT, JSON.stringify({ tool_input: { description: 'builder-4', prompt: '' } }), 'hook');
+  assertRefused(result, 'story-1');
+  project.git('worktree', 'add', '-q', 'built', 'story-1');
+  assertRefused(project.withinIn('built', {}, SCRIPT, JSON.stringify({ tool_input: { description: 'builder-4', prompt: '' } }), 'hook'), 'story-1');
+});
+
+test('another workflow, and a folder with no trunk, refuse nothing', () => {
+  setUp({ 'FEAT-1': {} }, { workflow: 'simple' });
+  build('story-1', { 'FEAT-1': { done: DONE } });
+  assert.equal(builder().status, 0);
+  project.remove();
+  setUp({ 'FEAT-1': {} }, { trunk: 'none-such' });
+  assert.equal(builder().status, 0);
+});
+
+test('by hand it lists what waits, and says when nothing does', () => {
+  setUp({ 'FEAT-1': {} });
+  assert.match(project.run(SCRIPT).output, /nothing waits/i);
+  build('story-1', { 'FEAT-1': { done: DONE } });
+  const { status, output } = project.run(SCRIPT);
+  assert.equal(status, 0);
+  assert.match(output, /story-1.*FEAT-1/);
+});

@@ -65,6 +65,7 @@ long-done: true              (a Done part kept past about 100 words)
 go: 2026-10-23#1405          (the log entry of the director's go, written by the conductor)
 agent: builder-1             (its builder's name as a slug, docs-agent-1 or scout-1 say, written by the conductor once the launch has started)
 feedback: 2026-10-23#1510    (while the director's feedback on it is worked in)
+aside: main is red           (why its finished branch cannot land soon, while it cannot: Ready Work Goes First)
 ---
 
 # Fix Auth Session Redirect
