@@ -79,17 +79,30 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - adaptive music - a score that follows the state of play
 - ambience bed - a quiet continuous layer of a place's sound
 - attenuation - a sound gets quieter with distance from the listener
+- cadence - the chords that end a phrase, and how finished it sounds
+- call and response - a phrase that asks and a phrase that answers
+- deceptive cadence - an ending that turns away from the home chord
 - diegetic sound - sound that comes from inside the world
 - ducking - one sound lowers the level of another while it plays
+- earcon - a short tune that stands for one message
+- fanfare - a short flourish that announces something
 - frequency masking - one sound hides another in the same band
+- half cadence - an ending that stops on the fifth chord and waits
 - headroom - the margin between the loudest peak and clipping
 - horizontal resequencing - music moves between sections as play changes
+- key - the home note and the scale a piece is built on
 - leitmotif - a theme tied to a character or a place that returns
 - loudness - the perceived level of a sound, measured in LUFS
+- minor-major seventh - a minor chord with a major seventh, the spy chord
 - mix bus - a channel that groups sounds for one level control
+- motif - the shortest run of notes that is still known as a theme's own
+- Picardy third - a piece in minor that ends on its major home chord
 - pitch randomization - a repeated sound varies its pitch slightly
+- plagal cadence - the soft ending from the fourth chord home
 - round robin - a pool of variations played in turn
 - stinger - a short musical cue on an event
+- tape stop - a sound that slows and sinks in pitch, as a halted tape does
+- triad - a chord of three notes, each a third apart
 - vertical layering - music adds and drops layers with intensity
 
 ## Captures And Testing

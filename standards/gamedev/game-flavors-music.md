@@ -6,6 +6,7 @@ How music works in the game: what plays, when, and how it follows play. These ar
 
 - Music mixes by scope: area themes in towns with an adaptive score in fights, say: `- Music: Area Themes - the towns`, `- Music: Adaptive Score - the fights`.
 - The laws hold over every flavor: a soft mix, varied repeats and a layer per scene ([Soft Sound](game-design-laws-experience.md#soft-sound)), one message across the senses ([In Harmony](game-design-laws-own-style.md#in-harmony), [Every Sense Carries It](game-design-laws-ui.md#every-sense-carries-it)), and a level that is measured, never guessed ([Measure Sound, Never Guess](measure-sound-never-guess.md)).
+- Short pieces on a win work in every flavor that lets the game itself play music ([The Music Of A Win Grows From One Motif](the-music-of-a-win-grows-from-one-motif.md)).
 - Music that is always on stops being heard ([Habituation](../psychology/habituation.md), [Contrast](game-design-laws-world.md#contrast)).
 
 ## Adaptive Score
