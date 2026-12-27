@@ -331,7 +331,7 @@ function claim(words, wanted) {
   });
 }
 
-async function watch({ child, file }, wanted, caller) {
+async function watch({ child, file }, wanted, caller, told) {
   const began = Date.now();
   const longest = read(MEASURES)?.[wanted.key]?.longest;
   const limit = longest === undefined ? Infinity : Math.max(longest * LONGEST_FACTOR, LEAST_LIMIT_SECONDS) * 1000;
@@ -347,8 +347,9 @@ async function watch({ child, file }, wanted, caller) {
       ending = endWhole(child.pid);
     }
   };
-  for (const [signal, number] of Object.entries(SIGNALS)) {
-    process.on(signal, () => stop(128 + number));
+  told.act = () => stop(told.code);
+  if (told.code !== undefined) {
+    told.act();
   }
   const measure = () => {
     const table = processes();
@@ -388,20 +389,48 @@ async function watch({ child, file }, wanted, caller) {
   return signal === null ? childCode : 128 + (SIGNALS[signal] ?? 9);
 }
 
+// Hears every signal to end from the first moment on, and keeps it until something can act on it.
+function listen() {
+  const told = { code: undefined, act: undefined };
+  for (const [signal, number] of Object.entries(SIGNALS)) {
+    process.on(signal, () => {
+      told.code ??= 128 + number;
+      told.act?.();
+    });
+  }
+  return told;
+}
+
+// Waits a while, or until the script is told to end.
+function pauseUnlessTold(milliseconds, told) {
+  return new Promise((resolve) => {
+    const timer = setTimeout(resolve, milliseconds);
+    told.act = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+  });
+}
+
 async function run(words, waitMinutes) {
   if (process.env[INSIDE]) {
     const inner = spawnSync(words[0], words.slice(1), { stdio: 'inherit' });
     return inner.error ? NOT_FOUND : inner.status ?? 1;
   }
-  // Read before anything else, since a caller that goes while the run starts leaves another parent behind.
+  // Both come before anything else, since a caller that goes or a signal that comes while the run starts would
+  // leave the run behind.
   const caller = process.ppid;
+  const told = listen();
   const wanted = describe(words);
   const until = Date.now() + waitMinutes * 60_000;
   let said = 0;
   for (;;) {
     const claimed = await claim(words, wanted);
     if (claimed.child) {
-      return watch(claimed, wanted, caller);
+      return watch(claimed, wanted, caller, told);
+    }
+    if (told.code !== undefined) {
+      return told.code;
     }
     if (Date.now() >= until) {
       console.error(`room: ${claimed.reason}. Do other work first, or wait for room with \`--wait 20\`. \`room.mjs --list\` shows what plays ${STANDARD}`);
@@ -411,7 +440,10 @@ async function run(words, waitMinutes) {
       said = Date.now();
       console.error(`room: waits, since ${claimed.reason}`);
     }
-    await pause(WAIT_MS);
+    await pauseUnlessTold(WAIT_MS, told);
+    if (told.code !== undefined) {
+      return told.code;
+    }
     if (process.ppid !== caller) {
       return 128 + SIGNALS.SIGHUP;
     }

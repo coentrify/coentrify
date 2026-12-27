@@ -47,7 +47,7 @@ The base script that starts a heavy command only while the computer has room for
 - The hook refuses `godot --headless`, also behind `nice`, `timeout`, an assignment, `bash -c` and another command, and names the way through the script. `echo godot`, a commit message that names it and a command through the script pass.
 - A run passes its output and an exit code of 7 on, and a program that does not exist exits 127.
 - A second run is refused with exit code 75, naming the one that plays, and starts once that one has ended. With `--wait` it starts by itself.
-- A run told to end, and one whose caller was killed, also while the run was starting, end what they started.
+- A run told to end, and one whose caller was killed, end what they started, also while the run was starting. A run that waits for room ends without starting.
 - A run whose script was killed stays on the list as one whose caller is gone, read from any time zone, and the next start ends it.
 - A run past its limit exits 124. A run inside a run starts. A call with no command prints its usage and writes nothing.
 

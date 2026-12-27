@@ -42,8 +42,8 @@ const variables = () => ({ COENTRIFY_ROOM: join(project.root, 'room-notes'), COE
 const run = (...args) => project.within(variables(), SCRIPT, '', ...args);
 const hook = (command) => project.hook(SCRIPT, JSON.stringify({ tool_name: 'Bash', tool_input: { command } }), '--hook');
 
-function begin(args) {
-  const env = { ...process.env, ...variables() };
+function begin(args, more = {}) {
+  const env = { ...process.env, ...variables(), ...more };
   delete env.COENTRIFY_ROOM_RUN;
   const child = spawn(process.execPath, [PATH, '--', ...args], { cwd: project.root, env, stdio: ['ignore', 'pipe', 'pipe'] });
   started.push(child);
@@ -172,6 +172,28 @@ test('a run told to end takes what it started along', async () => {
   child.kill('SIGTERM');
   assert.ok(await gone(pid));
 });
+test('a run told to end as it starts ends too', async () => {
+  setUp();
+  const real = spawnSync('which', ['ps'], { encoding: 'utf8' }).stdout.trim();
+  project.write('bin/ps', `#!/bin/sh\nsleep 0.5\nexec ${real} "$@"\n`);
+  chmodSync(join(project.root, 'bin/ps'), 0o755);
+  const { child, pid } = await begin(['node', 'heavy.mjs', '60000'], { PATH: `${join(project.root, 'bin')}:${process.env.PATH}` });
+  const ended = new Promise((resolve) => child.once('exit', resolve));
+  child.kill('SIGTERM');
+  assert.equal(await ended, 143);
+  assert.ok(await gone(pid));
+});
+test('a run that waits for room ends once it is told to', async () => {
+  setUp();
+  await begin(['node', 'heavy.mjs', '60000']);
+  const waits = spawn(process.execPath, [PATH, '--wait', '5', '--', 'node', 'heavy.mjs', '1'], { cwd: project.root, env: { ...process.env, ...variables() }, stdio: ['ignore', 'pipe', 'pipe'] });
+  started.push(waits);
+  await new Promise((resolve) => waits.stderr.once('data', resolve));
+  const ended = new Promise((resolve) => waits.once('exit', resolve));
+  waits.kill('SIGTERM');
+  assert.equal(await ended, 143);
+  assert.equal(readdirSync(runsOf()).length, 1);
+});
 test('a run whose caller is gone ends', async () => {
   setUp();
   project.write('caller.mjs', `import { spawn } from 'node:child_process'; spawn(process.execPath, [${JSON.stringify(PATH)}, '--', 'node', 'heavy.mjs', '60000'], { stdio: ['ignore', 'inherit', 'inherit'] });`);
@@ -206,11 +228,11 @@ test('a run whose script was killed still counts, and the next start ends it', a
 });
 test('a run far past its longest time is ended and named', () => {
   setUp();
-  assert.equal(run('--', 'node', 'heavy.mjs', '1').status, 0);
+  assert.equal(run('--', 'node', 'heavy.mjs', '1500').status, 0);
   const file = join(project.root, 'room-notes', 'measures.json');
   const notes = JSON.parse(readFileSync(file, 'utf8'));
   const [key] = Object.keys(notes);
-  writeFileSync(file, JSON.stringify({ [key.replace(/ 1$/, ' 60000')]: { peak: 1, longest: 0.2 } }));
+  writeFileSync(file, JSON.stringify({ [key.replace(/ 1500$/, ' 60000')]: { peak: 1, longest: 0.2 } }));
   const result = project.within({ ...variables(), COENTRIFY_ROOM_LEAST: '0.5' }, SCRIPT, '', '--', 'node', 'heavy.mjs', '60000');
   assert.equal(result.status, 124);
   assert.match(result.output, /twice the longest/);
