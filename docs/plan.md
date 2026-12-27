@@ -7,10 +7,6 @@ The work toward 0.10.6.
 - [Studio](https://github.com/coentrify/studio), where the director judges what was made, grows in a repository of its own, as a second project that runs on coentrify. The Proof Ladder names Studio as an option, and coentrify recommends Studio once it is stable.
 - A first house package is made from what two of the director's games share.
 
-## To Remind The Director Of
-
-- The merged branches on GitHub are deleted from the director's own computer, since a cloud session is refused. The director is reminded at the start of the next session, or once an agent runs on that computer. The branches are the ones `git for-each-ref --merged=origin/main` names, main left out. Six old ones that git cannot confirm are looked at after.
-
 ## Checks The Filings Ask For
 
 - A bug's branch that adds a new asset, a new component or a page of its kind is refused, with the hint to give the new thing a ticket.
