@@ -32,6 +32,7 @@ A model reaches for bloom, fog and a filmic curve all at once, so its games look
 
 ## Related
 
+- [Materials Are Proven First](materials-are-proven-first.md)
 - [Visual Effects](visual-effects.md)
 - [Antialiasing](antialiasing.md)
 - [Asset Layers](asset-layers.md)
