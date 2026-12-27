@@ -26,6 +26,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Audience Profile Template](audience-profile-template.md) - who a game is for, by what binds them and how broad or niche they are, never a persona. The profile rules flavors out and favors others
 - [Content Template](content-template.md) - a game's decided content in `docs/content/`, a folder per kind such as characters and questlines: an overview with the kind's fields, and a file per entry that names where it hangs on the skeleton
 - [Dialog Holds No Figures](dialog-holds-no-figures.md) - for dialog: a line gives the feeling of a price or a time, and the screen shows the figure
+- [Explain A Refusal, Never Warn](explain-a-refusal-never-warn.md) - the game says why an action does nothing, and leaves what an allowed choice brings to be found out
 - [Game Design Laws](game-design-laws.md) - the generic game design laws as an index. A game's laws doc adopts, leaves out or overrides the generic laws by name
 - [Game Design Laws: Companions](game-design-laws-companions.md) - the characters who stand with the player
 - [Game Design Laws: Experience](game-design-laws-experience.md) - what the player lives moment to moment
@@ -40,6 +41,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Game Design Patterns](game-design-patterns.md) - named patterns a game uses where they fit, such as the No-Gear level, The Fall, the Kishōtenketsu level, Juice, Hitstop And Impact Frame, Coyote Time And Input Buffer, Invincibility Frames, Hidden Mercy, Acceleration And Friction, Easing, Camera Deadzone, the Pity Timer, Chekhov's Gun, Breadcrumbs, The Body Tells The Story and Ma
 - [Goal Legibility Check](goal-legibility-check.md) - for a game with objectives the player follows: a check over the objectives' data that each step's target is seen, its prompt true, its walk short and its goal clear, by thresholds from the design
 - [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration
+- [Placing Feedback Starts From The Least](placing-feedback-starts-from-the-least.md) - for a game in which the player places things: the squares under the hand, and a mark only on what is wrong
 - [Wayfinding](wayfinding.md) - for a world the player finds the way in: paths, edges, districts, nodes and landmarks, strong and clear, after Kevin Lynch. A sketch-map test after a playtest checks it
 - [Weighing A Game](weighing-a-game.md) - `coentrify weigh` reads a game's choices as a whole, at the Game Design gate and before Release: a cost nothing answers, choices that pull against each other, choices left unmade
 - [Written Dialog Says Its Thing And Stops](written-dialog-says-its-thing-and-stops.md) - for dialog: one idea a line, few jokes at the end of one, and a set read aloud before it is shown

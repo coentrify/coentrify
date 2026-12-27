@@ -14,11 +14,23 @@ An agent writes a fact, then a comparison, then a punch line, and does it again 
 - A long answer becomes a short one with smaller questions under it for the player to pick.
 - A character's page holds one example line the director wrote or approved, and new lines are measured against it.
 
+## A Line Talks To Somebody
+
+- A line is said to a person's face, and somebody who walked in this second could follow it. "The shop's mine" points at a thing. "Hi, I'm Ann, welcome to our little harbor" talks to a guest.
+- A greeting, a name or a "wow" is no fluff in speech. The rule on length in [Prose Style](../behavior/prose-style.md#length) is for prose.
+- A line is judged inside a whole talk, from hello to goodbye, and never as a cell of a table.
+
+## Nobody Reports A Feeling
+
+- The feeling is in the wording. A grumpy person says "What do you want?", and never "I'm having such a bad day."
+- What a character shares grows with how much they like the listener. A stranger gets the mood, and a friend gets the reason.
+- "I feel", "I'm having" and "I needed" are taken out on trial. The line still has to carry the mood.
+
 ## The Set
 
 - A set of lines is read aloud in one go before it is shown.
 - A set in which more than one line in five ends on a joke is flattened, apart from a character who is written as a joker.
-- The last sentence of each line is cut on trial. Where nothing is lost, the cut stays.
+- The last sentence of each line is cut on trial. Where nothing is lost and the line still talks to somebody, the cut stays.
 
 ## Related
 

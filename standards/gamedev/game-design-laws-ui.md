@@ -52,7 +52,7 @@ Rests on: [Processing Fluency](../psychology/processing-fluency.md).
 
 ## Say What Is Wrong
 
-A warning says what is wrong. A warning sign alone leaves the player fishing for what is going on, so every warning carries its reason, and a supported choice is never warned about.
+A warning says what is wrong. A warning sign alone leaves the player fishing for what is going on, so every warning carries its reason, and a supported choice is never warned about ([Explain A Refusal, Never Warn](explain-a-refusal-never-warn.md)).
 
 Rests on: [Controllability](../psychology/controllability.md).
 
