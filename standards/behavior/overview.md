@@ -11,6 +11,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [A Maybe Is A Trigger To Investigate](a-maybe-is-a-trigger-to-investigate.md) - an idea the director phrases with uncertainty gets investigated in the same pass, never parked
 - [A Name Describes Its Unit](a-name-describes-its-unit.md) - a name describes its unit clearly and precisely, neither too broad nor too narrow
 - [A Part Names What It Touches](a-part-names-what-it-touches.md) - a spec names what a part sits on, holds and meets, and a change is tried with those few, one layer up and one down
+- [A Picture For A Pick Is Looked At Whole](a-picture-for-a-pick-is-looked-at-whole.md) - a cold judge lists every fault outside the question before the director picks
 - [A Product Is Seen Before It Is Taken Apart](a-product-is-seen-before-it-is-taken-apart.md) - the vibe in words, the key moments in concepts until one style stands, and the parts listed from the picked pictures
 - [A Quiet Tree While A Suite Runs](a-quiet-tree-while-a-suite-runs.md) - no source edits while a suite runs on a live dev server
 - [A Suggestion Is A Signal](a-suggestion-is-a-signal.md) - a loose suggestion holds a feeling and a guess at the fix: the feeling is always relevant, it is read more than one way, the cause is found by the expert, and the suggestion is weighed as one fix
@@ -36,6 +37,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Don't Introduce Tech Debt](dont-introduce-tech-debt.md) - new code follows conventions even when neighbors don't. Fix what your change caused
 - [Every Product Is Made To Last](every-product-is-made-to-last.md) - high quality is the level from the first ask on, nothing is temporary unless the director says so, and slop is never made
 - [Feature Workflow](feature-workflow.md) - plan -> doc -> laws -> spec -> failing e2e -> implement -> regression -> proof the director can verify
+- [Feedback Starts A Dive](feedback-starts-a-dive.md) - a remark on a story, a system or a feel is thought through and argued against before anything comes back, and a small fix stays quick
 - [File A Change With Coentrify](file-a-change-with-coentrify.md) - a contributor files a harness change that holds beyond its project, and creates the issue itself: one point per issue, without project details
 - [Fix The Root Cause](fix-the-root-cause.md) - a state that should never exist is traced to its cause, never guarded, and a refuted hypothesis is reverted with what it motivated
 - [Flag Every Addition Of Your Own](flag-every-addition-of-your-own.md) - name a decision of your own that no law, rule or guideline settles, for a veto. An impactful change is discussed first
@@ -72,6 +74,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Sync The Docs After Every Change](sync-the-docs-after-every-change.md) - after a landing, grep the docs for its terms and fix what went stale. A plan the landing conflicts with goes to the director as a question
 - [Take It Apart Down To The Base](take-it-apart-down-to-the-base.md) - the same question of every part and of every part of it, until each branch ends at a base, and the work starts there
 - [The Ask Is Worked Out First](the-ask-is-worked-out-first.md) - every ask is read against the project and its standards, and the need that comes out is what gets built and judged
+- [The Events Come Before The Lines](the-events-come-before-the-lines.md) - a story, a scene or a tour is agreed event by event, then how it is shown, then its words
 - [The Quality Of The Question](the-quality-of-the-question.md) - an answer is as good as its question. Suspect the question first, and ask a vector question over a binary one
 - [The Test Comes Before The Work](the-test-comes-before-the-work.md) - the designer writes each criterion with the way to try it, before the build, and the tester judges by it alone
 - [The Whole Is Looked At](the-whole-is-looked-at.md) - an overview video of the whole product with every release, and in between a look as deep as the change reaches

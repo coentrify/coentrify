@@ -13,6 +13,7 @@ Three drawings and two recordings pass by in a chat, each under the next message
 - An entry asks one thing and is judged from its page alone, with the pictures, the sounds or the stories on it.
 - Concepts carry a letter and separate items a number, so "B" is a full answer.
 - The entry says what the answer sets free.
+- An entry on a story, a system or a feel links its dive ([Feedback Starts A Dive](../behavior/feedback-starts-a-dive.md)), and its pictures were looked at whole ([A Picture For A Pick Is Looked At Whole](../behavior/a-picture-for-a-pick-is-looked-at-whole.md)).
 - The agents' own pick stands after what is shown, with its reason. A round of concepts holds the pick back until the director has picked ([Concepts Come Before The Design: The Pick](../behavior/concepts-come-before-the-design-the-pick.md)).
 
 ## The Answer

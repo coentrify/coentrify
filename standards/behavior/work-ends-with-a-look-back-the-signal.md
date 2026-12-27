@@ -13,9 +13,17 @@ Ten good answers written down teach nothing, and one "no, that is not it" teache
 - Something took more tries than usual, which code counts.
 - A piece of work ends, such as a ticket that lands.
 
+## Each Piece Of Feedback
+
+- Each piece of the director's feedback is asked in the same turn: what would have caught this before the director saw it?
+- Praise is asked too: what made this right, and does the next of its kind get it by rule?
+- The answer goes to the place the next agent reads, or reads `none:` with its reason, since a slip that is rare and found quickly earns no rule ([The Cost Of A Rule](always-make-no-mistakes-a-rule-or-a-check.md#the-cost-of-a-rule)).
+- What holds beyond the project is filed or waits, the way a lesson does ([Beyond The Project](work-ends-with-a-look-back-beyond-the-project.md)).
+- The day's close lists the feedback that led to no rule, each with its reason.
+
 ## No Signal
 
-- An answer of the director's written into the docs as given.
+- An answer of the director's to a question, written into the docs as given.
 - A round that is still running, since the look back waits for the yes.
 
 ## Who Notices

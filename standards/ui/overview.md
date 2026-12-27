@@ -2,6 +2,7 @@
 
 The UI standards: components and styling.
 
+- [A Control Is Quiet](a-control-is-quiet.md) - for a product with sound: a control is silent or ticks lightly, and a sound that answers a hand is measured for lag
 - [A Screen Asks One Thing](a-screen-asks-one-thing.md) - one question per screen, the next one in the same place, and no step every user takes every time
 - [A Thumbnail Shows The Item Alone](a-thumbnail-shows-the-item-alone.md) - beside a large preview, a thumbnail shows the item and the preview the result, and a category has an icon and a word
 - [Accessible By Default](accessible-by-default.md) - every screen works by keyboard, by screen reader, in enough contrast and with less motion

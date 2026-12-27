@@ -33,5 +33,6 @@ An agent that cannot hear can prove a sound's loudness and pitch, and still hand
 ## Related
 
 - [Measure Sound, Never Guess](measure-sound-never-guess.md)
+- [A Control Is Quiet](../ui/a-control-is-quiet.md)
 - [Generate, Never Reuse](game-design-laws-own-style.md#generate-never-reuse)
 - [Soft Sound](game-design-laws-experience.md#soft-sound)
