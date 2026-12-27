@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.10
 
+- [0.11.6](0.11.6.md) - the work toward 0.11.6
 - [0.11.5](0.11.5.md) - a moving shot says what it holds back, why the camera moves and what the cut carries over
 - [0.11.4](0.11.4.md) - spoken lines that talk to somebody, refusals explained and nothing warned, placing feedback that starts from the least, and a hold judged up close
 - [0.11.3](0.11.3.md) - a check that refuses the go of a ticket whose kind has nothing accepted to follow, and one question per deciding ticket
