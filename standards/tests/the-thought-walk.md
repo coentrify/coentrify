@@ -12,6 +12,7 @@ A builder knows the product and walks past the gaps a newcomer falls into, and a
 - The World - the text, a graph of one part, or the build
 - Dream Walking - a world dreamed from a seed as the player plays
 - The Findings - read off the loop by code, and refined like any new work
+- Fun - what the player enjoyed and found out alone
 - The Calibration - a planted gap, found first
 
 ## The Player
@@ -20,16 +21,7 @@ The player walks a loop of questions, options and results, its memory held in co
 
 ## The World
 
-The world is the text of the design, a graph of one of its parts, or the build, picked by what a walk asks.
-
-- The text is a model briefed fresh with the design, such as the wiki or a game design document, and the walk so far: the default, and the fast first pass over a whole design.
-- A graph of one part, a module or a feature, answers its looks and moves in code where the part's precision matters, such as what its HUD shows ([World Graph](../../tools/specs/world-graph.md)).
-- A part that counts, such as planks gathered toward a raft, walks on its graph, since the text drifts on a count and the graph holds it in code.
-- A graph is never compiled for a whole game, since a small part compiles and reviews reliably, and a person can own its graph.
-- The build answers through its own screen and inputs once the product runs ([The Thought Walk: The Screen](the-thought-walk-the-screen.md)).
-- The world never hints, and never describes what the player did not look at.
-- The world adds nothing the design leaves out, such as a clock on a phone the design gives no clock, since an invented thing hides the gap a walk is for.
-- The world names each part the design leaves open, and ends the game at a win or a loss.
+The world is the text of the design, a graph of one of its parts, or the build, picked by what a walk asks ([The Thought Walk: The World](the-thought-walk-the-world.md)).
 
 ## Dream Walking
 
@@ -38,6 +30,10 @@ A walk with no made world dreams one up from a seed of keywords, limits and flav
 ## The Findings
 
 The trace is read by code into the tension, the questions left open, forgotten or stalled, the concerns, the surprises, the parts left undefined and the repeated acts, and each finding goes through refinement so its answer fits the product ([The Thought Walk: Findings](the-thought-walk-findings.md)).
+
+## Fun
+
+A walk of a product meant to be enjoyed also tells what the player enjoyed and found out alone, so mending its stumbles never takes the finding out away ([The Thought Walk: Fun](the-thought-walk-fun.md)).
 
 ## The Calibration
 

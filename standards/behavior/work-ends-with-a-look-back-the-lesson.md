@@ -18,6 +18,7 @@ Whoever did the work knows what happened, and is the worst judge of what it prov
 - Question: what does a real one sound like?
 - Ten higher: one sound picked with the director before the rest
 - Change: docs/workspace/skills.md, sounds are found and never generated, each beside a real one
+- Beyond: the sound of a real thing is picked beside a real recording
 - Judged: kept: docs/workspace/skills.md, by conductor
 ```
 
@@ -27,6 +28,7 @@ Whoever did the work knows what happened, and is the worst judge of what it prov
 - Question is the one that would have shown the cause before the first try. The change makes the system answer it ([The Question](work-ends-with-a-look-back-the-question.md)).
 - Ten higher is one concrete thing that would have made the first try better.
 - Change names the place the next agent reads, and what it should say there. Where nothing should change, the part reads `none:` and the reason.
+- Beyond, in a project that is a contributor, says whether another project would meet this too ([Beyond The Project](work-ends-with-a-look-back-beyond-the-project.md)).
 - Something that went better than usual takes the same form.
 
 ## Writing It
@@ -38,13 +40,7 @@ Whoever did the work knows what happened, and is the worst judge of what it prov
 
 ## Judging It
 
-- The conductor judges what the other agents learned, within a day of the landing. The conductor's own lesson goes to a fresh agent that gets the lesson and the work, without the talk around it. The conductor records that agent's verdict under its name.
-- The script refuses a judge who wrote the lesson, and in a ticket a verdict that names a commit, since [The Done Part](../tickets-workflow/the-done-part.md) holds none.
-- Is it true? The judge looks at what happened itself, and not at the lesson's account of it.
-- Is it the cause? Would the change have made the first try right, or does the fault sit a step earlier ([Stuck Means An Earlier Step](stuck-means-an-earlier-step.md))?
-- Does it stand already? A rule that was there and not followed needs a check or a better place, and never a second rule.
-- Is it worth it? A slip that is rare and found quickly is dropped ([A Rule Or A Check](always-make-no-mistakes-a-rule-or-a-check.md#the-cost-of-a-rule)).
-- A lesson is kept once its change is made, the way `healing` in `coentrify.json` says, or filed as a ticket, and else dropped with a reason. The script refuses a kept one whose page never changed. The judge may keep the lesson and choose another change.
+Somebody who did not write the lesson says whether it is true and worth its change ([Work Ends With A Look Back: The Judgment](work-ends-with-a-look-back-the-judgment.md)).
 
 ## Related
 

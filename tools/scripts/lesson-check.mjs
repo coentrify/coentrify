@@ -117,7 +117,7 @@ if (isEntryPoint(import.meta.url)) {
   }
   const transcript = payload.stop_hook_active === true ? [] : entries(payload.transcript_path);
   if (transcript.length > 0) {
-    const { docs } = project();
+    const { docs, contributor } = project();
     const ends = lookBacks(transcript);
     const last = ends.at(-1) ?? -1;
     const stretch = transcript.slice(last + 1);
@@ -134,7 +134,7 @@ if (isEntryPoint(import.meta.url)) {
       console.error(
         `Refused: the work ended with no look back. Since the last one: ${count(commits, 'commit', 'commits')}, ${count(messages, 'message', 'messages')} of the director's and ${count(failures(stretch), 'tool call', 'tool calls')} that failed${beside}. ` +
           'Read them again first. How did it go, from 0 to 100? What would have made it ten points higher? What does the director say about it, in their own words? Which part took the most tries, and how many would be normal? What did you learn on the way that you needed at the start? Which question, answered before you began, would have led to a better result, and what has to change in the system so the next work like it has that answer before it starts? ' +
-          `Then write the lesson: node ${SOURCE}/tools/scripts/${SCRIPT} write ${docs}/${PAGE} --kind "<kind of work>" --by "<your name>" --score <0-100> --happened "<what was seen, with their words or a count>" --cause "<what was missing>" --question "<the question that would have shown it before the first try, or none: the reason>" --better "<what would have made it ten points higher>" --change "<the page, step, check or ticket that has the question answered from now on, or none: the reason>". ` +
+          `Then write the lesson: node ${SOURCE}/tools/scripts/${SCRIPT} write ${docs}/${PAGE} --kind "<kind of work>" --by "<your name>" --score <0-100> --happened "<what was seen, with their words or a count>" --cause "<what was missing>" --question "<the question that would have shown it before the first try, or none: the reason>" --better "<what would have made it ten points higher>" --change "<the page, step, check or ticket that has the question answered from now on, or none: the reason>"${contributor ? ' --beyond "<the rule another project would need, without this project\'s names, or no: the reason>"' : ''}. ` +
           `Somebody else judges it, and the report to the director leaves it out (Work Ends With A Look Back: The Lesson, ${SOURCE}/standards/behavior/work-ends-with-a-look-back-the-lesson.md).`,
       );
       throw new Exit(2);
@@ -143,7 +143,7 @@ if (isEntryPoint(import.meta.url)) {
     if (late.length > 0 && since(first).commits > 0) {
       console.error(
         `Refused: ${count(late.length, 'lesson waits', 'lessons wait')} more than a day to be judged: ${late.join(', ')}. ` +
-          `Somebody other than the writer judges each: node ${SOURCE}/tools/scripts/${SCRIPT} judge ${docs}/${PAGE} --kind "<kind>" --by "<your name>" --verdict "<kept: the page or commit of the change, or dropped: the reason>" ` +
+          `Somebody other than the writer judges each: node ${SOURCE}/tools/scripts/${SCRIPT} judge ${docs}/${PAGE} --kind "<kind>" --by "<your name>" --verdict "<kept: the page or commit of the change, or dropped: the reason>"${contributor ? ' --filed "<for a kept one that holds beyond the project: its issue or its draft, waits: the reason, or no: the reason>"' : ''} ` +
           `(Work Ends With A Look Back: The Lesson, ${SOURCE}/standards/behavior/work-ends-with-a-look-back-the-lesson.md).`,
       );
       throw new Exit(2);

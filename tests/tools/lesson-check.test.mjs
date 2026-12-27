@@ -49,6 +49,15 @@ test('committed work with no lesson refuses, with the questions and what code co
   assert.match(result.output, /How did it go, from 0 to 100\? What would have made it ten points higher\?.*Which question, answered before you began.*lesson\.mjs write docs\/records\/lessons\.md --kind .*--question .*work-ends-with-a-look-back-the-lesson\.md/s);
 });
 
+test('a contributor is asked for what holds beyond the project, and another project is not', () => {
+  const result = stop(REPLY);
+  assert.equal(result.status, 2);
+  assert.doesNotMatch(result.output, /--beyond/);
+  project.write('coentrify.json', JSON.stringify({ contributor: true }));
+  const input = { cwd: project.root, transcript_path: join(project.root, '.git', 'transcript.jsonl') };
+  assert.match(project.hook('lesson-check.mjs', JSON.stringify(input)).output, /--change .* --beyond "/);
+});
+
 test('a lesson written or judged by the script passes, whatever the reply holds', () => {
   assert.equal(stop(REPLY, { transcript: [user(START, 'Make a door'), ...lesson(LATER)] }).status, 0);
   project.remove();

@@ -5,8 +5,9 @@ The base script that writes a lesson in one form and records its verdict, and it
 ## The Base Script
 
 - `tools/scripts/lesson.mjs` in the installed package is the script, run from the root of the project. An update brings every change to the script.
-- `node node_modules/coentrify/src/tools/scripts/lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason">` writes a lesson. With `--correct` its writer writes an open lesson again, every part in full.
-- `node node_modules/coentrify/src/tools/scripts/lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason">` records its verdict.
+- `node node_modules/coentrify/src/tools/scripts/lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason"> [--beyond <the rule without the project's names, or "no: reason">]` writes a lesson. With `--correct` its writer writes an open lesson again, every part in full.
+- `node node_modules/coentrify/src/tools/scripts/lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason"> [--filed <issue, draft, "waits: reason" or "no: reason">]` records its verdict.
+- `lesson.mjs file <page> --kind <kind> --by <name> --filed <issue, draft or "no: reason">` settles a kept lesson that waited to be filed, and `lesson.mjs beyond` lists those that wait.
 - A project that needs a script of its own marks `lesson` as `customized` under `checks` in `coentrify.json` and runs its own. An update then reports each change to the base script.
 - The cases under The Check run against the base script in coentrify's own tests.
 
@@ -23,6 +24,10 @@ The base script that writes a lesson in one form and records its verdict, and it
 - A verdict refuses from the name that wrote the lesson, without an open lesson of the kind, and where it is neither `kept:` with a link, a path, a ticket's id or a commit, nor `dropped:` with a reason of four words or more.
 - A `kept:` verdict that names files or folders refuses while none of them has changed: in the working tree, on the branch, or in a commit since a day before the lesson was written. The refusal names them and the fix: make the change, or file it as a ticket and name the ticket. A verdict that names a ticket, an issue or a commit has its change there, and passes.
 - In a ticket a verdict that names a commit refuses, since a Done part holds no hash.
+- Where `coentrify.json` says `contributor: true`, a lesson without `--beyond` refuses. Beyond is a sentence, or `no:` with a reason, of four words or more, and stands as a line above Judged. Another project may leave it out ([Beyond The Project](../../standards/behavior/work-ends-with-a-look-back-beyond-the-project.md)).
+- A `kept:` verdict on a lesson that holds beyond the project refuses without `--filed`, which names an issue, a page or a ticket with the draft, or reads `waits:` or `no:` with a reason of four words or more. A Filed line then follows Judged.
+- A lesson that waits is never replaced by the next one of its kind.
+- `beyond` counts the lessons kept, filed and waiting over the lessons page and every ticket, archived ones included, and lists the waiting ones by kind with their page and their rule.
 - The script judges and corrects a lesson on an archived ticket as on an open one.
 - A refusal changes nothing.
 
@@ -39,3 +44,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 - A verdict that names a commit refuses in a ticket and passes on the lessons page.
 - A second lesson on an open kind refuses, and one on a judged kind replaces it and prints it.
 - `--correct` replaces the writer's open lesson and prints the old one, and refuses for another name, a judged lesson and a page without one.
+- A contributor's lesson without `--beyond` refuses, and so do `no:` without a reason and a single word. Another project's passes, with no Beyond line.
+- A kept lesson that holds beyond the project refuses without `--filed` and changes nothing, and passes with an issue. A dropped one and one whose Beyond reads `no:` need none.
+- Two lessons on doors that wait, one on the lessons page and one in a ticket, are listed under one kind as `2 kept, 0 filed, 2 wait`, and as `1 filed, 1 waits` once one is filed. Filing a lesson twice refuses.
+- The next lesson of a kind leaves the waiting one where it stands.

@@ -62,6 +62,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Review Every Capture Before Reporting](review-every-capture-before-reporting.md) - read every capture for regressions, caption match and unintended shapes, and a motion in every frame
 - [Review Every Capture: Close-Ups And References](review-every-capture-close-ups-and-references.md) - a changed part in close-ups beside its neighbors, compared with its reference, each capture a titled still of its own, and a shading fix probed
 - [Scope Sets The Work](scope-sets-the-work.md) - how near and how often a thing is met says how much work it gets, never a budget of time or tokens, and inside its scope it is done well
+- [Shift Left](shift-left.md) - every question, check and decision moves to the earliest step that can answer it, and a fault found late is mended where it began
 - [Standards Maintenance](standards-maintenance.md) - a sweep at the project's upkeep for bloat, stale rules, duplicates, drift and dead links, with a word budget per standard. How a standard is added
 - [Standards Maintenance: Adding A Standard](standards-maintenance-adding-a-standard.md) - a rule with a home is added there, a new standard follows the template, and its overview line stands in alphabetical order
 - [Standards Over Skills](standards-over-skills.md) - on conflict with a skill from outside the project, the standard wins. A wrong line goes into a standard, never into the skill
@@ -80,6 +81,8 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Verify APIs Against Docs And The Installed Artifact](verify-apis-against-docs-and-the-installed-artifact.md) - when a pinned dependency and its docs disagree, the installed artifact decides, or the dependency is updated. Endpoints are checked against the spec, generated assets against their documented rule
 - [Verify Control Before Rename](verify-control-before-rename.md) - trace a control to its handler before relabeling it
 - [Work Ends With A Look Back](work-ends-with-a-look-back.md) - open questions at the end of every piece of work, a score and what would have made it ten points higher, and a change to what the next agent reads
+- [Work Ends With A Look Back: Beyond The Project](work-ends-with-a-look-back-beyond-the-project.md) - for a project that says `contributor: true` in `coentrify.json`: each lesson says whether another project would meet it too, and what waits is filed together by kind at the day's close
+- [Work Ends With A Look Back: The Judgment](work-ends-with-a-look-back-the-judgment.md) - whether a lesson is true, names the cause and is worth its change, asked by somebody who did not write it
 - [Work Ends With A Look Back: The Lesson](work-ends-with-a-look-back-the-lesson.md) - a lesson in one form, what happened, its cause and the change it asks for, written by who did the work and judged by who did not
 - [Work Ends With A Look Back: The Question](work-ends-with-a-look-back-the-question.md) - which question would have led to a better result, and the change to the system that has it answered before the next start
 - [Work Ends With A Look Back: The Signal](work-ends-with-a-look-back-the-signal.md) - a lesson follows a correction, a yes after several rounds, more tries than usual or a piece of work that ends, and never a count of the work

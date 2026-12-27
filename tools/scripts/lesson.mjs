@@ -2,8 +2,11 @@
 // Lesson: writes what a piece of work taught in one fixed form, and records what somebody else judged of it.
 //
 // usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text>
-//                                --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason"> [--correct]
-//        lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason">
+//                                --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason">
+//                                [--beyond <the rule without the project's names, or "no: reason">] [--correct]
+//        lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason"> [--filed <where>]
+//        lesson.mjs file <page> --kind <kind> --by <name> --filed <issue, draft, "waits: reason" or "no: reason">
+//        lesson.mjs beyond
 //
 // Run from the root of the project. The page is the lessons page, or a ticket with a Done part, whose "### Learned"
 // heading is made when it is missing. A lesson
@@ -12,9 +15,12 @@
 // the one it replaces. With --correct its writer writes an open lesson again, in full. It refuses an empty part, a cause, a question or a change that is only a resolve to be careful, a
 // question that asks nothing, a change that names no place, a judge who wrote the lesson, a kept verdict whose places
 // have not changed since the day before the lesson or on the branch, and in a ticket a verdict that names a commit. A refusal changes nothing.
+//
+// Where coentrify.json says contributor: true, a lesson says whether it holds beyond the project, and a kept one that
+// does says where it was filed, or why it waits. "file" settles one that waits, and "beyond" lists what waits by kind.
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
@@ -26,12 +32,18 @@ const AFTER_LEARNED = /^### Issue For Coentrify\s*$/;
 const WORK_FOLDER = /(?:^|\/)development\//;
 const RULE = '(Work Ends With A Look Back: The Lesson)';
 const USAGE =
-  'usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason"> [--correct]\n' +
-  '       lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason">';
+  'usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason"> [--beyond <the rule without the project\'s names, or "no: reason">] [--correct]\n' +
+  '       lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason"> [--filed <issue, draft, "waits: reason" or "no: reason">]\n' +
+  '       lesson.mjs file <page> --kind <kind> --by <name> --filed <issue, draft, "waits: reason" or "no: reason">\n' +
+  '       lesson.mjs beyond';
 const PARTS = {
   write: ['kind', 'by', 'score', 'happened', 'cause', 'question', 'better', 'change'],
   judge: ['kind', 'by', 'verdict'],
+  file: ['kind', 'by', 'filed'],
 };
+// The parts an action takes and does not ask of every project.
+const OPTIONAL = { write: ['beyond'], judge: ['filed'], file: [] };
+const BEYOND = 'beyond';
 const CORRECT = 'correct';
 const OPEN = '- Judged: open';
 const WRITTEN = /^- Written: (\d{4}-\d{2}-\d{2} \d{2}:\d{2}), by (.+)$/m;
@@ -41,6 +53,11 @@ const REASON_WORDS = 4;
 const NONE = /^none:\s*(.*)$/i;
 const KEPT = /^kept:\s*(\S.*)$/i;
 const DROPPED = /^dropped:\s*(.*)$/i;
+const NO = /^no:\s*(.*)$/i;
+const WAITS = /^waits:\s*(.*)$/i;
+const BEYOND_LINE = /^- Beyond: (.+)$/m;
+const FILED_LINE = /^- Filed: (.+)$/m;
+const KEPT_LINE = /^- Judged: kept:/m;
 const RESOLVE = /\b(?:more careful|be careful|careful(?:ly)? next time|try harder|pay(?:ing)? (?:more |closer |better )?attention|remember to)\b/i;
 // What names a place: a link, a path with a folder or an extension, or a ticket's id.
 const PLACE = /\]\([^)]+\)|[\w.-]+\/[\w./-]+|[\w-]+\.(?:md|m?[jt]sx?|json|gd|py|ya?ml|css|scss|html)\b|\b[A-Z]{2,}-\d+\b/;
@@ -118,7 +135,7 @@ function withLearned(text, page) {
 function read(action) {
   let parsed;
   try {
-    const options = Object.fromEntries(PARTS[action].map((name) => [name, { type: 'string' }]));
+    const options = Object.fromEntries([...PARTS[action], ...OPTIONAL[action]].map((name) => [name, { type: 'string' }]));
     if (action === 'write') {
       options[CORRECT] = { type: 'boolean' };
     }
@@ -141,8 +158,18 @@ function read(action) {
   return { page: positionals[0], given, correct };
 }
 
+const settings = () => (existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {});
+
+// Where a lesson that holds beyond the project went: an issue, a page or a ticket with its draft, or a reason.
+function refuseUnfiled(filed) {
+  const reason = filed?.match(WAITS) ?? filed?.match(NO);
+  if (!filed || (reason ? words(reason[1]) < REASON_WORDS : !FILED.test(filed) && !PLACE.test(filed))) {
+    refuse('this lesson holds beyond the project, so --filed names its issue or its draft, or says "waits:" or "no:" with a reason.');
+  }
+}
+
 function write({ page, given, correct }) {
-  const { kind, by, score, happened, cause, question, better, change } = given;
+  const { kind, by, score, happened, cause, question, better, change, beyond } = given;
   if (!SCORE.test(score)) {
     refuse('--score is a whole number from 0 to 100.');
   }
@@ -157,6 +184,9 @@ function write({ page, given, correct }) {
   if (none === null ? !PLACE.test(change) : words(none[1]) < REASON_WORDS) {
     refuse('--change names the page, check or ticket the next agent reads, or says "none:" with its reason.');
   }
+  if (beyond ? words(beyond.match(NO)?.[1] ?? beyond) < REASON_WORDS : settings().contributor === true) {
+    refuse('--beyond states the rule another project would need, in a sentence without this project\'s names, or says "no:" with its reason.');
+  }
   const text = withLearned(existsSync(page) ? readFileSync(page, 'utf8') : `${TITLE}\n`, page);
   const before = lessons(text).filter((lesson) => same(lesson.kind, kind));
   const open = before.find((lesson) => lesson.open);
@@ -167,19 +197,20 @@ function write({ page, given, correct }) {
     refuse(`a lesson on ${kind} is still open. Have it judged first, or name this one's kind closer. Its writer corrects it with --${CORRECT}.`);
   }
   const lines = text.split('\n');
-  for (const { start, end } of before.toReversed()) {
+  const replaced = before.filter(({ body }) => !WAITS.test(body.match(FILED_LINE)?.[1] ?? ''));
+  for (const { start, end } of replaced.toReversed()) {
     lines.splice(start, end - start);
   }
   const { to, mark } = area(lines);
   const now = new Date();
   const pad = (number) => String(number).padStart(2, '0');
   const moment = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-  const block = [`${mark}${kind}`, '', `- Written: ${moment}, by ${by}`, `- Score: ${score}`, `- Happened: ${happened}`, `- Cause: ${cause}`, `- Question: ${question}`, `- Ten higher: ${better}`, `- Change: ${change}`, OPEN];
+  const block = [`${mark}${kind}`, '', `- Written: ${moment}, by ${by}`, `- Score: ${score}`, `- Happened: ${happened}`, `- Cause: ${cause}`, `- Question: ${question}`, `- Ten higher: ${better}`, `- Change: ${change}`, ...(beyond ? [`- Beyond: ${beyond}`] : []), OPEN];
   const head = lines.slice(0, to).join('\n').replace(/\n*$/, '');
   const tail = lines.slice(to).join('\n').replace(/^\n*/, '').replace(/\n*$/, '');
   mkdirSync(dirname(page), { recursive: true });
   writeFileSync(page, `${head}\n\n${block.join('\n')}\n${tail === '' ? '' : `\n${tail}\n`}`);
-  for (const lesson of before) {
+  for (const lesson of replaced) {
     console.log(`lesson: ${correct ? 'corrected, the one before read' : `the last one on ${kind} was, so ask whether its change was too weak`}:\n${lesson.body}\n`);
   }
   console.log(`lesson: written in ${page}. Somebody other than ${by} judges it: the conductor, or a fresh agent for the conductor's own, and makes the change before keeping it.`);
@@ -193,7 +224,7 @@ function changedSince(at) {
     return undefined;
   }
   const since = new Date(Date.parse(at.replace(' ', 'T')) - DAY).toISOString();
-  const trunk = existsSync('coentrify.json') ? (JSON.parse(readFileSync('coentrify.json', 'utf8')).trunk ?? TRUNK) : TRUNK;
+  const trunk = settings().trunk ?? TRUNK;
   const log = ['log', '-m', '--first-parent', '--name-only', '--format='];
   return [
     git('ls-files', '--modified', '--others', '--exclude-standard'),
@@ -219,7 +250,7 @@ function unchanged(verdict, lesson, page) {
 }
 
 function judge({ page, given }) {
-  const { kind, by, verdict } = given;
+  const { kind, by, verdict, filed } = given;
   const text = existsSync(page) ? readFileSync(page, 'utf8') : '';
   const lesson = lessons(text).find((one) => one.open && same(one.kind, kind));
   if (lesson === undefined) {
@@ -240,17 +271,63 @@ function judge({ page, given }) {
   if (still.length > 0) {
     refuse(`${still.join(', ')} ${still.length === 1 ? 'has' : 'have'} not changed since the lesson, so the change is a proposal still. Make the change first, or file it as a ticket and name the ticket.`);
   }
+  const beyond = lesson.body.match(BEYOND_LINE)?.[1];
+  const isBeyond = kept !== null && beyond !== undefined && !NO.test(beyond);
+  if (isBeyond) {
+    refuseUnfiled(filed);
+  }
   const lines = text.split('\n');
-  lines[lines.indexOf(OPEN, lesson.start)] = `- Judged: ${verdict}, by ${by}`;
+  lines.splice(lines.indexOf(OPEN, lesson.start), 1, `- Judged: ${verdict}, by ${by}`, ...(isBeyond ? [`- Filed: ${filed}`] : []));
   writeFileSync(page, lines.join('\n'));
   console.log(`lesson: judged in ${page}.`);
 }
 
+const waits = ({ body }) => WAITS.test(body.match(FILED_LINE)?.[1] ?? '');
+
+// Settles a lesson that waited, once it is filed or found to hold for the project alone.
+function file({ page, given }) {
+  const { kind, filed } = given;
+  const text = existsSync(page) ? readFileSync(page, 'utf8') : '';
+  const lesson = lessons(text).find((one) => same(one.kind, kind) && waits(one));
+  if (lesson === undefined) {
+    refuse(`${page} holds no lesson on ${kind} that waits to be filed.`);
+  }
+  refuseUnfiled(filed);
+  const lines = text.split('\n');
+  lines[lines.findIndex((line, index) => index > lesson.start && FILED_LINE.test(line))] = `- Filed: ${filed}`;
+  writeFileSync(page, lines.join('\n'));
+  console.log(`lesson: filed in ${page}.`);
+}
+
+// Lists the lessons that hold beyond the project and wait, by kind, over the lessons page and every ticket.
+function listBeyond() {
+  const docs = settings().folders?.docs ?? 'docs';
+  const work = `${docs}/development`;
+  const tickets = existsSync(work) ? readdirSync(work, { recursive: true }).filter((name) => name.endsWith('.md')).map((name) => join(work, name)) : [];
+  const kept = [`${docs}/records/lessons.md`, ...tickets.sort()]
+    .filter((page) => existsSync(page))
+    .flatMap((page) => lessons(readFileSync(page, 'utf8')).map((lesson) => ({ ...lesson, page })))
+    .filter(({ body }) => KEPT_LINE.test(body));
+  const waiting = kept.filter(waits);
+  const filed = kept.filter(({ body }) => FILED.test(body.match(FILED_LINE)?.[1] ?? ''));
+  console.log(`lesson: ${kept.length} kept, ${filed.length} filed, ${waiting.length} ${waiting.length === 1 ? 'waits' : 'wait'}`);
+  for (const [kind, ones] of Map.groupBy(waiting, (lesson) => lesson.kind)) {
+    console.log(`\n${kind}: ${ones.length}`);
+    for (const { page, body } of ones) {
+      console.log(`- ${page}: ${body.match(BEYOND_LINE)[1]}`);
+    }
+  }
+}
+
 if (isEntryPoint(import.meta.url)) {
   const action = process.argv[2];
+  if (action === BEYOND && process.argv.length === 3) {
+    listBeyond();
+    throw new Exit(0);
+  }
   if (!Object.hasOwn(PARTS, action ?? '')) {
     console.error(`lesson: ${USAGE}`);
     throw new Exit(2);
   }
-  (action === 'write' ? write : judge)(read(action));
+  ({ write, judge, file })[action](read(action));
 }

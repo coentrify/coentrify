@@ -8,6 +8,7 @@ A page needs a section, the section a button, the button a color, and the color 
 
 ## Taking It Apart
 
+- An ask for a number of things starts with a grooming pass, with an example worked out ([From An Ask To The First Ticket](making-and-using-are-separate-tickets-from-an-ask-to-the-first-ticket.md)).
 - A new product is taken apart from its picked pictures ([A Product Is Seen Before It Is Taken Apart](../behavior/a-product-is-seen-before-it-is-taken-apart.md)).
 - The whole layer is listed before anything in it is taken further: the page's sections first, then what all the sections need, then what all of those need.
 - A need that comes up twice is one ticket, and gathers what each place asks of it. One ticket for the status colors serves the warning, the error and the badge.

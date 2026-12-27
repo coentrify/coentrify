@@ -21,7 +21,7 @@ A brief that asks in one breath what happened, what score the walk got and what 
 ## Before A Mend
 
 - Was the player stuck, or searching with a reason to go on?
-- Does the mend give the player something to find, or take it away?
+- Does the mend give the player something to find, or take it away ([The Thought Walk: Fun](the-thought-walk-fun.md))?
 - Does the mend still hold once the product is ten times as large?
 
 ## A Plain Fault

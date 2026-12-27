@@ -43,6 +43,7 @@ export function project() {
     imageCapKb: file.imageCapKb ?? 300,
     workflow: file.workflow,
     modules: file.modules ?? {},
+    contributor: file.contributor === true,
   };
 }
 

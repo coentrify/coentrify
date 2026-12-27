@@ -22,6 +22,7 @@ The Tests standards: test design.
 - [The Thought Walk](the-thought-walk.md) - a player who knows nothing walks the design in a loop of questions, options and results, its memory in code and each step a small model's
 - [The Thought Walk: Dream Walking](the-thought-walk-dream-walking.md) - the world dreamed up from a seed as the player plays, each outcome the one most entertaining in the long run
 - [The Thought Walk: Findings](the-thought-walk-findings.md) - the trace read by code into the tension and the findings, each refined so its answer fits the product
+- [The Thought Walk: Fun](the-thought-walk-fun.md) - for a product meant to be enjoyed, such as a game: the fun and the discoveries of each place beside the turns lost there, so a mend never takes the finding out away
 - [The Thought Walk: In Phases](the-thought-walk-in-phases.md) - a long product walked phase by phase, each player starting from a saved state with the memory of the ones before
 - [The Thought Walk: Personas](the-thought-walk-personas.md) - a kind of player, a short list of flavor picks given only to the step that picks what to chase
 - [The Thought Walk: Readers Of Stills](the-thought-walk-readers-of-stills.md) - several cold readers each judge a few pictures of one stretch in minutes, before and after a change
@@ -33,4 +34,5 @@ The Tests standards: test design.
 - [The Thought Walk: The Player](the-thought-walk-player.md) - one loop of baby steps, a memory in code, and a fresh brief to a small model at every step
 - [The Thought Walk: The Replay](the-thought-walk-replay.md) - a walk on a world graph run again in code, a regression test of the part it walked
 - [The Thought Walk: The Screen](the-thought-walk-the-screen.md) - a cold player plays the running product by its picture alone, through real inputs
+- [The Thought Walk: The World](the-thought-walk-the-world.md) - the text of the design, a graph of one part or the build, which never hints and names what the design leaves open
 - [The Thought Walk: Two Reports](the-thought-walk-two-reports.md) - what happened and what it may mean are told apart, and nothing is a full answer to a signal

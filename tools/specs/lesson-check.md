@@ -29,6 +29,7 @@ The base script of a hook that asks how the work went before a turn that committ
 ## The Check
 
 - Committed work with no look back refuses, with the questions and the counts.
+- A contributor's refusal gives the command with `--beyond`, and another project's without it.
 - A lesson written or judged by the script passes, called by its name or through a package script.
 - A call the script refused, a command that only reads the script and a `Learned:` line in the reply refuse.
 - A lesson open for more than a day refuses with its kind. One that is judged or newer passes, and so does a session without work of its own.
