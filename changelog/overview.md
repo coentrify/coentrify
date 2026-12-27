@@ -4,7 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.10
 
-- [0.11.3](0.11.3.md) - the work toward 0.11.3
+- [0.11.3](0.11.3.md) - a check that refuses the go of a ticket whose kind has nothing accepted to follow, and one question per deciding ticket
 - [0.11.2](0.11.2.md) - words made on things as a person would, shots with a reason, lines backed by a page, colors judged as one family, a packed build whose files are all opened, and Room that leaves no run behind
 - [0.11.1](0.11.1.md) - feedback thought through before an answer, a story agreed by its events, controls that stay quiet, and pictures looked at whole before a pick
 - [0.11.0](0.11.0.md) - work taken apart down to its base and checked as early as it can be, lessons that reach the source, a desk for what waits for the director, and fun beside the stumbles of a walk
