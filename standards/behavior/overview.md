@@ -8,6 +8,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [A Cold Look Judges The Result: The Open Question](a-cold-look-judges-the-result-the-open-question.md) - three answers with how sure the judge is, from a question that names nothing and offers no choices
 - [A Few Before Many](a-few-before-many.md) - what many things will share is set up with the first of its kind and proven on a few, before the many are made
 - [A Go Before Work Elsewhere](a-go-before-work-elsewhere.md) - never start work in another project, or a session that outlives this one, without an explicit go. "Next is X" names only the topic. Projects come from the director's words, never a recent-folders list
+- [A Line Claims No Fact Without A Page](a-line-claims-no-fact-without-a-page.md) - a line in a product that states a fact rests on the page that holds the fact
 - [A Maybe Is A Trigger To Investigate](a-maybe-is-a-trigger-to-investigate.md) - an idea the director phrases with uncertainty gets investigated in the same pass, never parked
 - [A Name Describes Its Unit](a-name-describes-its-unit.md) - a name describes its unit clearly and precisely, neither too broad nor too narrow
 - [A Part Names What It Touches](a-part-names-what-it-touches.md) - a spec names what a part sits on, holds and meets, and a change is tried with those few, one layer up and one down
@@ -36,6 +37,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Don't Filter Data Without A Spec](dont-filter-data-without-a-spec.md) - never drop data unless the exclusion is specced and tested
 - [Don't Introduce Tech Debt](dont-introduce-tech-debt.md) - new code follows conventions even when neighbors don't. Fix what your change caused
 - [Every Product Is Made To Last](every-product-is-made-to-last.md) - high quality is the level from the first ask on, nothing is temporary unless the director says so, and slop is never made
+- [Every Shot Says What It Shows And Why](every-shot-says-what-it-shows-and-why.md) - two lines under each shot, slide or step, and one with no reason of its own goes
 - [Feature Workflow](feature-workflow.md) - plan -> doc -> laws -> spec -> failing e2e -> implement -> regression -> proof the director can verify
 - [Feedback Starts A Dive](feedback-starts-a-dive.md) - a remark on a story, a system or a feel is thought through and argued against before anything comes back, and a small fix stays quick
 - [File A Change With Coentrify](file-a-change-with-coentrify.md) - a contributor files a harness change that holds beyond its project, and creates the issue itself: one point per issue, without project details

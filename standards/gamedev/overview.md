@@ -100,6 +100,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Modeling Character Features](modeling-character-features.md) - a character's features built from their anatomical forms in a smooth union, their points laid on a closed surface and relaxed into the pockets, and poles kept where nothing deforms
 - [Own Icons](own-icons.md) - own icon sprite, named by concept, with a wiki index page
 - [Sprite Sheet Frames](sprite-sheet-frames.md) - read frame size and row order from the sheet's pixels
+- [Words On A Thing Are Made](words-on-a-thing-are-made.md) - for a game whose world holds signs, labels or other lettering: the surface, the way, the edge and the wear before the font
 
 ### Rigging And Animation
 

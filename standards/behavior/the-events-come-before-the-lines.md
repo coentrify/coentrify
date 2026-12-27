@@ -9,7 +9,7 @@ A scene with good lines looks finished. A reader judges the lines, and nobody no
 ## The Layers
 
 1. The events, in plain sentences.
-2. How the events are shown: the screens, the shots, the places.
+2. How the events are shown: the screens, the shots, the places ([Every Shot Says What It Shows And Why](every-shot-says-what-it-shows-and-why.md)).
 3. The lines, the texts and the pictures.
 
 - Each layer waits for a yes on the one above it, and is not drafted beside it ([Shift Left](shift-left.md)).

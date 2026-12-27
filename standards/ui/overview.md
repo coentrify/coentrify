@@ -7,6 +7,7 @@ The UI standards: components and styling.
 - [A Thumbnail Shows The Item Alone](a-thumbnail-shows-the-item-alone.md) - beside a large preview, a thumbnail shows the item and the preview the result, and a category has an icon and a word
 - [Accessible By Default](accessible-by-default.md) - every screen works by keyboard, by screen reader, in enough contrast and with less motion
 - [An Interactive Part Is Judged Live](an-interactive-part-is-judged-live.md) - the look in stills first, then the feel live, with every state, its time and its curve
+- [Colors Are Judged As One Family](colors-are-judged-as-one-family.md) - all colors on one sheet, side by side and alone, with what they share in words and in numbers
 - [Communicate State](communicate-state.md) - every state is visible, never let error look like empty
 - [Everything On A Screen Earns Its Place](everything-on-a-screen-earns-its-place.md) - a text says what the thing does, and each word, number, color and ornament helps the user or goes
 - [Never Obscure Information The User Needs](never-obscure-information-the-user-needs.md) - never collapse distinct states or offer ambiguous choices

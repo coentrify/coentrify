@@ -23,5 +23,6 @@ An agent writes a fact, then a comparison, then a punch line, and does it again 
 ## Related
 
 - [Dialog Holds No Figures](dialog-holds-no-figures.md)
+- [A Line Claims No Fact Without A Page](../behavior/a-line-claims-no-fact-without-a-page.md)
 - [Game Design Laws: Story](game-design-laws-story.md)
 - [Prose Style](../behavior/prose-style.md)

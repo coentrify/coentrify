@@ -22,7 +22,16 @@ A check run in the editor on the development machine never sees what the export 
 - A runtime read of a source asset by its file path, a model, a font or an image, fails in a build whose export packs only the imported resources.
 - A static check refuses such a read unless the export packs that file. How each engine packs, and the check that reads it, stand in the engine's module, such as [Godot Exports Pack What The Game Reads](../godot/godot-exports-pack-what-the-game-reads.md).
 
+## Every File Holds Something
+
+- The check inside the packed build loads each file the product asks for by name, and fails on one that is missing or empty.
+- A read that comes back empty says so. Code that swallows an empty file turns a missing sound into silence.
+- Code that reads a file by hand, past the engine's own loader, is found by a search, and gives its reason or goes.
+- A wait in the check is counted in time and never in frames alone, since a packed build draws faster than a test and gives up early.
+
 ## The Check
+
+- The check is proven with one file taken out of the pack ([Always Verify Before Reporting Done](../behavior/always-verify-before-reporting-done.md)).
 
 - The pipeline's run of the packed build exits non-zero on a failed round and names the platform, and the upload hangs on its exit code ([Gate Commits On Exit Codes](../commits/gate-commits-on-exit-codes.md)).
 - The engine's static check refuses a source asset read by its path, run with the project's other checks.
