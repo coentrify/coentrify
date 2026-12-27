@@ -8,7 +8,7 @@ An idea for how a product works fits in one sentence, so an agent answers it wit
 
 ## Before The Concepts
 
-- The director's earlier words on the idea are read in the request log first.
+- The director's earlier words on the idea are read in the request log first, from all days ([Search The Log Before Asking](search-the-log-before-asking.md)).
 - Known products that do something like it are looked up, with what their users say ([Research What No Standard Covers](research-what-no-standard-covers.md)).
 - An answer in the same minute says that the idea is noted and being worked out.
 

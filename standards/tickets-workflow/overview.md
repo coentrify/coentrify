@@ -20,6 +20,7 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [Stabilize Before Adding](stabilize-before-adding.md) - while stabilizing, only bugs and tweaks. New things go later
 - [The Builder](the-builder.md) - builds one story in a worktree of its own, ticket by ticket, until its landing, a rework getting a fresh builder
 - [The Conductor](the-conductor.md) - the conductor processes every message and builds nothing. The conductor speaks only when the director is needed, in the words of the product. Whatever it surfaces is filed first, and what stands in a ticket is never repeated
+- [The Desk](the-desk.md) - one list of what waits for the director to look at, listen to, read, play or record, an entry each, apart from the tickets and linked with them
 - [The Done Part](the-done-part.md) - the builder's Done part: a bullet per thing the user can now do, see or hear, each with proof the director opens or does: a capture, a video, a link or where to try it. Never case ids or a tests line. Then the Veto. A long Done part carries a mark
 - [The First Of A Kind Is Shown](the-first-of-a-kind-is-shown.md) - the director sees the design of what is new or matters most before its build, by a designer apart from the builder, and what repeats a kind lands under veto
 - [The Model Fits The Ticket](the-model-fits-the-ticket.md) - the first of a kind goes to the strongest model, since agents copy what stands, and what follows a good example to a simpler one

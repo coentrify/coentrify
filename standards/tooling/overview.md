@@ -25,3 +25,4 @@ The Tooling standards: development tools.
 - [Tooling Craft Terms](tooling-craft-terms.md) - the established terms of the crafts the Tooling standards cover, such as codemods, dependency management, docs site
 - [VitePress Wiki](vitepress-wiki.md) - the docs wiki on its own port, open at session start
 - [VitePress Wiki: A Large Wiki](vitepress-wiki-a-large-wiki.md) - no page carries the whole sidebar and git is read once, so a build stays fast as the wiki grows
+- [VitePress Wiki: Development](vitepress-wiki-development.md) - the open work shown from an epic to its stories to their tickets, never by type

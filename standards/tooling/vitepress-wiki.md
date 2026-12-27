@@ -8,7 +8,7 @@ The director reviews the docs, changelogs, captures and reels in the wiki while 
 
 ## Setup
 
-- The sidebar mirrors the docs folder tree ([Docs Folder Structure](../docs/docs-folder-structure.md)), generated, with no page listed by hand.
+- The sidebar mirrors the docs folder tree ([Docs Folder Structure](../docs/docs-folder-structure.md)), generated, with no page listed by hand. Development alone reads by epic, story and ticket ([VitePress Wiki: Development](vitepress-wiki-development.md)).
 - The root pages stand on top in the order they read, any other root page after them, so a new page never goes missing.
 - Every folder is a collapsed group. The known folders come in a set order, any other folder after them.
 - A sidebar group is never a page itself, since a group that links cannot be closed by clicking it again. A group's overview is the first item inside the dropdown, and reads Overview, so the group's name never repeats as its first item.

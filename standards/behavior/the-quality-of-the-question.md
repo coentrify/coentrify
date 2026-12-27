@@ -30,3 +30,4 @@ What we are after is the answer that fits the need.
 
 - [Understand The Need](understand-the-need.md)
 - [Fix The Root Cause](fix-the-root-cause.md)
+- [Search The Log Before Asking](search-the-log-before-asking.md)
