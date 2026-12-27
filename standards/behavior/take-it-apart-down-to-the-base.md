@@ -39,6 +39,7 @@ A branch has three ends, and no others.
 
 - The tree is written out under a heading Part Tree, each branch closed with its end.
 - The Part Tree Check, a base script in the tools, refuses a branch that stops with none ([Part Tree Check](../../tools/specs/part-tree-check.md)).
+- The Kind Check, a base script in the tools, refuses the go of a ticket whose kind has no accepted example, unless a ticket for the system of that kind comes first ([Kind Check](../../tools/specs/kind-check.md)).
 - Somebody who did not write the tree asks the question once more of each end, before the first part is built.
 
 ## In Proportion
