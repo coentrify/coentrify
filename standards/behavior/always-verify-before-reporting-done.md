@@ -13,6 +13,7 @@ Done means it works, and only the matching check shows that.
 - A check written for a task is trusted only once it has failed on a fault planted in a scratch copy, such as the code before the fix or a prop moved into the body, since a check that has only passed may test nothing.
 - The report names the planted fault and the failure it gave.
 - A check of something missing first shows that everything around the missing thing stands. A first red run is read with one question: what else would make this check fail?
+- A list, an inbox or a count is looked at empty and with something in it, since an empty list and a broken one look the same. The something is added while the product runs, the way a user would add it, and the proof names it.
 - If no automated check exists for the change, name what is being skipped and why, so the director can decide whether to verify manually.
 - Never frame the absence of a browser preview as a reason to skip verification.
 - Each claim in a report says how it is known, in one word:

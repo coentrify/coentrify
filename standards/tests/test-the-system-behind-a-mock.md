@@ -13,6 +13,11 @@ A test against a mock says nothing about the system behind it.
 - Every manual run gets a dated page in `docs/records/manual-tests/`, named `<date>-<system>.md`.
 - A manual run's page lists the ids that were run, each with its outcome.
 
+## Sample Output
+
+- Sample output of another program, such as a line of a log, is a mock as well. A test takes its sample from a real run of that program, never from memory.
+- A new check runs once on the real project before it is trusted. What it finds is held against what is known to be there, and the report names how many it found.
+
 ## Related
 
 - [Develop Against Mocks](../tooling/develop-against-mocks.md)

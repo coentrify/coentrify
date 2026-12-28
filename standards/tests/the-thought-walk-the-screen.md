@@ -27,7 +27,8 @@ Checks prove the parts, and all of them can be green while a newcomer stands los
 - Each step of the product, with the turn it was done at.
 - Each place the player was stuck: the turns, what the player believed the screen said, and what got it out.
 - What looked broken, and what pleased.
-- A score out of 10, with the one thing that would raise it by one, and the two closing questions ([Signals](the-thought-walk-signals.md#the-closing-questions)).
+- The answers to the two closing questions ([Signals](the-thought-walk-signals.md#the-closing-questions)).
+- No score and no first mend is asked for ([Two Reports](the-thought-walk-two-reports.md)).
 
 ## Reading The Result
 
