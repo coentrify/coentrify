@@ -9,7 +9,7 @@ The work toward 0.12.1.
 
 ## Checks The Filings Ask For
 
-- A base script builds the desk's list from its entries, refuses an entry with a missing field or no link back, and names an answer left alone for a day ([515](https://github.com/coentrify/coentrify/issues/515)).
+- A base script builds the studio's list from its entries, refuses an entry with a missing field or no link back, and names an answer left alone for a day ([515](https://github.com/coentrify/coentrify/issues/515)).
 - A base script reads the attack and the loudness of each interface sound ([524](https://github.com/coentrify/coentrify/issues/524)).
 - A bug's branch that adds a new asset, a new component or a page of its kind is refused, with the hint to give the new thing a ticket.
 - The landing script names a long check run under way on another branch before it lands one.

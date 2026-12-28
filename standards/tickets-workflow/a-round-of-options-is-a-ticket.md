@@ -11,7 +11,7 @@ A ticket that waits for a pick stays open for days, holds its builder and takes 
 - The ticket answers one question ([A Deciding Ticket Answers One Question](a-deciding-ticket-answers-one-question.md)), such as "how does the harbor feel at night?"
 - The options are its product, three as a rule, as far apart as the thing is open ([Concepts Come Before The Design](../behavior/concepts-come-before-the-design.md#how-far-apart)).
 - Each option is documented on the ticket, so an agent that never saw the round can go on from any of them: what it is, how it is made, and what it would ask for next.
-- The options stand on [The Desk](the-desk.md) as one entry. The builder is then free, and nothing is held open.
+- The options stand on [The Studio](the-studio.md) as one entry. The builder is then free, and nothing is held open.
 
 ## The Answer Starts The Next
 
@@ -31,7 +31,7 @@ A ticket that waits for a pick stays open for days, holds its builder and takes 
 
 - A pick below the level of [Design Control](../behavior/design-control.md) is made by the agent, under veto, and the chain goes on at once in the same way.
 - Several chains run side by side, so one waiting pick stops one chain alone. What its answer does not decide goes on ([The Work Goes On By Itself](the-work-goes-on-by-itself.md#going-on)).
-- With more than three rounds waiting on the desk no new one is started, since options go stale. The agents then build what is decided.
+- A round never rests on a pick that is still open, since its options go stale with the answer. Any number of other rounds can wait at once, and the studio shows them one at a time.
 
 ## Example
 

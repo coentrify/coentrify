@@ -13,8 +13,8 @@ The base script of a hook that refuses the start of a builder while finished wor
 
 - The script reads the local branches against the trunk, apart from the trunk itself and the branches `promoted` names.
 - A ticket is finished once its Done part holds a Proof with something in it.
-- A branch waits once it holds a finished ticket the trunk's copy does not show as finished, and its story has no other ticket with a go left to build.
-- A branch whose story still has a ticket to build is at work, and holds nothing up.
+- A branch waits once it holds a finished ticket the trunk's copy does not show as finished, whatever else its story still holds.
+- A branch is at work, and holds nothing up, while somebody builds another ticket of the story on it. Such a ticket has its go, is not finished, and names an agent in the working tree that also holds the finished one, or has begun on the branch: a commit there carries its id or changes its page.
 - A landed branch waits no more, its commits squashed and its ticket archived included, since the trunk's copy of the ticket is finished.
 - A ticket with a reason in its `aside` field sets its branch aside. The field counts in the working tree before its commit.
 
@@ -55,7 +55,8 @@ The base script of a hook that refuses the start of a builder while finished wor
 ## The Check
 
 - One finished branch refuses the next builder, naming the branch, the ticket, `aside:` and the standard, with exit code 2.
-- A branch whose story has another ticket with a go to build refuses nothing. A ticket without a go, or of another story, changes nothing, and a ticket outside a story waits by itself.
+- A branch waits also while its story has another ticket with a go to build, and refuses nothing once an agent has begun that one on the branch, or holds both.
+- A ticket of the story at work on another branch, or begun by an agent that is gone, holds no landing up. A ticket without a go, or of another story, changes nothing, and a ticket outside a story waits by itself.
 - An empty Done part, one with an empty Proof and one with a lone dash are not finished.
 - A branch landed by a squash refuses nothing once the trunk moved on and archived its ticket.
 - `aside: main is red` on the trunk's ticket lets a builder start, and an empty `aside:` does not.

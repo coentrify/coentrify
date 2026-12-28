@@ -79,3 +79,23 @@ test('by hand it lists each kind with its example, or what it still lacks', () =
   assert.match(output, /case: no accepted example/);
   assert.match(output, /hand: made by DOCS-4/);
 });
+
+const SECOND = `${FOLDER}/docs-5-dials-again.md`;
+
+test('a second ticket for the system of one kind refuses, and names the first', () => {
+  project.commit({ [SYSTEM]: ticket({ id: 'DOCS-4', system: 'dial' }) });
+  const result = check({ [SECOND]: ticket({ id: 'DOCS-5', system: 'dial' }) });
+  assert.equal(result.status, 1);
+  assert.match(result.output, /DOCS-5.*dial.*DOCS-4.*One Line Per Kind/s);
+  assert.equal(check({ [SECOND]: ticket({ id: 'DOCS-5', system: 'hand' }) }).status, 0, 'another kind');
+});
+
+test('the steps of one system pass, each waiting on the one before it', () => {
+  project.commit({ [SYSTEM]: ticket({ id: 'DOCS-4', system: 'dial' }), [SECOND]: ticket({ id: 'DOCS-5', system: 'dial', go: '', waits: '- DOCS-4' }) });
+  assert.equal(check({ [`${FOLDER}/docs-6.md`]: ticket({ id: 'DOCS-6', system: 'dial', waits: '- DOCS-5' }) }).status, 0);
+});
+
+test('the list names what is asked of a kind and not made yet', () => {
+  project.commit({ [PAGE]: page(), [CLOCK]: ticket({ kind: 'dial' }), 'docs/development/archive/feat-8.md': ticket({ id: 'FEAT-8', kind: 'dial' }) });
+  assert.match(project.run('kind-check.mjs', '--list').output, /^dial: \S+harbor-dial\.md, asked for: FEAT-9 A Clock$/m);
+});

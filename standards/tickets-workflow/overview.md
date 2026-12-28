@@ -16,6 +16,7 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [Making And Using Are Separate Tickets: Adding To A Thing](making-and-using-are-separate-tickets-adding-to-a-thing.md) - an addition goes through the questions the thing went through, in the thing's own language, never a switch for one page
 - [Making And Using Are Separate Tickets: From An Ask To The First Ticket](making-and-using-are-separate-tickets-from-an-ask-to-the-first-ticket.md) - an ask for a number of things becomes a tree of tickets first, and the work starts at the lowest part
 - [Making And Using Are Separate Tickets: One Layer At A Time](making-and-using-are-separate-tickets-one-layer-at-a-time.md) - an ask is taken apart layer by layer down to what stands or a decision, only what needs an open answer waits, and a thing missed mid-build gets a stand-in and a ticket
+- [One Line Per Kind](one-line-per-kind.md) - what the work asks of one kind goes into one line, its reference first, so three things at once never invent the same part three times
 - [Processing The Ideas](processing-the-ideas.md) - raw ideas wait in a dump in docs/ideas, with a page per category, sorted by phase, and are processed per topic once their phase is next
 - [Ready Work Goes First](ready-work-goes-first.md) - no builder starts while a finished branch waits to land, and one branch at a time plays its full run
 - [Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md) - large work is split wherever each piece can be checked alone, each hands over to the next at once, and ceremony is paid once per story
@@ -23,12 +24,12 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [Stabilize Before Adding](stabilize-before-adding.md) - while stabilizing, only bugs and tweaks. New things go later
 - [The Builder](the-builder.md) - builds one story in a worktree of its own, ticket by ticket, until its landing, a rework getting a fresh builder
 - [The Conductor](the-conductor.md) - the conductor processes every message and builds nothing. The conductor speaks only when the director is needed, in the words of the product. Whatever it surfaces is filed first, and what stands in a ticket is never repeated
-- [The Desk](the-desk.md) - one list of what waits for the director to look at, listen to, read, play or record, an entry each, apart from the tickets and linked with them
 - [The Done Part](the-done-part.md) - the builder's Done part: a bullet per thing the user can now do, see or hear, each with proof the director opens or does: a capture, a video, a link or where to try it. Never case ids or a tests line. Then the Veto. A long Done part carries a mark
 - [The First Of A Kind Is Shown](the-first-of-a-kind-is-shown.md) - the director sees the design of what is new or matters most before its build, by a designer apart from the builder, and what repeats a kind lands under veto
 - [The Model Fits The Ticket](the-model-fits-the-ticket.md) - the first of a kind goes to the strongest model, since agents copy what stands, and what follows a good example to a simpler one
 - [The Release Pull Request](the-release-pull-request.md) - what is in a version that goes live, a short summary above its commits, and the director's merge as the gate
 - [The Skill Profile](the-skill-profile.md) - what agents do well and badly, a line per kind, and the way it is made: by which model, by a person, found or bought, or always shown to the director
+- [The Studio](the-studio.md) - one place for what waits for the director to look at, listen to, read, play or record, one entry at a time with its context, the one that sets the most work free first
 - [The Work Goes On By Itself](the-work-goes-on-by-itself.md) - a go for a goal covers the tickets it needs, a question holds up only what its answer decides, and nobody asks whether to go on
 - [Ticket Template](ticket-template.md) - a ticket is one file of sections that each answer one question. The sections each type carries, the front matter fields, the file layout
 - [What Is Built Next](what-is-built-next.md) - one order for all that waits, read off the tickets by code: a new message is taken in at once and waits its turn, unless the director asks for it now

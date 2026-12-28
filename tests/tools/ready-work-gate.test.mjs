@@ -48,10 +48,32 @@ test('one finished branch refuses the next builder, and names what waits and the
   assertRefused(builder(), 'story-1', 'FEAT-1', 'aside:', 'Ready Work Goes First');
 });
 
-test('a branch whose story still has a ticket with its go to build is at work, and refuses nothing', () => {
+const AT_ONE = { fields: 'size: small\nagent: builder-1\n' };
+
+test('a finished ticket waits to land, also while its story has more to build', () => {
   setUp({ 'FEAT-1': {}, 'FEAT-2': {} });
   build('story-1', { 'FEAT-1': { done: DONE } });
-  assert.equal(builder().status, 0);
+  assertRefused(builder(), 'story-1: FEAT-1');
+});
+
+test('a branch is at work while somebody builds the next ticket on it, and refuses nothing', () => {
+  setUp({ 'FEAT-1': AT_ONE, 'FEAT-2': AT_ONE });
+  build('story-1', { 'FEAT-1': { ...AT_ONE, done: DONE } });
+  assert.equal(builder().status, 0, 'the same builder holds the next ticket');
+  project.remove();
+  setUp({ 'FEAT-1': {}, 'FEAT-2': AT_ONE });
+  build('story-1', { 'FEAT-1': { done: DONE }, 'FEAT-2': { ...AT_ONE, done: '\nBegun.\n' } });
+  assert.equal(builder().status, 0, 'the next ticket has begun on the branch');
+});
+
+test('a ticket of the story at work on another branch, or begun by an agent that is gone, holds no landing up', () => {
+  setUp({ 'FEAT-1': {}, 'FEAT-2': AT_ONE });
+  build('feat-1', { 'FEAT-1': { done: DONE } });
+  assertRefused(builder(), 'feat-1');
+  project.remove();
+  setUp({ 'FEAT-1': {}, 'FEAT-2': {} });
+  build('story-1', { 'FEAT-1': { done: DONE }, 'FEAT-2': { done: '\nBegun.\n' } });
+  assertRefused(builder(), 'story-1');
 });
 
 test('a ticket of the story without a go, or of another story, holds nothing up', () => {

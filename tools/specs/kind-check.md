@@ -12,7 +12,7 @@ The base script of a hook that refuses the go of a ticket whose kind of thing ha
 ## The Base Script
 
 - `node node_modules/coentrify/src/tools/scripts/kind-check.mjs` runs as a step of the pre-commit hook, in a project on the tickets workflow. An update brings every change to the script.
-- `kind-check.mjs --list` prints each kind the docs know with its accepted example, the ticket that makes its system, or that it has neither.
+- `kind-check.mjs --list` prints each kind the docs know with its accepted example, the ticket that makes its system, or that it has neither, and the open tickets that ask for one.
 - A project that needs a check of its own marks `kind-check` as `customized` under `checks` in `coentrify.json`. An update then reports each change to the base script.
 - The cases under The Check run against the base script in coentrify's own tests.
 
@@ -26,6 +26,7 @@ The base script of a hook that refuses the go of a ticket whose kind of thing ha
 
 - The check reads the tickets a commit gives their go. A ticket that had its go in the last commit is left alone, so a project is asked at its next go and never for its past.
 - Each kind of the ticket needs an accepted example that is there, or a ticket under the ticket's own Depends On that makes the kind's system.
+- A second open ticket for the system of one kind refuses at its go, unless one of the two waits on the other, so the steps of one system pass ([One Line Per Kind](../../standards/tickets-workflow/one-line-per-kind.md)).
 - An archived system ticket does not count: its work is over, and the kind's page has to show the example it led to.
 - A feature or a game ticket with no `kind` and no `system` refuses. A ticket of another type is asked only for the kinds it names.
 - The check cannot tell whether somebody accepted the example. The kind's page gets its `example` once the director's yes or a verdict under veto stands.
@@ -40,4 +41,6 @@ The base script of a hook that refuses the go of a ticket whose kind of thing ha
 - A feature with no kind refuses, and `none`, a system ticket, a bug with no kind and a ticket with no go pass.
 - A ticket that had its go before passes, also once it is moved.
 - An archived ticket and a project on another workflow pass.
+- A second ticket for the system of dials refuses and names the first. A third step that waits on the second, which waits on the first, passes.
+- The list names the open tickets that ask for a kind, and no archived one.
 - The list names the example, the ticket or what is missing for each kind.

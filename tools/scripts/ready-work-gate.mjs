@@ -8,7 +8,7 @@
 //
 // It reads workflow, trunk, promoted and folders.docs in coentrify.json, and stays silent unless the project is
 // on the tickets workflow. A branch waits once a ticket on it has a Done part with a Proof that the trunk lacks,
-// and no other ticket of its story with a go is left to build. A ticket's aside field, with a reason, sets its
+// and nobody builds another ticket of its story on it. A ticket's aside field, with a reason, sets its
 // branch aside. A launch passes that starts no builder, or whose input names the work that waits.
 //
 // It then reads the size of each ticket the launch names, and of each ticket of a story it names, that has its go
@@ -22,11 +22,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { ticketIds } from './agent-field-reminder.mjs';
 import { Exit } from './exit.mjs';
-import { inLine, lineOf } from './next-work.mjs';
-import { PARENT, git, isFinished, isSmall, lines, ticketOf, ticketsOfBranches, ticketsWith } from './tickets.mjs';
+import { inLine, lineOf, list } from './next-work.mjs';
+import { PARENT, isFinished, isSmall, ticketsWith, waiting } from './tickets.mjs';
 
 const TICKETS = 'tickets';
-const TRUNK = 'main';
 const REFUSED = 2;
 const BUILDERS = 3;
 const ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)(?:-\d+)?\b/i;
@@ -34,41 +33,6 @@ const NUMBERED_ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|review
 
 // The matcher a project wires the hook under: the Agent tool, and the start of a session of its own.
 export const MATCHER = 'Agent|Task|mcp__.*(start_session|create_session)';
-
-// The branches that wait to land, each with its finished tickets and their stories.
-export function waiting(config) {
-  const trunk = `refs/heads/${config.trunk ?? TRUNK}`;
-  const folder = `${config.folders?.docs ?? 'docs'}/development`;
-  if (git('rev-parse', '--verify', '--quiet', trunk) === '') {
-    return [];
-  }
-  const passed = [trunk, ...(config.promoted ?? []).map((name) => `refs/heads/${name}`)];
-  const branches = ticketsOfBranches(folder);
-  const known = new Map();
-  for (const ticket of branches.get(trunk)) {
-    known.set(ticket.id, [...(known.get(ticket.id) ?? []), ticket]);
-  }
-  const settled = new Map();
-  const isOpen = ({ id }) => {
-    if (!settled.has(id)) {
-      const onTrunk = known.get(id) ?? [];
-      settled.set(id, onTrunk.some(({ aside, done }) => aside || done) || ticketsWith(`id: ${id}`, folder).some(({ aside }) => aside));
-    }
-    return !settled.get(id);
-  };
-  return lines(git('for-each-ref', '--format=%(refname)', `--no-merged=${trunk}`, 'refs/heads'))
-    // Only a branch with a finished ticket the trunk lacks is compared with the trunk, since each comparison is a call to git.
-    .filter((ref) => !passed.includes(ref) && branches.get(ref).some((ticket) => ticket.done && !ticket.aside && isOpen(ticket)))
-    .flatMap((ref) => {
-      const tickets = lines(git('diff', '--name-only', '--diff-filter=d', `${trunk}...${ref}`, '--', folder))
-        .filter((path) => path.endsWith('.md'))
-        .map((path) => ticketOf(git('show', `${ref}:${path}`)))
-        .filter((ticket) => ticket?.done && !ticket.aside && isOpen(ticket));
-      const stories = [...new Set(tickets.map(({ story }) => story).filter(Boolean))];
-      const isAtWork = stories.some((story) => branches.get(ref).some((ticket) => ticket.story === story && ticket.go && !ticket.done));
-      return tickets.length > 0 && !isAtWork ? [{ branch: ref.replace('refs/heads/', ''), tickets: tickets.map(({ id }) => id), stories }] : [];
-    });
-}
 
 // The tickets a launch names, and those of each story it names, each once.
 function ticketsOf(named, folder) {
@@ -93,8 +57,6 @@ export function startsBuilder({ name, title, description, prompt }) {
   const brief = String(prompt ?? '').trimStart().split('\n')[0].match(NUMBERED_ROLE)?.[1];
   return [...roles, brief].find(Boolean)?.toLowerCase() === 'builder';
 }
-
-const list = (found) => found.map(({ branch, tickets }) => `- ${branch}: ${tickets.join(', ')}`).join('\n');
 
 function refuse(reason) {
   console.error(reason);
@@ -140,7 +102,7 @@ function hook(config) {
         'Only the director raises `builders` in coentrify.json (Agent Roles, How Many).',
     );
   }
-  const line = inLine(folder);
+  const line = inLine(folder, config);
   const place = line.findIndex(({ tickets }) => tickets.some(({ id }) => given.some((ticket) => ticket.id === id)));
   if (place >= most) {
     refuse(

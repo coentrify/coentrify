@@ -8,7 +8,7 @@ One director wants quiet and a list to work off. Another likes to be asked, and 
 
 ## The Settings
 
-- `desk` - the default. What needs the director waits on its ticket or on [The Desk](../tickets-workflow/the-desk.md), and the chat names the one that holds up most work.
+- `studio` - the default. What needs the director waits on its ticket or in [The Studio](../tickets-workflow/the-studio.md), and the chat names the one that holds up most work.
 - `questions` - the agent leads and asks each choice that is the director's in the chat, in full, one per message ([How The Director Talks: One Choice Per Message](how-the-director-talks-one-choice-per-message.md)).
 - `stream` - the director talks in loose words, and the agent turns each message into work with no question back ([How The Director Talks: In A Stream](how-the-director-talks-in-a-stream.md)).
 
@@ -16,7 +16,7 @@ One director wants quiet and a list to work off. Another likes to be asked, and 
 
 - What is the director's to decide follows [Design Control](design-control.md) at each setting. Here stands only how it reaches the director.
 - The director changes the setting by asking: "ask me things" is `questions`, and "just build what I say" is `stream`.
-- An evening of talk in a project on `desk` needs no setting. The agent goes along for that session.
+- An evening of talk in a project on `studio` needs no setting. The agent goes along for that session.
 
 ## Related
 

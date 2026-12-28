@@ -5,12 +5,15 @@
 //
 // Run from the root of a project on the tickets workflow. It reads the tickets that have their go, no Proof, no agent,
 // no aside, no Question and no To Refine. A story stands once, by the best of its tickets, and a ticket outside a story
-// by itself. A story whose page names a story under Depends On that has not landed is left out. The order: a priority
+// by itself. Finished work that waits to land stands above the line. A story whose page names a story or a ticket under
+// Depends On that has not landed is held back, and so is a ticket outside a story. What is held back stands below the
+// line with what it waits on: a story waited on holds while a ticket of it with its go is open, or nothing of it is
+// finished. The order: a priority
 // of now that names the director's log entry or a red trunk, a story that has begun, the priority, a bug before the
 // rest, what the most stories wait on, and the oldest go. A ticket that is not small keeps its place and is marked to be cut first.
 import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
-import { PARENT, dependsOn, git, isFinished, isSmall, lines, ticketsWith } from './tickets.mjs';
+import { PARENT, begunOn, dependsOn, git, isFinished, isSmall, lines, ticketsWith, waiting } from './tickets.mjs';
 
 const PRIORITIES = ['now', 'high', 'medium', 'low'];
 const MEDIUM = PRIORITIES.indexOf('medium');
@@ -26,49 +29,78 @@ function rank(ticket) {
   return place === -1 ? MEDIUM : place;
 }
 
-// The stories each story's page waits on.
+// What each story's page waits on.
 function waitsOf(folder) {
   const pages = lines(git('grep', '-l', '-E', '--untracked', `^${PARENT_ID}[[:space:]]*$`, '--', folder)).filter((path) => existsSync(path));
   return new Map(pages.map((path) => {
     const text = readFileSync(path, 'utf8');
-    return [text.match(/^id:[ \t]*(\S+)/m)[1], dependsOn(text).filter((id) => PARENT.test(id))];
+    return [text.match(/^id:[ \t]*(\S+)/m)[1], dependsOn(text)];
   }));
 }
 
-// The work that waits for a builder, in its order: each story or ticket with the tickets left to build in it.
-export function inLine(folder) {
+// The tickets that hold back what waits on a story or a ticket. An empty list is a story with nothing finished yet, and
+// undefined holds nothing.
+function holdersOf(id, all) {
+  if (!PARENT.test(id)) {
+    return all.some((ticket) => ticket.id === id && !ticket.done) ? [id] : undefined;
+  }
+  // A rework redoes what has landed, so it holds nothing.
+  const tickets = all.filter(({ story, rework }) => story === id && !rework);
+  const open = tickets.filter(({ done, go }) => !done && go).map((ticket) => ticket.id);
+  return open.length > 0 || (tickets.length > 0 && !tickets.some(({ done }) => done)) ? open : undefined;
+}
+
+// The work with its go: in line for a builder, in its order, and held back with what it waits on. Each is a story or a
+// ticket with the tickets left to build in it.
+export function workOf(folder, config) {
   const all = ticketsWith('id: *[A-Z]+-[0-9]+', folder);
   const waits = waitsOf(folder);
-  // A blocker has landed once each of its tickets is finished on the trunk, a rework apart.
-  const unfinished = new Set(all.filter(({ done, rework }) => !done && !rework).map(({ story }) => story).filter(Boolean));
   const ready = all.filter(({ done, go, aside, isHeld }) => !done && go && !aside && !isHeld);
   const finished = new Set(ready.filter((ticket) => isFinished(ticket, folder)));
   const begun = new Set([...all.filter(({ done }) => done), ...finished].map(({ story }) => story).filter(Boolean));
-  const waitedOn = (name) => [...waits.values()].filter((ids) => ids.includes(name)).length;
+  const waitedOn = (name, tickets) => [...waits.values()].filter((ids) => ids.includes(name) || tickets.some(({ id }) => ids.includes(id))).length;
   const groups = new Map();
   for (const ticket of ready.filter((one) => !finished.has(one))) {
     const name = ticket.story ?? ticket.id;
     groups.set(name, [...(groups.get(name) ?? []), ticket]);
   }
   const best = (tickets, value) => tickets.map(value).toSorted((one, other) => (one < other ? -1 : Number(one > other)))[0];
-  return [...groups]
-    .filter(([name, tickets]) => !tickets.some(({ agent }) => agent) && !(waits.get(name) ?? []).some((id) => unfinished.has(id)))
-    .map(([name, tickets]) => ({
+  const free = [...groups].filter(([, tickets]) => !tickets.some(({ agent }) => agent)).map(([name, tickets]) => {
+    const names = PARENT.test(name) ? waits.get(name) ?? [] : tickets[0].dependsOn;
+    return { name, tickets, waitsOn: names.map((id) => ({ id, holders: holdersOf(id, all) })).filter(({ holders }) => holders) };
+  });
+  const line = free
+    .filter(({ waitsOn }) => waitsOn.length === 0)
+    .map(({ name, tickets }) => ({
       name,
       tickets,
-      key: [best(tickets, rank) === 0 ? 0 : 1, begun.has(name) ? 0 : 1, best(tickets, rank), tickets.some(({ id }) => BUG.test(id)) ? 0 : 1, -waitedOn(name), best(tickets, ({ since }) => since), name],
+      branches: [...new Set(tickets.flatMap(({ id }) => begunOn(config).get(id) ?? []))],
+      key: [best(tickets, rank) === 0 ? 0 : 1, begun.has(name) ? 0 : 1, best(tickets, rank), tickets.some(({ id }) => BUG.test(id)) ? 0 : 1, -waitedOn(name, tickets), best(tickets, ({ since }) => since), name],
     }))
     .toSorted((one, other) => {
       const at = one.key.findIndex((value, index) => value !== other.key[index]);
       return at === -1 ? 0 : one.key[at] < other.key[at] ? -1 : 1;
     });
+  return { line, held: free.filter(({ waitsOn }) => waitsOn.length > 0) };
+}
+export const inLine = (folder, config) => workOf(folder, config).line;
+
+// The lines that show the branches that wait to land.
+export const list = (found) => found.map(({ branch, tickets }) => `- ${branch}: ${tickets.join(', ')}`).join('\n');
+
+// The line that shows what one story or ticket is held back by.
+function heldLineOf({ name, tickets, waitsOn }) {
+  const count = PARENT.test(name) ? `, ${tickets.length} ${tickets.length === 1 ? 'ticket' : 'tickets'}` : '';
+  const why = waitsOn.map(({ id, holders }) => (PARENT.test(id) ? `${id} (${holders.join(', ') || 'nothing finished yet'})` : id));
+  return `- ${name}${count}: waits on ${why.join(', ')}`;
 }
 
 // The line that shows one place in the order.
-export function lineOf({ name, tickets }, index) {
+export function lineOf({ name, tickets, branches }, index) {
   const notes = [
     ...(tickets.length > 1 || tickets[0].id !== name ? [tickets.map(({ id }) => id).join(', ')] : []),
     ...(tickets.some((ticket) => !isSmall(ticket)) ? [`cut it first: ${tickets.filter((ticket) => !isSmall(ticket)).map(({ id, size }) => `${id} is ${size ?? 'of no size'}`).join(', ')}`] : []),
+    ...(branches.length > 0 ? [`begun on ${branches.join(', ')}`] : []),
     ...tickets.filter(isBareNow).map(({ id }) => `${id} says now and names no log entry of the director's`),
   ];
   return `${index + 1}. ${name}${notes.length > 0 ? ` - ${notes.join(' - ')}` : ''}`;
@@ -76,6 +108,12 @@ export function lineOf({ name, tickets }, index) {
 
 if (isEntryPoint(import.meta.url)) {
   const config = existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {};
-  const line = inLine(`${config.folders?.docs ?? 'docs'}/development`);
-  console.log(line.length > 0 ? line.map(lineOf).join('\n') : 'Nothing with its go waits for a builder.');
+  const { line, held } = workOf(`${config.folders?.docs ?? 'docs'}/development`, config);
+  const found = waiting(config);
+  const parts = [
+    ...(found.length > 0 ? [`Lands first:\n${list(found)}`] : []),
+    ...(line.length > 0 ? [line.map(lineOf).join('\n')] : []),
+    ...(held.length > 0 ? [`Held back:\n${held.map(heldLineOf).join('\n')}`] : []),
+  ];
+  console.log(parts.join('\n\n') || 'Nothing with its go waits for a builder.');
 }

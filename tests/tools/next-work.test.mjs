@@ -136,6 +136,57 @@ test('a blocker finished on its branch alone has not landed, so the story still 
   assert.deepEqual(order(), []);
 });
 
+const WAITS = { go: '', size: '', waits: '- [STORY-3](/tickets/STORY-3), for its map' };
+
+test('a story held back is named with what it waits on and what stands behind it', () => {
+  setUp({ 'FEAT-5': { story: 'STORY-2' }, 'FEAT-6': { story: 'STORY-2' }, 'FEAT-7': { story: 'STORY-3', agent: 'builder-1' }, 'STORY-2': WAITS });
+  assert.deepEqual(order(), []);
+  assert.match(next(), /Held back:\n- STORY-2, 2 tickets: waits on STORY-3 \(FEAT-7\)/);
+  assert.doesNotMatch(next(), /nothing with its go/i);
+});
+
+test('a ticket without a go holds nothing up once the story waited on gave something, and a story that gave nothing holds', () => {
+  setUp({ 'FEAT-6': { story: 'STORY-2' }, 'FEAT-7': { story: 'STORY-3', body: DONE }, 'FEAT-8': { story: 'STORY-3', go: '' }, 'STORY-2': WAITS });
+  assert.deepEqual(order(), ['STORY-2']);
+  assert.doesNotMatch(next(), /held back/i);
+  project.remove();
+  setUp({ 'FEAT-6': { story: 'STORY-2' }, 'FEAT-8': { story: 'STORY-3', go: '' }, 'STORY-2': WAITS });
+  assert.deepEqual(order(), []);
+  assert.match(next(), /STORY-2, 1 ticket: waits on STORY-3 \(nothing finished yet\)/);
+});
+
+test('a story, and a ticket outside a story, can wait on one ticket alone', () => {
+  const pages = (body) => ({
+    'FEAT-6': { story: 'STORY-2' }, 'STORY-2': { ...WAITS, waits: '- [FEAT-7](/tickets/FEAT-7), for its map' }, 'FEAT-9': { waits: '- [FEAT-7](/tickets/FEAT-7), for its map' },
+    'FEAT-7': { story: 'STORY-3', body, go: '2026-10-25#1000' }, 'FEAT-8': { story: 'STORY-3', agent: 'builder-1' },
+  });
+  setUp(pages(''));
+  assert.deepEqual(order(), []);
+  assert.match(next(), /STORY-2, 1 ticket: waits on FEAT-7\n- FEAT-9: waits on FEAT-7/);
+  project.remove();
+  setUp(pages(DONE));
+  assert.deepEqual(order(), ['FEAT-9', 'STORY-2']);
+});
+
+test('finished work that waits to land stands above the line, with its branch', () => {
+  setUp({ 'FEAT-1': { story: 'STORY-1' }, 'FEAT-2': { story: 'STORY-1' } });
+  project.git('switch', '-q', '-c', 'story-1');
+  project.commit({ [at('FEAT-1')]: page('FEAT-1', { story: 'STORY-1', body: DONE }) });
+  project.git('switch', '-q', 'main');
+  assert.match(next(), /^Lands first:\n- story-1: FEAT-1\n\n1\. STORY-1 - FEAT-2/);
+});
+
+test('a ticket begun on a branch by an agent that is gone says where its work stands', () => {
+  setUp({ 'FEAT-1': {}, 'FEAT-2': {}, 'FEAT-20': {} });
+  project.git('switch', '-q', '-c', 'the-map');
+  project.write('src/map.txt', 'half');
+  project.git('add', '-A');
+  project.git('commit', '-q', '-m', 'feat(FEAT-2): half a map');
+  project.git('switch', '-q', 'main');
+  assert.match(next(), /FEAT-2 - begun on the-map/);
+  assert.equal(next().match(/begun on/g).length, 1);
+});
+
 // A grown project: 80 tickets wait, and 400 branches each left the trunk at a commit of its own. The first ten finish a ticket.
 function grow() {
   setUp(Object.fromEntries(Array.from({ length: 80 }, (_, index) => [`FEAT-${index + 1}`, { go: `2026-10-23#${1000 + index}` }])));

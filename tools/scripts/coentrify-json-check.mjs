@@ -30,7 +30,7 @@ const TRACKED = 'tracked';
 const CHOICES = ['automatic', 'review'];
 const CHOICE_KEYS = ['healing', 'filing', 'update', 'push'];
 const LEVELS = ['direction', 'concept', 'system', 'thing', 'detail'];
-const TALKS = ['desk', 'questions', 'stream'];
+const TALKS = ['studio', 'questions', 'stream'];
 // What a project wrote as its agency up to 0.11, and what says the same now.
 const AGENCIES = {
   manual: { designControl: 'thing' },

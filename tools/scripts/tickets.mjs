@@ -12,6 +12,9 @@ const EMPTY = /^[\s`-]*$/;
 const SMALL = /^small\b/i;
 const PATIENCE = 3000;
 const FOLDER = '40000 ';
+const TRUNK = 'main';
+const HEADS = 'refs/heads/';
+const SCOPE = /^\w+\(([A-Z]+-\d+)\)/;
 const UNCUT = /\buncut:.*[\p{L}\p{N}]/iu;
 
 // What git prints, or nothing where it finds nothing or knows no such name.
@@ -111,3 +114,63 @@ export function isFinished({ id, done }, folder) {
 
 // Whether a ticket is small, or its size says why it cannot be cut.
 export const isSmall = ({ size = '' }) => SMALL.test(size) || UNCUT.test(size);
+
+// The branches whose own commits are made for a ticket, by the ticket's id. A commit names its ticket in its scope.
+let begun;
+export function begunOn(config) {
+  if (begun === undefined) {
+    begun = new Map();
+    const passed = [config.trunk ?? TRUNK, ...(config.promoted ?? [])];
+    for (const line of lines(git('log', '--format=%S %s', '--branches', '--not', `${HEADS}${passed[0]}`))) {
+      const [ref, ...subject] = line.split(' ');
+      const id = subject.join(' ').match(SCOPE)?.[1];
+      const name = ref.replace(HEADS, '');
+      if (id !== undefined && !passed.includes(name) && !begun.get(id)?.includes(name)) {
+        begun.set(id, [...(begun.get(id) ?? []), name]);
+      }
+    }
+  }
+  return begun;
+}
+
+// The branches that wait to land, each with its finished tickets and their stories.
+export function waiting(config) {
+  const trunk = `refs/heads/${config.trunk ?? TRUNK}`;
+  const folder = `${config.folders?.docs ?? 'docs'}/development`;
+  if (git('rev-parse', '--verify', '--quiet', trunk) === '') {
+    return [];
+  }
+  const passed = [trunk, ...(config.promoted ?? []).map((name) => `refs/heads/${name}`)];
+  const branches = ticketsOfBranches(folder);
+  const known = new Map();
+  for (const ticket of branches.get(trunk)) {
+    known.set(ticket.id, [...(known.get(ticket.id) ?? []), ticket]);
+  }
+  // Who holds a ticket is read in the working tree, since an agent that is gone is taken out of the field there.
+  const holders = new Map(ticketsWith('agent: *[^[:space:]].*', folder).map(({ id, agent }) => [id, agent]));
+  const agentsOf = ({ id }) => [holders.get(id)].filter(Boolean);
+  const settled = new Map();
+  const isOpen = ({ id }) => {
+    if (!settled.has(id)) {
+      const onTrunk = known.get(id) ?? [];
+      settled.set(id, onTrunk.some(({ aside, done }) => aside || done) || ticketsWith(`id: ${id}`, folder).some(({ aside }) => aside));
+    }
+    return !settled.get(id);
+  };
+  return lines(git('for-each-ref', '--format=%(refname)', `--no-merged=${trunk}`, 'refs/heads'))
+    // Only a branch with a finished ticket the trunk lacks is compared with the trunk, since each comparison is a call to git.
+    .filter((ref) => !passed.includes(ref) && branches.get(ref).some((ticket) => ticket.done && !ticket.aside && isOpen(ticket)))
+    .flatMap((ref) => {
+      const name = ref.replace(HEADS, '');
+      const changed = lines(git('diff', '--name-only', '--diff-filter=d', `${trunk}...${ref}`, '--', folder))
+        .filter((path) => path.endsWith('.md'))
+        .map((path) => ticketOf(git('show', `${ref}:${path}`)))
+        .filter(Boolean);
+      const tickets = changed.filter((ticket) => ticket.done && !ticket.aside && isOpen(ticket));
+      const stories = [...new Set(tickets.map(({ story }) => story).filter(Boolean))];
+      const agents = tickets.flatMap(agentsOf);
+      // Somebody is at work on the branch: a ticket of the story left to build is held by the agent of a finished one, or has begun here.
+      const isAtWork = branches.get(ref).some((ticket) => stories.includes(ticket.story) && ticket.go && !ticket.done && agentsOf(ticket).some((agent) => agents.includes(agent) || changed.some(({ id }) => id === ticket.id) || begunOn(config).get(ticket.id)?.includes(name)));
+      return tickets.length > 0 && !isAtWork ? [{ branch: name, tickets: tickets.map(({ id }) => id), stories }] : [];
+    });
+}

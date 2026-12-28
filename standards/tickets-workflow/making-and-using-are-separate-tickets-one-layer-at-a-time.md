@@ -11,7 +11,7 @@ A page needs a section, the section a button, the button a color, and the color 
 - An ask for a number of things starts with a grooming pass, with an example worked out ([From An Ask To The First Ticket](making-and-using-are-separate-tickets-from-an-ask-to-the-first-ticket.md)).
 - A new product is taken apart from its picked pictures ([A Product Is Seen Before It Is Taken Apart](../behavior/a-product-is-seen-before-it-is-taken-apart.md)).
 - The whole layer is listed before anything in it is taken further: the page's sections first, then what all the sections need, then what all of those need.
-- A need that comes up twice is one ticket, and gathers what each place asks of it. One ticket for the status colors serves the warning, the error and the badge.
+- A need that comes up twice is one ticket, and gathers what each place asks of it. One ticket for the status colors serves the warning, the error and the badge ([One Line Per Kind](one-line-per-kind.md)).
 - A thing local by nature stays in its parent's ticket, and its branch goes on to what it is made of ([A Base Is Made With The Same Care](../behavior/a-base-is-made-with-the-same-care.md#shared-by-nature)).
 - A decision that follows from the taste, the docs or the craft and is cheap to change is made by the agent, under veto.
 - Any other goes to the director as one question with the agent's own pick, and names what hangs on it. Twelve tickets that wait on one feel are one question.

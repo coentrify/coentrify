@@ -8,6 +8,7 @@ A conductor that gives every new wish a builder at once ends the evening with ma
 
 ## Starting
 
+- A finished ticket waits to land, whatever else its story holds, unless somebody builds the story's next ticket on the same branch.
 - Whatever is finished lands at once, and no builder starts while a finished branch waits. A new builder then starts from a trunk that holds everything done, and has less to rebase.
 - A new wish is filed at once and waits for its turn ([What Is Built Next](what-is-built-next.md), [The Conductor](the-conductor.md)), and never joins a ticket at work ([A Builder Starts On A Small Ticket](a-builder-starts-on-a-small-ticket.md)).
 - Builders already at work go on, and a tester, a designer or a healer starts at any time.

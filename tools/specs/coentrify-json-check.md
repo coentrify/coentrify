@@ -15,7 +15,7 @@ The base script of the check that keeps a project's `coentrify.json` true, and i
 - The check fails on a state other than `tracked` or `customized`. A module's `source` key is no standard.
 - The check fails on a `healing`, `filing`, `update` or `push` other than `automatic` or `review`, and on `filing` without `contributor: true`.
 - The check fails on a `designControl` that is no level, and on a table with an area whose value is no level or with no `default`.
-- The check fails on a `talk` other than `desk`, `questions` or `stream`.
+- The check fails on a `talk` other than `studio`, `questions` or `stream`.
 - An `agency`, which an earlier version held, fails, and the message gives the lines to write in its place.
 - The check fails on a `visibility` other than `private` or `public`.
 - The check fails on a check under `checks` whose state is not `tracked` or `customized`, or whose name is no base script in the installed package, on a `builders` that is not a positive whole number, on an `imageCapKb` that is not a positive number, and on a `wikiDomain` that is not lowercase letters, digits and hyphens.

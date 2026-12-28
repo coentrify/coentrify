@@ -36,7 +36,7 @@ test('a tag with its pages on disk passes', () => {
 
 test('every level of design control and every way to talk passes, per area too', () => {
   const levels = ['direction', 'concept', 'system', 'thing', 'detail'];
-  const settings = [...levels.map((designControl) => ({ designControl })), { designControl: { default: 'system', characters: 'detail', 'main menu': 'direction' } }, ...['desk', 'questions', 'stream'].map((talk) => ({ talk }))];
+  const settings = [...levels.map((designControl) => ({ designControl })), { designControl: { default: 'system', characters: 'detail', 'main menu': 'direction' } }, ...['studio', 'questions', 'stream'].map((talk) => ({ talk }))];
   for (const setting of settings) {
     setUp({ ...BASE, ...setting });
     assert.equal(run().status, 0, JSON.stringify(setting));
@@ -84,6 +84,7 @@ test('every value the file does not take fails', () => {
     { designControl: { default: 'system', characters: 'all' } },
     { designControl: ['system'] },
     { talk: 'loud' },
+    { talk: 'desk' },
     { visibility: 'internal' },
     { checks: { 'writing-check': 'on' } },
     { imageCapKb: -1 },

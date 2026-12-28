@@ -33,6 +33,8 @@ The director has an always open line to all of the work: every thought goes in a
 - Soft freeze: no builder starts, and each builder at work finishes its ticket. The finished tickets of its story then land where main stays whole ([Landing Parts Of A Story](../git/landing-parts-of-a-story.md)).
 - Hard freeze: everything is rounded off at once, each builder's work committed on its branch with where it stands noted in its ticket, and main pushed, so the work goes on later, such as after a restart of the machine.
 - Hard stop: everything halts at once.
+- At the first three, an agent that stops leaves the ticket's `agent` field in the same turn. Work it leaves unlanded is committed on its branch, and the trunk's copy of the ticket names that branch under `branch` with what is left to do in a line.
+- No page is written for the next session. The next session reads the tickets and Next Work, and what neither holds is a gap that is filed as one.
 - A word to stop that matches none of the four is asked about by these words.
 
 ## What It Says

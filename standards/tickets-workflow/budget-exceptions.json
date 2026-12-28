@@ -22,5 +22,9 @@
   "writing-a-ticket.md": {
     "long": true,
     "reason": "how every section of a ticket is filled, in one list a builder reads once"
+  },
+  "ticket-template.md": {
+    "long": true,
+    "reason": "the whole template of a ticket file, copied and checked as one"
   }
 }

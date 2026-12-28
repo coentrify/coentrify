@@ -13,7 +13,14 @@ The base script that prints the work that waits for a builder in the order it is
 
 - A ticket with its go, no Proof in the working tree or on any branch, no agent, no `aside`, no Question and no To Refine.
 - A story stands once, with its tickets left to build, and leaves the line while a builder holds one of them.
-- A story whose page names a story under Depends On is in line once each ticket of that one is finished on the trunk, a rework apart.
+- A story whose page names a story under Depends On is in line once each ticket of that one with a go is finished on the trunk, and at least one is, a rework apart. A ticket without a go holds nothing up.
+- A story can wait on one ticket, which holds it until that ticket is finished on the trunk. A ticket outside a story waits the same way, by its own Depends On.
+- A ticket whose id stands in the scope of a commit on a local branch is marked `begun on` that branch, so nobody builds it a second time.
+
+## Around The Line
+
+- Finished work that waits to land stands above the line under Lands First, each branch with its tickets ([Ready Work Gate](ready-work-gate.md#what-waits)).
+- Work with its go that waits on something stands under the line under Held Back, with the number of its tickets, what it waits on and the open tickets there.
 
 ## The Time It Takes
 
@@ -42,6 +49,11 @@ The base script that prints the work that waits for a builder in the order it is
 - A story comes free once its blocker is finished on the trunk, also where a rework of the blocker is open. A blocker finished on its branch alone still holds the story.
 - A story that has begun comes before a new one of high priority, and after a red trunk.
 - A large ticket keeps its first place and is marked to be cut.
+- A story held back is named with its two tickets, the story it waits on and the open ticket there.
+- A ticket without a go filed into the story waited on changes nothing, and a story with nothing finished yet still holds.
+- A story and a ticket outside a story each wait on one ticket, and come free once that one is finished, with the rest of its story open.
+- A ticket finished on a branch stands above the line with its branch.
+- A ticket with a commit on a branch is marked with it, and no other ticket is.
 - An empty line says that nothing waits.
 - With 80 tickets waiting and 400 branches, each off the trunk at another commit, the line and the gate's answer each come within five seconds. The ten tickets finished on a branch are left out.
 - A ticket its branch finished and moved to another folder is left out.

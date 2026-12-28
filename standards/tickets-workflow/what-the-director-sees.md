@@ -49,4 +49,4 @@ A start, a filing, a landing, a passing check and a fix that failed once make no
 - [The Conductor](the-conductor.md)
 - [The Work Goes On By Itself](the-work-goes-on-by-itself.md)
 - [The Done Part](the-done-part.md)
-- [The Desk](the-desk.md)
+- [The Studio](the-studio.md)

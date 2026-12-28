@@ -31,6 +31,7 @@ A builder with 45 pieces of clothing in one ticket mixes them up, lands late, an
 
 ## Related
 
+- [One Line Per Kind](one-line-per-kind.md)
 - [Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md)
 - [The Builder](the-builder.md)
 - [Ready Work Goes First](ready-work-goes-first.md)

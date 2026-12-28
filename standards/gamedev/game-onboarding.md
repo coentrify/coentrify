@@ -15,7 +15,7 @@ What the director decides shapes every question after it, so it comes before any
 
 - On `questions` - a start prompt if the director has one, then the questions layer by layer, open ones and flavor picks, with how niche the game should be among the first ([Audience Profile Template](audience-profile-template.md)). Only what the director decides is asked.
 - On `stream` - "Just start talking": the stream itself is the input, read message by message ([How The Director Talks: In A Stream](../behavior/how-the-director-talks-in-a-stream.md)).
-- On `desk` - "Give me your prompt": what the game starts from, in any shape, such as a theme, a pitch, a list of elements or a book to adapt.
+- On `studio` - "Give me your prompt": what the game starts from, in any shape, such as a theme, a pitch, a list of elements or a book to adapt.
 - An input given with the command is kept for after the two questions.
 - Once the scope is known, the agent says in a line what the run holds: the phases ahead, the director's playtests, and where this session stops.
 
