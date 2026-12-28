@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.10
 
+- [0.11.12](0.11.12.md) - the work toward 0.11.12
 - [0.11.11](0.11.11.md) - what others wait for is timed in a project that has grown, and the Kind Check stays quick there
 - [0.11.10](0.11.10.md) - Next Work and the Ready Work Gate answer within seconds, whatever the number of branches
 - [0.11.9](0.11.9.md) - snow and water are built in layers, and one water wears many styles
