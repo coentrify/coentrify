@@ -225,6 +225,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - caustics - moving patterns of light focused by water or glass
 - contact shadows - short traced shadows where objects meet a surface
 - directional light - a light whose rays are parallel, such as the sun
+- ice halo - a ring of light around the sun or the moon, from ice crystals in the air
 - light probe - a sample of the light at a point for moving objects
 - PCF - percentage-closer filtering that softens shadow map edges
 - penumbra - the soft edge of a shadow
@@ -235,6 +236,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - shadow bias - an offset that keeps a surface from shadowing itself
 - shadow map - a depth image from the light that decides what is shaded
 - shadow swimming - shadow edges crawl as the light or camera moves
+- skylight - the light of the whole sky, which gives shade its color
 - texel snapping - the shadow map moves in whole texels so edges stay still
 - tone mapping - the curve that fits a scene's range of light to the screen, such as ACES or AgX
 - volumetric fog - haze that light shows through, with shafts and shadows in it
@@ -372,6 +374,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - channel packing - several grayscale maps stored in one texture's channels
 - emissive - a surface that shines by itself
 - Fresnel effect - a surface reflects more the flatter the angle it is seen at
+- glints - tiny flashes where grains of a surface mirror the light into the camera
 - linear color space - stored values proportional to light, for data maps
 - material instance - a copy of a material with its own parameter values
 - metallic - a map that marks metal from non-metal
@@ -379,8 +382,11 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - PBR - physically based rendering of light and materials
 - procedural noise texture - wear and variation computed in the material, with no image
 - roughness - a map of how blurred a surface's reflections are
+- snow accumulation - snow piled on whatever faces the sky
+- snowdrift - a bank of snow shaped by the wind
 - sRGB - the gamma-encoded color space for color maps
-- subsurface scattering - light that enters a surface and leaves it nearby, as in skin, leaves and wax
+- subsurface scattering - light that enters a surface and leaves it nearby, as in skin, leaves, wax and snow
+- surface deformation - ground that keeps the print of what presses it, such as snow, sand or mud
 - tangent space - the frame a normal map is stored relative to
 - texel density - texture pixels per unit of surface
 - trim sheet - a texture of reusable strips for many surfaces
@@ -414,6 +420,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - particle system - many small sprites or meshes simulated together
 - seamless loop - a loop whose end matches its start
 - soft particles - particles that fade where they meet geometry
+- spindrift - loose snow or spray the wind carries along the surface
 - trail - a ribbon left behind a moving point
 
 ## Related
