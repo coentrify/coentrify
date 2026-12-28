@@ -12,6 +12,7 @@ Taking a message in is always the first work, and none of it is building.
 
 - The message is logged, and split into its units ([Work Workflow: Intake](work-workflow.md#intake)).
 - The need behind each unit is worked out, and what it asks for is taken apart down to what stands ([Take It Apart Down To The Base](../behavior/take-it-apart-down-to-the-base.md)).
+- Older words on the same topic that still wait in the ideas are settled first ([Clearing The Dump](processing-the-ideas-clearing-the-dump.md#where-to-start)).
 - The parts become small tickets, the lowest first ([A Builder Starts On A Small Ticket](a-builder-starts-on-a-small-ticket.md)).
 - Each piece of feedback says what it taught ([The Lesson Line](../behavior/work-ends-with-a-look-back-the-signal.md#the-lesson-line)).
 - The tickets take their place in line, and the work goes on where it was.

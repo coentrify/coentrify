@@ -6,6 +6,14 @@ The places where a project loses quality or time without anybody noticing, and h
 
 Asked to find what is wrong, an agent reads the newest files and comments on their style. The costly gaps sit in what is missing, and only a question that names them brings them up.
 
+## In What The Work Starts From
+
+This part comes first, since every other find is judged against what the project says it wants.
+
+- Ideas in the dump that were settled long ago, cleared topic by topic ([Clearing The Dump](../tickets-workflow/processing-the-ideas-clearing-the-dump.md)).
+- Text about how the work is done on a page that shows the work, such as instructions on a list or an overview. What a standard says already goes, and what none says moves to the workspace docs.
+- Pages kept for a view that a script can make from what stands.
+
 ## In How Things Were Made
 
 - Kinds with several things and no reference: `kind-check.mjs --list` prints each kind the docs name with what it lacks ([Kind Check](../../tools/specs/kind-check.md)). Kinds nobody named are found by looking through the things themselves.

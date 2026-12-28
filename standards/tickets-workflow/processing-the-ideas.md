@@ -29,6 +29,7 @@ A pile of a hundred ideas stays findable, and nothing fixes a phase or a design 
 
 ## Related
 
+- [Processing The Ideas: Clearing The Dump](processing-the-ideas-clearing-the-dump.md)
 - [Work Tracking](work-tracking.md)
 - [Work Workflow](work-workflow.md)
 - [Game Phases: Concept](../gamedev/game-phases-concept.md)

@@ -28,6 +28,7 @@ Three drawings and two recordings pass by in a chat, each under the next message
 - The entry whose answer sets the most work free comes first. Among equals, the next one stays close to the last.
 - No limit stands on how many wait. How many come after is one number, and never a list to look through.
 - Nothing else stands beside an entry: no status, no news and no entry to compare it with.
+- The studio's page holds its title and what waits. How it works stands in the standards alone.
 
 ## In The Chat
 
