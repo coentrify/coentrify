@@ -1,6 +1,6 @@
 // What the checks on a project's docs share: the project's settings, the staged text and the lines a commit
 // adds, the prose of a page outside code, and which pages are knowledge pages.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,6 +22,9 @@ export const PARENT_PREFIXES = ['EPIC', 'STORY'];
 const UNREAD_FOLDERS = ['records', 'development/archive'];
 const FRONT_PAGE = 'index.md';
 const MARKDOWN = '.md';
+const CHUNK = 2000;
+const NEWLINE = 10;
+const OBJECT_SIZE = /^[0-9a-f]+ [a-z]+ (\d+)$/;
 
 // Whether a script runs as the program itself, read through real paths, so a script reached through a linked
 // node_modules still runs its check.
@@ -76,6 +79,27 @@ export function stagesAny({ folders = [], files = [], extension = MARKDOWN }) {
 
 export function stagedText(path) {
   return git(['show', `:${path}`]);
+}
+
+// What git holds under each of the names, such as an object's id, ":<path>" or "HEAD:<path>", as pairs of the name and its
+// bytes, read in a few calls, however many there are. A name git does not know is left out. A call to git per page is
+// quick in a small project and stops everybody in a large one.
+export function* readObjects(names, onRead = () => {}) {
+  for (let at = 0; at < names.length; at += CHUNK) {
+    const chunk = names.slice(at, at + CHUNK);
+    onRead();
+    const { stdout } = spawnSync('git', ['cat-file', '--batch'], { input: `${chunk.join('\n')}\n`, maxBuffer: Infinity });
+    let start = 0;
+    for (const name of chunk) {
+      const end = stdout.indexOf(NEWLINE, start);
+      const size = stdout.toString('utf8', start, end).match(OBJECT_SIZE)?.[1];
+      start = end + 1;
+      if (size !== undefined) {
+        yield [name, stdout.subarray(start, start + Number(size))];
+        start += Number(size) + 1;
+      }
+    }
+  }
 }
 
 const wordsOf = (line) => line.replace(LINK_ADDRESS, '](');

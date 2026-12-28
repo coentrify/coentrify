@@ -14,7 +14,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { posix } from 'node:path';
-import { PARENT_PREFIXES, TICKET_PREFIXES, finish, isEntryPoint, project, stagedChanges } from './docs-checks.mjs';
+import { PARENT_PREFIXES, TICKET_PREFIXES, finish, isEntryPoint, project, readObjects, stagedChanges } from './docs-checks.mjs';
 
 const NAME = 'kind';
 const RULE = '(Take It Apart Down To The Base)';
@@ -46,9 +46,12 @@ function pageOf(path, text) {
   };
 }
 
+// The pages of a commit, or of the staged files where its name is empty.
+const pagesOf = (commit, paths) => [...readObjects(paths.map((path) => `${commit}:${path}`))].map(([name, text]) => pageOf(name.slice(commit.length + 1), text.toString('utf8')));
+
 // The pages of the docs that name a kind or a system, as the commit holds them.
 function namedPages(docs) {
-  return git('grep', '--cached', '-l', '-E', '^(kind|system):', '--', docs).split('\n').filter(Boolean).map((path) => pageOf(path, git('show', `:${path}`)));
+  return pagesOf('', git('grep', '--cached', '-l', '-E', '^(kind|system):', '--', docs).split('\n').filter(Boolean));
 }
 
 // The accepted example of a kind's page, or undefined where the page names none that is there.
@@ -76,10 +79,10 @@ function kindsOf(docs) {
   return known;
 }
 
-// Whether the ticket had its go in the last commit, wherever its page stood then.
-function hadGo(id, docs) {
-  const found = git('grep', '-l', '-E', `^id: ${id}[[:space:]]*$`, 'HEAD', '--', docs).split('\n').filter(Boolean);
-  return found.some((name) => pageOf(name, git('show', name)).hasGo);
+// The tickets that had their go in the last commit, wherever their pages stood then.
+function hadGo(docs) {
+  const found = git('grep', '-l', '-E', '^go:[[:space:]]*[^[:space:]]', 'HEAD', '--', docs).split('\n').filter(Boolean);
+  return new Set(pagesOf('HEAD', found.map((name) => name.slice('HEAD:'.length))).filter(({ hasGo }) => hasGo).map(({ id }) => id));
 }
 
 function problemsOf(ticket, known) {
@@ -102,10 +105,10 @@ if (isEntryPoint(import.meta.url)) {
     }
   } else if (workflow === TICKETS) {
     const work = `${docs}/development/`;
-    const tickets = stagedChanges()
-      .filter(({ path }) => path.startsWith(work) && !path.startsWith(`${work}archive/`) && path.endsWith('.md'))
-      .map(({ path }) => pageOf(path, git('show', `:${path}`)))
-      .filter(({ id, hasGo }) => id !== undefined && ID.test(id) && hasGo && !hadGo(id, docs));
+    const staged = stagedChanges().map(({ path }) => path).filter((path) => path.startsWith(work) && !path.startsWith(`${work}archive/`) && path.endsWith('.md'));
+    const ready = pagesOf('', staged).filter(({ id, hasGo }) => id !== undefined && ID.test(id) && hasGo);
+    const before = ready.length > 0 ? hadGo(docs) : new Set();
+    const tickets = ready.filter(({ id }) => !before.has(id));
     const known = tickets.length > 0 ? kindsOf(docs) : new Map();
     finish(NAME, tickets.flatMap((ticket) => problemsOf(ticket, known)));
   }

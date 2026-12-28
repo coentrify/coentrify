@@ -1,7 +1,7 @@
 // What the scripts of the tickets workflow read off a ticket, in the working tree or in a commit.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { PARENT_PREFIXES, TICKET_PREFIXES } from './docs-checks.mjs';
+import { PARENT_PREFIXES, TICKET_PREFIXES, readObjects } from './docs-checks.mjs';
 
 const FRONT = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
 const ID = new RegExp(`^(?:${[...TICKET_PREFIXES, ...PARENT_PREFIXES].join('|')})-\\d+$`);
@@ -10,9 +10,7 @@ const HELD = /^## (?:Question|To Refine)[ \t]*$/m;
 export const PARENT = new RegExp(`^(?:${PARENT_PREFIXES.join('|')})-`);
 const EMPTY = /^[\s`-]*$/;
 const SMALL = /^small\b/i;
-const CHUNK = 2000;
 const PATIENCE = 3000;
-const NEWLINE = 10;
 const FOLDER = '40000 ';
 const UNCUT = /\buncut:.*[\p{L}\p{N}]/iu;
 
@@ -42,23 +40,6 @@ export function ticketOf(text) {
 export function ticketsWith(line, folder) {
   const found = lines(git('grep', '-l', '-E', '--untracked', `^${line}[[:space:]]*$`, '--', folder));
   return found.map((name) => ticketOf(existsSync(name) ? readFileSync(name, 'utf8') : '')).filter(Boolean);
-}
-
-// What git holds under each of the given object ids, read in a few calls, however many there are.
-function* objects(ids, onRead) {
-  for (let at = 0; at < ids.length; at += CHUNK) {
-    onRead();
-    const { stdout } = spawnSync('git', ['cat-file', '--batch'], { input: `${ids.slice(at, at + CHUNK).join('\n')}\n`, maxBuffer: Infinity });
-    for (let start = 0; start < stdout.length; ) {
-      const end = stdout.indexOf(NEWLINE, start);
-      const [id, , size] = stdout.toString('latin1', start, end).split(' ');
-      start = end + 1;
-      if (size !== undefined) {
-        yield [id, stdout.subarray(start, start + Number(size))];
-        start += Number(size) + 1;
-      }
-    }
-  }
 }
 
 // The folders and the pages a tree of git holds itself. Each entry is a mode, a space, a name, a zero byte and the id.
@@ -100,13 +81,13 @@ function readBranches(folder) {
   const roots = lines(found).map((line) => line.match(/^([0-9a-f]+) tree /)?.[1]);
   const trees = new Map();
   for (let next = [...new Set(roots.filter(Boolean))]; next.length > 0; ) {
-    for (const [id, tree] of objects(next, onRead)) {
+    for (const [id, tree] of readObjects(next, onRead)) {
       trees.set(id, entriesOf(tree, id.length / 2));
     }
     next = [...new Set([...trees.values()].flatMap(({ folders }) => folders))].filter((id) => !trees.has(id));
   }
   const tickets = new Map();
-  for (const [id, page] of objects([...new Set([...trees.values()].flatMap(({ pages }) => pages))], onRead)) {
+  for (const [id, page] of readObjects([...new Set([...trees.values()].flatMap(({ pages }) => pages))], onRead)) {
     const ticket = ticketOf(page.toString('utf8'));
     if (ticket) {
       tickets.set(id, ticket);

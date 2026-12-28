@@ -79,6 +79,7 @@ export class Project {
   }
 
   // Runs the script from a folder of the project, such as a worktree, under the given variables, with its input.
+  // A run past the project's limit, in milliseconds, is cut off with a status of null.
   withinIn(folder, variables, script, input, ...args) {
     const env = { ...process.env, TZ: UTC, ...variables };
     for (const [name, value] of Object.entries(env)) {
@@ -86,7 +87,7 @@ export class Project {
         delete env[name];
       }
     }
-    const result = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { cwd: join(this.root, folder), input, encoding: 'utf8', env });
+    const result = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { cwd: join(this.root, folder), input, encoding: 'utf8', env, timeout: this.limit });
     return { status: result.status, output: `${result.stdout}${result.stderr}` };
   }
 

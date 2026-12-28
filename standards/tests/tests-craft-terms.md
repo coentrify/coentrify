@@ -49,6 +49,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - boundary value analysis - picking values at and around the edges of each range
 - equivalence partitioning - grouping inputs that behave alike and testing one of each group
 - fixture - the fixed state a case starts from, set up and torn down by the case
+- load test - a run at the size or the traffic the product will meet, to see what gets slow
 - negative case - a record or input that must not match, so a no-op filter shows
 - seed data - the dataset loaded into the product before a case runs
 - test data builder - a factory that makes valid records with every varied dimension spread on purpose

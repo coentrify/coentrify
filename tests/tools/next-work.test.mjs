@@ -154,6 +154,7 @@ function grow() {
 
 const LIMIT = 5000;
 const timed = (run) => {
+  project.limit = LIMIT;
   const start = Date.now();
   const result = run();
   assert.ok(Date.now() - start < LIMIT, `${Date.now() - start} ms`);

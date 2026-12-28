@@ -29,6 +29,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - coupling - how much one unit depends on another's internals
 - feature flag - a switch that turns a behavior on or off without a deploy
 - generic type - a type parameter, such as `List<T>`, that lets one unit serve many types
+- N+1 query - a call per item where one call could read them all, quick with ten items and minutes with thousands
 - separation of concerns - each unit handling one aspect, kept apart from the others
 - single responsibility principle - a unit having one reason to change
 
