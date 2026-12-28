@@ -32,6 +32,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Concepts Come Before The Design: The Pick](concepts-come-before-the-design-the-pick.md) - the agent's rating waits until the director has picked, and each reason joins the taste, until the agent picks for that kind under veto
 - [Consolidation Is A Phase Of Its Own](consolidation-is-a-phase-of-its-own.md) - wild growth, such as every page with its own buttons, is brought to one home in a phase that does nothing else
 - [Design By Decomposition](design-by-decomposition.md) - a thing designed in two parts: an approach per part, references from the project's taste and a part tree as its spec, then made from the project's library in stairs, the cheapest step first, and checked against its spec and its source. A craft part rejected twice is researched and rebuilt
+- [Design Control](design-control.md) - how deep the director's say goes per area, from the direction to every detail, with the agents deciding what lies below, under veto
 - [Dev Tiers](dev-tiers.md) - the recommended order: build, bugs, debt, features, within the current phase's goal. The director decides, and a pick that skips open bugs or debt gets a reminder
 - [Docs Hold Only What The Director Decided](docs-hold-only-what-the-director-decided.md) - docs hold only what the director decided. Ideas go to chat first
 - [Don't Filter Data Without A Spec](dont-filter-data-without-a-spec.md) - never drop data unless the exclusion is specced and tested
@@ -41,10 +42,14 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Feature Workflow](feature-workflow.md) - plan -> doc -> laws -> spec -> failing e2e -> implement -> regression -> proof the director can verify
 - [Feedback Starts A Dive](feedback-starts-a-dive.md) - a remark on a story, a system or a feel is thought through and argued against before anything comes back, and a small fix stays quick
 - [File A Change With Coentrify](file-a-change-with-coentrify.md) - a contributor files a harness change that holds beyond its project, and creates the issue itself: one point per issue, without project details
+- [Filling A Gap](filling-a-gap.md) - a creative choice draws on the director's words, the project, the laws and then the agent's own reasoning, and is never the average
 - [Fix The Root Cause](fix-the-root-cause.md) - a state that should never exist is traced to its cause, never guarded, and a refuted hypothesis is reverted with what it motivated
 - [Flag Every Addition Of Your Own](flag-every-addition-of-your-own.md) - name a decision of your own that no law, rule or guideline settles, for a veto. An impactful change is discussed first
 - [Free Text Replies, No Buttons](free-text-replies-no-buttons.md) - no answer buttons or wrap-up questions. Ask in prose and keep going. No closing prompts where a dashboard shows the director's inboxes
 - [General Working Rules](general-working-rules.md) - honest assessments, the model only for judgment calls, surface conflicts, read before you write, follow the written conventions
+- [How The Director Talks](how-the-director-talks.md) - a setting apart from who decides: a list to work off, questions in the chat, or loose words with no question back
+- [How The Director Talks: In A Stream](how-the-director-talks-in-a-stream.md) - each loose message is read for its intent, reframed and sharpened, and built with no question, under veto
+- [How The Director Talks: One Choice Per Message](how-the-director-talks-one-choice-per-message.md) - a creative choice in three parts, the work going on while it waits and the next question ready
 - [Instructions Say What To Do](instructions-say-what-to-do.md) - a rule on an agent's output states what the output holds, and leaves unnamed what it leaves out, while strong guards keep their words
 - [Name The Session After Its Project](name-the-session-after-its-project.md) - a session is named after its project and its day, `Coentrify - dec 6`, set by the agent where its app allows
 - [Non-Destructive Documenting And Test Automation](non-destructive-documenting-and-test-automation.md) - doc, spec and e2e steps never touch production code

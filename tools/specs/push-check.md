@@ -11,7 +11,7 @@ The base script of a hook that keeps the trunk pushed with `push` on `automatic`
 ## Where It Runs
 
 - At the end of a turn, as a stop hook, where the app has one.
-- The hook runs only with `push` on `automatic`, read the way `coentrify.json` sets it, which follows `agency` when it is left out.
+- The hook runs only with `push` on `automatic` in `coentrify.json`. Left out, `push` is `review`.
 
 ## What It Does
 

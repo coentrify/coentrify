@@ -58,23 +58,13 @@ test("run from the main checkout, a linked worktree in the input's cwd passes, a
   assert.equal(from(join(project.root, 'docs')), 2);
 });
 
-test('with push on review, or left out at manual agency, the end of a turn passes', () => {
+test('with push on review, or left out, the end of a turn passes', () => {
   pushed({ push: 'review' }).commit({ 'a.md': '# A\n' });
   assert.equal(stop(), 0);
   project.remove();
   rmSync(remote, { recursive: true, force: true });
-  pushed({ agency: 'manual' }).commit({ 'a.md': '# A\n' });
+  pushed({ designControl: 'direction', talk: 'stream' }).commit({ 'a.md': '# A\n' });
   assert.equal(stop(), 0);
-});
-
-test('with push left out at guided agency, a main ahead refuses', () => {
-  pushed({ agency: 'guided' }).commit({ 'a.md': '# A\n' });
-  assert.equal(stop(), 2);
-});
-
-test('with push left out at streamer agency, a main ahead refuses', () => {
-  pushed({ agency: 'streamer' }).commit({ 'a.md': '# A\n' });
-  assert.equal(stop(), 2);
 });
 
 test('with trunk set to dev, a dev ahead refuses and names dev, and a main ahead passes', () => {

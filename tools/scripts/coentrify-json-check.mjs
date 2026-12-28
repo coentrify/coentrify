@@ -29,7 +29,17 @@ const STATES = ['tracked', 'customized'];
 const TRACKED = 'tracked';
 const CHOICES = ['automatic', 'review'];
 const CHOICE_KEYS = ['healing', 'filing', 'update', 'push'];
-const AGENCIES = ['manual', 'assisted', 'guided', 'streamer', 'autonomous'];
+const LEVELS = ['direction', 'concept', 'system', 'thing', 'detail'];
+const TALKS = ['desk', 'questions', 'stream'];
+// What a project wrote as its agency up to 0.11, and what says the same now.
+const AGENCIES = {
+  manual: { designControl: 'thing' },
+  assisted: { designControl: 'thing' },
+  guided: { designControl: 'thing', talk: 'questions', push: 'automatic' },
+  streamer: { designControl: 'direction', talk: 'stream', push: 'automatic' },
+  autonomous: { designControl: 'direction', push: 'automatic' },
+};
+const isTable = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const RECORDS = ['log', 'activity', 'changelog', 'healing-log', 'lessons', 'playtests', 'quality', 'user-tests', 'walks'];
 const DEFAULT_DOCS = 'docs';
 const VISIBILITIES = ['private', 'public'];
@@ -108,8 +118,19 @@ function validate(config) {
   if ('filing' in config && config.contributor !== true) {
     problems.push(`filing stands without contributor: true. Set contributor, or take filing out ${READ_IT}`);
   }
-  if ('agency' in config && !AGENCIES.includes(config.agency)) {
-    problems.push(`agency is ${config.agency}. It takes ${AGENCIES.join(', ')} ${READ_IT}`);
+  if ('agency' in config) {
+    const { push, ...said } = AGENCIES[config.agency] ?? AGENCIES.manual;
+    const lines = JSON.stringify({ ...said, ...(push && !('push' in config) ? { push } : {}) }).slice(1, -1).replaceAll('":', '": ').replaceAll(',"', ', "');
+    problems.push(`agency is gone since 0.12.0. Write ${lines} in its place, or the level the director wants per area (Design Control, coentrify-json.md)`);
+  }
+  if ('designControl' in config) {
+    const levels = isTable(config.designControl) ? config.designControl : { default: config.designControl };
+    for (const [area, level] of Object.entries({ default: undefined, ...levels }).filter(([, one]) => !LEVELS.includes(one))) {
+      problems.push(`designControl ${area === 'default' ? 'has a default of' : `for ${area} is`} ${level ?? 'nothing'}. A level is ${LEVELS.join(', ')} ${READ_IT}`);
+    }
+  }
+  if ('talk' in config && !TALKS.includes(config.talk)) {
+    problems.push(`talk is ${config.talk}. It takes ${TALKS.join(', ')} ${READ_IT}`);
   }
   if ('visibility' in config && !VISIBILITIES.includes(config.visibility)) {
     problems.push(`visibility is ${config.visibility}. It takes private or public ${READ_IT}`);

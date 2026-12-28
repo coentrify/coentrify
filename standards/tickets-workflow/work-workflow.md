@@ -54,7 +54,7 @@ Everything needs the director's go before it is built: a feature, a bug, docs wo
 - A go for a goal covers every ticket the goal needs, those filed later included ([The Work Goes On By Itself](the-work-goes-on-by-itself.md#a-go-for-a-goal)).
 - An ask to make or change something carries its go once it is played back, since silence means go ([Align When You Need To Align](../behavior/align-when-you-need-to-align.md#silence-means-go)). The conductor writes the ask's log entry into the `go` field. An idea, a doubt or a question is no ask, and its ticket waits on the planning page.
 - Once a ticket has its go, it is built and lands without asking again.
-- At `streamer` agency, a ticket carries its go from the words it was written from, and goes on the plan at once ([Creative Agency: Streaming](../autonomy/creative-agency-streaming.md)).
+- With `talk` on `stream`, a ticket carries its go from the words it was written from, and goes on the plan at once ([How The Director Talks: In A Stream](../behavior/how-the-director-talks-in-a-stream.md)).
 - A bug or debt ticket filed mid-work into another story that has its go carries that story's go, and the report names it. A feature, docs work or a spike filed that way waits for its own go, unless a goal with its go needs it.
 - Automatic healing files a heal ticket that carries its go, and the report names it for a veto ([Work Tracking](work-tracking.md#types)).
 - A violation found mid-change is fixed or noted as [Don't Introduce Tech Debt](../behavior/dont-introduce-tech-debt.md) says, and a noted one becomes a debt ticket.
@@ -86,7 +86,7 @@ A ticket with its go is built from the plan and checked against the Definition o
 
 A refinement makes the current phase's tickets ready, one story from the refine list at a time, its tickets' questions together. Only the current phase is refined: the director's attention goes to what this phase needs, and a later phase refined now is refined again once things change.
 
-- The refine list carries links alone, and the chat points to it without repeating what a ticket holds, except a creative choice at `guided`, which the chat asks in full ([Creative Agency: Asking At Guided](../autonomy/creative-agency-asking-at-guided.md)). The director works from the ticket, its questions shaped as [Work Tracking: Open Questions](work-tracking-open-questions.md) says.
+- The refine list carries links alone, and the chat points to it without repeating what a ticket holds, except a creative choice with `talk` on `questions`, which the chat asks in full ([How The Director Talks](../behavior/how-the-director-talks.md)). The director works from the ticket, its questions shaped as [Work Tracking: Open Questions](work-tracking-open-questions.md) says.
 - A scheme, a mechanic or an idea grown big enough to discuss gets a ticket of its own, so a ticket never carries several at once.
 - Answers go where [Work Tracking: Open Questions](work-tracking-open-questions.md) says, and a ticket that passes leaves the refine list by itself.
 - Unblock as much as possible: a question goes into a ticket only when its choice is costly to undo or the director's words leave it open. A point whose recommended answer follows from the docs and is cheap to change is decided by the agent and written under Veto, so the ticket stays ready.

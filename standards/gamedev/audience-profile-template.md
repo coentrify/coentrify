@@ -23,7 +23,7 @@ Who a game is for directs many choices later on, from the references it can make
 
 - The Idea names the audience and its reach, and the profile grows from there ([Game Phases: Concept](game-phases-concept.md#idea)).
 - The profile lives in the project. A finding about people that holds beyond the game is filed with coentrify ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)).
-- A design choice cites the profile where it decides the choice, as part of what the project decided ([Creative Agency](../autonomy/creative-agency.md)).
+- A design choice cites the profile where it decides the choice, as part of what the project decided ([Filling A Gap](../behavior/filling-a-gap.md)).
 
 ## Related
 

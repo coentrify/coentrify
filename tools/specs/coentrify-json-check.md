@@ -14,7 +14,9 @@ The base script of the check that keeps a project's `coentrify.json` true, and i
 - The check fails when the file does not parse, when a folder it names is missing, and when a standard it lists is not on disk.
 - The check fails on a state other than `tracked` or `customized`. A module's `source` key is no standard.
 - The check fails on a `healing`, `filing`, `update` or `push` other than `automatic` or `review`, and on `filing` without `contributor: true`.
-- The check fails on an `agency` other than `manual`, `assisted`, `guided`, `streamer` or `autonomous`.
+- The check fails on a `designControl` that is no level, and on a table with an area whose value is no level or with no `default`.
+- The check fails on a `talk` other than `desk`, `questions` or `stream`.
+- An `agency`, which an earlier version held, fails, and the message gives the lines to write in its place.
 - The check fails on a `visibility` other than `private` or `public`.
 - The check fails on a check under `checks` whose state is not `tracked` or `customized`, or whose name is no base script in the installed package, on a `builders` that is not a positive whole number, on an `imageCapKb` that is not a positive number, and on a `wikiDomain` that is not lowercase letters, digits and hyphens.
 - The check fails on a name under `records` that is neither a record coentrify knows nor one that stands in the docs under `records/`, and names the known ones.
@@ -30,7 +32,7 @@ The base script of the check that keeps a project's `coentrify.json` true, and i
 - A file that names its folders and lists standards on disk passes.
 - A `wikiDomain` of `lamp-2` passes.
 - A staged check on a commit of code passes with a value the file does not take, a plain run of the same file fails, and a staged check on a commit of `package.json` fails.
-- A missing folder, a missing standard, a state of `draft`, a `healing` of `sometimes`, an `update` of `daily`, a `push` of `always`, an `agency` of `wild`, a `visibility` of `internal`, a check of `on`, a `builders` of `0` or `2.5`, an `imageCapKb` of `-1` or a `wikiDomain` of `My Wiki` fails.
+- A missing folder, a missing standard, a state of `draft`, a `healing` of `sometimes`, an `update` of `daily`, a `push` of `always`, a `designControl` of `wild` or without a `default`, a `talk` of `loud`, an `agency` of `guided`, a `visibility` of `internal`, a check of `on`, a `builders` of `0` or `2.5`, an `imageCapKb` of `-1` or a `wikiDomain` of `My Wiki` fails.
 - A check under `checks` named `spell-check`, which the installed package does not hold, fails.
 - `records` with `quality`, `lessons` and a record of the project's own that stands on disk passes, and with `helaing-log` fails.
 - `tags` with pages on disk passes, and fails with a missing page, no list, or a tag of `My Tag`.

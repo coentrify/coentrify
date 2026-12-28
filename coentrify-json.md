@@ -46,12 +46,13 @@ The onboarding writes `coentrify.json`, and the director changes it after.
 - `modules` - every standard taken from coentrify, by module, with its state
 - `healing` - who makes a harness change: `automatic` by default, where a subagent makes it, logs it in the healing log and the report names it for a veto, or `review`, where it is filed for the director
 - `update` - what a session does when the installed coentrify is newer than `version`, or npm has a newer coentrify than the one installed: `automatic` by default, where the agent raises it where needed, brings the project up to date at once and reports, or `review`, where it says so and waits for the director's go
-- `push` - who pushes main and its tags: `review`, where the director pushes, or `automatic`, where the agent pushes them as they land ([A Turn's Records Land Together](standards/commits/a-turns-records-land-together.md)). Left out, `push` follows `agency`: `review` at `manual` and `assisted`, and `automatic` at `guided`, `streamer` and `autonomous`.
+- `push` - who pushes main and its tags: `review`, where the director pushes, or `automatic`, where the agent pushes them as they land ([A Turn's Records Land Together](standards/commits/a-turns-records-land-together.md)). Left out, `push` is `review`.
 - `trunk` - left out by default, which means `main`. The branch every landing merges into and the Push Check keeps pushed, such as `dev` where builds come from branches of their own. The standards call it main ([Overview](standards/overview.md)).
 - `promoted` - left out by default. The branches the trunk is merged into for a build, such as `["acc", "main"]`, which the pre-push hook lets through beside the trunk ([Landing](tools/specs/landing.md#push))
 - `contributor` - left out by default. Set to `true`, the project may file changes at the source.
 - `filing` - for a contributor: `review` by default, where the director looks at an issue before it is filed at the source, or `automatic`, where the subagent files it on its own
-- `agency` - left out by default, which means `manual`. How far the agent goes on its own with a creative choice: `manual`, `assisted`, `guided`, `streamer` or `autonomous` ([Creative Agency](standards/autonomy/creative-agency.md))
+- `designControl` - left out by default, which means `system`. How deep the director's say over the design goes: `direction`, `concept`, `system`, `thing` or `detail`, or a level per area beside a `default`, such as `{ "default": "system", "characters": "detail" }` ([Design Control](standards/behavior/design-control.md))
+- `talk` - left out by default, which means `desk`. How choices reach the director: `desk`, `questions` or `stream` ([How The Director Talks](standards/behavior/how-the-director-talks.md))
 - `libraries` - left out by default. Each library the project contributes to, by name, with its `source` and a `filing` of its own, which takes the values of the project's `filing` ([Library Feedback](standards/docs/library-feedback.md))
 - `visibility` - `private` or `public`, the director's setting, left out by default, which reads as `public`. Only a private repository keeps reference pictures ([Asset Layers: Parts And Stand-Ins](standards/gamedev/asset-layers-parts-and-stand-ins.md#a-real-world-object)). A repository that turns public publishes its history, the reference pictures in it included.
 - `checks` - every base script the project runs from the installed package, by name, with its state, as a standard has one ([Tools](tools/overview.md#base-scripts))
@@ -90,7 +91,8 @@ The Coentrify JSON Check, a base script in the [tools](tools/overview.md), keeps
 - A standard the file lists has to be on disk.
 - A state is `tracked` or `customized`.
 - `healing`, `filing` and `update` are `automatic` or `review`, and `filing` stands only beside `contributor: true`.
-- `agency` is `manual`, `assisted`, `guided`, `streamer` or `autonomous`.
+- `designControl` is `direction`, `concept`, `system`, `thing` or `detail`, or a table with one of them per area and under `default`.
+- `talk` is `desk`, `questions` or `stream`.
 - `visibility` is `private` or `public`.
 - A check under `checks` is `tracked` or `customized`, and names a base script the installed package holds.
 - `tags` holds a list of pages on disk per tag.

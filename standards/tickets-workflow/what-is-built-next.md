@@ -37,7 +37,7 @@ Finished work lands before any of it ([Ready Work Goes First](ready-work-goes-fi
 - A message that is new, long, angry or repeated is not now. A thing said twice gets a look at why it came back ([Feedback Starts A Dive](../behavior/feedback-starts-a-dive.md)).
 - Where the words leave it open, the ask waits its turn, and the reply says after what it comes. The director answers in a word where that is wrong.
 - What is at work is finished or rounded off first, and never dropped half done.
-- At `streamer` agency the latest words come first ([Creative Agency: Streaming](../autonomy/creative-agency-streaming.md)).
+- With `talk` on `stream` the latest words come first ([How The Director Talks: In A Stream](../behavior/how-the-director-talks-in-a-stream.md)).
 
 ## The Check
 

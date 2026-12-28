@@ -20,11 +20,11 @@ The base script of a hook that keeps a ticket's options out of the chat, and its
 - A label is a letter in brackets, `(a)`, a letter and a closing bracket, `a)`, a letter and a point opening a line, `a.`, bold or in a list item included, or `Option A` and `Option 1`.
 - The refusal names The Conductor and the fix: write the options into the ticket's Question where it lacks them, then answer with one line that names the ticket's story by its id and title, and the ticket by its id.
 - A turn that goes on because a stop hook refused it is let through, so the pointer always gets out.
-- At `guided` agency the chat asks a creative choice in full, and the hook stands aside ([Creative Agency](../../standards/autonomy/creative-agency.md)).
+- With `talk` on `questions` the chat asks a creative choice in full, and the hook stands aside ([How The Director Talks](../../standards/behavior/how-the-director-talks.md)).
 
 ## The Check
 
 - Options in a list, in bold labels, in brackets, opening a line with a point, named as Option A and Option B or Option 1 and Option 2, and inline in one line each refuse, naming The Conductor and the fix.
 - A pointer to a ticket, a first option alone, a second option before a first, a numbered list of events, options inside code and calls such as `f(a)` pass.
-- A turn a stop hook already refused passes, and so does a reply with options at `guided` agency.
+- A turn a stop hook already refused passes, and so does a reply with options with `talk` on `questions`.
 - Without `last_assistant_message`, the hook reads the last reply in the transcript, and refuses its options the same way.

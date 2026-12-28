@@ -46,7 +46,7 @@ The layers run from the top down, and a layer is picked within what the layers a
 - A flavor with real implications names them on a `Weighs:` line: what it gives, and what it costs. A pick weighs what a flavor gives and what it costs.
 - A cost is no verdict. Many loved games pick a flavor for its gain, and live with its cost or soften it.
 - No flavor is better than another. A device proven to work is a pattern ([Game Design Patterns](game-design-patterns.md)), and a rule that holds for every game is a law ([Game Design Laws](game-design-laws.md)).
-- Coentrify holds no default taste. A game's character comes from its picks ([Creative Agency](../autonomy/creative-agency.md)).
+- Coentrify holds no default taste. A game's character comes from its picks ([Filling A Gap](../behavior/filling-a-gap.md)).
 
 ## How To Apply
 
@@ -78,7 +78,7 @@ The layers run from the top down, and a layer is picked within what the layers a
 ## Related
 
 - [Adopt, Configure, Override](../architecture/adopt-configure-override.md)
-- [Creative Agency](../autonomy/creative-agency.md)
+- [Filling A Gap](../behavior/filling-a-gap.md)
 - [Game Design Patterns](game-design-patterns.md)
 - [Game Phases: Concept](game-phases-concept.md)
 - [Weighing A Game](weighing-a-game.md)

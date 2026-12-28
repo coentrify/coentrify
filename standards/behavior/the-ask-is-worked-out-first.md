@@ -22,7 +22,7 @@ An ask is short because the director trusts the rest to be known. A builder hand
 
 - A gap the project's docs answer is filled from them, and stands under veto.
 - A gap that shapes the result, such as its feel or its purpose, is played back with the answer the agent took, and the work starts ([Align When You Need To Align](align-when-you-need-to-align.md)).
-- At `guided` agency a creative choice is asked instead ([Creative Agency](../autonomy/creative-agency.md)).
+- With `talk` on `questions`, a creative choice that is the director's is asked instead ([How The Director Talks](how-the-director-talks.md)).
 - What the ask only suggests, such as a trade system beside a shopkeeper, is offered, and never built along.
 - What is played back follows from the kind of thing asked for: for a screen, what the user came to do and what the first look has to say. For a character, who they are and what they want.
 

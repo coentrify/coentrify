@@ -37,4 +37,4 @@ Each change of subject costs attention, and an open question keeps some of it ba
 - [What The Director Sees](../tickets-workflow/what-the-director-sees.md)
 - [Concepts Come Before The Design: The Pick](concepts-come-before-the-design-the-pick.md)
 - [A Screen Asks One Thing](../ui/a-screen-asks-one-thing.md)
-- [Creative Agency: Asking At Guided](../autonomy/creative-agency-asking-at-guided.md)
+- [How The Director Talks](how-the-director-talks.md)

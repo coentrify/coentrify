@@ -44,7 +44,8 @@ In the simple workflow you ask one question, what's next, and pick from the reco
 - `update` on `automatic` - a newer coentrify is applied when a session starts, and only what needs judgment comes to you.
 - `contributor` and `filing` - whether what your project learns goes back to coentrify, and whether you look at each issue first.
 - `make no mistakes` - a set up where the agent makes every choice and you veto afterward.
-- `agency` - how far the agents go on their own with a creative choice, from asking you for each to directing the work with you as a stakeholder ([Creative Agency](standards/autonomy/creative-agency.md)).
+- `designControl` - how much of the design you decide, from the direction alone to every detail, per area if you like ([Design Control](standards/behavior/design-control.md)).
+- `talk` - how choices reach you: on a list to work off, as questions in the chat, or not at all while you talk and the agents build ([How The Director Talks](standards/behavior/how-the-director-talks.md)).
 
 Each setting trades your attention for speed. Start from the defaults, and turn a setting back to `review` when its reports surprise you.
 

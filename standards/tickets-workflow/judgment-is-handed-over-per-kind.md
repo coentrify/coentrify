@@ -1,6 +1,6 @@
 # Judgment Is Handed Over Per Kind
 
-A project starts with the director judging each kind of thing. Each time the agent proves it knows what the director will say, it judges more of that kind itself, so the director's attention stays on what is new, matters or went wrong.
+The director judges the first of each kind of thing. Each time the agent proves it knows what the director will say, it judges more of that kind itself, so the director's attention stays on what is new, matters or went wrong.
 
 ## Why
 
@@ -8,12 +8,12 @@ A director who answers "okay, keep going" ten times running has stopped judging.
 
 ## The Levels
 
-A kind is a line in the project's scores, such as cars, settings pages or sounds, and has one level.
+A kind is a line in the project's scores, such as cars, settings pages or sounds, and has one level of [Design Control](../behavior/design-control.md#the-levels).
 
-- Asked: the thing counts as done at the director's verdict, and the work goes on meanwhile. Every kind starts here.
-- Shown: the thing counts as done at its landing, and is shown under veto.
-- Trusted: the thing counts as done and is named in a line. Code picks one in ten at the landing to show all the same, since a level nobody checks goes stale.
-- A level says who judges the result. Whether a thing may be built is its go ([The Work Goes On By Itself](the-work-goes-on-by-itself.md#a-go-for-a-goal)).
+- At `thing` a finished one waits for the director's verdict, and the work goes on meanwhile.
+- At `system` only the first of the kind waits for the verdict.
+- At `concept` and `direction`, code picks one in ten at the landing to show all the same, since a level nobody checks goes stale.
+- A level says who judges the design and the result. Whether a thing may be built is its go ([The Work Goes On By Itself](the-work-goes-on-by-itself.md#a-go-for-a-goal)).
 - A kind is split when its things differ, such as menus and the view during play, and is never widened to share a level.
 
 ## The Guess
@@ -26,10 +26,11 @@ A kind is a line in the project's scores, such as cars, settings pages or sounds
 
 ## Moving
 
-- Three right guesses running move a kind from asked to shown. Ten things shown and answered with no veto move it to trusted.
-- Only a thing the director answered on counts. Silence moves nothing, and a kind that stays at shown costs the director no more than a glance.
+- Three right guesses running move a kind from `thing` to `system`. Ten things shown and answered with no veto move it to `concept`. Three picks running that were the agent's own top concept move it to `direction`.
+- A level the director set for the kind moves on their word alone.
+- Only a thing the director answered on counts. Silence moves nothing, and a kind that stays at `system` costs the director no more than a glance.
 - The agent moves the level itself and names the move for a veto.
-- A veto, or a turned down sample, moves the kind back to asked, and what landed since the last look is looked at again.
+- A veto, or a turned down sample, moves the kind back to `thing`, and what landed since the last look is looked at again.
 - "Stop asking me about these" or "pick yourself" moves a kind at once, and so does "show me these again".
 
 ## Always Asked
@@ -49,4 +50,4 @@ At every level, these go to the director once the goal needs them:
 - [The Work Goes On By Itself](the-work-goes-on-by-itself.md)
 - [What The Director Sees](what-the-director-sees.md)
 - [Concepts Come Before The Design: The Pick](../behavior/concepts-come-before-the-design-the-pick.md)
-- [Creative Agency](../autonomy/creative-agency.md)
+- [Design Control](../behavior/design-control.md)

@@ -48,11 +48,11 @@ for (const [shape, reply] of Object.entries(PASSES)) {
   });
 }
 
-test('a turn a stop hook already refused is let through, and guided agency stands the hook aside', () => {
+test('a turn a stop hook already refused is let through, and talk on questions stands the hook aside', () => {
   assert.equal(stop(REFUSES['a list'], { active: true }).status, 0);
   project.remove();
   project = undefined;
-  assert.equal(stop(REFUSES['a list'], { settings: { agency: 'guided' } }).status, 0);
+  assert.equal(stop(REFUSES['a list'], { settings: { talk: 'questions' } }).status, 0);
 });
 
 test('without the field, the hook reads the last reply in the transcript', () => {

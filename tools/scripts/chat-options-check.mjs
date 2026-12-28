@@ -8,13 +8,13 @@
 // option's label followed by a second's, such as a) then b), (a) then (b), a. then b. opening a line, or
 // Option A then Option B, outside code blocks and code spans. The refusal asks for the options in the ticket's
 // Question and one line that names the ticket's story and the ticket. A turn that goes on because a stop hook refused it is
-// let through, so the pointer always gets out, and the hook stands aside at guided agency, where the chat asks
+// let through, so the pointer always gets out, and the hook stands aside with talk on questions, where the chat asks
 // a creative choice in full. A refusal exits 2 with its reason, which Claude Code hands back to the agent.
 import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint, proseLines } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 
-const GUIDED = 'guided';
+const QUESTIONS = 'questions';
 const REFUSAL =
   "Refused: the reply lays out a question's options, which stand in its ticket, never in the chat. " +
   "Write the options into the ticket's Question where it lacks them, " +
@@ -70,7 +70,7 @@ function lastReply(payload) {
 if (isEntryPoint(import.meta.url)) {
   const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
   const config = existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {};
-  if (payload.stop_hook_active !== true && config.agency !== GUIDED && laysOutOptions(lastReply(payload))) {
+  if (payload.stop_hook_active !== true && config.talk !== QUESTIONS && laysOutOptions(lastReply(payload))) {
     console.error(REFUSAL);
     throw new Exit(2);
   }

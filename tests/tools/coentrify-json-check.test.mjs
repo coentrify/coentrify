@@ -34,13 +34,31 @@ test('a tag with its pages on disk passes', () => {
   assert.equal(run().status, 0, run().output);
 });
 
-test('every agency the setting names passes', () => {
-  for (const agency of ['manual', 'assisted', 'guided', 'streamer', 'autonomous']) {
-    setUp({ ...BASE, agency });
-    assert.equal(run().status, 0, agency);
+test('every level of design control and every way to talk passes, per area too', () => {
+  const levels = ['direction', 'concept', 'system', 'thing', 'detail'];
+  const settings = [...levels.map((designControl) => ({ designControl })), { designControl: { default: 'system', characters: 'detail', 'main menu': 'direction' } }, ...['desk', 'questions', 'stream'].map((talk) => ({ talk }))];
+  for (const setting of settings) {
+    setUp({ ...BASE, ...setting });
+    assert.equal(run().status, 0, JSON.stringify(setting));
     project.remove();
   }
   project = undefined;
+});
+
+test('an agency from an earlier version fails with the lines to write in its place', () => {
+  const says = {
+    manual: /Write "designControl": "thing" in/, guided: /Write "designControl": "thing", "talk": "questions", "push": "automatic" in/,
+    streamer: /Write "designControl": "direction", "talk": "stream", "push": "automatic" in/, autonomous: /Write "designControl": "direction", "push": "automatic" in/,
+  };
+  for (const [agency, line] of Object.entries(says)) {
+    setUp({ ...BASE, agency });
+    const { status, output } = run();
+    assert.equal(status, 1, agency);
+    assert.match(output, line);
+    project.remove();
+  }
+  setUp({ ...BASE, agency: 'guided', push: 'review' });
+  assert.match(run().output, /"talk": "questions" in/);
 });
 
 test('a wikiDomain of lowercase letters, digits and hyphens passes', () => {
@@ -61,7 +79,11 @@ test('every value the file does not take fails', () => {
     { healing: 'sometimes' },
     { update: 'daily' },
     { push: 'always' },
-    { agency: 'wild' },
+    { designControl: 'wild' },
+    { designControl: { characters: 'detail' } },
+    { designControl: { default: 'system', characters: 'all' } },
+    { designControl: ['system'] },
+    { talk: 'loud' },
     { visibility: 'internal' },
     { checks: { 'writing-check': 'on' } },
     { imageCapKb: -1 },

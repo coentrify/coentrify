@@ -1,6 +1,6 @@
 # Pilots
 
-A pilot makes a small game end to end, to show where the system feels off. Pilots run on `autonomous` and on `guided`, from 0.3.0 on.
+A pilot makes a small game end to end, to show where the system feels off. Pilots run on the `direction` level, and on `system` with `talk` on `questions`.
 
 - The Run - how a pilot is made
 - The Playtest - how a pilot is judged
@@ -10,9 +10,9 @@ A pilot makes a small game end to end, to show where the system feels off. Pilot
 ## The Run
 
 - A fresh machine, a fresh folder, and coentrify at its released version.
-- `coentrify game`, the mode, and one input: a jam theme or a short pitch.
+- `coentrify game`, its two answers, and one input: a jam theme or a short pitch.
 - The scope is a game jam entry.
-- At `guided`, the director answers the questions, and notes where a question was missing, odd or one too many.
+- On `questions`, the director answers the questions, and notes where a question was missing, odd or one too many.
 - The run ends at a playable build.
 
 ## The Playtest
@@ -26,7 +26,7 @@ A pilot makes a small game end to end, to show where the system feels off. Pilot
 ```
 # Pilot <date>
 
-- Mode: autonomous or guided
+- Settings: the design control and the talk
 - Input: the prompt, word for word
 - Models: the model of each session
 - Version: the coentrify version

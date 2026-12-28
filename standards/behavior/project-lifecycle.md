@@ -31,7 +31,7 @@ The project's upkeep is done before the call too ([Upkeep Has Its Moment](upkeep
 - Open - each part left unmet, in a list, with one push back ([Honest Assessments](general-working-rules.md#honest-assessments)), and the gaps the sweep filed. A gate with a part unmet passes only once the director has seen it.
 - What does not bear on the purpose stays out of the call: a detail stands under Veto, and content waits as Content.
 - The question - "Ready to move on to" the next phase, by name.
-- Where the agent calls the gate itself, at `streamer` or `autonomous` say, the fixed shape reports the call, under veto.
+- Where the agent calls the gate itself, at the `direction` level of [Design Control](design-control.md), the fixed shape reports the call, under veto.
 
 ## Related
 

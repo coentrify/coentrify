@@ -3,8 +3,7 @@
 //
 // usage: push-check.mjs, with the hook's JSON on standard input
 //
-// It runs only with push on automatic, read the way coentrify.json sets it: left out, push follows agency,
-// review at manual and assisted, automatic at guided, streamer and autonomous. The trunk is the branch trunk names in
+// It runs only with push on automatic in coentrify.json, and left out it is review. The trunk is the branch trunk names in
 // coentrify.json, main when it is left out. In the main checkout, with the trunk checked out, it counts the commits
 // the trunk holds that its upstream lacks, and refuses the end of the turn once when there are any, telling the
 // agent to push the trunk and any tag it added. A turn that goes on because a stop
@@ -19,7 +18,6 @@ import { Exit } from './exit.mjs';
 
 const DEFAULT_TRUNK = 'main';
 const AUTOMATIC = 'automatic';
-const AUTOMATIC_AGENCIES = new Set(['guided', 'streamer', 'autonomous']);
 
 const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
 const folder = typeof payload.cwd === 'string' && existsSync(payload.cwd) ? payload.cwd : process.cwd();
@@ -32,7 +30,7 @@ function git(...args) {
 const top = git('rev-parse', '--show-toplevel') ?? folder;
 const settings = join(top, 'coentrify.json');
 const config = existsSync(settings) ? JSON.parse(readFileSync(settings, 'utf8')) : {};
-const push = config.push ?? (AUTOMATIC_AGENCIES.has(config.agency) ? AUTOMATIC : 'review');
+const push = config.push;
 const trunk = config.trunk ?? DEFAULT_TRUNK;
 if (payload.stop_hook_active === true || push !== AUTOMATIC) {
   throw new Exit(0);

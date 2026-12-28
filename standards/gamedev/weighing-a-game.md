@@ -1,6 +1,6 @@
 # Weighing A Game
 
-`coentrify weigh` reads a game's choices as a whole, and names what could bite once players have it: a cost nothing answers, choices that pull against each other, and choices left unmade. A finding is no verdict. The director decides, or the agent at `streamer` and `autonomous` ([Creative Agency](../autonomy/creative-agency.md)).
+`coentrify weigh` reads a game's choices as a whole, and names what could bite once players have it: a cost nothing answers, choices that pull against each other, and choices left unmade. A finding is no verdict. The director decides, or the agent at the `direction` level ([Design Control](../behavior/design-control.md)).
 
 ## Why
 
@@ -36,4 +36,4 @@ A cost looks small on its own layer. Beside the other picks a cost can double, c
 - [Game Design Laws](game-design-laws.md)
 - [Gate Check Questions](gate-check-questions.md)
 - [Audience Profile Template](audience-profile-template.md)
-- [Creative Agency](../autonomy/creative-agency.md)
+- [Design Control](../behavior/design-control.md)

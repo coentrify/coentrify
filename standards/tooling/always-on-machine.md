@@ -49,4 +49,4 @@ Every login, prompt or sleep that waits for the director stops the work until th
 - [Keep Secrets Away From Agents](../security/keep-secrets-away-from-agents.md)
 - [Never Access The Keychain](../security/never-access-the-keychain.md)
 - [Parallel Agents](parallel-agents.md)
-- [Creative Agency: Streaming](../autonomy/creative-agency-streaming.md)
+- [How The Director Talks: In A Stream](../behavior/how-the-director-talks-in-a-stream.md)

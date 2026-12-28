@@ -83,8 +83,9 @@ if (`v${versions[0].join('.')}` === tag) {
   fail(`${page} is tagged already: open the page of the next version first`);
 }
 
+// The names of the modules, those the last version had and this one dropped included.
 const moduleNames = new Map(
-  readFileSync(join(STANDARDS_FOLDER, INDEX_PAGE), 'utf8')
+  `${git(['show', `${tag}:${STANDARDS_FOLDER}/${INDEX_PAGE}`])}\n${readFileSync(join(STANDARDS_FOLDER, INDEX_PAGE), 'utf8')}`
     .split('\n')
     .map((line) => line.match(MODULE_LINE))
     .filter((match) => match !== null)

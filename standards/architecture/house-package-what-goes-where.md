@@ -15,7 +15,7 @@ skills.md         what agents do well and badly, per kind, and how each kind is 
 brand/            the names, the logo in each form, the colors and lettering of the house, and their rules of use
 voice.md          how the house speaks: its tone, its words, the words it never uses
 rules/<topic>.md  the rules every project keeps, each with its reason and its check
-defaults.md       the answers the house gives every time: the stack, the workflow, the agency
+defaults.md       the answers the house gives every time: the stack, the workflow, the design control
 assets/           shared files, such as a splash screen or a sound, each with its source
 scripts/          the script that brings files into a project and checks them
 changelog.md      a line per change, under its version

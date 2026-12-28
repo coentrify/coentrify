@@ -1,6 +1,6 @@
-# Creative Agency: Streaming
+# How The Director Talks: In A Stream
 
-At `streamer`, the director directs by a stream of loose words, typed or spoken in any shape, and the agent turns each message into work that builds, lands and shows, with no question and no go in between. The setting itself is in [Creative Agency](creative-agency.md).
+With `talk` on `stream`, the director directs by a stream of loose words, typed or spoken in any shape, and the agent turns each message into work that builds, lands and shows, with no question and no go in between. The setting itself is in [How The Director Talks](how-the-director-talks.md).
 
 ## Why
 
@@ -12,18 +12,18 @@ A director who talks while playing or streaming has no time for a question, a pi
 - A message is read for its intent through its noise: typos, slips of speech to text, slang, swearing, capitals and half sentences.
 - The likeliest reading is taken and named in the reply, never asked about.
 - The intent is reframed in the expert words for what is being built, so a "make it go brrr" becomes the term a professional would use.
-- The intent is sharpened to what a top professional would do for it: deeper, never bigger, with something other than the agent that shows it right ([Design By Decomposition](../behavior/design-by-decomposition.md)).
+- The intent is sharpened to what a top professional would do for it: deeper, never bigger, with something other than the agent that shows it right ([Design By Decomposition](design-by-decomposition.md)).
 - A repeat or a shout raises a want's priority, and never changes its meaning.
 - A bare reaction, such as "lol", "nice" or "ugh", is feedback on what was shown last.
 
 ## Turning It Into Work
 
 - A message becomes tickets in the stories whose stretch they change, each with its go, so the work goes on the plan at once ([Work Workflow](../tickets-workflow/work-workflow.md#the-go)).
-- The latest words come first on the plan, at this setting alone ([What Is Built Next](../tickets-workflow/what-is-built-next.md)), and words that contradict work in flight redirect it.
-- Every story lands accepted, and what its Done part would ask the director is shown in the reply ([Work Workflow: Acceptance](../tickets-workflow/work-workflow-acceptance.md)).
+- The latest words come first on the plan, in a stream alone ([What Is Built Next](../tickets-workflow/what-is-built-next.md)), and words that contradict work in flight redirect it.
+- A story lands accepted, unless a thing in it is at `thing` or `detail` ([Design Control](design-control.md)). What its Done part would ask the director is shown in the reply ([Work Workflow: Acceptance](../tickets-workflow/work-workflow-acceptance.md)).
 - Builders work on while the stream goes on, and a new message never waits for the last one to land.
-- Every choice of the agent's own lands under veto, and the director's next words are the veto ([Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md)).
-- An act outside the project, such as a publish, a purchase, a deletion of the director's data or a message to a person, still waits for words that clearly ask for it ([Communication Boundary](../behavior/communication-boundary.md)).
+- Every choice of the agent's own lands under veto, and the director's next words are the verdict or the veto ([Flag Every Addition Of Your Own](flag-every-addition-of-your-own.md)).
+- An act outside the project, such as a publish, a purchase, a deletion of the director's data or a message to a person, still waits for words that clearly ask for it ([Communication Boundary](communication-boundary.md)).
 
 ## The Reply
 
@@ -33,6 +33,6 @@ A director who talks while playing or streaming has no time for a question, a pi
 
 ## Related
 
-- [Creative Agency](creative-agency.md)
+- [How The Director Talks](how-the-director-talks.md)
 - [Work Workflow](../tickets-workflow/work-workflow.md)
-- [Understand The Need](../behavior/understand-the-need.md)
+- [Understand The Need](understand-the-need.md)
