@@ -100,7 +100,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [License Beside The File](license-beside-the-file.md) - an outside file, such as a font or a music track, taken on the director's word only, with its maker's license text kept beside it
 - [Materials Are Proven First](materials-are-proven-first.md) - the basic materials side by side on one shape in one light, named by a stranger before an asset wears them, and one list of roles
 - [Model Surfaces](model-surfaces.md) - one texel density per tier, seams on hidden edges, color maps sRGB and data maps linear, no occlusion in the base color, and an animated property on each copy's own material
-- [Modeling Character Features](modeling-character-features.md) - a character's features built from their anatomical forms in a smooth union, their points laid on a closed surface and relaxed into the pockets, and poles kept where nothing deforms
+- [Modeling Character Features](modeling-character-features.md) - a character's features built from their anatomical forms in a smooth union, their points laid on a closed surface and relaxed into the pockets, poles kept where nothing deforms, and clothes judged part by part in the game's own light
 - [Own Icons](own-icons.md) - own icon sprite, named by concept, with a wiki index page
 - [Sprite Sheet Frames](sprite-sheet-frames.md) - read frame size and row order from the sheet's pixels
 - [Words On A Thing Are Made](words-on-a-thing-are-made.md) - for a game whose world holds signs, labels or other lettering: the surface, the way, the edge and the wear before the font

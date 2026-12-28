@@ -1,6 +1,6 @@
 # Modeling Character Features
 
-How a character's features, such as a nose, an ear or a chin, are built so each reads as its anatomy from every side.
+How a character's features, such as a nose, an ear or a chin, are built so each reads as its anatomy from every side, and how the clothes over them are judged.
 
 ## Why
 
@@ -20,6 +20,13 @@ A feature extruded from one profile reads as a block from the side and the front
 
 - A pole or a triangle stands where nothing deforms, never at a mouth's corner, an eye's inner corner or the middle of a joint.
 - A face keeps closed loops around its eyes and its mouth and along its jaw, so an expression bends along them.
+
+## Clothes
+
+- A garment is a surface of its own, never cut out of the skin's faces.
+- Each new part of a garment, such as a collar or a cuff, is shot alone and up close first, and once in the shade, before it joins the outfit.
+- The garment is judged in the game's own light before any picture from the modeling tool, from the front, the side and behind, on a slim and a heavy body.
+- Each opening is looked at in the pose that pulls it widest, such as a hand on the lower back for the armhole of a sleeveless top.
 
 ## A Torn Mesh
 

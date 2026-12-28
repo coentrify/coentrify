@@ -77,7 +77,3 @@ Systems that cover parts of the player, and what to take from each, most valuabl
 ### Next
 
 - The director's feedback from using the walk, filed as usual.
-
-## The Update
-
-- A standard an update adopts brings its part pages along. The Check-Up arrived in an older project without What To Look For, which was only offered.

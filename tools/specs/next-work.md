@@ -16,6 +16,7 @@ The base script that prints the work that waits for a builder in the order it is
 - A story whose page names a story under Depends On is in line once each ticket of that one with a go is finished on the trunk, and at least one is, a rework apart. A ticket without a go holds nothing up.
 - A story can wait on one ticket, which holds it until that ticket is finished on the trunk. A ticket outside a story waits the same way, by its own Depends On.
 - A ticket whose id stands in the scope of a commit on a local branch is marked `begun on` that branch, so nobody builds it a second time.
+- A commit whose subject the trunk holds too marks nothing, since it has landed under another hash. Neither does a `docs` commit on a feature, a bug, a debt or a heal ticket, which only files its page. On a docs ticket, a spike or a design ticket the page is the work, so a `docs` commit counts.
 
 ## Around The Line
 
@@ -54,6 +55,8 @@ The base script that prints the work that waits for a builder in the order it is
 - A story and a ticket outside a story each wait on one ticket, and come free once that one is finished, with the rest of its story open.
 - A ticket finished on a branch stands above the line with its branch.
 - A ticket with a commit on a branch is marked with it, and no other ticket is.
+- A feature and a bug with a `docs` commit alone are not marked, and a spike with one is.
+- A `feat` commit marks its ticket until the trunk holds a commit with the same subject.
 - A ticket archived before Done parts held a Proof is out of the line.
 - An empty line says that nothing waits.
 - With 80 tickets waiting and 400 branches, each off the trunk at another commit, the line and the gate's answer each come within five seconds. The ten tickets finished on a branch are left out.

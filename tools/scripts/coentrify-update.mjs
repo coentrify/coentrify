@@ -15,7 +15,7 @@
 // - the migrations between the two versions, oldest first: what the project changes in its own setup
 // - a customized standard that changed, to show the director
 // - a standard that was renamed, moved or removed at the source
-// - a new standard that a replaced tracked standard now links to, or that a migration asks every project for, which --apply adopts, unless it shares its
+// - a new standard that a replaced tracked standard now links to, or that a migration asks every project for, which --apply adopts with its part pages, unless it shares its
 //   name with a standard of the project's own
 // - a new standard in a module the project adopted, one in a module it did not adopt, and a new module, worth considering
 // - the overview line of a customized standard that changed, to show the director
@@ -606,9 +606,13 @@ const migrations = (isFolder(`${current}/${MIGRATIONS}`) ? readdirSync(`${curren
 
 // A new standard a migration asks every project for is required too, since the project's own setup now names it.
 const asked = migrations.flatMap(([, lines]) => lines).filter((line) => line.startsWith(EVERY_PROJECT));
-const required = newcomers.filter(
+const restedOn = newcomers.filter(
   (standard) => replace.some((from) => linksTo(from, standard)) || asked.some((line) => line.includes(`/${STANDARDS}/${standard.join('/')}${MARKDOWN}`)),
 );
+// A required standard brings its part pages, since it leaves to them what it does not say itself.
+const titleOf = ([module, name]) => title(current, `${STANDARDS}/${module}/${name}${MARKDOWN}`);
+const isPartOf = (part, whole) => part[0] === whole[0] && titleOf(part).startsWith(`${titleOf(whole)}: `);
+const required = newcomers.filter((standard) => restedOn.includes(standard) || restedOn.some((whole) => isPartOf(standard, whole)));
 const fresh = newcomers.filter((standard) => !required.includes(standard));
 
 console.log(`# Update from ${start} to ${end}\n`);

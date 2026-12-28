@@ -106,3 +106,18 @@ test('a new standard a migration asks every project for is required, and --apply
     assert.match(project.run('coentrify-update.mjs').output, /New in an adopted module, worth considering: 1\n- ui\/beta/, line);
   }
 });
+
+test('a standard that is required brings its new part pages along, and no other page that shares its first words', () => {
+  project = setUp('0.1.0').commit({
+    [`${SOURCE}/standards/ui/overview.md`]: `${NEW_OVERVIEW}- [Beta: The Look](beta-the-look.md) - its look\n- [Beta Colors](beta-colors.md) - colors\n`,
+    [`${SOURCE}/standards/ui/beta-the-look.md`]: page('Beta: The Look'),
+    [`${SOURCE}/standards/ui/beta-colors.md`]: page('Beta Colors'),
+    [`${SOURCE}/changelog/migrations/0.2.0.md`]: '# Migration To 0.2.0\n\n- Every project - set it up ([Beta](../../standards/ui/beta.md))\n',
+  });
+  const plan = project.run('coentrify-update.mjs').output;
+  assert.match(plan, /New and required, [^\n]*: 2\n- ui\/beta-the-look, Beta: The Look\n- ui\/beta, Beta\n/);
+  assert.match(plan, /worth considering: 1\n- ui\/beta-colors/);
+  const { status, output } = project.run('coentrify-update.mjs', '--apply');
+  assert.equal(status, 0, output);
+  assert.equal(JSON.parse(readFileSync(join(project.root, 'coentrify.json'), 'utf8')).modules.ui['beta-the-look'], 'tracked');
+});

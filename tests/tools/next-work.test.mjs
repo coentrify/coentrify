@@ -245,3 +245,27 @@ test('a ticket in the archive is out of the line, also one from before the Proof
   project.commit({ 'docs/development/archive/debt/debt-1.md': page('DEBT-1', { go: '2026-10-01#0900', body: '## Done\n\n- It works' }) });
   assert.deepEqual(order(), ['FEAT-2']);
 });
+
+test('a commit that only files a page begins no feature, and one of a ticket whose work is a page does', () => {
+  setUp({ 'FEAT-1': {}, 'FEAT-2': {}, 'BUG-3': {}, 'SPIKE-4': {} });
+  project.git('switch', '-q', '-c', 'the-map');
+  for (const subject of ['docs(FEAT-1): filed with its go', 'docs(BUG-3): the steps', 'docs(SPIKE-4): what the map holds', 'feat(FEAT-2): half a map']) {
+    project.git('commit', '-q', '--allow-empty', '-m', subject);
+  }
+  project.git('switch', '-q', 'main');
+  assert.match(next(), /FEAT-2 - begun on the-map/);
+  assert.match(next(), /SPIKE-4 - begun on the-map/);
+  assert.equal(next().match(/begun on/g).length, 2);
+});
+
+test('a commit whose subject stands on the trunk too begins nothing', () => {
+  setUp({ 'FEAT-2': {} });
+  project.git('switch', '-q', '-c', 'the-map');
+  project.git('commit', '-q', '--allow-empty', '-m', 'feat(FEAT-2): half a map');
+  project.git('switch', '-q', 'main');
+  assert.match(next(), /begun on the-map/);
+  project.write('src/map.txt', 'half');
+  project.git('add', '-A');
+  project.git('commit', '-q', '-m', 'feat(FEAT-2): half a map');
+  assert.doesNotMatch(next(), /begun on/);
+});

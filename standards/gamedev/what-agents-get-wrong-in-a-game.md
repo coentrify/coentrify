@@ -11,7 +11,7 @@ A tester who knows that hair comes out as wood asks before the director does.
 | Kind | How | The known fault | The way |
 | --- | --- | --- | --- |
 | Hair and beards | poor | a carved solid that reads as wood or clay | slim locks grown from the skin, one accepted before the next, always shown |
-| Clothes | poor | cut out of the skin, so hems tear and collars break | a surface of its own per garment, one finished before the next |
+| Clothes | poor | cut out of the skin, so hems tear and collars break | a surface of its own, one garment finished before the next ([Clothes](modeling-character-features.md#clothes)) |
 | Bodies | fair | the skin is tuned over a wrong skeleton | the skeleton first, beside anatomy references |
 | Faces and eyes | fair | good in a still, plain in play | judged in play, by day and by night |
 | Poses and movement | fair | hands miss what they hold, standing still looks dead | each hold seen up close, with the clock running |
@@ -41,7 +41,7 @@ A tester who knows that hair comes out as wood asks before the director does.
 ## Keeping It True
 
 - The lines were seen with the strongest models of late 2026. A new model tries the poor ones again.
-- A project that sees it otherwise writes that in its own profile.
+- A project that sees it otherwise says so in its own profile.
 
 ## Related
 

@@ -16,6 +16,7 @@ const FOLDER = '40000 ';
 const TRUNK = 'main';
 const HEADS = 'refs/heads/';
 const SCOPE = /^\w+\(([A-Z]+-\d+)\)/;
+const ONLY_FILED = /^docs\((?:FEAT|BUG|DEBT|HEAL)-\d+\)/;
 const UNCUT = /\buncut:.*[\p{L}\p{N}]/iu;
 
 // What git prints, or nothing where it finds nothing or knows no such name.
@@ -128,15 +129,19 @@ export function isFinished({ id, done }, folder) {
 // Whether a ticket is small, or its size says why it cannot be cut.
 export const isSmall = ({ size = '' }) => SMALL.test(size) || UNCUT.test(size);
 
-// The branches whose own commits are made for a ticket, by the ticket's id. A commit names its ticket in its scope.
+// The branches whose own commits are made for a ticket, by the ticket's id. A commit names its ticket in its scope. One
+// whose subject the trunk holds too has landed under another hash, and a docs commit on a ticket whose work is the
+// product only files its page.
 let begun;
 export function begunOn(config) {
   if (begun === undefined) {
     begun = new Map();
     const passed = [config.trunk ?? TRUNK, ...(config.promoted ?? [])];
+    const landed = new Set(lines(git('log', '--format=%s', `${HEADS}${passed[0]}`)));
     for (const line of lines(git('log', '--format=%S %s', '--branches', '--not', `${HEADS}${passed[0]}`))) {
-      const [ref, ...subject] = line.split(' ');
-      const id = subject.join(' ').match(SCOPE)?.[1];
+      const [ref, ...words] = line.split(' ');
+      const subject = words.join(' ');
+      const id = landed.has(subject) || ONLY_FILED.test(subject) ? undefined : subject.match(SCOPE)?.[1];
       const name = ref.replace(HEADS, '');
       if (id !== undefined && !passed.includes(name) && !begun.get(id)?.includes(name)) {
         begun.set(id, [...(begun.get(id) ?? []), name]);
