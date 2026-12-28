@@ -19,6 +19,7 @@ A ticket that describes how a whole stretch of a product runs takes in every ope
 
 ## Related
 
+- [A Round Of Options Is A Ticket](a-round-of-options-is-a-ticket.md)
 - [Writing A Ticket](writing-a-ticket.md)
 - [Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md)
 - [Take It Apart Down To The Base](../behavior/take-it-apart-down-to-the-base.md)

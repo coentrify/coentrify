@@ -19,7 +19,7 @@ Three drawings and two recordings pass by in a chat, each under the next message
 ## The Answer
 
 - The answer is written on the entry, by the director or by the conductor from the chat.
-- The conductor works the answer into the ticket, and writes under it what came of it. The entry is then done.
+- The conductor works the answer into the ticket, and writes under it what came of it. The entry is then done. A pick from a round starts the next small ticket in the same turn ([A Round Of Options Is A Ticket](a-round-of-options-is-a-ticket.md)).
 
 ## In The Chat
 

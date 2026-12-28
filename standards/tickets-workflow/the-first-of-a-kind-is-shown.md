@@ -19,7 +19,7 @@ A director asked about every bench stops looking, and one shown the first charac
 - A thing whose design is shown gets a design ticket before its build ticket. The design ticket is a docs ticket, or a Game ticket in a game's Design stage, and ends in the decided design.
 - A designer, an agent apart from the builder, makes the design from the project's style, its taste and its references ([Design By Decomposition](../behavior/design-by-decomposition.md)).
 - The system of the thing's kind comes before the design, and the parts the design turns up get their tickets after it.
-- The design ticket starts with a round of concepts, as wide as the thing is open ([Concepts Come Before The Design](../behavior/concepts-come-before-the-design.md)).
+- A round of concepts comes before the design ticket, as wide as the thing is open ([Concepts Come Before The Design](../behavior/concepts-come-before-the-design.md)). The round is a small ticket of its own, and its pick starts the design ([A Round Of Options Is A Ticket](a-round-of-options-is-a-ticket.md)).
 - The designer also writes the criteria and how each is tried ([The Test Comes Before The Work](../behavior/the-test-comes-before-the-work.md)).
 - The design is shown before the build, and the build starts with what the director's answer cannot change. Without an answer it goes on under veto, unless the director asked to check that kind beforehand ([Align When You Need To Align](../behavior/align-when-you-need-to-align.md#silence-means-go)). The build ticket builds what the design holds. A choice the design lacks goes back into the design first.
 - A thing that repeats a kind keeps one ticket: a designer fills its Solution, another agent builds from it, and its choices stand under Veto.
