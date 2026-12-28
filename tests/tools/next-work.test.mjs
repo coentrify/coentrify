@@ -1,5 +1,8 @@
 // The cases of the Next Work spec, run against the base script by hand and through the Ready Work Gate.
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { chmodSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
 import { Project } from './project.mjs';
 
@@ -131,4 +134,56 @@ test('a blocker finished on its branch alone has not landed, so the story still 
   project.commit({ [at('FEAT-7')]: page('FEAT-7', { story: 'STORY-3', body: DONE }) });
   project.git('switch', '-q', 'main');
   assert.deepEqual(order(), []);
+});
+
+// A grown project: 80 tickets wait, and 400 branches each left the trunk at a commit of its own. The first ten finish a ticket.
+function grow() {
+  setUp(Object.fromEntries(Array.from({ length: 80 }, (_, index) => [`FEAT-${index + 1}`, { go: `2026-10-23#${1000 + index}` }])));
+  const mark = (name) => `commit refs/heads/${name}\ncommitter Test <test@example.com> 1800000000 +0000\ndata 1\nx\n`;
+  const file = (path, text) => `M 100644 inline ${path}\ndata ${Buffer.byteLength(text)}\n${text}\n`;
+  const start = project.git('rev-parse', 'main').trim();
+  let stream = '';
+  for (let index = 1; index <= 400; index += 1) {
+    stream += `${mark('main')}${index === 1 ? `from ${start}\n` : ''}${file(`${FOLDER}/note-${index}.md`, `# Note ${index}\n`)}`;
+    stream += `${mark(`branch-${index}`)}from refs/heads/main\n${index <= 10 ? file(at(`FEAT-${index}`), page(`FEAT-${index}`, { body: DONE })) : file('src/a.txt', `${index}`)}`;
+  }
+  const { status, stderr } = spawnSync('git', ['fast-import', '--quiet', '--force'], { cwd: project.root, input: stream, encoding: 'utf8' });
+  assert.equal(status, 0, stderr);
+  project.git('reset', '-q', '--hard');
+}
+
+const LIMIT = 5000;
+const timed = (run) => {
+  const start = Date.now();
+  const result = run();
+  assert.ok(Date.now() - start < LIMIT, `${Date.now() - start} ms`);
+  return result;
+};
+
+test('four hundred branches change neither the line nor the wait for it, by hand and in the gate', () => {
+  grow();
+  assert.deepEqual(timed(order), Array.from({ length: 70 }, (_, index) => `FEAT-${index + 11}`));
+  const { status, output } = timed(() => launch('Build FEAT-11.'));
+  assert.equal(status, 2);
+  assert.match(output, /branch-1: FEAT-1\n.*branch-10: FEAT-10\n/s);
+});
+
+test('a ticket moved to another folder on its branch is still finished there', () => {
+  setUp({ 'FEAT-1': {}, 'FEAT-2': {} });
+  project.git('switch', '-q', '-c', 'feature');
+  project.commit({ 'docs/development/archive/old/feat-1.md': page('FEAT-1', { body: DONE }) });
+  project.git('switch', '-q', 'main');
+  assert.deepEqual(order(), ['FEAT-2']);
+});
+
+test('a reading that takes long says what it reads, and a short one says nothing', () => {
+  setUp({ 'FEAT-1': {} });
+  assert.doesNotMatch(next(), /still reading/i);
+  const real = spawnSync('which', ['git'], { encoding: 'utf8' }).stdout.trim();
+  project.write('bin/git', `#!/bin/sh\n[ "$1" = cat-file ] && sleep 1.2\nexec ${real} "$@"\n`);
+  chmodSync(join(project.root, 'bin/git'), 0o755);
+  const { status, output } = project.within({ PATH: `${join(project.root, 'bin')}:${process.env.PATH}` }, 'next-work.mjs', '');
+  assert.equal(status, 0, output);
+  assert.match(output, /still reading the tickets of 1 branch/i);
+  assert.match(output, /1\. FEAT-1/);
 });

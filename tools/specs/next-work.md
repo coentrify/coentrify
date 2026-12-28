@@ -15,6 +15,12 @@ The base script that prints the work that waits for a builder in the order it is
 - A story stands once, with its tickets left to build, and leaves the line while a builder holds one of them.
 - A story whose page names a story under Depends On is in line once each ticket of that one is finished on the trunk, a rework apart.
 
+## The Time It Takes
+
+- The line stands within seconds, whatever the number of branches and tickets, since the gate reads the same line at each start of a builder.
+- The tickets of all branches are read together, in a few calls to git. Branches share most of their pages, and each version of a page is read once.
+- A reading longer than three seconds says how many branches it reads, so nobody takes it for a script that hangs.
+
 ## The Order
 
 - `priority: now` with the director's log entry, or with `main is red`.
@@ -37,6 +43,9 @@ The base script that prints the work that waits for a builder in the order it is
 - A story that has begun comes before a new one of high priority, and after a red trunk.
 - A large ticket keeps its first place and is marked to be cut.
 - An empty line says that nothing waits.
+- With 80 tickets waiting and 400 branches, each off the trunk at another commit, the line and the gate's answer each come within five seconds. The ten tickets finished on a branch are left out.
+- A ticket its branch finished and moved to another folder is left out.
+- With a git that answers slowly the script says what it reads, and with a fast one it says nothing.
 
 ## Related
 

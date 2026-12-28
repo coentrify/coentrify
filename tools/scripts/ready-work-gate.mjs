@@ -23,7 +23,7 @@ import { isEntryPoint } from './docs-checks.mjs';
 import { ticketIds } from './agent-field-reminder.mjs';
 import { Exit } from './exit.mjs';
 import { inLine, lineOf } from './next-work.mjs';
-import { PARENT, git, isFinished, isSmall, lines, ticketOf, ticketsWith } from './tickets.mjs';
+import { PARENT, git, isFinished, isSmall, lines, ticketOf, ticketsOfBranches, ticketsWith } from './tickets.mjs';
 
 const TICKETS = 'tickets';
 const TRUNK = 'main';
@@ -43,24 +43,29 @@ export function waiting(config) {
     return [];
   }
   const passed = [trunk, ...(config.promoted ?? []).map((name) => `refs/heads/${name}`)];
+  const branches = ticketsOfBranches(folder);
+  const known = new Map();
+  for (const ticket of branches.get(trunk)) {
+    known.set(ticket.id, [...(known.get(ticket.id) ?? []), ticket]);
+  }
   const settled = new Map();
   const isOpen = ({ id }) => {
     if (!settled.has(id)) {
-      const known = ticketsWith(`id: ${id}`, folder, trunk);
-      const isAside = [...known, ...ticketsWith(`id: ${id}`, folder)].some(({ aside }) => aside);
-      settled.set(id, isAside || known.some(({ done }) => done));
+      const onTrunk = known.get(id) ?? [];
+      settled.set(id, onTrunk.some(({ aside, done }) => aside || done) || ticketsWith(`id: ${id}`, folder).some(({ aside }) => aside));
     }
     return !settled.get(id);
   };
   return lines(git('for-each-ref', '--format=%(refname)', `--no-merged=${trunk}`, 'refs/heads'))
-    .filter((ref) => !passed.includes(ref))
+    // Only a branch with a finished ticket the trunk lacks is compared with the trunk, since each comparison is a call to git.
+    .filter((ref) => !passed.includes(ref) && branches.get(ref).some((ticket) => ticket.done && !ticket.aside && isOpen(ticket)))
     .flatMap((ref) => {
       const tickets = lines(git('diff', '--name-only', '--diff-filter=d', `${trunk}...${ref}`, '--', folder))
         .filter((path) => path.endsWith('.md'))
         .map((path) => ticketOf(git('show', `${ref}:${path}`)))
         .filter((ticket) => ticket?.done && !ticket.aside && isOpen(ticket));
       const stories = [...new Set(tickets.map(({ story }) => story).filter(Boolean))];
-      const isAtWork = stories.some((story) => ticketsWith(`story: ${story}`, folder, ref).some(({ go, done }) => go && !done));
+      const isAtWork = stories.some((story) => branches.get(ref).some((ticket) => ticket.story === story && ticket.go && !ticket.done));
       return tickets.length > 0 && !isAtWork ? [{ branch: ref.replace('refs/heads/', ''), tickets: tickets.map(({ id }) => id), stories }] : [];
     });
 }
