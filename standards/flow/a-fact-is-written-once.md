@@ -24,14 +24,18 @@ In a busy project more than half of the commits only keep the books: who took a 
 - A version's changelog is generated as the version closes ([Changelog Per Version](../records/changelog-per-version.md)).
 - A page somebody outside the project reads, such as release notes, is made for that reader, and is no bookkeeping.
 
-## Two Moments
+## Three Commits
 
-Records wait open in the main checkout, and are committed at two moments:
+| Commit | What it holds | When |
+| --- | --- | --- |
+| `docs(log)` | the director's words, split into their units | at once, so nothing said is ever lost |
+| `docs(FEAT-1)` | what became of them: the tickets, the ideas settled, a line in a doc | once the whole message is worked through |
+| `feat(FEAT-1)` | the work, with the Done parts and the move to the archive | as the batch lands ([What Lands Together](what-lands-together.md)) |
 
-- With work: a landing takes the log entries, the Done part, the move to the archive and the new tickets along, in its one commit.
-- Before a loss: a builder is about to start on a ticket the trunk does not have, the day closes, or the machine may go. All that is open then goes in one commit.
-
-An ask with nine parts then takes one commit for its tickets and one for each part that lands.
+- Messages that follow each other closely share the first two.
+- The first two take seconds. The hooks run only what reads the pages they hold, and no tests, no build and no whole-tree check ([Test Design: Run What A Change Reaches](../tests/test-design-run-what-a-change-reaches.md)).
+- One that takes longer than ten seconds has a check in its hook that belongs at the landing. That is a find, and is fixed.
+- Nothing else is committed for its own sake. What is still open as the day closes goes in one commit.
 
 ## The Test For A New Record
 

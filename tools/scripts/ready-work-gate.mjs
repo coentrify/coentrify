@@ -24,9 +24,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint, isOnTickets } from './docs-checks.mjs';
 import { ticketIds } from './agent-field-reminder.mjs';
 import { Exit } from './exit.mjs';
-import { atWorkOf, isFlow, namedIn, treeOf } from './flow.mjs';
+import { atWorkOf, isFlow, landsFirst, namedIn, treeOf } from './flow.mjs';
 import { inLine, lineOf, list } from './next-work.mjs';
-import { PARENT, isFinished, isSmall, ticketsWith, waiting } from './tickets.mjs';
+import { PARENT, isFinished, isSmall, ticketsWith } from './tickets.mjs';
 
 const REFUSED = 2;
 const BUILDERS = 3;
@@ -84,7 +84,7 @@ function hook(config) {
   }
   const folder = `${config.folders?.docs ?? 'docs'}/development`;
   const named = ticketIds(input);
-  const found = waiting(config);
+  const found = landsFirst(config);
   if (found.length > 0 && !found.some(({ tickets, stories }) => [...tickets, ...stories].some((id) => named.includes(id)))) {
     refuse(
       `Finished work waits to land, so no builder starts:\n${list(found)}\n` +
@@ -138,7 +138,7 @@ if (isEntryPoint(import.meta.url)) {
       hook(config);
     }
   } else {
-    const found = waiting(config);
+    const found = landsFirst(config);
     console.log(found.length > 0 ? `Waits to land:\n${list(found)}` : 'Nothing waits to land.');
   }
 }

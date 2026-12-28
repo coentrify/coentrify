@@ -42,7 +42,7 @@ Epics, stories and tickets are three shapes for one thing, and each agent first 
 
 - A builder works in a worktree of its own, on a branch named after its ticket: `feat-12`. The brief has it start with `git branch -m feat-12`.
 - That branch is how everybody sees who is at work. The worktree of a builder that is gone is removed, and Next Work then says that the ticket has begun on its branch.
-- A run of one kind takes the branch of the ticket its parts stand under.
+- A batch or a run of one kind takes the branch of the ticket its parts stand under, and a next builder goes on there.
 
 ## Related
 

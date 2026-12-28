@@ -8,7 +8,7 @@ A commit per record buries the work in bookkeeping. One commit after a landing h
 
 ## How To Apply
 
-- A project on the flow keeps fewer records, and commits them at two moments ([A Fact Is Written Once](../flow/a-fact-is-written-once.md)).
+- A project on the flow keeps fewer records, and commits the director's words at once ([A Fact Is Written Once](../flow/a-fact-is-written-once.md)).
 - The records take a scope of their own, such as `docs(records)`.
 - No commit holds the request log alone. An entry stays open until the turn has another record or a change to commit, and lands with it.
 - The day's close extends the activity log, so the log never needs a commit of its own then. A project without an activity log commits the log alone at the day's close.

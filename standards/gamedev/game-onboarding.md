@@ -21,7 +21,7 @@ What the director decides shapes every question after it, so it comes before any
 
 ## The Set Up
 
-- A folder that is not set up yet is set up the way `coentrify make no mistakes` does, with the game's defaults: the Gamedev and Psychology modules beside the core ones, the tickets workflow and the VitePress wiki.
+- A folder that is not set up yet is set up the way `coentrify make no mistakes` does, with the game's defaults: the Gamedev and Psychology modules beside the core ones, the flow and the VitePress wiki.
 - `designControl` and `talk` in `coentrify.json` take the two answers.
 - The engine and the stack are chosen from the game's needs: its scope, kind of play and world, its platforms, and who builds what and where, such as a director building levels in an editor.
 - Neither the agent's environment nor a module coentrify ships decides the engine. A limit of the environment is named as a cost, and the work moves to a machine that fits. An engine coentrify lacks gets a module of the project's own.

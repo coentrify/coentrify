@@ -193,3 +193,47 @@ test('a ticket of an open story still waits on what the story\'s page waits on',
   project.commit(pagesOf({ 'FEAT-2': { go: GO, story: 'STORY-2', body: DONE }, 'FEAT-3': { story: 'STORY-2' } }));
   assert.deepEqual(order(), ['FEAT-1']);
 });
+
+const batch = (tickets, name = 'feat-1') => {
+  project.git('worktree', 'add', '-q', '-b', name, 'tree');
+  for (const [path, content] of Object.entries(pagesOf(tickets))) {
+    project.write(`tree/${path}`, content);
+  }
+  project.git('-C', 'tree', 'add', '-A');
+  project.git('-C', 'tree', 'commit', '-q', '-m', 'feat(FEAT-1): the parts');
+};
+const landing = () => run('ready-work-gate.mjs');
+
+test('the parts of an ask are built on one branch, and land once the last is done', () => {
+  setUp({ 'FEAT-1': { go: GO }, 'FEAT-2': { parent: 'FEAT-1' }, 'FEAT-3': { parent: 'FEAT-2' }, 'FEAT-4': { parent: 'FEAT-1' } });
+  batch({ 'FEAT-3': { parent: 'FEAT-2', body: DONE } });
+  assert.match(landing(), /Nothing waits to land/);
+  project.git('worktree', 'remove', 'tree');
+  project.git('branch', '-D', 'feat-1');
+  batch({ 'FEAT-1': { go: GO, body: DONE }, 'FEAT-2': { parent: 'FEAT-1', body: DONE }, 'FEAT-3': { parent: 'FEAT-2', body: DONE }, 'FEAT-4': { parent: 'FEAT-1', body: DONE } });
+  assert.match(landing(), /feat-1: FEAT-1, FEAT-2, FEAT-3, FEAT-4/);
+});
+
+test('a part lands before the rest where another ask waits on it, or the director has to pick', () => {
+  const tickets = { 'FEAT-1': { go: GO }, 'FEAT-2': { parent: 'FEAT-1' }, 'FEAT-3': { parent: 'FEAT-1' }, 'FEAT-5': { go: GO } };
+  setUp({ ...tickets, 'FEAT-5': { go: GO, waits: '- [FEAT-2](/tickets/FEAT-2)' } });
+  batch({ 'FEAT-2': { parent: 'FEAT-1', body: DONE } });
+  assert.match(landing(), /feat-1: FEAT-2/);
+  project.remove();
+  setUp(tickets);
+  batch({ 'FEAT-2': { parent: 'FEAT-1', asks: 'pick', body: SHOWN } });
+  assert.match(landing(), /feat-1: FEAT-2/);
+});
+
+test('a next builder goes on with the batch on its branch', () => {
+  setUp({ 'FEAT-1': { go: GO }, 'FEAT-2': { parent: 'FEAT-1' }, 'FEAT-3': { parent: 'FEAT-1' } }, { builders: 1 });
+  batch({ 'FEAT-2': { parent: 'FEAT-1', body: DONE } });
+  const { status, output } = launch('You are builder-9. Go on in the worktree on the branch feat-1, with FEAT-1.');
+  assert.equal(status, 0, output);
+});
+
+test('what the director said is committed by itself at once', () => {
+  setUp({}, { records: ['log', 'activity'] });
+  project.stage({ 'docs/records/log/2026-12-20.md': '# 2026-12-20\n' });
+  assert.equal(project.message('log-alone-check.mjs', 'docs(log): the clock tower\n').status, 0);
+});

@@ -6,6 +6,12 @@ A project keeps a page of what its agents do well and badly, a line per kind, an
 
 An agent cannot tell that it is bad at beards. The last three beards that looked like wood can, once somebody writes it down.
 
+## Two Places
+
+- What agents do well and badly anywhere stands in coentrify: [What Agents Get Wrong](the-skill-profile-what-agents-get-wrong.md), and [What Agents Get Wrong In A Game](../gamedev/what-agents-get-wrong-in-a-game.md).
+- The project's page holds what is its own: a kind only it has, a line that came out otherwise there, its accepted examples and its landed tickets to size by.
+- A line that would hold in another project is filed ([File A Change With Coentrify](../behavior/file-a-change-with-coentrify.md)), and leaves the project's page once an update brings it.
+
 ## A Line
 
 - A line holds the kind, how agents do at it, how that showed, its known fault, and its way.
@@ -29,7 +35,7 @@ An agent proposes a way with its cost. Buying something or asking a person is th
 - Lines come from tries and verdicts, never from what a model says about itself.
 - The look back of each ticket asks whether its kind's line still holds ([Work Ends With A Look Back](../behavior/work-ends-with-a-look-back.md)). A fault that came back twice in a kind gets into its line.
 - What was learned about the kind, such as the points every nose has to get right, goes into its criteria and its checks. The line keeps only the link.
-- A new kind has no line, so it is treated as hard: research first, and the strongest model ([Research What No Standard Covers](../behavior/research-what-no-standard-covers.md)).
+- A kind with no line in either place is treated as hard: research first, and the strongest model ([Research What No Standard Covers](../behavior/research-what-no-standard-covers.md)).
 
 ## Where It Is Read
 

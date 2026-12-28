@@ -3,7 +3,7 @@
 // of an ask reach every ticket under it. Who is at work is read off the worktrees, each on a branch named after its
 // ticket, so nothing about a ticket's state is ever written down.
 import { TICKET_PREFIXES } from './docs-checks.mjs';
-import { git, isFinished, isSmall, ticketsWith, waitsOf } from './tickets.mjs';
+import { git, isFinished, isSmall, ticketsWith, waiting, waitsOf } from './tickets.mjs';
 
 export const FLOW = 'flow';
 export const isFlow = ({ workflow }) => workflow === FLOW;
@@ -89,6 +89,24 @@ export function atWorkOf(tree, folder) {
     }
   }
   return builders;
+}
+
+// The branches that wait to land. On the flow a batch lands whole, so a branch with parts left to build is still at
+// work, unless one of its finished parts is what the director has to answer or what another ask waits on.
+export function landsFirst(config) {
+  if (!isFlow(config)) {
+    return waiting(config);
+  }
+  const folder = `${config.folders?.docs ?? 'docs'}/development`;
+  let tree;
+  let builders;
+  return waiting(config, (branch, finished) => {
+    tree ??= treeOf(folder);
+    builders ??= atWorkOf(tree, folder);
+    const [batch, ids] = [idOfBranch(branch), finished.map(({ id }) => id)];
+    const isWanted = [...tree.values()].some(({ go, isOver: over, line, waitsOn }) => go && !over && !line.includes(batch) && !tree.get(batch)?.line.includes(line[0]) && waitsOn.some((id) => ids.includes(id)));
+    return builders.has(branch) && !isWanted && !finished.some(({ asks, answer }) => HOLDING.includes(asks) && answer === undefined);
+  });
 }
 
 // The tickets with their go that are open and at nobody: free to build, and held with what they wait on.

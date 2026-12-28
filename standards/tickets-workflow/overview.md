@@ -31,6 +31,7 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [The Model Fits The Ticket: Effort](the-model-fits-the-ticket-effort.md) - high for finding out and judging, medium for a build with choices left, low for following an example, set by the conductor at each launch
 - [The Release Pull Request](the-release-pull-request.md) - what is in a version that goes live, a short summary above its commits, and the director's merge as the gate
 - [The Skill Profile](the-skill-profile.md) - what agents do well and badly, a line per kind, and the way it is made: by which model, by a person, found or bought, or always shown to the director
+- [The Skill Profile: What Agents Get Wrong](the-skill-profile-what-agents-get-wrong.md) - what agents do well and badly in any product, a line per kind with the known fault and the way that worked
 - [The Studio](the-studio.md) - one place for what waits for the director to look at, listen to, read, play or record, one entry at a time with its context, the one that sets the most work free first
 - [The Work Goes On By Itself](the-work-goes-on-by-itself.md) - a go for a goal covers the tickets it needs, a question holds up only what its answer decides, and nobody asks whether to go on
 - [Ticket Template](ticket-template.md) - a ticket is one file of sections that each answer one question. The sections each type carries, the front matter fields, the file layout

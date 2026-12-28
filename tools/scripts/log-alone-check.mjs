@@ -8,7 +8,8 @@
 // records/log in the docs folder coentrify.json names. A log entry is committed with the turn's other records,
 // or with the change parsed from it. A commit that stages nothing passes, a merge passes, read by its subject
 // or by git's MERGE_HEAD, and a project whose records list in coentrify.json holds no activity log passes, since
-// its day's close may have nothing else to commit the log with.
+// its day's close may have nothing else to commit the log with. A project on the flow passes too, since there the
+// director's words are committed at once (A Fact Is Written Once).
 import { readFileSync } from 'node:fs';
 import { messageLines } from './attribution-check.mjs';
 import { git, stagedPaths } from './docs-checks.mjs';
@@ -18,6 +19,7 @@ const PROJECT_FILE = 'coentrify.json';
 const DEFAULT_DOCS = 'docs';
 const LOG = 'log';
 const ACTIVITY = 'activity';
+const FLOW = 'flow';
 const MERGE_SUBJECT = /^Merge /;
 
 const [file] = process.argv.slice(2);
@@ -32,7 +34,7 @@ try {
   settings = {};
 }
 const records = settings.records;
-if (Array.isArray(records) && !records.includes(ACTIVITY)) {
+if (settings.workflow === FLOW || (Array.isArray(records) && !records.includes(ACTIVITY))) {
   throw new Exit(0);
 }
 const subject = messageLines(readFileSync(file, 'utf8')).find((line) => line.trim() !== '') ?? '';

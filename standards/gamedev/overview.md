@@ -44,6 +44,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Placing Feedback Starts From The Least](placing-feedback-starts-from-the-least.md) - for a game in which the player places things: the squares under the hand, and a mark only on what is wrong
 - [Wayfinding](wayfinding.md) - for a world the player finds the way in: paths, edges, districts, nodes and landmarks, strong and clear, after Kevin Lynch. A sketch-map test after a playtest checks it
 - [Weighing A Game](weighing-a-game.md) - `coentrify weigh` reads a game's choices as a whole, at the Game Design gate and before Release: a cost nothing answers, choices that pull against each other, choices left unmade
+- [What Agents Get Wrong In A Game](what-agents-get-wrong-in-a-game.md) - people, places and things agents make well and badly, each with the known fault and the way that worked
 - [Written Dialog Says Its Thing And Stops](written-dialog-says-its-thing-and-stops.md) - for dialog: one idea a line, few jokes at the end of one, and a set read aloud before it is shown
 
 ### Flavors

@@ -37,6 +37,11 @@ What the base scripts read off the tickets of a project on the flow, and the scr
 - The gate refuses a brief that holds no branch named after one of its tickets, since nobody would see that builder at work.
 - A launch that names an ask takes the ready tickets under it.
 
+## What Lands First On The Flow
+
+- A branch with a worktree and parts of its batch left to build is at work, and holds nobody up ([What Lands Together](../../standards/flow/what-lands-together.md)).
+- The branch waits to land once its batch is finished, once a finished part asks the director for a pick or a recording, or once a ticket outside the batch waits on a finished part.
+
 ## The Studio's List
 
 - An entry is an open ticket with a go that has a Question, or a finished one that `asks` for something and has no `answer`.
@@ -58,6 +63,9 @@ What the base scripts read off the tickets of a project on the flow, and the scr
 - A worktree on `feat-1` takes the ticket out of the line, and its removal brings the ticket back.
 - The gate passes a part whose ask has the go, and refuses one without the branch, one that waits, one with no go above it, and one past the number of builders.
 - An ask of size large is not marked to be cut once it has parts.
+- A batch with one of four parts finished is left alone, and waits to land once all four are.
+- A finished part another ask waits on, and one that asks for a pick, wait to land beside open parts.
+- A next builder starts on the branch of a batch at work.
 - The studio shows the entry that sets the most free, and counts the other two without naming them.
 - An answered ticket is named, and an entry with nothing to show or an unknown word refuses.
 - A commit that archives parts passes under the id of the ticket they stand under.

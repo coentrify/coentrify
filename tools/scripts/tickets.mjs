@@ -146,12 +146,11 @@ export function begunOn(config) {
   return begun;
 }
 
-// The branches that wait to land, each with its finished tickets and their stories.
-export function waiting(config) {
+// The branches that wait to land, each with its finished tickets and their stories. A project on the flow hands in what
+// says that a branch is still at work, given its name and its finished tickets.
+export function waiting(config, stillAtWork) {
   const trunk = `refs/heads/${config.trunk ?? TRUNK}`;
   const folder = `${config.folders?.docs ?? 'docs'}/development`;
-  // On the flow the go stands on the ask above the ticket.
-  const isFlow = config.workflow === 'flow';
   if (git('rev-parse', '--verify', '--quiet', trunk) === '') {
     return [];
   }
@@ -185,7 +184,7 @@ export function waiting(config) {
       const stories = [...new Set(tickets.map(({ story }) => story).filter(Boolean))];
       const agents = tickets.flatMap(agentsOf);
       // Somebody is at work on the branch: a ticket of the story left to build is held by the agent of a finished one, or has begun here.
-      const isAtWork = branches.get(ref).some((ticket) => stories.includes(ticket.story) && (ticket.go || isFlow) && !ticket.done && agentsOf(ticket).some((agent) => agents.includes(agent) || changed.some(({ id }) => id === ticket.id) || begunOn(config).get(ticket.id)?.includes(name)));
+      const isAtWork = stillAtWork ? stillAtWork(name, tickets) : branches.get(ref).some((ticket) => stories.includes(ticket.story) && ticket.go && !ticket.done && agentsOf(ticket).some((agent) => agents.includes(agent) || changed.some(({ id }) => id === ticket.id) || begunOn(config).get(ticket.id)?.includes(name)));
       return tickets.length > 0 && !isAtWork ? [{ branch: name, tickets: tickets.map(({ id }) => id), stories }] : [];
     });
 }

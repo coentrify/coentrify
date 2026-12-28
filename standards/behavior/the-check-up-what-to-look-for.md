@@ -4,7 +4,7 @@ The places where a project loses quality or time without anybody noticing, and h
 
 ## Why
 
-Asked to find what is wrong, an agent reads the newest files and comments on their style. The costly gaps sit in what is missing, and only a question that names them brings them up.
+Asked to find what is wrong, an agent comments on the newest files. The costly gaps sit in what is missing, and only a question that names them brings them up.
 
 ## In What The Work Starts From
 
@@ -12,7 +12,7 @@ This part comes first, since every other find is judged against what the project
 
 - Ideas in the dump that were settled long ago, cleared topic by topic ([Clearing The Dump](../tickets-workflow/processing-the-ideas-clearing-the-dump.md)).
 - Text about how the work is done on a page that shows the work, such as instructions on a list or an overview. What a standard says already goes, and what none says moves to the workspace docs.
-- Pages kept for a view that a script can make from what stands.
+- Pages that repeat what coentrify says, or that a script can make.
 
 ## In How Things Were Made
 

@@ -18,6 +18,7 @@ The base script of a hook that refuses a commit holding the request log alone, a
 - The hook refuses a commit whose staged paths are all pages of the request log, under `records/log` in the docs folder `coentrify.json` names.
 - The fix is to unstage the entry and commit it with the turn's next record or change.
 - A commit that stages nothing passes.
+- A project on the flow passes, since the director's words are committed at once there ([A Fact Is Written Once](../../standards/flow/a-fact-is-written-once.md#three-commits)).
 - A merge passes, read by the subject git writes for it or by a merge in progress.
 - A project whose `records` in `coentrify.json` lists no `activity` passes, since its day's close may have nothing else to commit the log with. A project that leaves `records` out is checked.
 

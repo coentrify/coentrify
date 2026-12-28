@@ -19,7 +19,7 @@ Upkeep without a moment is never late, so nobody notices that it never happens. 
 - The healing log is read as a whole, with the entries ruled since the last upkeep ([Healing Log](../records/healing-log.md)).
 - The list of what each machine and token reaches is read as a whole ([Access Is What The Job Needs](../security/access-is-what-the-job-needs.md)).
 - The raw transcripts are held against the log, where the project keeps both ([Request Log](../records/request-log.md)).
-- The quick look of a check-up is run ([The Check-Up](the-check-up.md#three-layers)).
+- The quick look of a check-up is run, and a look through the history since the last one is offered, for right after the gate ([The Check-Up](the-check-up.md#three-layers)).
 - A part of the project's own, such as a yearly certificate, is named in its workspace docs with its moment.
 
 ## Doing It

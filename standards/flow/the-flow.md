@@ -10,7 +10,7 @@ Lists that a ticket is moved through, from refining to planning to accepting, ne
 
 A ticket is ready once everything under it is done and all it waits on is done. The rest follows from that:
 
-- The deepest parts come first, since nothing stands under them.
+- The deepest parts come first.
 - Two parts that share nothing are built side by side.
 - The ask comes last. What is left of it then is putting the parts together, and looking at the whole.
 
@@ -19,8 +19,8 @@ A ticket is ready once everything under it is done and all it waits on is done. 
 1. The director says something. The words are logged, and the need behind them is worked out ([What Is Built Next](../tickets-workflow/what-is-built-next.md#from-a-message-to-a-place-in-line)).
 2. The ask becomes a ticket, and is taken apart into small ones under it, down to what stands ([Take It Apart Down To The Base](../behavior/take-it-apart-down-to-the-base.md)). Only what can be known now is cut. A part found later is filed under the ticket that needs it.
 3. Next Work names what is ready, and a builder takes it ([Next Work](../../tools/specs/next-work.md)).
-4. Somebody else tests the piece, and it lands.
-5. The landing sets free what waited on it, or puts options in the studio, where the answer does the same ([The Studio](../tickets-workflow/the-studio.md)).
+4. Somebody else tests the piece. The parts of an ask land together ([What Lands Together](what-lands-together.md)).
+5. A finished piece sets free what waited on it, or puts options in the studio, where the answer does the same ([The Studio](../tickets-workflow/the-studio.md)).
 
 ## The Go
 
@@ -45,7 +45,7 @@ A ticket is ready once everything under it is done and all it waits on is done. 
 ## The Other Standards
 
 - The standards of the [Tickets Workflow](../tickets-workflow/overview.md) on making a thing hold in the flow as well: sizes, kinds, testing, building, landing and the roles.
-- Where one of them says story, the flow reads the ask with its parts. A builder takes one part, and lands it.
+- Where one of them says story, the flow reads the ask with its parts.
 - The pages on epics, stories, lists, refinement and acceptance fall away.
 
 ## Example
@@ -54,11 +54,10 @@ A town game is asked for a clock tower.
 
 1. The tower needs a clock, and the clock a maker's emblem. The emblem waits on nothing, so its options are drawn first.
 2. The director picks B in the studio. The emblem is made, while another builder makes the tower's stones.
-3. The emblem lands and sets the clock free. The clock lands and sets the tower free.
-4. The tower is put together and shown.
+3. The emblem sets the clock free, and the clock the tower.
+4. The tower is put together, lands and is shown.
 
 ## Related
 
 - [A Ticket In The Flow](a-ticket-in-the-flow.md)
-- [A Fact Is Written Once](a-fact-is-written-once.md)
 - [The Work Goes On By Itself](../tickets-workflow/the-work-goes-on-by-itself.md)

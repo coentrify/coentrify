@@ -14,8 +14,8 @@
 // rest, what the most stories wait on, and the oldest go. A ticket that is not small keeps its place and is marked to be cut first.
 import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
-import { isFlow, openWork, treeOf } from './flow.mjs';
-import { PARENT, begunOn, isFinished, isSmall, ticketsWith, waiting, waitsOf } from './tickets.mjs';
+import { isFlow, landsFirst, openWork, treeOf } from './flow.mjs';
+import { PARENT, begunOn, isFinished, isSmall, ticketsWith, waitsOf } from './tickets.mjs';
 
 const PRIORITIES = ['now', 'high', 'medium', 'low'];
 const MEDIUM = PRIORITIES.indexOf('medium');
@@ -126,7 +126,7 @@ export function lineOf({ name, tickets, branches }, index) {
 if (isEntryPoint(import.meta.url)) {
   const config = existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {};
   const { line, held } = workOf(`${config.folders?.docs ?? 'docs'}/development`, config);
-  const found = waiting(config);
+  const found = landsFirst(config);
   const parts = [
     ...(found.length > 0 ? [`Lands first:\n${list(found)}`] : []),
     ...(line.length > 0 ? [line.map(lineOf).join('\n')] : []),

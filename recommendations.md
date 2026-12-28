@@ -45,16 +45,18 @@ A stack module follows the stack the project chose, and never leads the choice.
 
 ### Picked By The Director
 
-- Gamedev - a game, where the director picks the game design laws that apply. Gamedev brings the tickets workflow, the activity log, and playtests once others play
+- Gamedev - a game, where the director picks the game design laws that apply. Gamedev brings the flow, and playtests once others play
 - Psychology - a game whose laws should carry the findings about people they rest on, with their sources. Without Psychology, every law keeps its finding named in its own words
 - Reporting - a project whose director wants reports and reels
 - Commits - how work is committed and gated. The module is strongly opinionated, so the director decides which of its standards to adopt. [Gate Commits On Exit Codes](standards/commits/gate-commits-on-exit-codes.md) is advised at least: every project's agent commits, and it keeps a red check from landing
 
 ## Workflow
 
-- Simple - recommended for a small project, a proof of concept or a prototype
-- Tickets - recommended for a medium or larger project
-- Flow - the tickets without epics, stories and lists: an ask with its parts under it, whatever is ready gets built, and one place that waits for the director. The Flow is new, so a director with several projects starts with one ([The Flow](standards/flow/the-flow.md))
+- Flow - the default: an ask with its parts under it, whatever is ready gets built, and one place that waits for the director ([The Flow](standards/flow/the-flow.md))
+- Simple - a few flat lists, for a proof of concept, a tool or a project with one agent at a time
+- Tickets - epics, stories and lists, with a go and a verdict per story. For a project that runs on them already, or a product where somebody has to accept each story before it lands with users
+
+A project on Tickets changes to Flow at a calm moment, such as after a release ([Moving To The Flow](standards/flow/moving-to-the-flow.md)). An update never changes the workflow by itself.
 
 Tracking the work is part of coentrify, and a workflow is strongly recommended.
 
