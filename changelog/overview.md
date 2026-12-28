@@ -4,7 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.10
 
-- [0.11.9](0.11.9.md) - the work toward 0.11.9
+- [0.11.9](0.11.9.md) - snow and water are built in layers, and one water wears many styles
 - [0.11.8](0.11.8.md) - what waits is built in one order, a builder starts on a small ticket alone, and the conductor is held to the process
 - [0.11.7](0.11.7.md) - the music of a win grows from one motif, fits the track under it, and keeps some tension while the game goes on
 - [0.11.6](0.11.6.md) - each log entry says what the director's message taught: a rule, a filing, or why neither

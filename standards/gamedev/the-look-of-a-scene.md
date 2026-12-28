@@ -12,7 +12,7 @@ A model reaches for bloom, fog and a filmic curve all at once, so its games look
 
 - The art style decides which techniques belong ([Game Flavors: Art Style](game-flavors-art-style.md)). A realistic game asks for most of them. A flat, stylized one may want soft shadows and a tint of fog, and nothing on its surfaces.
 - A technique answers something the scene shows: caustics under water, planar reflection on a calm lake, subsurface scattering in skin, leaves or wax.
-- A surface of nature, such as snow or water, is built in layers, each with a switch and a known sign when it is missing ([Snow Is Built In Layers](snow-is-built-in-layers.md)).
+- A surface of nature, such as snow or water, is built in layers, each with a switch and a known sign when it is missing ([Snow Is Built In Layers](snow-is-built-in-layers.md), [Water Is Built In Layers](water-is-built-in-layers.md)).
 - The picks stand in the game's style with their strength, so every scene shares them ([A Few Before Many](../behavior/a-few-before-many.md)).
 
 ## The Order

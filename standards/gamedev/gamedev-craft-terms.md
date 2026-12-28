@@ -368,9 +368,11 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 
 ## Surfaces And Texturing
 
+- absorption - light lost on its way through water or glass, red first in water
 - albedo - the base color without light or shadow
 - ambient occlusion map - a map of how much ambient light reaches each point
 - baking - detail from a high mesh projected into a low mesh's maps
+- cel shading - light in a few flat steps, as in a cartoon
 - channel packing - several grayscale maps stored in one texture's channels
 - emissive - a surface that shines by itself
 - Fresnel effect - a surface reflects more the flatter the angle it is seen at
@@ -381,6 +383,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - normal map - a map that fakes surface detail in the lighting
 - PBR - physically based rendering of light and materials
 - procedural noise texture - wear and variation computed in the material, with no image
+- refraction - the bent view through water or glass
 - roughness - a map of how blurred a surface's reflections are
 - snow accumulation - snow piled on whatever faces the sky
 - snowdrift - a bank of snow shaped by the wind
