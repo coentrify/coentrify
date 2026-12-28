@@ -54,6 +54,7 @@ A stack module follows the stack the project chose, and never leads the choice.
 
 - Simple - recommended for a small project, a proof of concept or a prototype
 - Tickets - recommended for a medium or larger project
+- Flow - the tickets without epics, stories and lists: an ask with its parts under it, whatever is ready gets built, and one place that waits for the director. The Flow is new, so a director with several projects starts with one ([The Flow](standards/flow/the-flow.md))
 
 Tracking the work is part of coentrify, and a workflow is strongly recommended.
 

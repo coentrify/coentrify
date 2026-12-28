@@ -39,6 +39,7 @@ const DAY_TURNS_AT_HOUR = 4;
 const HOUR = 60 * 60 * 1000;
 const ANNOUNCED = 'coentrify-announced';
 const TICKETS = 'tickets';
+const FLOW = 'flow';
 const GO = "The director's words carry the go. Where they did not ask for a part of the step, such as the install, ask the director first.";
 
 // The banner, the full one for a first setup, then the instruction from Greet itself, so the two never drift.
@@ -129,18 +130,19 @@ function page(config, module, name) {
   return existsSync(own) ? own : `${SOURCE}/standards/${module}/${name}.md`;
 }
 
-// The session's role and the pages it reads before its first reply, by the workflow. On the tickets workflow,
+// The session's role and the pages it reads before its first reply, by the workflow. On the tickets workflow and the flow,
 // the main checkout holds the conductor, and another worktree a builder or a healer.
 function role(config) {
   const workflow = (name) => page(config, 'tickets-workflow', name);
-  if (config.workflow !== TICKETS) {
+  const isFlow = config.workflow === FLOW;
+  if (config.workflow !== TICKETS && !isFlow) {
     return `This session works by the simple workflow, and reads its overview before its first reply: ${page(config, 'simple-workflow', 'overview')}`;
   }
   const [own, common] = [gitPath('--git-dir'), gitPath('--git-common-dir')];
   if (own !== null && own !== common) {
-    return `This session runs in a worktree, so it is a builder or a healer, and reads before its first reply The Builder, ${workflow('the-builder')}, and Building A Ticket, ${workflow('building-a-ticket')}`;
+    return `This session runs in a worktree, so it is a builder or a healer, and reads before its first reply The Builder, ${workflow('the-builder')}, and Building A Ticket, ${workflow('building-a-ticket')}${isFlow ? `, after The Flow, ${page(config, 'flow', 'the-flow')}` : ''}`;
   }
-  return `This session runs in the main checkout, so it is the conductor, and reads before its first reply The Conductor, ${workflow('the-conductor')}, and the Work Workflow, ${workflow('work-workflow')}`;
+  return `This session runs in the main checkout, so it is the conductor, and reads before its first reply The Conductor, ${workflow('the-conductor')}, and ${isFlow ? `The Flow, ${page(config, 'flow', 'the-flow')}` : `the Work Workflow, ${workflow('work-workflow')}`}`;
 }
 
 // Whether a newer version is news: a check names each newer version once, and keeps it in the git common dir,

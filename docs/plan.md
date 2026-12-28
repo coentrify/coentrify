@@ -2,6 +2,11 @@
 
 The work toward 0.12.2.
 
+## The Flow
+
+- The studio as a page in each project's wiki, from its concepts on: the first entry of the studio's list, answered by a tap or in words.
+- One project moves to the flow first. What it teaches changes the flow, and once it holds, the pages on epics, stories, lists, refinement and acceptance go.
+
 ## To Build From Real Projects
 
 - [Studio](https://github.com/coentrify/studio), where the director judges what was made, grows in a repository of its own, as a second project that runs on coentrify. The Proof Ladder names Studio as an option, and coentrify recommends Studio once it is stable.
@@ -9,7 +14,6 @@ The work toward 0.12.2.
 
 ## Checks The Filings Ask For
 
-- A base script builds the studio's list from its entries, refuses an entry with a missing field or no link back, and names an answer left alone for a day ([515](https://github.com/coentrify/coentrify/issues/515)).
 - A base script reads the attack and the loudness of each interface sound ([524](https://github.com/coentrify/coentrify/issues/524)).
 - A bug's branch that adds a new asset, a new component or a page of its kind is refused, with the hint to give the new thing a ticket.
 - The landing script names a long check run under way on another branch before it lands one.

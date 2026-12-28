@@ -11,11 +11,10 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, sep } from 'node:path';
-import { isEntryPoint } from './docs-checks.mjs';
+import { isEntryPoint, isOnTickets } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 
 const CONFIG = 'coentrify.json';
-const TICKETS = 'tickets';
 const TRUNK = 'main';
 const SOURCE = 'node_modules/coentrify/src/standards/tickets-workflow/the-conductor.md';
 const SETTINGS = new Set([CONFIG, 'CLAUDE.md', 'AGENTS.md', 'package.json', 'package-lock.json']);
@@ -50,7 +49,7 @@ export function productFile({ tool_input: input, cwd = process.cwd(), agent_id: 
     return undefined;
   }
   const { workflow, trunk = TRUNK, folders = {} } = JSON.parse(readFileSync(join(root, CONFIG), 'utf8'));
-  if (workflow !== TICKETS || git(root, 'branch', '--show-current').text !== trunk) {
+  if (!isOnTickets({ workflow }) || git(root, 'branch', '--show-current').text !== trunk) {
     return undefined;
   }
   const inside = join(git(folder, 'rev-parse', '--show-prefix').text, relative(folder, path)).split(sep).join('/');

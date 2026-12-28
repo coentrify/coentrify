@@ -35,6 +35,7 @@ Every module has an overview of its own standards.
 - [Docs](docs/overview.md) - documentation rules and templates
 - [E2E](e2e/overview.md) - end-to-end tests
 - [Electron](electron/overview.md) - the Electron shell
+- [Flow](flow/overview.md) - the work as one ask with its parts under it, where whatever is ready gets built
 - [Gamedev](gamedev/overview.md) - game development
 - [Git](git/overview.md) - how a repository's branches are shaped
 - [Godot](godot/overview.md) - what holds for the Godot engine alone

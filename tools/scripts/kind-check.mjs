@@ -15,12 +15,11 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { posix } from 'node:path';
-import { PARENT_PREFIXES, TICKET_PREFIXES, finish, isEntryPoint, project, readObjects, stagedChanges } from './docs-checks.mjs';
+import { isOnTickets, PARENT_PREFIXES, TICKET_PREFIXES, finish, isEntryPoint, project, readObjects, stagedChanges } from './docs-checks.mjs';
 
 const NAME = 'kind';
 const RULE = '(Take It Apart Down To The Base)';
 const ONE_LINE = '(One Line Per Kind)';
-const TICKETS = 'tickets';
 const NONE = 'none';
 const LIST = '--list';
 const FRONT = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
@@ -44,7 +43,7 @@ function pageOf(path, text) {
   const names = (name) => (field(name) ?? '').replace(/^\[|\]$/g, '').split(',').map((one) => one.trim().toLowerCase()).filter(Boolean);
   const waits = text.split(DEPENDS)[1]?.split(/^## /m)[0] ?? '';
   return {
-    path, id: field('id'), title: text.match(TITLE)?.[1].trim(), kinds: names('kind'), systems: names('system'), hasGo: /^go:[ \t]*\S/m.test(front),
+    path, id: field('id'), parent: field('parent'), title: text.match(TITLE)?.[1].trim(), kinds: names('kind'), systems: names('system'), hasGo: /^(?:go|parent):[ \t]*\S/m.test(front),
     example: front.match(/^example:[ \t]*(.+)$/m)?.[1].trim(), dependsOn: waits.match(ANY_ID) ?? [],
   };
 }
@@ -83,9 +82,9 @@ function kindsOf(docs) {
   return known;
 }
 
-// The tickets that had their go in the last commit, wherever their pages stood then.
+// The tickets that had their go, or stood under one that brings it, in the last commit, wherever their pages stood then.
 function hadGo(docs) {
-  const found = git('grep', '-l', '-E', '^go:[[:space:]]*[^[:space:]]', 'HEAD', '--', docs).split('\n').filter(Boolean);
+  const found = git('grep', '-l', '-E', '^(go|parent):[[:space:]]*[^[:space:]]', 'HEAD', '--', docs).split('\n').filter(Boolean);
   return new Set(pagesOf('HEAD', found.map((name) => name.slice('HEAD:'.length))).filter(({ hasGo }) => hasGo).map(({ id }) => id));
 }
 
@@ -115,7 +114,7 @@ function problemsOf(ticket, known) {
     `${ticket.id} gets its go to make the system of the kind "${kind}", and ${rivals.join(', ')} makes that already. Bring what this one asks to the first, ` +
       `or put the first under Depends On where this is its next step ${ONE_LINE}`);
   return doubles.concat(kinds
-    .filter((kind) => !ticket.systems.includes(kind) && known.get(kind)?.example === undefined && !known.get(kind)?.makers.some(({ id }) => ticket.dependsOn.includes(id)))
+    .filter((kind) => !ticket.systems.includes(kind) && known.get(kind)?.example === undefined && !known.get(kind)?.makers.some(({ id, parent }) => ticket.dependsOn.includes(id) || parent === ticket.id))
     .map((kind) =>
       `${ticket.id} gets its go, and its kind "${kind}" has no accepted example to follow. Either the kind's page in the docs says "kind: ${kind}" and links its "example:", ` +
       `once somebody accepted one, or a ticket with "system: ${kind}" comes first and stands under Depends On ${RULE}`));
@@ -128,7 +127,7 @@ if (isEntryPoint(import.meta.url)) {
       console.log(`${kind}: ${example ?? (makers.length > 0 ? `made by ${makers.map(({ id }) => id).join(', ')}` : 'no accepted example')}` +
         (asked.length > 0 ? `, asked for: ${asked.map(({ id, title }) => `${id} ${title}`).join(', ')}` : ''));
     }
-  } else if (workflow === TICKETS) {
+  } else if (isOnTickets({ workflow })) {
     const work = `${docs}/development/`;
     const staged = stagedChanges().map(({ path }) => path).filter((path) => path.startsWith(work) && !path.startsWith(`${work}archive/`) && path.endsWith('.md'));
     const ready = pagesOf('', staged).filter(({ id, hasGo }) => id !== undefined && ID.test(id) && hasGo);

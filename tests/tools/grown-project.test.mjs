@@ -54,7 +54,7 @@ const RUNS = {
 const LEFT_OUT = {
   'changelog-append': 'writes one entry', 'coentrify-update': 'runs by hand', 'healing-append': 'writes one entry', 'issue-link': 'runs by hand', lesson: 'writes one entry',
   'log-append': 'writes one entry', 'roll-flavors': 'runs by hand', room: 'waits for room on the machine by design', 'steam-upload-guard': 'reads one ref', 'suite-watch': 'runs in a test suite',
-  'suite-watch-setup': 'runs in a test suite', 'thought-walk': 'runs by hand', 'unlink-missing-standards': 'runs by hand', 'walk-replay': 'runs by hand', 'walk-tally': 'runs by hand',
+  studio: 'timed on the flow', 'suite-watch-setup': 'runs in a test suite', 'thought-walk': 'runs by hand', 'unlink-missing-standards': 'runs by hand', 'walk-replay': 'runs by hand', 'walk-tally': 'runs by hand',
   'wiki-start': 'starts the wiki', 'world-graph': 'runs by hand',
 };
 
@@ -65,6 +65,21 @@ before(() => {
   project.write(MESSAGE, `feat: open the door ${LAST_WAITING}\n`);
 });
 after(() => project?.remove());
+
+test('the flow answers in time in a project that has grown', () => {
+  const config = readFileSync(join(project.root, 'coentrify.json'), 'utf8');
+  project.write('coentrify.json', config.replace('"tickets"', '"flow"'));
+  try {
+    for (const [name, input, ...args] of [['next-work'], ['studio'], ['ready-work-gate', JSON.stringify(builder), 'hook']]) {
+      const start = Date.now();
+      const { output } = project.within({}, `${name}.mjs`, input ?? '', ...args);
+      assert.ok(Date.now() - start < LIMIT, `${name} took ${Date.now() - start} ms`);
+      assert.ok(!/\n\s+at .*:\d+:\d+/.test(output), output.slice(0, 2000));
+    }
+  } finally {
+    project.write('coentrify.json', config);
+  }
+});
 
 test('every base script is timed here, or says why not', () => {
   const programs = readdirSync(SCRIPTS).filter((name) => name.endsWith('.mjs') && readFileSync(new URL(name, SCRIPTS), 'utf8').startsWith('#!')).map((name) => name.replace('.mjs', ''));

@@ -110,6 +110,11 @@ test('a role page the project keeps in its standards folder is named there, and 
   assert.match(line, /The Conductor, rules\/tickets-workflow\/the-conductor\.md, and the Work Workflow, node_modules\/coentrify\/src\/standards\/tickets-workflow\/work-workflow\.md$/);
 });
 
+test('on the flow, the main checkout is the conductor and reads The Flow', () => {
+  git('init', '-q');
+  assert.match(roleIn(root, { workflow: 'flow' }), /main checkout, so it is the conductor.*the-conductor\.md, and The Flow, .*flow\/the-flow\.md$/);
+});
+
 test('off the tickets workflow, the session reads the simple workflow', () => {
   assert.match(roleIn(root, { workflow: 'simple' }), /simple workflow.*simple-workflow\/overview\.md$/);
 });

@@ -11,7 +11,7 @@ The base script that prints the work that waits for a builder in the order it is
 
 ## What Is In Line
 
-- A ticket with its go, no Proof in the working tree or on any branch, no agent, no `aside`, no Question and no To Refine.
+- A ticket outside the archive with its go, no Proof in the working tree or on any branch, no agent, no `aside`, no Question and no To Refine.
 - A story stands once, with its tickets left to build, and leaves the line while a builder holds one of them.
 - A story whose page names a story under Depends On is in line once each ticket of that one with a go is finished on the trunk, and at least one is, a rework apart. A ticket without a go holds nothing up.
 - A story can wait on one ticket, which holds it until that ticket is finished on the trunk. A ticket outside a story waits the same way, by its own Depends On.
@@ -54,6 +54,7 @@ The base script that prints the work that waits for a builder in the order it is
 - A story and a ticket outside a story each wait on one ticket, and come free once that one is finished, with the rest of its story open.
 - A ticket finished on a branch stands above the line with its branch.
 - A ticket with a commit on a branch is marked with it, and no other ticket is.
+- A ticket archived before Done parts held a Proof is out of the line.
 - An empty line says that nothing waits.
 - With 80 tickets waiting and 400 branches, each off the trunk at another commit, the line and the gate's answer each come within five seconds. The ten tickets finished on a branch are left out.
 - A ticket its branch finished and moved to another folder is left out.
@@ -61,5 +62,6 @@ The base script that prints the work that waits for a builder in the order it is
 
 ## Related
 
+- [Flow](flow.md)
 - [Ready Work Gate](ready-work-gate.md)
 - [Work Tags](work-tags.md)

@@ -12,7 +12,7 @@ The base script of a hook that reminds the conductor, right after a launch, to w
 
 - After every call that launches an agent, where the agent's app supports such a hook.
 - A call the harness refused runs no such hook, so a refused launch gets no line.
-- A project on another workflow gets no line.
+- A project on another workflow gets no line, the flow included, where the branches say who is at work.
 
 ## What It Does
 

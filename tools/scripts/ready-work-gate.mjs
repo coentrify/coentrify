@@ -7,7 +7,7 @@
 //        ready-work-gate.mjs hook   the hook, with its JSON on standard input
 //
 // It reads workflow, trunk, promoted and folders.docs in coentrify.json, and stays silent unless the project is
-// on the tickets workflow. A branch waits once a ticket on it has a Done part with a Proof that the trunk lacks,
+// on the tickets workflow or the flow. A branch waits once a ticket on it has a Done part with a Proof that the trunk lacks,
 // and nobody builds another ticket of its story on it. A ticket's aside field, with a reason, sets its
 // branch aside. A launch passes that starts no builder, or whose input names the work that waits.
 //
@@ -17,15 +17,17 @@
 //
 // A builder is at work while the agent field of a ticket with a go and no Proof names it. A launch is refused once
 // as many are at work as builders in coentrify.json says, 3 by default, not counting one whose ticket it takes over.
+// On the flow the go comes from the ask above a ticket, a builder at work is a worktree on a branch named after its
+// ticket, so the brief names that branch, and a ticket that still waits on another one is refused.
 // A launch is refused as well where its work stands further back in line than that number (What Is Built Next).
 import { existsSync, readFileSync } from 'node:fs';
-import { isEntryPoint } from './docs-checks.mjs';
+import { isEntryPoint, isOnTickets } from './docs-checks.mjs';
 import { ticketIds } from './agent-field-reminder.mjs';
 import { Exit } from './exit.mjs';
+import { atWorkOf, isFlow, namedIn, treeOf } from './flow.mjs';
 import { inLine, lineOf, list } from './next-work.mjs';
 import { PARENT, isFinished, isSmall, ticketsWith, waiting } from './tickets.mjs';
 
-const TICKETS = 'tickets';
 const REFUSED = 2;
 const BUILDERS = 3;
 const ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)(?:-\d+)?\b/i;
@@ -63,6 +65,18 @@ function refuse(reason) {
   throw new Exit(REFUSED);
 }
 
+// What the flow asks of a launch besides: nothing it builds still waits, and the branch says what is built on it.
+function refuseOnFlow(given, named, input) {
+  const waits = given.filter(({ waitsOn }) => waitsOn.length > 0);
+  if (waits.length > 0) {
+    refuse(`${waits.map(({ id, waitsOn }) => `${id} waits on ${waitsOn.join(', ')}`).join('\n')}\nBuild what it waits on first: the work starts at the bottom (The Flow).`);
+  }
+  const brief = Object.values(input).filter((value) => typeof value === 'string').join('\n');
+  if (!named.some((id) => new RegExp(`\\b${id.toLowerCase()}(?!\\d)`).test(brief))) {
+    refuse(`The brief names no branch, and who is at work is read off the branches. Have the builder start with \`git branch -m ${named[0].toLowerCase()}\` in its worktree (The Flow).`);
+  }
+}
+
 function hook(config) {
   const input = JSON.parse(readFileSync(0, 'utf8') || '{}').tool_input ?? {};
   if (!startsBuilder(input)) {
@@ -78,14 +92,18 @@ function hook(config) {
         '`aside: <reason>` in the front matter of its ticket on the trunk (Ready Work Goes First).',
     );
   }
-  const given = ticketsOf(named, folder).filter(({ go }) => go);
+  const tree = isFlow(config) ? treeOf(folder) : undefined;
+  const given = (tree ? namedIn(tree, named) : ticketsOf(named, folder)).filter(({ go }) => go);
   if (given.length === 0) {
     refuse(
       `${named.length > 0 ? `No ticket of ${named.join(', ')} is filed with its go` : 'The launch names no ticket'}, so no builder starts. ` +
         'File the work as a ticket, give it the go the director gave, and name it in the brief (Building A Ticket).',
     );
   }
-  const large = given.filter((ticket) => !isSmall(ticket) && !isFinished(ticket, folder));
+  if (tree) {
+    refuseOnFlow(given, named, input);
+  }
+  const large = given.filter((ticket) => !(ticket.isSmall ?? isSmall(ticket)) && !isFinished(ticket, folder));
   if (large.length > 0) {
     refuse(
       `A builder starts on a small ticket alone:\n${large.map(({ id, size }) => `- ${id}: ${size ?? 'no size'}`).join('\n')}\n` +
@@ -94,11 +112,11 @@ function hook(config) {
     );
   }
   const most = config.builders ?? BUILDERS;
-  const others = [...atWork(folder)].filter(([, tickets]) => !tickets.some((id) => given.some((ticket) => ticket.id === id)));
+  const others = [...(tree ? atWorkOf(tree, folder) : atWork(folder))].filter(([, tickets]) => !tickets.some((id) => given.some((ticket) => ticket.id === id)));
   if (others.length >= most) {
     refuse(
       `${others.length} builders are at work, and the project runs ${most} at once:\n${others.map(([name, tickets]) => `- ${name}: ${tickets.join(', ')}`).join('\n')}\n` +
-        'Help one of them finish and land. A builder that is gone is taken out of the `agent` field of its tickets. ' +
+        `Help one of them finish and land. ${tree ? 'The worktree of a builder that is gone is removed, and its branch stays.' : 'A builder that is gone is taken out of the `agent` field of its tickets.'} ` +
         'Only the director raises `builders` in coentrify.json (Agent Roles, How Many).',
     );
   }
@@ -116,7 +134,7 @@ function hook(config) {
 if (isEntryPoint(import.meta.url)) {
   const config = existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {};
   if (process.argv[2] === 'hook') {
-    if (config.workflow === TICKETS) {
+    if (isOnTickets(config)) {
       hook(config);
     }
   } else {

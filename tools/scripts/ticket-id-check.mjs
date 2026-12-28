@@ -11,15 +11,14 @@
 // an id: the prefix of a ticket's type, a dash and a number, such as FEAT-123 or STORY-1. A commit that adds
 // a page to the archive, or renames one into it from outside, takes the id of a page it archives as its scope,
 // read from the file's name, or the id of the story every page it archives names in its story field, as a
-// story's merge archives its tickets. An edit of a page already in the archive, and a page renamed inside it,
+// story's merge archives its tickets, or of the ticket they all stand under. An edit of a page already in the archive, and a page renamed inside it,
 // ask nothing. A commit of docs alone passes with a freeform scope, a subject
 // git writes for a merge passes, and a project on another workflow passes.
 import { readFileSync } from 'node:fs';
 import { messageLines } from './attribution-check.mjs';
-import { git, project, stagedText } from './docs-checks.mjs';
+import { git, isOnTickets, project, stagedText } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 
-const TICKETS = 'tickets';
 const MARKDOWN = '.md';
 const MERGE_SUBJECT = /^Merge /;
 const SCOPE = /^[a-z]+\(([^()]+)\)!?: /;
@@ -28,7 +27,7 @@ const SHOWN_FILES = 3;
 const WIKI_FOLDERS = ['.vitepress', 'public'];
 const ARCHIVE = 'development/archive';
 const FILE_ID = /^([a-z][a-z0-9]*-\d+)-/;
-const STORY_FIELD = /^story:\s*([A-Z][A-Z0-9]*-\d+)\s*$/m;
+const STORY_FIELD = /^(?:story|parent):\s*([A-Z][A-Z0-9]*-\d+)\s*$/m;
 
 const [file] = process.argv.slice(2);
 if (file === undefined) {
@@ -36,7 +35,7 @@ if (file === undefined) {
   throw new Exit(2);
 }
 const { docs, workflow } = project();
-if (workflow !== TICKETS) {
+if (!isOnTickets({ workflow })) {
   throw new Exit(0);
 }
 const staged = git(['diff', '--cached', '--name-status', '-M'])

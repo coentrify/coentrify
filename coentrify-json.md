@@ -41,7 +41,7 @@ The onboarding writes `coentrify.json`, and the director changes it after.
 - `version` - the version of coentrify the project is at
 - `folders` - where the docs and the standards live
 - `workflow`, `records`, `wiki` - the choices from the onboarding
-- `workflow` is `simple` or `tickets`
+- `workflow` is `simple`, `tickets` or `flow` ([Recommendations](recommendations.md#workflow))
 - `records` lists each record kept by its place under `docs/records/`: `log`, `activity`, `changelog`, `healing-log`, `lessons`, `playtests`, `quality`, `user-tests`, `walks`, or the name of a record of the project's own that stands there
 - `modules` - every standard taken from coentrify, by module, with its state
 - `healing` - who makes a harness change: `automatic` by default, where a subagent makes it, logs it in the healing log and the report names it for a veto, or `review`, where it is filed for the director

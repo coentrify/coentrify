@@ -239,3 +239,9 @@ test('a reading that takes long says what it reads, and a short one says nothing
   assert.match(output, /still reading the tickets of 1 branch/i);
   assert.match(output, /1\. FEAT-1/);
 });
+
+test('a ticket in the archive is out of the line, also one from before the Proof', () => {
+  setUp({ 'FEAT-2': {} });
+  project.commit({ 'docs/development/archive/debt/debt-1.md': page('DEBT-1', { go: '2026-10-01#0900', body: '## Done\n\n- It works' }) });
+  assert.deepEqual(order(), ['FEAT-2']);
+});

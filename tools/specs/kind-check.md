@@ -25,6 +25,7 @@ The base script of a hook that refuses the go of a ticket whose kind of thing ha
 ## What It Does
 
 - The check reads the tickets a commit gives their go. A ticket that had its go in the last commit is left alone, so a project is asked at its next go and never for its past.
+- On the flow a new ticket under another one is asked as it is filed, since the go stands above it, and the ticket that makes the kind's system can stand under it.
 - Each kind of the ticket needs an accepted example that is there, or a ticket under the ticket's own Depends On that makes the kind's system.
 - A second open ticket for the system of one kind refuses at its go, unless one of the two waits on the other, so the steps of one system pass ([One Line Per Kind](../../standards/tickets-workflow/one-line-per-kind.md)).
 - An archived system ticket does not count: its work is over, and the kind's page has to show the example it led to.

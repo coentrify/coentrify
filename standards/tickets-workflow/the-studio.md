@@ -8,7 +8,8 @@ Three drawings and two recordings pass by in a chat, each under the next message
 
 ## An Entry
 
-- An entry is one file in `docs/development/studio/`, since what is judged is smaller than a ticket and often comes before one is ready.
+- On the flow the ticket itself is the entry, with an `asks` field ([A Ticket In The Flow](../flow/a-ticket-in-the-flow.md#asking-the-director)).
+- Elsewhere an entry is one file in `docs/development/studio/`, since what is judged is smaller than a ticket and often comes before one is ready.
 - The fields of an entry are read by code: `id`, `state` as waiting, answered or done, `asks` as look, listen, read, play or record, `order`, `ticket` and `date`.
 - An entry asks one thing and is judged from its page alone, with the pictures, the sounds or the stories on it.
 - Concepts carry a letter and separate items a number, so "B" is a full answer.

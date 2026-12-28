@@ -7,35 +7,29 @@
 // no aside, no Question and no To Refine. A story stands once, by the best of its tickets, and a ticket outside a story
 // by itself. Finished work that waits to land stands above the line. A story whose page names a story or a ticket under
 // Depends On that has not landed is held back, and so is a ticket outside a story. What is held back stands below the
-// line with what it waits on: a story waited on holds while a ticket of it with its go is open, or nothing of it is
+// line with what it waits on. On the flow each ticket stands by itself, once everything under it and all it waits on
+// is done. On the tickets workflow a story waited on holds while a ticket of it with its go is open, or nothing of it is
 // finished. The order: a priority
 // of now that names the director's log entry or a red trunk, a story that has begun, the priority, a bug before the
 // rest, what the most stories wait on, and the oldest go. A ticket that is not small keeps its place and is marked to be cut first.
 import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
-import { PARENT, begunOn, dependsOn, git, isFinished, isSmall, lines, ticketsWith, waiting } from './tickets.mjs';
+import { isFlow, openWork, treeOf } from './flow.mjs';
+import { PARENT, begunOn, isFinished, isSmall, ticketsWith, waiting, waitsOf } from './tickets.mjs';
 
 const PRIORITIES = ['now', 'high', 'medium', 'low'];
 const MEDIUM = PRIORITIES.indexOf('medium');
 const REASON = /\d{4}-\d{2}-\d{2}#\d{4}|\bis red\b/;
 const BUG = /^BUG-/;
-const PARENT_ID = 'id: *(STORY|EPIC)-[0-9]+';
 
+// An ask on the flow counts as cut once it has parts, which its tree says.
+const isLarge = (ticket) => !(ticket.isSmall ?? isSmall(ticket));
 const wordOf = ({ priority = '' }) => priority.split(/[\s,]/)[0].toLowerCase();
 // A now that names neither the director's log entry nor a trunk that is red counts as no priority.
 const isBareNow = (ticket) => wordOf(ticket) === 'now' && !REASON.test(ticket.priority);
-function rank(ticket) {
+export function rank(ticket) {
   const place = isBareNow(ticket) ? -1 : PRIORITIES.indexOf(wordOf(ticket));
   return place === -1 ? MEDIUM : place;
-}
-
-// What each story's page waits on.
-function waitsOf(folder) {
-  const pages = lines(git('grep', '-l', '-E', '--untracked', `^${PARENT_ID}[[:space:]]*$`, '--', folder)).filter((path) => existsSync(path));
-  return new Map(pages.map((path) => {
-    const text = readFileSync(path, 'utf8');
-    return [text.match(/^id:[ \t]*(\S+)/m)[1], dependsOn(text)];
-  }));
 }
 
 // The tickets that hold back what waits on a story or a ticket. An empty list is a story with nothing finished yet, and
@@ -50,12 +44,21 @@ function holdersOf(id, all) {
   return open.length > 0 || (tickets.length > 0 && !tickets.some(({ done }) => done)) ? open : undefined;
 }
 
+// The first value that tells two places apart decides.
+function byKey({ key: one }, { key: other }) {
+  const at = one.findIndex((value, index) => value !== other[index]);
+  return at === -1 ? 0 : one[at] < other[at] ? -1 : 1;
+}
+
 // The work with its go: in line for a builder, in its order, and held back with what it waits on. Each is a story or a
 // ticket with the tickets left to build in it.
 export function workOf(folder, config) {
+  if (isFlow(config)) {
+    return flowOf(folder, config);
+  }
   const all = ticketsWith('id: *[A-Z]+-[0-9]+', folder);
   const waits = waitsOf(folder);
-  const ready = all.filter(({ done, go, aside, isHeld }) => !done && go && !aside && !isHeld);
+  const ready = all.filter(({ archived, done, go, aside, isHeld }) => !archived && !done && go && !aside && !isHeld);
   const finished = new Set(ready.filter((ticket) => isFinished(ticket, folder)));
   const begun = new Set([...all.filter(({ done }) => done), ...finished].map(({ story }) => story).filter(Boolean));
   const waitedOn = (name, tickets) => [...waits.values()].filter((ids) => ids.includes(name) || tickets.some(({ id }) => ids.includes(id))).length;
@@ -77,11 +80,25 @@ export function workOf(folder, config) {
       branches: [...new Set(tickets.flatMap(({ id }) => begunOn(config).get(id) ?? []))],
       key: [best(tickets, rank) === 0 ? 0 : 1, begun.has(name) ? 0 : 1, best(tickets, rank), tickets.some(({ id }) => BUG.test(id)) ? 0 : 1, -waitedOn(name, tickets), best(tickets, ({ since }) => since), name],
     }))
-    .toSorted((one, other) => {
-      const at = one.key.findIndex((value, index) => value !== other.key[index]);
-      return at === -1 ? 0 : one.key[at] < other.key[at] ? -1 : 1;
-    });
+    .toSorted(byKey);
   return { line, held: free.filter(({ waitsOn }) => waitsOn.length > 0) };
+}
+
+// The same on the flow, where each ticket stands by itself. What is held back says whether it waits on the director.
+function flowOf(folder, config) {
+  const tree = treeOf(folder);
+  const { free, held } = openWork(tree, folder);
+  const begun = new Set([...tree.values()].filter(({ done }) => done).map(({ line }) => line.at(-1)));
+  const line = free
+    .map((ticket) => ({
+      name: ticket.id,
+      tickets: [ticket],
+      branches: begunOn(config).get(ticket.id) ?? [],
+      key: [rank(ticket) === 0 ? 0 : 1, begun.has(ticket.line.at(-1)) ? 0 : 1, rank(ticket), BUG.test(ticket.id) ? 0 : 1, -ticket.setsFree.length, ticket.since, ticket.id],
+    }))
+    .toSorted(byKey);
+  const nameOf = (id) => (tree.get(id)?.done ? `${id} (the director)` : id);
+  return { line, held: held.map((ticket) => ({ name: ticket.id, tickets: [ticket], waitsOn: ticket.waitsOn.map((id) => ({ id: nameOf(id) })) })).toSorted((one, other) => one.name.localeCompare(other.name, 'en', { numeric: true })) };
 }
 export const inLine = (folder, config) => workOf(folder, config).line;
 
@@ -91,7 +108,7 @@ export const list = (found) => found.map(({ branch, tickets }) => `- ${branch}: 
 // The line that shows what one story or ticket is held back by.
 function heldLineOf({ name, tickets, waitsOn }) {
   const count = PARENT.test(name) ? `, ${tickets.length} ${tickets.length === 1 ? 'ticket' : 'tickets'}` : '';
-  const why = waitsOn.map(({ id, holders }) => (PARENT.test(id) ? `${id} (${holders.join(', ') || 'nothing finished yet'})` : id));
+  const why = waitsOn.map(({ id, holders }) => (holders !== undefined && PARENT.test(id) ? `${id} (${holders.join(', ') || 'nothing finished yet'})` : id));
   return `- ${name}${count}: waits on ${why.join(', ')}`;
 }
 
@@ -99,7 +116,7 @@ function heldLineOf({ name, tickets, waitsOn }) {
 export function lineOf({ name, tickets, branches }, index) {
   const notes = [
     ...(tickets.length > 1 || tickets[0].id !== name ? [tickets.map(({ id }) => id).join(', ')] : []),
-    ...(tickets.some((ticket) => !isSmall(ticket)) ? [`cut it first: ${tickets.filter((ticket) => !isSmall(ticket)).map(({ id, size }) => `${id} is ${size ?? 'of no size'}`).join(', ')}`] : []),
+    ...(tickets.some(isLarge) ? [`cut it first: ${tickets.filter(isLarge).map(({ id, size }) => `${id} is ${size ?? 'of no size'}`).join(', ')}`] : []),
     ...(branches.length > 0 ? [`begun on ${branches.join(', ')}`] : []),
     ...tickets.filter(isBareNow).map(({ id }) => `${id} says now and names no log entry of the director's`),
   ];

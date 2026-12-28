@@ -34,6 +34,8 @@ In the tickets workflow your work comes down to three lists, taken right to left
 2. Planning - stories ready for a go.
 3. Refine - a question only you can answer, as one decision in a plain sentence with a recommendation.
 
+In the flow there is one place, the studio, with one thing at a time ([The Flow](standards/flow/the-flow.md)).
+
 In the simple workflow you ask one question, what's next, and pick from the recommendation. Beside the lists stand your director tasks, the follow-ups only you can do, and the healing log, where each change to the harness waits for your ruling: keep it, change it or revert it.
 
 ## What You Hand Over

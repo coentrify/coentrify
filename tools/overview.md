@@ -51,6 +51,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Wiki Link Check](specs/wiki-link-check.md) - refuses the end of a turn whose reply links the wiki by its localhost address where `wikiDomain` is set, and names its `.local` address
 - [Conductor Gate](specs/conductor-gate.md) - refuses an edit of the product from the main session, whose hands stay on the log, the lists and the landings
 - [Ready Work Gate](specs/ready-work-gate.md) - refuses the start of a builder while a finished branch waits to land, on no ticket with a go, on one that is not small past the number the project runs at once or ahead of what waits longer, and lists what waits
+- [Flow](specs/flow.md) - works out which tickets are ready on the flow, who is at work, and the one thing that waits for the director
 - [Next Work](specs/next-work.md) - prints the work that waits for a builder in the order it is built, by facts in the tickets
 - [Agent Field Reminder](specs/agent-field-reminder.md) - reminds the conductor, right after a launch whose brief names a ticket, to write the started agent into each ticket's `agent` field
 - [Reload Core Rules](specs/reload-core-rules.md) - prints the Core Rules after a compaction, whole and under a hook's cap, and names the rest by path

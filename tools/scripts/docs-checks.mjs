@@ -19,6 +19,9 @@ const NO_KNOWLEDGE_FOLDERS = new Set(['development', 'records', 'workspace', 'id
 // Ticket Types), and of the items that hold tickets.
 export const TICKET_PREFIXES = ['FEAT', 'BUG', 'DEBT', 'HEAL', 'DOCS', 'SPIKE', 'GAME', 'LORE'];
 export const PARENT_PREFIXES = ['EPIC', 'STORY'];
+
+// Whether a project tracks its work in tickets, on the tickets workflow or on the flow.
+export const isOnTickets = ({ workflow }) => workflow === 'tickets' || workflow === 'flow';
 const UNREAD_FOLDERS = ['records', 'development/archive'];
 const FRONT_PAGE = 'index.md';
 const MARKDOWN = '.md';
