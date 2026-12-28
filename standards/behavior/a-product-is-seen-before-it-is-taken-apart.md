@@ -39,7 +39,7 @@ A list of parts in words hides that nobody has seen the product. Each part is th
 - Repair starts at the vibe as well, and so does an agent's own look over a project: is the vibe written down, is it any good, and does what stands keep to it?
 - A vibe that is missing is read from what the director accepted and confirmed by them. A weak one goes through concepts and rounds before any part is repaired.
 - The repair then goes from the top down: the style, what many parts share, and the parts, the ones that break the vibe first.
-- A bug that needs no look is fixed at once.
+- A bug that needs no look waits for no concept.
 
 ## In Proportion
 

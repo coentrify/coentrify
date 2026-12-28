@@ -8,7 +8,7 @@ A new version within minutes looks like good service, and moves the thinking to 
 
 ## Quick Or Deep
 
-- A label, a color or a wrong sound is fixed at once.
+- A label, a color or a wrong sound needs no dive, and becomes a small ticket with a place in line ([What Is Built Next](../tickets-workflow/what-is-built-next.md)).
 - A remark on how something is told, works or feels starts a dive.
 - A small remark that comes back a second time starts one too.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The Ready Work Gate: refuses the start of a builder while finished work waits to land, on no ticket with a go, on a
-// ticket that is not small, or past the number of builders the project runs at once, as a Claude Code PreToolUse hook
-// (Ready Work Goes First, Building A Ticket, A Builder Starts On A Small Ticket, Agent Roles).
+// ticket that is not small, past the number of builders the project runs at once or ahead of what waits longer, as a Claude Code PreToolUse
+// hook (Ready Work Goes First, Building A Ticket, A Builder Starts On A Small Ticket, Agent Roles, What Is Built Next).
 //
 // usage: ready-work-gate.mjs        lists the branches that wait to land
 //        ready-work-gate.mjs hook   the hook, with its JSON on standard input
@@ -17,51 +17,23 @@
 //
 // A builder is at work while the agent field of a ticket with a go and no Proof names it. A launch is refused once
 // as many are at work as builders in coentrify.json says, 3 by default, not counting one whose ticket it takes over.
-import { spawnSync } from 'node:child_process';
+// A launch is refused as well where its work stands further back in line than that number (What Is Built Next).
 import { existsSync, readFileSync } from 'node:fs';
-import { PARENT_PREFIXES, TICKET_PREFIXES, isEntryPoint } from './docs-checks.mjs';
+import { isEntryPoint } from './docs-checks.mjs';
 import { ticketIds } from './agent-field-reminder.mjs';
 import { Exit } from './exit.mjs';
+import { inLine, lineOf } from './next-work.mjs';
+import { PARENT, git, isFinished, isSmall, lines, ticketOf, ticketsWith } from './tickets.mjs';
 
 const TICKETS = 'tickets';
 const TRUNK = 'main';
 const REFUSED = 2;
 const BUILDERS = 3;
-const FRONT = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
-const ID = new RegExp(`^(?:${[...TICKET_PREFIXES, ...PARENT_PREFIXES].join('|')})-\\d+$`);
-const PARENT = new RegExp(`^(?:${PARENT_PREFIXES.join('|')})-`);
 const ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)(?:-\d+)?\b/i;
 const NUMBERED_ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)-\d+\b/i;
-const SMALL = /^small\b/i;
-const UNCUT = /\buncut:.*[\p{L}\p{N}]/iu;
-const EMPTY = /^[\s`-]*$/;
 
 // The matcher a project wires the hook under: the Agent tool, and the start of a session of its own.
 export const MATCHER = 'Agent|Task|mcp__.*(start_session|create_session)';
-
-// What git prints, or nothing where it finds nothing or knows no such name.
-function git(...args) {
-  const result = spawnSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-  return result.status === 0 ? result.stdout : '';
-}
-const lines = (text) => text.split('\n').filter(Boolean);
-
-function ticketOf(text) {
-  const front = text.match(FRONT)?.[1] ?? '';
-  const field = (name) => front.match(new RegExp(`^${name}:[ \\t]*(.*)$`, 'm'))?.[1].trim() || undefined;
-  const id = field('id');
-  const done = text.split(/^## Done[ \t]*$/m)[1]?.split(/^## /m)[0] ?? '';
-  const proof = done.split(/^### Proof[ \t]*$/m)[1]?.split(/^### /m)[0] ?? '';
-  return id !== undefined && ID.test(id) && !PARENT.test(id)
-    ? { id, story: field('story'), size: field('size'), go: field('go') !== undefined, aside: field('aside') !== undefined, agent: field('agent')?.split(/\s/)[0], done: !EMPTY.test(proof) }
-    : undefined;
-}
-
-// The tickets whose front matter holds a line, in a commit, or in the working tree where none is given.
-function ticketsWith(line, folder, ref) {
-  const found = lines(git('grep', '-l', '-E', ...(ref ? [] : ['--untracked']), `^${line}[[:space:]]*$`, ...(ref ? [ref] : []), '--', folder));
-  return found.map((name) => ticketOf(ref ? git('show', name) : existsSync(name) ? readFileSync(name, 'utf8') : '')).filter(Boolean);
-}
 
 // The branches that wait to land, each with its finished tickets and their stories.
 export function waiting(config) {
@@ -91,12 +63,6 @@ export function waiting(config) {
       const isAtWork = stories.some((story) => ticketsWith(`story: ${story}`, folder, ref).some(({ go, done }) => go && !done));
       return tickets.length > 0 && !isAtWork ? [{ branch: ref.replace('refs/heads/', ''), tickets: tickets.map(({ id }) => id), stories }] : [];
     });
-}
-
-// Whether a ticket holds a Proof, in the working tree or on any branch.
-function isFinished({ id, done }, folder) {
-  const branches = lines(git('for-each-ref', '--format=%(refname)', 'refs/heads'));
-  return done || branches.some((ref) => ticketsWith(`id: ${id}`, folder, ref).some((ticket) => ticket.done));
 }
 
 // The tickets a launch names, and those of each story it names, each once.
@@ -152,7 +118,7 @@ function hook(config) {
         'File the work as a ticket, give it the go the director gave, and name it in the brief (Building A Ticket).',
     );
   }
-  const large = given.filter((ticket) => !SMALL.test(ticket.size ?? '') && !UNCUT.test(ticket.size ?? '') && !isFinished(ticket, folder));
+  const large = given.filter((ticket) => !isSmall(ticket) && !isFinished(ticket, folder));
   if (large.length > 0) {
     refuse(
       `A builder starts on a small ticket alone:\n${large.map(({ id, size }) => `- ${id}: ${size ?? 'no size'}`).join('\n')}\n` +
@@ -167,6 +133,15 @@ function hook(config) {
       `${others.length} builders are at work, and the project runs ${most} at once:\n${others.map(([name, tickets]) => `- ${name}: ${tickets.join(', ')}`).join('\n')}\n` +
         'Help one of them finish and land. A builder that is gone is taken out of the `agent` field of its tickets. ' +
         'Only the director raises `builders` in coentrify.json (Agent Roles, How Many).',
+    );
+  }
+  const line = inLine(folder);
+  const place = line.findIndex(({ tickets }) => tickets.some(({ id }) => given.some((ticket) => ticket.id === id)));
+  if (place >= most) {
+    refuse(
+      `${line[place].name} stands at place ${place + 1} in line, and a builder starts on one of the first ${most}:\n${line.slice(0, most).map(lineOf).join('\n')}\n` +
+        'The newest ask waits its turn like any other. Where the director asked for it now, in so many words, its ticket says ' +
+        '`priority: now, <the log entry>` (What Is Built Next).',
     );
   }
 }

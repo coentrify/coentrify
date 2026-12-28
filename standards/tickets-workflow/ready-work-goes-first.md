@@ -9,7 +9,7 @@ A conductor that gives every new wish a builder at once ends the evening with ma
 ## Starting
 
 - Whatever is finished lands at once, and no builder starts while a finished branch waits. A new builder then starts from a trunk that holds everything done, and has less to rebase.
-- A new wish is filed at once and waits for its turn ([The Conductor](the-conductor.md)), and never joins a ticket at work ([A Builder Starts On A Small Ticket](a-builder-starts-on-a-small-ticket.md)).
+- A new wish is filed at once and waits for its turn ([What Is Built Next](what-is-built-next.md), [The Conductor](the-conductor.md)), and never joins a ticket at work ([A Builder Starts On A Small Ticket](a-builder-starts-on-a-small-ticket.md)).
 - Builders already at work go on, and a tester, a designer or a healer starts at any time.
 - A branch that cannot land soon, such as while main is red, is set aside with its reason in its ticket's `aside` field, and no longer counts as waiting.
 - The Ready Work Gate, a base script in the tools, refuses the start of a builder while a finished branch waits ([Ready Work Gate](../../tools/specs/ready-work-gate.md)).

@@ -1,6 +1,6 @@
 # Ready Work Gate
 
-The base script of a hook that refuses the start of a builder while finished work waits to land, on no ticket with a go, on a ticket that is not small, or past the number the project runs at once, and its spec ([Ready Work Goes First](../../standards/tickets-workflow/ready-work-goes-first.md), [A Builder Starts On A Small Ticket](../../standards/tickets-workflow/a-builder-starts-on-a-small-ticket.md)).
+The base script of a hook that refuses the start of a builder while finished work waits to land, on no ticket with a go, on a ticket that is not small, past the number the project runs at once or ahead of what waits longer, and its spec ([Ready Work Goes First](../../standards/tickets-workflow/ready-work-goes-first.md), [A Builder Starts On A Small Ticket](../../standards/tickets-workflow/a-builder-starts-on-a-small-ticket.md)).
 
 ## The Base Script
 
@@ -37,6 +37,12 @@ The base script of a hook that refuses the start of a builder while finished wor
 - A builder whose own ticket the launch names is not counted, since the launch takes that ticket over.
 - The refusal names each builder with its tickets. A builder that is gone is taken out of the field, and only the director raises `builders`.
 
+## Whose Turn
+
+- The work a launch names has its place in the line [Next Work](next-work.md) prints. A place further back than `builders`, 3 by default, refuses, so a conductor picks among the first few and never past them.
+- The refusal shows the first in line, and the way on where the director asked for it now: `priority: now, <the log entry>` ([What Is Built Next](../../standards/tickets-workflow/what-is-built-next.md#now)).
+- Work that is not in line, such as a ticket a builder already holds, passes, since the launch takes it over.
+
 ## Which Sizes
 
 - The gate reads the size of each ticket a builder's launch names, and of each ticket of a story the launch names. A ticket filed and not yet committed counts.
@@ -66,6 +72,9 @@ The base script of a hook that refuses the start of a builder while finished wor
 - With three builders at work the fourth refuses, naming each with its tickets, and starts where `builders` is 4.
 - A builder with two tickets counts once, and a finished ticket's builder and a tester do not count.
 - A launch that names the ticket of a builder that is gone starts.
+- Of four tickets, the one with the newest go refuses, naming the three before it, and starts once it says `priority: now` with its log entry.
+- Where `builders` is 1, only the first in line starts.
+- A ticket whose builder is gone is taken over wherever it stands.
 - Another workflow, and a trunk that does not exist, refuse nothing.
 
 ## Related
