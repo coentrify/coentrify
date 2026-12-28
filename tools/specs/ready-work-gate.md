@@ -1,6 +1,6 @@
 # Ready Work Gate
 
-The base script of a hook that refuses the start of a builder while finished work waits to land, or on a ticket that is not small, and its spec ([Ready Work Goes First](../../standards/tickets-workflow/ready-work-goes-first.md), [A Builder Starts On A Small Ticket](../../standards/tickets-workflow/a-builder-starts-on-a-small-ticket.md)).
+The base script of a hook that refuses the start of a builder while finished work waits to land, on no ticket with a go, on a ticket that is not small, or past the number the project runs at once, and its spec ([Ready Work Goes First](../../standards/tickets-workflow/ready-work-goes-first.md), [A Builder Starts On A Small Ticket](../../standards/tickets-workflow/a-builder-starts-on-a-small-ticket.md)).
 
 ## The Base Script
 
@@ -24,6 +24,18 @@ The base script of a hook that refuses the start of a builder while finished wor
 - A tester, a designer, a healer, a scout and a search agent always start.
 - A builder whose launch names a waiting ticket or its story starts, since the work it is for is the work that waits.
 - The refusal names each waiting branch with its tickets, and both ways on: land the branch, or set it aside.
+
+## Which Tickets
+
+- A builder's launch names a ticket with its go, or a story with such a ticket, in an id such as `FEAT-12`. A launch that names none refuses, and so does one whose tickets are not filed or have no go.
+- A ticket without a go beside one that has it changes nothing, since a brief may name what its ticket rests on.
+
+## How Many
+
+- A builder is at work while the `agent` field of a ticket names it, such as `builder-2`, and the ticket has its go, no Proof and no reason under `aside`. One builder counts once, whatever number of tickets it holds.
+- A launch refuses once as many are at work as `builders` in `coentrify.json` says, 3 by default.
+- A builder whose own ticket the launch names is not counted, since the launch takes that ticket over.
+- The refusal names each builder with its tickets. A builder that is gone is taken out of the field, and only the director raises `builders`.
 
 ## Which Sizes
 
@@ -50,6 +62,10 @@ The base script of a hook that refuses the start of a builder while finished wor
 - Of a story, only the tickets with a go that are left to build are read, and a ticket of another story is not.
 - A large ticket finished on its branch starts its builder again, to land.
 - A large ticket not yet committed is refused, and a designer sent to cut it starts.
+- "Fix the crooked header" with no ticket refuses, and so do a ticket without its go and one nobody filed. A scout with the same brief starts.
+- With three builders at work the fourth refuses, naming each with its tickets, and starts where `builders` is 4.
+- A builder with two tickets counts once, and a finished ticket's builder and a tester do not count.
+- A launch that names the ticket of a builder that is gone starts.
 - Another workflow, and a trunk that does not exist, refuse nothing.
 
 ## Related

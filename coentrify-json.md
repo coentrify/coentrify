@@ -57,7 +57,7 @@ The onboarding writes `coentrify.json`, and the director changes it after.
 - `checks` - every base script the project runs from the installed package, by name, with its state, as a standard has one ([Tools](tools/overview.md#base-scripts))
 - `tags` - left out by default. The project's own pages per kind of work, a list of paths from the root per tag, such as `{ "component": ["docs/design-system.md"] }`, which add to the sets of the standards ([Work Names Its Standards](standards/behavior/work-names-its-standards.md))
 - `wikiDomain` - left out by default. Set to a name of lowercase letters, digits and hyphens, such as `lamp`, the wiki is also served at `http://lamp.local` on the local network, phones included ([VitePress Wiki](standards/tooling/vitepress-wiki.md#the-domain))
-- `builders` - left out by default, which means 3. The number of builders the machine runs at once, a hint the conductor goes past only as a calculated move ([Agent Roles](standards/tickets-workflow/agent-roles.md#how-many))
+- `builders` - left out by default, which means 3. The most builders the machine runs at once, held by the Ready Work Gate and raised by the director alone ([Agent Roles](standards/tickets-workflow/agent-roles.md#how-many))
 - `room` - left out by default. The project's heavy commands by their first words, `heavy`, and the ones that take the whole machine, `whole`, such as `{ "heavy": ["npm run test:e2e"], "whole": ["blender"] }`, which start only while the computer has room ([A Shared Computer Keeps Room](standards/tooling/a-shared-computer-keeps-room.md))
 - `imageCapKb` - left out by default, which means 300. The size cap of a tracked image in the docs, in KB of 1,000 bytes ([Docs Folder Structure](standards/docs/docs-folder-structure.md#images))
 

@@ -8,7 +8,7 @@ The director can trust a ticket that is called done.
 
 ## Building
 
-- Work comes from the plan only: the tickets with a go, never one marked `new`. Every commit traces to a planned story's ticket, whose id is its scope ([Commits](../commits/commits.md#ticket-scope)). Something found mid-work that is not on the plan becomes a ticket first ([Note Issues](../behavior/note-issues.md)), apart from a finding in the story's own stretch, which the story fixes ([A Ticket Lands Right](#a-ticket-lands-right)).
+- Work comes from the plan only: the tickets with a go, never one marked `new`. The Ready Work Gate, a base script in the tools, refuses the start of a builder whose launch names no such ticket. Every commit traces to a planned story's ticket, whose id is its scope ([Commits](../commits/commits.md#ticket-scope)). Something found mid-work that is not on the plan becomes a ticket first ([Note Issues](../behavior/note-issues.md)), apart from a finding in the story's own stretch, which the story fixes ([A Ticket Lands Right](#a-ticket-lands-right)).
 - One ticket in flight per agent: the next in its story's order ([Work Tracking: Stories](work-tracking-stories.md)).
 - Every word and number a change shows, configuration data included, is weighed along the ticket's entry points by what it means to the user at that moment ([Walk The User's Journey](../ui/walk-the-users-journey.md)). A text the user reads speaks the product's own words, never the workspace's internal terms.
 - The standards the ticket's tags name are read before its first edit ([Work Names Its Standards](../behavior/work-names-its-standards.md)).

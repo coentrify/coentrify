@@ -20,7 +20,9 @@ const at = (id) => `${FEATURES}/${id.toLowerCase()}.md`;
 
 function setUp(pages, settings = {}) {
   project = new Project({ workflow: 'tickets', ...settings });
-  project.commit(Object.fromEntries(Object.entries(pages).map(([id, options]) => [at(id), page(id, options)])));
+  // The ticket a builder of these tests is sent to, unless its brief names another.
+  const all = { 'FEAT-9': { story: 'STORY-9', fields: 'size: small\n' }, ...pages };
+  project.commit(Object.fromEntries(Object.entries(all).map(([id, options]) => [at(id), page(id, options)])));
 }
 
 // Commits pages on a branch of their own, and goes back to the trunk.
@@ -185,4 +187,32 @@ test('a ticket filed and not yet committed is read, and only a builder is asked'
   project.write(at('FEAT-2'), page('FEAT-2', sized('large')));
   assertRefused(builder('Build FEAT-2.'), 'FEAT-2');
   assert.equal(launch({ description: 'designer-1', prompt: 'Cut FEAT-2 into small ones.' }).status, 0);
+});
+
+test('a builder starts on a filed ticket with its go, and never on a brief alone', () => {
+  setUp({ 'FEAT-1': sized('small', { go: false }) });
+  assertRefused(builder('Fix the crooked header.'), 'names no ticket', 'Building A Ticket');
+  assertRefused(builder('Build FEAT-1.'), 'FEAT-1', 'go');
+  assertRefused(builder('Build FEAT-404.'), 'FEAT-404');
+  assert.equal(builder('Build FEAT-9. It rests on FEAT-1.').status, 0);
+  assert.equal(launch({ description: 'scout-1', prompt: 'Find the crooked header.' }).status, 0);
+});
+
+const held = (number, more = {}) => ({ fields: `size: small\nagent: builder-${number}\n`, ...more });
+
+test('no builder starts past the number the project runs at once', () => {
+  setUp({ 'FEAT-1': held(1), 'FEAT-2': held(2), 'FEAT-3': held(3) });
+  assertRefused(builder(), '3 builders', 'builder-1: FEAT-1', 'builders', 'Agent Roles');
+  project.remove();
+  setUp({ 'FEAT-1': held(1), 'FEAT-2': held(2), 'FEAT-3': held(3) }, { builders: 4 });
+  assert.equal(builder().status, 0);
+});
+
+test('one builder with several tickets counts once, and a finished one, a tester and a ticket given again do not count', () => {
+  setUp({ 'FEAT-1': held(1), 'FEAT-2': held(1), 'FEAT-3': held(2, { done: DONE }), 'FEAT-4': { fields: 'size: small\nagent: tester-1\n' } }, { builders: 2 });
+  assert.equal(builder().status, 0);
+  project.remove();
+  setUp({ 'FEAT-1': held(1) }, { builders: 1 });
+  assertRefused(builder(), 'builder-1');
+  assert.equal(builder('Go on with FEAT-1, its builder is gone.').status, 0);
 });

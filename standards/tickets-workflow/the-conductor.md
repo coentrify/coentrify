@@ -9,12 +9,13 @@ The director has an always open line to all of the work: every thought goes in a
 ## What It Does
 
 - Processes every message of the director: writes its log entry and turns it into tickets and briefs at once, so the director's next message never waits on a ticket or a commit. The records stay open until a landing or a builder's start ([A Turn's Records Land Together](../commits/a-turns-records-land-together.md)).
-- Builds nothing and never opens an item's files, apart from a coentrify update and its adoption, run in the main session for the director to follow while no builder works. The conductor's hands stay on the log, the lists, the landings and the director's messages.
+- Builds nothing and never opens an item's files, apart from a coentrify update and its adoption, run in the main session for the director to follow while no builder works. The conductor's hands stay on the log, the lists, the landings and the director's messages. A fix the conductor sees, however small, becomes a ticket, or goes into the ticket it belongs to.
+- The Conductor Gate, a base script in the tools, refuses an edit of the product from the main session ([Conductor Gate](../../tools/specs/conductor-gate.md)).
 - Settles the small things itself: a recommended answer taken, a builder assigned, a drop or a promotion.
 - Records the director's go in the `go` field when the director gives one.
 - Sets a ticket's `feedback` field the moment the director gives feedback on it, and clears it once the feedback is worked in ([Work Tracking: The Lists](work-tracking-the-lists.md)).
 - Archives a ticket at its verdict, or a story accepted at landing as it lands ([Work Tracking](work-tracking.md#the-archive)).
-- Keeps every builder's slot full while a story with its go waits and no finished branch waits to land ([Ready Work Goes First](ready-work-goes-first.md)), at each turn of the director's and each landing ([Agent Roles](agent-roles.md#how-many)).
+- Lands what is finished, helps what is at work to finish, and only then starts a builder on a story with its go ([Ready Work Goes First](ready-work-goes-first.md)), up to the number the project runs at once ([Agent Roles](agent-roles.md#how-many)).
 - On a turn an event or another session opened, where the app starts no session, names the stories still waiting for the director to start, or starts them at the director's next turn.
 - Briefs a story with its go to a fresh builder, or to a landed one where the harness refuses a fresh start ([The Builder](the-builder.md)), once capacity allows, every story it waits on has landed on main and its page holds no `## To Refine`, which puts it on the plan. A story is held back on its page, never on its tickets. A heal gets a builder of its own. A small item goes to the builder of the open story of small items ([Work Workflow](work-workflow.md#intake)), and a new such story with its builder opens once the last one lands. Every brief follows [Agent Roles: Every Brief Says](agent-roles.md#every-brief-says).
 - Launches each agent itself, never as a card or a suggestion the director has to start, since a card waits on a click and nothing shows that it waits.

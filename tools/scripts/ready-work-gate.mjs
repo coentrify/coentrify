@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// The Ready Work Gate: refuses the start of a builder while finished work waits to land, or on a ticket that is not
-// small, as a Claude Code PreToolUse hook (Ready Work Goes First, A Builder Starts On A Small Ticket).
+// The Ready Work Gate: refuses the start of a builder while finished work waits to land, on no ticket with a go, on a
+// ticket that is not small, or past the number of builders the project runs at once, as a Claude Code PreToolUse hook
+// (Ready Work Goes First, Building A Ticket, A Builder Starts On A Small Ticket, Agent Roles).
 //
 // usage: ready-work-gate.mjs        lists the branches that wait to land
 //        ready-work-gate.mjs hook   the hook, with its JSON on standard input
@@ -13,6 +14,9 @@
 // It then reads the size of each ticket the launch names, and of each ticket of a story it names, that has its go
 // and no Proof on any branch. A size other than small refuses, and so does none, unless the size says why the ticket
 // cannot be cut: "size: large, uncut: <reason>".
+//
+// A builder is at work while the agent field of a ticket with a go and no Proof names it. A launch is refused once
+// as many are at work as builders in coentrify.json says, 3 by default, not counting one whose ticket it takes over.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { PARENT_PREFIXES, TICKET_PREFIXES, isEntryPoint } from './docs-checks.mjs';
@@ -22,6 +26,7 @@ import { Exit } from './exit.mjs';
 const TICKETS = 'tickets';
 const TRUNK = 'main';
 const REFUSED = 2;
+const BUILDERS = 3;
 const FRONT = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
 const ID = new RegExp(`^(?:${[...TICKET_PREFIXES, ...PARENT_PREFIXES].join('|')})-\\d+$`);
 const PARENT = new RegExp(`^(?:${PARENT_PREFIXES.join('|')})-`);
@@ -48,7 +53,7 @@ function ticketOf(text) {
   const done = text.split(/^## Done[ \t]*$/m)[1]?.split(/^## /m)[0] ?? '';
   const proof = done.split(/^### Proof[ \t]*$/m)[1]?.split(/^### /m)[0] ?? '';
   return id !== undefined && ID.test(id) && !PARENT.test(id)
-    ? { id, story: field('story'), size: field('size'), go: field('go') !== undefined, aside: field('aside') !== undefined, done: !EMPTY.test(proof) }
+    ? { id, story: field('story'), size: field('size'), go: field('go') !== undefined, aside: field('aside') !== undefined, agent: field('agent')?.split(/\s/)[0], done: !EMPTY.test(proof) }
     : undefined;
 }
 
@@ -88,14 +93,26 @@ export function waiting(config) {
     });
 }
 
-// The tickets a launch gives a builder that are not small and do not say why they cannot be cut.
-function uncut(named, config) {
-  const folder = `${config.folders?.docs ?? 'docs'}/development`;
-  const given = new Map(named.flatMap((id) => ticketsWith(`${PARENT.test(id) ? 'story' : 'id'}: ${id}`, folder)).map((ticket) => [ticket.id, ticket]));
+// Whether a ticket holds a Proof, in the working tree or on any branch.
+function isFinished({ id, done }, folder) {
   const branches = lines(git('for-each-ref', '--format=%(refname)', 'refs/heads'));
-  return [...given.values()]
-    .filter(({ go, done, size = '' }) => go && !done && !SMALL.test(size) && !UNCUT.test(size))
-    .filter(({ id }) => !branches.some((ref) => ticketsWith(`id: ${id}`, folder, ref).some(({ done }) => done)));
+  return done || branches.some((ref) => ticketsWith(`id: ${id}`, folder, ref).some((ticket) => ticket.done));
+}
+
+// The tickets a launch names, and those of each story it names, each once.
+function ticketsOf(named, folder) {
+  return [...new Map(named.flatMap((id) => ticketsWith(`${PARENT.test(id) ? 'story' : 'id'}: ${id}`, folder)).map((ticket) => [ticket.id, ticket])).values()];
+}
+
+// The builders at work: each with its tickets that have their go and are not finished.
+function atWork(folder) {
+  const builders = new Map();
+  for (const ticket of ticketsWith('agent: *builder-[0-9]+.*', folder)) {
+    if (ticket.go && !ticket.aside && !isFinished(ticket, folder)) {
+      builders.set(ticket.agent, [...(builders.get(ticket.agent) ?? []), ticket.id]);
+    }
+  }
+  return builders;
 }
 
 // Whether a launch starts a builder: the first role its name, its title or its description names, or the first
@@ -108,31 +125,50 @@ export function startsBuilder({ name, title, description, prompt }) {
 
 const list = (found) => found.map(({ branch, tickets }) => `- ${branch}: ${tickets.join(', ')}`).join('\n');
 
+function refuse(reason) {
+  console.error(reason);
+  throw new Exit(REFUSED);
+}
+
 function hook(config) {
   const input = JSON.parse(readFileSync(0, 'utf8') || '{}').tool_input ?? {};
   if (!startsBuilder(input)) {
     return;
   }
+  const folder = `${config.folders?.docs ?? 'docs'}/development`;
   const named = ticketIds(input);
-  const large = uncut(named, config);
+  const found = waiting(config);
+  if (found.length > 0 && !found.some(({ tickets, stories }) => [...tickets, ...stories].some((id) => named.includes(id)))) {
+    refuse(
+      `Finished work waits to land, so no builder starts:\n${list(found)}\n` +
+        'Land it first, then start the builder. A branch that cannot land soon is set aside with ' +
+        '`aside: <reason>` in the front matter of its ticket on the trunk (Ready Work Goes First).',
+    );
+  }
+  const given = ticketsOf(named, folder).filter(({ go }) => go);
+  if (given.length === 0) {
+    refuse(
+      `${named.length > 0 ? `No ticket of ${named.join(', ')} is filed with its go` : 'The launch names no ticket'}, so no builder starts. ` +
+        'File the work as a ticket, give it the go the director gave, and name it in the brief (Building A Ticket).',
+    );
+  }
+  const large = given.filter((ticket) => !SMALL.test(ticket.size ?? '') && !UNCUT.test(ticket.size ?? '') && !isFinished(ticket, folder));
   if (large.length > 0) {
-    console.error(
+    refuse(
       `A builder starts on a small ticket alone:\n${large.map(({ id, size }) => `- ${id}: ${size ?? 'no size'}`).join('\n')}\n` +
         'Give it a size, and cut one that is not small into small ones first. One that cannot be cut says why in its ' +
         'front matter: `size: large, uncut: <reason>` (A Builder Starts On A Small Ticket).',
     );
-    throw new Exit(REFUSED);
   }
-  const found = waiting(config);
-  if (found.length === 0 || found.some(({ tickets, stories }) => [...tickets, ...stories].some((id) => named.includes(id)))) {
-    return;
+  const most = config.builders ?? BUILDERS;
+  const others = [...atWork(folder)].filter(([, tickets]) => !tickets.some((id) => given.some((ticket) => ticket.id === id)));
+  if (others.length >= most) {
+    refuse(
+      `${others.length} builders are at work, and the project runs ${most} at once:\n${others.map(([name, tickets]) => `- ${name}: ${tickets.join(', ')}`).join('\n')}\n` +
+        'Help one of them finish and land. A builder that is gone is taken out of the `agent` field of its tickets. ' +
+        'Only the director raises `builders` in coentrify.json (Agent Roles, How Many).',
+    );
   }
-  console.error(
-    `Finished work waits to land, so no builder starts:\n${list(found)}\n` +
-      'Land it first, then start the builder. A branch that cannot land soon is set aside with ' +
-      '`aside: <reason>` in the front matter of its ticket on the trunk (Ready Work Goes First).',
-  );
-  throw new Exit(REFUSED);
 }
 
 if (isEntryPoint(import.meta.url)) {
