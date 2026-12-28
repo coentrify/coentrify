@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
+- [0.12.1](0.12.1.md) - the work toward 0.12.1
 - [0.12.0](0.12.0.md) - design control in place of autonomy: how much of the design the director decides, set per area
 
 ## Earlier
