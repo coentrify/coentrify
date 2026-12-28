@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// The Ready Work Gate: refuses the start of a builder while finished work waits to land, as a Claude Code
-// PreToolUse hook (Ready Work Goes First).
+// The Ready Work Gate: refuses the start of a builder while finished work waits to land, or on a ticket that is not
+// small, as a Claude Code PreToolUse hook (Ready Work Goes First, A Builder Starts On A Small Ticket).
 //
 // usage: ready-work-gate.mjs        lists the branches that wait to land
 //        ready-work-gate.mjs hook   the hook, with its JSON on standard input
@@ -9,6 +9,10 @@
 // on the tickets workflow. A branch waits once a ticket on it has a Done part with a Proof that the trunk lacks,
 // and no other ticket of its story with a go is left to build. A ticket's aside field, with a reason, sets its
 // branch aside. A launch passes that starts no builder, or whose input names the work that waits.
+//
+// It then reads the size of each ticket the launch names, and of each ticket of a story it names, that has its go
+// and no Proof on any branch. A size other than small refuses, and so does none, unless the size says why the ticket
+// cannot be cut: "size: large, uncut: <reason>".
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { PARENT_PREFIXES, TICKET_PREFIXES, isEntryPoint } from './docs-checks.mjs';
@@ -23,6 +27,8 @@ const ID = new RegExp(`^(?:${[...TICKET_PREFIXES, ...PARENT_PREFIXES].join('|')}
 const PARENT = new RegExp(`^(?:${PARENT_PREFIXES.join('|')})-`);
 const ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)(?:-\d+)?\b/i;
 const NUMBERED_ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)-\d+\b/i;
+const SMALL = /^small\b/i;
+const UNCUT = /\buncut:.*[\p{L}\p{N}]/iu;
 const EMPTY = /^[\s`-]*$/;
 
 // The matcher a project wires the hook under: the Agent tool, and the start of a session of its own.
@@ -42,13 +48,13 @@ function ticketOf(text) {
   const done = text.split(/^## Done[ \t]*$/m)[1]?.split(/^## /m)[0] ?? '';
   const proof = done.split(/^### Proof[ \t]*$/m)[1]?.split(/^### /m)[0] ?? '';
   return id !== undefined && ID.test(id) && !PARENT.test(id)
-    ? { id, story: field('story'), go: field('go') !== undefined, aside: field('aside') !== undefined, done: !EMPTY.test(proof) }
+    ? { id, story: field('story'), size: field('size'), go: field('go') !== undefined, aside: field('aside') !== undefined, done: !EMPTY.test(proof) }
     : undefined;
 }
 
 // The tickets whose front matter holds a line, in a commit, or in the working tree where none is given.
 function ticketsWith(line, folder, ref) {
-  const found = lines(git('grep', '-l', '-E', `^${line}[[:space:]]*$`, ...(ref ? [ref] : []), '--', folder));
+  const found = lines(git('grep', '-l', '-E', ...(ref ? [] : ['--untracked']), `^${line}[[:space:]]*$`, ...(ref ? [ref] : []), '--', folder));
   return found.map((name) => ticketOf(ref ? git('show', name) : existsSync(name) ? readFileSync(name, 'utf8') : '')).filter(Boolean);
 }
 
@@ -82,6 +88,16 @@ export function waiting(config) {
     });
 }
 
+// The tickets a launch gives a builder that are not small and do not say why they cannot be cut.
+function uncut(named, config) {
+  const folder = `${config.folders?.docs ?? 'docs'}/development`;
+  const given = new Map(named.flatMap((id) => ticketsWith(`${PARENT.test(id) ? 'story' : 'id'}: ${id}`, folder)).map((ticket) => [ticket.id, ticket]));
+  const branches = lines(git('for-each-ref', '--format=%(refname)', 'refs/heads'));
+  return [...given.values()]
+    .filter(({ go, done, size = '' }) => go && !done && !SMALL.test(size) && !UNCUT.test(size))
+    .filter(({ id }) => !branches.some((ref) => ticketsWith(`id: ${id}`, folder, ref).some(({ done }) => done)));
+}
+
 // Whether a launch starts a builder: the first role its name, its title or its description names, or the first
 // role with a number in its brief's first line where those name none.
 export function startsBuilder({ name, title, description, prompt }) {
@@ -97,8 +113,17 @@ function hook(config) {
   if (!startsBuilder(input)) {
     return;
   }
-  const found = waiting(config);
   const named = ticketIds(input);
+  const large = uncut(named, config);
+  if (large.length > 0) {
+    console.error(
+      `A builder starts on a small ticket alone:\n${large.map(({ id, size }) => `- ${id}: ${size ?? 'no size'}`).join('\n')}\n` +
+        'Give it a size, and cut one that is not small into small ones first. One that cannot be cut says why in its ' +
+        'front matter: `size: large, uncut: <reason>` (A Builder Starts On A Small Ticket).',
+    );
+    throw new Exit(REFUSED);
+  }
+  const found = waiting(config);
   if (found.length === 0 || found.some(({ tickets, stories }) => [...tickets, ...stories].some((id) => named.includes(id)))) {
     return;
   }

@@ -59,7 +59,7 @@ priority: high               (every ticket but an epic: high, medium, low; the d
 tags: component, form        (its kinds of work, which name the standards read first: Work Names Its Standards)
 kind: dial                   (what it makes, or none)
 system: dial                 (whose system it makes)
-size: medium                 (small, medium or large, beside landed tickets, set in refinement)
+size: small                  (small, medium or large, and `uncut:` with why, when not small)
 workshop: true               (while it needs a workshop or waits on one)
 last: true                   (a ticket that closes its phase, a phase gate spike say)
 long: true                   (a ticket kept past about 300 words before Done)

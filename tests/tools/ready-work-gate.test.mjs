@@ -147,3 +147,42 @@ test('by hand it lists what waits, and says when nothing does', () => {
   assert.equal(status, 0);
   assert.match(output, /story-1.*FEAT-1/);
 });
+
+const sized = (size, more = {}) => ({ fields: size === undefined ? '' : `size: ${size}\n`, ...more });
+
+test('a builder starts on a small ticket alone', () => {
+  setUp({ 'FEAT-1': sized('small'), 'FEAT-2': sized('medium'), 'FEAT-3': sized('large'), 'FEAT-4': sized() });
+  assert.equal(builder('Build FEAT-1.').status, 0);
+  assertRefused(builder('Build FEAT-2.'), 'FEAT-2', 'medium', 'cut', 'uncut:', 'A Builder Starts On A Small Ticket');
+  assertRefused(builder('Build FEAT-3.'), 'FEAT-3', 'large');
+  assertRefused(builder('Build FEAT-4.'), 'FEAT-4', 'no size');
+});
+
+test('a size that says why the ticket cannot be cut starts, and one with an empty reason does not', () => {
+  setUp({ 'FEAT-1': sized('large, uncut: every page changes at once'), 'FEAT-2': sized('large, uncut:'), 'FEAT-3': sized('small, was medium') });
+  assert.equal(builder('Build FEAT-1.').status, 0);
+  assertRefused(builder('Build FEAT-2.'), 'FEAT-2');
+  assert.equal(builder('Build FEAT-3.').status, 0);
+});
+
+test('a story is read by its tickets with a go that are left to build', () => {
+  setUp({ 'FEAT-1': sized('small'), 'FEAT-2': sized('large', { go: false }), 'FEAT-3': sized('large', { done: DONE }), 'FEAT-4': sized('large', { story: 'STORY-2' }) });
+  assert.equal(builder('Build STORY-1.').status, 0);
+  const result = builder('Build STORY-2.');
+  assertRefused(result, 'FEAT-4');
+  assert.doesNotMatch(result.output, /FEAT-[123]/);
+});
+
+test('a ticket finished on its branch passes at any size, since it only has to land', () => {
+  setUp({ 'FEAT-1': sized('large') });
+  assertRefused(builder('Build FEAT-1.'), 'FEAT-1');
+  build('story-1', { 'FEAT-1': sized('large', { done: DONE }) });
+  assert.equal(builder('Fix what the checks found on FEAT-1.').status, 0);
+});
+
+test('a ticket filed and not yet committed is read, and only a builder is asked', () => {
+  setUp({ 'FEAT-1': sized('small') });
+  project.write(at('FEAT-2'), page('FEAT-2', sized('large')));
+  assertRefused(builder('Build FEAT-2.'), 'FEAT-2');
+  assert.equal(launch({ description: 'designer-1', prompt: 'Cut FEAT-2 into small ones.' }).status, 0);
+});

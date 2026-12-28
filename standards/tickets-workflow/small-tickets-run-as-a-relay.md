@@ -8,14 +8,14 @@ The smaller the ask, the better the result: an agent that only builds a skeleton
 
 ## Splitting A Large One
 
-- Small and medium go on as they are. A large ticket is always asked where it splits, and is split wherever it can be.
+- A small ticket goes on as it is. A medium or a large one is always asked where it splits, and is split wherever it can be before a builder starts ([A Builder Starts On A Small Ticket](a-builder-starts-on-a-small-ticket.md)).
 - By what has to be found out: a spike or a round of research goes first, and the build after it is smaller for it.
 - By what rests on what: a character's shape, then its skeleton, then its walk. Each is right before the next starts ([Build In Passes](../behavior/build-in-passes.md)).
 - By part, where the parts can be judged alone: the head, the hands, the coat.
 - By case: the order that goes well first, then the refund, then the failed payment.
 - By count, in a sweep: one instance proven, then the rest in batches ([A Few Before Many](../behavior/a-few-before-many.md)).
 - Every piece ends in something that can be checked alone. A cut that leaves two halves nobody can judge, such as half a function, is no split.
-- A ticket that stays large says in a line why it cannot be cut, such as one change that has to reach everything at once.
+- A ticket that stays medium or large says in its size why it cannot be cut, such as one change that has to reach everything at once.
 - The split stops where the handover would take more than the piece itself.
 
 ## The Baton

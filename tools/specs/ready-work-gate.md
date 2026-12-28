@@ -1,6 +1,6 @@
 # Ready Work Gate
 
-The base script of a hook that refuses the start of a builder while finished work waits to land, and its spec ([Ready Work Goes First](../../standards/tickets-workflow/ready-work-goes-first.md)).
+The base script of a hook that refuses the start of a builder while finished work waits to land, or on a ticket that is not small, and its spec ([Ready Work Goes First](../../standards/tickets-workflow/ready-work-goes-first.md), [A Builder Starts On A Small Ticket](../../standards/tickets-workflow/a-builder-starts-on-a-small-ticket.md)).
 
 ## The Base Script
 
@@ -25,6 +25,15 @@ The base script of a hook that refuses the start of a builder while finished wor
 - A builder whose launch names a waiting ticket or its story starts, since the work it is for is the work that waits.
 - The refusal names each waiting branch with its tickets, and both ways on: land the branch, or set it aside.
 
+## Which Sizes
+
+- The gate reads the size of each ticket a builder's launch names, and of each ticket of a story the launch names. A ticket filed and not yet committed counts.
+- A ticket with no go, and one whose Done part holds a Proof on the trunk or on any branch, passes at any size.
+- A size that opens with `small` passes. A size of medium or large refuses, and so does none.
+- `size: large, uncut: <reason>` passes, and `uncut:` with no reason does not.
+- The refusal names each such ticket with its size, and both ways on: cut the ticket, or say why it cannot be cut.
+- The gate cannot tell a ticket the brief gives from one it only mentions, so a brief leaves out a large ticket that is not the builder's.
+
 ## The Check
 
 - One finished branch refuses the next builder, naming the branch, the ticket, `aside:` and the standard, with exit code 2.
@@ -36,6 +45,11 @@ The base script of a hook that refuses the start of a builder while finished wor
 - `tester-2 for builder-1`, `healer-3` and a search whose brief mentions a builder start. A session titled `Shop - dec 27 - builder-2` is refused.
 - A project whose trunk is `dev` is read against `dev`, and a promoted branch never waits.
 - The answer is the same from a worktree, the finished branch's own included.
+- A small ticket starts. A medium one, a large one and one with no size are refused, each named with its size.
+- `large, uncut: every page changes at once` and `small, was medium` start, and `large, uncut:` does not.
+- Of a story, only the tickets with a go that are left to build are read, and a ticket of another story is not.
+- A large ticket finished on its branch starts its builder again, to land.
+- A large ticket not yet committed is refused, and a designer sent to cut it starts.
 - Another workflow, and a trunk that does not exist, refuse nothing.
 
 ## Related
