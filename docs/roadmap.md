@@ -1,15 +1,6 @@
 # Roadmap
 
-The versions on the way to 1.0.
-
-- 0.0.x - the standards move in and the first version is refined
-- 0.1.0 - the director calls coentrify ready for a user test
-- 0.1.x - tweaks from a test run on a real project
-- 0.2.x - a second project moves onto the package, one that already ran an earlier coentrify from memory
-- 0.3.x - autonomy as an opt-in: the agent directs and the director is a stakeholder, piloted on games
-- 0.4.x - filings from prototyping a game on a dev machine
-- 0.5.0 - base scripts for the checks of the default tracking, which a project can override, in place of a spec each project builds
-- 1.0.0 - a couple of projects run on coentrify for two stable weeks, and the director is happy with the whole
+The way to 1.0. What each version brought stands in the [changelog](../changelog/overview.md).
 
 ## The Bar For 1.0
 
@@ -27,10 +18,10 @@ The versions on the way to 1.0.
 - Check each new game law against the psychology findings as the laws grow, so it ends with the findings it rests on or says it rests on none.
 - Probe the bare word again once coentrify is indexed and linked from other sites, and simplify the first prompt when it passes.
 - Record a video of the install, as proof that it works.
-- Sweep every page once more for sanity, the way 0.0.8 did, after all that 0.2.x added.
+- Sweep every page once more for sanity, after all that was added since the last sweep.
 - Standards to make a book or a movie from a game's wiki, as an extra output of the game.
-- Pilot sessions on two levels of design control, with the template in [Pilots](pilots.md).
-- Run `coentrify extract flavors` on a few real projects and a few public games, once 0.3.0 is released, to grow the flavors.
+- Pilots: a small game made from start to end with `coentrify game`, on two levels of design control, each on a fresh machine from one input such as a jam theme. People who did not make it play it, and say what felt off and what worked. Each gap is filed, and what worked is named, so no change breaks it.
+- Run `coentrify extract flavors` on a few real projects and a few public games to grow the flavors.
 - Dissect famous, typical games against the system: how each fits the layers, the laws and the patterns, so what the system misses comes to light.
 
 ## After 1.0

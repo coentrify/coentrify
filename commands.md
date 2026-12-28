@@ -8,6 +8,7 @@ In a fresh project the first prompt is `install coentrify from npm, then set it 
 - `coentrify make no mistakes` - set the project up autonomously: the agent chooses, and the director vetoes afterward
 - `coentrify explain` - say what coentrify is
 - `coentrify update` - bring the project up to date
+- `coentrify check-up` - look at the project as it stands, find what was made without the way of working it has now, and file small tickets
 - `coentrify game` - start a game: the agent asks for the mode first, sets the project up, and runs the phases
 - `coentrify extract flavors` - sweep the project, or a public game, for the strategies it used, match them against the catalog, record them, and file only what the catalog lacks
 - `coentrify weigh` - weigh a game's choices as a whole, and name what could bite once players have it
@@ -51,6 +52,7 @@ With `update` on `automatic`, the director's setting in `coentrify.json`, the se
 - Bring each customized check in line with its base script, where the plan names the base script as changed. A tracked check needs nothing, since its base script runs from the installed package.
 - Apply each migration the plan prints that is for the project, oldest first, and name each in the report. A line the project already meets is skipped.
 - Report the changes for a customized standard, and a standard renamed, moved or removed at the source.
+- Name in the report which new rules reach work made before them, such as a kind that now needs a reference, and offer `coentrify check-up` in one line. The update never starts one.
 - `--apply` adopts the new standards the plan names as required, as part of the update, since a tracked standard now rests on each or a migration asks every project for it, and the report names them. Where the plan's lists and a migration differ, the migration holds. A required standard that shares its name with one of the project's own is shown to the director.
 - Suggest the new standards and modules worth adopting, by name, the ones in a module the project did not adopt included, and surface one that has the same name as one of the project's own.
 - Each suggestion stands under `## Offered` in `standards/decisions.md` until the director answers, with the version that brought it. A yes is adopted, a no moves to the decisions with its reason, and every update's report names what still waits there.
@@ -59,6 +61,15 @@ With `update` on `automatic`, the director's setting in `coentrify.json`, the se
 - Add the link to an adopted standard by hand in each customized standard the script names, where its source links the adopted one.
 - Set every adopted standard up in full, the way [Set Up](onboarding.md#set-up) says, and commit the adoption on its own, its files staged by name.
 - Update the decisions.
+
+## `coentrify check-up`
+
+Any question about how the project itself stands, such as "what did we miss" or "is this still any good underneath". Follow [The Check-Up](standards/behavior/the-check-up.md).
+
+- Alone, the command runs the quick look and says in a line what a closer look would cost and could find.
+- With a part, such as `coentrify check-up the cars` or `the tests`, a fresh agent looks at that part.
+- With `history`, and a date where one is given, the log and the commits are read too.
+- The check-up changes nothing but its record and the tickets it files.
 
 ## `coentrify game`
 

@@ -8,6 +8,7 @@ Recommendations and considerations for adopting coentrify.
 - Wiki - whether the docs are served as a wiki
 - Healing - who strengthens the harness after a mistake
 - Folders - where the docs and the standards go
+- Models And Effort - which model does which work
 - Studio - a page to judge the work on, an option
 
 ## Standards
@@ -112,6 +113,19 @@ The session check notices when the installed coentrify is newer than the project
 
 - `docs` - the docs
 - `standards` - the standards
+
+## Models And Effort
+
+Which agent gets what is in [The Model Fits The Ticket](standards/tickets-workflow/the-model-fits-the-ticket.md). In Claude Code, with the models of December 2026:
+
+- The conductor, the designer and the tester of a first thing - Opus on high
+- A build with choices left in it - Opus on medium
+- A ticket that follows an accepted example, with a check behind it - Sonnet on low, and on medium where it has to look things up
+- Both are set per launch, with `model` and `effort` on the Agent tool, or in the front matter of an agent's own file under `.claude/agents/`. The effort per launch needs Claude Code 2.1.292 or later.
+- The conductor's session starts on medium, the default of these models, so `/effort high` is set once.
+- `CLAUDE_CODE_EFFORT_LEVEL` in the environment goes over every one of these settings, so it stays unset ([Subagents](https://code.claude.com/docs/en/sub-agents), [Model Configuration](https://code.claude.com/docs/en/model-config)).
+
+The split is a start and no measured best. In the [probes](proof.md) Sonnet passed on what it knows and failed where it had to look, so it gets the example, the paths and the check in its brief.
 
 ## Studio
 

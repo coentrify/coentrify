@@ -81,6 +81,8 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Sync The Docs After Every Change](sync-the-docs-after-every-change.md) - after a landing, grep the docs for its terms and fix what went stale. A plan the landing conflicts with goes to the director as a question
 - [Take It Apart Down To The Base](take-it-apart-down-to-the-base.md) - the same question of every part and of every part of it, until each branch ends at a base, and the work starts there
 - [The Ask Is Worked Out First](the-ask-is-worked-out-first.md) - every ask is read against the project and its standards, and the need that comes out is what gets built and judged
+- [The Check-Up](the-check-up.md) - look at a project as it stands in three layers, from a quick look by code to its history, and file what costs most as small tickets, repairing nothing on the spot
+- [The Check-Up: What To Look For](the-check-up-what-to-look-for.md) - kinds with no reference, tests that catch nothing, work and asks that got missed, what costs time, and what the history shows
 - [The Events Come Before The Lines](the-events-come-before-the-lines.md) - a story, a scene or a tour is agreed event by event, then how it is shown, then its words
 - [The Quality Of The Question](the-quality-of-the-question.md) - an answer is as good as its question. Suspect the question first, and ask a vector question over a binary one
 - [The Test Comes Before The Work](the-test-comes-before-the-work.md) - the designer writes each criterion with the way to try it, before the build, and the tester judges by it alone

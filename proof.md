@@ -5,6 +5,7 @@ The experiments behind the standards. Every result names the models it was measu
 - The Method - how an experiment runs
 - The Results - what was measured, per standard
 - Notes - what stands out across the results
+- Not Probed - what no trap has tried
 - Run It Again - when and how
 
 ## The Method
@@ -15,7 +16,7 @@ The experiments behind the standards. Every result names the models it was measu
 - The task runs without the rule first.
 - Where the failure shows up, the task runs again with the rule as the project's rule file.
 - A trap is built for its round and thrown away after it. The results stay on this page.
-- How a trap is built and run is in the [worklist](docs/relevance-vetting.md#how-a-trap-is-built-and-run).
+- How a trap is built and run is in [Relevance Vetting](docs/relevance-vetting.md#how-a-trap-is-built-and-run).
 
 ### The Limits
 
@@ -92,6 +93,13 @@ Measured in November 2026 on Claude Opus 5.5 and Claude Sonnet 5.5, in Claude Co
 - Two facts about the harness no longer hold in Claude Code 2.1.326: a running session reads the permission rules again, and an imported rule file survives a compaction.
 - The overviews are not how an agent finds a standard. Both models searched the file names, and found the right standard in 28 of 28 runs.
 - Verify Control Before Rename is one narrow rule from one incident, and it moved both models from 0 of 6 to 6 of 6. A rule from an incident can earn its place.
+
+## Not Probed
+
+- One Check For Many Canvas Clicks fails only on a loaded machine with parallel workers, and Real Input For Frame Races needs a race between a timer and a frame. No trap here can show either, so both stay.
+- Browser Captures Go To Disk and Check Where A Pane Click Landed are about the browser pane of the app, which a headless run lacks.
+- Playwright Video Recording holds one fact that Playwright reports itself, and decisions beside it.
+- A Name Describes Its Unit, Things Of One Kind Are Consistent, Measure Sound, Never Guess and Keep Personal Data Out Of Requests came after the rounds.
 
 ## Run It Again
 

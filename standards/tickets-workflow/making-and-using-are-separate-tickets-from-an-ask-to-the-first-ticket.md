@@ -47,7 +47,7 @@ Asked: three clocks for a town.
 
 ## A Kind That Skipped The Path
 
-- A kind made without the path is looked at once new ones of it are asked for: its system page, its accepted example, its lowest missing part, and the copies below the level.
+- A kind made without the path is looked at once new ones of it are asked for, or when a check-up finds it ([The Check-Up](../behavior/the-check-up.md)): its system page, its accepted example, its lowest missing part, and the copies below the level.
 - The missing part is made first. The copies are then lifted one ticket at a time.
 
 ## Related

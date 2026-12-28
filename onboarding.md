@@ -65,6 +65,8 @@ Older copies of coentrify are in use, and some have grown into a version of thei
 - The project's own additions are analyzed one by one.
 - An addition that still fits goes on top of the current standards.
 - An addition that the update made irrelevant is listed for removal.
+- A copy in the agent's own memory is looked for too, such as the memory folder of the project, that of the user and a personal rule file, since such a copy goes on speaking beside the new standards. What it holds that no standard says moves into the project first.
+- Once the fresh session proves the new standards hold, the old copy goes. The director sees what is removed and says yes first, since a copy of the user's reaches other projects on the machine too, and one that still rests on it keeps it.
 - An addition that holds beyond the project is filed with coentrify, where the project is a contributor ([File A Change With Coentrify](standards/behavior/file-a-change-with-coentrify.md)).
 
 ## Recommend
