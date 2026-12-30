@@ -14,6 +14,12 @@ A shared shader without a setting for metal turns every metal into light gray pa
 - A material nobody can name goes back to its shader, its light or its texture.
 - The picture is drawn again whenever the shared shader or the light changes.
 
+## Metal
+
+- Metal shows nothing but what it reflects, so the sample's light holds a sky, a horizon and a darker ground (environment map). In front of an empty background the best metal is gray, whatever its settings.
+- The game's own places give metal the same. An indoor place reflects its own room, never the sky outside.
+- Fine scratches and a touch of unevenness break the reflection, since a flawless one belongs to a mirror.
+
 ## The List
 
 - Every material is named by its role, such as bent chrome trim, in one shared list.

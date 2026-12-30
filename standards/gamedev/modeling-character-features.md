@@ -1,6 +1,6 @@
 # Modeling Character Features
 
-How a character's features, such as a nose, an ear or a chin, are built so each reads as its anatomy from every side, and how the clothes over them are judged.
+How a character's features, such as a nose, an ear or a chin, are built so each reads as its anatomy from every side, what makes its eyes look alive, and how the clothes over them are judged.
 
 ## Why
 
@@ -20,6 +20,14 @@ A feature extruded from one profile reads as a block from the side and the front
 
 - A pole or a triangle stands where nothing deforms, never at a mouth's corner, an eye's inner corner or the middle of a joint.
 - A face keeps closed loops around its eyes and its mouth and along its jaw, so an expression bends along them.
+
+## The Eyes
+
+- An eye is wet: a clear, shiny layer lies over the iris, and a thin line of moisture runs along the lids.
+- The highlight on an eye is the light of the scene, so it moves with the head. A drawn style may paint one near the top.
+- The upper lid throws a soft shade on the ball under it.
+- The white of an eye is a little gray, and darker toward its corners.
+- The eyes are looked at from the distance the player talks from, by day and by night.
 
 ## Clothes
 

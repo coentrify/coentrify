@@ -20,6 +20,7 @@ A screen can make one thing impossible to miss, and spends that power with every
 ## The Laws On It
 
 - [Everything On A Screen Earns Its Place](../ui/everything-on-a-screen-earns-its-place.md#what-stands-out) - one thing leads, and it looks like a part of the screen
+- [Light Gives A Scene Its Shape](../gamedev/light-gives-a-scene-its-shape.md) - what the scene is about stands where warm and cool light meet
 - [Colors Are Judged As One Family](../ui/colors-are-judged-as-one-family.md) - a quiet family lets the one color that must be seen be seen
 
 ## Related

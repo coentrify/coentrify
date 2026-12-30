@@ -13,13 +13,14 @@ A model reaches for bloom, fog and a filmic curve all at once, so its games look
 - The art style decides which techniques belong ([Game Flavors: Art Style](game-flavors-art-style.md)). A realistic game asks for most of them. A flat, stylized one may want soft shadows and a tint of fog, and nothing on its surfaces.
 - The style is built into the shapes, the materials and the light. The picture reads as the style with its last pass switched off, since a filter over the finished picture treats a face, a wall and a letter alike.
 - A technique answers something the scene shows: caustics under water, planar reflection on a calm lake, subsurface scattering in skin, leaves or wax.
-- A surface of nature, such as snow or water, is built in layers, each with a switch and a known sign when it is missing ([Snow Is Built In Layers](snow-is-built-in-layers.md), [Water Is Built In Layers](water-is-built-in-layers.md)).
+- A surface of nature, such as ground, snow or water, is built in layers, each with a switch and a known sign when it is missing ([Ground Is Built In Layers](ground-is-built-in-layers.md), [Snow Is Built In Layers](snow-is-built-in-layers.md), [Water Is Built In Layers](water-is-built-in-layers.md)).
+- A scene that looks fake is traced from its sign to the one technique that is missing ([What Makes A Scene Look Fake](what-makes-a-scene-look-fake.md)).
 - The picks stand in the game's style with their strength, so every scene shares them ([A Few Before Many](../behavior/a-few-before-many.md)).
 
 ## The Order
 
 1. The tone mapping curve comes first, since it shifts every color judged after it.
-2. The light and its shadows follow, on plain gray shapes ([Light And Shadows](light-and-shadows.md)).
+2. The light and its shadows follow, on plain gray shapes ([Light Gives A Scene Its Shape](light-gives-a-scene-its-shape.md), [Light And Shadows](light-and-shadows.md)).
 3. The surfaces come next: roughness that varies, then a normal map, then procedural noise for wear ([Model Surfaces](model-surfaces.md)).
 4. Ambient occlusion then settles things on the ground, faint enough that nobody sees it as dirt.
 5. The air is fog, by distance ([Depth Cues](depth-cues.md)).

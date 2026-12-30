@@ -107,9 +107,9 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Collision Proxies](collision-proxies.md) - an asset collides through a few simple shapes of its own, never its render mesh, checked by walking into it in the test world
 - [Levels Of Detail](levels-of-detail.md) - each lower level is made from the full one, keeps the silhouette at its switch distance and the same materials, and is captured there
 - [License Beside The File](license-beside-the-file.md) - an outside file, such as a font or a music track, taken where it meets its blueprint, with its maker's license text kept beside it
-- [Materials Are Proven First](materials-are-proven-first.md) - the basic materials side by side on one shape in one light, named by a stranger before an asset wears them, and one list of roles
-- [Model Surfaces](model-surfaces.md) - one texel density per tier, seams on hidden edges, color maps sRGB and data maps linear, no occlusion in the base color, and an animated property on each copy's own material
-- [Modeling Character Features](modeling-character-features.md) - a character's features built from their anatomical forms in a smooth union, their points laid on a closed surface and relaxed into the pockets, poles kept where nothing deforms, and clothes judged part by part in the game's own light
+- [Materials Are Proven First](materials-are-proven-first.md) - the basic materials side by side on one shape in one light, named by a stranger before an asset wears them, metal with something to reflect, and one list of roles
+- [Model Surfaces](model-surfaces.md) - one texel density per tier, seams on hidden edges, color maps sRGB and data maps linear, no occlusion in the base color, and a bevel sized by its material, wear where its cause is, and an animated property on each copy's own material
+- [Modeling Character Features](modeling-character-features.md) - a character's features built from their anatomical forms in a smooth union, their points laid on a closed surface and relaxed into the pockets, poles kept where nothing deforms, eyes that are wet and shaded by their lids, and clothes judged part by part in the game's own light
 - [Own Icons](own-icons.md) - own icon sprite, named by concept, with a wiki index page
 - [Sprite Sheet Frames](sprite-sheet-frames.md) - read frame size and row order from the sheet's pixels
 - [Words On A Thing Are Made](words-on-a-thing-are-made.md) - for a game whose world holds signs, labels or other lettering: the surface, the way, the edge and the wear before the font
@@ -129,8 +129,11 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [2D Visual Design](2d-visual-design.md) - a scene keeps one projection, and in linear perspective its verticals stay vertical, its edges run to the vanishing point and its repeats converge. Checked with lines drawn over a capture. A layered figure sets its draw order per view
 - [A Reference Can Be Made](a-reference-can-be-made.md) - for a game with things that move by nature, such as foliage in wind, liquids, smoke, cloth or debris: a heavy simulation run once and filmed, and the light version built after it
 - [Antialiasing](antialiasing.md) - chosen per setting from a moving clip and a flicker count, never from stills alone
-- [Depth Cues](depth-cues.md) - parallax shows depth while the camera moves and atmospheric perspective in a still, so a scene uses both, one distance setting each layer's speed and haze
+- [Depth Cues](depth-cues.md) - parallax shows depth while the camera moves and atmospheric perspective in a still, so a scene uses both, one distance setting each layer's speed and haze, and a known size beside what has to look large
+- [Ground Is Built In Layers](ground-is-built-in-layers.md) - for a 3D game with ground the player sees up close: nine layers from relief to tracks, each with a switch and the sign that it is missing
+- [Ground Is Built In Layers: Wet Ground](ground-is-built-in-layers-wet-ground.md) - for a 3D game with rain or wet ground: darker and shinier ground, puddles in the low spots, lamps drawn out between them, and rings where drops land
 - [Light And Shadows](light-and-shadows.md) - a soft light under a high filter, a shallow near cascade and a light that seldom moves, and a shadow judged apart from what it falls on
+- [Light Gives A Scene Its Shape](light-gives-a-scene-its-shape.md) - for a 3D game: the main light from the side, a warm and a cool one, light on what stands near a glow, and few beams, each ending on something chosen
 - [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, where the director hears it, never guessed
 - [One Water Wears Many Styles](one-water-wears-many-styles.md) - for a 3D game with stylized water: one shader with named settings, and a recipe per style, from a cartoon to lava
 - [Snow Is Built In Layers](snow-is-built-in-layers.md) - for a 3D game with snow: twelve layers, each with a switch and the sign that it is missing
@@ -142,6 +145,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [The Music Of A Win Keeps Some Tension](the-music-of-a-win-keeps-some-tension.md) - for a game that plays music on a win: an ending that rewards the player and leaves them wanting more, until a real end
 - [Visual Effects](visual-effects.md) - an effect plays in phases, fast to release and slow to decay, colored by one ramp, drawn from its seed and stepped at a fixed rate
 - [Water Is Built In Layers](water-is-built-in-layers.md) - for a 3D game with water: eleven layers, each with a switch and the sign that it is missing
+- [What Makes A Scene Look Fake](what-makes-a-scene-look-fake.md) - for a 3D game: a table from what the eye sees to the one thing that is missing, and what too much of it looks like
 
 ### Film
 

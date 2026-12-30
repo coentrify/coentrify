@@ -273,9 +273,11 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - caustics - moving patterns of light focused by water or glass
 - contact shadows - short traced shadows where objects meet a surface
 - directional light - a light whose rays are parallel, such as the sun
+- environment map - a picture of the surroundings, for surfaces to reflect
 - exposure - how bright a given light comes out in the picture
 - fill light - a soft light that opens the shade
 - global illumination - light that bounces from one surface onto the next
+- height fog - haze that lies thick low down and thins out with height
 - ice halo - a ring of light around the sun or the moon, from ice crystals in the air
 - key light - the main light of a scene
 - light probe - a sample of the light at a point for moving objects
@@ -441,6 +443,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - emissive - a surface that shines by itself
 - Fresnel effect - a surface reflects more the flatter the angle it is seen at
 - glints - tiny flashes where grains of a surface mirror the light into the camera
+- interior mapping - rooms drawn behind flat glass by the window's shader, with no room built
 - linear color space - stored values proportional to light, for data maps
 - material instance - a copy of a material with its own parameter values
 - metallic - a map that marks metal from non-metal
@@ -456,6 +459,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - surface deformation - ground that keeps the print of what presses it, such as snow, sand or mud
 - tangent space - the frame a normal map is stored relative to
 - texel density - texture pixels per unit of surface
+- tiling - one texture laid side by side over a large surface
 - trim sheet - a texture of reusable strips for many surfaces
 - triplanar mapping - a texture projected from three axes without UVs
 - UV seam - an edge where the UV layout is cut

@@ -31,6 +31,7 @@ A shadow edge that steps or swims reads as a fault in the whole picture, and a f
 
 ## Related
 
+- [Light Gives A Scene Its Shape](light-gives-a-scene-its-shape.md)
 - [The Look Of A Scene](the-look-of-a-scene.md)
 - [Antialiasing](antialiasing.md)
 - [Captures And Reels](captures-and-reels.md)

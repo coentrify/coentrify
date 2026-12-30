@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
+- [0.12.11](0.12.11.md) - the work toward 0.12.11
 - [0.12.10](0.12.10.md) - an update asks a refusing gate twice and names each standard a migration links, a rewrite is compared over the steps its callers take, and a page of steps names every field of the screen it leads through
 - [0.12.9](0.12.9.md) - the checks on main miss no landing and leave the main checkout free, an idea leaves the dump only with a row that quotes its page, a cause in a bug says how it is known, and each remark of the director's becomes a criterion
 - [0.12.8](0.12.8.md) - the look back is one question after a landing, a lesson for other projects is filed at once, an ask that comes back moves up, and a long session no longer stops the checks
