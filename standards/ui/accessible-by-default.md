@@ -1,6 +1,6 @@
 # Accessible By Default
 
-Every screen works with the keyboard alone, with a screen reader, for low vision and for a user who asked for less motion.
+Every screen works with the keyboard alone, with a screen reader, for low vision, for a user who asked for less motion and for one whom flashing harms.
 
 ## Why
 
@@ -17,6 +17,7 @@ A control the keyboard or a screen reader cannot reach is a feature some users d
 - Text holds a contrast of 4.5 to 1 with its background, and large text, icons and a control's edge 3 to 1, checked on the design tokens in every theme.
 - Color is never the only sign of a state ([Communicate State](communicate-state.md)).
 - Under `prefers-reduced-motion: reduce`, a movement across the screen becomes a fade or an instant change.
+- Nothing flashes more than three times in any second, since faster flashing can set off a seizure ([WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)). The limit holds by default, and never waits for a setting.
 - A new screen is walked once with the keyboard alone before it is reported done.
 
 ## Related

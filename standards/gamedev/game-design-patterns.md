@@ -52,7 +52,7 @@ Every action gets generous feedback across the senses at once: a squash and stre
 - The feedback follows the tone and stays in harmony with the rest, so it never turns a serious or a calm game into a circus ([In Harmony](game-design-laws-own-style.md#in-harmony), [Game Flavors: Tone](game-flavors-tone.md)).
 - A nudge of the screen moves a visual offset of the camera alone, never the aim, the collision or the camera's follow.
 - One trauma value drives the nudge: each hit raises it, and it fades back to nothing within about a second.
-- A setting tones down shake and flashes for the players who need it.
+- The picture never flashes more than three times in any second, by default ([Visual Effects](visual-effects.md#flashes)). A setting tones shake and flashes down further.
 
 Rests on: [Rewards And Feedback](../psychology/rewards-and-feedback.md), [Response Time Limits](../psychology/response-time-limits.md).
 
