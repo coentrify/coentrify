@@ -16,6 +16,7 @@ The full text is in [Game Design Laws: Experience](game-design-laws-experience.m
 - [Natural Breaks](game-design-laws-experience.md#natural-breaks) - quiet moments where stopping feels right, at the player's own pace
 - [Exploration Is Rewarded](game-design-laws-experience.md#exploration-is-rewarded) - looking around always finds something
 - [Full Control](game-design-laws-experience.md#full-control) - nothing is decided or happens without the player, and work by hand never holds them
+- [Player Agency](game-design-laws-experience.md#player-agency) - the player is free to make a mistake, since the right choice means nothing where the wrong one cannot be made
 - [Your Own Hands](game-design-laws-experience.md#your-own-hands) - in a first-person view, the player's hands hold what the player holds and act out each use
 - [Respect](game-design-laws-experience.md#respect) - no dumb tutorials
 - [Speedrun Ready](game-design-laws-experience.md#speedrun-ready) - a returning speedrunner has as good an experience as a first-time player
@@ -97,7 +98,7 @@ The full text is in [Game Design Laws: Companions](game-design-laws-companions.m
 
 The full text is in [Game Design Laws: Guidance](game-design-laws-guidance.md).
 
-- [No Yellow Paint](game-design-laws-guidance.md#no-yellow-paint) - no steering that does the player's thinking. A hint is a context clue, and a wrong try is refused, never prevented
+- [No Yellow Paint](game-design-laws-guidance.md#no-yellow-paint) - no steering that does the player's thinking. A hint is a context clue, and no wrong option is taken away
 - [Answer The Player's Next Question](game-design-laws-guidance.md#answer-the-players-next-question) - every word and number is weighed by what it means to the player
 - [Adopt, Repeat, Confirm (ARC)](game-design-laws-guidance.md#adopt-repeat-confirm-arc) - a five step pattern for every new thing, spaced in time: awareness, trigger, adopt, repeat, confirm
 - [Tracks, Never Instructs](game-design-laws-guidance.md#tracks-never-instructs) - a quest log is a to-do list, and a task comes with a reason

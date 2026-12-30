@@ -86,7 +86,7 @@ Rests on: [Reward Prediction Error](../psychology/reward-prediction-error.md), [
 
 ## No Softlock
 
-Whatever the game's flavors, a mistake never makes the game unwinnable. An item the game needs that leaves the world, falls out of reach or is used up comes back, and a scarce item is never the only way through. The player can fail, and can always go on.
+Whatever the game's flavors, a mistake never makes the game unwinnable. An item the game needs that leaves the world, falls out of reach or is used up comes back, and a scarce item is never the only way through. What the player blocked can always be cleared again, also once the tool for it is broken or gone. The player can fail, and can always go on.
 
 Rests on: [Controllability](../psychology/controllability.md), [Loss Aversion](../psychology/loss-aversion.md).
 

@@ -160,6 +160,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - intensity curve - the rise and fall of tension over a level or a game
 - juice - generous feedback across the senses for every action
 - kishotenketsu - a four-beat structure of introduction, development, twist and conclusion
+- player agency - the power to make choices that matter, the wrong ones included
 - playtest - observed play by players to test the design
 - softlock - a state the player cannot progress out of
 - vertical slice - one complete section at final quality

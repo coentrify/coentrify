@@ -10,7 +10,7 @@ A tool that draws the whole grid, fills every square and writes what to do next 
 
 ## Where The Thing Stands
 
-- The held thing stands where the player points, on a blocked place as well. A thing may snap to the grid, and never to the nearest place it fits, since the game then picks the place ([No Yellow Paint](game-design-laws-guidance.md#no-yellow-paint)).
+- The held thing stands where the player points, on a blocked place as well. A thing may snap to the grid, and never to the nearest place it fits, since the game then picks the place ([Player Agency](game-design-laws-experience.md#player-agency)).
 - A press on a blocked place builds nothing, and the marked squares show why.
 
 ## What Shows

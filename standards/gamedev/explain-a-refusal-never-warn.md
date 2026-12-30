@@ -21,6 +21,7 @@ One question is asked of each hint: does it explain a refusal, or does it play t
 
 ## Related
 
+- [Player Agency](game-design-laws-experience.md#player-agency)
 - [Say What Is Wrong](game-design-laws-ui.md#say-what-is-wrong)
 - [No Yellow Paint](game-design-laws-guidance.md#no-yellow-paint)
 - [Placing Feedback Starts From The Least](placing-feedback-starts-from-the-least.md)

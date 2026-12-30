@@ -33,6 +33,17 @@ Work by hand, such as a minigame or a machine to operate, never holds the player
 
 Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md).
 
+## Player Agency
+
+The player is free to do the wrong thing. Making a mistake, finding out and taking it back is part of the fun, and the right choice means nothing where the wrong one cannot be made. [Full Control](#full-control) says that nothing happens without the player, and Player Agency says that the player may get it wrong.
+
+- What can be done is allowed, however unwise, and the player finds out what it brings ([Explain A Refusal, Never Warn](explain-a-refusal-never-warn.md)).
+- What cannot be done can still be tried, and is refused with its reason.
+- The one limit is a softlock. The design then gives the player a way back, and never takes the choice away ([No Softlock](game-design-laws-progress.md#no-softlock)).
+- What a mistake costs is the game's own choice ([Game Flavors: Mistakes](game-flavors-mistakes.md)).
+
+Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Controllability](../psychology/controllability.md).
+
 ## Your Own Hands
 
 In a first-person view, the player sees their own hands holding what they hold. The hand grips the item and the arm leads off the edge of the screen, so nothing floats low at the side of the view. The hand reaches its grip by inverse kinematics, so the arm never snaps or flips ([Rigging For Animation: Inverse Kinematics](rigging-for-animation-inverse-kinematics.md)), and each use is animated in passes, tried in the game ([Animating In Passes](animating-in-passes.md)). An empty hand shows nothing, or rests out of view. The hands act out each use, such as a pour, a throw or a hand-over, so every action reads as the player's own. A first-person capture of a held item shows a hand on it, and the capture's review looks for it ([Review Every Capture Before Reporting](../behavior/review-every-capture-before-reporting.md)).

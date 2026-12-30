@@ -24,7 +24,7 @@ The three needs are the best supported account of why people play at all, so mos
 
 ## The Laws On It
 
-- [Full Control](../gamedev/game-design-laws-experience.md#full-control), [Respect](../gamedev/game-design-laws-experience.md#respect), [No Try Hard](../gamedev/game-design-laws-progress.md#no-try-hard) and [Lasting Impact](../gamedev/game-design-laws-progress.md#lasting-impact) - autonomy
+- [Full Control](../gamedev/game-design-laws-experience.md#full-control), [Player Agency](../gamedev/game-design-laws-experience.md#player-agency), [Respect](../gamedev/game-design-laws-experience.md#respect), [No Try Hard](../gamedev/game-design-laws-progress.md#no-try-hard) and [Lasting Impact](../gamedev/game-design-laws-progress.md#lasting-impact) - autonomy
 - [Natural Breaks](../gamedev/game-design-laws-experience.md#natural-breaks) - the player's own pace, with a breather from the clock
 - [Speedrun Ready](../gamedev/game-design-laws-experience.md#speedrun-ready) and [Once Per Save](../gamedev/game-design-laws-experience.md#once-per-save) - the returning player's own pace
 - [Emergent Gameplay](../gamedev/game-design-laws-progress.md#emergent-gameplay) - a play style of the player's own

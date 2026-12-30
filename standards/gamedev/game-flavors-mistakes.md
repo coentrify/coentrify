@@ -26,4 +26,5 @@ Conflicts: Forgiving.
 
 - [Game Flavors](game-flavors.md)
 - [Game Flavors: Crafting](game-flavors-crafting.md)
+- [Player Agency](game-design-laws-experience.md#player-agency)
 - [No Softlock](game-design-laws-progress.md#no-softlock)
