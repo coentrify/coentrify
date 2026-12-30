@@ -4,7 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
-- [0.12.4](0.12.4.md) - the work toward 0.12.4
+- [0.12.4](0.12.4.md) - the player is free to make a mistake, each loop opens the next, and a test makes its records through the product
 - [0.12.3](0.12.3.md) - next work marks real work alone, clothes are judged in the game's own light, and an update brings part pages along
 - [0.12.2](0.12.2.md) - the flow as the default workflow, one commit per ask, and what agents get wrong for every project
 - [0.12.1](0.12.1.md) - small tickets that end in options, one line per kind, the studio, and a check-up of what stands
