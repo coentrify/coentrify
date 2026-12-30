@@ -241,3 +241,21 @@ test('a lesson that waits to be filed is never replaced by the next one of its k
   assert.equal(keep({ filed: '#12' }).status, 0);
   assert.equal(settle('#12').status, 0);
 });
+
+test('with filing on automatic a lesson never waits for the director, and one that already does is marked', () => {
+  const YES = "waits: the director's yes on a public issue";
+  const ONCE = 'waits: it happened once so far';
+  contributor();
+  write({ beyond: BEYOND });
+  assert.equal(keep({ filed: YES }).status, 0);
+  project.write('coentrify.json', JSON.stringify({ folders: { docs: 'docs' }, contributor: true, filing: 'automatic' }));
+  assert.match(project.run('lesson.mjs', 'beyond').output, /said yes already/);
+  const before = read();
+  assert.match(settle(YES).output, /standing yes/);
+  assert.equal(read(), before);
+  assert.equal(settle(ONCE).status, 0);
+  assert.doesNotMatch(project.run('lesson.mjs', 'beyond').output, /said yes already/);
+  write({ kind: 'Windows', beyond: BEYOND });
+  assert.equal(keep({ kind: 'Windows', filed: YES }).status, 1);
+  assert.equal(keep({ kind: 'Windows', filed: ONCE }).status, 0);
+});

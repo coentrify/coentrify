@@ -23,6 +23,7 @@
 //   script the project runs tracked, which the update itself brings
 // - a tool spec removed at the source, named by its old path, so the project removes what it built from it
 // - a base script that changed, for a check the project runs customized, to bring its own in line
+// - a gate the project runs tracked that changed, tried here on an ordinary call that has to pass, with what it said
 // - the unlink script, once the replaced standards bring their links back
 //
 // With --adopt it adopts the standards and modules the director accepted, once the project is at the
@@ -37,6 +38,7 @@ import { dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { Exit } from './exit.mjs';
+import { inLine } from './next-work.mjs';
 
 const FILE = 'coentrify.json';
 const APPLY_FLAG = '--apply';
@@ -74,6 +76,8 @@ const FILE_TYPES = new Set(['0', '\0']);
 const FOLDER_TYPE = '5';
 const PAX_TYPE = 'x';
 const PAX_PATH = /^\d+ path=(.*)$/;
+const IMPORTED = /from '\.\/([\w-]+)\.mjs'/g;
+const REFUSED = 2;
 const ON_WINDOWS = process.platform === 'win32';
 
 function fail(message) {
@@ -597,6 +601,44 @@ const ownChecks = Object.keys(checks)
   .filter((script) => changedScripts.has(script));
 const diff = (path) => `git diff --no-index ${old}/${path} ${current}/${path}`;
 
+// An ordinary call per gate that holds up everybody's work when it refuses wrongly, with the gate's own arguments.
+const bash = (command) => ({ input: { tool_name: 'Bash', tool_input: { command } } });
+const edit = (path) => ({ input: { tool_name: 'Write', tool_input: { file_path: join(process.cwd(), path), content: '' } } });
+const ORDINARY = {
+  'commit-gate': () => bash('npm test && git commit -m "docs: a line"'),
+  'conductor-gate': () => edit(`${config.folders?.docs ?? 'docs'}/notes.md`),
+  'memory-gate': () => edit(`${config.folders?.docs ?? 'docs'}/notes.md`),
+  'ready-work-gate': () => {
+    const first = inLine(`${config.folders?.docs ?? 'docs'}/development`, config)[0]?.name;
+    return first && { args: ['hook'], input: { tool_name: 'Agent', tool_input: { description: 'builder-99', prompt: `Build ${first}. Start with git branch -m ${first.toLowerCase()}.` } } };
+  },
+  'wait-gate': () => bash('git status'),
+};
+
+// Whether a base script changed, or one it imports.
+function isChanged(name, seen = new Set()) {
+  const script = `${BASE_SCRIPTS}/${name}${SCRIPT}`;
+  if (seen.has(name) || !existsSync(`${current}/${script}`)) {
+    return false;
+  }
+  seen.add(name);
+  return changedScripts.has(script) || [...readFileSync(`${current}/${script}`, 'utf8').matchAll(IMPORTED)].some(([, other]) => isChanged(other, seen));
+}
+
+// What a changed gate says to its ordinary call.
+function tryGate(name) {
+  const call = ORDINARY[name]();
+  if (!call) {
+    return 'no work stands in line to try it on, so try it at the next launch';
+  }
+  const { status, stderr } = spawnSync(process.execPath, [`${current}/${BASE_SCRIPTS}/${name}${SCRIPT}`, ...(call.args ?? [])], { input: JSON.stringify(call.input), encoding: 'utf8' });
+  if (status === 0) {
+    return 'lets an ordinary call through';
+  }
+  return `${status === REFUSED ? 'refuses' : `ends with ${status} on`} an ordinary call, ${JSON.stringify(call.input.tool_input)}:\n${stderr.trim()}`;
+}
+const gates = Object.keys(ORDINARY).filter((name) => checks[name] === TRACKED && isChanged(name));
+
 // The migrations of the versions after the project's, up to the installed one, oldest first, with their lines.
 const migrations = (isFolder(`${current}/${MIGRATIONS}`) ? readdirSync(`${current}/${MIGRATIONS}`) : [])
   .map((file) => file.match(MIGRATION_PAGE)?.[1])
@@ -678,6 +720,10 @@ for (const spec of removedSpecs) {
 console.log(`\nBase scripts that changed, for a check the project runs customized: ${ownChecks.length}`);
 for (const script of ownChecks) {
   console.log(`- ${script}: ${diff(script)}`);
+}
+console.log(`\nGates that changed, each tried on an ordinary call that has to pass: ${gates.length}`);
+for (const name of gates) {
+  console.log(`- ${name} ${tryGate(name)}`);
 }
 if (ownSource.length) {
   console.log(`\nModules with a source of their own, left out: ${ownSource.join(', ')}`);

@@ -26,6 +26,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 - In a ticket a verdict that names a commit refuses, since a Done part holds no hash.
 - Where `coentrify.json` says `contributor: true`, a lesson without `--beyond` refuses. Beyond is a sentence, or `no:` with a reason, of four words or more, and stands as a line above Judged. Another project may leave it out ([Beyond The Project](../../standards/behavior/work-ends-with-a-look-back-beyond-the-project.md)).
 - A `kept:` verdict on a lesson that holds beyond the project refuses without `--filed`, which names an issue, a page or a ticket with the draft, or reads `waits:` or `no:` with a reason of four words or more. A Filed line then follows Judged.
+- Where `filing` in `coentrify.json` is `automatic`, a `waits:` whose reason names the director refuses, under `judge` and `file` alike, since the setting is the director's standing yes. The list of `beyond` marks each lesson that already waits that way.
 - A lesson that waits is never replaced by the next one of its kind.
 - `beyond` counts the lessons kept, filed and waiting over the lessons page and every ticket, archived ones included, and lists the waiting ones by kind with their page and their rule.
 - The script judges and corrects a lesson on an archived ticket as on an open one.
@@ -47,4 +48,5 @@ The base script that writes a lesson in one form and records its verdict, and it
 - A contributor's lesson without `--beyond` refuses, and so do `no:` without a reason and a single word. Another project's passes, with no Beyond line.
 - A kept lesson that holds beyond the project refuses without `--filed` and changes nothing, and passes with an issue. A dropped one and one whose Beyond reads `no:` need none.
 - Two lessons on doors that wait, one on the lessons page and one in a ticket, are listed under one kind as `2 kept, 0 filed, 2 wait`, and as `1 filed, 1 waits` once one is filed. Filing a lesson twice refuses.
+- With `filing` on `automatic`, `waits: the director's yes on a public issue` refuses and `waits: it happened once so far` passes. On `review` both pass. A lesson that waited for the director before is marked in the list.
 - The next lesson of a kind leaves the waiting one where it stands.

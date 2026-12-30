@@ -17,6 +17,12 @@ A check holds every time and an instruction only guides, and both cost something
 - Review: the change is filed in the project's workflow, like any other ticket, for the director.
 - A sub-agent never heals on its own: it tells its conductor, who starts the healing subagent or files the change under review.
 
+## A Check That Misses Nothing
+
+- A gate names what it needs to have seen, and refuses on a missing run as it does on a failed one, since an empty list of failures looks the same for a clean run and for none. The gate's test holds an empty record and a run stopped halfway.
+- A check that reads a list kept by hand compares the list with the set it stands for, read at its source, and fails on a member the list leaves out. One left out on purpose stands in the list with its reason.
+- Before a gate is built, its ticket names every command that refuses until the gated action is done. The gate lets the action through where one of them asks for it, with a test per pair.
+
 ## The Cost Of A Rule
 
 - A tighter rule can cost more than the mistake it prevents.

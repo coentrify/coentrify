@@ -15,8 +15,18 @@ The director tunes a level's pacing from its pacing doc, without reading code.
 - A getting-used period sits between a new mechanic and the next: the new one is used by hand for a while, such as a few dozen clicks, before anything runs on its own.
 - A level's pacing doc says what the player starts with and ends with at the least, so a gap to the next level shows ([A Whole Is Proven By Its Parts And Their Gaps](../tests/a-whole-is-proven-by-its-parts-and-their-gaps.md)).
 - Prices and lulls stand in the player's unit: a price in minutes of earning, the longest stretch with nothing new in minutes, and what is left unspent at the end.
-- Those numbers are worked out from the level's data by code, and held against the first real playtest.
+- Those numbers are worked out from the level's data by the game's own functions, wherever code can call them, and held against the first real playtest.
+- A sum made by a formula beside the game misses the game's rounding, its caps and the order of its factors. Such a sum is first held against one number the running game showed, and the pacing doc names that number.
+- A total the pacing doc holds is worked out again by a unit case through the game's own code, which fails on a difference.
 - Names within one family never contain each other.
+
+## A Limit Through The Whole Game
+
+A limit that runs through every level, such as a supply that only shrinks, can be fine in each level and still make the game impossible to finish.
+
+- Such a limit has one table: a row per level, with what the level's required steps take from it and what is left after. A level is done once its row stands.
+- A voyage with 100 barrels of water, where the third island leaves 12 and the fourth asks for 30, shows its fault in the table.
+- A unit case adds up the required cost of every level from the game's configuration, and fails at the level where the sum passes the limit.
 
 ## Related
 

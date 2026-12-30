@@ -10,6 +10,7 @@ The UI standards: components and styling.
 - [Colors Are Judged As One Family](colors-are-judged-as-one-family.md) - all colors on one sheet, side by side and alone, with what they share in words and in numbers
 - [Communicate State](communicate-state.md) - every state is visible, never let error look like empty
 - [Everything On A Screen Earns Its Place](everything-on-a-screen-earns-its-place.md) - a text says what the thing does, and each word, number, color and ornament helps the user or goes
+- [Layers Are One Named Scale](layers-are-one-named-scale.md) - what stands above what is one scale in one file, and a check refuses a number written outside it
 - [Never Obscure Information The User Needs](never-obscure-information-the-user-needs.md) - never collapse distinct states or offer ambiguous choices
 - [Pixel-Perfect Design Check](pixel-perfect-design-check.md) - compare app and design side by side at the widths that matter
 - [UI Component Design](ui-component-design.md) - shared ui is pure: inputs, slots, strict BEM

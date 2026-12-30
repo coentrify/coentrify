@@ -32,7 +32,7 @@ The base script of a hook that refuses the start of a builder while finished wor
 
 ## How Many
 
-- A builder is at work while the `agent` field of a ticket names it, such as `builder-2`, and the ticket has its go, no Proof and no reason under `aside`. One builder counts once, whatever number of tickets it holds.
+- A builder is at work while the `agent` field of a ticket names it, such as `builder-2`, and the ticket has its go, no Proof and no reason under `aside`. An archived ticket is over, with a Proof or without one. One builder counts once, whatever number of tickets it holds.
 - A launch refuses once as many are at work as `builders` in `coentrify.json` says, 3 by default.
 - A builder whose own ticket the launch names is not counted, since the launch takes that ticket over.
 - The refusal names each builder with its tickets. A builder that is gone is taken out of the field, and only the director raises `builders`.

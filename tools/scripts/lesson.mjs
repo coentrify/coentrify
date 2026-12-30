@@ -17,7 +17,7 @@
 // have not changed since the day before the lesson or on the branch, and in a ticket a verdict that names a commit. A refusal changes nothing.
 //
 // Where coentrify.json says contributor: true, a lesson says whether it holds beyond the project, and a kept one that
-// does says where it was filed, or why it waits. "file" settles one that waits, and "beyond" lists what waits by kind.
+// does says where it was filed, or why it waits, never for the director where `filing` is automatic. "file" settles one that waits, and "beyond" lists what waits by kind.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -55,6 +55,8 @@ const KEPT = /^kept:\s*(\S.*)$/i;
 const DROPPED = /^dropped:\s*(.*)$/i;
 const NO = /^no:\s*(.*)$/i;
 const WAITS = /^waits:\s*(.*)$/i;
+// The director's say, as the reason of a lesson that waits.
+const FOR_DIRECTOR = /\bdirector\b/i;
 const BEYOND_LINE = /^- Beyond: (.+)$/m;
 const FILED_LINE = /^- Filed: (.+)$/m;
 const KEPT_LINE = /^- Judged: kept:/m;
@@ -66,6 +68,7 @@ const NAMED = /\]\(([^)#\s]+)[^)]*\)|((?:[\w.-]+\/)+[\w.-]*|[\w-]+\.(?:md|m?[jt]
 const FILED = /https?:\/\/|#\d+\b|\b[A-Z]{2,}-\d+\b/;
 const DAY = 24 * 60 * 60 * 1000;
 const TRUNK = 'main';
+const AUTOMATIC = 'automatic';
 const COMMIT = /\b[0-9a-f]{7,40}\b/;
 
 // What the script prints once it wrote or judged a lesson, which the Lesson Check reads in the transcript.
@@ -160,11 +163,17 @@ function read(action) {
 
 const settings = () => (existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {});
 
+// Whether a lesson waits for a yes the director gave already, by setting `filing` to automatic.
+const isAnswered = (filed) => settings().filing === AUTOMATIC && FOR_DIRECTOR.test(filed?.match(WAITS)?.[1] ?? '');
+
 // Where a lesson that holds beyond the project went: an issue, a page or a ticket with its draft, or a reason.
 function refuseUnfiled(filed) {
   const reason = filed?.match(WAITS) ?? filed?.match(NO);
   if (!filed || (reason ? words(reason[1]) < REASON_WORDS : !FILED.test(filed) && !PLACE.test(filed))) {
     refuse('this lesson holds beyond the project, so --filed names its issue or its draft, or says "waits:" or "no:" with a reason.');
+  }
+  if (isAnswered(filed)) {
+    refuse('"filing" is "automatic" in coentrify.json, the director\'s standing yes to a public issue, so a lesson never waits for one. File the issue and name it in --filed.');
   }
 }
 
@@ -314,7 +323,7 @@ function listBeyond() {
   for (const [kind, ones] of Map.groupBy(waiting, (lesson) => lesson.kind)) {
     console.log(`\n${kind}: ${ones.length}`);
     for (const { page, body } of ones) {
-      console.log(`- ${page}: ${body.match(BEYOND_LINE)[1]}`);
+      console.log(`- ${page}: ${body.match(BEYOND_LINE)[1]}${isAnswered(body.match(FILED_LINE)[1]) ? ' (the director said yes already, by `filing`: file it now)' : ''}`);
     }
   }
 }

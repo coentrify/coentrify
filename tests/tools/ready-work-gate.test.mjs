@@ -250,3 +250,12 @@ test('one builder with several tickets counts once, and a finished one, a tester
   assertRefused(builder(), 'builder-1');
   assert.equal(builder('Go on with FEAT-1, its builder is gone.').status, 0);
 });
+
+test('an archived ticket is over, with a Proof or without one, and holds no builder back', () => {
+  const old = (number) => page(`FEAT-${number}`, { ...held(number), done: '\n## Done\n\nThe button saves.\n' });
+  setUp({}, { builders: 1 });
+  project.commit({ 'docs/development/archive/features/feat-1.md': old(1), 'docs/development/archive/features/feat-2.md': old(2) });
+  assert.equal(builder().status, 0, builder().output);
+  project.commit({ [at('FEAT-3')]: page('FEAT-3', held(3)) });
+  assertRefused(builder(), '1 builders', 'builder-3: FEAT-3');
+});

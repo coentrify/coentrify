@@ -18,7 +18,7 @@ A lesson's change goes to the nearest place, which is nearly always inside the p
 
 - The judge answers the question as well, and says under Filed where a kept lesson went: its issue, its draft, `waits:` with a reason, or `no:` where it holds for this project alone.
 - What came back or cost much, or what coentrify's own text caused, is filed at once ([File A Change With Coentrify](file-a-change-with-coentrify.md)).
-- What happened once waits.
+- What happened once waits, and so does what needs an answer from the source. With `filing` on `automatic` a lesson never waits for the director, who said yes with the setting.
 
 ## At The Day's Close
 

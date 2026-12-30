@@ -50,6 +50,7 @@ With `update` on `automatic`, the director's setting in `coentrify.json`, the se
 - Run the unlink script again, since a replaced standard brings its links back. The script reads the project's standards folder from `coentrify.json`.
 - Rebuild each check or helper whose spec the plan names as changed, and remove each one whose spec the plan names as removed.
 - Bring each customized check in line with its base script, where the plan names the base script as changed. A tracked check needs nothing, since its base script runs from the installed package.
+- Read what each changed gate said to the ordinary call the plan tried it on. A refusal is right where its reason holds, such as a finished branch that waits to land. A refusal whose reason does not hold stops the update before it lands, and is filed ([File A Change With Coentrify](standards/behavior/file-a-change-with-coentrify.md)).
 - Apply each migration the plan prints that is for the project, oldest first, and name each in the report. A line the project already meets is skipped.
 - Report the changes for a customized standard, and a standard renamed, moved or removed at the source.
 - Name in the report which new rules reach work made before them, such as a kind that now needs a reference, and offer `coentrify check-up` in one line. The update never starts one.

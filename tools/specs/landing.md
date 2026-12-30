@@ -38,6 +38,9 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - The script refuses a branch that adds a ticket whose `story` names the branch's own story, by its id or its page's slug, and that has no `## Done`, and names Building A Ticket and the fix: the builder builds the finding in the story, or files it into the story of its own stretch. A ticket the branch adds and builds, and one it files into another story, land.
 - The script refuses a branch with no worktree of its own when a line it adds to a page embeds a video, a retake under a name main holds included, and names the fix: its builder rebases it in its own worktree. A video stands in the worktree that recorded it alone, so the landing could copy none.
 - A branch with no worktree of its own whose added lines embed no video lands, such as a coentrify update's from the main checkout.
+- The merge refuses a branch where the last run of a check on its tip's tree failed, naming the check and its log. A pass after it on that tree takes the failure away, and a failure on an older tree of the branch holds nothing up.
+- The merge refuses a branch where a check its change picks has no pass on the branch's tree and none that carries, naming the check and the command that runs it. A check that never ran is missing, and missing is never passed.
+- `--past <check> "<reason>"` lands past one named check on the director's word, whose log entry the reason names. The landing prints the check and the reason, and the record keeps both. The flag without a reason refuses.
 - After the merge the script prints one of two lines: the checks that passed on the landed tree, from the main checks' record, or that the tree is new.
 - The records are the files under `docs/records/` and `docs/tickets/`. The script lands with the records open in the main checkout, and leaves them untouched.
 - The script refuses while a merge is in progress, with a staged change, with a tracked change outside the records, with an open record the branch changes too, off the main branch, without exactly one branch named, and with a message whose scope is not a story's or a ticket's id.
@@ -70,6 +73,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - The script refuses with no check named, while a merge is in progress, and while a merge holds the lock.
 - A failed check prints its failures alone, its full output in a log whose place the script prints ([Output](#output)). The script exits with the failure.
 - The script records each check that exited 0 against the tree it ran on, only where the working tree held nothing past its commit, untracked files included, at the run's start and at its end. The record stands in the repository's shared git folder, so a run in a builder's worktree is read where the branch lands.
+- A run that ends early, stopped by a signal say, names the checks that never ended, and records nothing for them.
 - A run that records nothing names what the tree held past its commit, and the fix: commit it, or ignore it, a linked `node_modules` as `node_modules` with no trailing slash.
 - A check that fails is recorded as failed against its tree and its commit, and replaces a pass recorded there. A pass of the check on that tree replaces the failure.
 - No pass is carried past a failure: where the check failed on a tree whose difference from this one picks no run of it, the check runs. The tag gate reads the record the same way.
@@ -165,6 +169,9 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A merge where both changes reach the same slow check refuses, naming the check, and main is as it was.
 - A merge where both change one page, or where each changes a file outside the pages and the product's own folder, refuses, naming the file, and main is as it was.
 - Two branches that each add a README of much the same text in a folder of their own both land, the second without a rebase.
+- A merge of a branch whose browser check failed on its tip's tree refuses, naming the check and its log, and lands once a later run of the check passed there. A failure on an older tree of the branch refuses nothing.
+- A merge of a branch refuses where a check its change picks never ran on its tree, with an empty record and with a run stopped halfway, naming the check and its command.
+- The same branch lands with `--past` naming the check and a reason, the landing printing both, and refuses with `--past` and no reason.
 - A merge of a branch whose ticket has a Done part with a Proof lands, a debt ticket archived in its landing commit included.
 - A merge of a branch whose ticket has no Done part, or a Done part with no Proof, refuses, naming The Done Part and the fix, and main is as it was. A commit scoped to a story's id asks for no Done part.
 - A merge of a story's branch that adds a ticket with the story's id, or its page's slug, as its `story` and no Done part refuses, naming Building A Ticket and the fix, and main is as it was.

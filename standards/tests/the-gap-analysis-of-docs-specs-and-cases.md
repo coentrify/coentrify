@@ -20,7 +20,7 @@ A line without a case is a claim no one checks. A case without a line checks wha
 - A rule, a count or a chance belongs in a unit case.
 - A look, a place or a text of one component belongs in a story.
 - Only what needs the running product belongs in a browser case.
-- A line checked higher than it needs moves to the lowest level that can check it, and its higher case is merged or dropped.
+- A line checked higher than it needs moves to the lowest level that can check it, its link moves along ([Links And Rounds](the-gap-analysis-of-docs-specs-and-cases-links-and-rounds.md)), and its higher case is merged or dropped.
 - A line with no case gets one at its level, written before the code it checks.
 - Every case names the lines it checks, by the spec's ids or its title.
 - A case that names no line is dropped, or its line is added to the spec with the director's say.

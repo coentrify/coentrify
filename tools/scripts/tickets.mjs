@@ -117,9 +117,13 @@ function readBranches(folder) {
   return new Map(refs.map((ref, index) => [ref, roots[index] ? inTree(roots[index]) : []]));
 }
 
-// Whether a ticket holds a Proof, in the working tree or on any branch.
+// Whether a ticket is over: archived, or with a Proof in the working tree or on any branch. An archived one may be older
+// than the Proof.
 const finished = new Map();
-export function isFinished({ id, done }, folder) {
+export function isFinished({ id, done, archived }, folder) {
+  if (archived) {
+    return true;
+  }
   if (!done && !finished.has(folder)) {
     finished.set(folder, new Set([...ticketsOfBranches(folder).values()].flatMap((tickets) => tickets.filter((ticket) => ticket.done).map((ticket) => ticket.id))));
   }

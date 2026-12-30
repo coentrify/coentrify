@@ -30,6 +30,7 @@ Builders working at once wait on slow checks that start the whole product, such 
 - A file no check's graph reaches runs the checks nearest it, such as those of its folder.
 - A change to a file everything rests on, such as the app's shell or the runner's config, runs the whole-product checks.
 - A builder runs the pick, the same list a landing runs, never every check that might touch the change.
+- A new or changed pick is run over the last few dozen landings, read from git, before it is accepted. The report says how many landings picked everything, which file made them, and how long the pick took.
 - A registry test fails on a check the pick cannot name, so no check falls outside the picking.
 - The pick judges what changed inside a file before it follows the file's references ([Test Design: Picking Inside A File](test-design-picking-inside-a-file.md)), and a list by its entries ([Test Design: Picking Inside A List](test-design-picking-inside-a-list.md)).
 

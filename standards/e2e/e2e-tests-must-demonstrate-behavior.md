@@ -11,6 +11,8 @@ A green test shows the feature working, to anyone who watches the recording.
 - Pick scenario data that makes the change visible. A searched term is in the seed (a row narrows or stays) or not in it (the empty state appears). Both shapes are usually worth their own test.
 - Cover the opposite cases. Lookups: hit and no hit. Mutations: success and the matching error variant (4xx, 5xx). Toggles: enabled and disabled, visible in the rendered UI, in one bracketed test ([Bracket State Changes With Contrast Assertions](../tests/bracket-state-changes-with-contrast-assertions.md)).
 - Wait for tick completions after an action: rely on the test runner's auto-wait (`expect(...).toBeVisible()`, `toHaveCount()`, `waitForRequest()`) over instant assertions.
+- Before an expectation waits for a state, one question is asked: would this come true if nobody pressed anything? In a product that runs on, such as a counter that rises by itself, the case holds the clock, reads the jump at the press itself, or moves to a unit case.
+- A browser case of such a product is run once with its action taken out, and has to fail.
 - When a trigger needs an explicit confirm (search button, save button), drive that gesture. Rely on auto-submit only when the component documents it.
 - The stills of a spec file's new tests are taken in one run and checked as a batch.
 - Check the stills. If the stills don't show the change, the test is wrong however green it is, often asserting a network contract instead of the behavior. Reshape the assertions toward the visible behavior.

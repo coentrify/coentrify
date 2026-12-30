@@ -1,6 +1,6 @@
 // The removed specs of the update plan, and the adoption beside work in flight, run against the base script.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
 import { Project } from './project.mjs';
@@ -120,4 +120,41 @@ test('a standard that is required brings its new part pages along, and no other 
   const { status, output } = project.run('coentrify-update.mjs', '--apply');
   assert.equal(status, 0, output);
   assert.equal(JSON.parse(readFileSync(join(project.root, 'coentrify.json'), 'utf8')).modules.ui['beta-the-look'], 'tracked');
+});
+
+test('a changed gate the project runs tracked is tried on an ordinary call, one that changed through its import included', () => {
+  const says = (text, status) => `process.stderr.write(${JSON.stringify(text)}); process.exitCode = ${status};\n`;
+  const scripts = `${SOURCE}/tools/scripts`;
+  const same = { 'wait-gate.mjs': says('never read', 2), 'memory-gate.mjs': "import { word } from './shared.mjs';\nprocess.stderr.write(word); process.exitCode = 2;\n" };
+  const before = { ...same, 'commit-gate.mjs': says('', 0), 'conductor-gate.mjs': says('', 0), 'shared.mjs': "export const word = 'old';\n" };
+  const now = { ...same, 'commit-gate.mjs': says('no commit today', 2), 'conductor-gate.mjs': says('', 0).replace('""', '" "'), 'shared.mjs': "export const word = 'no notes today';\n" };
+  const under = (folder, files) => Object.fromEntries(Object.entries(files).map(([name, text]) => [`${folder}/${name}`, text]));
+  project = setUp('0.1.0').commit({ ...under(`${OLD}/tools/scripts`, before), ...under(scripts, now) });
+  const config = JSON.parse(readFileSync(join(project.root, 'coentrify.json'), 'utf8'));
+  const checks = Object.fromEntries(['commit-gate', 'conductor-gate', 'memory-gate', 'wait-gate'].map((name) => [name, 'tracked']));
+  project.write('coentrify.json', JSON.stringify({ ...config, checks }));
+  const { status, output } = project.run('coentrify-update.mjs');
+  assert.equal(status, 0, output);
+  assert.match(output, /Gates that changed, [^\n]*: 3\n/);
+  assert.match(output, /- commit-gate refuses an ordinary call, [^\n]*git commit[^\n]*\nno commit today/);
+  assert.match(output, /- conductor-gate lets an ordinary call through/);
+  assert.match(output, /- memory-gate refuses an ordinary call, [^\n]*\nno notes today/);
+  assert.doesNotMatch(output, /wait-gate/);
+  project.write('coentrify.json', JSON.stringify({ ...config, checks: { ...checks, 'commit-gate': 'customized' } }));
+  assert.match(project.run('coentrify-update.mjs').output, /Gates that changed, [^\n]*: 2\n/);
+});
+
+test('the real launch gate is tried on the first work in line, and says so where none stands', () => {
+  const scripts = `${SOURCE}/tools/scripts`;
+  const real = (name) => readFileSync(new URL(`../../tools/scripts/${name}`, import.meta.url), 'utf8');
+  const names = readdirSync(new URL('../../tools/scripts/', import.meta.url)).filter((name) => name.endsWith('.mjs'));
+  project = setUp('0.1.0').commit({ [`${OLD}/tools/scripts/tickets.mjs`]: '', ...Object.fromEntries(names.map((name) => [`${scripts}/${name}`, real(name)])) });
+  const config = JSON.parse(readFileSync(join(project.root, 'coentrify.json'), 'utf8'));
+  project.commit({ 'coentrify.json': JSON.stringify({ ...config, workflow: 'tickets', builders: 1, checks: { 'ready-work-gate': 'tracked' } }) });
+  assert.match(project.run('coentrify-update.mjs').output, /- ready-work-gate no work stands in line/);
+  const ticket = (id, more) => `---\nid: ${id}\ngo: 2026-10-23#1405\nsize: small\n${more}---\n\n# Name Of ${id}\n`;
+  project.commit({ 'docs/development/features/feat-2.md': ticket('FEAT-2', ''), 'docs/development/archive/features/feat-1.md': ticket('FEAT-1', 'agent: builder-1\n') });
+  assert.match(project.run('coentrify-update.mjs').output, /- ready-work-gate lets an ordinary call through/);
+  project.commit({ 'docs/development/features/feat-3.md': ticket('FEAT-3', 'agent: builder-3\n') });
+  assert.match(project.run('coentrify-update.mjs').output, /- ready-work-gate refuses an ordinary call, [^\n]*FEAT-2[^\n]*\n1 builders are at work/);
 });

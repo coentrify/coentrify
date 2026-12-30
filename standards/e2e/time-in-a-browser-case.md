@@ -16,6 +16,12 @@ Browser cases that hold or read time pass alone and fail under load, and the cau
 - A stretch where nothing should happen runs on the page's own time: the fake clock's timers and the page's animations stepped together, since a fake clock leaves CSS and Web Animations on real time.
 - An animation held still within its delay drops out of the page's list of animations, so the stepper keeps its own list of the ones it holds.
 
+## A Passing Moment
+
+- A state that passes by itself, such as a flash or a notice that leaves, is missed by a test runner that arrives late. A slowed page holds the moment longer, so slowing the page never shows that fault.
+- A case that aims at such a moment is tried with a stall between the action and the reading, in a scratch copy of the case. The report names the stall and the failure it gave.
+- The case then waits for a state that stays, or holds the clock.
+
 ## Fixed Waits
 
 - A project lists the fixed waits it still has, per file of its browser suites, and the list only shrinks.
