@@ -6,10 +6,6 @@ What stands next, after 0.12.7.
 
 - [578](https://github.com/coentrify/coentrify/issues/578) and [579](https://github.com/coentrify/coentrify/issues/579) change when a look back is asked for and what it leaves behind, and wait on the director as one.
 
-## Launch Strategy
-
-The last page of the psychology sweep waits on a call of the director's: whether nothing for a limited time holds for a launch discount too.
-
 ## The Flow
 
 - The studio as a page in each project's wiki, from its concepts on: the first entry of the studio's list, answered by a tap or in words.

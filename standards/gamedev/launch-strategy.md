@@ -26,6 +26,19 @@ A game meets its players at its best, the first time they hear of it.
 - A publisher: the marketing is in someone else's hands, for a share of the revenue.
 - Early access: the game is sold before it is whole, in public while it is in Beta. What is sold is polished, and the rest is gated or left out, so it is a demo that is paid for, gated by content.
 
+## A Launch Discount
+
+A discount in the first days thanks the people who support the game early. The discount goes with any of the choices, the quiet launch included.
+
+- A discount ends, and the store shows when. A date or a countdown that states the end is information, and fine.
+- The discount is on the price alone. Whoever buys later gets the same game, with nothing left out.
+- The end is true. A discount that is said to end ends then, and never comes back the next day.
+- Nobody is pressed: no "last chance", no list of what will be missed, and no reminder after a player has looked and left.
+- The discount stays small enough that the usual price still reads as the price, since the first price a player sees is the one the next is held against.
+- On Steam the length and the size have limits, and the discount is set up before the release ([Steam Discounts](../steam/steam-discounts.md)).
+
+Rests on: [Scarcity](../psychology/scarcity.md), [Reactance](../psychology/reactance.md), [Reference Dependence](../psychology/reference-dependence.md).
+
 ## What To Weigh
 
 - A good game sells itself.
@@ -49,5 +62,6 @@ A game meets its players at its best, the first time they hear of it.
 
 - [Film Flavors](film-flavors.md)
 - [Steam](../steam/overview.md)
+- [Game Design Laws: Values](game-design-laws-values.md#no-fear-of-missing-out)
 - [Game Phases: Live](game-phases-live.md)
 - [Game Design Laws: Progress](game-design-laws-progress.md)

@@ -23,7 +23,8 @@ A player who stays away for a day, a month or a year misses nothing that matters
 
 - No streak counts real days. A streak over the game's own days is a feature, since the player decides when a day in the game passes.
 - An event on the real calendar is a touch, such as snow on the roofs in December. No content, reward or progress hangs on being there.
-- Nothing is offered for a limited number of real days, and no countdown in the real calendar pushes a choice. A timed choice inside a scene is play, and stays.
+- Nothing in the game is offered for a limited number of real days, and no countdown in the real calendar pushes a choice there. A timed choice inside a scene is play, and stays.
+- A sale of the game itself is no part of this law. A discount has an end and the store shows it, and whoever buys later gets the same game ([Launch Strategy: A Launch Discount](launch-strategy.md#a-launch-discount)).
 - Stopping is one step, and nothing pleads. No character begs or sulks when the player quits, no screen lists what will be missed, and no notification calls the player back. A character may be glad at the return.
 
 Rests on: [Loss Aversion](../psychology/loss-aversion.md), [Scarcity](../psychology/scarcity.md), [Harmonious And Obsessive Passion](../psychology/harmonious-and-obsessive-passion.md).

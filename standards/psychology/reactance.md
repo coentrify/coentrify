@@ -24,6 +24,7 @@ A game that orders, pushes or preaches meets resistance, and a player who choose
 - [Tracks, Never Instructs](../gamedev/game-design-laws-guidance.md#tracks-never-instructs) - a quest log tracks, and never orders
 - [Compulsion Is Considered](../gamedev/game-design-laws-values.md#compulsion-is-considered) - being made to do aggravating work meets resistance
 - [Written Morals](../gamedev/game-flavors-morality.md#written-morals) - a hand that is stopped wants the thing more, so the hero says why
+- [A Launch Discount](../gamedev/launch-strategy.md#a-launch-discount) - a sale that is pressed on people pushes them away
 
 ## Related
 

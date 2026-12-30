@@ -137,7 +137,7 @@ The full text is in [Game Design Laws: Values](game-design-laws-values.md).
 
 - [Compulsion Is Considered](game-design-laws-values.md#compulsion-is-considered) - compulsion comes from blocked paths, never from aggravating work or the hours already put in, and always on purpose
 - [No Real Money In Play](game-design-laws-values.md#no-real-money-in-play) - no loot boxes, no bought currency, no subscriptions
-- [No Fear Of Missing Out](game-design-laws-values.md#no-fear-of-missing-out) - no streaks over real days, nothing for a limited time, a seasonal event is a touch, and nothing pleads when the player stops
+- [No Fear Of Missing Out](game-design-laws-values.md#no-fear-of-missing-out) - no streaks over real days, nothing in the game for a limited time, a seasonal event is a touch, and nothing pleads when the player stops
 - [Odds Are True](game-design-laws-values.md#odds-are-true) - told odds are drawn odds, a near miss is shown when it happened and never staged, and a lie only where it forgives and is explained in full
 - [Focus Has A Reason](game-design-laws-values.md#focus-has-a-reason) - focus is sparse, so it is taken only where it serves the player, never by a shop
 
