@@ -37,7 +37,7 @@ A ticket is ready once everything under it is done and all it waits on is done. 
 ## Steady
 
 - A phase keeps its one goal and its gate, and the director calls the gate ([Work Tracking: Phases](../tickets-workflow/work-tracking-phases.md)).
-- An ask that has begun is finished before a new one starts, unless the director says now or put something else first ([What Comes First](../tickets-workflow/what-is-built-next-what-comes-first.md)).
+- An ask that has begun is finished before a new one starts, unless the director says now or the plan puts something else first ([The Plan Page](../behavior/the-plan-page.md)).
 - Finished work lands before anything starts ([Ready Work Goes First](../tickets-workflow/ready-work-goes-first.md)).
 - No more builders run at once than the project says.
 - The first of a kind is made with care, and the next ones follow it ([The Model Fits The Ticket](../tickets-workflow/the-model-fits-the-ticket.md#the-step-down)).

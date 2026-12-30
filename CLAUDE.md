@@ -4,7 +4,9 @@ Work by the standards in [standards/overview.md](standards/overview.md). Read a 
 
 @standards/overview.md
 
-The docs about this repository's own development are in `docs/`.
+The docs about this repository's own development are in `docs/`. What goes now and what does not start stand in the plan:
+
+@docs/plan.md
 
 Filed issues and other changes to the standards are processed by The Conduct in [Contributions](docs/contributions.md#the-conduct).
 
@@ -12,7 +14,7 @@ Name the session `Coentrify - <month> <day>` at its first turn, by [Name The Ses
 
 Work toward a version on its branch, `version-<version>`, never on the session's own branch.
 
-After a compaction, read the Core Rules again.
+After a compaction, read the Core Rules and the plan again.
 
 ## Core Rules
 

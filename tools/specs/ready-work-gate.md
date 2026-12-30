@@ -41,8 +41,15 @@ The base script of a hook that refuses the start of a builder while finished wor
 
 - The work a launch names has its place in the line [Next Work](next-work.md) prints. A place further back than `builders`, 3 by default, refuses, so a conductor picks among the first few and never past them.
 - The refusal shows the first in line, and the way on where the director asked for it now: `priority: now, <the log entry>` ([What Is Built Next](../../standards/tickets-workflow/what-is-built-next.md#now)).
-- Work that is no part of what the director put first refuses while a part of that is in line, and the refusal lists those parts ([What Comes First](next-work.md#what-comes-first)). Work asked for now passes. A builder that has started leaves the line once the `agent` field of its ticket says so.
 - Work that is not in line, such as a ticket a builder already holds, passes, since the launch takes it over.
+
+## The Plan
+
+- The gate reads the plan from disk at each launch, so what a session or a summary remembers of it changes nothing ([Next Work](next-work.md#the-plan)).
+- Work outside the plan refuses. The refusal names the page, the first in line, and the ways on: that work, more of the plan made ready, a plan changed in the same turn where the director put this first, or `priority: now, <the log entry>`.
+- Work a stop holds refuses with the stop's name, and says that the director alone ends it.
+- Work in the rest of the line refuses while work of a part before it is in line. A builder that has started leaves the line once the `agent` field of its ticket says so.
+- Work a builder already holds passes.
 
 ## Which Sizes
 
@@ -66,7 +73,8 @@ The base script of a hook that refuses the start of a builder while finished wor
 - `tester-2 for builder-1`, `healer-3` and a search whose brief mentions a builder start. A session titled `Shop - dec 27 - builder-2` is refused.
 - A project whose trunk is `dev` is read against `dev`, and a promoted branch never waits.
 - The answer is the same from a worktree, the finished branch's own included.
-- With a part of the director's order in line, a builder on other work is refused, naming that part. A builder on the part itself and one on a red trunk start, and so does other work once the part's ticket names its agent.
+- With a plan that names one ticket, a builder on another refuses, naming both. A builder on the plan's ticket, on a red trunk and on a ticket another builder left start.
+- With "The rest of the line" after that ticket, other work refuses until the ticket's page names its agent, and starts then. With a stop on its type, the same work refuses and the stop is named.
 - A small ticket starts. A medium one, a large one and one with no size are refused, each named with its size.
 - `'large, uncut: every page changes at once'` and `small, was medium` start, and `'large, uncut:'` does not.
 - `large, uncut: every page changes at once` outside quotes is refused with the same words in quotes, and a finished ticket with it starts its builder again, to land.

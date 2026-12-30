@@ -1,0 +1,70 @@
+// The cases of the Plan Check spec, run against the base script.
+import assert from 'node:assert/strict';
+import { afterEach, test } from 'node:test';
+import { Project } from './project.mjs';
+
+const PLAN = 'docs/development/plan.md';
+const IMPORT = '@docs/development/plan.md';
+const LOG = '([14:05](/records/log/2026-10-23#1405))';
+const page = ({ now = `From the director ${LOG}.\n\n1. Paying works: STORY-1`, stop = `- No new feature: \`FEAT\`. The director alone ends it ${LOG}.`, more = '' } = {}) =>
+  `# Plan\n\n## What Goes Now\n\n${now}\n\n## What Does Not Start\n\n${stop}\n${more}`;
+
+let project;
+afterEach(() => project?.remove());
+const check = (files, { workflow = 'tickets', args = [] } = {}) => {
+  project?.remove();
+  project = new Project({ workflow });
+  return project.stage(files).run('plan-check.mjs', ...args);
+};
+const refuses = (files, said, options) => {
+  const { status, output } = check(files, options);
+  assert.equal(status, 1, output);
+  assert.match(output, said);
+};
+
+test('a plan the entry point imports passes, on tickets and on the flow', () => {
+  for (const workflow of ['tickets', 'flow']) {
+    assert.equal(check({ 'CLAUDE.md': `# Shop\n\n${IMPORT}\n`, [PLAN]: page() }, { workflow }).status, 0);
+  }
+  assert.equal(check({ 'CLAUDE.md': '@AGENTS.md\n', 'AGENTS.md': `${IMPORT}\n`, [PLAN]: page() }).status, 0, 'by the page it imports');
+  assert.equal(check({ 'AGENTS.md': `Read ${PLAN} first.\n`, [PLAN]: page() }).status, 0, 'an entry point that imports nothing names it');
+});
+
+test('an entry point that leaves the plan out refuses, and so does one that only names it where it could import it', () => {
+  refuses({ 'CLAUDE.md': '# Shop\n', [PLAN]: page() }, /CLAUDE\.md.*@docs\/development\/plan\.md/);
+  refuses({ 'CLAUDE.md': `Read ${PLAN} first.\n`, [PLAN]: page() }, /CLAUDE\.md/);
+  refuses({ 'CLAUDE.md': `\`\`\`\n${IMPORT}\n\`\`\`\n`, [PLAN]: page() }, /CLAUDE\.md/);
+  refuses({ 'AGENTS.md': '# Shop\n', [PLAN]: page() }, /AGENTS\.md/);
+  refuses({ [PLAN]: page() }, /no entry point/i);
+  refuses({ 'CLAUDE.md': '# Shop\n' }, /no plan/i);
+});
+
+test('a plan past fifty lines refuses, with its count', () => {
+  const base = page({ more: '\n## Promised\n\n' });
+  const lines = (count) => base + '- More\n'.repeat(count - base.split('\n').length + 1);
+  assert.equal(check({ 'CLAUDE.md': IMPORT, [PLAN]: lines(50) }).status, 0);
+  refuses({ 'CLAUDE.md': IMPORT, [PLAN]: lines(51) }, /51 lines/);
+});
+
+test('a missing heading, and a part or a stop with no log entry, refuse, and an empty section passes', () => {
+  const files = (text) => ({ 'CLAUDE.md': IMPORT, [PLAN]: text });
+  refuses(files(page().replace('What Does Not Start', 'Later')), /What Does Not Start/);
+  refuses(files(page().replace('What Goes Now', 'Now')), /What Goes Now/);
+  refuses(files(page({ now: '1. Paying works: STORY-1' })), /What Goes Now.*log entry/);
+  refuses(files(page({ stop: '- No new feature: `FEAT`' })), /No new feature.*log entry/);
+  assert.equal(check(files(page({ now: '`-`', stop: '`-`' }))).status, 0);
+});
+
+test('on the simple workflow the import alone is asked for', () => {
+  assert.equal(check({ 'CLAUDE.md': IMPORT, [PLAN]: '# Plan\n\nPaying works first.\n' }, { workflow: 'simple' }).status, 0);
+  refuses({ 'CLAUDE.md': '# Shop\n', [PLAN]: '# Plan\n' }, /CLAUDE\.md/, { workflow: 'simple' });
+});
+
+test('as a step of a commit it reads what is staged, and ends at once where neither page is', () => {
+  const staged = { args: ['--staged'] };
+  refuses({ 'CLAUDE.md': '# Shop\n', [PLAN]: page() }, /CLAUDE\.md/, staged);
+  project.write('CLAUDE.md', `${IMPORT}\n`);
+  assert.equal(project.run('plan-check.mjs', '--staged').status, 1, 'the import is not staged yet');
+  project.commit({ 'CLAUDE.md': '# Shop\n' });
+  assert.equal(project.stage({ 'docs/index.md': '# Shop\n' }).run('plan-check.mjs', '--staged').status, 0);
+});

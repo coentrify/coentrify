@@ -38,6 +38,7 @@ const RUNS = {
   'names-check': [],
   'next-work': [],
   'part-tree-check': [],
+  'plan-check': [undefined, '--staged'],
   'push-check': [{}],
   'ready-work-gate': [builder, 'hook'],
   'refuse-wrap-up-questions': [{ tool_input: {} }],

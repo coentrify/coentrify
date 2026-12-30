@@ -347,58 +347,105 @@ test('one builder with two tickets takes one place, and one place left reads as 
   assert.match(free(), /^1 of 2 builder places is free/);
 });
 
-const ROADMAP = 'docs/development/roadmap.md';
-const first = (steps, entry = 'From [the entry](/records/log/2026-10-20#1500).') => ({ [ROADMAP]: `# Roadmap\n\n## First\n\n${entry}\n\n${steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\n\n## Demo\n\n- [EPIC-9](/epics/EPIC-9)\n` });
+const PLAN = 'docs/development/plan.md';
+const ENTRY = 'From [the entry](/records/log/2026-10-20#1500).';
+const plan = (parts, { entry = ENTRY, stops = ['-'] } = {}) => ({ [PLAN]: `# Plan\n\n## What Goes Now\n\n${entry}\n\n${parts.map((part, index) => `${index + 1}. ${part}`).join('\n')}\n\n## What Does Not Start\n\n${stops.join('\n')}\n\n## Promised\n\n- FEAT-99 by hand\n` });
 const parent = (id, epic) => `---\nid: ${id}\n${epic ? `epic: ${epic}\n` : ''}---\n\n# Name Of ${id}\n`;
 
-test('what the director put first comes before a story that has begun and a high priority, in its order, and after a now', () => {
+test('the plan holds the line to its parts, in its order, before a begun story and a high priority, and after a now', () => {
   setUp({
     'FEAT-1': { story: 'STORY-1', body: DONE }, 'FEAT-2': { story: 'STORY-1' }, 'FEAT-3': { priority: 'high' },
     'FEAT-4': { go: '2026-10-24#0900' }, 'FEAT-5': { story: 'STORY-5', go: '2026-10-25#0900' }, 'FEAT-6': { story: 'STORY-6', go: '2026-10-26#0900' },
-    'HEAL-7': { priority: 'now, main is red' },
+    'HEAL-7': { priority: 'now, main is red' }, 'FEAT-8': { story: 'STORY-8' }, 'FEAT-9': { story: 'STORY-8' },
   });
-  assert.deepEqual(order(), ['HEAL-7', 'STORY-1', 'FEAT-3', 'FEAT-4', 'STORY-5', 'STORY-6'], 'with no order of the director');
-  project.commit({ ...first(['The loop: [STORY-6](/stories/STORY-6)', 'The jars: EPIC-2, [FEAT-4](/tickets/FEAT-4)']), [at('STORY-5')]: parent('STORY-5', 'EPIC-2') });
-  assert.deepEqual(order(), ['HEAL-7', 'STORY-6', 'FEAT-4', 'STORY-5', 'STORY-1', 'FEAT-3']);
-  assert.match(next(), /STORY-6 - first: The loop.*\n.*FEAT-4 - first: The jars/);
+  assert.deepEqual(order(), ['HEAL-7', 'STORY-1', 'FEAT-3', 'STORY-8', 'FEAT-4', 'STORY-5', 'STORY-6'], 'with no plan');
+  const parts = ['The loop: [STORY-6](/stories/STORY-6)', 'The jars: EPIC-2, [FEAT-4](/tickets/FEAT-4), FEAT-9'];
+  project.commit({ ...plan(parts), [at('STORY-5')]: parent('STORY-5', 'EPIC-2') });
+  assert.deepEqual(order(), ['HEAL-7', 'STORY-6', 'STORY-8', 'FEAT-4', 'STORY-5']);
+  assert.match(next(), /STORY-6 - for: The loop.*\n.*STORY-8 - for: The jars - FEAT-9\n.*FEAT-4 - for: The jars/);
+  assert.match(next(), /Outside the plan: FEAT-2, FEAT-3, FEAT-8/);
+  project.commit(plan([...parts, 'The rest of the line']));
+  assert.deepEqual(order(), ['HEAL-7', 'STORY-6', 'STORY-8', 'FEAT-4', 'STORY-5', 'STORY-1', 'FEAT-3']);
+  assert.doesNotMatch(next(), /Outside the plan/);
 });
 
-test('an order that names no log entry changes nothing, and the list says so', () => {
+test('a plan that names no log entry holds nothing, and the list says so', () => {
   setUp({ 'FEAT-1': {}, 'FEAT-2': { go: '2026-10-24#0900' } });
-  project.commit(first(['The loop: FEAT-2'], 'What matters most.'));
+  project.commit(plan(['The loop: FEAT-2'], { entry: 'What matters most.' }));
   assert.deepEqual(order(), ['FEAT-1', 'FEAT-2']);
-  assert.match(next(), /First.*names no log entry/);
+  assert.match(next(), /What Goes Now.*names no log entry/);
 });
 
-test('with less of the first work ready than places free, the list names what to make ready', () => {
+test('a list of what is built, under the same name in an older project, holds nothing', () => {
+  setUp({ 'FEAT-1': {}, 'FEAT-2': {} });
+  project.commit({ [PLAN]: '# Plan\n\n## Builder 1\n\n1. FEAT-2\n' });
+  assert.deepEqual(order(), ['FEAT-1', 'FEAT-2']);
+  assert.doesNotMatch(next(), /plan/i);
+});
+
+test('with less of the plan ready than places free, the list names what to make ready', () => {
   setUp({ 'FEAT-1': {}, 'FEAT-2': {}, 'FEAT-3': { go: '' }, 'FEAT-4': { body: '## Question\n\nWhich one?' }, 'FEAT-5': { body: DONE }, 'FEAT-6': { agent: 'builder-1' } });
-  project.commit(first(['The loop: FEAT-2, FEAT-3, FEAT-4, FEAT-5, FEAT-6', 'The empty room']));
-  const said = /1 ready for 2 free builder places.*Make ready next: FEAT-3, FEAT-4\b(?!.*FEAT-[56]).*The empty room names nothing that is filed/s;
-  assert.match(next(), said);
-  assert.match(free(), /1 ready for 2 free builder places/);
+  project.commit(plan(['The loop: FEAT-2, FEAT-3, FEAT-4, FEAT-5, FEAT-6', 'The empty room']));
+  assert.match(next(), /The plan has 1 ready for 2 free builder places\. Make ready next: FEAT-3, FEAT-4\n/);
+  assert.match(next(), /The empty room names nothing that is filed/);
+  assert.match(free(), /The plan has 1 ready for 2 free builder places/);
   project.commit({ [at('FEAT-3')]: page('FEAT-3') });
   assert.doesNotMatch(next(), /Make ready next/, 'two ready for two places');
 });
 
-test('a builder starts on nothing else while the first work waits, and on anything near once none of it does', () => {
-  setUp({ 'FEAT-1': {}, 'FEAT-2': {}, 'BUG-3': { priority: 'now, main is red' } });
-  project.commit(first(['The loop: FEAT-2']));
-  const refused = launch('FEAT-1');
-  assert.equal(refused.status, 2);
-  assert.match(refused.output, /FEAT-2.*The loop.*agent/s);
-  assert.equal(launch('FEAT-2').status, 0);
-  assert.equal(launch('BUG-3').status, 0);
-  project.commit({ [at('FEAT-2')]: page('FEAT-2', { agent: 'builder-1' }) });
-  assert.equal(launch('FEAT-1').status, 0);
+test('a plan with nothing left open asks for its next parts', () => {
+  setUp({ 'FEAT-1': {}, 'FEAT-2': { body: DONE } });
+  project.commit(plan(['The loop: FEAT-2']));
+  assert.deepEqual(order(), []);
+  assert.match(next(), /Nothing of the plan is left open.*next parts/);
+  assert.match(free(), /next parts/);
 });
 
-test('what the first work waits on goes first with it, a story and a ticket alike', () => {
+test('what the plan waits on goes with it, a story and a ticket alike', () => {
   setUp({
     'FEAT-1': { priority: 'high' }, 'FEAT-2': { waits: '- DEBT-3' }, 'DEBT-3': { go: '2026-10-25#0900', priority: 'low' },
     'FEAT-4': { story: 'STORY-4' }, 'FEAT-5': { story: 'STORY-5', go: '2026-10-26#0900' },
     'STORY-4': { go: '', size: '', waits: '- [STORY-5](/stories/STORY-5), for its map' },
   });
-  assert.deepEqual(order(), ['FEAT-1', 'STORY-5', 'DEBT-3'], 'with no order of the director');
-  project.commit(first(['The loop: FEAT-2', 'The town: STORY-4']));
-  assert.deepEqual(order(), ['DEBT-3', 'STORY-5', 'FEAT-1']);
+  assert.deepEqual(order(), ['FEAT-1', 'STORY-5', 'DEBT-3'], 'with no plan');
+  project.commit(plan(['The loop: FEAT-2', 'The town: STORY-4']));
+  assert.deepEqual(order(), ['DEBT-3', 'STORY-5']);
+});
+
+const STOP = '- No new feature until the foundation stands: `FEAT`, EPIC-4, apart from FEAT-3. The director alone ends it ([18:00](/records/log/2026-10-24#1800)).';
+
+test('a stop holds a type and an epic out of the line, whatever else the plan says, apart from what it leaves out', () => {
+  setUp({ 'FEAT-1': { priority: 'high' }, 'DEBT-2': {}, 'FEAT-3': {}, 'DEBT-4': { epic: 'EPIC-4' }, 'BUG-5': {} });
+  project.commit(plan(['The foundation: FEAT-1, DEBT-2, FEAT-3, DEBT-4'], { stops: [STOP] }));
+  assert.deepEqual(order(), ['DEBT-2', 'FEAT-3']);
+  assert.match(next(), /Does not start:\n- No new feature until the foundation stands: DEBT-4, FEAT-1/);
+  project.commit({ [PLAN]: `# Plan\n\n## What Does Not Start\n\n${STOP}\n` });
+  assert.deepEqual(order(), ['BUG-5', 'DEBT-2', 'FEAT-3'], 'a stop holds with no parts written');
+});
+
+test('only words of the director later than a stop, or a red trunk, start what it holds', () => {
+  setUp({
+    'FEAT-1': { priority: 'now, 2026-10-24#1759' }, 'FEAT-2': { priority: 'now, 2026-10-24#1801' }, 'FEAT-3': {}, 'FEAT-4': { priority: 'now, main is red' }, 'FEAT-5': { priority: 'now' },
+  });
+  project.commit(plan(['The rest of the line'], { stops: [STOP] }));
+  assert.deepEqual(order().toSorted(), ['FEAT-2', 'FEAT-3', 'FEAT-4']);
+});
+
+test('a builder starts on nothing outside the plan, on nothing it stops, and on the rest of the line last', () => {
+  setUp({ 'FEAT-1': {}, 'DEBT-2': {}, 'BUG-3': { priority: 'now, main is red' }, 'DEBT-4': { agent: 'builder-7' } });
+  project.commit(plan(['The foundation: DEBT-2']));
+  const outside = launch('Build FEAT-1.');
+  assert.equal(outside.status, 2);
+  assert.match(outside.output, /FEAT-1 is not in the plan.*DEBT-2.*priority: now/s);
+  for (const fine of ['DEBT-2', 'BUG-3', 'DEBT-4']) {
+    assert.equal(launch(`Build ${fine}.`).status, 0, fine);
+  }
+  project.commit(plan(['The foundation: DEBT-2', 'The rest of the line']));
+  assert.match(launch('Build FEAT-1.').output, /DEBT-2.*agent/s);
+  project.commit({ [at('DEBT-2')]: page('DEBT-2', { agent: 'builder-1' }) });
+  assert.equal(launch('Build FEAT-1.').status, 0);
+  project.commit(plan(['The rest of the line'], { stops: [STOP] }));
+  const stopped = launch('Build FEAT-1.');
+  assert.equal(stopped.status, 2);
+  assert.match(stopped.output, /FEAT-1 does not start.*No new feature until the foundation stands.*director/s);
 });

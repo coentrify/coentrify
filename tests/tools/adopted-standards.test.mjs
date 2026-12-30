@@ -30,7 +30,7 @@ const CHECKS = {
 
 // The scripts that look at the stage and judge no page by its words.
 const LEFT_OUT = {
-  'check-assets': 'reads the assets of the design docs', lesson: 'writes one entry', 'log-alone-check': 'reads the message against the paths', 'ticket-id-check': 'reads the message against the tickets',
+  'check-assets': 'reads the assets of the design docs', lesson: 'writes one entry', 'log-alone-check': 'reads the message against the paths', 'plan-check': 'reads the plan and the entry point alone', 'ticket-id-check': 'reads the message against the tickets',
 };
 
 let project;

@@ -6,6 +6,11 @@
 
 The short-horizon working doc: what's in flight right now, what's queued for immediately after. Distinct from the roadmap (longer-horizon goals) and the inbox (the unsorted dead drop).
 
+## Loaded By Every Session
+
+- The entry point imports the workspace plan, so no compaction loses it ([The Plan Page](../behavior/the-plan-page.md)).
+- `## What Does Not Start` holds each stop of the director's: what it holds, until when, and that the director alone ends it.
+
 ## Workspace Plan (Parent)
 
 - Title: `# Plan`.
@@ -44,6 +49,7 @@ The short-horizon working doc: what's in flight right now, what's queued for imm
 
 ## Related
 
+- [The Plan Page](../behavior/the-plan-page.md)
 - [Workspace Template](../docs/workspace-template.md)
 - [Application Template](../docs/application-template.md)
 - [Roadmap Template](roadmap-template.md)

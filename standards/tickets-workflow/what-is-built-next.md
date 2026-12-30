@@ -22,7 +22,7 @@ Taking a message in is always the first work, and none of it is building.
 Finished work lands before any of it ([Ready Work Goes First](ready-work-goes-first.md)). Then, the first line that tells two stories apart decides:
 
 1. What the director asked for now, and a trunk that is red.
-2. What the director put first ([What Comes First](what-is-built-next-what-comes-first.md)).
+2. The parts of the plan, in their order ([The Plan Page](../behavior/the-plan-page.md)).
 3. A story that has begun.
 4. The director's priority: high, medium where none is given, low.
 5. What is broken, before what is new ([Stabilize Before Adding](stabilize-before-adding.md)).
@@ -33,6 +33,7 @@ Finished work lands before any of it ([Ready Work Goes First](ready-work-goes-fi
 - A story stands in line once, by the best of its tickets.
 - The first in line that is not small keeps its place, and cutting it is the next work.
 - A story that waits on another one is not in line until that one has landed.
+- Work the plan leaves out or stops is not in line.
 
 ## Now
 
@@ -53,7 +54,7 @@ A shop has its payment page half built, a wrong total filed yesterday and a sear
 
 ## Related
 
-- [What Is Built Next: What Comes First](what-is-built-next-what-comes-first.md)
+- [The Plan Page](../behavior/the-plan-page.md)
 - [The Conductor](the-conductor.md)
 - [An Ask That Comes Back](an-ask-that-comes-back.md)
 - [Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md)

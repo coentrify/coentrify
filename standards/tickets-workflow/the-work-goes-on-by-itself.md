@@ -33,7 +33,7 @@ Each "keep going" is a stop nobody needed, and the work stands still until the d
 
 - The work stops when the goal is reached, at a limit, at one of the director's words to stop ([The Conductor](the-conductor.md#the-words-to-stop)), or when all that is left waits on the director.
 - The last message says which of the four it is.
-- A stop hook built on the plan's own code holds the rule: it refuses the end of a turn once while a ticket is ready, has its go and has no agent, or while a line of the goal has no ticket, and names it.
+- A stop hook built on Next Work's own code holds the rule: it refuses the end of a turn once while a ticket in line is ready and has no agent, or while a line of the goal has no ticket, and names it.
 - A landing, an answer or a timer wakes a conductor whose turn has ended.
 
 ## Related

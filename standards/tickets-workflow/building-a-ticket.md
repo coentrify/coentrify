@@ -8,7 +8,7 @@ The director can trust a ticket that is called done.
 
 ## Building
 
-- Work comes from the plan only: the tickets with a go, never one marked `new`. The Ready Work Gate, a base script in the tools, refuses the start of a builder whose launch names no such ticket. Every commit traces to a planned story's ticket, whose id is its scope ([Commits](../commits/commits.md#ticket-scope)). Something found mid-work that is not on the plan becomes a ticket first ([Note Issues](../behavior/note-issues.md)), apart from a finding in the story's own stretch, which the story fixes ([A Ticket Lands Right](#a-ticket-lands-right)).
+- Work comes from the plan only: its tickets with a go, never one marked `new` ([The Plan Page](../behavior/the-plan-page.md)). The Ready Work Gate, a base script in the tools, refuses the start of a builder whose launch names no such ticket. Every commit traces to a planned story's ticket, whose id is its scope ([Commits](../commits/commits.md#ticket-scope)). Something found mid-work that is not on the plan becomes a ticket first ([Note Issues](../behavior/note-issues.md)), apart from a finding in the story's own stretch, which the story fixes ([A Ticket Lands Right](#a-ticket-lands-right)).
 - One ticket in flight per agent: the next in its story's order ([Work Tracking: Stories](work-tracking-stories.md)).
 - Every word and number a change shows, configuration data included, is weighed along the ticket's entry points by what it means to the user at that moment ([Walk The User's Journey](../ui/walk-the-users-journey.md)). A text the user reads speaks the product's own words, never the workspace's internal terms.
 - The standards the ticket's tags name are read before its first edit ([Work Names Its Standards](../behavior/work-names-its-standards.md)).
@@ -29,7 +29,7 @@ The director can trust a ticket that is called done.
 
 ## Definition Of Done
 
-A ticket is done only when every one of these holds. Until then the ticket stays on the plan.
+A ticket is done only when every one of these holds. Until then the ticket stays open.
 
 - Every acceptance criterion is met and verified, and the spec covers each one. A new thing has passed its tester, and a story has before its last landing ([Somebody Else Tests The Work](somebody-else-tests-the-work.md)). An unmet one holds the call [The Done Part](the-done-part.md) asks for.
 - The cases that touch the change, hygiene, types and the development build are green, each by its own exit code ([Gate Commits On Exit Codes](../commits/gate-commits-on-exit-codes.md)).

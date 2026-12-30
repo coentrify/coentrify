@@ -20,16 +20,17 @@
 // On the flow the go comes from the ask above a ticket, a builder at work is a worktree on a branch named after its
 // ticket, so the brief names that branch, and a ticket that still waits on another one is refused.
 // A launch is refused as well where its work stands further back in line than that number (What Is Built Next), and where
-// it is no part of what the director put first while a part of that waits in line (What Is Built Next: What Comes First).
+// the plan, read from disk at each launch, leaves its work out or names it under What Does Not Start (The Plan Page).
 import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint, isOnTickets } from './docs-checks.mjs';
 import { ticketIds } from './agent-field-reminder.mjs';
 import { Exit } from './exit.mjs';
 import { isFlow, landsFirst, namedIn, treeOf } from './flow.mjs';
-import { buildersAtWork, inLine, lineOf, list, placesOf } from './next-work.mjs';
-import { PARENT, isFinished, isSmall, ticketsWith } from './tickets.mjs';
+import { buildersAtWork, isNow, lineOf, list, placesOf, workOf } from './next-work.mjs';
+import { PARENT, STARTS_NOT, isFinished, isSmall, ticketsWith } from './tickets.mjs';
 
 const REFUSED = 2;
+const PLAN_PAGE = '(The Plan Page)';
 const ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)(?:-\d+)?\b/i;
 const NUMBERED_ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)-\d+\b/i;
 // A reason why a ticket is uncut, in a size with no quotes around it.
@@ -121,14 +122,29 @@ function hook(config) {
         'Only the director raises `builders` in coentrify.json (Agent Roles, How Many).',
     );
   }
-  const line = inLine(folder, config);
+  const { line, says } = workOf(folder, config);
+  const stop = says.stopped.find(({ tickets }) => tickets.some((id) => given.some((ticket) => ticket.id === id)));
+  if (stop) {
+    refuse(
+      `${given.map(({ id }) => id).filter((id) => stop.tickets.includes(id)).join(', ')} does not start: the plan says "${stop.name}" under ${STARTS_NOT}. ` +
+        `Only the director ends that. Words of the director later than the stop go into the ticket, as \`priority: now, <the log entry>\` ${PLAN_PAGE}.`,
+    );
+  }
+  const outside = given.map(({ id }) => id).filter((id) => says.outside.includes(id));
+  if (outside.length > 0) {
+    refuse(
+      `${outside.join(', ')} is not in the plan, ${folder}/plan.md. In line there:\n${line.slice(0, most).map(lineOf).join('\n') || 'nothing that is ready'}\n` +
+        'Start on that, or make more of the plan ready. Where the director put it first, change the plan in this turn. Where the ' +
+        `director asked for it now, in so many words, its ticket says \`priority: now, <the log entry>\` ${PLAN_PAGE}.`,
+    );
+  }
   const place = line.findIndex(({ tickets }) => tickets.some(({ id }) => given.some((ticket) => ticket.id === id)));
-  const ahead = place > 0 && !line[place].isNow && line[place].first === undefined ? line.filter(({ first }) => first !== undefined) : [];
+  const ahead = place > 0 && !isNow(line[place]) && line[place].part === undefined ? line.filter(({ part }) => part !== undefined) : [];
   if (ahead.length > 0) {
     refuse(
-      `${line[place].name} is no part of what the director put first, and work that is waits for a builder:\n${ahead.slice(0, most).map(lineOf).join('\n')}\n` +
+      `${line[place].name} stands in the rest of the line, and work of the plan's parts waits for a builder:\n${ahead.slice(0, most).map(lineOf).join('\n')}\n` +
         'Start on that. Where its builder has started, write the `agent` field of its ticket first. Where it cannot be built ' +
-        'now, its ticket says why, as `aside: <reason>` (What Is Built Next: What Comes First).',
+        `now, its ticket says why, as \`aside: <reason>\` ${PLAN_PAGE}.`,
     );
   }
   if (place >= most) {

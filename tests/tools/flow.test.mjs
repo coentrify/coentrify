@@ -285,9 +285,16 @@ test('what the director said is committed by itself at once', () => {
   assert.equal(project.message('log-alone-check.mjs', 'docs(log): the clock tower\n').status, 0);
 });
 
-test('what the director put first reaches every part under it, before an ask that has begun', () => {
+test('the plan reaches every part under an ask it names, and a stop on an ask holds every part of it', () => {
   setUp({ 'FEAT-1': { go: GO }, 'FEAT-2': { parent: 'FEAT-1', body: DONE }, 'FEAT-3': { parent: 'FEAT-1' }, 'FEAT-4': { go: GO }, 'FEAT-5': { parent: 'FEAT-4' } });
   assert.deepEqual(order(), ['FEAT-3', 'FEAT-5']);
-  project.commit({ 'docs/development/roadmap.md': '# Roadmap\n\n## First\n\nFrom [the entry](/records/log/2026-10-20#1500).\n\n1. The loop: [FEAT-4](/tickets/FEAT-4)\n' });
+  const entry = '([15:00](/records/log/2026-10-20#1500))';
+  const plan = (parts, stop) => ({ 'docs/development/plan.md': `# Plan\n\n## What Goes Now\n\n${entry}\n\n${parts}\n\n## What Does Not Start\n\n${stop}\n` });
+  project.commit(plan('1. The loop: [FEAT-4](/tickets/FEAT-4)', '-'));
+  assert.deepEqual(order(), ['FEAT-5']);
+  assert.equal(launch('Build FEAT-3 on feat-3.').status, 2);
+  project.commit(plan('1. The loop: FEAT-4\n2. The rest of the line', '-'));
   assert.deepEqual(order(), ['FEAT-5', 'FEAT-3']);
+  project.commit(plan('1. The rest of the line', `- No town yet: FEAT-4 ${entry}`));
+  assert.deepEqual(order(), ['FEAT-3']);
 });

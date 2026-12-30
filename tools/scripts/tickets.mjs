@@ -11,6 +11,12 @@ export const PARENT = new RegExp(`^(?:${PARENT_PREFIXES.join('|')})-`);
 const PARENT_ID = `id: *(${PARENT_PREFIXES.join('|')})-[0-9]+`;
 const EMPTY = /^[\s`-]*$/;
 const LOG_DAY = /\b\d{4}-\d{2}-\d{2}(?=#\d{4}\b)/g;
+const LOG_ENTRY = /\b\d{4}-\d{2}-\d{2}#\d{4}\b/;
+export const GOES_NOW = 'What Goes Now';
+export const STARTS_NOT = 'What Does Not Start';
+const REST = /^the rest of the line\b/i;
+const APART = /\bapart from\b/i;
+const TYPE = new RegExp(`\`(${TICKET_PREFIXES.join('|')})\``, 'g');
 const HEADINGS = /^#+ .*$/gm;
 const SMALL = /^['"]?small\b/i;
 const PATIENCE = 3000;
@@ -81,13 +87,25 @@ export function parentsOf(folder) {
 // What each story's page waits on, by the story's id.
 export const waitsOf = (folder) => new Map([...parentsOf(folder)].map(([id, { waits }]) => [id, waits]));
 
-// What the director put first: the numbered lines under First in the roadmap, each with its name and the ids it names, and
-// whether the section names the log entry it came from.
-export function firstOf(folder) {
-  const roadmap = `${folder}/roadmap.md`;
-  const section = (existsSync(roadmap) ? readFileSync(roadmap, 'utf8') : '').split(/^## First[ \t]*$/m)[1]?.split(/^## /m)[0] ?? '';
-  const steps = [...section.matchAll(/^\d+\.[ \t]+(.+)$/gm)].map(([, step]) => ({ name: step.split(':')[0].trim(), ids: [...new Set(step.match(ANY_ID) ?? [])] }));
-  return { steps, isNamed: section.match(LOG_DAY) !== null };
+// The plan, plan.md in the development docs. Its parts are the numbered lines under What Goes Now, each with its name and
+// the ids it names, or the rest of the line. A part list counts once the section names the log entry it came from. Its
+// stops are the items under What Does Not Start, each with the ids and the types it holds, those it leaves out after
+// "apart from", and the log entry it came from.
+export function planOf(folder) {
+  const file = `${folder}/plan.md`;
+  return readPlan(existsSync(file) ? readFileSync(file, 'utf8') : '');
+}
+export function readPlan(text) {
+  const section = (heading) => text.split(new RegExp(`^## ${heading}[ \\t]*$`, 'm'))[1]?.split(/^## /m)[0] ?? '';
+  const nameOf = (line) => line.split(':')[0].trim();
+  const idsIn = (line) => [...new Set(line.match(ANY_ID) ?? [])];
+  const now = section(GOES_NOW);
+  const parts = [...now.matchAll(/^\d+\.[ \t]+(.+)$/gm)].map(([, line]) => ({ name: nameOf(line), ids: idsIn(line), isRest: REST.test(line) }));
+  const stops = [...section(STARTS_NOT).matchAll(/^- (.+)$/gm)].map(([, line]) => {
+    const [held, apart = ''] = line.split(APART);
+    return { name: nameOf(line), ids: idsIn(held), types: [...held.matchAll(TYPE)].map((match) => match[1]), apart: idsIn(apart), entry: line.match(LOG_ENTRY)?.[0] };
+  });
+  return { parts, stops, isNamed: LOG_ENTRY.test(now) };
 }
 
 // The folders and the pages a tree of git holds itself. Each entry is a mode, a space, a name, a zero byte and the id.

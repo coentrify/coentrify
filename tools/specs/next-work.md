@@ -25,14 +25,18 @@ The base script that prints the work that waits for a builder in the order it is
 - A ticket whose id stands in the scope of a commit on a local branch is marked `begun on` that branch, so nobody builds it a second time.
 - A commit whose subject the trunk holds too marks nothing, since it has landed under another hash. Neither does a `docs` commit on a feature, a bug, a debt or a heal ticket, which only files its page. On a docs ticket, a spike or a design ticket the page is the work, so a `docs` commit counts.
 
-## What Comes First
+## The Plan
 
-- The numbered lines under `## First` in `<docs>/development/roadmap.md` are the director's order, each a name up to its colon and the ids it needs: tickets, stories, epics, or an ask on the flow ([What Comes First](../../standards/tickets-workflow/what-is-built-next-what-comes-first.md)).
-- A ticket belongs to the first line that names it, its story, its epic or an ask above it. What it waits on, and what its story waits on, belongs to the same line.
-- A section that names no log entry counts for nothing, and the script says so.
-- Each place of the order shows its line, such as `first: Paying works from start to finish`.
-- With fewer places of it in line than builder places free, the script names the tickets of it to make ready: those with no go, a Question or a To Refine, five at most. `--free` prints the same.
-- A line that names nothing filed is named, since its first tickets are missing.
+- The plan is `plan.md` in the development docs ([The Plan Page](../../standards/behavior/the-plan-page.md)). The parts are the numbered lines under What Goes Now, each a name up to its colon and the ids it needs: tickets, stories, epics, or an ask on the flow.
+- A ticket belongs to the first part that names it, its story, its epic or an ask above it. What it waits on, and what its story waits on, belongs to the same part.
+- With parts written, a ticket that belongs to none is out of the line and listed under Outside the plan. A last part that reads "The rest of the line" puts such tickets back, after every other part.
+- Each place in line shows its part, such as `for: Paying works from start to finish`.
+- An item under What Does Not Start holds the tickets it names by an id, by their story, their epic or an ask above them, or by their type in code, such as `` `FEAT` ``, apart from those after "apart from". Held tickets are out of the line whatever the parts say, and listed under Does not start with the stop's name. A stop that names no id and no type is held by its reader alone.
+- `priority: now` passes the parts, and a stop only where the log entry it names is later than the stop's. A red trunk passes both.
+- A ticket at a builder goes on, whatever the plan says since.
+- Parts that name no log entry hold nothing, and the script says so. A page without the two headings, such as an older list of what is built, holds nothing either.
+- With fewer tickets of the plan in line than builder places free, the script names those to make ready: with no go, a Question or a To Refine, five at most. `--free` prints the same.
+- A part that names nothing filed is named, and so is a plan with nothing left open.
 
 ## Around The Line
 
@@ -50,7 +54,7 @@ The base script that prints the work that waits for a builder in the order it is
 ## The Order
 
 - `priority: now` with the director's log entry, or with `main is red`.
-- What the director put first, by its lines.
+- The parts of the plan, in their order.
 - A story with a finished ticket.
 - The priority, medium where none is given.
 - A story with a bug, before the rest.
@@ -64,11 +68,13 @@ The base script that prints the work that waits for a builder in the order it is
 
 - Three tickets come in the order of their go, the newest last.
 - A `now` with its entry comes first, then high, no priority and low. A bare `now` changes nothing and is named.
-- Without the order, a begun story and a high priority come first. With two lines under First, the work of the first line comes before both, then that of the second, a story by its epic too, and a red trunk still comes before all.
-- A ticket of low priority that a line's ticket waits on comes first with it, and so does a story its story waits on.
-- An order with no log entry changes nothing and is named.
-- With one of three open tickets ready and two places free, the two others are named to make ready. With two ready, none is.
-- On the flow a line that names an ask reaches each part under it.
+- Without a plan, a begun story and a high priority come first. With two parts, the line holds the work of the first and then of the second alone, a story by its epic too, after a red trunk, and names what is outside. With "The rest of the line" as a third part, the others follow.
+- A ticket of low priority that a part's ticket waits on stands with it, and so does a story its story waits on.
+- Parts with no log entry change nothing and are named, and an older list under the same file name changes nothing.
+- With one of three open tickets ready and two places free, the two others are named to make ready. With two ready, none is. With every part done, the script asks for the next ones.
+- A stop on `FEAT` and an epic holds both out of the line although the parts name them, leaves in the ticket after "apart from", and holds with no parts written.
+- A `now` from a minute before the stop stays out, and one from a minute after it comes in, as does a red trunk.
+- On the flow a part that names an ask reaches each ticket under it, and so does a stop.
 - A bug comes before a feature with the same go, and a story another one waits on before one nobody waits on.
 - Of two tickets of one priority, the one asked for on three days comes before the older one asked for once, and after one of high priority.
 - Two entries of one day change nothing, and neither does an entry named under Context.

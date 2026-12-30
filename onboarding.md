@@ -126,13 +126,15 @@ The entry point is the file an agent reads when a session starts, such as `AGENT
 
 Where the agent can import a file, such as with `@` in `CLAUDE.md`, the entry point imports the index and every standard in the Core Rules, so they load without being asked for, in every agent and subagent.
 
+The entry point imports the plan the same way, `@docs/development/plan.md`, which the setup writes with what the director wants first ([The Plan Page](standards/behavior/the-plan-page.md)). An agent that imports nothing is told there to read the plan at its start and after a compaction.
+
 The entry point also says that the greeting shows at the top of the first closing reply once the project reaches a new coentrify version, shown as it is ([Greet](#greet)). The banner stands in a fenced block under that line, so a session shows it without opening another page, and a compaction leaves it where the entry point stays.
 
 Where the agent has a stop hook, the Greet Check, a base script in the [tools](tools/overview.md), holds the greeting to the first closing reply in the main checkout once the project reaches a new version, wired for Claude Code as a `Stop` hook in `.claude/settings.json`.
 
 In the tickets workflow, the entry point also states the chat rule in one line, since a compaction can take The Conductor's page away: the chat points to a ticket by its id, and never repeats what the ticket holds, a question's options above all ([The Conductor](standards/tickets-workflow/the-conductor.md#what-it-says)).
 
-The entry point also says to read the Core Rules again after a compaction. An agent that reads its entry point again after a compaction, its imports included, as Claude Code does, needs nothing more. Elsewhere, where the agent supports hooks, a reload hook reads the Core Rules again: Reload Core Rules, a base script in the [tools](tools/overview.md) for Claude Code, or one built from its spec for another app.
+The entry point also says to read the Core Rules and the plan again after a compaction. An agent that reads its entry point again after a compaction, its imports included, as Claude Code does, needs nothing more. Elsewhere, where the agent supports hooks, a reload hook reads them again: Reload Core Rules, a base script in the [tools](tools/overview.md) for Claude Code, or one built from its spec for another app.
 
 ### The Session Check
 

@@ -11,18 +11,21 @@
 // line with what it waits on. On the flow each ticket stands by itself, once everything under it and all it waits on
 // is done. On the tickets workflow a story waited on holds while a ticket of it with its go is open, or nothing of it is
 // finished. The order: a priority
-// of now that names the director's log entry or a red trunk, what the director put first in the roadmap with all it waits
+// of now that names the director's log entry or a red trunk, the parts of the plan in their order, each with all it waits
 // on, a story that has begun, the priority, a bug before the
 // rest, what the most stories wait on, what was asked for on the most days, and the oldest go. A ticket that is not small
-// keeps its place and is marked to be cut first. Landed work with a rework still open is listed apart. Where less of what
-// comes first is ready than builder places are free, the tickets of it to make ready are named.
+// keeps its place and is marked to be cut first. Landed work with a rework still open is listed apart.
+// The plan, plan.md in the development docs, holds the line: with parts under What Goes Now, what belongs to none of them
+// is out of the line, unless the last part is the rest of the line, and what stands under What Does Not Start is out of it
+// always, both listed apart (The Plan Page). Where less of the plan is ready than builder places are free, the tickets of
+// it to make ready are named.
 // With --free nothing shows while every place is taken, nothing is in line, or finished work waits to land.
 import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { atWorkOf, isFlow, landsFirst, openWork, treeOf } from './flow.mjs';
-import { PARENT, begunOn, firstOf, isFinished, isSmall, parentsOf, ticketsWith } from './tickets.mjs';
+import { GOES_NOW, PARENT, begunOn, isFinished, isSmall, parentsOf, planOf, ticketsWith } from './tickets.mjs';
 
-// How many tickets to make ready are named at once.
+// How many tickets a line about the plan names at most.
 const NAMED = 5;
 // The builders a project runs at once where coentrify.json says nothing.
 const BUILDERS = 3;
@@ -30,7 +33,9 @@ export const placesOf = ({ builders = BUILDERS }) => builders;
 
 const PRIORITIES = ['now', 'high', 'medium', 'low'];
 const MEDIUM = PRIORITIES.indexOf('medium');
-const REASON = /\d{4}-\d{2}-\d{2}#\d{4}|\bis red\b/;
+const ENTRY = /\d{4}-\d{2}-\d{2}#\d{4}/;
+const RED = /\bis red\b/;
+const REASON = new RegExp(`${ENTRY.source}|${RED.source}`);
 const BUG = /^BUG-/;
 
 // An ask on the flow counts as cut once it has parts, which its tree says.
@@ -42,6 +47,9 @@ export function rank(ticket) {
   const place = isBareNow(ticket) ? -1 : PRIORITIES.indexOf(wordOf(ticket));
   return place === -1 ? MEDIUM : place;
 }
+
+// Whether a place in the line stands there by the director's now or a red trunk.
+export const isNow = ({ tickets }) => tickets.some((ticket) => rank(ticket) === 0);
 
 // The tickets that hold back what waits on a story or a ticket. An empty list is a story with nothing finished yet, and
 // undefined holds nothing.
@@ -64,32 +72,56 @@ function byKey({ key: one }, { key: other }) {
   return at === -1 ? 0 : one[at] < other[at] ? -1 : 1;
 }
 
-// The step of the director's order a ticket belongs to, by its place, or the number of steps for a ticket in none. What a
-// ticket of a step waits on belongs to the step too. An order that names no log entry has no steps.
-function orderOf(folder, tickets, namesOf, waitsOn) {
-  const { steps: written, isNamed } = firstOf(folder);
-  const steps = isNamed ? written : [];
+// The plan held against the tickets: the place of the part a ticket belongs to, or undefined for one outside the plan, and
+// the stop that holds a ticket, if any. What a ticket of a part waits on belongs to the part too. Without parts, or with
+// parts that name no log entry, nothing is outside. A stop holds whatever the parts say.
+function holdTo(folder, tickets, namesOf, waitsOn) {
+  const { parts: written, stops, isNamed } = planOf(folder);
+  const parts = isNamed ? written : [];
+  const rest = parts.findIndex(({ isRest }) => isRest);
   const places = new Map();
-  steps.forEach(({ ids }, place) => ids.filter((id) => !places.has(id)).forEach((id) => places.set(id, place)));
-  const placeOf = (ticket) => Math.min(steps.length, ...namesOf(ticket).map((name) => places.get(name) ?? steps.length));
+  parts.forEach(({ ids }, place) => ids.filter((id) => !places.has(id)).forEach((id) => places.set(id, place)));
+  const named = (ticket) => Math.min(parts.length, ...namesOf(ticket).map((name) => places.get(name) ?? parts.length));
   for (let isSettled = false; !isSettled; ) {
     isSettled = true;
     for (const ticket of tickets) {
-      const place = placeOf(ticket);
-      for (const id of waitsOn(ticket).filter((name) => (places.get(name) ?? steps.length) > place)) {
+      const place = named(ticket);
+      for (const id of waitsOn(ticket).filter((name) => (places.get(name) ?? parts.length) > place)) {
         places.set(id, place);
         isSettled = false;
       }
     }
   }
-  return { steps, placeOf, isBare: written.length > 0 && !isNamed };
+  const placeOf = (ticket) => {
+    const place = named(ticket);
+    return place < parts.length || parts.length === 0 ? place : rest === -1 ? undefined : rest;
+  };
+  // The director's now starts what a stop holds where the words are later than the stop, and so does a red trunk.
+  const isFreed = (ticket, { entry = '' }) => rank(ticket) === 0 && (RED.test(ticket.priority) || (ticket.priority.match(ENTRY)?.[0] ?? '') > entry);
+  const stopOf = (ticket) => stops.find((stop) => {
+    const names = namesOf(ticket);
+    const isHeld = names.some((name) => stop.ids.includes(name)) || stop.types.includes(ticket.id.split('-')[0]);
+    return isHeld && !names.some((name) => stop.apart.includes(name)) && !isFreed(ticket, stop);
+  });
+  const isIn = (ticket) => placeOf(ticket) !== undefined || rank(ticket) === 0;
+  return { parts, stopOf, isIn, placeOf: (ticket) => placeOf(ticket) ?? parts.length, nameOf: (place) => (parts[place]?.isRest ? undefined : parts[place]?.name), isBare: written.length > 0 && !isNamed };
 }
 
-// What stands in the way of the director's order: the tickets of it nobody can start on yet, by its steps, and the steps
-// that name nothing filed.
-function gapsOf({ steps, placeOf, isBare }, open, known) {
-  const unready = open.filter((ticket) => placeOf(ticket) < steps.length).toSorted((one, other) => placeOf(one) - placeOf(other) || one.id.localeCompare(other.id, 'en', { numeric: true }));
-  return { isBare, hasSteps: steps.length > 0, unready: unready.map(({ id }) => id), unfiled: steps.filter(({ ids }) => !ids.some((id) => known.has(id))).map(({ name }) => name) };
+const byId = (one, other) => one.localeCompare(other, 'en', { numeric: true });
+
+// What the plan keeps out of the line, and what stands in its own way: the tickets of its parts nobody can start on yet,
+// the parts that name nothing filed, and whether nothing of it is left open.
+function saysOf(plan, open, ready, isUnready, known) {
+  const parts = plan.parts.filter(({ isRest }) => !isRest);
+  const inParts = open.filter((ticket) => plan.nameOf(plan.placeOf(ticket)) !== undefined && !plan.stopOf(ticket));
+  const stopped = Map.groupBy(ready.filter((ticket) => plan.stopOf(ticket)), (ticket) => plan.stopOf(ticket).name);
+  return {
+    isBare: plan.isBare, isOver: plan.parts.length > 0 && parts.length === plan.parts.length && inParts.length === 0,
+    outside: ready.filter((ticket) => !plan.stopOf(ticket) && !plan.isIn(ticket)).map(({ id }) => id).toSorted(byId),
+    stopped: [...stopped].map(([name, tickets]) => ({ name, tickets: tickets.map(({ id }) => id).toSorted(byId) })),
+    unready: inParts.filter(isUnready).toSorted((one, other) => plan.placeOf(one) - plan.placeOf(other) || byId(one.id, other.id)).map(({ id }) => id),
+    unfiled: parts.filter(({ ids }) => !ids.some((id) => known.has(id))).map(({ name }) => name),
+  };
 }
 
 // The work with its go: in line for a builder, in its order, and held back with what it waits on. Each is a story or a
@@ -103,13 +135,15 @@ export function workOf(folder, config) {
   const waits = new Map([...parents].map(([id, page]) => [id, page.waits]));
   const namesOf = ({ id, story, epic }) => [id, story, epic, parents.get(story)?.epic].filter(Boolean);
   const open = all.filter(({ archived, done }) => !archived && !done);
-  const order = orderOf(folder, open, namesOf, ({ dependsOn, story }) => [...dependsOn, ...(waits.get(story) ?? [])]);
+  const plan = holdTo(folder, open, namesOf, ({ dependsOn, story }) => [...dependsOn, ...(waits.get(story) ?? [])]);
   const ready = all.filter(({ archived, done, go, aside, isHeld }) => !archived && !done && go && !aside && !isHeld);
   const finished = new Set(ready.filter((ticket) => isFinished(ticket, folder)));
   const begun = new Set([...all.filter(({ done }) => done), ...finished].map(({ story }) => story).filter(Boolean));
   const waitedOn = (name, tickets) => [...waits.values()].filter((ids) => ids.includes(name) || tickets.some(({ id }) => ids.includes(id))).length;
   const groups = new Map();
-  for (const ticket of ready.filter((one) => !finished.has(one))) {
+  const waiting = ready.filter((ticket) => !finished.has(ticket));
+  // A builder at work goes on, whatever the plan says since.
+  for (const ticket of waiting.filter((one) => one.agent || (plan.isIn(one) && !plan.stopOf(one)))) {
     const name = ticket.story ?? ticket.id;
     groups.set(name, [...(groups.get(name) ?? []), ticket]);
   }
@@ -124,21 +158,22 @@ export function workOf(folder, config) {
       name,
       tickets,
       branches: [...new Set(tickets.flatMap(({ id }) => begunOn(config).get(id) ?? []))],
-      isNow: best(tickets, rank) === 0,
-      first: order.steps[best(tickets, order.placeOf)]?.name,
-      key: [best(tickets, rank) === 0 ? 0 : 1, best(tickets, order.placeOf), begun.has(name) ? 0 : 1, best(tickets, rank), tickets.some(({ id }) => BUG.test(id)) ? 0 : 1, -waitedOn(name, tickets), -askedOn(tickets), best(tickets, ({ since }) => since), name],
+      part: plan.nameOf(best(tickets, plan.placeOf)),
+      key: [best(tickets, rank) === 0 ? 0 : 1, best(tickets, plan.placeOf), begun.has(name) ? 0 : 1, best(tickets, rank), tickets.some(({ id }) => BUG.test(id)) ? 0 : 1, -waitedOn(name, tickets), -askedOn(tickets), best(tickets, ({ since }) => since), name],
     }))
     .toSorted(byKey);
-  const unready = open.filter((ticket) => !ticket.aside && !ticket.agent && (!ticket.go || ticket.isHeld) && !isFinished(ticket, folder));
-  return { line, held: free.filter(({ waitsOn }) => waitsOn.length > 0), gaps: gapsOf(order, unready, new Set([...parents.keys(), ...all.flatMap(namesOf)])) };
+  const isUnready = (ticket) => !ticket.aside && !ticket.agent && (!ticket.go || ticket.isHeld) && !isFinished(ticket, folder);
+  const says = saysOf(plan, open, waiting.filter(({ agent }) => !agent), isUnready, new Set([...parents.keys(), ...all.flatMap(namesOf)]));
+  return { line, held: free.filter(({ waitsOn }) => waitsOn.length > 0), says };
 }
 
 // The same on the flow, where each ticket stands by itself. What is held back says whether it waits on the director.
 function flowOf(folder, config) {
   const tree = treeOf(folder);
-  const { free, held } = openWork(tree, folder);
+  const work = openWork(tree, folder);
   const open = [...tree.values()].filter(({ isOver }) => !isOver);
-  const order = orderOf(folder, open, (ticket) => ticket.line, ({ waitsOn }) => waitsOn);
+  const plan = holdTo(folder, open, (ticket) => ticket.line, ({ waitsOn }) => waitsOn);
+  const [free, held] = [work.free, work.held].map((tickets) => tickets.filter((ticket) => plan.isIn(ticket) && !plan.stopOf(ticket)));
   const begun = new Set([...tree.values()].filter(({ done }) => done).map(({ line }) => line.at(-1)));
   const line = free
     // A part is asked for with the ask it stands under.
@@ -147,27 +182,28 @@ function flowOf(folder, config) {
       name: ticket.id,
       tickets: [ticket],
       branches: begunOn(config).get(ticket.id) ?? [],
-      isNow: rank(ticket) === 0,
-      first: order.steps[order.placeOf(ticket)]?.name,
-      key: [rank(ticket) === 0 ? 0 : 1, order.placeOf(ticket), begun.has(ticket.line.at(-1)) ? 0 : 1, rank(ticket), BUG.test(ticket.id) ? 0 : 1, -ticket.setsFree.length, -ticket.askedOn, ticket.since, ticket.id],
+      part: plan.nameOf(plan.placeOf(ticket)),
+      key: [rank(ticket) === 0 ? 0 : 1, plan.placeOf(ticket), begun.has(ticket.line.at(-1)) ? 0 : 1, rank(ticket), BUG.test(ticket.id) ? 0 : 1, -ticket.setsFree.length, -ticket.askedOn, ticket.since, ticket.id],
     }))
     .toSorted(byKey);
   const nameOf = (id) => (tree.get(id)?.done ? `${id} (the director)` : id);
-  const gaps = gapsOf(order, open.filter((ticket) => !ticket.aside && !ticket.done && (!ticket.go || ticket.isHeld)), new Set(tree.keys()));
-  return { line, gaps, held: held.map((ticket) => ({ name: ticket.id, tickets: [ticket], waitsOn: ticket.waitsOn.map((id) => ({ id: nameOf(id) })) })).toSorted((one, other) => one.name.localeCompare(other.name, 'en', { numeric: true })) };
+  const isUnready = (ticket) => !ticket.aside && !ticket.done && (!ticket.go || ticket.isHeld);
+  const says = saysOf(plan, open, [...work.free, ...work.held], isUnready, new Set(tree.keys()));
+  return { line, says, held: held.map((ticket) => ({ name: ticket.id, tickets: [ticket], waitsOn: ticket.waitsOn.map((id) => ({ id: nameOf(id) })) })).toSorted((one, other) => one.name.localeCompare(other.name, 'en', { numeric: true })) };
 }
 export const inLine = (folder, config) => workOf(folder, config).line;
 
-// What keeps the director's order from filling the free builder places, in a line each.
-function gapLines({ line, gaps: { isBare, hasSteps, unready, unfiled } }, free, places) {
-  const ready = line.filter(({ first }) => first !== undefined).length;
-  const more = unready.length > NAMED ? ` and ${unready.length - NAMED} more` : '';
+// What the plan says beside the line, in a line each: what keeps it from filling the free builder places.
+function planLines({ line, says: { isBare, isOver, unready, unfiled } }, free) {
+  const ready = line.filter(({ part }) => part !== undefined).length;
   return [
-    ...(isBare ? ["First in the roadmap names no log entry of the director's, so it counts for nothing."] : []),
-    ...(hasSteps && ready < free && unready.length > 0 ? [`What comes first has ${ready} ready for ${free} free builder ${places === 1 ? 'place' : 'places'}. Make ready next: ${unready.slice(0, NAMED).join(', ')}${more}`] : []),
+    ...(isBare ? [`${GOES_NOW} in the plan names no log entry of the director's, so it holds nothing.`] : []),
+    ...(isOver ? ["Nothing of the plan is left open. Write its next parts from the phase's goal, and tell the director."] : []),
+    ...(ready < free && unready.length > 0 ? [`The plan has ${ready} ready for ${free} free builder ${free === 1 ? 'place' : 'places'}. Make ready next: ${someOf(unready)}`] : []),
     ...unfiled.map((name) => `${name} names nothing that is filed. File its first tickets.`),
   ];
 }
+const someOf = (ids) => `${ids.slice(0, NAMED).join(', ')}${ids.length > NAMED ? ` and ${ids.length - NAMED} more` : ''}`;
 
 // The lines that show the branches that wait to land.
 export const list = (found) => found.map(({ branch, tickets }) => `- ${branch}: ${tickets.join(', ')}`).join('\n');
@@ -199,7 +235,7 @@ export function freePlaces(folder, config) {
   const work = workOf(folder, config);
   const line = work.line.slice(0, free);
   const next = line.length > 0 ? [`${free} of ${places} builder places ${free === 1 ? 'is' : 'are'} free, and next in line:\n${line.map(lineOf).join('\n')}`] : [];
-  return [...next, ...gapLines(work, free, places)].join('\n');
+  return [...next, ...planLines(work, free)].join('\n');
 }
 
 // What came back after it was done: each landed ticket with its reworks still open.
@@ -209,9 +245,9 @@ export function cameBackOf(folder) {
 }
 
 // The line that shows one place in the order.
-export function lineOf({ name, tickets, branches, first }, index) {
+export function lineOf({ name, tickets, branches, part }, index) {
   const notes = [
-    ...(first ? [`first: ${first}`] : []),
+    ...(part ? [`for: ${part}`] : []),
     ...(tickets.length > 1 || tickets[0].id !== name ? [tickets.map(({ id }) => id).join(', ')] : []),
     ...(tickets.some(isLarge) ? [`cut it first: ${tickets.filter(isLarge).map(({ id, size }) => `${id} is ${size ?? 'of no size'}`).join(', ')}`] : []),
     ...(askedOn(tickets) > 1 ? [`asked on ${askedOn(tickets)} days`] : []),
@@ -224,16 +260,17 @@ export function lineOf({ name, tickets, branches, first }, index) {
 // Prints the line, with what lands first above it, and what is held back and what came back below it.
 function printLine(folder, config) {
   const work = workOf(folder, config);
-  const { line, held } = work;
-  const places = placesOf(config);
-  const gaps = gapLines(work, places - buildersAtWork(folder, config).size, places);
+  const { line, held, says } = work;
+  const plan = planLines(work, placesOf(config) - buildersAtWork(folder, config).size);
   const cameBack = cameBackOf(folder);
   const found = landsFirst(config);
   const parts = [
     ...(found.length > 0 ? [`Lands first:\n${list(found)}`] : []),
     ...(line.length > 0 ? [line.map(lineOf).join('\n')] : []),
-    ...(gaps.length > 0 ? [gaps.join('\n')] : []),
+    ...(plan.length > 0 ? [plan.join('\n')] : []),
     ...(held.length > 0 ? [`Held back:\n${held.map(heldLineOf).join('\n')}`] : []),
+    ...(says.stopped.length > 0 ? [`Does not start:\n${says.stopped.map(({ name, tickets }) => `- ${name}: ${tickets.join(', ')}`).join('\n')}`] : []),
+    ...(says.outside.length > 0 ? [`Outside the plan: ${someOf(says.outside)}`] : []),
     ...(cameBack.length > 0 ? [`Came back after it was done:\n${cameBack.map(({ id, tickets }) => `- ${id}: ${tickets.join(', ')}`).join('\n')}`] : []),
   ];
   console.log(parts.join('\n\n') || 'Nothing with its go waits for a builder.');

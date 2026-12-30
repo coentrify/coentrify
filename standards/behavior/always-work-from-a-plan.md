@@ -12,6 +12,7 @@ A plan in a file lets any other session or agent continue from where the previou
 
 - In a project, all work follows the project's workflow.
 - Read the workflow before starting any project work, every session.
+- What goes now and what does not start stand on one page the entry point loads ([The Plan Page](the-plan-page.md)). No summary and no memory of a session stands in for the page.
 - Outside a project, the plan is a file of its own.
 
 ### Working From The Plan

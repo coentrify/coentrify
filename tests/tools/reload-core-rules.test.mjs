@@ -75,3 +75,11 @@ test('a Core Rule past the cap is named by its path, never printed cut', () => {
   assert.doesNotMatch(result.output, /# Big/);
   assert.match(result.output, /- standards\/behavior\/big\.md\n- standards\/behavior\/one\.md\n/);
 });
+
+test('the plan is printed before the first rule, and named first where it is past the cap', () => {
+  const plan = 'docs/development/plan.md';
+  project = new Project().stage({ 'standards/overview.md': INDEX, ...RULES, [plan]: '# Plan\n\n## What Does Not Start\n\n- No new feature\n' });
+  assert.match(project.run('reload-core-rules.mjs').output, /^# Plan[\s\S]*No new feature[\s\S]*# One/);
+  project.write(plan, `# Plan\n\n${'x'.repeat(10_000)}\n`);
+  assert.match(project.run('reload-core-rules.mjs').output, /not printed here[\s\S]*- docs\/development\/plan\.md\n- standards\/behavior\/one\.md/);
+});

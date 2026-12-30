@@ -69,7 +69,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Prototype Mode Is Speed First](prototype-mode-is-speed-first.md) - prototyping means speed: no tests, kept apart from the product's code, run it and share the link
 - [Quality Has A Number](quality-has-a-number.md) - a quality no code can measure is scored beside an accepted thing, the director's verdicts set the bar, and a product keeps one even level
 - [Regular Layered Gap Analysis](regular-layered-gap-analysis.md) - walk the doc, spec, test and code layers both ways. Rules against the code too
-- [Reload The Standards After Compacting](reload-the-standards-after-compacting.md) - after a compaction, read the Core Rules again, by a hook where the agent has one
+- [Reload The Standards After Compacting](reload-the-standards-after-compacting.md) - after a compaction, read the Core Rules and the plan again, by a hook where the agent has one
 - [Research What No Standard Covers](research-what-no-standard-covers.md) - a kind of work nothing covers is researched, proven on a few and written down, and filed where it would help others
 - [Review Changes Before Reporting Done](review-changes-before-reporting-done.md) - before claiming done, check the relevant standards and surface changes you did not make
 - [Review Every Capture Before Reporting](review-every-capture-before-reporting.md) - read every capture for regressions, caption match and unintended shapes, and a motion in every frame. A picture named after a state is saved only in that state
@@ -89,6 +89,8 @@ The Behavior standards: how an agent works and what an agent checks.
 - [The Check-Up: The History](the-check-up-the-history.md) - what the log, the commits and the records show over time: asks nobody answered, remarks that came back, and repairs of repairs
 - [The Check-Up: What To Look For](the-check-up-what-to-look-for.md) - kinds with no reference, screens nobody designed, tests that catch nothing, work and asks that got missed, and what costs time
 - [The Events Come Before The Lines](the-events-come-before-the-lines.md) - a story, a scene or a tour is agreed event by event, then how it is shown, then its words
+- [The Plan Page](the-plan-page.md) - what goes now and what does not start, on one short page the entry point loads, so no compaction loses it, and a gate that holds each start against it
+- [The Plan Page: Changing It](the-plan-page-changing-it.md) - the page changes in the turn the director speaks, an older rule that says otherwise leaves with it, and a wish in between waits
 - [The Quality Of The Question](the-quality-of-the-question.md) - an answer is as good as its question. Suspect the question first, and ask a vector question over a binary one
 - [The Test Comes Before The Work](the-test-comes-before-the-work.md) - the designer writes each criterion with the way to try it, before the build, and the tester judges by it alone
 - [The Whole Is Looked At](the-whole-is-looked-at.md) - an overview video of the whole product with every release, and in between a look as deep as the change reaches
