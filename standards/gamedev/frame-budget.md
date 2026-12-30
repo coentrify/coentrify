@@ -31,6 +31,7 @@ A budget per system names where a slow frame went, and measuring only at its sta
 
 ## Related
 
+- [The Canvas Has A Pixel Budget](../browser-games/the-canvas-has-a-pixel-budget.md)
 - [Fast By Design](fast-by-design.md)
 - [Profile Before Optimizing](profile-before-optimizing.md)
 - [Game Phases: Development](game-phases-development.md)

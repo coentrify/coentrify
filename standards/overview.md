@@ -30,6 +30,7 @@ Every module has an overview of its own standards.
 - [Angular](angular/overview.md) - rules for Angular
 - [Architecture](architecture/overview.md) - patterns that cut across a codebase
 - [Behavior](behavior/overview.md) - how an agent works and what an agent checks
+- [Browser Games](browser-games/overview.md) - what holds for a game that runs in a browser, whatever draws it
 - [Code](code/overview.md) - rules that hold in any language
 - [Commits](commits/overview.md) - how work is committed
 - [Docs](docs/overview.md) - documentation rules and templates
@@ -47,6 +48,7 @@ Every module has an overview of its own standards.
 - [Steam](steam/overview.md) - shipping a game on Steam
 - [Simple Workflow](simple-workflow/overview.md) - the work tracked in flat lists
 - [Tests](tests/overview.md) - test design
+- [Three.js](threejs/overview.md) - what holds for the three.js library alone
 - [Tickets Workflow](tickets-workflow/overview.md) - the work tracked in tickets
 - [Tooling](tooling/overview.md) - development tools
 - [TypeScript](typescript/overview.md) - rules for TypeScript

@@ -16,7 +16,7 @@ The system learns. With every fix more is automated, and the project becomes mor
 
 Standards come in modules. A module holds the standards on one subject, such as Behavior, Docs or Tests. The [overview](standards/overview.md) lists every module and its standards.
 
-A module joins once a project has proven its standards: a framework, an engine, a kind of product.
+A module joins once a project has proven its standards: a framework, an engine, a kind of product. A module can also join ahead of its first project, from official sources and test runs, and its overview then says that no project has proven it yet.
 
 A standard for one kind of project says so in its title. Where a title cannot, a `Relevant for:` line under the rule names the kind of project, and the overview line repeats it.
 

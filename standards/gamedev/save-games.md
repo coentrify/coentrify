@@ -27,6 +27,7 @@ A lost save takes hours of play at once, and few players start again.
 
 ## Related
 
+- [Browser Saves](../browser-games/browser-saves.md)
 - [Generated Worlds](generated-worlds.md)
 - [Devbox](devbox.md)
 - [Checks Run The Shipped Build](checks-run-the-shipped-build.md)

@@ -21,6 +21,8 @@ A scene drawn one object at a time, or one that loads in the middle of play, hit
 
 ## Related
 
+- [Three.js Compiles For What It Draws Into](../threejs/threejs-compiles-for-what-it-draws-into.md)
+- [Files Unpack In Memory](../browser-games/files-unpack-in-memory.md)
 - [Fast By Design](fast-by-design.md)
 - [Levels Of Detail](levels-of-detail.md)
 - [Frame Budget](frame-budget.md)

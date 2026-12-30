@@ -28,6 +28,7 @@ The director's focus stays unbroken.
 
 ## Related
 
+- [What An Automated Browser Hides](../browser-games/what-an-automated-browser-hides.md)
 - [Own Ports, Own Processes](../behavior/own-ports-own-processes.md)
 - [Use The E2E Pipeline For Browser Probing](../e2e/use-the-e2e-pipeline-for-browser-probing.md)
 - [Walk The User's Journey](../ui/walk-the-users-journey.md)
