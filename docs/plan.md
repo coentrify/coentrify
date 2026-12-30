@@ -20,7 +20,6 @@ What stands next, after 0.12.14.
 
 - A base script reads the attack and the loudness of each interface sound ([524](https://github.com/coentrify/coentrify/issues/524)).
 - A bug's branch that adds a new asset, a new component or a page of its kind is refused, with the hint to give the new thing a ticket.
-- The landing script names a long check run under way on another branch before it lands one.
 - A base script ranks the files by how often they changed times how long the checks they picked ran.
 
 ## The Thought Walk

@@ -54,7 +54,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration
 - [Incremental Pacing: What Keeps The Player Going](incremental-pacing-what-keeps-the-player-going.md) - steps felt as a share, prices in minutes, and a grind as a fault in the pacing
 - [Placing Feedback Starts From The Least](placing-feedback-starts-from-the-least.md) - for a game in which the player places things: the thing stands where the player points, and a mark only on what is wrong
-- [Wayfinding](wayfinding.md) - for a world the player finds the way in: paths, edges, districts, nodes and landmarks, strong and clear, after Kevin Lynch. A sketch-map test after a playtest checks it
+- [Wayfinding](wayfinding.md) - for a world the player finds the way in: paths, edges, districts, nodes and landmarks, strong and clear, after Kevin Lynch. An edge of the world that holds something, and a sketch-map test after a playtest
 - [Weighing A Game](weighing-a-game.md) - `coentrify weigh` reads a game's choices as a whole, at the Game Design gate and before Release: a cost nothing answers, choices that pull against each other, choices left unmade
 - [Weighing A Mechanic](weighing-a-mechanic.md) - is it honest, is it any good, and which good idea sits in a bad example
 - [Weighing A Mechanic: Bad Examples](weighing-a-mechanic-bad-examples.md) - known mechanics by what their trick pulls at, each with the good idea in it and an honest form
@@ -108,6 +108,8 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 
 - [3D Model Review](3d-model-review.md) - the sweeps a 3D model passes past its stand-in, by its builder and in review: its views, a rigged model's skeleton before its skin, its parts against their references, its joints, its round and small parts, and its faces
 - [3D Model Review: Build Checks](3d-model-review-build-checks.md) - the checks a model build runs by code: a shared model diffed against its own change alone, the mesh audit with its budget, and the export round trip into the engine
+- [A Model Is Measured Against Its Reference](a-model-is-measured-against-its-reference.md) - for a 3D model built after a reference picture: one view first, then the outline, the proportions and what a change touched, and what each measure misses
+- [A Model Is Measured Against Its Reference: The Rounds](a-model-is-measured-against-its-reference-the-rounds.md) - for a 3D model built after a reference picture: the same views each round, the worst few places up close, a number of rounds set before, and views kept out until the end
 - [Asset Layers](asset-layers.md) - assets decided in layers like a feature: the style, the blueprint of a type, the traits of an asset, its spec, its sheet and its files, one dimension at a time. One style connects every list, and every asset is checked in a test world before it is placed
 - [Asset Layers: Parts And Stand-Ins](asset-layers-parts-and-stand-ins.md) - a flat part in named options, a real-world part from its real measures, and a stand-in that stays rough
 - [Asset List Template](asset-list-template.md) - the design of an asset type in a folder: its overview, blueprint and config, the parts its assets share and a page per model, a family nesting its kinds, and how an asset is made in the workspace docs
@@ -166,6 +168,8 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 ### Engine And Performance
 
 - [A Crash Leaves A Report](a-crash-leaves-a-report.md) - for a game played outside the team: a log as it runs, a next start that notices, a report sent on the player's yes, and a long run that finds leaks
+- [A World Remembers](a-world-remembers.md) - for a world whose places unload while the player is away: a small world first, each change kept under a name that holds, and a door that is still open on the way back
+- [A World Remembers: Loading And Unloading](a-world-remembers-loading-and-unloading.md) - for a world larger than what is loaded at once, or one that may become so: whole or in pieces by its measured memory, a safe swap, and no shaking far from the origin
 - [Deterministic Simulation](deterministic-simulation.md) - the simulation plays the same from one seeded scenario: a fixed step, a fixed order, real units near the origin, and a check that runs it twice
 - [Fast By Design](fast-by-design.md) - from the First Playable on, a game is built fast by design: no allocation in the frame loop, data laid out as it is walked, bitmasks for flag sets, a spatial partition, work only on what changed, batched drawing and nothing loaded during play
 - [Fast By Design: Drawing And Loading](fast-by-design-drawing-and-loading.md) - draw calls batched and instanced, the unseen culled, and everything loaded, compiled and converted ahead of play
@@ -174,6 +178,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Navigation](navigation.md) - a navigation mesh per size class, built from the collision, with links for jumps and doors, rebuilt where the level changes
 - [Profile Before Optimizing](profile-before-optimizing.md) - an optimization, from Alpha on, starts from the profiler's hot spot, one change at a time, with the numbers before and after in the Done part
 - [Save Games](save-games.md) - for a game that keeps progress between sessions: a versioned format with migrations, a write that a crash cannot break, a backup, and an old save of every release in the tests
+- [Save Games: A Folder A Sync Reaches](save-games-a-folder-a-sync-reaches.md) - for a game whose saves a sync service or a player's own hand can reach: random names, a count that says which is newer, nothing written over, and a test of random histories
 
 ### Proof
 

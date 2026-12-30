@@ -15,6 +15,13 @@ A record typed by hand holds the fields it had that day. A field added later bre
 - A record from outside the product, such as an old save or an API's answer, stays a sample of the real thing, and no constructor makes it ([Test The System Behind A Mock](test-the-system-behind-a-mock.md#sample-output)).
 - A project's lint can refuse a literal in a test that holds several fields of a known record, naming the record's constructor. The project lists the records that count.
 
+## The Id
+
+- A case reads the id the product gave a record, off what made it or off the store, and never writes down the one it expects. A plain `1` looks like any other number, and every case that holds it fails the day ids are given another way.
+- One helper beside the test setup gives that id, such as "the record this case made".
+- A case about the id itself, such as its length or that two differ, is the only one that names its shape.
+- A cheap trial: the function that gives the ids gives others in a scratch copy, and only the cases about the id fail.
+
 ## Example
 
 A test of an overdue invoice makes the invoice the way the shop does, then sets its due date. The test never types the whole invoice.

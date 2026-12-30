@@ -22,6 +22,7 @@ A world that moves, sounds and answers the player's actions holds the player's a
 
 - [Alive World, Static Actions](../gamedev/game-design-laws-ui.md#alive-world-static-actions) - a world that moves feeds the senses, and the player is in it
 - [The World Reacts](../gamedev/game-design-laws-world.md#the-world-reacts) - a world the player's actions change
+- [A World Remembers](../gamedev/a-world-remembers.md) - a change that stays keeps the place one the player can change
 - [No Artificial Gates](../gamedev/game-design-laws-world.md#no-artificial-gates) - a wall the world does not explain breaks the sense of being there
 - [Made Or Taken, It Fits The Blueprint](../gamedev/game-design-laws-own-style.md#made-or-taken-it-fits-the-blueprint) - assets from one blueprint share a coherent vibe
 - [Dequantization](../gamedev/game-design-laws-own-style.md#dequantization) - copies that vary read as made and lived in

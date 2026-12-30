@@ -9,6 +9,13 @@ The base script that prints the work that waits for a builder in the order it is
 - A project that needs an order of its own marks `next-work` as `customized` under `checks` in `coentrify.json`. An update then reports each change to the base script.
 - The cases under The Check run against the base script in coentrify's own tests.
 
+## The Free Places
+
+- `--free` prints how many builder places are free, such as `2 of 3 builder places are free`, and as many of the first in line. A landing prints it among its last lines ([Landing](landing.md#merge)), since a place falls free there.
+- A builder at work counts by its ticket, the way the gate counts ([Ready Work Gate](ready-work-gate.md#how-many)). A builder that thinks or writes runs nothing a list of processes could show.
+- Nothing shows while every place is taken, while nothing is in line, or while finished work waits to land, since no builder starts then.
+- The line only tells, and refuses nothing. Fewer builders can be right.
+
 ## What Is In Line
 
 - A ticket outside the archive with its go, no Done part written on the trunk, no Proof in the working tree or on any branch, no agent, no `aside`, no Question and no To Refine.
@@ -66,6 +73,8 @@ The base script that prints the work that waits for a builder in the order it is
 - A `feat` commit marks its ticket until the trunk holds a commit with the same subject.
 - A ticket that landed or was archived before Done parts held a Proof is out of the line, and what waits on it comes free.
 - An empty line says that nothing waits.
+- With `builders` at 3, one ticket at a builder and three ready ones, `--free` prints two free places and the first two tickets. With three builders at work, with nothing ready, and with a finished branch that waits, it prints nothing.
+- One builder with two tickets takes one place.
 - With 80 tickets waiting and 400 branches, each off the trunk at another commit, the line and the gate's answer each come within five seconds. The ten tickets finished on a branch are left out.
 - A ticket its branch finished and moved to another folder is left out.
 - With a git that answers slowly the script says what it reads, and with a fast one it says nothing.

@@ -37,6 +37,7 @@ A model's finish lives in its joints, its round parts and its small parts, which
 
 ## Related
 
+- [A Model Is Measured Against Its Reference](a-model-is-measured-against-its-reference.md)
 - [3D Model Review: Build Checks](3d-model-review-build-checks.md)
 - [2D Visual Design](2d-visual-design.md)
 - [Asset Layers](asset-layers.md)

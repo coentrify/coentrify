@@ -27,9 +27,11 @@ A generated world saved whole grows with every step the player takes, and one wh
 
 - A test builds the same chunks in two orders and fails on any difference.
 - A test saves a world with a change, reloads it and fails on any chunk that differs from before the save.
+- A change also stands after its chunk has unloaded and loaded again in one session ([A World Remembers](a-world-remembers.md#the-check)).
 
 ## Related
 
+- [A World Remembers: Loading And Unloading](a-world-remembers-loading-and-unloading.md)
 - [Design By Decomposition](../behavior/design-by-decomposition.md)
 - [Fast By Design](fast-by-design.md)
 - [Levels Of Detail](levels-of-detail.md)

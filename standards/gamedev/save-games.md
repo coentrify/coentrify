@@ -15,6 +15,7 @@ A lost save takes hours of play at once, and few players start again.
 - A save from a newer version than the game knows is left untouched, and the player is told.
 - A save is written to a temporary file, flushed, and renamed over the old one, so a crash leaves the old save whole.
 - The save before the last stays beside it as a backup.
+- A folder a sync service reaches changes in ways the game never made ([Save Games: A Folder A Sync Reaches](save-games-a-folder-a-sync-reaches.md)).
 - A load checks the file whole, such as by a checksum, and a damaged one is kept aside and the backup loaded, with a word to the player.
 - What belongs together is saved together, such as the coins paid and the thing bought, so a crash between the two never takes one and leaves the other out.
 - A save never waits for the network, such as for a copy in the cloud or a message to the studio.
@@ -31,6 +32,8 @@ A lost save takes hours of play at once, and few players start again.
 
 ## Related
 
+- [Save Games: A Folder A Sync Reaches](save-games-a-folder-a-sync-reaches.md)
+- [A World Remembers](a-world-remembers.md)
 - [Browser Saves](../browser-games/browser-saves.md)
 - [Generated Worlds](generated-worlds.md)
 - [Devbox](devbox.md)

@@ -16,6 +16,7 @@ A scene drawn one object at a time, or one that loads in the middle of play, hit
 ## Loading
 
 - Nothing loads during a frame of play: a level, a sound or a texture loads ahead, streamed in the background.
+- Whether a world is loaded whole or in pieces is read off its memory on the smallest device ([A World Remembers: Loading And Unloading](a-world-remembers-loading-and-unloading.md#whole-or-in-pieces)).
 - Shaders are compiled and warmed before play starts, so a first effect never hitches.
 - What is used for the first time in play, such as an effect, a weapon or a menu, was used once behind the loading screen. The cold run of the [Frame Time Check](../../tools/specs/frame-time-check.md) proves it.
 - The time from the start to play has a budget in the workspace docs, measured with empty caches on the slowest target.

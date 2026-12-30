@@ -15,6 +15,7 @@ A budget per system names where a slow frame went, and measuring only at its sta
 ## The Benchmark Scene
 
 - A game has a benchmark scene: its heaviest scene, seeded, such as the most enemies, effects and props at once, run through the Quiet Runner ([Quiet Runner](../../tools/specs/quiet-runner.md)).
+- The heaviest view of a large world is found by code, never guessed: the camera stands at marked places across the world, turns a full circle at each, and the slowest views are listed with their place.
 - A headless run draws nothing, so it times the game's own code alone, such as update and physics.
 - A drawn run, with no window and no wait for the display's refresh, times drawing, the graphics card's time apart from the processor's.
 - A run is judged by its slowest frames, the 99th percentile and the worst frame, never by the average ([Smooth At Any Frame Rate](game-design-laws-quality.md#smooth-at-any-frame-rate)).

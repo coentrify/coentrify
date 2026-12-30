@@ -13,6 +13,7 @@ A level drawn by eye looks right from above. A door is then too low, a stair too
 - The body's numbers stand in one place: its width, its height, the height of its eyes, the highest step, the steepest slope, the jump's height and reach, and its speed walking and running.
 - An opening, a corridor, a stair, a gap to jump and a cover to hide behind each get their size from those numbers, with room to spare.
 - A path the player has to stay on, such as a ledge, a bridge or a track, is as wide as the speed it is meant for: twice as wide is taken about twice as fast.
+- With a camera that follows behind the body, an opening and a room have room for the camera too, so a door never pushes the view into the back of the head.
 - What the player works at or stands under is judged through the player's own camera as well ([Judged At The Eye](asset-layers-parts-and-stand-ins.md#judged-at-the-eye)).
 - A distance is given in seconds of walking, never in meters alone.
 - A change to the body's numbers holds every level against them again.

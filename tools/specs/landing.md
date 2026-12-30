@@ -45,6 +45,11 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A branch with no worktree of its own whose added lines embed no video lands, such as a coentrify update's from the main checkout.
 - The merge refuses a branch where the last run of a check on its tip's tree failed, naming the check and its log. A pass after it on that tree takes the failure away, and a failure on an older tree of the branch holds nothing up.
 - The merge refuses a branch where a check its change picks has no pass on the branch's tree and none that carries, naming the check and the command that runs it. A check that never ran is missing, and missing is never passed.
+- The merge refuses a branch whose change would cost another branch its long run: main's new change, with this branch landed, would pick a slow check the other one is playing now, or has passed on its tip without having landed. The picking is the one that decides whether a pass carries.
+- The refusal names the other branch, the checks it would lose and the minutes they took, or have run so far. The ways on are to land the other branch first, or to land the two as one ([Parallel Agents: Joint Landings](../../standards/tooling/parallel-agents-joint-landings.md)).
+- Of two branches that would each cost the other its run, the one whose run began first lands, so the two never hold each other back.
+- `--over <branch> "<reason>"` lands past the other branch, and the record keeps the reason. The flag without a reason refuses.
+- A run whose process is gone holds nobody back, and neither does a branch whose ticket is set aside. A run writes its branch, its checks, its process and its start beside the record when it starts.
 - `--past <check> "<reason>"` lands past one named check on the director's word, whose log entry the reason names. The landing prints the check and the reason, and the record keeps both. The flag without a reason refuses.
 - After the merge the script prints one of two lines: the checks that passed on the landed tree, from the main checks' record, or that the tree is new.
 - The records are the files under `docs/records/` and `docs/tickets/`. The script lands with the records open in the main checkout, and leaves them untouched.
@@ -60,6 +65,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A copy clones where the disk allows, through the system's own copy, `cp -c` say: a runtime's file copy can write every byte on a disk that clones.
 - Each script ends with its exit code as soon as it prints its last line, its event loop drained, never by `process.exit()` ([A Script Ends As Its Event Loop Drains](../../standards/scripts/a-script-ends-as-its-event-loop-drains.md)).
 - Before its last line the script prints the one question of the look back: what went wrong on the way that no step caught ([Work Ends With A Look Back](../../standards/behavior/work-ends-with-a-look-back.md))?
+- Above its last line the script prints what `next-work.mjs --free` says: the free builder places and the ready tickets that could take them ([Next Work](next-work.md#the-free-places)).
 - The script's last line names the steps that follow, in order: the builder's session ended, then the cleanup script's command for the branch ([Cleanup](#cleanup)). For a branch with no worktree of its own, the cleanup deletes the branch alone.
 
 ## Main Checks
@@ -187,6 +193,10 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A merge of a branch whose browser check failed on its tip's tree refuses, naming the check and its log, and lands once a later run of the check passed there. A failure on an older tree of the branch refuses nothing.
 - A merge of a branch refuses where a check its change picks never ran on its tree, with an empty record and with a run stopped halfway, naming the check and its command.
 - The same branch lands with `--past` naming the check and a reason, the landing printing both, and refuses with `--past` and no reason.
+- While branch A plays its long run, a merge of branch B, which changes a file that run reaches, refuses with A's name, its checks and their minutes. A merge of branch C, which changes a page, lands. Once A's run is stopped, B lands.
+- With the runs of A and B both passed and each reaching the other's change, the one whose run began first lands, and the other refuses until then.
+- B lands with `--over A` and a reason, which the record keeps, and refuses with `--over A` alone.
+- A merge with one builder at work, `builders` at 3 and two ready tickets prints two free places and both tickets, and with three builders at work prints no such line.
 - A merge of a branch whose ticket has a Done part with a Proof lands, a debt ticket archived in its landing commit included. The Done part holds no lesson, and the merge prints the one question.
 - A merge of a branch whose ticket has no Done part, or a Done part with no Proof, refuses, naming The Done Part and the fix, and main is as it was. A commit scoped to a story's id asks for no Done part.
 - `--ready` on a branch whose ticket has no Done part and whose line embeds a video with no worktree names both refusals and exits 1, with no check run and nothing written, a check that never ran left unnamed. The flag exits 0 once both are mended.

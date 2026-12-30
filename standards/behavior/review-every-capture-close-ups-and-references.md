@@ -14,6 +14,7 @@ A whole view and a description hide what a close-up compared with its reference 
 ## A Reference
 
 - A reference is an image, compared with the capture at the same view and scale. A written description or a set of numbers never stands in for it.
+- Where a model and its reference show one view, code finds the places to look at ([A Model Is Measured Against Its Reference](../gamedev/a-model-is-measured-against-its-reference.md)).
 - Every capture and every reference stays a still of its own, never composed into one, since a compound still shrinks each picture in it and its labels crowd the zoom.
 - A builder takes a before and an after of every change in what is seen, as two stills, each titled in its caption and its file name: the thing, the view, before or after, the variant, and example for a reference.
 - The builder and the review compare the before with the after. The director is shown the after ([The Done Part](../tickets-workflow/the-done-part.md)).

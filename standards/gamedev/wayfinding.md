@@ -27,6 +27,14 @@ A player who can read the world finds the way without a minimap or an arrow, so 
 - In a greybox playtest, ask which landmarks the player found the way by. Where there are none, add a distant landmark.
 - The sketch-map test: after a playtest, the player draws the map from memory. What is forgotten is weak, and what is drawn first works ([Playtest Files](../records/playtest-files.md)).
 
+## The Edge Of The World
+
+- Some players walk away from the marked road first, so the edge of the world is built and tried early.
+- The edge is a thing of the world, such as a sea, a cliff or a snowed-in pass ([No Artificial Gates](game-design-laws-world.md#no-artificial-gates)).
+- What stands beyond it reads as beyond it, such as across open water, since a player walks toward whatever looks within reach.
+- The edge holds a small find and a way that leads back in, so the walk was worth it. The busy places stay near the center ([Contrast](game-design-laws-world.md#contrast)).
+- Code follows the whole border, and fails where the body gets out, or stops at nothing that is drawn.
+
 ## Related
 
 - [Game Phases: Design](game-phases-design.md)
