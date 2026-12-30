@@ -72,5 +72,5 @@ A project's agent builds the tools the specs describe in the project's own stack
 - [Frame Time Check](specs/frame-time-check.md) - runs a game's benchmark scene and holds its slowest frames to the frame budget, per system, in a landing's main checks from Alpha on
 - [Planes Audit](specs/planes-audit.md) - stops every model build on two faces in one plane, and names the two parts and the plane
 - [Steady Cases Check](specs/steady-cases-check.md) - refuses a fixed wait, a random number a case leaves free and a browser case's read of the runner's clock
-- [Suite Budget](specs/suite-budget.md) - fails a whole browser run past the time budget the testing doc names, and names the fix
+- [Suite Budget](specs/suite-budget.md) - fails a whole browser run past the time budget the testing doc names, names the fix, and leaves the time open where other work ran beside it
 - [Quiet Runner](specs/quiet-runner.md) - runs a project's engine for an agent headless or with no window, muted, with captures and suites side by side as far as the machine holds them, so the director's screen and keyboard stay theirs, with a hook that refuses an engine run outside it

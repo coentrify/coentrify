@@ -21,6 +21,13 @@ A conductor that gives every new wish a builder at once ends the evening with ma
 - One branch at a time plays its full run, and its landing follows at once.
 - While that run plays, only what the run does not reach lands, such as a docs commit, so the run still counts when it ends.
 - Two branches already in their long runs land as one ([Parallel Agents: Joint Landings](../tooling/parallel-agents-joint-landings.md)).
+- A run that measures time, such as a frame time check, has the machine alone. The conductor names whose run it is, and each brief for an agent that starts meanwhile says what may not run beside it, such as a build, a suite or a packaged app, and until when.
+
+## A Refusal Is Read
+
+- What can refuse a landing without a run, such as a missing page, is asked before the long run starts, with the merge script's `--ready` ([Landing](../../tools/specs/landing.md#merge)).
+- An agent's own script that rebases, tests and asks for a landing stops at a gate's first refusal, and the refusal's words are the script's last line.
+- A long run plays again only once somebody has read why the last one did not count, since no second run writes a missing page ([Stuck Means An Earlier Step](../behavior/stuck-means-an-earlier-step.md#noticing-it)).
 
 ## Related
 

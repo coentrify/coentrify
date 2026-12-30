@@ -50,6 +50,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - The records are the files under `docs/records/` and `docs/tickets/`. The script lands with the records open in the main checkout, and leaves them untouched.
 - The script refuses while a merge is in progress, with a staged change, with a tracked change outside the records, with an open record the branch changes too, off the main branch, without exactly one branch named, and with a message whose scope is not a story's or a ticket's id.
 - The script takes a lock first, and refuses while another merge holds it, so two merges never run at once.
+- `--ready <branch>` prints every refusal the merge would give that no run of a check settles, such as a ticket with no Done part, all of them at once. The flag takes no lock, writes nothing, and exits 1 where there is one. A builder asks before its long run ([Ready Work Goes First](../../standards/tickets-workflow/ready-work-goes-first.md#a-refusal-is-read)).
 - After the merge, each ignored video the main tree lacks is copied from the branch's worktree, and the landing names it.
 - A video the main tree holds with other content is replaced only when the landed pages embed it, since the branch then took it again for its own ticket. Any other video stays the main tree's, named.
 - A generation step writes git-ignored data from tracked inputs, such as a terrain generator that writes heights from a world file, or the engine's import of its assets. The settings name each step: its command, its folder and the tracked inputs it reads.
@@ -163,6 +164,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 ## Full Run
 
 - A script runs every check of the main checks on the main branch's last commit, in a working tree of that commit alone, on a schedule the project's settings name, such as nightly, the net under the picking.
+- The full run takes every place in the suite lock, and its schedule names an hour when nobody builds, so it judges the time a run beside other work left open ([Suite Budget](suite-budget.md)).
 - The full run skips no check the record holds, so a check the picking missed still runs.
 - A check that fails is filed at once as a bug in the project's workflow, naming the check, the commit and its failure.
 - The bug's failure lists the suite's distinct lines that carry the runner's failure marker, and where the suite printed none, its last error lines, with the whole log linked. A banner, load timings and passing lines stay in the log.
@@ -187,6 +189,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - The same branch lands with `--past` naming the check and a reason, the landing printing both, and refuses with `--past` and no reason.
 - A merge of a branch whose ticket has a Done part with a Proof lands, a debt ticket archived in its landing commit included. The Done part holds no lesson, and the merge prints the one question.
 - A merge of a branch whose ticket has no Done part, or a Done part with no Proof, refuses, naming The Done Part and the fix, and main is as it was. A commit scoped to a story's id asks for no Done part.
+- `--ready` on a branch whose ticket has no Done part and whose line embeds a video with no worktree names both refusals and exits 1, with no check run and nothing written, a check that never ran left unnamed. The flag exits 0 once both are mended.
 - A merge of a branch that removes the case of a mended bug refuses, naming the bug and the three answers, and lands once the Done part says that the bug is held, gone or back.
 - A merge of a story's branch that adds a ticket with the story's id, or its page's slug, as its `story` and no Done part refuses, naming Building A Ticket and the fix, and main is as it was.
 - The same branch lands once the ticket holds its Done part, and a branch that adds an unbuilt ticket into another story lands.
