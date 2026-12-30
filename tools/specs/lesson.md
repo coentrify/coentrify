@@ -31,6 +31,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 - Filed names an issue by its link or its number, or reads `no:` with a reason of four words or more. With `filing` on `review` a page or a ticket with the draft passes too.
 - `beyond` counts the lessons for other projects over the lessons page and every ticket, archived ones included, those filed and those still to file. The last ones are listed by kind with their page and their rule.
 - Still to file is a lesson whose Filed line reads `open`, reads `waits:` from an older version, or is missing. A lesson its judge dropped is off the list.
+- The Filed line stands in its lesson: under the verdict, or after the last line of a lesson written by hand with no verdict.
 - A lesson still to be filed is never replaced by the next one of its kind, and a correction keeps the issue its lesson was filed as.
 - The script judges and corrects a lesson on an archived ticket as on an open one.
 - A refusal changes nothing.
@@ -55,4 +56,5 @@ The base script that writes a lesson in one form and records its verdict, and it
 - A draft and a ticket refuse on `automatic`, and pass on `review`.
 - Two lessons on doors, one on the lessons page and one in a ticket, are listed under one kind as `2 for other projects, 0 filed, 2 to file`, and as `1 filed, 1 to file` once one has its issue. A dropped lesson is not listed. Filing a lesson twice refuses.
 - A lesson that reads `waits:` from an older version, and one with no Filed line, are listed and take their issue.
+- A page with front matter and a lesson with no verdict line keeps its first line after `file`, and the issue stands at the end of that lesson, before the next one.
 - The next lesson of a kind leaves one still to be filed where it stands, and takes the place of one that is filed. A correction keeps the issue.

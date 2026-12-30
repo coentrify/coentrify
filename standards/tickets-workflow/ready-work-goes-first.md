@@ -23,6 +23,7 @@ A conductor that gives every new wish a builder at once ends the evening with ma
 - While that run plays, only what the run does not reach lands, such as a docs commit, so the run still counts when it ends. The merge refuses anything else, and names the run it would cost ([Landing](../../tools/specs/landing.md#merge)).
 - Two branches already in their long runs land as one ([Parallel Agents: Joint Landings](../tooling/parallel-agents-joint-landings.md)).
 - A run that measures time, such as a frame time check, has the machine alone. The conductor names whose run it is, and each brief for an agent that starts meanwhile says what may not run beside it, such as a build, a suite or a packaged app, and until when.
+- Such a run keeps others waiting three minutes at most, so its brief asks for the short route to what it measures. A longer one, such as a whole playthrough at a person's speed, plays when nobody builds ([Quiet Runner](../../tools/specs/quiet-runner.md)).
 
 ## A Refusal Is Read
 

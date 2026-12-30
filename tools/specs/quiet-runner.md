@@ -29,6 +29,9 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A suite run that starts the engine or another heavy tool, such as a browser suite, an engine's checks or the component stories, takes the suite lock first, in the repository's shared git folder, and waits while the lock is full. The lock admits a suite while the machine's free capacity holds one more, read as the suite starts, and one at a time until the load one suite adds is measured.
 - A run of several suites, such as a run of every suite, runs its own suites side by side, the longest first, each taking a place in the suite lock as the free capacity allows.
 - The pool's width follows the machine's free capacity, read before each suite starts: the core count less the load, divided by the load one suite adds, and one at least. Load counts the same whatever process makes it, a person's or an agent's.
+- A run that needs the machine alone, such as one that times its frames, takes every place in the suite lock. Once another run waits, it keeps them for a set time at most, three minutes by default, stated in the testing doc.
+- At that limit the run ends, says that it proved nothing, and fails. With nobody waiting it plays on.
+- A run whose timed run in the testing doc is longer than the limit refuses to start while a builder is at work. The refusal names the short route to what it measures, and the hour when nobody builds, which is the full run's too ([Landing](landing.md#full-run)).
 - A suite heavy in memory starts only where free memory holds it, by the most memory that suite held in earlier runs, and never beside another heavy one.
 - Drawn suites take a lane of their own, as wide as the graphics card holds: the most drawn suites at once whose frame checks still pass, measured once on the machine. Past it, the engine stalls on the card's fences ([Godot Drawn Suites](../../standards/godot/godot-drawn-suites.md)).
 - Headless suites beside a drawn one run under `nice`, so the drawn suite's frames keep their time.
@@ -92,6 +95,8 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A waiter, and a headless run, whose parent ends stop within the interval, and a killed waiter leaves no file.
 - With free capacity for one suite alone, two suites of different kinds started together run one after the other, the second naming the first while it waits, and with capacity for two, side by side.
 - A page check started while the suite lock is full finishes at once, and an engine check started then waits for it.
+- A run that holds the whole machine ends at the limit once another waits, says that it proved nothing and exits 1, and the other starts. With nobody waiting, the same run plays to its end.
+- A run longer than the limit refuses while a builder is at work, naming the short route, and starts with nobody at work.
 - A run started inside a run that holds the suite lock starts at once.
 - A run that hangs frees the suite lock at its idle time.
 - A lock left by a killed run never stops the next.

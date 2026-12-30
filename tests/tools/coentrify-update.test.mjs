@@ -170,6 +170,47 @@ test('a standard that is required brings its new part pages along, and no other 
   assert.equal(JSON.parse(readFileSync(join(project.root, 'coentrify.json'), 'utf8')).modules.ui['beta-the-look'], 'tracked');
 });
 
+// A project whose tracked Alpha links Hits, and an update that splits Hits into a part and points Alpha at the part.
+function splitHits(hits, line = '') {
+  project?.remove();
+  const overview = '# UI\n\n- [Alpha](alpha.md) - one\n- [Gamma](gamma.md) - three\n- [Hits](hits.md) - blows\n';
+  const whole = (source, body) => ({ [`${source}/standards/ui/hits.md`]: page('Hits', body) });
+  project = setUp('0.1.0').commit({
+    ...whole(OLD, '\n## The Swing\n\nWide.\n'), ...whole(SOURCE, '\nSee [Hits: The Swing](hits-the-swing.md).\n'),
+    [`${OLD}/standards/ui/overview.md`]: overview,
+    [`${OLD}/standards/ui/alpha.md`]: page('Alpha', '\nA hit lands ([Hits](hits.md#the-swing)).\n'),
+    [`${SOURCE}/standards/ui/overview.md`]: `${overview}- [Hits: The Swing](hits-the-swing.md) - the swing\n- [Beta](beta.md) - two\n`,
+    [`${SOURCE}/standards/ui/alpha.md`]: page('Alpha', '\nA hit lands ([Hits: The Swing](hits-the-swing.md)).\n'),
+    [`${SOURCE}/standards/ui/hits-the-swing.md`]: page('Hits: The Swing'),
+    [`${SOURCE}/changelog/migrations/0.2.0.md`]: `# Migration To 0.2.0\n\n${line}\n`,
+  });
+  const config = JSON.parse(readFileSync(join(project.root, 'coentrify.json'), 'utf8'));
+  project.commit({ 'coentrify.json': JSON.stringify({ ...config, modules: { ui: { ...config.modules.ui, ...hits } } }) });
+  if (hits.hits) {
+    project.commit({ 'standards/ui/hits.md': page('Hits'), 'standards/ui/overview.md': overview });
+  }
+  return project.run('coentrify-update.mjs').output;
+}
+
+test('a part split off a standard the project left out is offered with its whole named, and --apply leaves it out with its links', () => {
+  const plan = splitHits({});
+  assert.match(plan, /New and required, [^\n]*: 0\n/);
+  assert.match(plan, /worth considering: 2\n(?:- ui\/beta, Beta\n)?- ui\/hits-the-swing, Hits: The Swing, a part of Hits, which the project left out\n/);
+  const { status, output } = project.run('coentrify-update.mjs', '--apply');
+  assert.equal(status, 0, output);
+  assert.equal(JSON.parse(readFileSync(join(project.root, 'coentrify.json'), 'utf8')).modules.ui['hits-the-swing'], undefined);
+  assert.equal(project.run('unlink-missing-standards.mjs', 'standards').status, 0);
+  const alpha = readFileSync(join(project.root, 'standards/ui/alpha.md'), 'utf8');
+  assert.match(alpha, /A hit lands/);
+  assert.doesNotMatch(alpha, /hits-the-swing/);
+});
+
+test('a part is required where the project holds its whole, or where a migration asks every project for the part', () => {
+  const required = /New and required, [^\n]*: 1\n- ui\/hits-the-swing, Hits: The Swing\n/;
+  assert.match(splitHits({ hits: 'tracked' }), required);
+  assert.match(splitHits({}, '- Every project - swing wide ([Hits: The Swing](../../standards/ui/hits-the-swing.md))'), required);
+});
+
 test('a changed gate the project runs tracked is tried on an ordinary call, one that changed through its import included', () => {
   const says = (text, status) => `process.stderr.write(${JSON.stringify(text)}); process.exitCode = ${status};\n`;
   const scripts = `${SOURCE}/tools/scripts`;

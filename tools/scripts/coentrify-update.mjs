@@ -16,7 +16,8 @@
 // - a customized standard that changed, to show the director
 // - a standard that was renamed, moved or removed at the source
 // - a new standard that a replaced tracked standard now links to, or that a migration asks every project for, which --apply adopts with its part pages, unless it shares its
-//   name with a standard of the project's own
+//   name with a standard of the project's own. A part split off a standard the project left out is offered with its whole
+//   named, and required only where a migration asks every project for it
 // - a standard a migration links that the project has not adopted, new or not, with who the line is for and the command
 //   that adopts it, since whoever applies the line decides whether it is for the project
 // - a new standard in a module the project adopted, one in a module it did not adopt, and a new module, worth considering
@@ -706,12 +707,21 @@ const migrations = (isFolder(`${current}/${MIGRATIONS}`) ? readdirSync(`${curren
 
 // A new standard a migration asks every project for is required too, since the project's own setup now names it.
 const asked = migrations.flatMap(([, lines]) => lines).filter((line) => line.startsWith(EVERY_PROJECT));
-const restedOn = newcomers.filter(
-  (standard) => replace.some((from) => linksTo(from, standard)) || asked.some((line) => line.includes(`/${STANDARDS}/${standard.join('/')}${MARKDOWN}`)),
-);
-// A required standard brings its part pages, since it leaves to them what it does not say itself.
 const titleOf = ([module, name]) => title(current, `${STANDARDS}/${module}/${name}${MARKDOWN}`);
 const isPartOf = (part, whole) => part[0] === whole[0] && titleOf(part).startsWith(`${titleOf(whole)}: `);
+// The whole a new part was split off, where that whole stood in the project's version already and the project left it out.
+// Its links rested on the whole, which the unlink script takes out, so such a part is offered and never required.
+const inBoth = (module, name) => [old, current].every((source) => existsSync(`${source}/${STANDARDS}/${module}/${name}${MARKDOWN}`));
+function wholeLeftOut(part) {
+  const [module] = part;
+  const wholes = [...overview(current, module).keys()].filter((name) => existsSync(`${current}/${STANDARDS}/${module}/${name}${MARKDOWN}`)).map((name) => [module, name]).filter((whole) => isPartOf(part, whole));
+  const closest = wholes.toSorted((one, other) => titleOf(other).length - titleOf(one).length)[0];
+  return closest !== undefined && inBoth(...closest) && !adopted(...closest) ? closest : undefined;
+}
+const restedOn = newcomers.filter(
+  (standard) => asked.some((line) => line.includes(`/${STANDARDS}/${standard.join('/')}${MARKDOWN}`)) || (replace.some((from) => linksTo(from, standard)) && wholeLeftOut(standard) === undefined),
+);
+// A required standard brings its part pages, since it leaves to them what it does not say itself.
 const required = newcomers.filter((standard) => restedOn.includes(standard) || restedOn.some((whole) => isPartOf(standard, whole)));
 const fresh = newcomers.filter((standard) => !required.includes(standard));
 
@@ -759,8 +769,9 @@ for (const [path, audiences] of linked) {
   console.log(`- ${path}, ${titleOf(path.split('/'))}, for: ${[...audiences].join('. ')}\n  node ${current}/${BASE_SCRIPTS}/coentrify-update${SCRIPT} ${ADOPT_FLAG} ${path}`);
 }
 console.log(`\nNew in an adopted module, worth considering: ${fresh.length}`);
-for (const [module, name] of fresh) {
-  console.log(`- ${module}/${name}, ${title(current, `${STANDARDS}/${module}/${name}.md`)}`);
+for (const standard of fresh) {
+  const whole = wholeLeftOut(standard);
+  console.log(`- ${standard.join('/')}, ${titleOf(standard)}${whole ? `, a part of ${titleOf(whole)}, which the project left out` : ''}`);
 }
 console.log(`\nNew in a module the project did not adopt, worth considering where the decisions leave room for it: ${freshElsewhere.length}`);
 for (const [module, standards] of freshElsewhere) {

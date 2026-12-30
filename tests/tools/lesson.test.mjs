@@ -288,3 +288,14 @@ test('a lesson still to be filed is never replaced by the next one of its kind, 
   assert.equal(write({ beyond: BEYOND, happened: 'a fifth door' }).status, 0);
   assert.equal(read().match(/^## Doors$/gm).length, 1);
 });
+
+test('a lesson with no verdict line takes its issue at its own end, and the page keeps its front matter', () => {
+  contributor();
+  write({ beyond: BEYOND });
+  write({ kind: 'Windows', beyond: BEYOND });
+  const [doors, windows] = read().replace('# Lessons\n\n', '').split(/\n(?=## Windows)/);
+  const bare = doors.replace('- Judged: open\n- Filed: open\n', '');
+  project.write(PAGE, `---\nid: FEAT-1\n---\n\n${bare}\n${windows}`);
+  assert.equal(settle(ISSUE).status, 0);
+  assert.equal(read(), `---\nid: FEAT-1\n---\n\n${bare}- Filed: ${ISSUE}\n\n${windows}`);
+});

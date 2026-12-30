@@ -316,11 +316,18 @@ function judge({ page, given }) {
   console.log(`lesson: judged in ${page}.`);
 }
 
-// Writes where a lesson went into its Filed line, made under its verdict when it is missing.
+// Writes where a lesson went into its Filed line, made under its verdict when it is missing, and after the lesson's
+// last line where it holds no verdict either, such as one written by hand.
 function setFiled(lines, { start, end }, filed) {
-  const at = lines.findIndex((line, index) => index > start && index < end && FILED_LINE.test(line));
-  const judged = lines.findIndex((line, index) => index > start && JUDGED_LINE.test(line));
-  lines.splice(at === -1 ? judged + 1 : at, at === -1 ? 0 : 1, `- Filed: ${filed}`);
+  const within = (holds) => lines.findIndex((line, index) => index > start && index < end && holds(line));
+  const at = within((line) => FILED_LINE.test(line));
+  if (at !== -1) {
+    lines[at] = `- Filed: ${filed}`;
+    return;
+  }
+  const judged = within((line) => JUDGED_LINE.test(line));
+  const last = lines.findLastIndex((line, index) => index < end && line.trim() !== '');
+  lines.splice((judged === -1 ? last : judged) + 1, 0, `- Filed: ${filed}`);
 }
 
 // The lessons for other projects on the lessons page and in every ticket, each with its page, the dropped ones apart.
