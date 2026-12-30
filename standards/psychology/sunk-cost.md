@@ -8,7 +8,7 @@ A player can go on for the hours already spent, long after the fun is gone, and 
 
 ## The Evidence
 
-- Arkes and Blumer 1985, The psychology of sunk cost, Organizational Behavior and Human Decision Processes 35(1), 124-140, [doi:10.1016/0749-5978(85)90049-4](https://doi.org/10.1016/0749-5978(85)90049-4). People who had paid more for a season at the theater went to more of its plays.
+- Arkes and Blumer 1985, The psychology of sunk cost, Organizational Behavior and Human Decision Processes 35(1), 124-140, [doi:10.1016/0749-5978(85)90049-4](https://doi.org/10.1016/0749-5978(85)90049-4). People who had paid the full price for a season at the theater used more of their tickets than those given a discount, in the first half of the season alone.
 - Roth, Robbert and Straus 2015, On the sunk-cost effect in economic decision-making: a meta-analytic review, Business Research 8(1), 99-138, [doi:10.1007/s40685-014-0014-8](https://doi.org/10.1007/s40685-014-0014-8). Clear over 98 effect sizes, with a size that depends on the decision and fades with time where a paid thing is used.
 - Petrov et al. 2023, Sunk cost effects for time versus money, International Review of Social Psychology 36(1), 17, [doi:10.5334/irsp.883](https://doi.org/10.5334/irsp.883). With 821 people, spent time weighed less than spent money in one study and about as much in the other.
 - Otto 2010, Three attempts to replicate the behavioral sunk-cost effect, Cognitive Science 34(8), 1379-1383, [doi:10.1111/j.1551-6709.2010.01136.x](https://doi.org/10.1111/j.1551-6709.2010.01136.x). A challenge: an effect of spent effort did not come back in three tries.

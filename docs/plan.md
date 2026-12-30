@@ -1,6 +1,6 @@
 # Plan
 
-What stands next, toward 0.12.6.
+What stands next, after 0.12.6.
 
 ## The Psychology Sweep
 
@@ -8,10 +8,6 @@ The director asked to deepen the psychology module on the current supply of stan
 
 - Each page is asked which finding it rests on. A finding the module lacks is looked up at its source, with what speaks against it.
 - A mechanic is weighed by [Weighing A Mechanic](../standards/gamedev/weighing-a-mechanic.md), and one that works by a trick is mended by the [Values](../standards/gamedev/game-design-laws-values.md) laws.
-
-### What Pulls At The Player
-
-Pacing, chance, dying and losing things, time away and achievements are done and wait for the director's look, before the next part starts. Launch Strategy waits on a call of the director's: whether nothing for a limited time holds for a launch discount too.
 
 ### How It Feels
 
@@ -22,6 +18,10 @@ Pacing, chance, dying and losing things, time away and achievements are done and
 
 - These flavor pages link no finding: conventions, era, maker presence, morality, naming, opening, reveal, story delivery, story structure, the secret and tone.
 - A page that rests on craft alone says so.
+
+### Launch Strategy
+
+The page waits on a call of the director's: whether nothing for a limited time holds for a launch discount too.
 
 ### The Interface
 
