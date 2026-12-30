@@ -1,17 +1,10 @@
 # Plan
 
-What stands next, after 0.12.6.
+What stands next, after 0.12.7.
 
-## The Psychology Sweep
+## Launch Strategy
 
-The director asked to deepen the psychology module on the current supply of standards, and to weigh each mechanic for what it does to the player. A good idea whose example is bad stays, without the example.
-
-- Each page is asked which finding it rests on. A finding the module lacks is looked up at its source, with what speaks against it.
-- A mechanic is weighed by [Weighing A Mechanic](../standards/gamedev/weighing-a-mechanic.md), and one that works by a trick is mended by the [Values](../standards/gamedev/game-design-laws-values.md) laws.
-
-### Launch Strategy
-
-The page waits on a call of the director's: whether nothing for a limited time holds for a launch discount too.
+The last page of the psychology sweep waits on a call of the director's: whether nothing for a limited time holds for a launch discount too.
 
 ## The Flow
 

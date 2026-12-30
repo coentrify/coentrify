@@ -4,7 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
-- [0.12.7](0.12.7.md) - the work toward 0.12.7
+- [0.12.7](0.12.7.md) - 36 findings join Psychology on how a game feels, how a story is told and what a user sees, a little mercy is part of the design, and a sensitive choice is always opt-in
 - [0.12.6](0.12.6.md) - a mechanic is weighed for what it does to the player, seven findings join Psychology, and a landed ticket stops no builder
 - [0.12.5](0.12.5.md) - film, browser games and three.js join, odds are true and nobody is made to miss out, each step is held against the next, and an archive no longer stops every builder
 - [0.12.4](0.12.4.md) - the player is free to make a mistake, each loop opens the next, and a test makes its records through the product
