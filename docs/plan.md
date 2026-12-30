@@ -1,6 +1,6 @@
 # Plan
 
-The work toward 0.12.5.
+What stands next, after 0.12.5.
 
 ## The Psychology Sweep
 
