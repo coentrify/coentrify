@@ -9,7 +9,8 @@
 // since the agent's app runs the loop in a shell whose command line holds the pattern, so the pattern matches
 // the loop's own shell and the loop never ends. It also refuses a while or until loop that waits on a file, a
 // grep -q or a test of a file such as [ -s run.log ], with no cap: a timeout, a counter or a deadline, since a
-// line that never comes keeps the loop waiting for hours. A single pgrep -f outside a loop, and a capped wait
+// line that never comes keeps the loop waiting for hours. A loop on a read ends with its input, so what its body
+// greps is no wait, unless tail -f feeds it, whose input never ends. A single pgrep -f outside a loop, and a capped wait
 // on a file, pass. A heredoc's text is left out, since it is a page's prose, unless the line that opens the
 // heredoc names a shell, before the heredoc or after it, such as cat <<'EOF' | sh, which runs the text. Two
 // angle brackets in quotes, a comment or arithmetic open no heredoc. A refusal exits 2 with its reason, which
@@ -33,6 +34,8 @@ const LOOP_END = /(?:^|[\s;&|'"`])done\b/;
 const PGREP_FULL = /\bpgrep\s+(?:-[\w,]+\s+|--\w[\w-]*\s+)*?(?:-\w*f\w*|--full)\b/;
 const PS_GREP = /\bps\b[^\n;&]*\|\s*(?:e|f)?grep\b/;
 const FILE_WAIT = /\bgrep\s+(?:-\w+\s+)*-\w*q|\[\[?\s+-[sfe]\s|\btest\s+-[sfe]\s/;
+const READS_INPUT = /^\W?while\s+(?:IFS=(?:'[^']*'|"[^"]*"|\S)*\s+)?read\b/;
+const ENDLESS_INPUT = /\btail\s+(?:-\S+\s+)*(?:-\w*[fF]|--follow)\b/;
 const HEREDOC = /^<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/;
 const SHELL = /(?:^|[\s;&|(])(?:\S*\/)?(?:ba|z|da|k|fi)?sh(?:\s|$)|\beval\b/;
 const CAP = /\btimeout\s+\d|\$\(\(\s*\w+\s*\+|\(\(\s*\w+\s*(?:\+\+|\+=)|\s-(?:lt|le|gt|ge)\s|\$SECONDS\b|\bdate\s+\+%s\b/;
@@ -150,7 +153,8 @@ export function refusals(whole) {
   if (found.some((loop) => PGREP_FULL.test(loop) || PS_GREP.test(loop))) {
     return [REFUSAL];
   }
-  return found.some((loop) => FILE_WAIT.test(loop)) && !CAP.test(command) ? [UNCAPPED_REFUSAL] : [];
+  const waits = found.filter((loop) => !READS_INPUT.test(loop) || ENDLESS_INPUT.test(command));
+  return waits.some((loop) => FILE_WAIT.test(loop)) && !CAP.test(command) ? [UNCAPPED_REFUSAL] : [];
 }
 
 if (isEntryPoint(import.meta.url)) {

@@ -22,6 +22,7 @@ The base script of a hook that refuses a wait that never ends, a loop that polls
 - The refusal names Own Ports, Own Processes: Waits and the fix: wait for the notice the agent's app gives when the run's command exits, or loop on the run's output file with a cap, `timeout 600 sh -c 'until [ -s run.log ]; do sleep 5; done'`.
 - The hook also refuses a `while` or `until` loop that waits on a file, with `grep -q` or a test such as `[ -s run.log ]`, and holds no cap: a `timeout`, a counter or a deadline. A line the run never prints keeps such a loop waiting for hours.
 - The refusal names the fix: give the wait a cap, `timeout 600 sh -c 'until [ -s run.log ]; do sleep 5; done'`, or wait for the notice the agent's app gives when the run's command exits.
+- A `while` loop on a `read`, with `IFS=` before it or without, ends with its input, so a quiet grep or a file test in its body is no wait. A loop inside that body which waits on a file is one, and so is a `read` that `tail -f` feeds.
 - A single `pgrep -f` outside a loop passes, and so do a capped wait on a file and a loop on its input.
 - A commit message that names both a loop and `pgrep -f` is refused as well, since the hook reads what is quoted. A reworded message passes.
 
@@ -34,6 +35,8 @@ The base script of a hook that refuses a wait that never ends, a loop that polls
 - `pgrep -f vitepress`, `ps -o pid=,args= -p "$(pgrep -d, -f marker)"` and `ps aux | grep vitepress` pass.
 - `until grep -q "scene done" run.log; do sleep 5; done`, `until [ -s run.log ]; do sleep 5; done` and the same wait in `zsh -c '...'` refuse, naming the cap.
 - `timeout 600 sh -c 'until [ -s run.log ]; do sleep 5; done'`, a wait with a counter, `[ $i -ge 120 ]`, a wait with a deadline on `$SECONDS`, and `while read -r line; do echo "$line"; done < runs.txt` pass.
+- `git ls-files | while read -r page; do grep -q Related "$page" || echo "$page"; done` passes, and so does `while IFS= read -r page; do [ -s "$page" ] || echo "$page"; done < pages.txt`.
+- `while read -r log; do until grep -q ready "$log"; do sleep 5; done; done < logs.txt` refuses, and so does `tail -f run.log | while read -r line; do echo "$line" | grep -q ready && break; done`.
 - `git commit -m "fix: a while loop"` passes.
 - A page's prose through a heredoc, holding `while`, with a `grep -q` after it, passes, and so does the same prose in a heredoc inside `"$(cat <<'EOF' ... EOF)"`.
 - An uncapped wait after a heredoc, in a heredoc `bash` runs, in a heredoc piped into `sh`, and after `<<EOF` in quotes, in a comment or in arithmetic, refuses.

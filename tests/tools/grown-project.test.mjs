@@ -31,6 +31,7 @@ const RUNS = {
   'lesson-check': [{}],
   'log-alone-check': [undefined, MESSAGE],
   'logged-message-check': [{}],
+  'mended-bugs-check': [undefined, 'branch-1'],
   'memory-gate': [file('src/room-1/door-1.js')],
   'names-check': [],
   'next-work': [],

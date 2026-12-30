@@ -94,6 +94,7 @@ What should change, in one or two plain sentences.
 ## Done                     (written when it lands)
 ### Proof
 ### Veto
+### Mended Bugs            (when the change removed a line that names one)
 ### Learned                (the lesson, and for a rework each point's rule)
 ### Issue For Coentrify    (when its change holds beyond the project)
 ```

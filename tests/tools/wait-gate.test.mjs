@@ -23,6 +23,7 @@ const REFUSES = [
   "zsh -c 'until ! pgrep -f run-suite; do sleep 3; done'",
   'eval "while pgrep --full run-suite; do sleep 1; done"',
   'echo "$(until ! pgrep -f run-suite; do sleep 1; done)"',
+  'while read -r suite; do pgrep -f "$suite" || echo "$suite"; done < suites.txt',
 ];
 const UNCAPPED = [
   'until grep -q "scene done" run.log; do sleep 5; done',
@@ -34,6 +35,9 @@ const UNCAPPED = [
   'echo "a <<EOF"\nuntil [ -s run.log ]; do sleep 5; done',
   'echo a # <<EOF\nuntil [ -s run.log ]; do sleep 5; done',
   'x=$((y<<z))\nuntil [ -s run.log ]; do sleep 5; done',
+  'while read -r log; do until grep -q ready "$log"; do sleep 5; done; done < logs.txt',
+  'tail -f run.log | while read -r line; do echo "$line" | grep -q ready && break; done',
+  'while ready=$(cat run.log); do grep -q done run.log && break; done',
 ];
 const PASSES = [
   'pgrep -f vitepress',
@@ -42,6 +46,9 @@ const PASSES = [
   'i=0; until grep -q "scene done" run.log || [ $i -ge 120 ]; do i=$((i+1)); sleep 5; done',
   'end=$((SECONDS+600)); until grep -q done run.log || [ $SECONDS -ge $end ]; do sleep 5; done',
   'while read -r line; do echo "$line"; done < runs.txt',
+  'git ls-files | while read -r page; do grep -q Related "$page" || echo "$page"; done',
+  'while IFS= read -r page; do [ -s "$page" ] || echo "$page"; done < pages.txt',
+  "while IFS=$' \\t' read -r page size; do test -s \"$page\" || echo \"$size\"; done < pages.txt",
   'ps aux | grep vitepress',
   'git commit -m "fix: a while loop"',
   "cat > page.md <<'EOF'\nA lamp glows while the room is dark.\nEOF\ngrep -q lamp page.md && echo found",

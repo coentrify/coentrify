@@ -4,7 +4,7 @@ A whole-game suite runs with `--fixed-fps`, and a check times what it plays in p
 
 ## Why
 
-A suite at the clock's pace is mostly play watched in real time. With `--fixed-fps <n>`, Godot steps n frames per second of game time with no wait for the clock, while physics keeps its own ticks per game second. A project's suites ran in about a third of their time.
+A suite at the clock's pace is mostly play watched in real time. With `--fixed-fps <n>`, Godot steps n frames per second of game time with no wait for the clock, while physics keeps its own ticks per game second. A suite can then take about a third of the time.
 
 The rules that run in physics steps stay the same at every step. What is drawn, read or moved once a frame can differ at each of them, and sound keeps the clock's time while the frames run ahead. A fault can then live at one pace alone, such as a view that stands still in every second frame at 120.
 
