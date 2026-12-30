@@ -11,7 +11,8 @@ A navigation mesh drawn apart from the level sends a character into a wall or pa
 - The navigation mesh is built from the collision geometry, never drawn by hand ([Collision Proxies](collision-proxies.md)).
 - Each size class of character has its own mesh, built from its radius, its height, its steepest walkable slope and its highest step.
 - A crossing the mesh cannot hold, such as a jump, a ladder or a door, is a link of its own, which the character uses with its own animation ([Asset Traits](asset-traits.md)).
-- A change to the level, such as a door that closes or a wall that breaks, rebuilds the tiles it touches, never the whole mesh.
+- A door that opens, closes or locks changes its link alone, and the mesh stays as it is.
+- A change to the level itself, such as a wall that breaks, rebuilds the tiles it touches, never the whole mesh.
 
 ## The Limits
 
