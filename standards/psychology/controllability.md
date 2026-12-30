@@ -31,6 +31,9 @@ A risk the player can steer teaches, and a setback the player can do nothing abo
 - [Acceleration And Friction](../gamedev/game-design-patterns.md#acceleration-and-friction) - movement with weight that the player still steers precisely
 - [Camera Deadzone](../gamedev/game-design-patterns.md#camera-deadzone) - the player moves first, and the camera follows
 - [Smooth At Any Frame Rate](../gamedev/game-design-laws-quality.md#smooth-at-any-frame-rate) - the same feel on any machine
+- [Jump Feel](../gamedev/jump-feel.md#the-forgiveness) - a press a moment off still jumps
+- [Driving Feel](../gamedev/driving-feel.md#handling) - a landing never spins the car out by surprise
+- [Combat Feel: The Receiving End](../gamedev/combat-feel-the-receiving-end.md#before-the-hit) - every attack has a move that beats it
 
 ## Related
 

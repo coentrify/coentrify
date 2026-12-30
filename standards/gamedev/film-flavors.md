@@ -28,7 +28,7 @@ A choice nobody made is filled with the average, and a quiet game about tea gets
 
 ## View
 
-- The Player's View - the camera and the HUD as in play. Weighs: shows at once what playing is like, and the HUD pulls at the eye.
+- The Player's View - the camera and the HUD as in play. Weighs: shows at once what playing is like, the HUD pulls at the eye, and a view that swings makes a viewer sick sooner than the player who steered it ([Motion Sickness](../psychology/motion-sickness.md)).
 - The Film Camera - a camera placed for the film, without the HUD. Weighs: shows scale and bodies, and leaves open what the player does.
 
 ## Opening

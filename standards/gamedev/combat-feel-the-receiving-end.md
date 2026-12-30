@@ -12,7 +12,9 @@ A hit nobody saw coming feels like a dice roll, and one that shows neither how h
 
 - Each attack shows itself first, by a pose, a sound or a mark on the ground (telegraph), and the sign belongs to that attack alone.
 - The player has a move that beats each attack, such as a step aside, a jump, a guard or a hit of their own.
-- The move wins by arithmetic: the time between the sign and the hit, less about a quarter of a second to react, is long enough to be out of reach at the player's own speed.
+- The move wins by arithmetic: the time between the sign and the hit, less the time to react, is long enough to be out of reach at the player's own speed.
+- The time to react is about a quarter of a second for one sign the player waits for, with one answer. Where several signs are told apart and each has its own answer, about half a second.
+- Both are averages, which every second player misses, and both grow with age. A first meeting gives more, and so does an easier setting.
 - The numbers stand as data, and code holds every attack against the player's moves.
 
 ## The Hit
@@ -29,6 +31,8 @@ A hit nobody saw coming feels like a dice roll, and one that shows neither how h
 ## The Check
 
 - A scripted fight in which the player stands still ends in defeat soon. A player who survives by doing nothing means that something hides the danger, such as a crowd that waits too politely.
+
+Rests on: [Reaction Time](../psychology/reaction-time.md), [Predictability](../psychology/predictability.md), [Controllability](../psychology/controllability.md), [Redundant Signals](../psychology/redundant-signals.md).
 
 ## Related
 

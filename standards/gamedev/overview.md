@@ -90,9 +90,9 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Aim Feel](aim-feel.md) - for a game where the player aims: friction, adhesion and magnetism around the reticle, tuned per weapon and kept subtle
 - [Combat Feel](combat-feel.md) - for a game with close combat: cancels that answer the next press, hits with weight, and a crowd that takes turns
 - [Combat Feel: The Receiving End](combat-feel-the-receiving-end.md) - for a game with combat: each attack shows itself, can be beaten by arithmetic, and says how hard it hit and from where
-- [Driving Feel](driving-feel.md) - for a game with vehicles the player drives: steering that narrows with speed, assists that read intent, and simple collisions
+- [Driving Feel](driving-feel.md) - for a game with vehicles the player drives: steering that narrows with speed, a speed that is felt, a road as wide as its speed, assists that read intent, and simple collisions
 - [Jump Feel](jump-feel.md) - for a game with a jump: the corrections around a plain gravity jump, in 2D and 3D: variable height, fast fall, apex hang, forgiveness at corners, ledges and walls, and squash and dust, with starting numbers
-- [The View In First Person](the-view-in-first-person.md) - for a game seen through the character's eyes: what is held rides with the view, stands still when the player does, and never touches the lens or a wall
+- [The View In First Person](the-view-in-first-person.md) - for a game seen through the character's eyes: the view moves by the player's hand, and what is held rides with it, stands still when the player does, and never touches the lens or a wall
 
 ### Assets And Models
 
@@ -127,6 +127,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 ### The Picture And The Sound
 
 - [2D Visual Design](2d-visual-design.md) - a scene keeps one projection, and in linear perspective its verticals stay vertical, its edges run to the vanishing point and its repeats converge. Checked with lines drawn over a capture. A layered figure sets its draw order per view
+- [A Reference Can Be Made](a-reference-can-be-made.md) - for a game with things that move by nature, such as foliage in wind, liquids, smoke, cloth or debris: a heavy simulation run once and filmed, and the light version built after it
 - [Antialiasing](antialiasing.md) - chosen per setting from a moving clip and a flicker count, never from stills alone
 - [Depth Cues](depth-cues.md) - parallax shows depth while the camera moves and atmospheric perspective in a still, so a scene uses both, one distance setting each layer's speed and haze
 - [Light And Shadows](light-and-shadows.md) - a soft light under a high filter, a shallow near cascade and a light that seldom moves, and a shadow judged apart from what it falls on

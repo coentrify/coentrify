@@ -34,7 +34,10 @@ A plain gravity jump is stiff and unfair: a tap and a hold give the same arc, th
 
 - The numbers are Celeste's, from its published player code, apart from the fast fall's factor of 2, which is a common start. Celeste's scale is 8-pixel tiles and an 8 by 11 pixel body, so each number is read relative to the body and the jump speed, and tuned by playtest.
 - Time is counted in physics ticks or seconds, never in rendered frames ([Smooth At Any Frame Rate](game-design-laws-quality.md#smooth-at-any-frame-rate)).
+- The numbers hold through the whole game, since the hand learns them over days. An upgrade that changes the jump says so.
 - Each correction is played twice in the test world, off and then on, with the same input, so its effect is seen.
+
+Rests on: [The Sense Of Agency](../psychology/the-sense-of-agency.md), [Fitts's Law](../psychology/fitts-law.md), [Controllability](../psychology/controllability.md), [Motor Learning](../psychology/motor-learning.md).
 
 ## Related
 

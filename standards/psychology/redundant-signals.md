@@ -24,6 +24,7 @@ State and meaning carried on several senses reach every player, whatever each ta
 ## The Laws On It
 
 - [Every Sense Carries It](../gamedev/game-design-laws-ui.md#every-sense-carries-it) - state and meaning travel on several senses, never on color alone
+- [Combat Feel: The Receiving End](../gamedev/combat-feel-the-receiving-end.md#the-hit) - a hit speaks at the screen's edge, in sound and in the body at once
 
 ## Related
 

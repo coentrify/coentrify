@@ -32,10 +32,11 @@ The game plays the same at 30 frames a second and at 240, and holds its frame ra
 - Play and the interface each run on a clock of their own. Hitstop, slow motion and pause touch the clock of play alone.
 - Physics runs on a fixed step, and a fast object is checked along its path, so it never passes through a wall between two frames.
 - A frame keeps within its budget, 16.67 milliseconds at 60 frames a second, in the heaviest scene the game has, measured by its slowest frames, never by the average of an empty level.
+- The time from a press to its picture is measured on a real screen, since aiming already suffers from about 40 milliseconds, and a faster game suffers more.
 - A frame that misses its budget is found by its timing per system, and fixed where the time goes ([Frame Budget](frame-budget.md)).
 - The game is built fast by design, so the budget holds without a profiler while gameplay is found ([Fast By Design](fast-by-design.md)).
 
-Rests on: [Controllability](../psychology/controllability.md), [Response Time Limits](../psychology/response-time-limits.md).
+Rests on: [Controllability](../psychology/controllability.md), [Response Time Limits](../psychology/response-time-limits.md), [Motor Learning](../psychology/motor-learning.md).
 
 ## Related
 

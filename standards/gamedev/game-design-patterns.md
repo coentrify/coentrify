@@ -50,24 +50,26 @@ Every action gets generous feedback across the senses at once: a squash and stre
 - Every input answers at once, and the feedback plays around the action, never in front of it, so the action stays instant ([Alive World, Static Actions](game-design-laws-ui.md#alive-world-static-actions)).
 - The feedback's strength follows what matters: a small action gets a small answer, a big one a big answer.
 - The feedback follows the tone and stays in harmony with the rest, so it never turns a serious or a calm game into a circus ([In Harmony](game-design-laws-own-style.md#in-harmony), [Game Flavors: Tone](game-flavors-tone.md)).
+- The feedback has a top: past it, more makes the game worse to play, as bad as none. The top is found by turning the feedback past what feels right, and back.
 - A nudge of the screen moves a visual offset of the camera alone, never the aim, the collision or the camera's follow.
 - One trauma value drives the nudge: each hit raises it, and it fades back to nothing within about a second.
 - The picture never flashes more than three times in any second, by default ([Visual Effects](visual-effects.md#flashes)). A setting tones shake and flashes down further.
 
-Rests on: [Rewards And Feedback](../psychology/rewards-and-feedback.md), [Response Time Limits](../psychology/response-time-limits.md).
+Rests on: [Rewards And Feedback](../psychology/rewards-and-feedback.md), [Response Time Limits](../psychology/response-time-limits.md), [Juiciness](../psychology/juiciness.md).
 
 ## Hitstop And Impact Frame
 
 A hit that lands is held for a beat, so its weight reads in time as well as in sight ([Juice](#juice)).
 
 - Hitstop: as a hit lands, the attacker and the target freeze for a few frames, while the sound and the screen's nudge play on.
+- The hold's length says what kind of blow it was. Up to about 50 milliseconds, it reads as one clean blow. Longer, the target seems to stick for a beat before it goes, which suits a heavy blow, and up to a fifth of a second the blow is still seen as the cause.
 - Impact frame: the frame of contact is drawn apart for a frame or two, such as a flash, a stark silhouette, a smear or a burst, so the eye catches the moment.
 - The hold follows the hit: a light jab gets a frame or two, a finishing blow a longer hold, and a miss gets none.
 - Holds have a limit per second, and rapid fire gets none, since many short holds read as a game that stutters.
 - The hold comes after the hit lands, so the action itself stays instant, and an input during the hold is buffered and acted on as the game moves again ([Coyote Time And Input Buffer](#coyote-time-and-input-buffer)).
 - A setting tones down the flashes of an impact frame for the players who need it, as with Juice.
 
-Rests on: [Rewards And Feedback](../psychology/rewards-and-feedback.md), [Response Time Limits](../psychology/response-time-limits.md).
+Rests on: [Rewards And Feedback](../psychology/rewards-and-feedback.md), [Response Time Limits](../psychology/response-time-limits.md), [Perceived Causality](../psychology/perceived-causality.md).
 
 ## Coyote Time And Input Buffer
 
@@ -101,7 +103,7 @@ Speed builds up and bleeds off over a moment, so a character's movement has weig
 - The response starts on the frame the input arrives, and only its speed builds, so the input still feels instant ([Alive World, Static Actions](game-design-laws-ui.md#alive-world-static-actions)).
 - The rates are tuned by playtest, on reversals, in the air and on slopes, at several frame rates ([Smooth At Any Frame Rate](game-design-laws-quality.md#smooth-at-any-frame-rate)).
 
-Rests on: [Controllability](../psychology/controllability.md), [Presence](../psychology/presence.md).
+Rests on: [Controllability](../psychology/controllability.md), [Presence](../psychology/presence.md), [Pseudo-Haptic Feedback](../psychology/pseudo-haptic-feedback.md).
 
 ## Easing
 
@@ -127,7 +129,7 @@ Rests on: [Cognitive Load](../psychology/cognitive-load.md), [Controllability](.
 
 ## Hidden Mercy
 
-Small hidden tricks tilt a tense moment toward the player, so a narrow escape feels earned. The mercy stays unseen, since a trick the player sees feels like cheating.
+Small hidden tricks tilt a tense moment toward the player, so a narrow escape feels earned. The mercy stays unseen as it works, since a trick caught in the act feels like cheating. That the game is merciful is no secret.
 
 - The last part of the health bar holds more than it shows, such as 30% of the health behind the last 15% of the bar.
 - A hit that would kill a player on very low health grants a moment of invulnerability instead.
@@ -135,11 +137,12 @@ Small hidden tricks tilt a tense moment toward the player, so a narrow escape fe
 - An enemy off screen, or behind the player's back, holds or slows its attack.
 - The player's last bullet in a fight does extra damage, so a fight is more often won by a hair.
 - A chase eases after deaths in a row: the pursuers lose a sense at each respawn, and grow fewer if the player keeps dying.
+- Mercy works on the danger, never on the player's own hand: no blow lands and no jump is made that the player visibly missed.
 - In a competitive game, mercy holds the same for every player.
 - Each trick is a lie that forgives, and is written out as one in the game's laws doc ([Odds Are True](game-design-laws-values.md#odds-are-true)).
 - A number the player is told, such as health in figures, stays true. Only a bar or a picture may hold more than it shows.
 
-Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Loss Aversion](../psychology/loss-aversion.md).
+Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Loss Aversion](../psychology/loss-aversion.md), [The Sense Of Agency](../psychology/the-sense-of-agency.md), [Skill Assistance](../psychology/skill-assistance.md).
 
 ## Pity Timer
 

@@ -7,6 +7,10 @@
     "long": true,
     "reason": "every kind of proof from code in one place: captures, clips, reels, and how each is kept"
   },
+  "film-flavors.md": {
+    "long": true,
+    "reason": "every choice of a film in one place, a line each with its cost, picked from together"
+  },
   "game-design-laws-companions.md": {
     "long": true,
     "reason": "nine laws of one theme in one part, each with the findings it rests on"
@@ -50,6 +54,10 @@
   "gate-check-questions.md": {
     "long": true,
     "reason": "the check questions of every gate in one list, each tied to its law, and the rules that hold the phase pages to them"
+  },
+  "jump-feel.md": {
+    "long": true,
+    "reason": "every correction of one jump with its starting number, tuned against each other"
   },
   "launch-strategy.md": {
     "long": true,

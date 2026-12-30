@@ -24,20 +24,26 @@ The Psychology standards: findings about people that the laws of games and film 
 - [Habituation](habituation.md) - a repeated stimulus fades, and recovers after a pause
 - [Harmonious And Obsessive Passion](harmonious-and-obsessive-passion.md) - playing from wanting to or from having to, which the hours alone do not tell
 - [Hedonic Adaptation](hedonic-adaptation.md) - the feeling of a gain fades, and a break restores it
+- [Juiciness](juiciness.md) - feedback beyond the need helps up to a point, and none or far too much both hurt
 - [Limited Attention](limited-attention.md) - attention is on one thing at the cost of another, and each call for it costs what the person was doing
 - [Loss Aversion](loss-aversion.md) - a loss weighs about twice a gain, on average
 - [Luminance Contrast](luminance-contrast.md) - text is legible by its difference in brightness from what lies behind it
 - [Memory Reconsolidation](memory-reconsolidation.md) - a recall reopens a memory when what happens differs a little from what was expected, and it is stored again, stronger. A large difference starts a new memory. Mixed evidence in people
 - [Motion Onset](motion-onset.md) - a movement that starts draws the eye, and steady motion does not
+- [Motion Sickness](motion-sickness.md) - a moving picture can make people sick, and whoever steers it least of all
+- [Motor Learning](motor-learning.md) - a hand gets better over days, most of it from the first half hour of each
 - [Narrative Transportation](narrative-transportation.md) - absorption into a story, fiction as much as fact
 - [Near Misses](near-misses.md) - a loss that looks almost like a win makes people want to go on. Moderate evidence
 - [Optimal Arousal](optimal-arousal.md) - too little stimulation bores and too much repels, with a peak that differs per person
 - [Parasocial Bonds](parasocial-bonds.md) - one-sided bonds with media figures, and with game characters
+- [Perceived Causality](perceived-causality.md) - one thing is seen to move another when it starts at the touch, and a sound there strengthens it
 - [Perceptual Grouping](perceptual-grouping.md) - the Gestalt principles: near, alike, in one region, joined, on one line or moving together reads as one group, and a figure stands on a ground
 - [Predictability](predictability.md) - a danger with a sign ahead is feared only at the sign, and one without keeps fear up
 - [Presence](presence.md) - the sense of being there, fed by the senses, a world that answers, and attention on it
 - [Processing Fluency](processing-fluency.md) - what is easy to process pleases, until sameness wears it out
+- [Pseudo-Haptic Feedback](pseudo-haptic-feedback.md) - weight is felt through the eyes when the screen moves less than the hand. Moderate evidence
 - [Reactance](reactance.md) - a freedom threatened by an order or a pressed message makes people push back
+- [Reaction Time](reaction-time.md) - a quarter of a second for one expected sign, about twice that to choose among several
 - [Reading A Moving Picture](reading-a-moving-picture.md) - small and crowded pictures take longer to read, and fast and thrilling at once is remembered less
 - [Reciprocity](reciprocity.md) - closeness grows in turns, as people open up to each other
 - [Redundant Signals](redundant-signals.md) - a signal on two senses is caught faster, and people differ in what they take in best
@@ -50,6 +56,7 @@ The Psychology standards: findings about people that the laws of games and film 
 - [Scarcity](scarcity.md) - scarce things are valued more, when the scarcity is noticed
 - [Shared Experience](shared-experience.md) - people seek to share experiences, and sharing can strengthen the feeling and the bond. Mixed evidence
 - [Similarity](similarity.md) - people are drawn to those like them
+- [Skill Assistance](skill-assistance.md) - help with a skill spoiled neither the fun nor the learning when it was told. Moderate evidence
 - [Spatial Memory](spatial-memory.md) - people learn where controls are and go there from memory, so a layout keeps its places
 - [Sunk Cost](sunk-cost.md) - what was already put in keeps people going, though it cannot be had back. Mixed evidence for time and effort
 - [Suspense](suspense.md) - an outcome that matters and is still open grips, and a close game beats an easy win. Moderate evidence
@@ -58,6 +65,8 @@ The Psychology standards: findings about people that the laws of games and film 
 - [The Peak-End Rule](the-peak-end-rule.md) - a short experience is remembered by its peak and its end
 - [The Power Law Of Forgetting](the-power-law-of-forgetting.md) - a memory fades as a power of the time since its last use, and each use adds strength
 - [The Sense Of Agency](the-sense-of-agency.md) - people feel they caused what comes soon, follows the hand and was meant
+- [The Sense Of Speed](the-sense-of-speed.md) - speed is read from the edges that pass and from how wide the view is
+- [The Steering Law](the-steering-law.md) - the width of a path sets the speed people take it at
 - [Unity In Variety](unity-in-variety.md) - a design pleases most with unity and variety at once, and unity weighs more. Moderate evidence
 - [Variable Reward Schedules](variable-reward-schedules.md) - unpredictable rewards keep behavior up, and spending on paid random ones goes with problem gambling
 - [Wanting Apart From Liking](wanting-apart-from-liking.md) - wanting and liking run on separate systems

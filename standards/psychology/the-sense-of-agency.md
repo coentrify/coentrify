@@ -26,6 +26,10 @@ A game is something the player does, so the feeling of having done it is what ev
 - [Full Control](../gamedev/game-design-laws-experience.md#full-control) - nothing happens without the player, and work by hand follows the hand
 - [The World Reacts](../gamedev/game-design-laws-world.md#the-world-reacts) - a trace shows the player what they caused
 - [Illusion Of Choice](../gamedev/game-flavors-choice.md#illusion-of-choice) - a choice with no effect feels like one until it is noticed
+- [Jump Feel](../gamedev/jump-feel.md#the-shape-of-the-jump) - a tap and a hold give two jumps
+- [Aim Feel](../gamedev/aim-feel.md#strength) - a shot that visibly passes the target misses, whatever help is on
+- [Hidden Mercy](../gamedev/game-design-patterns.md#hidden-mercy) - mercy works on the danger, never on the player's own hand
+- [Driving Feel](../gamedev/driving-feel.md#assists) - an assist drives what the player meant, and can be switched off
 
 ## Related
 

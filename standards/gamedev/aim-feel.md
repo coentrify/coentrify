@@ -1,6 +1,6 @@
 # Aim Feel
 
-Aiming feels precise and fair through a few hidden assists around the reticle: friction, adhesion and magnetism, each tuned per weapon and kept subtle, so a good shot feels like the player's own.
+Aiming feels precise and fair through a few quiet assists around the reticle: friction, adhesion and magnetism, each tuned per weapon and kept subtle, so a good shot feels like the player's own.
 
 Relevant for: a game where the player aims.
 
@@ -25,13 +25,18 @@ A controller points far less precisely than a mouse, and a shot that looked righ
 - The assist grows with distance up to the weapon's effective range, then falls off quickly past it, so a shot out of range stays hard.
 - Friction and adhesion are for a controller alone, since on a mouse they fight the player's muscle memory. Magnetism may help a mouse too, against an enemy that animates much.
 - Between players, magnetism matters less, since a player's model animates less than an enemy's.
-- The assists stay subtle and unseen, so the player feels the skill as their own.
+- The assists stay subtle in play. A shot that visibly passes beside the target misses, since players notice a hit they did not make, even while they do well.
+- The help is no secret: the settings name it, and it can be turned off there. Players told of such help enjoyed a shooter no less, and players who had it learned to aim as well as players without it.
 
 ## How To Apply
 
 - The circles are tuned per weapon by playtest, with a debug view that draws them and the spot each shot will land.
+- Each assist is tuned in a real level, among cover and several enemies, since help that works at a target range often fails there.
+- The time from the hand to the picture is measured, since aiming already suffers from about 40 milliseconds of delay ([Smooth At Any Frame Rate](game-design-laws-quality.md#smooth-at-any-frame-rate)).
 - In a competitive game, every player with the same input gets the same assist.
 - The sources are Witchfire's write-up of its aim assist and Halo's, as Halopedia describes them.
+
+Rests on: [Skill Assistance](../psychology/skill-assistance.md), [The Sense Of Agency](../psychology/the-sense-of-agency.md), [Fitts's Law](../psychology/fitts-law.md), [Motor Learning](../psychology/motor-learning.md).
 
 ## Related
 

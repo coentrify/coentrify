@@ -13,6 +13,7 @@ An action answered at once feels like the player's own, and a wait the player ca
 - Nielsen 1993, Usability Engineering, Academic Press, chapter 5. The three limits as design rules.
 - Jota, Ng, Dietz and Wigdor 2013, How fast is fast enough?, CHI, 2291-2300, [doi:10.1145/2470654.2481317](https://doi.org/10.1145/2470654.2481317). For direct touch, delays far below a tenth of a second still mattered.
 - Claypool and Claypool 2006, Latency and player actions in online games, Communications of the ACM 49(11), 40-45, [doi:10.1145/1167838.1167860](https://doi.org/10.1145/1167838.1167860).
+- Long and Gutwin 2018, Characterizing and modeling the effects of local latency on game performance and experience, CHI PLAY, 285-297, [doi:10.1145/3242671.3242678](https://doi.org/10.1145/3242671.3242678). The faster the game, the more a delay costs. A later paper by the two reports harm to aiming from delays as short as 41 milliseconds ([doi:10.1145/3290605.3300438](https://doi.org/10.1145/3290605.3300438)).
 - How solid: the limits are long-held design rules, from experience more than experiment.
 
 ## Limits
@@ -28,7 +29,8 @@ An action answered at once feels like the player's own, and a wait the player ca
 - [Mouse First](../gamedev/game-design-laws-ui.md#mouse-first) - a click in play acts on the press, and one that cannot be undone keeps a way out
 - [Juice](../gamedev/game-design-patterns.md#juice) - the feedback lands at once, around an action that stays instant
 - [Hitstop And Impact Frame](../gamedev/game-design-patterns.md#hitstop-and-impact-frame) - a hold of a few frames after a hit lands, short enough to stay instant, with input buffered through it
-- [Smooth At Any Frame Rate](../gamedev/game-design-laws-quality.md#smooth-at-any-frame-rate) - every frame within its budget
+- [Smooth At Any Frame Rate](../gamedev/game-design-laws-quality.md#smooth-at-any-frame-rate) - every frame within its budget, and the time from a press to its picture measured
+- [Combat Feel](../gamedev/combat-feel.md#cancels) - the next press is answered inside the attack that runs
 
 ## Related
 

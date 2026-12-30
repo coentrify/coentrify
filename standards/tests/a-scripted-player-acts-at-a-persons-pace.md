@@ -11,7 +11,7 @@ A scripted player acts frame-perfect: no wait, every input in order, never twice
 ## The Driver
 
 - Every scripted player sends its input through one driver.
-- The driver waits a seeded delay before each input, a few hundred milliseconds by default, drawn from a spread that looks like a person's reaction time.
+- The driver waits a seeded delay before each input, a few hundred milliseconds by default, drawn from a spread that looks like a person's own ([Reaction Time](../psychology/reaction-time.md)).
 - The delay runs in the product's own time, such as game time on a fixed step, never the real clock, so a suite stays as fast as before ([Godot Suites On A Fixed Step](../godot/godot-suites-on-a-fixed-step.md)).
 - The seed is fixed per run and printed with a failure, so a run replays the same and the check stays deterministic ([Deterministic Simulation](../gamedev/deterministic-simulation.md)).
 
