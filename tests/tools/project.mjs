@@ -43,8 +43,13 @@ export class Project {
 
   // Writes the files and commits them at a moment of local time, read in UTC, for a count of days.
   commitAt(moment, files) {
+    return this.during(moment, () => this.commit(files));
+  }
+
+  // Does what is given with git's clock at a moment of local time, read in UTC.
+  during(moment, act) {
     this.moment = { GIT_AUTHOR_DATE: `${moment}:00`, GIT_COMMITTER_DATE: `${moment}:00`, TZ: UTC };
-    this.commit(files);
+    act();
     this.moment = undefined;
     return this;
   }

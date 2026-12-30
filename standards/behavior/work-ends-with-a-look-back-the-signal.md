@@ -1,6 +1,6 @@
 # Work Ends With A Look Back: The Signal
 
-A lesson follows a signal, and never a count of the work. The questions a look back answers are in [Work Ends With A Look Back](work-ends-with-a-look-back.md).
+A lesson follows a signal, and never a count of the work. The question after a landing is in [Work Ends With A Look Back](work-ends-with-a-look-back.md).
 
 ## Why
 
@@ -11,7 +11,7 @@ Ten good answers written down teach nothing, and one "no, that is not it" teache
 - The director says "this is it" after several rounds. The best question stands here: what would have brought the work here in three rounds, and not eight? The answer goes into the taste, so the next thing starts closer.
 - The director corrects something. The work is fixed, and what let the mistake through is fixed as well ([Always Make No Mistakes](always-make-no-mistakes.md)).
 - Something took more tries than usual, which code counts.
-- A piece of work ends, such as a ticket that lands.
+- Something slipped through every step, which the one question after a landing brings up.
 
 ## Each Piece Of Feedback
 
@@ -33,12 +33,13 @@ The Logged Message Check, a base script in the tools, refuses the end of a turn 
 
 ## No Signal
 
+- Work that landed with nothing slipping through.
 - An answer of the director's to a question, written into the docs as given.
 - A round that is still running, since the look back waits for the yes.
 
 ## Who Notices
 
-- The Lesson Check, a base script in the tools, asks after a change beyond the docs' pages, and after more failed calls than usual ([Lesson Check](../../tools/specs/lesson-check.md)).
+- The Lesson Check, a base script in the tools, asks once after a landing. Pages of the docs alone bring the question only after more failed calls than usual ([Lesson Check](../../tools/specs/lesson-check.md)).
 - No script hears a yes or a correction, so the agent looks back on those by itself.
 
 ## Related

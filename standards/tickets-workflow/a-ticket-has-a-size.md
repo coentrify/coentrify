@@ -38,7 +38,7 @@ These are weighed together, by judgment and never by a formula. A project adds w
 
 ## Learning From It
 
-- The look back holds the size against the tries ([Work Ends With A Look Back](../behavior/work-ends-with-a-look-back.md)).
+- A ticket that took more tries than its size gets a look back, the size held against the tries ([The Signal](../behavior/work-ends-with-a-look-back-the-signal.md)).
 - A kind that keeps running over is new, complex or hard in a way nobody named, or something it rests on is missing.
 - A kind that keeps coming in under gets smaller, and can go to a simpler model.
 

@@ -1,6 +1,6 @@
 # Lesson Check
 
-The base script of a hook that asks how the work went before a turn that committed work ends, and its spec ([Work Ends With A Look Back](../../standards/behavior/work-ends-with-a-look-back.md)). Each app ends a turn its own way, so the base script serves Claude Code, and another app gets its hook from this spec.
+The base script of a hook that asks once, after work has landed, what went wrong that no step caught, and its spec ([Work Ends With A Look Back](../../standards/behavior/work-ends-with-a-look-back.md)). Each app ends a turn its own way, so the base script serves Claude Code, and another app gets its hook from this spec.
 
 ## The Base Script
 
@@ -11,36 +11,70 @@ The base script of a hook that asks how the work went before a turn that committ
 ## Where It Runs
 
 - At the end of a turn, as a stop hook, where the app has one, in the session's folder, the `cwd` in the hook's input.
-- The hook judges a stretch: from the last lesson the Lesson script wrote or judged, or from the start of the transcript.
+- The hook judges what has landed since its last question, or since the start of the transcript where it never asked in this checkout.
 
 ## What It Does
 
-- The hook reads the folder's reflog for the commits, merges, cherry-picks and reverts of the stretch. A pull is no work of the session's.
-- A commit that changes only the records or the development docs asks for no look back.
-- Commits that change pages of the docs alone, such as the director's answers written down one by one, ask only where more calls failed in the stretch than the usual number. A commit that changes any other file asks at once.
-- The director's acceptance and a correction ask for a look back too, which no script can hear, so the agent holds that part by the standard.
-- A look back is a call of the [Lesson](lesson.md) script that wrote or judged a lesson, read from the call and its result in the transcript. A call through a package script, such as `npm run lesson`, counts by the line the script prints. A line in a reply counts for nothing, since an app may store a working note in a shape no hook can read.
-- Without a look back after the stretch's last commit the hook refuses once. The reason asks the open questions, gives the script's command with every part of a lesson, and names what code counted in the stretch: the commits, the director's messages and the tool calls that failed.
-- In a session that committed work, a lesson on `records/lessons.md` in the docs that waits more than a day to be judged refuses once a turn, with its kind and the command for the verdict.
-- After three look backs in a session, the middle number of failed calls in the latest stretches, nine at most, stands beside the count as the usual one.
-- The transcript is read from its end, and only as far back as those stretches, so its length never stops the hook.
+### Landed Work
+
+- Landed work is a commit, a merge or a pick this checkout made, by its own reflog, that the trunk has gained since the last question. The trunk is the branch `trunk` names in `coentrify.json`, here or on a remote, so a branch pushed onto it counts too.
+- A pull request the agent merged, through `gh` or a tool named `merge_pull_request`, is a landing as well, since its commit is made on the server. Only a command that runs the merge counts, never a text that names one, such as a script written to a file.
+- Work on a branch is never asked about, however much of it there is, and gets its question when it lands.
+- What others landed is no work of the checkout, pulled or merged forward.
+- Where the trunk's branch is missing, the branch checked out stands for it.
+- The records and the development docs are never asked about.
+- Pages of the docs alone, such as the director's answers written down one by one, bring the question only where more calls failed than the usual number. Any other file brings it at once.
+
+### The Question
+
+- The hook refuses the end of the turn once and asks: what went wrong on the way that no step caught? The reason names what landed, the director's messages and the tool calls that failed, which are read again first.
+- "Nothing" ends the turn and is written nowhere, since a word typed because a hook asks for it proves nothing.
+- For something, the reason holds the second question, how it could occur, and the command of the [Lesson](lesson.md) script with every part of a lesson.
+- A lesson the script wrote or judged answers for the work before it, read from the call and its result in the transcript. A call through a package script, such as `npm run lesson`, counts by the line the script prints. A line in a reply counts for nothing.
+- The director's acceptance and a correction ask for a lesson too, which no script can hear, so the agent holds that part by the standard.
+
+### The Record
+
+- The file `coentrify-look-back` in the checkout's own git folder holds the moment of the last question, the commits the trunk stood at then, and the failed calls of the latest nine stretches between two questions or lessons. A worktree has a file of its own.
+- With three stretches or more, the middle number stands beside the count of failed calls as the usual one.
+- A record that is broken, or that names a commit that is gone, starts over.
+
+### Lessons That Wait
+
+- In a session that committed work, on a branch or on the trunk, a lesson on `records/lessons.md` in the docs that waits more than a day to be judged refuses once a turn, with its kind and the command for the verdict.
+- In a contributor project, a kept lesson for other projects refuses the same way once it has waited more than a day for a batch, a day or "later", or for a yes the director gave already with `filing` on `automatic`. The reason names each with its page, ten at most, and the command that settles it.
+- With `filing` on `review` that reason asks to show the director the drafts in one list.
+- A lesson that waits for something that can be seen to have happened, such as a second case, is left alone.
+- One refusal holds everything asked at that moment.
+
+### The Hook Itself
+
+- The transcript is read from its end, and only as far back as the last question, so its length never stops the hook.
 - A hook that breaks down lets the turn end, and tells the user in one line.
-- A turn a stop hook already refused passes, so the hook asks and never loops.
-- The hook checks that a lesson was written, and the script checks its form. Whether the lesson is good is for its judge.
+- A turn a stop hook already refused passes, so the hook asks and never loops. A landing in such a turn is asked about at the end of the next one.
+- Whether a lesson is good is for its judge.
 
 ## The Check
 
-- Committed work with no look back refuses, with the questions and the counts.
-- A contributor's refusal gives the command with `--beyond`, and another project's without it.
-- A lesson written or judged by the script passes, called by its name or through a package script.
-- A call the script refused, a command that only reads the script and a `Learned:` line in the reply refuse.
-- A lesson open for more than a day refuses with its kind. One that is judged or newer passes, and so does a session without work of its own.
-- A turn with no commit since the start or the last look back passes.
-- Work after the last look back refuses, and its counts start there.
-- After three look backs, the usual number stands beside the count.
-- A commit of records and development docs alone passes.
-- Twelve commits of docs pages alone pass, refuse once more calls failed than usual, and refuse at once where one also changes a code file.
-- A turn a stop hook already refused passes.
+- Work on the trunk refuses once, with the question, what landed and the counts. The next end of a turn passes with nothing written.
+- A landing after that refuses again, and its counts start at the last question.
+- Two commits on a branch pass with five failed calls, and refuse once the branch is merged onto the trunk a day later.
+- A branch pushed onto the trunk refuses, and so does a pull request the agent merged. A merge that failed, a search for `gh pr merge`, a look at a merge's state and a script written to a file that holds the merge pass.
+- What others landed, fetched and merged forward, passes.
+- With `trunk: dev` a commit on `main` passes and one on `dev` refuses. With a trunk that is no branch, a commit refuses.
+- A worktree made after the question passes.
+- A lesson written or judged by the script passes, called by its name or through a package script. Work after it refuses, and its counts start there.
+- A lesson written while the work stands on a branch passes, and the branch's landing in a later turn refuses.
+- A call the script refused, a command that only reads the script and a `Learned:` line in the reply are no lesson.
+- A commit of records and development docs alone passes, whatever failed.
+- After stretches of 1, 3 and 2 failed calls, twelve commits of docs pages pass with two failed calls and refuse with three. One that also changes a code file refuses at once, and so does a script in the docs. A page with an accent in its name is a page.
+- A branch merged forward is judged by all its commits, so one whose last commit is a page still refuses.
+- A lesson open for more than a day refuses with its kind and without the question. One that is judged or newer passes, and so does a session without work of its own.
+- With `filing` on `automatic`, a kept lesson that waits for the next batch or for the director refuses after a day, named with its page. One with an issue, one that waits for a second case, one of today and one in a project that is no contributor pass.
+- With `filing` on `review` the first of these asks to show the drafts, and the one that waits for the director passes.
+- A landing and a late lesson stand in one refusal. A contributor's command holds `--beyond`, and another project's does not.
+- A turn a stop hook already refused passes, and the next one refuses.
 - A repository with no commit and a missing transcript pass.
-- Work with no look back refuses at the end of a transcript of 540 MB.
+- A record cut short, and one that names a commit that is gone, refuse once and pass after.
+- Landed work refuses at the end of a transcript of 540 MB.
 - A transcript that cannot be read passes, with a line to the user that names the crash.

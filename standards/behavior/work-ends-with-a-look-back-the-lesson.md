@@ -1,6 +1,6 @@
 # Work Ends With A Look Back: The Lesson
 
-A lesson has one form, written by whoever did the work and judged by somebody who did not. The questions it answers are in [Work Ends With A Look Back](work-ends-with-a-look-back.md).
+A lesson tells of something that slipped through every step, or of the director's feedback. Every lesson has one form, written by whoever did the work and judged by somebody who did not. When one is written is in [Work Ends With A Look Back](work-ends-with-a-look-back.md).
 
 ## Why
 
@@ -27,14 +27,17 @@ Whoever did the work knows what happened, and is the worst judge of what it prov
 - Cause names what was missing, a step, a check, a reference or a rule, and never somebody's lack of care. The question is what would have caught it whoever had done the work.
 - Question is the one that would have shown the cause before the first try. The change makes the system answer it ([The Question](work-ends-with-a-look-back-the-question.md)).
 - Ten higher is one concrete thing that would have made the first try better.
-- Change names the place the next agent reads, and what it should say there. Where nothing should change, the part reads `none:` and the reason.
+- Change names the test, the check, the spec or the step that catches it from now on, or the page the next agent reads and what it should say there. Where nothing should change, the part reads `none:` and the reason.
 - Beyond, in a project that is a contributor, says whether another project would meet this too ([Beyond The Project](work-ends-with-a-look-back-beyond-the-project.md)).
-- Something that went better than usual takes the same form.
+- Something the director praised takes the same form.
+- Happened counts by code where code can count: the tries, the failed runs, the rounds with the director. What is normal comes from the ticket's size and earlier work of the kind ([A Ticket Has A Size](../tickets-workflow/a-ticket-has-a-size.md)).
+- Feedback that sounds harsh is read for what is true in it. Feedback that does not hold is answered with its reason, never passed over.
+- The score is the writer's own and proves no quality. Where the director's verdict lies far from it, that gap is the first thing to learn from.
 
 ## Writing It
 
 - The writer runs the Lesson script, which asks for every part and refuses an empty one, a resolve to be more careful and a change with no place ([Lesson](../../tools/specs/lesson.md)).
-- A builder or a tester writes into its ticket's Done part, under `### Learned` ([The Done Part](../tickets-workflow/the-done-part.md)). Work without a ticket goes into `docs/records/lessons.md`.
+- Lessons stand on one page, `docs/records/lessons.md`, and Happened names the ticket. A ticket's Done part waits for no lesson, since the look back comes after the landing.
 - The writer proposes the change, and does not make it.
 - A lesson that states something wrong is corrected by its writer with `--correct`, until it is judged.
 

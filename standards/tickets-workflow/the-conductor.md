@@ -72,11 +72,12 @@ The director has an always open line to all of the work: every thought goes in a
 
 - A landing runs in one turn, in the order the merge script's last line gives: the merge, the end of the builder's session, then the cleanup script ([Parallel Agents](../tooling/parallel-agents.md#cleanup)).
 - A builder's session left live holds its number, so the next builder takes a higher one ([Agent Roles](agent-roles.md#numbers)).
-- The conductor judges each lesson in the Done parts, and records its verdict ([Work Ends With A Look Back: The Judgment](../behavior/work-ends-with-a-look-back-the-judgment.md)).
+- After the landing the conductor asks one question, with the words of the ticket's builder and its tester at hand: what went wrong on the way that no step caught ([Work Ends With A Look Back](../behavior/work-ends-with-a-look-back.md))?
+- The conductor judges each lesson another agent wrote, and records its verdict ([Work Ends With A Look Back: The Judgment](../behavior/work-ends-with-a-look-back-the-judgment.md)).
 - A landing never waits on the director's look: work that passes its review and its checks lands, and is shown to the director after.
 - What the director says on landed work becomes a new round or a polish ticket.
 - At the landing of a verified fix to a big issue, one that came back or ran through several assets, the conductor starts its healing in the same turn: a rule or a check where the next builder reads it, and a sweep for the siblings ([Code Review Compounds Into Patterns And Sweeps](../behavior/code-review-compounds-into-patterns-and-sweeps.md)).
-- At a story's last landing the conductor looks back on the whole story with its builder's and its tester's words, and what they learned changes a page before the next story starts ([Work Ends With A Look Back](../behavior/work-ends-with-a-look-back.md)).
+- At a story's last landing the question is asked of the whole story, and what slipped through changes a step before the next story starts.
 - After a landing, the conductor runs the main checks not yet passed on its tree. A docs commit stands on its own checks, so none follow it. What else a landing asks for is in [Parallel Agents](../tooling/parallel-agents.md#landing).
 
 ## Related

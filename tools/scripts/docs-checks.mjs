@@ -50,6 +50,8 @@ export function project() {
     workflow: file.workflow,
     modules: file.modules ?? {},
     contributor: file.contributor === true,
+    filing: file.filing ?? 'review',
+    trunk: file.trunk ?? 'main',
   };
 }
 

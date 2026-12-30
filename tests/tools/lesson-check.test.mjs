@@ -1,145 +1,280 @@
 // The cases of the Lesson Check spec, run against the base script as a Claude Code Stop hook.
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
 import { Project } from './project.mjs';
 
 const START = '2026-12-07T13:00:00Z';
 const LATER = '2026-12-07T14:00:00Z';
+const PAGE = 'docs/records/lessons.md';
+const CODE = { 'src/door.js': 'open' };
+const DOCS = { 'docs/design/door.md': 'oak' };
+const QUESTION = /what went wrong on the way that no step caught\?/;
 let project;
+let calls = 0;
 afterEach(() => {
   project?.remove();
   project = undefined;
 });
 
 const user = (timestamp, content, origin = { kind: 'human' }) => ({ type: 'user', timestamp, origin, message: { role: 'user', content } });
-const assistant = (timestamp, text) => ({ type: 'assistant', timestamp, message: { role: 'assistant', content: [{ type: 'text', text }] } });
+const assistant = (timestamp, text = 'The door opens.') => ({ type: 'assistant', timestamp, message: { role: 'assistant', content: [{ type: 'text', text }] } });
 const failure = (timestamp) => ({ type: 'user', timestamp, message: { role: 'user', content: [{ type: 'tool_result', is_error: true, content: 'no' }] } });
+const failures = (timestamp, number) => Array.from({ length: number }, () => failure(timestamp));
 
-const PAGE = 'docs/records/lessons.md';
-const REPLY = 'The door opens.';
-let calls = 0;
-
-// The call of the Lesson script and its result, as the transcript holds them.
-function lesson(timestamp, { output = `lesson: written in ${PAGE}.`, command = `node lesson.mjs write ${PAGE}`, failed = false } = {}) {
+// A call and its result, as the transcript holds them.
+function call(timestamp, { command, output = '', failed = false, name = 'Bash' }) {
   calls += 1;
   return [
-    { type: 'assistant', timestamp, message: { role: 'assistant', content: [{ type: 'tool_use', id: `call-${calls}`, name: 'Bash', input: { command } }] } },
+    { type: 'assistant', timestamp, message: { role: 'assistant', content: [{ type: 'tool_use', id: `call-${calls}`, name, input: { command } }] } },
     { type: 'user', timestamp, message: { role: 'user', content: [{ type: 'tool_result', tool_use_id: `call-${calls}`, is_error: failed, content: output }] } },
   ];
 }
+const lesson = (timestamp, changes = {}) => call(timestamp, { command: `node lesson.mjs write ${PAGE}`, output: `lesson: written in ${PAGE}.`, ...changes });
 
-// A project with work committed at the moments given, and the hook run on a transcript and its last reply.
-function stop(reply, { work = ['2026-12-07 13:30'], files = { 'src/door.js': 'open' }, transcript = [user(START, 'Make a door')], active = false } = {}) {
-  project = new Project();
+// A project with one commit from before the session.
+function begin(settings = {}) {
+  project?.remove();
+  project = new Project(settings);
   project.commitAt('2026-12-07 12:00', { 'readme.md': 'before' });
-  work.forEach((moment, index) => {
-    project.commitAt(moment, Object.fromEntries(Object.entries(files).map(([path, content]) => [path, `${content} ${index}`])));
-  });
-  const lines = [...transcript, assistant('2026-12-07T15:00:00Z', reply)];
-  project.write('.git/transcript.jsonl', `${lines.map((entry) => JSON.stringify(entry)).join('\n')}\n`);
-  const input = { stop_hook_active: active, cwd: project.root, transcript_path: join(project.root, '.git', 'transcript.jsonl') };
-  return project.hook('lesson-check.mjs', JSON.stringify({ ...input, last_assistant_message: reply }));
+  return project;
 }
 
-test('committed work with no lesson refuses, with the questions and what code counted', () => {
-  const result = stop('The door opens.', { transcript: [user(START, 'Make a door'), failure(START), failure(START), user(START, 'No, the other way')] });
-  assert.equal(result.status, 2);
-  assert.match(result.output, /1 commit, 2 messages of the director's and 2 tool calls that failed/);
-  assert.match(result.output, /How did it go, from 0 to 100\? What would have made it ten points higher\?.*Which question, answered before you began.*lesson\.mjs write docs\/records\/lessons\.md --kind .*--question .*work-ends-with-a-look-back-the-lesson\.md/s);
+// The hook at the end of a turn, on the transcript so far.
+function stop(transcript = [user(START, 'Make a door'), assistant(LATER)], { active = false, folder = '.' } = {}) {
+  project.write('.git/transcript.jsonl', `${transcript.map((entry) => JSON.stringify(entry)).join('\n')}\n`);
+  const input = { stop_hook_active: active, cwd: join(project.root, folder), transcript_path: join(project.root, '.git', 'transcript.jsonl') };
+  return project.hook('lesson-check.mjs', JSON.stringify(input));
+}
+
+function passes(result) {
+  assert.equal(result.status, 0, result.output);
+  assert.equal(result.output, '');
+}
+
+function asks(result, ...tells) {
+  assert.equal(result.status, 2, result.output);
+  assert.match(result.output, QUESTION);
+  tells.forEach((tell) => assert.match(result.output, tell));
+}
+
+test('work that landed gets the one question, with what code counted, and "nothing" is written nowhere', () => {
+  begin().commitAt('2026-12-07 13:30', CODE);
+  const result = stop([user(START, 'Make a door'), ...failures(START, 2), user(START, 'No, the other way'), assistant(LATER)]);
+  asks(result, /1 commit reached main/, /2 messages of the director's and 2 tool calls that failed/);
+  assert.match(result.output, /Nothing\? End the turn, and write nothing down\./);
+  assert.match(result.output, /lesson\.mjs write docs\/records\/lessons\.md --kind .*--question .*work-ends-with-a-look-back\.md/s);
 });
 
-test('a contributor is asked for what holds beyond the project, and another project is not', () => {
-  const result = stop(REPLY);
-  assert.equal(result.status, 2);
-  assert.doesNotMatch(result.output, /--beyond/);
-  project.write('coentrify.json', JSON.stringify({ contributor: true }));
-  const input = { cwd: project.root, transcript_path: join(project.root, '.git', 'transcript.jsonl') };
-  assert.match(project.hook('lesson-check.mjs', JSON.stringify(input)).output, /--change .* --beyond "/);
+test('a landing is asked about once, and the next one again, its counts from there on', () => {
+  const said = [user(START, 'Make a door'), failure(START), assistant(LATER)];
+  begin().commitAt('2026-12-07 13:30', CODE);
+  asks(stop(said));
+  passes(stop(said));
+  said.push(user('2026-12-07T15:00:00Z', 'Which wood?'), assistant('2026-12-07T15:01:00Z', 'Oak.'));
+  passes(stop(said));
+  project.commitAt('2026-12-07 15:30', { 'src/window.js': 'open' });
+  said.push(user('2026-12-07T15:20:00Z', 'Now a window'), assistant('2026-12-07T15:40:00Z'));
+  asks(stop(said), /1 commit reached main/, /2 messages of the director's and 0 tool calls that failed/);
 });
 
-test('a lesson written or judged by the script passes, whatever the reply holds', () => {
-  assert.equal(stop(REPLY, { transcript: [user(START, 'Make a door'), ...lesson(LATER)] }).status, 0);
-  project.remove();
-  assert.equal(stop(REPLY, { transcript: [user(START, 'Make a door'), ...lesson(LATER, { command: 'npm run lesson -- write', output: `\n> game@1.0.0 lesson\n\nlesson: written in ${PAGE}.` })] }).status, 0);
-  project.remove();
-  assert.equal(stop(REPLY, { transcript: [user(START, 'Make a door'), ...lesson(LATER, { output: [{ type: 'text', text: `lesson: judged in ${PAGE}.` }] })] }).status, 0);
+test('work on a branch passes, however much of it there is, and is asked about once it reaches the trunk', () => {
+  begin().git('switch', '-q', '-c', 'feat-1');
+  project.commitAt('2026-12-07 13:30', CODE).commitAt('2026-12-07 13:40', DOCS);
+  const said = [user(START, 'Make a door'), ...failures(START, 5), assistant(LATER)];
+  passes(stop(said));
+  project.git('switch', '-q', 'main');
+  project.during('2026-12-08 09:00', () => project.git('merge', '-q', '--ff-only', 'feat-1'));
+  const next = [user('2026-12-08T08:59:00Z', 'Land it'), assistant('2026-12-08T09:01:00Z')];
+  asks(stop(next), /2 commits reached main/);
+  passes(stop(next));
 });
 
-test('a refused call, a look at the script and a line in the reply are no look back', () => {
-  for (const call of [{ output: 'lesson: --score is empty.', failed: true }, { command: 'cat lesson.mjs', output: 'console.log(`lesson: written`)' }, { command: 'ls', output: `lesson: written in ${PAGE}.` }]) {
-    const result = stop('Learned: 80. Now in docs/design/door.md', { transcript: [user(START, 'Make a door'), ...lesson(LATER, call)] });
-    assert.equal(result.status, 2, JSON.stringify(call));
-    project.remove();
+test('a branch pushed onto the trunk is a landing, and so is a pull request the agent merged', () => {
+  begin().git('switch', '-q', '-c', 'feat-1');
+  project.commitAt('2026-12-07 13:30', CODE);
+  passes(stop());
+  project.git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+  asks(stop());
+  for (const merge of [{ command: 'gh pr checks 4 && gh pr merge 4 --squash' }, { command: 'gh api -X PUT repos/a/b/pulls/4/merge' }, { command: 'GH_TOKEN=x gh api --method=PUT /repos/a/b/pulls/4/merge' }, { name: 'mcp__github__merge_pull_request' }]) {
+    begin();
+    asks(stop([user(START, 'Merge it'), ...call(START, merge), assistant(LATER)]), /a pull request was merged/);
+    begin();
+    passes(stop([user(START, 'Merge it'), ...call(START, { ...merge, failed: true }), assistant(LATER)]));
+  }
+  for (const command of ['grep -rn "gh pr merge" docs', 'gh api repos/a/b/pulls/4/merge', "cat > land.sh <<'EOF'\ngh pr checks 4 &&\ngh pr merge 4\nEOF", 'echo "then:\ngh pr merge 4"']) {
+    begin();
+    passes(stop([user(START, 'Who merges?'), ...call(START, { command }), assistant(LATER)]));
   }
 });
+
+test('what others landed is no work of the session, pulled or merged forward', () => {
+  begin().git('switch', '-q', '-c', 'other');
+  project.commitAt('2026-12-07 13:30', CODE).git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+  project.git('switch', '-q', 'main');
+  project.git('reflog', 'expire', '--expire=now', '--all');
+  project.during('2026-12-07 13:40', () => project.git('merge', '-q', 'origin/main'));
+  passes(stop());
+});
+
+test('the trunk is the branch coentrify.json names, and the branch checked out where that one is missing', () => {
+  begin({ trunk: 'dev' }).git('switch', '-q', '-c', 'dev');
+  project.git('switch', '-q', 'main');
+  project.commitAt('2026-12-07 13:30', CODE);
+  passes(stop());
+  project.git('switch', '-q', 'dev');
+  project.commitAt('2026-12-07 13:40', CODE);
+  asks(stop(), /1 commit reached dev/);
+  begin({ trunk: 'gone' }).commitAt('2026-12-07 13:30', CODE);
+  asks(stop());
+});
+
+test('a worktree keeps its own record', () => {
+  begin().commitAt('2026-12-07 13:30', CODE);
+  asks(stop());
+  project.git('worktree', 'add', '-q', 'tree', '-b', 'feat-1');
+  passes(stop(undefined, { folder: 'tree' }));
+  passes(stop());
+});
+
+test('a lesson written or judged by the script answers for the work before it, whatever the reply holds', () => {
+  for (const changes of [{}, { command: 'npm run lesson -- write', output: `\n> game@1.0.0 lesson\n\nlesson: written in ${PAGE}.` }, { output: [{ type: 'text', text: `lesson: judged in ${PAGE}.` }] }]) {
+    begin().commitAt('2026-12-07 13:30', CODE);
+    const said = [user(START, 'Make a door'), ...lesson(LATER, changes), assistant(LATER)];
+    passes(stop(said));
+    passes(stop(said));
+  }
+});
+
+test('work after the last lesson is asked about, and counts from there', () => {
+  begin().commitAt('2026-12-07 13:30', CODE).commitAt('2026-12-07 14:30', { 'src/window.js': 'open' });
+  const result = stop([user(START, 'Make a door'), failure(START), ...lesson(LATER), user('2026-12-07T14:10:00Z', 'Now a window'), assistant('2026-12-07T15:00:00Z')]);
+  asks(result, /1 commit reached main/, /1 message of the director's and 0 tool calls that failed/);
+});
+
+test('a lesson on a remark leaves the work still on its branch to be asked about at its landing', () => {
+  begin().git('switch', '-q', '-c', 'feat-1');
+  project.commitAt('2026-12-07 13:30', CODE);
+  const said = [user(START, 'Too small'), ...lesson(LATER), assistant(LATER)];
+  passes(stop(said));
+  project.git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+  asks(stop([...said, user('2026-12-07T15:00:00Z', 'Land it'), assistant('2026-12-07T15:01:00Z')]));
+});
+
+test('a refused call, a look at the script and a line in the reply are no lesson', () => {
+  for (const changes of [{ output: 'lesson: --score is empty.', failed: true }, { command: 'cat lesson.mjs', output: 'console.log(`lesson: written`)' }, { command: 'ls' }]) {
+    begin().commitAt('2026-12-07 13:30', CODE);
+    asks(stop([user(START, 'Make a door'), ...lesson(LATER, changes), assistant(LATER, 'Learned: 80. Now in docs/design/door.md')]));
+  }
+});
+
+test('records and development docs alone are never asked about', () => {
+  begin().commitAt('2026-12-07 13:30', { 'docs/records/log/2026-12-07.md': 'a', 'docs/development/tickets/FEAT-1.md': 'b' });
+  passes(stop([user(START, 'File it'), ...failures(START, 9), assistant(LATER)]));
+});
+
+test('pages of the docs are asked about only past the usual failed calls, and one other file at once', () => {
+  begin();
+  const said = [];
+  [1, 3, 2].forEach((number, index) => {
+    project.commitAt(`2026-12-07 1${3 + index}:30`, { 'src/door.js': `open ${index}` });
+    said.push(user(`2026-12-07T1${3 + index}:00:00Z`, 'Make a door'), ...failures(`2026-12-07T1${3 + index}:10:00Z`, number), assistant(`2026-12-07T1${3 + index}:40:00Z`));
+    asks(stop(said));
+  });
+  for (let minute = 10; minute < 22; minute += 1) {
+    project.commitAt(`2026-12-07 16:${minute}`, { 'docs/design/door.md': `oak ${minute}` });
+  }
+  said.push(...failures('2026-12-07T16:30:00Z', 2), assistant('2026-12-07T16:40:00Z'));
+  passes(stop(said));
+  said.push(failure('2026-12-07T16:50:00Z'), assistant('2026-12-07T16:55:00Z'));
+  asks(stop(said), /3 tool calls that failed, where 2 is usual here/);
+  begin().commitAt('2026-12-07 13:30', { ...DOCS, ...CODE });
+  asks(stop());
+  begin().commitAt('2026-12-07 13:30', { 'docs/design/door.js': 'open' });
+  asks(stop());
+  begin().commitAt('2026-12-07 13:30', { 'docs/design/caf\u00e9.md': 'oak' });
+  passes(stop());
+});
+
+test('a branch that ends in a page is judged by all it brings', () => {
+  begin().git('switch', '-q', '-c', 'feat-1');
+  project.commitAt('2026-12-07 13:30', CODE).commitAt('2026-12-07 13:40', DOCS);
+  project.git('switch', '-q', 'main');
+  project.git('worktree', 'add', '-q', 'tree', 'main', '--detach');
+  project.git('-C', 'tree', 'switch', '-q', '--ignore-other-worktrees', 'main');
+  project.during('2026-12-07 13:50', () => project.git('-C', 'tree', 'merge', '-q', '--ff-only', 'feat-1'));
+  asks(stop(undefined, { folder: 'tree' }));
+});
+
+const lessonPage = (at, verdict, ...rest) => ({ [PAGE]: `# Lessons\n\n## Doors\n\n- Written: ${at}, by builder-1\n- Score: 60\n- Beyond: A thing people use is drawn beside a person first\n- Judged: ${verdict}\n${rest.join('\n')}\n` });
+const OLD = '2026-12-01 09:00';
+const now = () => new Date().toISOString().slice(0, 16).replace('T', ' ');
 
 test('a lesson open for more than a day refuses with its kind, and a judged or a new one passes', () => {
-  const page = (at, verdict) => ({ 'src/door.js': 'open', [PAGE]: `# Lessons\n\n## Doors\n\n- Written: ${at}, by builder-1\n- Score: 60\n- Judged: ${verdict}\n<!--` });
-  const now = new Date();
-  const today = `${now.toISOString().slice(0, 10)} ${now.toISOString().slice(11, 16)}`;
-  const transcript = [user(START, 'Make a door'), ...lesson(LATER)];
-  const late = stop(REPLY, { transcript, files: page('2026-12-01 09:00', 'open') });
+  const run = (files) => {
+    begin().git('switch', '-q', '-c', 'feat-1');
+    project.commitAt('2026-12-07 13:30', files);
+    return stop();
+  };
+  const late = run({ ...CODE, ...lessonPage(OLD, 'open') });
   assert.equal(late.status, 2);
   assert.match(late.output, /1 lesson waits more than a day to be judged: Doors/);
-  for (const files of [page('2026-12-01 09:00', 'kept: docs/design/door.md, by conductor'), page(today, 'open')]) {
-    project.remove();
-    assert.equal(stop(REPLY, { transcript, files }).status, 0);
-  }
-  project.remove();
-  assert.equal(stop(REPLY, { transcript, files: { [PAGE]: page('2026-12-01 09:00', 'open')[PAGE] } }).status, 0);
+  assert.doesNotMatch(late.output, QUESTION);
+  passes(run({ ...CODE, ...lessonPage(OLD, 'kept: docs/design/door.md, by conductor') }));
+  passes(run({ ...CODE, ...lessonPage(now(), 'open') }));
+  passes(run(lessonPage(OLD, 'open')));
 });
 
-test('after three look backs, the failed calls stand beside the usual number', () => {
-  const past = [1, 3, 2].flatMap((failed) => [...Array.from({ length: failed }, () => failure(START)), ...lesson(START)]);
-  const result = stop('The door opens.', { transcript: [user(START, 'Make a door'), ...past, failure(LATER)], work: ['2026-12-07 14:30'] });
-  assert.match(result.output, /1 tool call that failed, where 2 is usual here/);
+test('in a contributor project a lesson that waits on a batch or a day is asked for, until it is filed', () => {
+  const run = (settings, at, filed) => {
+    begin({ contributor: true, ...settings }).git('switch', '-q', '-c', 'feat-1');
+    project.commitAt('2026-12-07 13:30', { ...CODE, ...lessonPage(at, 'kept: docs/design/door.md, by conductor', `- Filed: ${filed}`) });
+    return stop();
+  };
+  const automatic = { filing: 'automatic' };
+  const late = run(automatic, OLD, 'waits: goes with the next batch');
+  assert.equal(late.status, 2);
+  assert.match(late.output, /1 lesson for other projects waits.*Doors \(docs\/records\/lessons\.md\).*lesson\.mjs file/s);
+  assert.doesNotMatch(late.output, /director/);
+  assert.equal(run(automatic, OLD, 'waits: the yes of the director').status, 2);
+  passes(run(automatic, OLD, 'https://github.com/a/b/issues/12'));
+  passes(run(automatic, OLD, 'waits: seen on one door so far'));
+  passes(run(automatic, now(), 'waits: goes with the next batch'));
+  passes(run({ contributor: false }, OLD, 'waits: goes with the next batch'));
+  const review = run({}, OLD, 'waits: goes with the next batch');
+  assert.equal(review.status, 2);
+  assert.match(review.output, /show the director the drafts in one list/i);
+  passes(run({}, OLD, 'waits: the yes of the director'));
 });
 
-test('a turn with no commit since the start or the last lesson passes', () => {
-  assert.equal(stop('The door is oak.', { work: [] }).status, 0);
-  project.remove();
-  assert.equal(stop('The door is oak.', { transcript: [user(START, 'Make a door'), ...lesson(LATER), user(LATER, 'Which wood?')] }).status, 0);
+test('one refusal holds everything that is asked at that moment', () => {
+  begin({ contributor: true, filing: 'automatic' }).commitAt('2026-12-07 13:30', { ...CODE, ...lessonPage(OLD, 'open') });
+  asks(stop(), /--beyond "/, /1 lesson waits more than a day to be judged: Doors/);
+  begin().commitAt('2026-12-07 13:30', CODE);
+  assert.doesNotMatch(stop().output, /--beyond/);
 });
 
-test('work after the last lesson refuses, and counts from there', () => {
-  const transcript = [user(START, 'Make a door'), failure(START), ...lesson(LATER), user(LATER, 'Now a window')];
-  const result = stop('The window opens.', { work: ['2026-12-07 13:30', '2026-12-07 14:30'], transcript });
-  assert.equal(result.status, 2);
-  assert.match(result.output, /1 commit, 1 message of the director's and 0 tool calls that failed/);
-});
-
-test('a commit of records and development docs alone passes', () => {
-  assert.equal(stop('Filed.', { files: { 'docs/records/log/2026-12-07.md': 'a', 'docs/development/tickets/FEAT-1.md': 'b' } }).status, 0);
-});
-
-test('a turn already refused passes', () => {
-  assert.equal(stop('The door opens.', { active: true }).status, 0);
+test('a turn with no commit, and one a stop hook already refused, pass', () => {
+  begin();
+  passes(stop());
+  project.commitAt('2026-12-07 13:30', CODE);
+  passes(stop(undefined, { active: true }));
+  asks(stop());
 });
 
 test('a folder with no commit and a transcript that is missing pass', () => {
   project = new Project();
-  const input = { stop_hook_active: false, cwd: project.root, transcript_path: join(project.root, 'none.jsonl'), last_assistant_message: 'Hello.' };
-  assert.equal(project.hook('lesson-check.mjs', JSON.stringify(input)).status, 0);
-  project.write('.git/one.jsonl', `${JSON.stringify(user(START, 'Hello'))}\n`);
-  const result = project.hook('lesson-check.mjs', JSON.stringify({ ...input, transcript_path: join(project.root, '.git', 'one.jsonl') }));
-  assert.equal(result.status, 0, result.output);
+  const input = { stop_hook_active: false, cwd: project.root, transcript_path: join(project.root, 'none.jsonl') };
+  passes(project.hook('lesson-check.mjs', JSON.stringify(input)));
+  assert.equal(existsSync(join(project.root, 'none.jsonl')), false);
+  passes(stop([user(START, 'Hello')]));
 });
 
-test('pages of the docs ask only past the usual failed calls, and one other file asks at once', () => {
-  const pages = Array.from({ length: 12 }, (_, index) => `2026-12-07 14:${10 + index}`);
-  const docs = { 'docs/design/door.md': 'oak' };
-  assert.equal(stop(REPLY, { files: docs, work: pages }).status, 0);
-  project.remove();
-  const past = [1, 1, 1].flatMap(() => [failure(START), ...lesson(START)]);
-  const after = (failed) => stop(REPLY, { files: docs, work: pages, transcript: [user(START, 'Make a door'), ...past, ...Array.from({ length: failed }, () => failure(LATER))] });
-  assert.equal(after(1).status, 0);
-  project.remove();
-  const rough = after(2);
-  assert.equal(rough.status, 2);
-  assert.match(rough.output, /2 tool calls that failed, where 1 is usual here/);
-  project.remove();
-  assert.equal(stop(REPLY, { files: { ...docs, 'src/door.js': 'open' } }).status, 2);
-  project.remove();
-  assert.equal(stop(REPLY, { files: { 'docs/design/door.js': 'open' } }).status, 2);
+test('a record that is broken, or that names a commit that is gone, starts over', () => {
+  for (const record of ['{"trunk": [', JSON.stringify({ trunk: ['0123456789abcdef0123456789abcdef01234567'], at: START, failed: [] })]) {
+    begin().commitAt('2026-12-07 13:30', CODE).write('.git/coentrify-look-back', record);
+    asks(stop());
+    passes(stop());
+  }
 });

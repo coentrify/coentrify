@@ -54,6 +54,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A step the commit's hooks need runs before the landing commit: the squash stages the change, the step runs in the main checkout, and the commit follows. Installing the packages when `package-lock.json` changes is such a step in every project, so the hooks run on the packages the branch names, a newer coentrify included.
 - A copy clones where the disk allows, through the system's own copy, `cp -c` say: a runtime's file copy can write every byte on a disk that clones.
 - Each script ends with its exit code as soon as it prints its last line, its event loop drained, never by `process.exit()` ([A Script Ends As Its Event Loop Drains](../../standards/scripts/a-script-ends-as-its-event-loop-drains.md)).
+- Before its last line the script prints the one question of the look back: what went wrong on the way that no step caught ([Work Ends With A Look Back](../../standards/behavior/work-ends-with-a-look-back.md))?
 - The script's last line names the steps that follow, in order: the builder's session ended, then the cleanup script's command for the branch ([Cleanup](#cleanup)). For a branch with no worktree of its own, the cleanup deletes the branch alone.
 
 ## Main Checks
@@ -173,7 +174,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A merge of a branch whose browser check failed on its tip's tree refuses, naming the check and its log, and lands once a later run of the check passed there. A failure on an older tree of the branch refuses nothing.
 - A merge of a branch refuses where a check its change picks never ran on its tree, with an empty record and with a run stopped halfway, naming the check and its command.
 - The same branch lands with `--past` naming the check and a reason, the landing printing both, and refuses with `--past` and no reason.
-- A merge of a branch whose ticket has a Done part with a Proof lands, a debt ticket archived in its landing commit included.
+- A merge of a branch whose ticket has a Done part with a Proof lands, a debt ticket archived in its landing commit included. The Done part holds no lesson, and the merge prints the one question.
 - A merge of a branch whose ticket has no Done part, or a Done part with no Proof, refuses, naming The Done Part and the fix, and main is as it was. A commit scoped to a story's id asks for no Done part.
 - A merge of a branch that removes the case of a mended bug refuses, naming the bug and the three answers, and lands once the Done part says that the bug is held, gone or back.
 - A merge of a story's branch that adds a ticket with the story's id, or its page's slug, as its `story` and no Done part refuses, naming Building A Ticket and the fix, and main is as it was.

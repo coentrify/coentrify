@@ -4,7 +4,7 @@ What stands next, after 0.12.7.
 
 ## The Look Back
 
-- [578](https://github.com/coentrify/coentrify/issues/578) and [579](https://github.com/coentrify/coentrify/issues/579) change when a look back is asked for and what it leaves behind, and wait on the director as one.
+- A week after 0.12.8 is in use, the lessons are counted again in the project that filed [579](https://github.com/coentrify/coentrify/issues/579): how many changed something beyond their own ticket. The number before was 88 of 485.
 
 ## The Flow
 

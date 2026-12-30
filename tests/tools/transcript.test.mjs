@@ -89,7 +89,7 @@ const REFUSED = {
     says: /lacks the greeting/,
   },
   'logged-message-check.mjs': { settings: { records: ['log'] }, files: {}, entries: [asked, reply('The door opens.')], says: /has no entry in the request log/ },
-  'lesson-check.mjs': { work: true, files: {}, entries: [asked, reply('The door opens.')], says: /no look back/ },
+  'lesson-check.mjs': { work: true, files: {}, entries: [asked, reply('The door opens.')], says: /what went wrong on the way that no step caught/ },
 };
 
 function run(script, transcript, { files, work, input = {} }) {

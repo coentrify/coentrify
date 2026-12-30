@@ -259,3 +259,28 @@ test('with filing on automatic a lesson never waits for the director, and one th
   assert.equal(keep({ kind: 'Windows', filed: YES }).status, 1);
   assert.equal(keep({ kind: 'Windows', filed: ONCE }).status, 0);
 });
+
+test('a lesson waits for something that can be seen to have happened, and never for a batch, a day or later', () => {
+  contributor();
+  write({ beyond: BEYOND });
+  const before = read();
+  for (const reason of ['goes with the next batch', 'filed at the end of the day', 'we will do it later', 'the sweep of next week', 'filed on 2026-12-31 with the rest']) {
+    const refused = keep({ filed: `waits: ${reason}` });
+    assert.equal(refused.status, 1, reason);
+    assert.match(refused.output, /something that can be seen to have happened, such as a second case/);
+    assert.equal(read(), before);
+  }
+  assert.equal(keep({ filed: 'waits: a second case, seen on one door' }).status, 0);
+  assert.equal(settle('waits: it goes with the next batch').status, 1);
+});
+
+test('a second lesson of a kind that waits says so, and the list marks one that waits on a batch', () => {
+  contributor();
+  write({ beyond: BEYOND });
+  assert.doesNotMatch(keep({ filed: 'waits: seen on one door' }).output, /too/);
+  write({ beyond: BEYOND, happened: 'a third door, turned down' });
+  assert.match(keep({ filed: 'waits: seen on another door' }).output, /1 other lesson on Doors waits too.*one issue/);
+  project.write(PAGE, read().replace('waits: seen on one door', 'waits: goes with the next batch'));
+  const listed = project.run('lesson.mjs', 'beyond').output;
+  assert.equal(listed.match(/file it now/g).length, 1, listed);
+});

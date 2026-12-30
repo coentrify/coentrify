@@ -41,7 +41,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Wait Gate](specs/wait-gate.md) - refuses a wait that never ends: a loop that polls a process by pattern, with `pgrep -f` or `ps | grep`, or waits on a file with no cap
 - [Room](specs/room.md) - starts a heavy command only while the computer has room for it, ends it with its caller, lists what plays, and refuses a heavy command started another way
 - [Lesson](specs/lesson.md) - writes what a piece of work taught in one form, and records the verdict of somebody who did not write it
-- [Lesson Check](specs/lesson-check.md) - refuses once the end of a turn that committed work without a look back, and asks how it went, what would have made it better and what the director said, beside the counts of code
+- [Lesson Check](specs/lesson-check.md) - asks once at the end of a turn that landed work what went wrong that no step caught, and names the lessons that wait to be judged or filed
 - [Chat Options Check](specs/chat-options-check.md) - refuses the end of a turn whose reply lays out a ticket's options, which stand in the ticket
 - [Greet Check](specs/greet-check.md) - holds the greeting to one closing reply per new coentrify version, in the main checkout, and refuses a greeting that is not the banner as it is
 - [Update Watch](specs/update-watch.md) - refuses the end of a turn once per newer coentrify, asked of npm past its cache at most once an hour, and starts the update on `update: automatic`

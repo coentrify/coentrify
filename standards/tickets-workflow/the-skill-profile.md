@@ -33,7 +33,7 @@ An agent proposes a way with its cost. Buying something or asking a person is th
 ## How It Fills
 
 - Lines come from tries and verdicts, never from what a model says about itself.
-- The look back of each ticket asks whether its kind's line still holds ([Work Ends With A Look Back](../behavior/work-ends-with-a-look-back.md)). A fault that came back twice in a kind gets into its line.
+- Each lesson on a kind asks whether the kind's line still holds ([Work Ends With A Look Back](../behavior/work-ends-with-a-look-back.md)). A fault that came back twice in a kind gets into its line.
 - What was learned about the kind, such as the points every nose has to get right, goes into its criteria and its checks. The line keeps only the link.
 - A kind with no line in either place is treated as hard: research first, and the strongest model ([Research What No Standard Covers](../behavior/research-what-no-standard-covers.md)).
 

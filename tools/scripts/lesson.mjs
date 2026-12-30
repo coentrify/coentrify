@@ -17,7 +17,9 @@
 // have not changed since the day before the lesson or on the branch, and in a ticket a verdict that names a commit. A refusal changes nothing.
 //
 // Where coentrify.json says contributor: true, a lesson says whether it holds beyond the project, and a kept one that
-// does says where it was filed, or why it waits, never for the director where `filing` is automatic. "file" settles one that waits, and "beyond" lists what waits by kind.
+// does says where it was filed, or what it waits for: something that can be seen to have happened, never a batch, a
+// day or the director where `filing` is automatic. "file" settles one that waits, and "beyond" lists what waits by
+// kind.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -57,6 +59,8 @@ const NO = /^no:\s*(.*)$/i;
 const WAITS = /^waits:\s*(.*)$/i;
 // The director's say, as the reason of a lesson that waits.
 const FOR_DIRECTOR = /\bdirector\b/i;
+// A moment that comes by itself, as the reason of a lesson that waits. Nobody asks again once it came.
+const FOR_A_MOMENT = /\b(?:batch(?:es)?|days?|weeks?|months?|later|soon|tomorrow|tonight|(?:mon|tues|wednes|thurs|fri|satur|sun)day|\d{4}-\d{2}-\d{2})\b/i;
 const BEYOND_LINE = /^- Beyond: (.+)$/m;
 const FILED_LINE = /^- Filed: (.+)$/m;
 const KEPT_LINE = /^- Judged: kept:/m;
@@ -163,8 +167,10 @@ function read(action) {
 
 const settings = () => (existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {});
 
+const waitsFor = (filed) => filed?.match(WAITS)?.[1] ?? '';
+
 // Whether a lesson waits for a yes the director gave already, by setting `filing` to automatic.
-const isAnswered = (filed) => settings().filing === AUTOMATIC && FOR_DIRECTOR.test(filed?.match(WAITS)?.[1] ?? '');
+const isAnswered = (filed) => settings().filing === AUTOMATIC && FOR_DIRECTOR.test(waitsFor(filed));
 
 // Where a lesson that holds beyond the project went: an issue, a page or a ticket with its draft, or a reason.
 function refuseUnfiled(filed) {
@@ -174,6 +180,9 @@ function refuseUnfiled(filed) {
   }
   if (isAnswered(filed)) {
     refuse('"filing" is "automatic" in coentrify.json, the director\'s standing yes to a public issue, so a lesson never waits for one. File the issue and name it in --filed.');
+  }
+  if (FOR_A_MOMENT.test(waitsFor(filed))) {
+    refuse('"waits:" names something that can be seen to have happened, such as a second case. A batch, a day and "later" come by themselves, and nobody asks again. File it now, with the others of its kind in one issue, or say "no:" with the reason.');
   }
 }
 
@@ -289,9 +298,33 @@ function judge({ page, given }) {
   lines.splice(lines.indexOf(OPEN, lesson.start), 1, `- Judged: ${verdict}, by ${by}`, ...(isBeyond ? [`- Filed: ${filed}`] : []));
   writeFileSync(page, lines.join('\n'));
   console.log(`lesson: judged in ${page}.`);
+  const others = isBeyond && WAITS.test(filed) ? waitingLessons().filter((one) => same(one.kind, kind)).length - 1 : 0;
+  if (others > 0) {
+    console.log(`lesson: ${others} other ${others === 1 ? 'lesson' : 'lessons'} on ${kind} ${others === 1 ? 'waits' : 'wait'} too. Where they say the same, the second case is there: file them as one issue.`);
+  }
 }
 
-const waits = ({ body }) => WAITS.test(body.match(FILED_LINE)?.[1] ?? '');
+const filedOf = ({ body }) => body.match(FILED_LINE)?.[1] ?? '';
+const waits = (lesson) => WAITS.test(filedOf(lesson));
+
+// The kept lessons of the lessons page and of every ticket, each with its page.
+function keptLessons() {
+  const docs = settings().folders?.docs ?? 'docs';
+  const work = `${docs}/development`;
+  const tickets = existsSync(work) ? readdirSync(work, { recursive: true }).filter((name) => name.endsWith('.md')).map((name) => join(work, name)) : [];
+  return [`${docs}/records/lessons.md`, ...tickets.sort()]
+    .filter((page) => existsSync(page))
+    .flatMap((page) => lessons(readFileSync(page, 'utf8')).map((lesson) => ({ ...lesson, page })))
+    .filter(({ body }) => KEPT_LINE.test(body));
+}
+
+const waitingLessons = () => keptLessons().filter(waits);
+
+// Whether a lesson waits for nothing that can be seen to have happened, so it is filed now.
+const isDue = (lesson) => isAnswered(filedOf(lesson)) || FOR_A_MOMENT.test(waitsFor(filedOf(lesson)));
+
+// The lessons for other projects that are due, each with its page.
+export const dueLessons = () => waitingLessons().filter(isDue);
 
 // Settles a lesson that waited, once it is filed or found to hold for the project alone.
 function file({ page, given }) {
@@ -310,20 +343,15 @@ function file({ page, given }) {
 
 // Lists the lessons that hold beyond the project and wait, by kind, over the lessons page and every ticket.
 function listBeyond() {
-  const docs = settings().folders?.docs ?? 'docs';
-  const work = `${docs}/development`;
-  const tickets = existsSync(work) ? readdirSync(work, { recursive: true }).filter((name) => name.endsWith('.md')).map((name) => join(work, name)) : [];
-  const kept = [`${docs}/records/lessons.md`, ...tickets.sort()]
-    .filter((page) => existsSync(page))
-    .flatMap((page) => lessons(readFileSync(page, 'utf8')).map((lesson) => ({ ...lesson, page })))
-    .filter(({ body }) => KEPT_LINE.test(body));
+  const kept = keptLessons();
   const waiting = kept.filter(waits);
-  const filed = kept.filter(({ body }) => FILED.test(body.match(FILED_LINE)?.[1] ?? ''));
+  const filed = kept.filter((lesson) => FILED.test(filedOf(lesson)));
   console.log(`lesson: ${kept.length} kept, ${filed.length} filed, ${waiting.length} ${waiting.length === 1 ? 'waits' : 'wait'}`);
   for (const [kind, ones] of Map.groupBy(waiting, (lesson) => lesson.kind)) {
     console.log(`\n${kind}: ${ones.length}`);
-    for (const { page, body } of ones) {
-      console.log(`- ${page}: ${body.match(BEYOND_LINE)[1]}${isAnswered(body.match(FILED_LINE)[1]) ? ' (the director said yes already, by `filing`: file it now)' : ''}`);
+    for (const lesson of ones) {
+      const due = isAnswered(filedOf(lesson)) ? ' (the director said yes already, by `filing`: file it now)' : isDue(lesson) ? ' (it waits for a moment that comes by itself: file it now)' : '';
+      console.log(`- ${lesson.page}: ${lesson.body.match(BEYOND_LINE)[1]}${due}`);
     }
   }
 }

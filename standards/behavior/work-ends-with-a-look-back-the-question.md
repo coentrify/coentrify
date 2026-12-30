@@ -1,6 +1,6 @@
 # Work Ends With A Look Back: The Question
 
-Every look back asks which question, answered before the start, would have led to a better result. The system is then changed so that work like it has the answer before it starts.
+Every lesson asks which question, answered before the start, would have led to a better result. The system is then changed so that work like it has the answer before it starts.
 
 ## Why
 
