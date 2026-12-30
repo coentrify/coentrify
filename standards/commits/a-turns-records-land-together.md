@@ -15,7 +15,7 @@ A commit per record buries the work in bookkeeping. One commit after a landing h
 - The Log Alone Check, a base script in the tools, holds the rule at the commit-msg hook, and passes a merge.
 - A turn that writes only records ends with them open in the main checkout, staged by nothing, since every commit runs its checks and nothing reads the records before the next landing.
 - A landing lands with the records open and leaves them untouched ([Landing](../../tools/specs/landing.md#merge)).
-- The open records, with what follows from the landing, are committed in one commit right after it, before the main checks, so the checks run on a clean tree and record their passes.
+- The open records, with what follows from the landing, are committed in one commit right after it, before the main checks, so one run covers both. The checks count the change since the last commit they passed on, so the landing under the records is tested too ([Landing](../../tools/specs/landing.md#main-checks)).
 - The open records are committed before a builder starts, so the builder's worktree holds its story's tickets.
 - The open records are committed when the day closes on the director's word, before main is pushed, so no record stays open overnight.
 - At any other moment the records stay open, and the next of those commits bundles them.

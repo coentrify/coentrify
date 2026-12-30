@@ -35,6 +35,7 @@ A word that adds nothing, a number nobody can place and a color that means nothi
 
 - The words stand in the ticket before the screen is drawn, and are reviewed as strictly as the drawing.
 - A list or a catalog is drawn full, with the kinds still to come in it, since three rows hide what thirty do.
+- A list is read down as a row, with one question: which word stands on more than one item? That word is the header of a group ([Visual Grouping](visual-grouping.md)).
 - Somebody who has not seen the screen says what each number counts and what to click ([A Cold Look Judges The Result](../behavior/a-cold-look-judges-the-result.md)).
 - Where screens are built from tokens, code can count the sizes of lettering and the bright buttons in one view. Where actions stand as data, code can hold that each has a kind and an effect.
 

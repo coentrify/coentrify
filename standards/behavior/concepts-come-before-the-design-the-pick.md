@@ -1,6 +1,6 @@
 # Concepts Come Before The Design: The Pick
 
-How a round of concepts is rated and picked, and what the pick teaches. How the concepts are made is in [Concepts Come Before The Design](concepts-come-before-the-design.md).
+How a round of concepts is rated and picked, what the picked one becomes, and what the pick teaches. How the concepts are made is in [Concepts Come Before The Design](concepts-come-before-the-design.md).
 
 ## Why
 
@@ -20,6 +20,12 @@ A pick with its reason says more about the director's taste than any description
 - What the director likes in a concept that lost is asked too. A loved part of one can join another as a whole, and two concepts are never averaged.
 - Without an answer the work goes on: first what the pick does not decide, then with the top rated concept, under veto.
 - When none is right, the reasons lead to a new round, never to the least bad.
+
+## From Pick To Reference
+
+- The picked concept becomes the reference before anything is built from it: the design system for a screen, the style for a game, the rules of use for a logo ([A Few Before Many](a-few-before-many.md)).
+- What the director liked about it goes in as decided, and what the concept left open is worked out from there.
+- The first real thing is built from that reference, never from the concept's picture.
 
 ## The Taste Profile
 

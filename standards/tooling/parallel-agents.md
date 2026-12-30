@@ -19,6 +19,7 @@ Agents that work at the same time should not conflict.
 - Every brief starts with `git reset --hard main` on the new branch, before any code is read: the worktree branches from origin's main, which lags the local one.
 - An agent never runs `git stash`, and never resets or checks out files, on a tree another agent edits, since each takes every uncommitted edit in the tree, not only the agent's own.
 - A rebase, a pull or a merge never runs with autostash on a tree another agent edits, since autostash is the same stash. The change is committed first, or set aside in a scratch worktree, and the rebase runs on a clean tree.
+- The shared repository has `git config merge.directoryRenames false`, which every worktree reads, so a rebase by hand never moves a file main gained in a folder the branch emptied ([Landing](../../tools/specs/landing.md#branches-paths-and-environment)).
 - A state to compare against comes from its commit without touching the tree: `git show <rev>:<path>` for a file, and `git worktree add <scratch folder> <rev>` for a whole state, removed after.
 - The Commit Gate, a base script in the tools, refuses a `git stash` and an autostash ([Commit Gate](../../tools/specs/commit-gate.md)).
 - A builder whose conductor commits never touches the index: no `git add` of any kind, `git add -N` included, which marks every untracked file in the shared tree, other agents' included.

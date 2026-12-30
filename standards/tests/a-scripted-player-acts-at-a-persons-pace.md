@@ -23,6 +23,16 @@ A scripted player acts frame-perfect: no wait, every input in order, never twice
 - The sample turns with the seed from run to run, so the steps are covered over time.
 - A failure names the step, the variant and the seed, and becomes a case of its own in the regular suite once found ([A Bug's Test Reproduces With Real Input](a-bugs-test-reproduces-with-real-input.md)).
 
+## Halfway Through An Input
+
+A mode can take over the input while the user holds something, such as a file being dragged or a jug being poured. Each input tested by itself never shows what a second one does in the middle of it.
+
+- A mode that takes over the input is tested with each input of the modes around it pressed halfway, such as another item picked or a menu opened.
+- Nothing the user holds is lost: the action goes on, finishes or puts everything back, as its spec says.
+- The inputs around a mode are read from the product's own list of inputs, where it has one, so a new input joins the cases by itself.
+- The cases run at the lowest level that holds the state of the input, so all of them stay cheap.
+- A planted fault that drops what is held turns the cases red.
+
 ## The Check
 
 - A lint refuses a scripted input sent outside the driver, and names this standard and the driver.

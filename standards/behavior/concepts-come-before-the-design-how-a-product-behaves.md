@@ -19,6 +19,12 @@ An idea for how a product works fits in one sentence, so an agent answers it wit
 - Each story names its weak spot.
 - A table of parts is no concept.
 
+## A Screen That Is One Step
+
+- A screen that is one step of several, such as the payment in a checkout, is specced as the whole sequence first: at each step what is shown, what the user does and what follows.
+- An order of steps that is still open gets its concepts first, as stories.
+- The looks are drawn once the sequence stands, and each drawing names its step.
+
 ## Example
 
 The ask is a way to remind people of their bills. One concept sends a message the day before. Another shows one calm list each Monday. A third pays by itself and tells the user afterward, and its weak spot is the bill nobody wanted paid.

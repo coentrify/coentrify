@@ -47,6 +47,7 @@ What must be observably true, from the user's side, for the work to count as don
 - A criterion that needs a measurement names one that settles in a single run. A measure not yet proven gets a spike first.
 - At least one criterion shows the change against today.
 - Every fact in the Current Situation and every ask in the Source has its criterion.
+- An answer of the director's that holds several remarks gives one criterion for each, with the words of the remark quoted beside it. What the director turned down is a remark too, and its criterion says what must not come back.
 - A bug: the reproduce steps now give the Expected.
 - A bug's criteria state the need the symptom breaks, never only the symptom's opposite, which a fix can meet by breaking the part another way.
 - A fix's criteria name each part beside the changed one that must stay whole.

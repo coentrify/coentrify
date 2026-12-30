@@ -85,6 +85,7 @@ A role is what an agent knows, what it may decide and whom it answers to. "You a
 - A brief never asks for commit hashes in a Done part ([The Done Part](the-done-part.md)).
 - The director's words and the conductor's own calls are kept apart in the brief ([Docs State Knowledge](../docs/docs-state-knowledge.md)).
 - A remark of the director's on something shown is briefed with its limit: how far it goes and what stays as it is, as the conductor reads it. A remark on how much is answered with a row of steps instead ([How Much Is Answered In Steps](../behavior/how-much-is-answered-in-steps.md)). "Rougher" alone comes back rough everywhere, and "rougher at the edges, the face as it is" does not.
+- A message of the director's is never handed on as one quote in place of its criteria. Each remark stands in the ticket as a criterion of its own, with its quote ([Writing A Ticket](writing-a-ticket.md#acceptance-criteria)).
 - What the director liked already is listed in the brief of the next round as fixed.
 - The newest accepted version of each thing in a picture is named by its address, with the date of the director's last word on it ([A Round Starts From The Newest Version](a-round-starts-from-the-newest-version.md)).
 - A cause the brief gives says how it is known ([A Bug Is A Signal](a-bug-is-a-signal.md#the-cause)).
