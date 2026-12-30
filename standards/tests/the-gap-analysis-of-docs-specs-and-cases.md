@@ -48,5 +48,6 @@ The Done part holds one list per outcome ([The Done Part](../tickets-workflow/th
 
 ## Related
 
+- [A Whole Is Proven By Its Parts And Their Gaps](a-whole-is-proven-by-its-parts-and-their-gaps.md)
 - [Test Design](test-design.md)
 - [Building A Ticket](../tickets-workflow/building-a-ticket.md)

@@ -30,6 +30,7 @@ A table fits, since a gap shows as an empty cell. Another form is as good when e
 - A next want the player meets only after the answer comes too late, and is shown earlier.
 - The last link opens nothing, since the game ends there.
 - Whether a player feels a want is seen in play, never on paper.
+- Where an answer costs something, what the links before it leave the player with at the least covers that cost. Less is a gap, and disproves the chain at that link ([A Whole Is Proven By Its Parts And Their Gaps](../tests/a-whole-is-proven-by-its-parts-and-their-gaps.md)).
 
 ## How To Apply
 

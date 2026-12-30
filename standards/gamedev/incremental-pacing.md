@@ -13,6 +13,7 @@ The director tunes a level's pacing from its pacing doc, without reading code.
 - A new level's pacing goes into its pacing doc together with its build, the agent's numbers under the ticket's Veto. A level's build mirrors its pacing doc.
 - An unlock gate is written as a rule the player can feel, such as the next producer after the second upgrade, with the reason next to it.
 - A getting-used period sits between a new mechanic and the next: the new one is used by hand for a while, such as a few dozen clicks, before anything runs on its own.
+- A level's pacing doc says what the player starts with and ends with at the least, so a gap to the next level shows ([A Whole Is Proven By Its Parts And Their Gaps](../tests/a-whole-is-proven-by-its-parts-and-their-gaps.md)).
 - Names within one family never contain each other.
 
 ## Related
