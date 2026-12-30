@@ -108,6 +108,53 @@ test('a new standard a migration asks every project for is required, and --apply
   }
 });
 
+// The plan of a project at 0.1.0 for migration lines of 0.2.0, with modules of its own choice.
+function planFor(lines, modules = {}) {
+  project?.remove();
+  project = setUp('0.1.0').commit({ [`${SOURCE}/changelog/migrations/0.2.0.md`]: `# Migration To 0.2.0\n\n${lines.join('\n')}\n` });
+  for (const source of [OLD, SOURCE]) {
+    project.write(`${source}/standards/ui/delta.md`, page('Delta')).write(`${source}/standards/logs/daily.md`, page('Daily'));
+  }
+  const config = JSON.parse(readFileSync(join(project.root, 'coentrify.json'), 'utf8'));
+  project.commit({ 'coentrify.json': JSON.stringify({ ...config, modules: { ui: { ...config.modules.ui, ...modules.ui }, ...(modules.logs && { logs: modules.logs }) } }) });
+  return project.run('coentrify-update.mjs').output;
+}
+const NOT_ADOPTED = 'Linked by a migration and not adopted, [^\\n]*';
+const adopting = (standard) => `node node_modules/coentrify/src/tools/scripts/coentrify-update.mjs --adopt ${standard}`;
+
+test('the plan names each standard a migration links that the project has not adopted, with who the line is for and the command', () => {
+  const delta = '- Project that tracks tickets - add the check ([Delta](../../standards/ui/delta.md#the-cause))';
+  const daily = '- Project with a log - write it ([Daily](../../standards/logs/daily.md))';
+  const output = planFor([delta, daily, '- Every project - read Delta again ([Delta](../../standards/ui/delta.md))']);
+  assert.match(output, new RegExp(`${NOT_ADOPTED}: 2\\n- ui/delta, Delta, for: Project that tracks tickets. Every project\\n  ${adopting('ui/delta')}\\n- logs/daily, Daily, for: Project with a log\\n  ${adopting('logs/daily')}\\n`));
+  assert.match(output, /Migrations, [^\n]*: 1\n/);
+});
+
+test('a standard a migration links is not named where the project holds it, a customized one and one of its own source included', () => {
+  const line = (path) => `- Project with a log - write it ([Page](../../${path}))`;
+  for (const [path, modules] of [
+    ['standards/ui/delta.md', { ui: { delta: 'tracked' } }],
+    ['standards/ui/delta.md', { ui: { delta: 'customized' } }],
+    ['standards/logs/daily.md', { logs: { source: 'our-package' } }],
+    ['tools/specs/kept.md', {}],
+    ['standards/ui/overview.md', {}],
+    ['standards/ui/gone-since.md', {}],
+  ]) {
+    assert.match(planFor([line(path)], modules), new RegExp(`${NOT_ADOPTED}: 0\\n`), path);
+  }
+});
+
+test('a standard --apply adopts is not named a second time, and the command of the plan adopts what it names', () => {
+  const output = planFor(['- Every project - add Beta ([Beta](../../standards/ui/beta.md))', '- Project that tracks tickets - add Delta ([Delta](../../standards/ui/delta.md))']);
+  assert.match(output, /New and required, [^\n]*: 1\n- ui\/beta/);
+  assert.match(output, new RegExp(`${NOT_ADOPTED}: 1\\n- ui/delta, `));
+  assert.equal(project.run('coentrify-update.mjs', '--apply').status, 0);
+  project.commit({});
+  const { status, output: adoption } = project.run('coentrify-update.mjs', '--adopt', 'ui/delta');
+  assert.equal(status, 0, adoption);
+  assert.equal(JSON.parse(readFileSync(join(project.root, 'coentrify.json'), 'utf8')).modules.ui.delta, 'tracked');
+});
+
 test('a standard that is required brings its new part pages along, and no other page that shares its first words', () => {
   project = setUp('0.1.0').commit({
     [`${SOURCE}/standards/ui/overview.md`]: `${NEW_OVERVIEW}- [Beta: The Look](beta-the-look.md) - its look\n- [Beta Colors](beta-colors.md) - colors\n`,

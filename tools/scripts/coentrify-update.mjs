@@ -17,6 +17,8 @@
 // - a standard that was renamed, moved or removed at the source
 // - a new standard that a replaced tracked standard now links to, or that a migration asks every project for, which --apply adopts with its part pages, unless it shares its
 //   name with a standard of the project's own
+// - a standard a migration links that the project has not adopted, new or not, with who the line is for and the command
+//   that adopts it, since whoever applies the line decides whether it is for the project
 // - a new standard in a module the project adopted, one in a module it did not adopt, and a new module, worth considering
 // - the overview line of a customized standard that changed, to show the director
 // - a tool spec that changed, so the project rebuilds what it built from it, apart from the spec of a base
@@ -58,6 +60,8 @@ const BASE_SCRIPTS = 'tools/scripts';
 const MIGRATIONS = 'changelog/migrations';
 const MIGRATION_PAGE = /^(\d+\.\d+\.\d+)\.md$/;
 const EVERY_PROJECT = '- Every project - ';
+const AUDIENCE = /^- (.+?) - /;
+const LINKED_STANDARD = /\/standards\/([^/)#]+)\/([^/)#]+)\.md/g;
 const SCRIPT = '.mjs';
 const TEXT_PAGE = /\.(md|json)$/;
 const CUSTOMIZED = 'customized';
@@ -711,6 +715,19 @@ const isPartOf = (part, whole) => part[0] === whole[0] && titleOf(part).startsWi
 const required = newcomers.filter((standard) => restedOn.includes(standard) || restedOn.some((whole) => isPartOf(standard, whole)));
 const fresh = newcomers.filter((standard) => !required.includes(standard));
 
+// The standards the migrations link that the project holds in no form and --apply does not adopt, each with who its
+// lines are for. A line for one kind of project is applied by whoever reads it, so the standard is named for every project.
+const linked = new Map();
+for (const line of migrations.flatMap(([, lines]) => lines)) {
+  for (const [, module, name] of line.matchAll(LINKED_STANDARD)) {
+    const path = `${module}/${name}`;
+    const isHeld = adopted(module, name) || ownSource.includes(module) || required.some((standard) => standard.join('/') === path);
+    if (!isHeld && `${name}${MARKDOWN}` !== INDEX_PAGE && existsSync(`${current}/${STANDARDS}/${path}${MARKDOWN}`)) {
+      linked.set(path, (linked.get(path) ?? new Set()).add(line.match(AUDIENCE)?.[1] ?? 'the project'));
+    }
+  }
+}
+
 console.log(`# Update from ${start} to ${end}\n`);
 console.log(`Migrations, what the project changes in its own setup, a later line holding over an earlier one: ${migrations.length}`);
 for (const [version, lines] of migrations) {
@@ -736,6 +753,10 @@ for (const [module, name] of gone) {
 console.log(`\nNew and required, a replaced tracked standard rests on it or a migration asks every project for it, adopted with --apply: ${required.length}`);
 for (const [module, name] of required) {
   console.log(`- ${module}/${name}, ${title(current, `${STANDARDS}/${module}/${name}.md`)}`);
+}
+console.log(`\nLinked by a migration and not adopted, adopt it once the update is committed where its line is for the project: ${linked.size}`);
+for (const [path, audiences] of linked) {
+  console.log(`- ${path}, ${titleOf(path.split('/'))}, for: ${[...audiences].join('. ')}\n  node ${current}/${BASE_SCRIPTS}/coentrify-update${SCRIPT} ${ADOPT_FLAG} ${path}`);
 }
 console.log(`\nNew in an adopted module, worth considering: ${fresh.length}`);
 for (const [module, name] of fresh) {

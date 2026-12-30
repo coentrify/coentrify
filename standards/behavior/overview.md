@@ -72,7 +72,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Reload The Standards After Compacting](reload-the-standards-after-compacting.md) - after a compaction, read the Core Rules again, by a hook where the agent has one
 - [Research What No Standard Covers](research-what-no-standard-covers.md) - a kind of work nothing covers is researched, proven on a few and written down, and filed where it would help others
 - [Review Changes Before Reporting Done](review-changes-before-reporting-done.md) - before claiming done, check the relevant standards and surface changes you did not make
-- [Review Every Capture Before Reporting](review-every-capture-before-reporting.md) - read every capture for regressions, caption match and unintended shapes, and a motion in every frame
+- [Review Every Capture Before Reporting](review-every-capture-before-reporting.md) - read every capture for regressions, caption match and unintended shapes, and a motion in every frame. A picture named after a state is saved only in that state
 - [Review Every Capture: Close-Ups And References](review-every-capture-close-ups-and-references.md) - a changed part in close-ups beside its neighbors, compared with its reference, each capture a titled still of its own, and a shading fix probed
 - [Scope Sets The Work](scope-sets-the-work.md) - how near and how often a thing is met says how much work it gets, never a budget of time or tokens, and inside its scope it is done well
 - [Search The Log Before Asking](search-the-log-before-asking.md) - what the director said over many days is gathered first, and a question the log answers is never asked

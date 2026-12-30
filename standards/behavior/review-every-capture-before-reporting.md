@@ -23,6 +23,12 @@ A capture is proof, so it is checked before the director sees it.
 - A 3D model is reviewed by the sweeps of [3D Model Review](../gamedev/3d-model-review.md).
 - Keep the list of states the captures cover next to the captures.
 
+## A Picture Named After A State
+
+- A script that saves a picture of a named state, such as an open dialog, asks the product for that state right before it saves. Where the state does not hold, the run fails with the state's name and saves nothing under it.
+- One shared function asks and saves, so no script saves a picture without asking.
+- The state is read from the product, never from the steps that should lead there, since the way to a state changes and the steps still run green.
+
 ## Related
 
 - [Everything On A Screen Earns Its Place](../ui/everything-on-a-screen-earns-its-place.md)
