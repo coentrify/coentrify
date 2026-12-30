@@ -4,7 +4,7 @@ Laws about what makes the game its own: its assets and its inventions. The index
 
 ## No Asset Flips
 
-Every asset is the game's own, and nothing looks generic. The style gives the game its identity.
+Every asset reads as the game's own, and nothing looks generic. The style gives the game its identity, and an asset from elsewhere takes that style on ([Made Or Taken, It Fits The Blueprint](#made-or-taken-it-fits-the-blueprint)).
 
 Rests on: [Effort And The IKEA Effect](../psychology/effort-and-the-ikea-effect.md).
 
@@ -20,9 +20,16 @@ Everything of one kind is shown in one place: a styleguide, a dev level, a page 
 
 Rests on: [Reference Dependence](../psychology/reference-dependence.md).
 
-## Generate, Never Reuse
+## Made Or Taken, It Fits The Blueprint
 
-Making an asset is a commodity now. Generate your own, and never reuse a pack. Assets generated from one origin are the game's own and more harmonic: they share a coherent vibe, which deepens immersion. Music and sounds are the exceptions. A music track may come from a library, licensed for the game, unless the music is where the game is unique ([Unique Where It Counts](#unique-where-it-counts)). The sound of a real thing is a recording, found before it is made ([Sounds Are Found Before They Are Made](sounds-are-found-before-they-are-made.md)). A material, a texture or a part the game made is reused across its assets, which keeps them in one style ([Design By Decomposition](../behavior/design-by-decomposition.md#part-2-make)). A store may ask what AI made ([Steam Content Survey](../steam/steam-content-survey.md)).
+The game feels unique, so most of its assets are made for it. Assets made from one blueprint share a coherent vibe, which deepens immersion. An asset from elsewhere is as welcome, once it meets the same blueprint.
+
+- A taken asset is held against the spec of its blueprint the way a made one is: its scale, its detail, its palette, its materials. One that almost fits is changed until it does, or left.
+- A set is taken as a set and used throughout, such as one family of textures on every wall, so it becomes a part of the style. A lone piece of a pack among made ones stands out.
+- What nature makes is hard to make well, so it is the first to be taken: the sound of a real thing as a recording ([Sounds Are Found Before They Are Made](sounds-are-found-before-they-are-made.md)), a rock, a bark or a skin as a scan.
+- What makes the game that game is its own ([Unique Where It Counts](#unique-where-it-counts)). A music track may come from a library, licensed for the game, unless the music is where the game is unique.
+- A material, a texture or a part the game made is reused across its assets, which keeps them in one style ([Design By Decomposition](../behavior/design-by-decomposition.md#part-2-make)).
+- An outside file lands with its license beside it ([License Beside The File](license-beside-the-file.md)), and a store may ask what AI made ([Steam Content Survey](../steam/steam-content-survey.md)).
 
 Rests on: [Presence](../psychology/presence.md), [Processing Fluency](../psychology/processing-fluency.md).
 

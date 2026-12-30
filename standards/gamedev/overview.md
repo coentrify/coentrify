@@ -98,7 +98,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Asset Traits](asset-traits.md) - what the player can do with an asset, picked from a catalog, each with the states it needs and the law it serves, who else uses it, and its states checked against their edge cases
 - [Collision Proxies](collision-proxies.md) - an asset collides through a few simple shapes of its own, never its render mesh, checked by walking into it in the test world
 - [Levels Of Detail](levels-of-detail.md) - each lower level is made from the full one, keeps the silhouette at its switch distance and the same materials, and is captured there
-- [License Beside The File](license-beside-the-file.md) - an outside file, such as a font or a music track, taken on the director's word only, with its maker's license text kept beside it
+- [License Beside The File](license-beside-the-file.md) - an outside file, such as a font or a music track, taken where it meets its blueprint, with its maker's license text kept beside it
 - [Materials Are Proven First](materials-are-proven-first.md) - the basic materials side by side on one shape in one light, named by a stranger before an asset wears them, and one list of roles
 - [Model Surfaces](model-surfaces.md) - one texel density per tier, seams on hidden edges, color maps sRGB and data maps linear, no occlusion in the base color, and an animated property on each copy's own material
 - [Modeling Character Features](modeling-character-features.md) - a character's features built from their anatomical forms in a smooth union, their points laid on a closed surface and relaxed into the pockets, poles kept where nothing deforms, and clothes judged part by part in the game's own light

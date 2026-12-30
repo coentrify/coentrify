@@ -4,35 +4,40 @@ The work toward 0.12.5.
 
 ## What OpenGame's Skills Teach
 
-The director asked to take what is worth it from [OpenGame's skills](https://opengame.io/create), critically. All craft and film skills were read against the standards. The skills carry no license, so an idea is taken in our own words and never their text, and their numbers stay theirs. Each change is discussed one by one, strongest first, and brings the craft terms it needs.
+The director asked to take what is worth it from [OpenGame's skills](https://opengame.io/create), critically. The skills carry no license, so an idea is taken in our own words and never their text, and their numbers stay theirs. An idea is taken only where it rests on a finding or on the craft, and a game is tuned for its genre.
 
-1. The cause before the tuning: a fault in a picture is hidden part by part, and seen by its normals, its base color and its light apart, until one thing is known to draw it. A setting is pushed to its extreme first. Three skills agree.
-2. A check that cannot lie: a check says how many things it looked at, measures another way than the fix did, never changes together with what it guards, and fails on the very capture the director turned down. The measuring tool never changes what it measures.
-3. The game as its player starts it: from the title with empty caches and an old player's settings, through the first minute with every first-use hitch counted, and for as long as a real session. The sound is measured at the output. A timing on a busy machine is inconclusive.
-4. The finished level is walked: the player's own body goes from every spawn through every opening and up every stair, and collision agrees with the picture both ways, with a shape of its own for shots. A level's sizes come from the body, dressing never changes how a level plays, the placed scene is audited for what floats or overlaps, and an enemy is judged by its progress.
-5. A judge who knows the director's words: beside the cold look, a fresh judge gets the past complaints and what was liked. No critic undoes a decision, and a fault on a liked thing is mended, never cut or swapped unasked.
-6. A win is proven before anything is tuned: simulated players at three levels of skill, matched to a real run, and one who stands still and has to lose. Pacing and prices are read off runs, in the player's minutes.
-7. Everybody can play: at most three flashes in a second ([WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)), subtitles and a sign for each sound that matters, controls from one table that can be rebound, text that fits every screen by code, and settings that survive a restart.
-8. Motion and time: smoothing gives one curve at any frame rate, play and interface each run on a clock of their own, holds have a cap per second, and a press belongs to one screen.
-9. Combat from the receiving end: an attack shows itself, a move the player has beats it by arithmetic, a hit shows how hard and from where, and all feedback reads one resolved hit.
-10. The view in first person: what is held stays still when the player does, clear of the lens and the walls.
-11. The look by measure: light set with a gray card, material values read back in the engine, thin detail mended at its source, and what the player must find checked at its hardest. A style is taken apart into layers and built in, never laid over the finished frame.
-12. Loading, crashes and pools: a loading time with a budget and an honest bar, a report a crash leaves behind, and a full pool that says so.
-13. The mix by what stands over what, measured in a recording of real play.
-14. Paid generation is spending: one asset goes the whole way before a batch is bought.
-15. A short page on the game's video, once Steam's own rules on trailers are read.
+Built: the cause before the tuning, feedback that changes the system first, a whole proven by its gaps, the limit on flashing, and a taken asset that fits the blueprint.
 
-A question for the director: may a real surface, such as rock or bark, be a scan, as a real sound is a recording ([Generate, Never Reuse](../standards/gamedev/game-design-laws-own-style.md#generate-never-reuse))?
+In research, each brought as a proposal:
+
+- A module for games in the browser, or for three.js.
+- The laws, flavors and rules of film: for a video of play, a trailer and a cutscene.
+
+Left to build, strongest first. The proof comes from the spec and the layers, and no agent plays a game through:
+
+1. A check that cannot lie: a check says how many things it looked at, never changes together with what it guards, and fails on the very capture the director turned down.
+2. The first minute as its player starts it: from the title with empty caches and old settings, with every first-use hitch counted. A timing on a busy machine is inconclusive.
+3. A level's sizes come from the body, and are held as data: openings, stairs and jumps against what the player can do, and collision against the picture. Dressing never changes how a level plays.
+4. Prices and pacing in the player's minutes, held by the gaps between the levels.
+5. Everybody can play: subtitles and a sign for each sound that matters, controls from one table that can be rebound, text that fits every screen by code, and settings that survive a restart.
+6. Motion and time: smoothing gives one curve at any frame rate, play and interface each run on a clock of their own, holds have a cap per second, and a press belongs to one screen.
+7. Combat from the receiving end: an attack shows itself, a move the player has beats it by arithmetic, a hit shows how hard and from where, and all feedback reads one resolved hit.
+8. The view in first person: what is held stays still when the player does, clear of the lens and the walls.
+9. The look by measure: light set with a gray card, material values read back in the engine, thin detail mended at its source, and what the player must find checked at its hardest. A style is taken apart into layers and built in, never laid over the finished frame.
+10. Loading, crashes and pools: a loading time with a budget and an honest bar, a report a crash leaves behind, and a full pool that says so.
+11. The mix by what stands over what, measured in a recording of real play.
+12. Paid generation is spending: one asset goes the whole way before a batch is bought.
+13. The craft terms these bring, and a genre's own numbers as a layer of the blueprint.
 
 ## Mechanics That Pull At The Player
 
-The director asked to weigh each mechanic for what it does to the player, keep a good idea whose example is bad, and rest it all on the psychology findings. A sweep that deepens the psychology module is proposed with its scope first.
+The director asked to weigh each mechanic for what it does to the player, keep a good idea whose example is bad, and rest it all on the psychology findings.
 
-- The Values laws rule out real money, and name no streak across days, no staged near miss, no offer for a limited time and no odds that lie.
-- [Natural Breaks](../standards/gamedev/game-design-laws-experience.md#natural-breaks) praises a player who ignores a bodily need to keep playing, against the Values laws.
-- [Pity Timer](../standards/gamedev/game-design-patterns.md#pity-timer) keeps the hope of luck when hidden, and [Hidden Mercy](../standards/gamedev/game-design-patterns.md#hidden-mercy) shows a health bar that is not true.
-- Away Time and Real World Time pull a player back by what is lost, and name no finding.
-- All 80 laws and 16 patterns rest on a finding, and 19 of the 27 flavor pages link none. The pages on jumping, driving, combat and pacing link none either, and no finding covers near misses.
+Built: No Fear Of Missing Out, Odds Are True and Focus Has A Reason, with two new findings, and Hidden Mercy, Pity Timer, Away Time and Real World Time held against them.
+
+- Open for the director: [Natural Breaks](../standards/gamedev/game-design-laws-experience.md#natural-breaks) praises a player who ignores a bodily need to keep playing, against the Values laws.
+- Open for the director: when a near miss feels good and when it baits. The law forbids a staged one alone, and leaves a missed jump alone.
+- A sweep that deepens the psychology module is proposed with its scope first. All 80 laws and 16 patterns rested on a finding, 19 of the 27 flavor pages link none, and the pages on jumping, driving, combat and pacing link none either.
 
 ## The Flow
 

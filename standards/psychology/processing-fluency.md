@@ -26,7 +26,7 @@ Consistency and familiar conventions make a game easy to take in, and too much s
 - [Unique Where It Counts](../gamedev/game-design-laws-own-style.md#unique-where-it-counts) - familiar where the game is not unique
 - [Same Trigger Both Ways](../gamedev/game-design-laws-ui.md#same-trigger-both-ways) - one expectation, kept
 - [Always Polished](../gamedev/game-design-laws-quality.md#always-polished) - one level of quality, by inference
-- [Generate, Never Reuse](../gamedev/game-design-laws-own-style.md#generate-never-reuse) - assets from one origin read as one harmonic style
+- [Made Or Taken, It Fits The Blueprint](../gamedev/game-design-laws-own-style.md#made-or-taken-it-fits-the-blueprint) - assets from one blueprint read as one harmonic style
 - [No Looping Lines](../gamedev/game-design-laws-companions.md#no-looping-lines) - a line heard too often wears out its welcome
 - [In Harmony](../gamedev/game-design-laws-own-style.md#in-harmony) - the senses carry one message
 - [Easing](../gamedev/game-design-patterns.md#easing) - a motion that eases reads as natural

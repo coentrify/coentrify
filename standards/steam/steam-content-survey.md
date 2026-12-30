@@ -18,4 +18,4 @@ The answer on AI is shown to players on the store page, and a wrong one is hard 
 ## Related
 
 - [Steam Store Assets](steam-store-assets.md)
-- [Generate, Never Reuse](../gamedev/game-design-laws-own-style.md#generate-never-reuse)
+- [Made Or Taken, It Fits The Blueprint](../gamedev/game-design-laws-own-style.md#made-or-taken-it-fits-the-blueprint)

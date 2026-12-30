@@ -5,7 +5,7 @@ The look of the game at its base. The game's style starts from this pick, and it
 ## How Styles Mix
 
 - Styles mix by scope: hand-drawn characters on 3D backgrounds, say: `- Art Style: Hand Drawn - the characters`, `- Art Style: Painterly - the world`.
-- The laws hold over every style: the senses carry one message ([In Harmony](game-design-laws-own-style.md#in-harmony)), things of one kind come from one blueprint ([Blueprint First](game-design-laws-own-style.md#blueprint-first)), every asset is the game's own ([No Asset Flips](game-design-laws-own-style.md#no-asset-flips), [Generate, Never Reuse](game-design-laws-own-style.md#generate-never-reuse)), and the look is unique where it counts ([Unique Where It Counts](game-design-laws-own-style.md#unique-where-it-counts)).
+- The laws hold over every style: the senses carry one message ([In Harmony](game-design-laws-own-style.md#in-harmony)), things of one kind come from one blueprint ([Blueprint First](game-design-laws-own-style.md#blueprint-first)), every asset reads as the game's own ([No Asset Flips](game-design-laws-own-style.md#no-asset-flips), [Made Or Taken, It Fits The Blueprint](game-design-laws-own-style.md#made-or-taken-it-fits-the-blueprint)), and the look is unique where it counts ([Unique Where It Counts](game-design-laws-own-style.md#unique-where-it-counts)).
 
 ## Pixel Art
 

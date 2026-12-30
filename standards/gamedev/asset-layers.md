@@ -27,7 +27,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 - Realism - from cartoony to realistic.
 - Detail - from low poly or few pixels to high detail.
 - Palette - the colors, from bright to muted.
-- Materials - the material language the assets share, and the library of the materials and textures the game has made, each proven before an asset wears it ([Materials Are Proven First](materials-are-proven-first.md)).
+- Materials - the material language the assets share, and the library of the materials and textures the game uses, each proven before an asset wears it ([Materials Are Proven First](materials-are-proven-first.md)).
 - Light - how the world is lit.
 - References - what the style draws on, and the style sample.
 

@@ -120,10 +120,10 @@ The full text is in [Game Design Laws: World](game-design-laws-world.md).
 
 The full text is in [Game Design Laws: Own Style](game-design-laws-own-style.md).
 
-- [No Asset Flips](game-design-laws-own-style.md#no-asset-flips) - every asset is the game's own
+- [No Asset Flips](game-design-laws-own-style.md#no-asset-flips) - every asset reads as the game's own
 - [Blueprint First](game-design-laws-own-style.md#blueprint-first) - things of one kind come from one blueprint
 - [Shown Together](game-design-laws-own-style.md#shown-together) - everything of one kind is shown in one place
-- [Generate, Never Reuse](game-design-laws-own-style.md#generate-never-reuse) - generate an asset, never reuse a pack, music and the sounds of real things aside
+- [Made Or Taken, It Fits The Blueprint](game-design-laws-own-style.md#made-or-taken-it-fits-the-blueprint) - most assets are made for the game, and one from elsewhere is welcome once it meets the same blueprint
 - [Dequantization](game-design-laws-own-style.md#dequantization) - every copy of an asset varies organically within its look, its wear and tear above all
 - [Unique Where It Counts](game-design-laws-own-style.md#unique-where-it-counts) - unique in what makes the game, best practice for the rest
 - [References Stay References](game-design-laws-own-style.md#references-stay-references) - a parody, a spin or a nod, never a copy

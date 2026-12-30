@@ -8,7 +8,8 @@ Catalog pages disagree about a license, and the maker's own text settles it. Kep
 
 ## How To Apply
 
-- An outside file is taken only on the director's word, as the exception to [Generate, Never Reuse](game-design-laws-own-style.md#generate-never-reuse).
+- An outside file is taken where it meets its blueprint ([Made Or Taken, It Fits The Blueprint](game-design-laws-own-style.md#made-or-taken-it-fits-the-blueprint)), and is named to the director. One that costs money waits for the director's word.
+- The license allows use in a product that is sold.
 - An outside file's license is read in the file's own readme or license text, never on a catalog page, and that text is kept beside the file.
 - The layer that uses an outside file, the style or a blueprint, names the file, its maker and its license ([Asset Layers](asset-layers.md#the-layers)).
 
