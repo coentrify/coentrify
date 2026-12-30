@@ -39,6 +39,7 @@ A film opens on a harbor with a gull, then the open sea with the title on it, th
 
 ## Related
 
+- [Film Laws](../gamedev/film-laws.md)
 - [The Events Come Before The Lines](the-events-come-before-the-lines.md)
 - [Everything On A Screen Earns Its Place](../ui/everything-on-a-screen-earns-its-place.md)
 - [Show, Don't Tell](../gamedev/game-design-laws-story.md#show-dont-tell)

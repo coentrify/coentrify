@@ -51,6 +51,10 @@
     "long": true,
     "reason": "the check questions of every gate in one list, each tied to its law, and the rules that hold the phase pages to them"
   },
+  "launch-strategy.md": {
+    "long": true,
+    "reason": "the quiet launch, the other choices and what to weigh between them, read together for one pick"
+  },
   "what-agents-get-wrong-in-a-game.md": {
     "long": true,
     "reason": "one table of the known faults, a row per kind of thing, looked up as a whole"

@@ -6,11 +6,7 @@ The work toward 0.12.5.
 
 The director asked to take what is worth it from [OpenGame's skills](https://opengame.io/create), critically. The skills carry no license, so an idea is taken in our own words and never their text, and their numbers stay theirs. An idea is taken only where it rests on a finding or on the craft, and a game is tuned for its genre.
 
-Built: the cause before the tuning, feedback that changes the system first, a whole proven by its gaps, the limit on flashing, a taken asset that fits the blueprint, and the modules Browser Games and Three.js, which wait for a first project to prove them.
-
-In research, brought as a proposal:
-
-- The laws, flavors and rules of film: for a video of play, a trailer and a cutscene.
+Built: the cause before the tuning, feedback that changes the system first, a whole proven by its gaps, the limit on flashing, a taken asset that fits the blueprint, the modules Browser Games and Three.js, and the laws, flavors and passes of film.
 
 Left to build, strongest first. The proof comes from the spec and the layers, and no agent plays a game through:
 

@@ -12,7 +12,7 @@ A game meets its players at its best, the first time they hear of it.
 - The store page is set up before the release and stays unpublished as long as the store allows, for internal review and testing. Steam asks for two public weeks of Coming Soon. The store page's visits are no goal.
 - The one thing that travels is a video of the game being played: someone enjoying the main loop, or an interesting moment.
 - The video goes out once the game can be bought. The video's viewer reads the description, goes to the game and buys it.
-- The video is no trailer: no cutscene, no voice-over and no targeted ad.
+- The video is play: no cutscene, no voice-over and no targeted ad. Steam asks for a trailer before a release, and the same video is uploaded as it ([Steam Trailers](../steam/steam-trailers.md)).
 - No award campaigns, and no asking for attention.
 - A vibe video or a demo for a collaborator is no marketing. A hired composer then knows what to base the music on.
 - After the release, fixes and updates follow what the players do.
@@ -47,6 +47,7 @@ A game meets its players at its best, the first time they hear of it.
 
 ## Related
 
+- [Film Flavors](film-flavors.md)
 - [Steam](../steam/overview.md)
 - [Game Phases: Live](game-phases-live.md)
 - [Game Design Laws: Progress](game-design-laws-progress.md)

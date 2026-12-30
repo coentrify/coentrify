@@ -1,19 +1,22 @@
 # Overview
 
-The Psychology standards: findings about people that the game laws rest on, each with its sources, how solid it is, and where it stops. The module is optional. A law names its finding in its own words, so a project without the module keeps the reference.
+The Psychology standards: findings about people that the laws of games and film rest on, each with its sources, how solid it is, and where it stops. The module is optional. A law names its finding in its own words, so a project without the module keeps the reference.
 
 - [Attention Restoration](attention-restoration.md) - quiet settings with soft fascination let tired attention recover. Mixed evidence
 - [Autonomy, Competence And Relatedness](autonomy-competence-and-relatedness.md) - the three needs of Self-Determination Theory, and why people play
 - [Avatar Identification](avatar-identification.md) - a player who identifies with the character enjoys the game more, and making the character oneself feeds it
 - [Baby Schema](baby-schema.md) - baby-like features look cute and move people to take care
 - [Benign Violations](benign-violations.md) - funny is a break with how things should be that stays harmless, which depends on the audience
+- [Bridging A Cut](bridging-a-cut.md) - viewers look at much the same place, and a cut goes unseen when what they follow carries on across it
 - [Cognitive Load](cognitive-load.md) - working memory is narrow when material is new, and guidance for novices hinders experts
 - [Cognitive Maps](cognitive-maps.md) - the inner picture of a place, patchy and different per person
 - [Color Vision Deficiency](color-vision-deficiency.md) - about 8 in 100 men of European ancestry see red and green poorly
+- [Context Colors A Picture](context-colors-a-picture.md) - the music under a picture and the picture beside it decide what it is taken to mean
 - [Controllability](controllability.md) - bad outcomes beyond control breed passivity, and learned control protects
 - [Curiosity As An Information Gap](curiosity-as-an-information-gap.md) - curiosity is a gap in knowing, and the answer is the reward
 - [Curved Over Sharp Contours](curved-over-sharp-contours.md) - a moderate, widespread liking for curves
 - [Effort And The IKEA Effect](effort-and-the-ikea-effect.md) - what people make themselves they value more, when the effort succeeds, and work is judged by the effort seen in it
+- [Event Segmentation](event-segmentation.md) - people cut what they see into events where the action changes, and remember the borders best
 - [Fitts's Law](fitts-law.md) - pointing time rises with distance and falls with target size
 - [Flow](flow.md) - deep absorption, with clear goals, immediate feedback and a fitting challenge
 - [Habituation](habituation.md) - a repeated stimulus fades, and recovers after a pause
@@ -32,6 +35,7 @@ The Psychology standards: findings about people that the game laws rest on, each
 - [Presence](presence.md) - the sense of being there, fed by the senses, a world that answers, and attention on it
 - [Processing Fluency](processing-fluency.md) - what is easy to process pleases, until sameness wears it out
 - [Reactance](reactance.md) - a freedom threatened by an order or a pressed message makes people push back
+- [Reading A Moving Picture](reading-a-moving-picture.md) - small and crowded pictures take longer to read, and fast and thrilling at once is remembered less
 - [Reciprocity](reciprocity.md) - closeness grows in turns, as people open up to each other
 - [Redundant Signals](redundant-signals.md) - a signal on two senses is caught faster, and people differ in what they take in best
 - [Reference Dependence](reference-dependence.md) - judgment against a reference that drifts

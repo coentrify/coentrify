@@ -134,6 +134,12 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Visual Effects](visual-effects.md) - an effect plays in phases, fast to release and slow to decay, colored by one ramp, drawn from its seed and stepped at a fixed rate
 - [Water Is Built In Layers](water-is-built-in-layers.md) - for a 3D game with water: eleven layers, each with a switch and the sign that it is missing
 
+### Film
+
+- [A Film Is Made In Passes](a-film-is-made-in-passes.md) - for a video of play, a trailer or a cutscene: a blueprint, a storyboard, rough stills at true length, the takes and the cut, and a remark goes to the pass that caused it
+- [Film Flavors](film-flavors.md) - the choices of a film with their costs: its kind, pace, view, opening, joins and light, and what sets the cuts
+- [Film Laws](film-laws.md) - what holds for every film: the cut hands the eye on, left stays left, and a shot lasts as long as it takes to read
+
 ### Engine And Performance
 
 - [Deterministic Simulation](deterministic-simulation.md) - the simulation plays the same from one seeded scenario: a fixed step, a fixed order, real units near the origin, and a check that runs it twice

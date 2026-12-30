@@ -21,6 +21,7 @@ Each thing that asks for the player's focus takes it from something else, so foc
 ## The Laws On It
 
 - [Focus Has A Reason](../gamedev/game-design-laws-values.md#focus-has-a-reason) - the player's focus is asked for only where it serves the player
+- [The Cut Hands The Eye On](../gamedev/film-laws.md#the-cut-hands-the-eye-on) - a shot has one thing to look at
 
 ## Related
 

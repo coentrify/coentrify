@@ -14,7 +14,7 @@ The story plays out in scenes the player watches.
 
 Example: after the bridge falls, a scene shows the rival watching from the cliff.
 
-Weighs: cinematic control over the moment, and control taken from the player, so a scene plays once per save and [Full Control](game-design-laws-experience.md#full-control) limits how far it goes.
+Weighs: cinematic control over the moment, and control taken from the player, so a scene plays once per save and [Full Control](game-design-laws-experience.md#full-control) limits how far it goes. A cutscene is a film, and is made as one ([Film Laws](film-laws.md)).
 
 ## Environmental Storytelling
 

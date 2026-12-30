@@ -55,6 +55,7 @@ The director can reproduce every state a capture shows.
 
 ## Related
 
+- [A Film Is Made In Passes](a-film-is-made-in-passes.md)
 - [Reels And Video Proof](../reporting/reels-and-video-proof.md)
 - [Work Tracking](../tickets-workflow/work-tracking.md)
 - [Devbox](devbox.md)

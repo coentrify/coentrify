@@ -51,8 +51,9 @@ An issue takes the shape that [File A Change With Coentrify](../standards/behavi
 This repository has no `coentrify.json` of its own, so a harness change here is always reviewed, by the steps of The Conduct.
 
 
-- A change with no conflict, sure enough and worth its cost, is taken on the agent's judgment where the director trusts it, and the report names it as taken without a pass, with the reason.
-- Any other change is discussed with the director one by one before it is applied, then the director's go. One change per message, and the next only after that go.
+- A change that sounds good, contradicts nothing and is worth its cost is put in on the agent's judgment, and the report names it.
+- Use is the filter: a change that is off comes back as a filing, and the standard changes. No standard is marked as unproven, since each rests on something: a finding, the craft, the director or a product that was made.
+- A change that looks wrong, contradicts a standard or drops a rule is brought to the director before it is applied. One change per message, and the next only after the director's go.
 - A change's message holds five lines of a few words each: the ask, the context, the opinion, the cost and the recommendation. Detail only when the director asks.
 - Changes that overlap, contradict or conflict are settled together, as one change.
 - Weigh each change for the harmony of the whole system and flag what it strains: the session that filed it saw only its own work.
