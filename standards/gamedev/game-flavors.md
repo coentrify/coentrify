@@ -44,6 +44,7 @@ The layers run from the top down, and a layer is picked within what the layers a
 - A layer's flavors are its main ones, never all there are. A game's own flavor is an `own` pick, and the catalog grows with every sweep.
 - A `Conflicts:` line names the flavors it never goes with, and a `Needs:` line the flavors it needs. Each line is left out when it is empty.
 - A flavor with real implications names them on a `Weighs:` line: what it gives, and what it costs. A pick weighs what a flavor gives and what it costs.
+- A flavor whose effect is known from research names the finding on a `Rests on:` line. A flavor without one rests on the craft: its sources, and the games that used it.
 - A cost is no verdict. Many loved games pick a flavor for its gain, and live with its cost or soften it.
 - No flavor is better than another. A device proven to work is a pattern ([Game Design Patterns](game-design-patterns.md)), and a rule that holds for every game is a law ([Game Design Laws](game-design-laws.md)).
 - Coentrify holds no default taste. A game's character comes from its picks ([Filling A Gap](../behavior/filling-a-gap.md)).

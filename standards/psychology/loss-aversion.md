@@ -32,6 +32,7 @@ A player who expects to lose something while away dreads coming back, and may no
 - [Pity Timer](../gamedev/game-design-patterns.md#pity-timer) - a streak of misses weighs more than the same run of hits
 - [Invincibility Frames](../gamedev/game-design-patterns.md#invincibility-frames) - a chain of hits from one danger feels like an unfair loss
 - [Hidden Mercy](../gamedev/game-design-patterns.md#hidden-mercy) - a death by a hair weighs more than the win, so the hair is tilted
+- [Taste Of Power](../gamedev/game-flavors-opening.md#taste-of-power) - what is taken in the first minutes weighs double, so the game takes it for a reason
 
 ## Related
 

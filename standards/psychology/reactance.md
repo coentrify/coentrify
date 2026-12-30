@@ -23,6 +23,7 @@ A game that orders, pushes or preaches meets resistance, and a player who choose
 - [Embedded Relevance](../gamedev/game-design-laws-story.md#embedded-relevance) - a message is experienced, never pressed on the player
 - [Tracks, Never Instructs](../gamedev/game-design-laws-guidance.md#tracks-never-instructs) - a quest log tracks, and never orders
 - [Compulsion Is Considered](../gamedev/game-design-laws-values.md#compulsion-is-considered) - being made to do aggravating work meets resistance
+- [Written Morals](../gamedev/game-flavors-morality.md#written-morals) - a hand that is stopped wants the thing more, so the hero says why
 
 ## Related
 

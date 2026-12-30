@@ -23,6 +23,10 @@ A game raises curiosity by opening a gap the player can see, and pays it off wit
 - [Fair Surprise](../gamedev/game-design-laws-world.md#fair-surprise) - a surprise opens a gap the player wants to close
 - [No Yellow Paint](../gamedev/game-design-laws-guidance.md#no-yellow-paint) - a hint leaves the gap for the player
 - [Chekhov's Gun](../gamedev/game-design-patterns.md#chekhovs-gun) - an odd detail keeps a question open until it pays off
+- [In Medias Res](../gamedev/game-flavors-opening.md#in-medias-res) - the player wants to know how it came to this
+- [Cold Open](../gamedev/game-flavors-opening.md#cold-open) - a scene that raises a question the story then answers
+- [Nested Secrets](../gamedev/game-flavors-reveal.md#nested-secrets) - one answer opens the next question
+- [One True Theory](../gamedev/game-flavors-the-secret.md#one-true-theory) - several answers, and one that is right
 
 ## Related
 

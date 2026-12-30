@@ -24,6 +24,8 @@ Example: the plague is cured, and the doctor who found the cure is not among the
 
 Weighs: it lingers and feels grown-up, and it can read as punishment for the player's effort.
 
+Rests on: [Being Moved](../psychology/being-moved.md).
+
 ## Tragic
 
 The fall completes, and the loss stands.
@@ -32,6 +34,8 @@ Example: the king wins the war and finds the throne room empty.
 
 Weighs: powerful, and it can feel unfair after hours of play, so its closure is a must.
 
+Rests on: [Being Moved](../psychology/being-moved.md).
+
 ## Open
 
 Questions stay open, and the player decides what it meant.
@@ -39,6 +43,8 @@ Questions stay open, and the player decides what it meant.
 Example: the ship sails into the fog, and no one says where.
 
 Weighs: resonance and talk afterward, and it frustrates players who want answers.
+
+Rests on: [The Need For Closure](../psychology/the-need-for-closure.md).
 
 ## Homecoming
 

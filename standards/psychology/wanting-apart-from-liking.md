@@ -22,6 +22,7 @@ Desire can be built as something of its own, apart from the pleasure a reward gi
 
 - [Desire Before Reward](../gamedev/game-design-laws-progress.md#desire-before-reward) - desire is built as something of its own
 - [Each Loop Opens The Next](../gamedev/game-design-laws-progress.md#each-loop-opens-the-next) - the next want is there before the last one is answered
+- [Taste Of Power](../gamedev/game-flavors-opening.md#taste-of-power) - a taste starts the wanting
 
 ## Related
 

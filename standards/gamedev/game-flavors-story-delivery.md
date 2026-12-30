@@ -16,13 +16,17 @@ Example: after the bridge falls, a scene shows the rival watching from the cliff
 
 Weighs: cinematic control over the moment, and control taken from the player, so a scene plays once per save and [Full Control](game-design-laws-experience.md#full-control) limits how far it goes. A cutscene is a film, and is made as one ([Film Laws](film-laws.md)).
 
+Rests on: [The Sense Of Agency](../psychology/the-sense-of-agency.md), [Narrative Transportation](../psychology/narrative-transportation.md).
+
 ## Environmental Storytelling
 
 The world tells the story, through places, objects and traces.
 
 Example: a kitchen with two cups, one smashed, and a packed suitcase by the door.
 
-Weighs: the story is discovered rather than told, and it is easy to miss.
+Weighs: the story is discovered rather than told, and it is easy to miss, which its maker is the last to notice.
+
+Rests on: [The Generation Effect](../psychology/the-generation-effect.md), [The Curse Of Knowledge](../psychology/the-curse-of-knowledge.md).
 
 ## Found Documents
 
@@ -32,6 +36,8 @@ Example: a ship's log, found page by page, tells why the crew left.
 
 Weighs: depth at the player's own pace, and reading interrupts play and can feel like homework.
 
+Rests on: [The Cost Of Switching](../psychology/the-cost-of-switching.md).
+
 ## Dialogue
 
 Characters tell the story in conversation, sometimes with choices.
@@ -40,13 +46,17 @@ Example: the innkeeper's small talk changes once the player has met her brother.
 
 Weighs: character and voice, and the words pile up.
 
+Rests on: [Parasocial Bonds](../psychology/parasocial-bonds.md).
+
 ## Narrator
 
 A voice tells the story as it is played, reacting to the player.
 
 Example: a gruff voice remarks on each step the player takes, as it happens.
 
-Weighs: personality and a live link to the player's actions, and one voice can grate over a long game.
+Weighs: personality, a live link to the player's actions, and eyes that stay on the play, and one voice can grate over a long game.
+
+Rests on: [Cognitive Load](../psychology/cognitive-load.md), [Habituation](../psychology/habituation.md).
 
 ## Wordless
 
@@ -54,7 +64,9 @@ No words at all: picture, sound and action carry the story.
 
 Example: a chase told only in lantern light and music.
 
-Weighs: universal, with nothing to translate, and it limits how complex the story gets.
+Weighs: feelings are read all over the world with nothing to translate, and a gesture, a color or a sign can still mean something else elsewhere. Without words, a story stays simple.
+
+Rests on: [Emotions Across Cultures](../psychology/emotions-across-cultures.md).
 
 ## Sources
 

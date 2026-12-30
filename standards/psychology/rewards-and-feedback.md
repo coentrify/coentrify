@@ -31,6 +31,7 @@ What a game says when the player succeeds can feed the player's own interest or 
 - [Breadcrumbs](../gamedev/game-design-patterns.md#breadcrumbs) - small rewards that mark the way without a sign
 - [Achievements](../gamedev/achievements.md) - what the player did is marked, and nothing is promised for what is fun already
 - [Odds Are True](../gamedev/game-design-laws-values.md#odds-are-true) - a near miss in a game of skill informs, so the player sees how close it was
+- [Karma Meter](../gamedev/game-flavors-morality.md#karma-meter) - a score on a deed judges, and turns the deed into a way to score
 
 ## Related
 

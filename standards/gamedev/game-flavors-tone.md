@@ -16,6 +16,8 @@ Example: a heist where the vault is guarded by a very polite goose.
 
 Weighs: it is easy to like, and hard to make matter.
 
+Rests on: [Benign Violations](../psychology/benign-violations.md).
+
 ## Earnest
 
 Sincere and warm, the game means what it says, with no wink.
@@ -23,6 +25,8 @@ Sincere and warm, the game means what it says, with no wink.
 Example: a lighthouse keeper writes letters to a daughter far away.
 
 Weighs: it lands deep, and risks the sentimental.
+
+Rests on: [Being Moved](../psychology/being-moved.md).
 
 ## Dark
 
@@ -32,6 +36,8 @@ Example: a town gives up one citizen a year for its harvest.
 
 Weighs: it stays with the player, and narrows the audience.
 
+Rests on: [Being Moved](../psychology/being-moved.md).
+
 ## Black Comedy
 
 Dark topics played for laughs, landing light.
@@ -40,13 +46,17 @@ Example: a funeral home in a price war with the one across the street.
 
 Weighs: it can touch anything, and trivializes what it misjudges.
 
+Rests on: [Benign Violations](../psychology/benign-violations.md).
+
 ## Satirical
 
 Humor aimed at power, institutions or society, exaggerating to expose them.
 
 Example: a ministry of happiness fines anyone caught frowning.
 
-Weighs: it is sharp and means something, and it dates fast and divides.
+Weighs: it is sharp and means something, and it dates fast and divides. The people it mocks may take it for praise.
+
+Rests on: [Benign Violations](../psychology/benign-violations.md), [Motivated Reasoning](../psychology/motivated-reasoning.md).
 
 ## Whimsical
 
@@ -64,6 +74,8 @@ Example: the last summer before a village is flooded for a dam.
 
 Weighs: it lingers long, at a slow pace.
 
+Rests on: [Being Moved](../psychology/being-moved.md).
+
 ## Absurd
 
 The world runs on nonsense, played straight.
@@ -72,13 +84,17 @@ Example: in a ministry, every form is stamped by a frog, and nobody asks why.
 
 Weighs: it is original, and loses the player unless its nonsense keeps its own rules ([Fair Surprise](game-design-laws-world.md#fair-surprise)).
 
+Rests on: [Perceived Realism](../psychology/perceived-realism.md).
+
 ## Cozy
 
 Comfort and safety, low stakes, and nothing really goes wrong.
 
 Example: tending a tea garden as the seasons pass.
 
-Weighs: it relaxes, with little tension.
+Weighs: it relaxes, with little tension. Calm is one way to rest after a hard day, and getting good at something is another.
+
+Rests on: [Recovery From Strain](../psychology/recovery-from-strain.md).
 
 ## Sources
 

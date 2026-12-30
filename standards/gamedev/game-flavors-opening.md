@@ -17,6 +17,8 @@ Weighs: an instant hook and momentum, and the player lacks context, so the stake
 
 Conflicts: Ordinary World, Prologue and Straight Into Play.
 
+Rests on: [Curiosity As An Information Gap](../psychology/curiosity-as-an-information-gap.md), [Cognitive Load](../psychology/cognitive-load.md).
+
 ## Ordinary World
 
 The player starts in everyday life, before anything happens.
@@ -27,6 +29,8 @@ Weighs: it grounds the player and makes the later change felt, and it is a slow 
 
 Conflicts: In Medias Res, Prologue and Straight Into Play.
 
+Rests on: [Reference Dependence](../psychology/reference-dependence.md).
+
 ## Cold Open
 
 A gripping scene first, often from later or elsewhere, and then the story starts.
@@ -36,6 +40,8 @@ Example: a palace burns at night, and then: ten days earlier.
 Weighs: a promise and a hook, and it can overwhelm before the controls are learned.
 
 Conflicts: Taste Of Power and Straight Into Play.
+
+Rests on: [Curiosity As An Information Gap](../psychology/curiosity-as-an-information-gap.md), [Suspense](../psychology/suspense.md).
 
 ## Prologue
 
@@ -56,6 +62,8 @@ Example: a factory game opens on a humming line that smelts ore and stamps gears
 Weighs: the player knows where the climb leads and wants it. A loss in the first minutes can feel like a cheat, so the game takes it for a reason, never as the player's failure.
 
 Conflicts: Cold Open and Straight Into Play.
+
+Rests on: [Loss Aversion](../psychology/loss-aversion.md), [Reference Dependence](../psychology/reference-dependence.md), [Wanting Apart From Liking](../psychology/wanting-apart-from-liking.md).
 
 ## Straight Into Play
 

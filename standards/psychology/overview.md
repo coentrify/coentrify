@@ -2,10 +2,12 @@
 
 The Psychology standards: findings about people that the laws of games and film rest on, each with its sources, how solid it is, and where it stops. The module is optional. A law names its finding in its own words, so a project without the module keeps the reference.
 
+- [Anthropomorphism](anthropomorphism.md) - people see wishes and stories in anything that moves as if it wanted something
 - [Attention Restoration](attention-restoration.md) - quiet settings with soft fascination let tired attention recover. Mixed evidence
 - [Autonomy, Competence And Relatedness](autonomy-competence-and-relatedness.md) - the three needs of Self-Determination Theory, and why people play
 - [Avatar Identification](avatar-identification.md) - a player who identifies with the character enjoys the game more, and making the character oneself feeds it
 - [Baby Schema](baby-schema.md) - baby-like features look cute and move people to take care
+- [Being Moved](being-moved.md) - people like to be moved, sadness included, and look for meaning beside fun. Moderate evidence
 - [Benign Violations](benign-violations.md) - funny is a break with how things should be that stays harmless, which depends on the audience
 - [Bridging A Cut](bridging-a-cut.md) - viewers look at much the same place, and a cut goes unseen when what they follow carries on across it
 - [Choice Overload](choice-overload.md) - more options hurt only where they are hard to compare or the taste is unsure. Mixed evidence
@@ -17,6 +19,7 @@ The Psychology standards: findings about people that the laws of games and film 
 - [Curiosity As An Information Gap](curiosity-as-an-information-gap.md) - curiosity is a gap in knowing, and the answer is the reward
 - [Curved Over Sharp Contours](curved-over-sharp-contours.md) - a moderate, widespread liking for curves
 - [Effort And The IKEA Effect](effort-and-the-ikea-effect.md) - what people make themselves they value more, when the effort succeeds, and work is judged by the effort seen in it
+- [Emotions Across Cultures](emotions-across-cultures.md) - basic feelings are recognized everywhere, and best within one culture
 - [Event Segmentation](event-segmentation.md) - people cut what they see into events where the action changes, and remember the borders best
 - [Failure That Leads On](failure-that-leads-on.md) - a failure the player can get past is part of the pleasure of getting past it. Moderate evidence
 - [Fitts's Law](fitts-law.md) - pointing time rises with distance and falls with target size
@@ -29,15 +32,20 @@ The Psychology standards: findings about people that the laws of games and film 
 - [Loss Aversion](loss-aversion.md) - a loss weighs about twice a gain, on average
 - [Luminance Contrast](luminance-contrast.md) - text is legible by its difference in brightness from what lies behind it
 - [Memory Reconsolidation](memory-reconsolidation.md) - a recall reopens a memory when what happens differs a little from what was expected, and it is stored again, stronger. A large difference starts a new memory. Mixed evidence in people
+- [Moral Choices In Play](moral-choices-in-play.md) - most players treat characters much like people, and feel guilt over needless cruelty. Moderate evidence
 - [Motion Onset](motion-onset.md) - a movement that starts draws the eye, and steady motion does not
 - [Motion Sickness](motion-sickness.md) - a moving picture can make people sick, and whoever steers it least of all
+- [Motivated Reasoning](motivated-reasoning.md) - people arrive at what they wanted to think, so satire can pass for praise
 - [Motor Learning](motor-learning.md) - a hand gets better over days, most of it from the first half hour of each
 - [Narrative Transportation](narrative-transportation.md) - absorption into a story, fiction as much as fact
 - [Near Misses](near-misses.md) - a loss that looks almost like a win makes people want to go on. Moderate evidence
+- [Nostalgia](nostalgia.md) - looking back warms people, most of all to their own youth and that of their parents
 - [Optimal Arousal](optimal-arousal.md) - too little stimulation bores and too much repels, with a peak that differs per person
 - [Parasocial Bonds](parasocial-bonds.md) - one-sided bonds with media figures, and with game characters
 - [Perceived Causality](perceived-causality.md) - one thing is seen to move another when it starts at the touch, and a sound there strengthens it
+- [Perceived Realism](perceived-realism.md) - people accept a made-up world, and stumble when it breaks its own rules. Moderate evidence
 - [Perceptual Grouping](perceptual-grouping.md) - the Gestalt principles: near, alike, in one region, joined, on one line or moving together reads as one group, and a figure stands on a ground
+- [Perspective Taking](perspective-taking.md) - imagining another's side makes people kinder, and hearing it makes them understand
 - [Predictability](predictability.md) - a danger with a sign ahead is feared only at the sign, and one without keeps fear up
 - [Presence](presence.md) - the sense of being there, fed by the senses, a world that answers, and attention on it
 - [Processing Fluency](processing-fluency.md) - what is easy to process pleases, until sameness wears it out
@@ -46,8 +54,10 @@ The Psychology standards: findings about people that the laws of games and film 
 - [Reaction Time](reaction-time.md) - a quarter of a second for one expected sign, about twice that to choose among several
 - [Reading A Moving Picture](reading-a-moving-picture.md) - small and crowded pictures take longer to read, and fast and thrilling at once is remembered less
 - [Reciprocity](reciprocity.md) - closeness grows in turns, as people open up to each other
+- [Recovery From Strain](recovery-from-strain.md) - rest comes from letting go, relaxing, mastery and being in charge. Moderate evidence
 - [Redundant Signals](redundant-signals.md) - a signal on two senses is caught faster, and people differ in what they take in best
 - [Reference Dependence](reference-dependence.md) - judgment against a reference that drifts
+- [Remembering Names](remembering-names.md) - what a person does is remembered more easily than what the person is called
 - [Response Time Limits](response-time-limits.md) - a tenth of a second feels direct, a second keeps the thought, ten seconds lose it
 - [Resuming An Interrupted Task](resuming-an-interrupted-task.md) - a begun task pulls a person back, and the memory claim does not hold
 - [Retrieval Practice](retrieval-practice.md) - recalling unprompted, after a delay, beats studying again
@@ -57,11 +67,17 @@ The Psychology standards: findings about people that the laws of games and film 
 - [Shared Experience](shared-experience.md) - people seek to share experiences, and sharing can strengthen the feeling and the bond. Mixed evidence
 - [Similarity](similarity.md) - people are drawn to those like them
 - [Skill Assistance](skill-assistance.md) - help with a skill spoiled neither the fun nor the learning when it was told. Moderate evidence
+- [Sound Symbolism](sound-symbolism.md) - soft sounds seem round and hard sounds sharp, in names as well
 - [Spatial Memory](spatial-memory.md) - people learn where controls are and go there from memory, so a layout keeps its places
+- [Spoilers](spoilers.md) - knowing the end does not always spoil a story. Mixed evidence
+- [Story Shapes](story-shapes.md) - stories share a shape, and keeping to it was not found to make them more popular
 - [Sunk Cost](sunk-cost.md) - what was already put in keeps people going, though it cannot be had back. Mixed evidence for time and effort
 - [Suspense](suspense.md) - an outcome that matters and is still open grips, and a close game beats an easy win. Moderate evidence
 - [The Cost Of Switching](the-cost-of-switching.md) - a change of task costs time and care, and part of the attention stays with what was left
+- [The Curse Of Knowledge](the-curse-of-knowledge.md) - whoever knows a thing cannot judge how it looks to somebody who does not
+- [The Generation Effect](the-generation-effect.md) - what people work out themselves they remember better than what they are told
 - [The Goal Gradient](the-goal-gradient.md) - effort rises as a goal comes near
+- [The Need For Closure](the-need-for-closure.md) - people differ in how much they need an answer, and an open ending divides them
 - [The Peak-End Rule](the-peak-end-rule.md) - a short experience is remembered by its peak and its end
 - [The Power Law Of Forgetting](the-power-law-of-forgetting.md) - a memory fades as a power of the time since its last use, and each use adds strength
 - [The Sense Of Agency](the-sense-of-agency.md) - people feel they caused what comes soon, follows the hand and was meant

@@ -21,6 +21,8 @@ A story the player is absorbed in carries the game, and an invented world does t
 - [Show, Don't Tell](../gamedev/game-design-laws-story.md#show-dont-tell) - absorption in the story world
 - [Dialog Gives Context](../gamedev/game-design-laws-story.md#dialog-gives-context) - context that keeps the player inside the story
 - [Embedded Relevance](../gamedev/game-design-laws-story.md#embedded-relevance) - the experience is the message
+- [Real Counterparts](../gamedev/game-flavors-maker-presence.md#real-counterparts) - a true story absorbs no more than an invented one, so the real people come after the end
+- [Cutscenes](../gamedev/game-flavors-story-delivery.md#cutscenes) - a scene that is watched absorbs as a film does
 
 ## Related
 

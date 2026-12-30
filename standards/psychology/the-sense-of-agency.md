@@ -30,6 +30,7 @@ A game is something the player does, so the feeling of having done it is what ev
 - [Aim Feel](../gamedev/aim-feel.md#strength) - a shot that visibly passes the target misses, whatever help is on
 - [Hidden Mercy](../gamedev/game-design-patterns.md#hidden-mercy) - mercy works on the danger, never on the player's own hand
 - [Driving Feel](../gamedev/driving-feel.md#assists) - an assist drives what the player meant
+- [Cutscenes](../gamedev/game-flavors-story-delivery.md#cutscenes) - while a scene plays, the player causes nothing
 
 ## Related
 

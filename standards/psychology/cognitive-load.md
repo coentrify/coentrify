@@ -11,6 +11,7 @@ A new player has little room to spare, so a game spends it on what matters, and 
 - Sweller 1988, Cognitive load during problem solving: effects on learning, Cognitive Science 12(2), 257-285, [doi:10.1207/s15516709cog1202_4](https://doi.org/10.1207/s15516709cog1202_4).
 - Sweller, van Merriënboer and Paas 2019, Cognitive architecture and instructional design: 20 years later, Educational Psychology Review 31(2), 261-292, [doi:10.1007/s10648-019-09465-5](https://doi.org/10.1007/s10648-019-09465-5). The current review.
 - Kalyuga, Ayres, Chandler and Sweller 2003, The expertise reversal effect, Educational Psychologist 38(1), 23-31, [doi:10.1207/S15326985EP3801_4](https://doi.org/10.1207/S15326985EP3801_4).
+- Ginns 2005, Meta-analysis of the modality effect, Learning and Instruction 15(4), 313-331, [doi:10.1016/j.learninstruc.2005.07.001](https://doi.org/10.1016/j.learninstruc.2005.07.001). Over 43 comparisons, a picture was learned from better with spoken words than with printed ones, mostly where the pace was set for the learner. Some later studies found no such gain.
 - How solid: solid, mostly from short lessons, with the types of load hard to measure (de Jong 2010, [doi:10.1007/s11251-009-9110-0](https://doi.org/10.1007/s11251-009-9110-0)).
 
 ## Limits
@@ -29,6 +30,9 @@ A new player has little room to spare, so a game spends it on what matters, and 
 - [Cadence](../gamedev/game-design-laws-progress.md#cadence) - the first loop is small and teaches the mechanics in miniature
 - [Kishōtenketsu Level](../gamedev/game-design-patterns.md#kishōtenketsu-level) - one new idea per level
 - [Camera Deadzone](../gamedev/game-design-patterns.md#camera-deadzone) - a calm view for small movements
+- [In Medias Res](../gamedev/game-flavors-opening.md#in-medias-res) - a start with no context leaves little room for the controls
+- [Narrator](../gamedev/game-flavors-story-delivery.md#narrator) - a voice leaves the eyes free for the play
+- [Fragmented](../gamedev/game-flavors-story-structure.md#fragmented) - loose pieces have to be held in mind
 
 ## Related
 

@@ -26,6 +26,8 @@ What the player sees means something only against what stands beside it, or what
 - [Earned Progress](../gamedev/game-design-laws-progress.md#earned-progress) - the gap between the start and the end, with the start brought back into view on purpose
 - [Desire Before Reward](../gamedev/game-design-laws-progress.md#desire-before-reward) - an early reward raises the reference, and the gap shrinks
 - [Cadence](../gamedev/game-design-laws-progress.md#cadence) - the reference grows with the player, so rewards grow too
+- [Ordinary World](../gamedev/game-flavors-opening.md#ordinary-world) - an everyday life first, so the change is felt against it
+- [Taste Of Power](../gamedev/game-flavors-opening.md#taste-of-power) - the climb is measured against what the player once had
 
 ## Related
 

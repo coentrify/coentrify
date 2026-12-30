@@ -25,6 +25,7 @@ A film, a lesson and a level each hold together along what somebody is doing, mo
 
 - [A Cut Stays In The Event Or Leaves It](../gamedev/film-laws.md#a-cut-stays-in-the-event-or-leaves-it) - a new event comes with a break in the action
 - [A Newcomer Follows An Action](../gamedev/film-laws.md#a-newcomer-follows-an-action) - an action holds the shots together for whoever does not know the game
+- [Episodic](../gamedev/game-flavors-story-structure.md#episodic) - each episode ends on a border, where a player can stop and pick up again
 
 ## Related
 

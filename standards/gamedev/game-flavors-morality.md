@@ -2,6 +2,14 @@
 
 How the game judges what the player does. [Make Yourself](game-design-laws-story.md#make-yourself) asks the game not to steer the player's judgment, so a flavor that labels deeds says so. These are the six main flavors, never all there are. The index and the way a game uses its flavors are in [Game Flavors](game-flavors.md).
 
+## What The Player Brings
+
+- Most players treat characters much as they would treat people, so a cruel road is walked by few, and is built with that in mind.
+- A cruelty with no reason leaves guilt, whether or not the game says anything. The game can still be enjoyed.
+- "It is only a game" and a goal to win keep the conscience quiet. A game that wants a deed to weigh gives the player a real choice, and time to see what it did.
+
+Rests on: [Moral Choices In Play](../psychology/moral-choices-in-play.md).
+
 ## Karma Meter
 
 One scale from good to evil, and the game reacts to the score. Karma Meter labels deeds, so it sets that part of Make Yourself aside.
@@ -11,6 +19,8 @@ Example: helping the orphanage tips the needle toward light, and the shadow guil
 Weighs: clear feedback and a legible arc, and it flattens morals into points, a deed that is good or bad by perspective included, and players game it.
 
 Conflicts: Reputation, Gray Morality, Layered Reputation, No Judgment and Written Morals.
+
+Rests on: [Rewards And Feedback](../psychology/rewards-and-feedback.md).
 
 ## Reputation
 
@@ -48,9 +58,11 @@ The game takes no moral stance, and deeds carry no moral reaction.
 
 Example: the player can burn the farm or save it, and the world shrugs.
 
-Weighs: full freedom, and deeds carry no moral weight.
+Weighs: full freedom, and the player's own conscience is the one judge left. Nothing in the world answers a deed, good ones included.
 
 Conflicts: Karma Meter, Reputation, Gray Morality, Layered Reputation and Written Morals.
+
+Rests on: [Moral Choices In Play](../psychology/moral-choices-in-play.md).
 
 ## Written Morals
 
@@ -58,9 +70,11 @@ The hero's morals are written, and the player cannot act against them.
 
 Example: the knight will not steal: the hand stops, even when the player tries.
 
-Weighs: a coherent character, and the player's hand is held.
+Weighs: a coherent character, and the player cannot make the mistake ([Player Agency](game-design-laws-experience.md#player-agency)), so the hero says why the hand stops.
 
 Conflicts: Karma Meter, Gray Morality and No Judgment.
+
+Rests on: [Reactance](../psychology/reactance.md).
 
 ## Sources
 

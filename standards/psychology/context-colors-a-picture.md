@@ -22,6 +22,7 @@ A picture that says little by itself is filled in by its surroundings, whether o
 ## The Laws On It
 
 - [The Neighbor Colors The Picture](../gamedev/film-laws.md#the-neighbor-colors-the-picture) - the music is chosen first, and a face is read by what it sees
+- [Shifting World](../gamedev/game-flavors-reveal.md#shifting-world) - the same place means something else under other music
 
 ## Related
 

@@ -22,6 +22,8 @@ Weighs: those who know get a reward, and the nod can pull others out of the worl
 
 Conflicts: Invisible Maker.
 
+Rests on: [Perceived Realism](../psychology/perceived-realism.md).
+
 ## Developer Cameo
 
 The makers appear in person, as characters.
@@ -32,13 +34,17 @@ Weighs: a warm personal touch, and a cameo can break the frame.
 
 Conflicts: Invisible Maker.
 
+Rests on: [Parasocial Bonds](../psychology/parasocial-bonds.md), [Perceived Realism](../psychology/perceived-realism.md).
+
 ## Real Counterparts
 
 The game shows the real people and animals behind its cast, a photo beside each character, most often in the credits, as a film based on a true story closes. Real Counterparts pairs with [Personal Circle Names](game-flavors-naming.md#personal-circle-names).
 
 Example: after the last scene, the old ferryman stands beside a photo of the developer's grandfather at his own boat.
 
-Weighs: a warm close that makes the story feel lived. Every likeness needs its owner's consent, and shown before the end it pulls the player out of the world.
+Weighs: a warm close that makes the story feel lived. Every likeness needs its owner's consent. Shown before the end it pulls the player out of the world for nothing, since a story absorbs as much when it is not known to be true.
+
+Rests on: [Parasocial Bonds](../psychology/parasocial-bonds.md), [Narrative Transportation](../psychology/narrative-transportation.md).
 
 ## Sources
 

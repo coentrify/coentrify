@@ -26,6 +26,8 @@ A sound that repeats the same way fades into the background, which suits an ambi
 - [No Looping Lines](../gamedev/game-design-laws-companions.md#no-looping-lines) - a line said again and again stops landing
 - [Rules Broken On Purpose](../gamedev/game-design-laws-own-style.md#rules-broken-on-purpose) - a break stays rare, so it keeps landing
 - The [Ma](../gamedev/game-design-patterns.md#ma) pattern - a pause lets the response to intensity recover
+- [Narrator](../gamedev/game-flavors-story-delivery.md#narrator) - one voice wears out over a long game
+- [Time Loop](../gamedev/game-flavors-story-structure.md#time-loop) - the same day again dulls, unless something in it is new
 
 ## Related
 

@@ -4,7 +4,7 @@ What a person will see is looked at by a judge that did not make it and is not t
 
 ## Why
 
-A maker sees what was meant. A beard that looks like a plank of wood passes every check of its maker, who knows it is a beard.
+A maker sees what was meant, and cannot look past it even on purpose ([The Curse Of Knowledge](../psychology/the-curse-of-knowledge.md)). A beard that looks like a plank of wood passes every check of its maker, who knows it is a beard.
 
 ## Asking Cold
 

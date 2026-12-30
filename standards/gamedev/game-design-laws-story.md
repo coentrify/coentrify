@@ -6,7 +6,7 @@ Laws about what the game says. The index and the way a game uses the laws are in
 
 Never tell the player what happened, what to feel or what to experience: let the player experience it. A bad guy is discovered by doing a bad thing to the player, so the frustration is felt rather than announced. A good thing arrives as emotionless stats that do something, not as lore or explanation. The player attaches their own judgment. When words are needed, they are short and easy to understand, preferably voiced, subtitled and animated, without being too spot on.
 
-Rests on: [Narrative Transportation](../psychology/narrative-transportation.md).
+Rests on: [Narrative Transportation](../psychology/narrative-transportation.md), [The Generation Effect](../psychology/the-generation-effect.md).
 
 ## Embedded Relevance
 

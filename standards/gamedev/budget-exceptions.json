@@ -43,6 +43,14 @@
     "long": true,
     "reason": "six laws of one theme in one part, each with the findings it rests on"
   },
+  "game-flavors-morality.md": {
+    "long": true,
+    "reason": "the flavors of one layer on one page, each with what it gives and what it costs, picked from side by side"
+  },
+  "game-flavors-reveal.md": {
+    "long": true,
+    "reason": "the flavors of one layer on one page, each with what it gives and what it costs, picked from side by side"
+  },
   "game-phases-design.md": {
     "long": true,
     "reason": "the six phases of one stage on one page, each with its gate"

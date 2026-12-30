@@ -24,6 +24,7 @@ Whoever is asked for three decisions at once pays for each change between them, 
 - [One Thing At A Time](../behavior/one-thing-at-a-time.md) - the director gets one decision, and the next one after the answer
 - [A Screen Asks One Thing](../ui/a-screen-asks-one-thing.md) - a second question is the next step
 - [Only What Matters](../gamedev/game-design-laws-companions.md#only-what-matters) - a companion never interrupts play with menial things
+- [Found Documents](../gamedev/game-flavors-story-delivery.md#found-documents) - reading takes the player out of play and back in
 
 ## Related
 

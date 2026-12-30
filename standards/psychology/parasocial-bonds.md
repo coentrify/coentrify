@@ -24,6 +24,9 @@ A companion, an ally or a rival works through the bond a player forms with it.
 
 - [Characters Of Their Own](../gamedev/game-design-laws-companions.md#characters-of-their-own) - a companion is a character the player bonds with, never a voice of the hero's ego
 - [A Loss Is Grieved](../gamedev/game-design-laws-companions.md#a-loss-is-grieved) - losing a companion feels like losing someone
+- [Developer Cameo](../gamedev/game-flavors-maker-presence.md#developer-cameo) - players know the makers as they know a performer
+- [Real Counterparts](../gamedev/game-flavors-maker-presence.md#real-counterparts) - the person behind a character the player came to know
+- [Dialogue](../gamedev/game-flavors-story-delivery.md#dialogue) - a character is known through talk
 
 ## Related
 

@@ -5,7 +5,10 @@ The shape of the story over the whole game: how it starts, builds and resolves. 
 ## How Shapes Mix
 
 - Shapes mix by scope: a main structure, and the structure of its parts: `- Story Structure: Episodic - main`, `- Story Structure: Three Acts - each episode`.
+- No shape makes a story better by itself. A shape is picked for what this story needs, never because it is said to work.
 - Every shape has a start and an end, an emergent story and a time loop included ([Start And End](game-design-laws-progress.md#start-and-end), [As Long As It Is Interesting](game-design-laws-progress.md#as-long-as-it-is-interesting)).
+
+Rests on: [Story Shapes](../psychology/story-shapes.md).
 
 ## Hero's Journey
 
@@ -39,13 +42,17 @@ Example: each week a different stranger checks into the motel with a story of th
 
 Weighs: easy to enter and to pause, with natural breaks built in, and a weaker overall arc.
 
+Rests on: [Event Segmentation](../psychology/event-segmentation.md).
+
 ## Emergent
 
 The game's systems write the story as it is played.
 
 Example: a colony where every drought, feud and wedding comes from the simulation.
 
-Weighs: a unique story every time, and little authored meaning.
+Weighs: a unique story every time, and little authored meaning. The player sees wishes and feuds in very little, so the simulation shows what its people do and leaves the why to the player.
+
+Rests on: [Anthropomorphism](../psychology/anthropomorphism.md).
 
 ## Time Loop
 
@@ -55,6 +62,8 @@ Example: the festival day repeats until the player learns what goes wrong at mid
 
 Weighs: knowledge is the progress, and the repetition can tire.
 
+Rests on: [Habituation](../psychology/habituation.md).
+
 ## Fragmented
 
 Pieces found out of order, and the player puts them together.
@@ -62,6 +71,8 @@ Pieces found out of order, and the player puts them together.
 Example: memories found out of order, pieced together by the player.
 
 Weighs: the player builds the meaning, and it is easy to get lost.
+
+Rests on: [The Generation Effect](../psychology/the-generation-effect.md), [Cognitive Load](../psychology/cognitive-load.md).
 
 ## Sources
 
