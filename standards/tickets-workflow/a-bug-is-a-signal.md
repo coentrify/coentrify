@@ -20,7 +20,7 @@ A filer who takes a guess for a fact sends the builder after the wrong thing, an
 - The word is `checked` where a run showed the cause, and `argued` where nobody ran anything. `seen` never fits a cause, since what is seen is the symptom.
 - The builder settles an argued cause before building on it, and corrects the ticket ([Find The Cause Before Tuning](../behavior/find-the-cause-before-tuning.md)).
 - The other lines of a ticket carry no such word.
-- A hygiene check fails an open bug whose Current Situation gives a cause, by "because", "due to", "caused by" or "since", with no such word in brackets. The failure names the line and the fix: find the cause by a run, or mark the line argued.
+- The Cause Check, a base script in the tools, refuses a commit that adds a cause to a bug's Current Situation, by "because", "due to", "caused by" or "since", with no such word in brackets ([Cause Check](../../tools/specs/cause-check.md)).
 
 ## A New Thing
 

@@ -18,12 +18,11 @@ What stands next, after 0.12.8.
 
 ## Checks The Filings Ask For
 
+- With the release of 0.12.9, [585](https://github.com/coentrify/coentrify/issues/585) and [590](https://github.com/coentrify/coentrify/issues/590) hear that their base scripts are built, since both were closed with the script still to come.
 - A base script reads the attack and the loudness of each interface sound ([524](https://github.com/coentrify/coentrify/issues/524)).
 - A bug's branch that adds a new asset, a new component or a page of its kind is refused, with the hint to give the new thing a ticket.
 - The landing script names a long check run under way on another branch before it lands one.
 - A base script ranks the files by how often they changed times how long the checks they picked ran.
-- A base script holds the rows of a ticket that clears a dump against the lines its commit takes off: a line with no row, words that do not stand on the page named, and a replacement older than the idea ([585](https://github.com/coentrify/coentrify/issues/585)).
-- A base script refuses a cause in an open bug with no word on how it is known, so no project builds that check by hand ([590](https://github.com/coentrify/coentrify/issues/590)).
 
 ## The Thought Walk
 

@@ -35,8 +35,9 @@ export function isEntryPoint(url) {
   return process.argv[1] !== undefined && realpathSync(fileURLToPath(url)) === realpathSync(process.argv[1]);
 }
 
+// What git prints, a file's name as it is written, since git escapes an accent by default and no check then finds the file.
 export function git(args) {
-  return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  return execFileSync('git', ['-c', 'core.quotePath=false', ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 }
 
 // The project's settings from coentrify.json, each with its default.
@@ -157,6 +158,28 @@ export function addedLines(path, base = '--cached') {
   }
   settle();
   return numbers;
+}
+
+// The lines a diff without context takes out, each with its file, and the ones it puts in. A line's own dashes never
+// read as a header, since a header stands before the first @@ of its file.
+export function changedLines(diff) {
+  const changes = { removed: [], added: [] };
+  let path;
+  let isInside = false;
+  for (const line of diff.split('\n')) {
+    if (line.startsWith('diff --git ')) {
+      isInside = false;
+    } else if (line.startsWith('@@ ')) {
+      isInside = true;
+    } else if (!isInside) {
+      path = line.match(/^--- "?a\/(.*?)"?\t?$/)?.[1] ?? path;
+    } else if (line.startsWith('-')) {
+      changes.removed.push({ path, text: line.slice(1) });
+    } else if (line.startsWith('+')) {
+      changes.added.push(line.slice(1));
+    }
+  }
+  return changes;
 }
 
 // Every line outside a code block, by its number, with its code spans blanked to spaces, so a line keeps its

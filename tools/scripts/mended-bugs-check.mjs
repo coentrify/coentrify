@@ -12,7 +12,7 @@
 // refusal exits 1, and a branch that cannot be read exits 2.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { TICKET_PREFIXES, finish, git, isEntryPoint, project } from './docs-checks.mjs';
+import { TICKET_PREFIXES, changedLines, finish, git, isEntryPoint, project } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 
 const NAME = 'mended-bugs';
@@ -26,28 +26,6 @@ const BACK = 'back';
 
 const idsIn = (text) => (text.match(ID) ?? []).map((id) => id.toUpperCase());
 const sectionOf = (text) => text.split(/^### Mended Bugs[ \t]*$/m)[1]?.split(/^#{1,3} /m)[0] ?? '';
-
-// The lines a diff without context takes out, each with its file, and the ones it puts in. A line's own dashes never
-// read as a header, since a header stands before the first @@ of its file.
-export function changedLines(diff) {
-  const changes = { removed: [], added: [] };
-  let path;
-  let isInside = false;
-  for (const line of diff.split('\n')) {
-    if (line.startsWith('diff --git ')) {
-      isInside = false;
-    } else if (line.startsWith('@@ ')) {
-      isInside = true;
-    } else if (!isInside) {
-      path = line.match(/^--- "?a\/(.*?)"?$/)?.[1] ?? path;
-    } else if (line.startsWith('-')) {
-      changes.removed.push({ path, text: line.slice(1) });
-    } else if (line.startsWith('+')) {
-      changes.added.push(line.slice(1));
-    }
-  }
-  return changes;
-}
 
 // The title of each of the tickets, read off its page on the branch. A ticket with no page there has none.
 function titlesOf(ids, branch, folder) {
@@ -69,7 +47,7 @@ if (isEntryPoint(import.meta.url)) {
     console.error(`${NAME}: no commit that ${trunk} and ${branch} share was found, so nothing was read`);
     throw new Exit(2);
   }
-  const { removed, added } = changedLines(git(['-c', 'core.quotePath=false', 'diff', '-U0', '--no-ext-diff', '--no-color', '--no-renames', base, branch, '--', '.', `:(exclude)${docs}`, ':(exclude)*.md']));
+  const { removed, added } = changedLines(git(['diff', '-U0', '--no-ext-diff', '--no-color', '--no-renames', base, branch, '--', '.', `:(exclude)${docs}`, ':(exclude)*.md']));
   const again = new Set(added.flatMap(idsIn));
   const own = new Set(git(['log', '--format=%s', `${base}..${branch}`]).split('\n').flatMap((subject) => idsIn(subject.match(/^\w+\(([^)]*)\)/)?.[1] ?? '')));
   const named = new Map();
@@ -80,7 +58,7 @@ if (isEntryPoint(import.meta.url)) {
   }
   const titles = named.size > 0 ? titlesOf([...named.keys()], branch, docs) : new Map();
   const nameOf = (id) => (titles.get(id) ? `${id} - ${titles.get(id)}` : id);
-  const pages = git(['-c', 'core.quotePath=false', 'diff', '--name-only', '--diff-filter=ACMR', '-z', base, branch, '--', docs]).split('\0').filter((path) => path.endsWith('.md'));
+  const pages = git(['diff', '--name-only', '--diff-filter=ACMR', '-z', base, branch, '--', docs]).split('\0').filter((path) => path.endsWith('.md'));
   const answers = pages.flatMap((path) => sectionOf(git(['show', `${branch}:${path}`])).split('\n'));
   const bugs = [...named].filter(([id]) => BUG.test(id));
   finish(NAME, bugs.flatMap(([id, paths]) => {

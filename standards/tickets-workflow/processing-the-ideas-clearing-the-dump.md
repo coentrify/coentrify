@@ -31,21 +31,19 @@ An idea is processed once it has a place, whether or not anything is built.
 
 ## Nothing Gets Lost
 
-- The ticket counts the entries before and after, and holds a row for each part of an entry that left: the part, the page, and the page's own words that hold it. A search finds the subject on a page, and never shows that the page holds each part of the sentence.
-- A part with no such words on a page stays in the dump as a line of its own.
-- A part that a page answers differently leaves only with a link to the log entry that replaced it, newer than the newest entry the idea comes from.
+- The ticket counts the entries before and after, and holds a row for each part of an entry that left: the part, the page, and the page's own words that hold it ([The Rows](processing-the-ideas-the-rows.md)).
+- A part that no page holds stays in the dump as a line of its own.
 - An idea that was turned down leaves with its reason in the taste or the doc, so nobody brings it up as new ([Concepts Come Before The Design: The Pick](../behavior/concepts-come-before-the-design-the-pick.md#the-taste-profile)).
 - Two ideas that conflict, where no newer words settle it, become one question in [The Studio](the-studio.md), and only once the topic is needed.
 - The director hears one line per topic: how many entries were settled, and how many are open.
 
 ## Example
 
-A shop's dump holds 30 entries on its checkout. Fourteen stand in the docs, six say the same thing in other words, three were replaced, four are asks nobody filed and three are open. Four small tickets come out of it, and four lines stay: the three open ones, and half of one that seemed settled.
-
-That one is among the fourteen, and says "a guest can check out, and the cart is kept for a week". The checkout page holds the guest and says nothing of the week. The guest leaves the dump, and the week stays in it.
+A shop's dump holds 30 entries on its checkout. Fourteen stand in the docs, six say the same thing in other words, three were replaced, four are asks nobody filed and three are open. Four small tickets come out of it, and four lines stay: the three open ones, and half of one of the fourteen, which [The Rows](processing-the-ideas-the-rows.md#example) follows.
 
 ## Related
 
 - [Processing The Ideas](processing-the-ideas.md)
+- [Processing The Ideas: The Rows](processing-the-ideas-the-rows.md)
 - [The Check-Up](../behavior/the-check-up.md)
 - [Understand The Need](../behavior/understand-the-need.md)

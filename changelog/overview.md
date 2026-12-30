@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
+- [0.12.9](0.12.9.md) - the work toward 0.12.9
 - [0.12.8](0.12.8.md) - the look back is one question after a landing, a lesson for other projects is filed at once, an ask that comes back moves up, and a long session no longer stops the checks
 - [0.12.7](0.12.7.md) - 36 findings join Psychology on how a game feels, how a story is told and what a user sees, a little mercy is part of the design, and a sensitive choice is always opt-in
 - [0.12.6](0.12.6.md) - a mechanic is weighed for what it does to the player, seven findings join Psychology, and a landed ticket stops no builder

@@ -24,7 +24,7 @@ const UNCUT = /\buncut:.*[\p{L}\p{N}]/iu;
 
 // What git prints, or nothing where it finds nothing or knows no such name.
 export function git(...args) {
-  const result = spawnSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const result = spawnSync('git', ['-c', 'core.quotePath=false', ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   return result.status === 0 ? result.stdout : '';
 }
 export const lines = (text) => text.split('\n').filter(Boolean);

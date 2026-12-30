@@ -18,6 +18,8 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 
 - [Writing Check](specs/writing-check.md) - holds the shape of what a commit adds to the docs: a link's text or a caption that opens with a pronoun or a pointing word, a sentence or an item that opens with a personal pronoun, a list whose items repeat one label, and on a knowledge page a word of the work, a phase, an idea not decided, a word that leans on an earlier state, a file path or a command
 - [Image Check](specs/image-check.md) - refuses an image under the docs past the size cap, on what a commit adds or changes, and a reference picture in a repository that is not private
+- [Cause Check](specs/cause-check.md) - refuses a cause in an open bug with no word on how the cause is known, checked or argued
+- [Cleared Ideas Check](specs/cleared-ideas-check.md) - refuses an idea that leaves the dump with no row on where it stands now, and a row whose page does not hold the quoted words
 - [Mended Bugs Check](specs/mended-bugs-check.md) - refuses a branch that removes a line naming a mended bug and says nothing of what became of it
 - [Names Check](specs/names-check.md) - links every name a content entry holds to its entry, at its first mention in each section of a knowledge page, with a `--fix` that writes the links
 - [Wiki Page Check](specs/wiki-page-check.md) - compiles each page a commit stages the way the wiki build does, and refuses a page the build would fail on
