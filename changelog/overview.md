@@ -4,7 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
-- [0.12.15](0.12.15.md) - the work toward 0.12.15
+- [0.12.15](0.12.15.md) - a world remembers what the player changed in it, a 3D model is measured against its reference, saves survive a synced folder, and a landing never costs another branch its long run
 - [0.12.14](0.12.14.md) - a gate's refusal is read before a long run plays again, a time measured beside other work stays open, and tests stop at the slowest pace and on the edges a rule makes
 - [0.12.13](0.12.13.md) - a choice in play has no best answer, thirteen more game patterns say where they fail, a blow is built from its swing and its hit, and a library is picked for a need
 - [0.12.12](0.12.12.md) - a standard's own example refuses no commit that adopts it, and every standard is tried against every check of a commit
