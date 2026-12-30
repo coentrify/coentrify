@@ -56,6 +56,7 @@ Each test type mocks the backend at exactly one layer, never at two for the same
 ## Related
 
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)
+- [Test Design: Quick Checks First](test-design-quick-checks-first.md)
 - [Test Design: Records Come From The Product](test-design-records-come-from-the-product.md)
 - [Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md)
 - [Test Design: The Browser Suite](test-design-the-browser-suite.md)

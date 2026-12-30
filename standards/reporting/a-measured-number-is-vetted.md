@@ -17,6 +17,12 @@ A number that falls within its own noise, or that measures skipped work, a cache
 - A gap smaller than the run-to-run range is no difference, and the result reads inconclusive.
 - Errors and failed runs are counted, never dropped.
 
+## A Log Read For Its Times
+
+- Every line of a log that is read for its times carries a time, put there by the runner that passes the lines on. A log with a time on some lines hides a wait between two others.
+- A gap belongs to whatever ran between its two lines, and never to the second line alone. A cost read off a gap is called argued until every line between carries a time ([Always Verify Before Reporting Done](../behavior/always-verify-before-reporting-done.md)).
+- A program that holds its output back is set to write each line at once, since the time on a line is when the line arrived.
+
 ## The Explanation
 
 - The number names what limits it, such as the network, the disk or one hot function.

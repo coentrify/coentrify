@@ -17,6 +17,7 @@ This part comes first, since every other find is judged against what the project
 ## In How Things Were Made
 
 - Kinds with several things and no reference: `kind-check.mjs --list` prints each kind the docs name with what it lacks ([Kind Check](../../tools/specs/kind-check.md)). Kinds nobody named are found by looking through the things themselves.
+- Screens, windows and messages a user can meet, listed from the code, each with the page that says how it works and the director's yes. Those with neither come first, in the order a user meets them, each with a picture ([Adding To A Thing: A Screen](../tickets-workflow/making-and-using-are-separate-tickets-adding-to-a-thing.md#a-screen)).
 - Things made twice under two names, such as two materials that are both brass.
 - A base every branch rests on that nobody ever looked at ([Take It Apart Down To The Base](take-it-apart-down-to-the-base.md)).
 - The weakest of each kind beside the best of it, all on one sheet ([Quality Has A Number](quality-has-a-number.md)).
@@ -42,16 +43,9 @@ This part comes first, since every other find is judged against what the project
 - What people or agents still do by hand the same way each time.
 - Files, assets and settings nothing uses.
 
-## In The History
-
-- Asks in the log with no ticket, no answer and nothing in the product. Such an ask is shown as a question, since the director may have dropped it.
-- A remark that came back three times, whatever words it had.
-- The files and the kinds that were redone most, counted by code from the commits and the `rework` field.
-- Repairs of repairs: a fix followed within days by another one in the same place.
-- What went well at the first try, since the way it was made is worth copying ([The Skill Profile](../tickets-workflow/the-skill-profile.md)).
-
 ## Related
 
 - [The Check-Up](the-check-up.md)
+- [The Check-Up: The History](the-check-up-the-history.md)
 - [Feedback Starts A Dive](feedback-starts-a-dive.md)
 - [A Bug Is A Signal](../tickets-workflow/a-bug-is-a-signal.md)

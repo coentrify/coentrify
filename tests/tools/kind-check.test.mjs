@@ -99,3 +99,39 @@ test('the list names what is asked of a kind and not made yet', () => {
   project.commit({ [PAGE]: page(), [CLOCK]: ticket({ kind: 'dial' }), 'docs/development/archive/feat-8.md': ticket({ id: 'FEAT-8', kind: 'dial' }) });
   assert.match(project.run('kind-check.mjs', '--list').output, /^dial: \S+harbor-dial\.md, asked for: FEAT-9 A Clock$/m);
 });
+
+const DESIGN = 'docs/design/settings.md';
+const ROW = `${FOLDER}/feat-9-a-row-in-the-settings.md`;
+const screen = ({ id = 'FEAT-9', tags = 'component, screen', system, waits = '`-`', design = '`-`', source = '`-`' } = {}) =>
+  ['---', `id: ${id}`, 'kind: none', `tags: ${tags}`, ...(system ? [`system: ${system}`] : []), 'go: 2026-01-01#1200', '---', '', '# A Row', '', '## Solution', '', design, '', '## Depends On', '', waits, '', '## Source', '', source, ''].join('\n');
+
+test('a ticket on a screen refuses at its go with no page of the design linked, and names both ways on', () => {
+  project.commit({ [DESIGN]: '# Settings\n', 'docs/records/log/2026-01-01.md': '# Log\n' });
+  const result = check({ [ROW]: screen() });
+  assert.equal(result.status, 1);
+  assert.match(result.output, /FEAT-9.*screen.*links no page.*Depends On.*Adding To A Thing/s);
+  for (const design of ['- [Log](/records/log/2026-01-01)', '- [Gone](/design/gone)', '- [A clock](feat-9-a-row-in-the-settings.md)', '- [Out](https://example.com/design/settings)']) {
+    assert.equal(check({ [ROW]: screen({ design }) }).status, 1, design);
+  }
+  assert.equal(check({ [ROW]: screen({ source: '- [Settings](/design/settings)' }) }).status, 1, 'named as a source alone');
+});
+
+test('a ticket on a screen passes with the page linked, from the root, from the ticket, by a folder or at a heading', () => {
+  project.commit({ [DESIGN]: '# Settings\n', 'docs/design/shop/overview.md': '# Shop\n' });
+  for (const design of ['- [Settings](/design/settings)', '- [Settings](../../design/settings.md#rows)', '- [Shop](/design/shop/)']) {
+    assert.equal(check({ [ROW]: screen({ design }) }).status, 0, design);
+  }
+});
+
+test('a ticket on a screen passes while it waits on the ticket that works the screen out', () => {
+  const plan = (id) => ({ [`${FOLDER}/${id.toLowerCase()}-the-settings.md`]: screen({ id }).replace(/^go:.*\n/m, '') });
+  assert.equal(check({ ...plan('DOCS-4'), [ROW]: screen({ waits: '- DOCS-4' }) }).status, 0);
+  assert.equal(check({ [ROW]: screen({ waits: '- DOCS-5' }) }).status, 1, 'a ticket nobody filed');
+  assert.equal(check({ ...plan('FEAT-8'), [ROW]: screen({ waits: '- FEAT-8' }) }).status, 1, 'another addition to it');
+});
+
+test('only what builds on a screen is asked for its page', () => {
+  for (const fine of [{ tags: 'component' }, { id: 'BUG-9' }, { id: 'DOCS-9' }, { system: 'screen' }]) {
+    assert.equal(check({ [ROW]: screen(fine) }).status, 0, JSON.stringify(fine));
+  }
+});

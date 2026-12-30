@@ -49,6 +49,7 @@ Builders working at once wait on slow checks that start the whole product, such 
 ## Related
 
 - [Test Design](test-design.md)
+- [Test Design: Quick Checks First](test-design-quick-checks-first.md)
 - [Test Design: A Miss Teaches The Pick](test-design-a-miss-teaches-the-pick.md)
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)
 - [Parallel Agents](../tooling/parallel-agents.md)

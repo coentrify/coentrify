@@ -10,24 +10,31 @@
 //
 // On a commit that gives a ticket its go, each of its kinds has to stand, or a ticket under its Depends On that is
 // not archived makes the kind's system. A second open ticket for the system of one kind refuses, unless one waits on
-// the other (One Line Per Kind). A feature or a game ticket with no kind refuses as well. A ticket that had
+// the other (One Line Per Kind). A feature or a game ticket with no kind refuses as well, and so does one tagged
+// "screen" that links no knowledge page of the docs, unless it waits on a docs ticket or a spike tagged "screen", which
+// works the screen out (Making And Using Are Separate Tickets: Adding To A Thing). A ticket that had
 // its go before is left alone, so a project is asked at its next go and never for its past.
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { posix } from 'node:path';
-import { isOnTickets, PARENT_PREFIXES, TICKET_PREFIXES, finish, isEntryPoint, project, readObjects, stagedChanges } from './docs-checks.mjs';
+import { isKnowledgePage, isOnTickets, PARENT_PREFIXES, TICKET_PREFIXES, finish, isEntryPoint, project, readObjects, stagedChanges } from './docs-checks.mjs';
 
 const NAME = 'kind';
 const RULE = '(Take It Apart Down To The Base)';
 const ONE_LINE = '(One Line Per Kind)';
+const ADDS = '(Making And Using Are Separate Tickets: Adding To A Thing)';
 const NONE = 'none';
+const SCREEN = 'screen';
 const LIST = '--list';
 const FRONT = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
 const ID = new RegExp(`^(?:${TICKET_PREFIXES.join('|')})-\\d+$`);
 const ANY_ID = new RegExp(`\\b(?:${[...TICKET_PREFIXES, ...PARENT_PREFIXES].join('|')})-\\d+\\b`, 'g');
 const MAKES_THINGS = /^(?:FEAT|GAME)-/;
+const WORKS_OUT = /^(?:DOCS|SPIKE)-/;
 const DEPENDS = /^## Depends On[ \t]*$/m;
+const SOURCE = /^## Source[ \t]*$/m;
 const ADDRESS = /\]\(([^)#\s]+)[^)]*\)/;
+const EVERY_ADDRESS = new RegExp(ADDRESS, 'g');
 const TITLE = /^# (.+)$/m;
 const WEB = /^https?:\/\//;
 
@@ -37,14 +44,21 @@ function git(...args) {
   return status === 0 ? stdout : '';
 }
 
+// The addresses a page links, those under its Source heading left out, since they say where an ask came from.
+function linksOf(text) {
+  const [before, source = ''] = text.split(SOURCE);
+  const after = source.search(/^## /m);
+  return [...`${before}${after === -1 ? '' : source.slice(after)}`.matchAll(EVERY_ADDRESS)].map((match) => match[1]).filter((address) => !WEB.test(address));
+}
+
 function pageOf(path, text) {
   const front = text.match(FRONT)?.[1] ?? '';
   const field = (name) => front.match(new RegExp(`^${name}:[ \\t]*(.*)$`, 'm'))?.[1].replace(/(?:^|\s)#.*$/, '').trim() || undefined;
   const names = (name) => (field(name) ?? '').replace(/^\[|\]$/g, '').split(',').map((one) => one.trim().toLowerCase()).filter(Boolean);
   const waits = text.split(DEPENDS)[1]?.split(/^## /m)[0] ?? '';
   return {
-    path, id: field('id'), parent: field('parent'), title: text.match(TITLE)?.[1].trim(), kinds: names('kind'), systems: names('system'), hasGo: /^(?:go|parent):[ \t]*\S/m.test(front),
-    example: front.match(/^example:[ \t]*(.+)$/m)?.[1].trim(), dependsOn: waits.match(ANY_ID) ?? [],
+    path, id: field('id'), parent: field('parent'), title: text.match(TITLE)?.[1].trim(), kinds: names('kind'), systems: names('system'), tags: names('tags'), hasGo: /^(?:go|parent):[ \t]*\S/m.test(front),
+    example: front.match(/^example:[ \t]*(.+)$/m)?.[1].trim(), dependsOn: waits.match(ANY_ID) ?? [], links: linksOf(text),
   };
 }
 
@@ -56,14 +70,44 @@ function namedPages(docs) {
   return pagesOf('', git('grep', '--cached', '-l', '-E', '^(kind|system):', '--', docs).split('\n').filter(Boolean));
 }
 
+// Where in the repository an address of a page leads, from the wiki's root or from the page.
+const placeOf = (address, path, docs) => (address.startsWith('/') ? posix.join(docs, address) : posix.join(posix.dirname(path), address));
+
 // The accepted example of a kind's page, or undefined where the page names none that is there.
 function exampleOf({ path, example }, docs) {
   const address = example?.match(ADDRESS)?.[1] ?? example;
   if (address === undefined || WEB.test(address)) {
     return address;
   }
-  const from = address.startsWith('/') ? posix.join(docs, address) : posix.join(posix.dirname(path), address);
+  const from = placeOf(address, path, docs);
   return [from, `${from}.md`].find((name) => existsSync(name));
+}
+
+// Whether a ticket links a knowledge page that is there, by its file, its address in the wiki or its folder.
+function linksDesign({ path, links }, { docs, standards }) {
+  return links.some((address) => {
+    const from = placeOf(address, path, docs).replace(/\/$/, '');
+    return [from, `${from}.md`, `${from}/overview.md`].some((name) => isKnowledgePage(name, docs, standards) && existsSync(name));
+  });
+}
+
+// The open docs tickets and spikes tagged as a screen, each of which works one out.
+function screensAtWork(docs) {
+  const work = `${docs}/development/`;
+  const found = git('grep', '--cached', '-l', '-E', `^tags:.*${SCREEN}`, '--', work).split('\n').filter((path) => path && !path.startsWith(`${work}archive/`));
+  return pagesOf('', found).filter(({ id, tags }) => WORKS_OUT.test(id ?? '') && tags.includes(SCREEN));
+}
+
+// A ticket that builds on a screen with no page that says how the screen works, and waits on nobody who writes it.
+function screenProblem(ticket, settings) {
+  if (!MAKES_THINGS.test(ticket.id) || !ticket.tags.includes(SCREEN) || ticket.systems.length > 0 || linksDesign(ticket, settings)) {
+    return [];
+  }
+  if (screensAtWork(settings.docs).some(({ id, parent }) => ticket.dependsOn.includes(id) || parent === ticket.id)) {
+    return [];
+  }
+  return [`${ticket.id} gets its go to build on a screen, and links no page of the docs that says how that screen works. Link the page, or have the screen ` +
+    `worked out first, by a docs ticket or a spike with "tags: ${SCREEN}" under Depends On ${ADDS}`];
 }
 
 // The kinds the docs know: each with its accepted example, the open tickets that make its system and those that ask for one.
@@ -121,7 +165,7 @@ function problemsOf(ticket, known) {
 }
 
 if (isEntryPoint(import.meta.url)) {
-  const { docs, workflow } = project();
+  const { docs, standards, workflow } = project();
   if (process.argv[2] === LIST) {
     for (const [kind, { example, makers, asked }] of [...kindsOf(docs)].toSorted(([one], [other]) => one.localeCompare(other))) {
       console.log(`${kind}: ${example ?? (makers.length > 0 ? `made by ${makers.map(({ id }) => id).join(', ')}` : 'no accepted example')}` +
@@ -134,6 +178,6 @@ if (isEntryPoint(import.meta.url)) {
     const before = ready.length > 0 ? hadGo(docs) : new Set();
     const tickets = ready.filter(({ id }) => !before.has(id));
     const known = tickets.length > 0 ? kindsOf(docs) : new Map();
-    finish(NAME, tickets.flatMap((ticket) => problemsOf(ticket, known)));
+    finish(NAME, tickets.flatMap((ticket) => [...problemsOf(ticket, known), ...screenProblem(ticket, { docs, standards })]));
   }
 }

@@ -29,6 +29,9 @@ The base script of a hook that refuses the go of a ticket whose kind of thing ha
 - Each kind of the ticket needs an accepted example that is there, or a ticket under the ticket's own Depends On that makes the kind's system.
 - A second open ticket for the system of one kind refuses at its go, unless one of the two waits on the other, so the steps of one system pass ([One Line Per Kind](../../standards/tickets-workflow/one-line-per-kind.md)).
 - An archived system ticket does not count: its work is over, and the kind's page has to show the example it led to.
+- A feature or a game ticket tagged `screen` refuses while it links no page that says how the screen works ([Adding To A Thing: A Screen](../../standards/tickets-workflow/making-and-using-are-separate-tickets-adding-to-a-thing.md#a-screen)). A knowledge page of the docs counts, linked anywhere but under Source. A page of the development docs, the records or the workspace docs does not.
+- Such a ticket passes while it waits on an open docs ticket or spike tagged `screen`, which works the screen out, and so does a ticket with a `system`.
+- The check cannot tell whether the linked page is the screen's own. The review reads that.
 - A feature or a game ticket with no `kind` and no `system` refuses. A ticket of another type is asked only for the kinds it names.
 - The check cannot tell whether somebody accepted the example. The kind's page gets its `example` once the director's yes or a verdict under veto stands.
 
@@ -42,6 +45,9 @@ The base script of a hook that refuses the go of a ticket whose kind of thing ha
 - A feature with no kind refuses, and `none`, a system ticket, a bug with no kind and a ticket with no go pass.
 - A ticket that had its go before passes, also once it is moved.
 - An archived ticket and a project on another workflow pass.
+- A row for a settings screen refuses with no page linked, and with a link to a log entry, a missing page or another ticket alone. The refusal names both ways on.
+- The row passes with the page linked from the wiki's root, by a relative path, by its folder or at a heading, and while it waits on a docs ticket tagged `screen`. Waiting on another row changes nothing.
+- A bug on a screen, a docs ticket and a ticket tagged `component` alone pass.
 - A second ticket for the system of dials refuses and names the first. A third step that waits on the second, which waits on the first, passes.
 - The list names the open tickets that ask for a kind, and no archived one.
 - The list names the example, the ticket or what is missing for each kind.

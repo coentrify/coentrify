@@ -19,7 +19,7 @@ Each layer costs more than the one before it. The check-up starts at the first, 
 
 1. The quick look, by code alone, in minutes: what the scripts of the tools print, such as the kinds with no reference, the work that never landed and the slowest checks.
 2. One part closer: a fresh agent takes one kind or one area, the one the quick look says costs the most, and looks at the things themselves.
-3. The history, on the director's word: the log, the commits and the records from a date on, a stretch at a time ([The Check-Up: What To Look For](the-check-up-what-to-look-for.md#in-the-history)).
+3. The history, on the director's word: the log, the commits and the records from a date on, a stretch at a time ([The Check-Up: The History](the-check-up-the-history.md)).
 
 ## A Find
 
@@ -44,6 +44,7 @@ Each layer costs more than the one before it. The check-up starts at the first, 
 
 ## Related
 
+- [The Check-Up: The History](the-check-up-the-history.md)
 - [The Check-Up: What To Look For](the-check-up-what-to-look-for.md)
 - [Sweeps Enumerate Into Tech-Debt First](sweeps-enumerate-into-tech-debt-first.md)
 - [Quality Has A Number](quality-has-a-number.md)

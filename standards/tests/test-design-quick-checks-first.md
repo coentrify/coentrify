@@ -1,0 +1,34 @@
+# Test Design: Quick Checks First
+
+A run of picked checks plays the quick ones first, by the seconds each took last time, so a small fault shows within seconds. Which checks a run picks is in [Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md).
+
+## Why
+
+A run that starts with its longest check ends soonest when everything passes. When something small is broken, minutes go by before the three-second check that would have said so.
+
+## The Order
+
+- The order is read off the time each check took last on this machine, never off its level. A unit check can take longer than a whole-product one, and would hold up everything behind it.
+- A check is quick up to ten seconds, or the figure the testing doc states. One with no time yet counts as long.
+- The quick ones play first, side by side. The long ones start once every quick one passed, the longest first, as many at once as the machine holds.
+
+## A Red Check
+
+- A red check starts no further one. What plays already plays to its end, since its verdict still counts.
+- A check that failed beside others runs again alone before anything new starts, and that verdict decides ([Quiet Runner](../../tools/specs/quiet-runner.md)).
+- The report names each check that did not play. Such a check has neither passed nor failed.
+
+## The Full Run
+
+- The scheduled full run plays everything, the longest first, whatever turns red, since it looks for every fault at once.
+
+## The Check
+
+- A run holds a unit check of 3 seconds, a unit check of 90 and a whole-product check of 60. The first plays alone, and the other two start together after it.
+- With the first one red, neither of the others starts, and the report names both.
+
+## Related
+
+- [Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md)
+- [Landing](../../tools/specs/landing.md#main-checks)
+- [Shift Left](../behavior/shift-left.md)

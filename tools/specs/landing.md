@@ -8,7 +8,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 
 - A passing check prints one line: its name, its time and its count of cases.
 - A failing check prints its failures alone, each with its file, its case and its error, then its exit code.
-- Every check's full output stays in a log, in a folder the run names once.
+- Every check's full output stays in a log, in a folder the run names once. Each line carries the time since the check began.
 - A landing prints a line per step, and the files its landing commit changed by count, the merge's own output in a log it names.
 - An agent reads one line for a pass, and the failure alone for a failure, so a long pass costs no tokens and buries nothing.
 
@@ -70,7 +70,8 @@ A check runs once on a tree: every step reads the record of the checks that pass
 
 ## Main Checks
 
-- The script runs every check it is given, as the project's own scripts, and prints each one's exit code.
+- The script runs the checks it is given, as the project's own scripts, the quick ones first, and prints each one's exit code. A red check starts no further one, and a line above the last names those that did not play ([Test Design: Quick Checks First](../../standards/tests/test-design-quick-checks-first.md)).
+- A check that did not play has nothing in the record, so a later run plays it.
 - On the main branch the checks run in a copy of the commit they start on, which the script keeps for the next run, so the main checkout stays free: records are written, tickets filed and branches landed meanwhile, and no check reads a file half written. In a builder's worktree the checks run in the worktree itself.
 - The copy has the packages linked in, or cloned where the disk allows, and takes a copy of the ignored files the checks read, such as generated data and media. A landing that installs packages waits for a run whose packages are linked.
 - One run uses the copy at a time, and a second one waits for it.
@@ -226,7 +227,8 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A cleanup whose worktree is on a detached head past the branch removes nothing, and a landing of that branch refuses, naming the commits.
 - A cleanup whose worktree holds the only copy of an embedded `café.mp4` removes nothing.
 - A cleanup of a landed branch whose clean worktree is locked unlocks it, removes it and deletes the branch, naming the unlock. A cleanup whose locked worktree holds a change removes nothing and leaves the lock in place.
-- Main checks with no check named refuses. With a passing and a failing check, the script prints both codes and exits with the failure.
+- Main checks with no check named refuses. With a passing and a failing check, both quick, the script prints both codes and exits with the failure.
+- With a quick check that fails and a long one that would pass, the long one never starts, the run names it as not played, and the merge refuses the branch for both.
 - A passing check prints one line, with its name, its time and its count of cases. A failing check's lines hold its failure and no passing case, and the run names the log of its full output.
 - A landing's output holds a line per step and the count of files its merge changed, never a line per file.
 - Main checks print a line holding the machine's load and the core count, then the last line. With one failing check, the last line is `failed: <that check>` and the run exits with its code. With every check passing, it is `passed: all <n> checks` and the run exits 0. On the main branch the line ends with `at <commit>`.

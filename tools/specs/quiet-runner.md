@@ -27,7 +27,8 @@ A spec for the script that runs a project's engine for an agent without reaching
 - In Godot the record is `.godot/imported/<file>-<hash>.md5`, found through the `path` in the asset's `.import` file, and its `source_md5` is the md5 of the source file.
 - A capture run takes the capture lock first, in the repository's shared git folder, and waits while the lock is full. The lock holds as many captures as the graphics card keeps steady beside the machine's other work: the most captures at once whose recordings keep every frame, measured once on the machine, and one until measured. A lock whose process is gone holds nothing.
 - A suite run that starts the engine or another heavy tool, such as a browser suite, an engine's checks or the component stories, takes the suite lock first, in the repository's shared git folder, and waits while the lock is full. The lock admits a suite while the machine's free capacity holds one more, read as the suite starts, and one at a time until the load one suite adds is measured.
-- A run of several suites, such as a run of every suite, runs its own suites side by side, the longest first, each taking a place in the suite lock as the free capacity allows.
+- A run of several suites runs its own suites side by side, each taking a place in the suite lock as the free capacity allows.
+- A run of picked suites, such as a landing's, plays the quick ones first and the long ones after, by the seconds each took last, and a red suite starts no further one ([Test Design: Quick Checks First](../../standards/tests/test-design-quick-checks-first.md)). A run of every suite plays the longest first, whatever turns red.
 - The pool's width follows the machine's free capacity, read before each suite starts: the core count less the load, divided by the load one suite adds, and one at least. Load counts the same whatever process makes it, a person's or an agent's.
 - A run that needs the machine alone, such as one that times its frames, takes every place in the suite lock. Once another run waits, it keeps them for a set time at most, three minutes by default, stated in the testing doc.
 - At that limit the run ends, says that it proved nothing, and fails. With nobody waiting it plays on.
@@ -35,10 +36,11 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A suite heavy in memory starts only where free memory holds it, by the most memory that suite held in earlier runs, and never beside another heavy one.
 - Drawn suites take a lane of their own, as wide as the graphics card holds: the most drawn suites at once whose frame checks still pass, measured once on the machine. Past it, the engine stalls on the card's fences ([Godot Drawn Suites](../../standards/godot/godot-drawn-suites.md)).
 - Headless suites beside a drawn one run under `nice`, so the drawn suite's frames keep their time.
-- A suite that fails beside others runs again alone once the rest are done, and that verdict stands, its first log kept.
+- A suite that fails beside others runs again alone once the rest are done, and that verdict stands, its first log kept. In a run of picked suites the rest are those that play already.
 - The testing doc states the load one suite adds, the drawn lane's width and the capture lock's width per machine, keyed by the machine's name, beside the runs that measured them. A machine with no figures of its own measures them, at one wide until it has.
 - A check of pages or scripts alone, such as the repository's own checks, the unit run and the type check, takes no lock and runs at once beside a suite.
 - The suite lock keeps a run log, a line per run with its wait and its hold apart, where a landing's time is measured.
+- The runner puts the time since the run began on each line it writes to its log, so a wait shows where it stands ([A Measured Number Is Vetted](../../standards/reporting/a-measured-number-is-vetted.md#a-log-read-for-its-times)). A marker at the start of a line is read before the time goes on.
 - A run that waits names the run that holds the lock at once, to standard error: its process, its command and its working tree. A run started under one that holds the lock runs at once under it.
 - A run that still waits says so again, naming the holder, at an interval under the idle time of any watch on the runner, such as every 30 seconds, so a wait never reads as hung.
 - A run checks its caller at an interval, by its parent process, which turns to the init process once the caller ends.
@@ -94,6 +96,8 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A waiter under a short idle watch lives while another run holds the lock, by its repeated line, and ends as hung with the repeat planted out.
 - A waiter, and a headless run, whose parent ends stop within the interval, and a killed waiter leaves no file.
 - With free capacity for one suite alone, two suites of different kinds started together run one after the other, the second naming the first while it waits, and with capacity for two, side by side.
+- A run of picked suites of 3, 90 and 60 seconds plays the first alone and then the other two together. With the first red neither starts, and the report names both. A run of every suite starts all it has room for, the longest first.
+- A check that prints three lines, the second after two seconds, has a time on each line of its log, and the two seconds stand before the second line and nowhere else.
 - A page check started while the suite lock is full finishes at once, and an engine check started then waits for it.
 - A run that holds the whole machine ends at the limit once another waits, says that it proved nothing and exits 1, and the other starts. With nobody waiting, the same run plays to its end.
 - A run longer than the limit refuses while a builder is at work, naming the short route, and starts with nobody at work.

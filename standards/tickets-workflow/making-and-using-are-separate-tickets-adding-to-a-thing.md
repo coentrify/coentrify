@@ -15,6 +15,16 @@ A button is thought through once, with its hover and its disabled state. Then a 
 - A drawer added to a desk is a desk ticket, though the ask came from the room.
 - Setting an option the thing already has is use, and needs no ticket.
 
+## A Screen
+
+A settings screen grows by a row at a time, and one day somebody sees that nobody ever designed it.
+
+- A row, a button or a message added to a screen adds to that screen. The ticket links the page that says how the screen works, and the addition follows the page.
+- A screen with no such page is worked out first, in a ticket of its own, and the addition waits for it ([Concepts Come Before The Design](../behavior/concepts-come-before-the-design.md)).
+- An addition that cannot wait lands on the screen as it stands, and the report says that the screen has no design.
+- An addition that fits only once the parts around it shrink, flatten or move shows that the design has run out. The builder stops and says so, and the screen goes back a step ([Stuck Means An Earlier Step](../behavior/stuck-means-an-earlier-step.md)).
+- The Kind Check, a base script in the tools, refuses the go of a feature tagged `screen` that links no page and waits on no ticket that writes it ([Kind Check](../../tools/specs/kind-check.md)).
+
 ## Related
 
 - [Making And Using Are Separate Tickets](making-and-using-are-separate-tickets.md)

@@ -26,7 +26,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Anchor Check](specs/anchor-check.md) - refuses a link to a missing page, a link whose anchor names no heading on its page, and a ticket's `go` or `feedback` that names no log entry
 - [Attribution Check](specs/attribution-check.md) - refuses a commit message with a line that opens with attribution
 - [Log Alone Check](specs/log-alone-check.md) - refuses a commit that holds the request log alone
-- [Kind Check](specs/kind-check.md) - refuses the go of a ticket whose kind of thing has no accepted example, unless a ticket for the system of that kind comes first
+- [Kind Check](specs/kind-check.md) - refuses the go of a ticket whose kind of thing has no accepted example, unless a ticket for the system of that kind comes first, and of one on a screen no page describes
 - [Part Tree Check](specs/part-tree-check.md) - refuses a part tree with a branch that stops before its base, and says at which bases the work starts
 - [Ticket Id Check](specs/ticket-id-check.md) - refuses a commit of code or tests without a ticket's or a story's id as its scope, in the tickets workflow
 - [Work Tags](specs/work-tags.md) - turns a ticket's tags into the few standards its work must follow, names them when an agent reads the ticket, and refuses an unknown tag in a commit
