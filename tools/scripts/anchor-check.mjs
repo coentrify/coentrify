@@ -117,8 +117,8 @@ function bases(address, page) {
 // Whether a path lies in a copy of the standards under the docs that git ignores, which a wiki may make for
 // itself and which falls behind the standards.
 const COPY = posix.join(docs, standards);
-const copyIsKept = git(['ls-files', '--cached', '--others', '--exclude-standard', '--', COPY]) !== '';
-const inIgnoredCopy = (path) => !copyIsKept && path.startsWith(`${COPY}/`);
+const copyIsIgnored = existsSync(COPY) && git(['ls-files', '--cached', '--others', '--exclude-standard', '--', COPY]) === '';
+const inIgnoredCopy = (path) => copyIsIgnored && path.startsWith(`${COPY}/`);
 
 // The page a link's address names, with or without .md, by its .html name, or as a folder's index or overview,
 // or undefined when no page has it.

@@ -20,7 +20,7 @@ Entry point for the application - a reader should grasp the application's size a
 - `Features` - brief noun phrases in Title Case (e.g. "User Overview", "Create User"). A flat list, then a `###` subheader with a short description per feature (same shape as `Users`).
 - `Views` - user-facing pages and dialogs (e.g. "User List", "Create User (dialog)").
 - `Functional Debt` - what an existing feature lacks (e.g. "Sort Users").
-- `Notes` - caveats and product quirks (e.g. "Role is set on Create. It cannot be changed on Edit.").
+- `Notes` - caveats and product quirks (e.g. "A role is set on Create and cannot be changed on Edit.").
 
 ### Status Markers
 

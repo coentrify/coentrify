@@ -6,7 +6,7 @@
 //
 // Run from the root of the project, as a step of the pre-commit hook. The dump is ideas/dump.md under the docs, with the
 // pages beside it whose name opens with "dump" and those in a folder "dump". The rows stand in a table under a heading
-// "Cleared Ideas" on any page of the docs:
+// "Cleared Ideas" on any page of the docs but the standards, whose tables are examples:
 //
 // | Part | Page | Words On The Page | Replaced By |
 //
@@ -187,12 +187,12 @@ function openWords({ words }, rows, added) {
 }
 
 if (isEntryPoint(import.meta.url)) {
-  const { docs } = project();
+  const { docs, standards } = project();
   if (!stagedPaths().some((path) => isDocsPage(path, docs))) {
     throw new Exit(0);
   }
   const { left, added } = ideasThatLeft(docs);
-  const pages = look('grep', '--cached', '-l', '-z', '-E', '^#{2,6} Cleared Ideas[[:space:]]*$', '--', docs).split('\0').filter(Boolean);
+  const pages = look('grep', '--cached', '-l', '-z', '-E', '^#{2,6} Cleared Ideas[[:space:]]*$', '--', docs).split('\0').filter((path) => path !== '' && !path.startsWith(`${standards}/`));
   const rows = [...readObjects(pages.map((page) => `:${page}`))].flatMap(([name, text]) => readRows(name.slice(1), text.toString('utf8')).rows);
   const open = stagedChanges().map(({ path }) => path).filter((path) => pages.includes(path) && !isUnread(path, docs));
   const fresh = new Set(open.length > 0 ? changedLines(git(['diff', '--cached', '-U0', '--no-ext-diff', '--no-color', '--no-renames', '--', ...open])).added : []);

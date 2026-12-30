@@ -1,5 +1,6 @@
 // The cases of the Cleared Ideas Check spec, run against the base script.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, test } from 'node:test';
 import { Project } from './project.mjs';
 
@@ -189,6 +190,21 @@ test('a new row is read at its own commit, before its idea leaves', () => {
 test('a pipe in a cell and a relative link are read', () => {
   project.commit({ 'docs/shop/sizes.md': '# Sizes\n\n- A shirt comes in S | M | L alone.\n', [DUMP]: dump('- shirts in S | M | L') });
   passes(commit({ [DUMP]: dump(), [TICKET]: ticket('| shirts in S \\| M \\| L | [Sizes](../../shop/sizes.md#sizes) | A shirt comes in S \\| M \\| L | - |') }), /1 idea left/);
+});
+
+test('the example table of the standard refuses no commit that adopts it, wherever the docs hold the standards', () => {
+  project.write('coentrify.json', JSON.stringify({ workflow: 'tickets', folders: { docs: 'docs', standards: 'docs/standards' } }));
+  const page = 'tickets-workflow/processing-the-ideas-the-rows.md';
+  const standard = readFileSync(new URL(`../../standards/${page}`, import.meta.url), 'utf8');
+  assert.match(standard, /^### Cleared Ideas$/m, 'the standard shows no example any more, so this case tests nothing');
+  const example = standard.replaceAll('(/shop/', '(/no-such-shop/');
+  assert.deepEqual(commit({ [`docs/standards/${page}`]: example }), { status: 0, output: '' });
+  refuses(commit({ [TICKET]: example }), /no page at \/no-such-shop\/checkout/);
+});
+
+test('a row in a standard counts for no idea that leaves', () => {
+  project.write('coentrify.json', JSON.stringify({ workflow: 'tickets', folders: { docs: 'docs', standards: 'docs/standards' } }));
+  refuses(commit({ [DUMP]: without(GUEST), 'docs/standards/tickets-workflow/rows.md': ticket(GUEST_ROW, WEEK_ROW) }), /"A guest can check out[^\n]*left the dump, and no row says/);
 });
 
 test('a commit that touches no idea and no row passes in silence', () => {

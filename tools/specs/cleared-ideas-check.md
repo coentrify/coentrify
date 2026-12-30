@@ -39,7 +39,7 @@ The base script that holds each idea a commit takes off the dump to a row that s
 - An idea that names no log entry has nothing to compare, and its replaced part is listed for the reviewer.
 - The words of an idea that no row holds are printed, and refuse nothing, since a part may be missing there. Whether a part is missing stays with the reviewer.
 - A row is read at the commit that adds it, and at the commit that takes its idea off the dump. A page may change later.
-- The rows may land before the idea leaves, in a commit of their own, and are found on any page of the docs.
+- The rows may land before the idea leaves, in a commit of their own, and are found on any page of the docs. A table in the standards folder is an example, and is never read.
 
 ## The Check
 
@@ -57,6 +57,7 @@ The base script that holds each idea a commit takes off the dump to a row that s
 - An idea that is the text of its own log link counts as one.
 - A row on an archived ticket still counts for an idea that leaves, and an old row whose page has changed refuses no other commit, the move of its ticket to the archive included.
 - A dump of 2,000 ideas is cleared of 200 within three seconds.
+- A commit that adopts a standard with an example table passes, the same table on a ticket refuses, and a row in a standard counts for no idea.
 - A commit that touches no idea and no row passes in silence.
 
 ## Related
