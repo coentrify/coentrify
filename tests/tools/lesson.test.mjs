@@ -175,7 +175,7 @@ test('a lesson is kept once a place it names has changed, and refuses while none
   assert.equal(judge('kept: docs/design/oor.md').status, 1);
 });
 
-const contributor = () => project.write('coentrify.json', JSON.stringify({ folders: { docs: 'docs' }, contributor: true }));
+const contributor = (filing) => project.write('coentrify.json', JSON.stringify({ folders: { docs: 'docs' }, contributor: true, filing }));
 const BEYOND = 'A thing people use is drawn beside a person first';
 const ISSUE = 'https://github.com/a/b/issues/12';
 const settle = (filed, page = PAGE, kind = 'Doors') => project.run('lesson.mjs', 'file', page, ...flags({ kind, by: 'conductor', filed }));
@@ -183,104 +183,108 @@ const keep = (changes = {}, page = PAGE) => project.run('lesson.mjs', 'judge', p
 
 test('a contributor says whether a lesson holds beyond the project, and another project need not', () => {
   assert.equal(write().status, 0);
-  assert.doesNotMatch(read(), /Beyond/);
+  assert.doesNotMatch(read(), /Beyond|Filed/);
   contributor();
   assert.match(write({ kind: 'Windows' }).output, /--beyond/);
   for (const wrong of ['no:', 'no: ours', 'yes']) {
     assert.equal(write({ kind: 'Windows', beyond: wrong }).status, 1, wrong);
   }
   assert.equal(write({ kind: 'Windows', beyond: BEYOND }).status, 0);
-  assert.match(read(), /- Change: .*\n- Beyond: A thing people use .*\n- Judged: open\n$/);
+  assert.match(read(), /- Change: .*\n- Beyond: A thing people use .*\n- Judged: open\n- Filed: open\n$/);
   assert.equal(write({ kind: 'Roofs', beyond: 'no: only our own exporter does this' }).status, 0);
+  assert.match(read(), /- Judged: open\n$/);
 });
 
-test('a kept lesson that holds beyond the project says where it went, and a dropped one need not', () => {
-  contributor();
-  write({ beyond: BEYOND });
-  const before = read();
-  assert.match(keep().output, /--filed/);
-  for (const wrong of ['soon', 'waits:', 'no: ours']) {
-    assert.equal(keep({ filed: wrong }).status, 1, wrong);
-  }
-  assert.equal(read(), before);
-  assert.equal(keep({ filed: ISSUE }).status, 0);
+test('a lesson for other projects is filed right away, before anybody judges it, and says how', () => {
+  contributor('automatic');
+  const written = write({ beyond: BEYOND });
+  assert.match(written.output, /File it now as an issue.*lesson\.mjs file docs\/records\/lessons\.md --kind "Doors"/s);
+  assert.doesNotMatch(written.output, /director/);
+  assert.equal(settle(ISSUE).status, 0);
+  assert.ok(read().endsWith(`- Judged: open\n- Filed: ${ISSUE}\n`), read());
+  assert.equal(keep().status, 0);
   assert.ok(read().endsWith(`- Judged: kept: DEBT-4, by conductor\n- Filed: ${ISSUE}\n`), read());
-  write({ kind: 'Windows', beyond: BEYOND });
-  assert.equal(judge('dropped: the window was a slip', 'conductor', PAGE, 'Windows').status, 0);
-  write({ kind: 'Roofs', beyond: 'no: only our own exporter does this' });
-  assert.equal(keep({ kind: 'Roofs' }).status, 0);
+  assert.match(settle(ISSUE).output, /holds no lesson on Doors that is still to be filed/);
+  contributor();
+  assert.match(write({ kind: 'Windows', beyond: BEYOND }).output, /Draft it now.*director/s);
+  assert.doesNotMatch(write({ kind: 'Roofs', beyond: 'no: only our own exporter does this' }).output, /file/i);
 });
 
-test('what waits is listed by kind over every page, with the count of kept and filed, until it is filed', () => {
+test('a lesson never waits, whatever the reason', () => {
+  for (const filing of ['automatic', 'review']) {
+    contributor(filing);
+    write({ kind: filing, beyond: BEYOND });
+    const before = read();
+    for (const reason of ['goes with the next batch', 'a second case, seen on one door', "the director's yes on a public issue"]) {
+      for (const refused of [settle(`waits: ${reason}`, PAGE, filing), keep({ kind: filing, filed: `waits: ${reason}` })]) {
+        assert.equal(refused.status, 1, reason);
+        assert.match(refused.output, /a lesson never waits.*One case is enough.*the source/s);
+      }
+    }
+    for (const wrong of ['soon', 'open', 'no: ours']) {
+      assert.equal(settle(wrong, PAGE, filing).status, 1, wrong);
+    }
+    assert.equal(read(), before);
+    assert.equal(settle('no: the exporter is our own work', PAGE, filing).status, 0);
+  }
+});
+
+test('a draft settles a lesson only where the director looks at each filing', () => {
+  contributor('automatic');
+  write({ beyond: BEYOND });
+  assert.match(settle('docs/development/drafts/doors.md').output, /names the issue/);
+  assert.equal(settle('FEAT-3').status, 1);
+  contributor('review');
+  assert.equal(settle('docs/development/drafts/doors.md').status, 0);
+});
+
+test('what is still to be filed is listed by kind over every page, with the counts, until it is filed', () => {
   contributor();
   write({ beyond: BEYOND });
-  assert.equal(keep({ filed: 'waits: seen on one door' }).status, 0);
   project.write(TICKET, '# Make A Door\n\n## Done\n\n### Learned\n');
   write({ beyond: BEYOND }, TICKET);
-  assert.equal(keep({ filed: 'waits: seen on one door' }, TICKET).status, 0);
+  assert.equal(keep({}, TICKET).status, 0);
+  write({ kind: 'Roofs', beyond: 'no: only our own exporter does this' });
+  write({ kind: 'Windows', beyond: BEYOND });
+  assert.equal(judge('dropped: the window was never made', 'conductor', PAGE, 'Windows').status, 0);
   const listed = project.run('lesson.mjs', 'beyond');
   assert.equal(listed.status, 0, listed.output);
-  assert.match(listed.output, /2 kept, 0 filed, 2 wait/);
+  assert.match(listed.output, /2 for other projects, 0 filed, 2 to file/);
   assert.match(listed.output, /Doors: 2\n/);
+  assert.doesNotMatch(listed.output, /Windows|Roofs/);
   for (const page of [PAGE, TICKET]) {
     assert.ok(listed.output.includes(`${page}: ${BEYOND}`), listed.output);
   }
-  assert.equal(settle('soon').status, 1);
   assert.equal(settle(ISSUE).status, 0);
-  assert.ok(read().endsWith(`- Filed: ${ISSUE}\n`), read());
-  assert.match(project.run('lesson.mjs', 'beyond').output, /2 kept, 1 filed, 1 waits/);
-  assert.equal(settle(ISSUE).status, 1);
+  assert.match(project.run('lesson.mjs', 'beyond').output, /2 for other projects, 1 filed, 1 to file/);
 });
 
-test('a lesson that waits to be filed is never replaced by the next one of its kind', () => {
+test('a lesson an older version left waiting, or left without a Filed line, is still to be filed', () => {
   contributor();
   write({ beyond: BEYOND });
-  keep({ filed: 'waits: seen on one door' });
+  keep();
+  const page = read();
+  for (const old of ['- Filed: waits: goes with the next batch\n', '']) {
+    project.write(PAGE, page.replace('- Filed: open\n', old));
+    assert.match(project.run('lesson.mjs', 'beyond').output, /1 for other projects, 0 filed, 1 to file/);
+    assert.equal(settle(ISSUE).status, 0);
+    assert.ok(read().endsWith(`- Judged: kept: DEBT-4, by conductor\n- Filed: ${ISSUE}\n`), read());
+  }
+});
+
+test('a lesson still to be filed is never replaced by the next one of its kind, and a correction keeps its issue', () => {
+  contributor();
+  write({ beyond: BEYOND });
+  keep();
   assert.equal(write({ beyond: BEYOND, happened: 'a third door, turned down' }).status, 0);
   assert.equal(read().match(/^## Doors$/gm).length, 2);
-  assert.equal(keep({ filed: '#12' }).status, 0);
   assert.equal(settle('#12').status, 0);
-});
-
-test('with filing on automatic a lesson never waits for the director, and one that already does is marked', () => {
-  const YES = "waits: the director's yes on a public issue";
-  const ONCE = 'waits: it happened once so far';
-  contributor();
-  write({ beyond: BEYOND });
-  assert.equal(keep({ filed: YES }).status, 0);
-  project.write('coentrify.json', JSON.stringify({ folders: { docs: 'docs' }, contributor: true, filing: 'automatic' }));
-  assert.match(project.run('lesson.mjs', 'beyond').output, /said yes already/);
-  const before = read();
-  assert.match(settle(YES).output, /standing yes/);
-  assert.equal(read(), before);
-  assert.equal(settle(ONCE).status, 0);
-  assert.doesNotMatch(project.run('lesson.mjs', 'beyond').output, /said yes already/);
-  write({ kind: 'Windows', beyond: BEYOND });
-  assert.equal(keep({ kind: 'Windows', filed: YES }).status, 1);
-  assert.equal(keep({ kind: 'Windows', filed: ONCE }).status, 0);
-});
-
-test('a lesson waits for something that can be seen to have happened, and never for a batch, a day or later', () => {
-  contributor();
-  write({ beyond: BEYOND });
-  const before = read();
-  for (const reason of ['goes with the next batch', 'filed at the end of the day', 'we will do it later', 'the sweep of next week', 'filed on 2026-12-31 with the rest']) {
-    const refused = keep({ filed: `waits: ${reason}` });
-    assert.equal(refused.status, 1, reason);
-    assert.match(refused.output, /something that can be seen to have happened, such as a second case/);
-    assert.equal(read(), before);
-  }
-  assert.equal(keep({ filed: 'waits: a second case, seen on one door' }).status, 0);
-  assert.equal(settle('waits: it goes with the next batch').status, 1);
-});
-
-test('a second lesson of a kind that waits says so, and the list marks one that waits on a batch', () => {
-  contributor();
-  write({ beyond: BEYOND });
-  assert.doesNotMatch(keep({ filed: 'waits: seen on one door' }).output, /too/);
-  write({ beyond: BEYOND, happened: 'a third door, turned down' });
-  assert.match(keep({ filed: 'waits: seen on another door' }).output, /1 other lesson on Doors waits too.*one issue/);
-  project.write(PAGE, read().replace('waits: seen on one door', 'waits: goes with the next batch'));
-  const listed = project.run('lesson.mjs', 'beyond').output;
-  assert.equal(listed.match(/file it now/g).length, 1, listed);
+  assert.equal(settle('#13').status, 0);
+  const corrected = project.run('lesson.mjs', 'write', PAGE, ...flags({ ...LESSON, beyond: BEYOND, happened: 'a fourth door' }), '--correct');
+  assert.equal(corrected.status, 0, corrected.output);
+  assert.match(read(), /a fourth door[\s\S]*- Judged: open\n- Filed: #13\n$/);
+  assert.equal(read().match(/^## Doors$/gm).length, 2);
+  assert.equal(keep().status, 0);
+  assert.equal(write({ beyond: BEYOND, happened: 'a fifth door' }).status, 0);
+  assert.equal(read().match(/^## Doors$/gm).length, 1);
 });

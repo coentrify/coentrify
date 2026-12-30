@@ -4,22 +4,23 @@
 // usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text>
 //                                --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason">
 //                                [--beyond <the rule without the project's names, or "no: reason">] [--correct]
-//        lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason"> [--filed <where>]
-//        lesson.mjs file <page> --kind <kind> --by <name> --filed <issue, draft, "waits: reason" or "no: reason">
+//        lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason"> [--filed <issue, draft or "no: reason">]
+//        lesson.mjs file <page> --kind <kind> --by <name> --filed <issue, draft or "no: reason">
 //        lesson.mjs beyond
 //
 // Run from the root of the project. The page is the lessons page, or a ticket with a Done part, whose "### Learned"
-// heading is made when it is missing. A lesson
-// is a heading with its kind and a line per part, its last one "Judged: open" until it is judged. Writing a lesson
-// takes away the judged ones of its kind, so a page holds what is open and the last lesson of each kind, and prints
-// the one it replaces. With --correct its writer writes an open lesson again, in full. It refuses an empty part, a cause, a question or a change that is only a resolve to be careful, a
-// question that asks nothing, a change that names no place, a judge who wrote the lesson, a kept verdict whose places
-// have not changed since the day before the lesson or on the branch, and in a ticket a verdict that names a commit. A refusal changes nothing.
+// heading is made when it is missing. A lesson is a heading with its kind and a line per part, "Judged: open" until it
+// is judged. Writing a lesson takes away the judged ones of its kind, so a page holds what is open and the last lesson
+// of each kind, and prints the one it replaces. With --correct its writer writes an open lesson again, in full. It
+// refuses an empty part, a cause, a question or a change that is only a resolve to be careful, a question that asks
+// nothing, a change that names no place, a judge who wrote the lesson, a kept verdict whose places have not changed
+// since the day before the lesson or on the branch, and in a ticket a verdict that names a commit. A refusal changes
+// nothing.
 //
-// Where coentrify.json says contributor: true, a lesson says whether it holds beyond the project, and a kept one that
-// does says where it was filed, or what it waits for: something that can be seen to have happened, never a batch, a
-// day or the director where `filing` is automatic. "file" settles one that waits, and "beyond" lists what waits by
-// kind.
+// Where coentrify.json says contributor: true, a lesson says whether it holds beyond the project. One that does is a
+// signal for the source: "Filed: open" until "file" names its issue, judged or not, so the lessons themselves are the
+// list of what is still to be filed, which "beyond" prints by kind. A lesson never waits: one case is enough, since
+// only the source sees the cases of every project.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -32,11 +33,12 @@ const LEARNED = '### Learned';
 const DONE_PART = /^## Done\s*$/;
 const AFTER_LEARNED = /^### Issue For Coentrify\s*$/;
 const WORK_FOLDER = /(?:^|\/)development\//;
+const SELF = 'node node_modules/coentrify/src/tools/scripts/lesson.mjs';
 const RULE = '(Work Ends With A Look Back: The Lesson)';
 const USAGE =
   'usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason"> [--beyond <the rule without the project\'s names, or "no: reason">] [--correct]\n' +
-  '       lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason"> [--filed <issue, draft, "waits: reason" or "no: reason">]\n' +
-  '       lesson.mjs file <page> --kind <kind> --by <name> --filed <issue, draft, "waits: reason" or "no: reason">\n' +
+  '       lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason"> [--filed <issue, draft or "no: reason">]\n' +
+  '       lesson.mjs file <page> --kind <kind> --by <name> --filed <issue, draft or "no: reason">\n' +
   '       lesson.mjs beyond';
 const PARTS = {
   write: ['kind', 'by', 'score', 'happened', 'cause', 'question', 'better', 'change'],
@@ -48,6 +50,7 @@ const OPTIONAL = { write: ['beyond'], judge: ['filed'], file: [] };
 const BEYOND = 'beyond';
 const CORRECT = 'correct';
 const OPEN = '- Judged: open';
+const JUDGED_LINE = /^- Judged: /;
 const WRITTEN = /^- Written: (\d{4}-\d{2}-\d{2} \d{2}:\d{2}), by (.+)$/m;
 const HEADING = /^#{1,6} /;
 const SCORE = /^(?:100|[1-9]?\d)$/;
@@ -57,13 +60,11 @@ const KEPT = /^kept:\s*(\S.*)$/i;
 const DROPPED = /^dropped:\s*(.*)$/i;
 const NO = /^no:\s*(.*)$/i;
 const WAITS = /^waits:\s*(.*)$/i;
-// The director's say, as the reason of a lesson that waits.
-const FOR_DIRECTOR = /\bdirector\b/i;
-// A moment that comes by itself, as the reason of a lesson that waits. Nobody asks again once it came.
-const FOR_A_MOMENT = /\b(?:batch(?:es)?|days?|weeks?|months?|later|soon|tomorrow|tonight|(?:mon|tues|wednes|thurs|fri|satur|sun)day|\d{4}-\d{2}-\d{2})\b/i;
 const BEYOND_LINE = /^- Beyond: (.+)$/m;
 const FILED_LINE = /^- Filed: (.+)$/m;
-const KEPT_LINE = /^- Judged: kept:/m;
+const DROPPED_LINE = /^- Judged: dropped:/m;
+const UNFILED = 'open';
+const ISSUE = /https?:\/\/|#\d+\b/;
 const RESOLVE = /\b(?:more careful|be careful|careful(?:ly)? next time|try harder|pay(?:ing)? (?:more |closer |better )?attention|remember to)\b/i;
 // What names a place: a link, a path with a folder or an extension, or a ticket's id.
 const PLACE = /\]\([^)]+\)|[\w.-]+\/[\w./-]+|[\w-]+\.(?:md|m?[jt]sx?|json|gd|py|ya?ml|css|scss|html)\b|\b[A-Z]{2,}-\d+\b/;
@@ -167,22 +168,28 @@ function read(action) {
 
 const settings = () => (existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {});
 
-const waitsFor = (filed) => filed?.match(WAITS)?.[1] ?? '';
+const beyondOf = ({ body }) => body.match(BEYOND_LINE)?.[1] ?? '';
+const filedOf = ({ body }) => body.match(FILED_LINE)?.[1] ?? '';
+const isForOthers = (rule) => Boolean(rule) && !NO.test(rule);
 
-// Whether a lesson waits for a yes the director gave already, by setting `filing` to automatic.
-const isAnswered = (filed) => settings().filing === AUTOMATIC && FOR_DIRECTOR.test(waitsFor(filed));
+// Whether a lesson holds for other projects and no issue, draft or reason says where it went. One its judge dropped
+// is off the list, and one an older version left waiting is still on it.
+const isUnfiled = (lesson) => isForOthers(beyondOf(lesson)) && !DROPPED_LINE.test(lesson.body) && (filedOf(lesson) === '' || filedOf(lesson) === UNFILED || WAITS.test(filedOf(lesson)));
 
-// Where a lesson that holds beyond the project went: an issue, a page or a ticket with its draft, or a reason.
+// Where a lesson that holds beyond the project went: an issue, a reason, or its draft where the director looks first.
 function refuseUnfiled(filed) {
-  const reason = filed?.match(WAITS) ?? filed?.match(NO);
-  if (!filed || (reason ? words(reason[1]) < REASON_WORDS : !FILED.test(filed) && !PLACE.test(filed))) {
-    refuse('this lesson holds beyond the project, so --filed names its issue or its draft, or says "waits:" or "no:" with a reason.');
+  if (WAITS.test(filed)) {
+    refuse('a lesson never waits, since nobody asks again. One case is enough: file it as a signal, and the source, which sees the cases of every project, says whether it needs a second one.');
   }
-  if (isAnswered(filed)) {
-    refuse('"filing" is "automatic" in coentrify.json, the director\'s standing yes to a public issue, so a lesson never waits for one. File the issue and name it in --filed.');
+  const reason = filed.match(NO);
+  if (reason !== null ? words(reason[1]) >= REASON_WORDS : ISSUE.test(filed)) {
+    return;
   }
-  if (FOR_A_MOMENT.test(waitsFor(filed))) {
-    refuse('"waits:" names something that can be seen to have happened, such as a second case. A batch, a day and "later" come by themselves, and nobody asks again. File it now, with the others of its kind in one issue, or say "no:" with the reason.');
+  if (settings().filing === AUTOMATIC) {
+    refuse('--filed names the issue, by its link or its number, or says "no:" with a reason. "filing" is "automatic" in coentrify.json, so nothing is left to wait for.');
+  }
+  if (reason !== null || (!FILED.test(filed) && !PLACE.test(filed))) {
+    refuse('--filed names the issue or its draft, or says "no:" with a reason.');
   }
 }
 
@@ -215,7 +222,8 @@ function write({ page, given, correct }) {
     refuse(`a lesson on ${kind} is still open. Have it judged first, or name this one's kind closer. Its writer corrects it with --${CORRECT}.`);
   }
   const lines = text.split('\n');
-  const replaced = before.filter(({ body }) => !WAITS.test(body.match(FILED_LINE)?.[1] ?? ''));
+  const replaced = correct ? [open] : before.filter((lesson) => !isUnfiled(lesson));
+  const filed = isForOthers(beyond) && settings().contributor === true ? (correct && filedOf(open)) || UNFILED : '';
   for (const { start, end } of replaced.toReversed()) {
     lines.splice(start, end - start);
   }
@@ -223,7 +231,7 @@ function write({ page, given, correct }) {
   const now = new Date();
   const pad = (number) => String(number).padStart(2, '0');
   const moment = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-  const block = [`${mark}${kind}`, '', `- Written: ${moment}, by ${by}`, `- Score: ${score}`, `- Happened: ${happened}`, `- Cause: ${cause}`, `- Question: ${question}`, `- Ten higher: ${better}`, `- Change: ${change}`, ...(beyond ? [`- Beyond: ${beyond}`] : []), OPEN];
+  const block = [`${mark}${kind}`, '', `- Written: ${moment}, by ${by}`, `- Score: ${score}`, `- Happened: ${happened}`, `- Cause: ${cause}`, `- Question: ${question}`, `- Ten higher: ${better}`, `- Change: ${change}`, ...(beyond ? [`- Beyond: ${beyond}`] : []), OPEN, ...(filed ? [`- Filed: ${filed}`] : [])];
   const head = lines.slice(0, to).join('\n').replace(/\n*$/, '');
   const tail = lines.slice(to).join('\n').replace(/^\n*/, '').replace(/\n*$/, '');
   mkdirSync(dirname(page), { recursive: true });
@@ -232,6 +240,13 @@ function write({ page, given, correct }) {
     console.log(`lesson: ${correct ? 'corrected, the one before read' : `the last one on ${kind} was, so ask whether its change was too weak`}:\n${lesson.body}\n`);
   }
   console.log(`lesson: written in ${page}. Somebody other than ${by} judges it: the conductor, or a fresh agent for the conductor's own, and makes the change before keeping it.`);
+  if (filed === UNFILED) {
+    console.log(
+      `lesson: it holds for other projects too. ${settings().filing === AUTOMATIC ? 'File it now as an issue' : "Draft it now, for the director's look"}, a signal for the source with its one case, and go on with the work: ` +
+        `${SELF} file ${page} --kind "${kind}" --by "${by}" --filed "<its ${settings().filing === AUTOMATIC ? 'issue' : 'draft or its issue'}>". ` +
+        `Until then it stands on the list that ${SELF} beyond prints (Work Ends With A Look Back: Beyond The Project).`,
+    );
+  }
 }
 
 // The files changed in the working tree, on the branch, or in a commit since a day before the lesson was written, or
@@ -289,70 +304,62 @@ function judge({ page, given }) {
   if (still.length > 0) {
     refuse(`${still.join(', ')} ${still.length === 1 ? 'has' : 'have'} not changed since the lesson, so the change is a proposal still. Make the change first, or file it as a ticket and name the ticket.`);
   }
-  const beyond = lesson.body.match(BEYOND_LINE)?.[1];
-  const isBeyond = kept !== null && beyond !== undefined && !NO.test(beyond);
-  if (isBeyond) {
+  if (filed && isForOthers(beyondOf(lesson))) {
     refuseUnfiled(filed);
   }
   const lines = text.split('\n');
-  lines.splice(lines.indexOf(OPEN, lesson.start), 1, `- Judged: ${verdict}, by ${by}`, ...(isBeyond ? [`- Filed: ${filed}`] : []));
+  lines.splice(lines.indexOf(OPEN, lesson.start), 1, `- Judged: ${verdict}, by ${by}`);
+  if (filed && isForOthers(beyondOf(lesson))) {
+    setFiled(lines, lesson, filed);
+  }
   writeFileSync(page, lines.join('\n'));
   console.log(`lesson: judged in ${page}.`);
-  const others = isBeyond && WAITS.test(filed) ? waitingLessons().filter((one) => same(one.kind, kind)).length - 1 : 0;
-  if (others > 0) {
-    console.log(`lesson: ${others} other ${others === 1 ? 'lesson' : 'lessons'} on ${kind} ${others === 1 ? 'waits' : 'wait'} too. Where they say the same, the second case is there: file them as one issue.`);
-  }
 }
 
-const filedOf = ({ body }) => body.match(FILED_LINE)?.[1] ?? '';
-const waits = (lesson) => WAITS.test(filedOf(lesson));
+// Writes where a lesson went into its Filed line, made under its verdict when it is missing.
+function setFiled(lines, { start, end }, filed) {
+  const at = lines.findIndex((line, index) => index > start && index < end && FILED_LINE.test(line));
+  const judged = lines.findIndex((line, index) => index > start && JUDGED_LINE.test(line));
+  lines.splice(at === -1 ? judged + 1 : at, at === -1 ? 0 : 1, `- Filed: ${filed}`);
+}
 
-// The kept lessons of the lessons page and of every ticket, each with its page.
-function keptLessons() {
+// The lessons for other projects on the lessons page and in every ticket, each with its page, the dropped ones apart.
+function lessonsForOthers() {
   const docs = settings().folders?.docs ?? 'docs';
   const work = `${docs}/development`;
   const tickets = existsSync(work) ? readdirSync(work, { recursive: true }).filter((name) => name.endsWith('.md')).map((name) => join(work, name)) : [];
   return [`${docs}/records/lessons.md`, ...tickets.sort()]
     .filter((page) => existsSync(page))
     .flatMap((page) => lessons(readFileSync(page, 'utf8')).map((lesson) => ({ ...lesson, page })))
-    .filter(({ body }) => KEPT_LINE.test(body));
+    .filter((lesson) => isForOthers(beyondOf(lesson)) && !DROPPED_LINE.test(lesson.body));
 }
 
-const waitingLessons = () => keptLessons().filter(waits);
+// The list of what is still to be filed.
+export const unfiledLessons = () => lessonsForOthers().filter(isUnfiled);
 
-// Whether a lesson waits for nothing that can be seen to have happened, so it is filed now.
-const isDue = (lesson) => isAnswered(filedOf(lesson)) || FOR_A_MOMENT.test(waitsFor(filedOf(lesson)));
-
-// The lessons for other projects that are due, each with its page.
-export const dueLessons = () => waitingLessons().filter(isDue);
-
-// Settles a lesson that waited, once it is filed or found to hold for the project alone.
+// Takes a lesson off the list, once it is filed or found to hold for the project alone.
 function file({ page, given }) {
   const { kind, filed } = given;
   const text = existsSync(page) ? readFileSync(page, 'utf8') : '';
-  const lesson = lessons(text).find((one) => same(one.kind, kind) && waits(one));
+  const lesson = lessons(text).find((one) => same(one.kind, kind) && isUnfiled(one));
   if (lesson === undefined) {
-    refuse(`${page} holds no lesson on ${kind} that waits to be filed.`);
+    refuse(`${page} holds no lesson on ${kind} that is still to be filed.`);
   }
   refuseUnfiled(filed);
   const lines = text.split('\n');
-  lines[lines.findIndex((line, index) => index > lesson.start && FILED_LINE.test(line))] = `- Filed: ${filed}`;
+  setFiled(lines, lesson, filed);
   writeFileSync(page, lines.join('\n'));
   console.log(`lesson: filed in ${page}.`);
 }
 
-// Lists the lessons that hold beyond the project and wait, by kind, over the lessons page and every ticket.
+// Prints the list by kind, with the counts.
 function listBeyond() {
-  const kept = keptLessons();
-  const waiting = kept.filter(waits);
-  const filed = kept.filter((lesson) => FILED.test(filedOf(lesson)));
-  console.log(`lesson: ${kept.length} kept, ${filed.length} filed, ${waiting.length} ${waiting.length === 1 ? 'waits' : 'wait'}`);
-  for (const [kind, ones] of Map.groupBy(waiting, (lesson) => lesson.kind)) {
+  const all = lessonsForOthers();
+  const open = all.filter(isUnfiled);
+  console.log(`lesson: ${all.length} for other projects, ${all.filter((lesson) => ISSUE.test(filedOf(lesson))).length} filed, ${open.length} to file`);
+  for (const [kind, ones] of Map.groupBy(open, (lesson) => lesson.kind)) {
     console.log(`\n${kind}: ${ones.length}`);
-    for (const lesson of ones) {
-      const due = isAnswered(filedOf(lesson)) ? ' (the director said yes already, by `filing`: file it now)' : isDue(lesson) ? ' (it waits for a moment that comes by itself: file it now)' : '';
-      console.log(`- ${lesson.page}: ${lesson.body.match(BEYOND_LINE)[1]}${due}`);
-    }
+    ones.forEach((lesson) => console.log(`- ${lesson.page}: ${beyondOf(lesson)}`));
   }
 }
 

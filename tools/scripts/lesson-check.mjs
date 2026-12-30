@@ -13,16 +13,17 @@
 // The moment of the last question, where the trunk stood then and the failed calls of the latest stretches stand in
 // coentrify-look-back in the checkout's own git folder, so each landing is asked about once.
 //
-// In a session that committed work the hook also refuses while a lesson waits more than a day to be judged, and in a
-// contributor project while one for other projects waits more than a day for a batch, a day or a yes already given.
-// A turn a stop hook already refused passes.
+// In a session that committed work the hook also refuses while a lesson waits more than a day to be judged. In a
+// contributor project it names the lessons for other projects that are still to be filed: beside the question after a
+// landing, and from the day after they were written at the end of every turn. A turn a stop hook already refused
+// passes.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { asHook } from './as-hook.mjs';
 import { git, isEntryPoint, project } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
-import { DONE, dueLessons, lessons } from './lesson.mjs';
+import { DONE, lessons, unfiledLessons } from './lesson.mjs';
 import { programWords, simpleCommands } from './shell-words.mjs';
 import { entriesFromEnd, firstEntry, textOf } from './transcript.mjs';
 
@@ -48,7 +49,8 @@ const STRETCHES_FOR_USUAL = 3;
 const STRETCHES_KEPT = 9;
 const REFLOG_LINE = /^\S+@\{(\d+)\} (\S+) (.*)$/;
 const OWN_WORK = /^(?:commit|merge|cherry-pick|revert)\b|\(pick\):/;
-const MERGE = /^merge\b/;
+const MERGE = /^(?:merge\b|commit \(merge\))/;
+const ENTRY = '\u0001';
 const REMINDER = /<system-reminder>[\s\S]*?<\/system-reminder>/g;
 
 function parts(entry) {
@@ -139,12 +141,20 @@ function ownWork(trunk) {
     .filter(({ action }) => OWN_WORK.test(action) && !isCatchUp(action));
 }
 
-// The files a commit, a merge or a pick changed, apart from the records and the development docs.
-function filesOf({ commit, action, from }, docs) {
-  const command = MERGE.test(action) && from !== undefined ? ['diff', '--name-only', '--no-renames', '-z', from, commit] : ['show', '-m', '--first-parent', '--name-only', '--no-renames', '-z', '--format=', commit];
-  return git(command)
-    .split('\0')
-    .filter((path) => path !== '' && !RECORDS.some((folder) => path.startsWith(`${docs}/${folder}/`)));
+// The files each commit, merge or pick changed, by its commit, apart from the records and the development docs. Git
+// answers for all of them in one call. A merge is read against what stood here before it, so it counts all it brought.
+function filesOf(works, docs) {
+  const input = works.map(({ commit, action, from }) => `${commit}${MERGE.test(action) && from !== undefined ? ` ${from}` : ''}\n`).join('');
+  const { status, stdout, stderr } = spawnSync('git', ['diff-tree', '--stdin', '-r', '-m', '--root', '--name-only', '--no-renames', '-z', `--format=${ENTRY}%H%x00`], { input, encoding: 'utf8', maxBuffer: Infinity });
+  if (status !== 0) {
+    throw new Error(`git diff-tree: ${stderr}`);
+  }
+  const files = new Map(works.map(({ commit }) => [commit, []]));
+  for (const entry of stdout.split(ENTRY).slice(1)) {
+    const [commit, ...paths] = entry.split('\0');
+    files.get(commit).push(...paths.map((path) => path.replace(/^\n/, '')).filter((path) => path !== '' && !RECORDS.some((folder) => path.startsWith(`${docs}/${folder}/`))));
+  }
+  return files;
 }
 
 // The middle number of failed calls in the latest stretches, or undefined while they are few.
@@ -154,6 +164,7 @@ function usual(counts) {
 
 const count = (number, one, many) => `${number} ${number === 1 ? one : many}`;
 const isOld = ({ at }) => Date.now() - Date.parse(at.replace(' ', 'T')) > DAY;
+const isFromAnotherDay = ({ at }) => new Date(at.replace(' ', 'T')).toDateString() !== new Date().toDateString();
 
 function named(names) {
   const rest = names.length - NAMED_AT_MOST;
@@ -172,18 +183,19 @@ function question({ commits, merged, told, normal, docs, contributor, trunk }) {
   );
 }
 
-function unjudged(late, { docs, contributor }) {
+function unjudged(late, { docs }) {
   return (
     `${count(late.length, 'lesson waits', 'lessons wait')} more than a day to be judged: ${named(late.map(({ kind }) => kind))}. ` +
-    `Somebody other than the writer judges each: ${SCRIPT} judge ${docs}/${PAGE} --kind "<kind>" --by "<your name>" --verdict "<kept: the page or commit of the change, or dropped: the reason>"${contributor ? ' --filed "<for a kept one that holds beyond the project: its issue or its draft, waits: what has to happen, or no: the reason>"' : ''} ` +
+    `Somebody other than the writer judges each: ${SCRIPT} judge ${docs}/${PAGE} --kind "<kind>" --by "<your name>" --verdict "<kept: the page or commit of the change, or dropped: the reason>" ` +
     `(Work Ends With A Look Back: The Judgment, ${STANDARDS}/work-ends-with-a-look-back-the-judgment.md).`
   );
 }
 
 function unfiled(due, { filing }) {
+  const isReviewed = filing === REVIEW;
   return (
-    `${count(due.length, 'lesson for other projects waits', 'lessons for other projects wait')} for a moment that comes by itself, more than a day by now: ${named(due.map(({ kind, page }) => `${kind} (${page})`))}. ` +
-    `${filing === REVIEW ? 'Show the director the drafts in one list, and file what gets a yes' : 'File each now'}, those that say the same as one issue. Then settle it: ${SCRIPT} file <page> --kind "<kind>" --by "<your name>" --filed "<its issue, waits: what has to happen, such as a second case, or no: the reason>" ` +
+    `${count(due.length, 'lesson for other projects is', 'lessons for other projects are')} still to be filed: ${named(due.map(({ kind, page }) => `${kind} (${page})`))}. ` +
+    `${isReviewed ? 'Draft each now, and show the director the drafts in one list' : 'File each now as an issue'}, a signal with its one case, since the source sees whether another project met it too. Then take it off the list: ${SCRIPT} file <page> --kind "<kind>" --by "<your name>" --filed "<its ${isReviewed ? 'draft or its issue' : 'issue'}, or no: the reason>" ` +
     `(Work Ends With A Look Back: Beyond The Project, ${STANDARDS}/work-ends-with-a-look-back-beyond-the-project.md).`
   );
 }
@@ -207,25 +219,26 @@ if (isEntryPoint(import.meta.url)) {
     const tips = trunkTips(trunk);
     const gained = new Set(git(['rev-list', ...tips, '--not', ...(last?.trunk ?? [])]).split('\n'));
     const from = Date.parse(told.lesson ?? (last === undefined ? start : undefined));
-    const landed = own
-      .filter(({ at, commit }) => !(at < from) && gained.has(commit))
-      .map((work) => ({ commit: work.commit, files: filesOf(work, docs) }))
-      .filter(({ files }) => files.length > 0);
+    const isLanded = ({ at, commit }) => !(at < from) && gained.has(commit);
+    const isOfSession = ({ at }) => at >= Date.parse(start);
+    const files = filesOf(own.filter((work) => isLanded(work) || isOfSession(work)), docs);
+    const changes = ({ commit }) => files.get(commit).length > 0;
+    const landed = new Set(own.filter((work) => isLanded(work) && changes(work)).map(({ commit }) => commit));
 
     const normal = usual(last?.failed ?? []);
     const isPage = (path) => path.startsWith(`${docs}/`) && path.endsWith('.md');
-    const asks = told.merged || landed.some(({ files }) => !files.every(isPage)) || (landed.length > 0 && told.failed > normal);
-    if (asks || told.lesson !== undefined || (last === undefined && landed.length === 0)) {
+    const asks = told.merged || [...landed].some((commit) => !files.get(commit).every(isPage)) || (landed.size > 0 && told.failed > normal);
+    if (asks || told.lesson !== undefined || (last === undefined && landed.size === 0)) {
       const stretches = [...(asks ? [told.failed] : []), ...(told.lesson === undefined ? [] : [told.before]), ...(last?.failed ?? [])];
       const at = asks ? (told.end ?? last.at) : (told.lesson ?? start);
       writeFileSync(file, `${JSON.stringify({ trunk: tips, at, failed: stretches.slice(0, STRETCHES_KEPT) })}\n`);
     }
 
-    const reasons = asks ? [question({ commits: new Set(landed.map(({ commit }) => commit)).size, merged: told.merged, told, normal, docs, contributor, trunk })] : [];
-    if (own.some((work) => work.at >= Date.parse(start) && filesOf(work, docs).length > 0)) {
+    const reasons = asks ? [question({ commits: landed.size, merged: told.merged, told, normal, docs, contributor, trunk })] : [];
+    if (own.some((work) => isOfSession(work) && changes(work))) {
       const page = `${docs}/${PAGE}`;
       const late = existsSync(page) ? lessons(readFileSync(page, 'utf8')).filter((lesson) => lesson.open && isOld(lesson)) : [];
-      const due = contributor ? dueLessons().filter(isOld) : [];
+      const due = contributor ? unfiledLessons().filter((lesson) => asks || isFromAnotherDay(lesson)) : [];
       reasons.push(...(late.length > 0 ? [unjudged(late, settings)] : []), ...(due.length > 0 ? [unfiled(due, settings)] : []));
     }
     if (reasons.length > 0) {

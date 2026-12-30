@@ -4,7 +4,7 @@ What stands next, after 0.12.7.
 
 ## The Look Back
 
-- A week after 0.12.8 is in use, the lessons are counted again in the project that filed [579](https://github.com/coentrify/coentrify/issues/579): how many changed something beyond their own ticket. The number before was 88 of 485.
+- A week after 0.12.8 is in use, the lessons are counted again in the project that filed [579](https://github.com/coentrify/coentrify/issues/579): how many changed something beyond their own ticket. The number before was 88 of 485. The filings are counted beside them: many at first, and fewer from version to version if the steps learn.
 
 ## The Flow
 

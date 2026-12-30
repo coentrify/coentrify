@@ -6,6 +6,18 @@ How an issue or an addition to this repository is handled.
 
 An issue takes the shape that [File A Change With Coentrify](../standards/behavior/file-a-change-with-coentrify.md) gives it, and holds no project details, since the repository is public.
 
+## A Signal
+
+A project files what it saw at once, on one case, since it can't know whether another project met the same thing. The weighing happens here.
+
+- Each filing is first held against the open issues and the standards. A filing that says what an open one says is its second case.
+- A signal that sounds good, contradicts nothing and is worth its cost goes in on its one case ([The Conduct](#the-conduct)).
+- A signal needs a second case where one says too little: the cause could be the project's own, or the change would cost every project something for a mistake that may never come back. The issue then stays open, with a comment that says so and what a second case would show.
+- The second case comes as a comment on the issue or as a filing of its own, and brings the signal up again.
+- A signal that does not hold is closed with its reason.
+- Signals that say the same become one change, which closes them all.
+- Many signals at first are how it should be. The count per version shows whether they settle.
+
 ## Closing An Issue
 
 - When work from an issue lands, a comment on the issue says what was done, and names the version it ships in.
@@ -21,7 +33,7 @@ An issue takes the shape that [File A Change With Coentrify](../standards/behavi
 ## Calling A Version
 
 - Issues are worked through at the session's own pace, and never hold a version back.
-- Before the director is asked to call a version, the open issues are listed again. The report says how many wait, and names one that a project is stuck on.
+- Before the director is asked to call a version, the open issues are listed again. The report says how many wait, those that need a second case apart, and names one that a project is stuck on.
 - The call gives the version's line in `changelog/overview.md` its summary, in place of "the work toward".
 
 ## The Changelog

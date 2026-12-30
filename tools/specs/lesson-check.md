@@ -42,14 +42,13 @@ The base script of a hook that asks once, after work has landed, what went wrong
 ### Lessons That Wait
 
 - In a session that committed work, on a branch or on the trunk, a lesson on `records/lessons.md` in the docs that waits more than a day to be judged refuses once a turn, with its kind and the command for the verdict.
-- In a contributor project, a kept lesson for other projects refuses the same way once it has waited more than a day for a batch, a day or "later", or for a yes the director gave already with `filing` on `automatic`. The reason names each with its page, ten at most, and the command that settles it.
-- With `filing` on `review` that reason asks to show the director the drafts in one list.
-- A lesson that waits for something that can be seen to have happened, such as a second case, is left alone.
+- In a contributor project the lessons for other projects that are still to be filed are named with their page, ten at most, and the command that takes them off the list. The names stand beside the question after a landing. From the day after a lesson was written, its name alone refuses the end of a turn, once a turn.
+- With `filing` on `review` that reason asks for the drafts, shown to the director in one list.
 - One refusal holds everything asked at that moment.
 
 ### The Hook Itself
 
-- The transcript is read from its end, and only as far back as the last question, so its length never stops the hook.
+- The transcript is read from its end, and only as far back as the last question, so its length never stops the hook. Git answers for all commits in one call, so a long history costs a fraction of a second.
 - A hook that breaks down lets the turn end, and tells the user in one line.
 - A turn a stop hook already refused passes, so the hook asks and never loops. A landing in such a turn is asked about at the end of the next one.
 - Whether a lesson is good is for its judge.
@@ -70,8 +69,9 @@ The base script of a hook that asks once, after work has landed, what went wrong
 - After stretches of 1, 3 and 2 failed calls, twelve commits of docs pages pass with two failed calls and refuse with three. One that also changes a code file refuses at once, and so does a script in the docs. A page with an accent in its name is a page.
 - A branch merged forward is judged by all its commits, so one whose last commit is a page still refuses.
 - A lesson open for more than a day refuses with its kind and without the question. One that is judged or newer passes, and so does a session without work of its own.
-- With `filing` on `automatic`, a kept lesson that waits for the next batch or for the director refuses after a day, named with its page. One with an issue, one that waits for a second case, one of today and one in a project that is no contributor pass.
-- With `filing` on `review` the first of these asks to show the drafts, and the one that waits for the director passes.
+- In a contributor project a lesson of an earlier day refuses with its page where its Filed line reads `open`, reads `waits:` or is missing. One with an issue, one that reads `no:`, a dropped one and one in a project that is no contributor pass.
+- A lesson of today passes on a branch, and is named beside the question once work landed.
+- With `filing` on `review` the reason asks for the drafts in one list.
 - A landing and a late lesson stand in one refusal. A contributor's command holds `--beyond`, and another project's does not.
 - A turn a stop hook already refused passes, and the next one refuses.
 - A repository with no commit and a missing transcript pass.

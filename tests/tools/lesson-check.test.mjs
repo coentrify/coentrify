@@ -226,26 +226,26 @@ test('a lesson open for more than a day refuses with its kind, and a judged or a
   passes(run(lessonPage(OLD, 'open')));
 });
 
-test('in a contributor project a lesson that waits on a batch or a day is asked for, until it is filed', () => {
-  const run = (settings, at, filed) => {
-    begin({ contributor: true, ...settings }).git('switch', '-q', '-c', 'feat-1');
-    project.commitAt('2026-12-07 13:30', { ...CODE, ...lessonPage(at, 'kept: docs/design/door.md, by conductor', `- Filed: ${filed}`) });
+test('in a contributor project a lesson still to be filed is named at the next landing, and from the next day on every turn', () => {
+  const run = ({ at = OLD, filed = '- Filed: open', verdict = 'kept: docs/design/door.md, by conductor', filing = 'automatic', isContributor = true, branch = 'feat-1' } = {}) => {
+    begin({ contributor: isContributor, filing }).git('switch', '-q', '-C', branch);
+    project.commitAt('2026-12-07 13:30', { ...CODE, ...lessonPage(at, verdict, filed) });
     return stop();
   };
-  const automatic = { filing: 'automatic' };
-  const late = run(automatic, OLD, 'waits: goes with the next batch');
-  assert.equal(late.status, 2);
-  assert.match(late.output, /1 lesson for other projects waits.*Doors \(docs\/records\/lessons\.md\).*lesson\.mjs file/s);
-  assert.doesNotMatch(late.output, /director/);
-  assert.equal(run(automatic, OLD, 'waits: the yes of the director').status, 2);
-  passes(run(automatic, OLD, 'https://github.com/a/b/issues/12'));
-  passes(run(automatic, OLD, 'waits: seen on one door so far'));
-  passes(run(automatic, now(), 'waits: goes with the next batch'));
-  passes(run({ contributor: false }, OLD, 'waits: goes with the next batch'));
-  const review = run({}, OLD, 'waits: goes with the next batch');
-  assert.equal(review.status, 2);
-  assert.match(review.output, /show the director the drafts in one list/i);
-  passes(run({}, OLD, 'waits: the yes of the director'));
+  for (const filed of ['- Filed: open', '- Filed: waits: a second case, seen on one door', '']) {
+    const late = run({ filed });
+    assert.equal(late.status, 2, filed);
+    assert.match(late.output, /1 lesson for other projects is still to be filed: Doors \(docs\/records\/lessons\.md\).*File each now as an issue.*lesson\.mjs file/s);
+    assert.doesNotMatch(late.output, /director/);
+    assert.doesNotMatch(late.output, QUESTION);
+  }
+  passes(run({ filed: '- Filed: https://github.com/a/b/issues/12' }));
+  passes(run({ filed: '- Filed: no: the exporter is our own work' }));
+  passes(run({ verdict: 'dropped: the door was never made, by conductor' }));
+  passes(run({ isContributor: false }));
+  passes(run({ at: now() }));
+  asks(run({ at: now(), branch: 'main' }), /1 lesson for other projects is still to be filed: Doors/);
+  assert.match(run({ filing: 'review' }).output, /show the director the drafts in one list/i);
 });
 
 test('one refusal holds everything that is asked at that moment', () => {

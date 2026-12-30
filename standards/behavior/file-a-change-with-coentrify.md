@@ -4,12 +4,13 @@ A project that is a contributor files a harness change with coentrify, where the
 
 ## Why
 
-What one project learns reaches every project.
+What one project learns reaches every project. Only the source sees whether a second project met the same thing, so a project that waits for a second case waits forever.
 
 ## How To Apply
 
+- An issue is a signal: what one project saw, filed at once with its one case, while the work goes on. The source weighs whether it becomes a rule, and whether that takes a second case.
 - A project files only when its `coentrify.json` says `contributor: true`. Any project can be a contributor, and the setting is the director's standing go to file at the source.
-- `filing` in `coentrify.json` says who files. With `review`, the default, the director looks at the issue first, and that look is the go for it. With `automatic`, the subagent that `healing` starts files the issue on its own, since the setting is the director's standing yes to a public issue, and the decisions link the message that gave it ([Always Make No Mistakes](always-make-no-mistakes-a-rule-or-a-check.md#a-rule-or-a-check)).
+- `filing` in `coentrify.json` says who files. With `review`, the default, the director looks at the issue first, and that look is the go for it. With `automatic`, whoever wrote the lesson files the issue on its own, or the subagent that `healing` starts, since the setting is the director's standing yes to a public issue, and the decisions link the message that gave it ([Always Make No Mistakes](always-make-no-mistakes-a-rule-or-a-check.md#a-rule-or-a-check)).
 - A change is filed as an issue at the source that `coentrify.json` names. Creating the issue is the filing, so the agent creates it there itself once the go is in, without asking again.
 - Filing needs no clone of the source and no rights on it, only an issue opened there.
 - A session whose tools cannot create the issue shows the director a prefilled link to a new one, which files it in one click. `node node_modules/coentrify/src/tools/scripts/issue-link.mjs <draft>` prints the link from the draft's title and body.
@@ -20,10 +21,10 @@ What one project learns reaches every project.
 - An issue holds one point, so issues close one by one.
 - Before filing, search the open issues.
 - A point that adds to a filed issue gets a new issue of its own, which links the filed one.
-- A point filed already in full gets a thumbs up at most, and no new issue.
-- A trigger is a mistake that comes back and costs, within the project or across projects. A rule a project keeps for itself is no trigger on its own.
+- A point filed already in full gets no new issue. A comment on the filed one says that it was met again, and how, which is the second case the source looks for.
+- A trigger is a mistake that got through and that another project could make too, and one time is enough. The issue says how often it was seen. A rule a project keeps for itself is no trigger on its own.
 - A pattern found by research is a trigger as well, once it held on a few and coentrify has nothing on it, a module for a new framework included ([Research What No Standard Covers](research-what-no-standard-covers.md)).
-- A mistake that coentrify's own text or steps cause, at a step every project goes through, comes back across projects, so one time is enough to file it. A mistake the project's own content causes has to come back first.
+- A mistake that coentrify's own text or steps cause is always filed, since every project goes through that step.
 - The test: would another project, following the same steps, meet the mistake too?
 - An issue states the trigger, the proposal and the check: what happened, the rule to add, change or loosen and the standards it touches, and whether code could catch it instead, and which.
 - The source is public, and it expects issues from the projects that use it. An issue tells nothing of its project's content for that reason: its story, its world, its characters, its mechanics and its names stay out.

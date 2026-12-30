@@ -20,6 +20,7 @@ Whoever did the work knows what happened, and is the worst judge of what it prov
 - Change: docs/workspace/skills.md, sounds are found and never generated, each beside a real one
 - Beyond: the sound of a real thing is picked beside a real recording
 - Judged: kept: docs/workspace/skills.md, by conductor
+- Filed: #12
 ```
 
 - The heading is the kind of work, so the next one of the kind finds it.
@@ -28,7 +29,7 @@ Whoever did the work knows what happened, and is the worst judge of what it prov
 - Question is the one that would have shown the cause before the first try. The change makes the system answer it ([The Question](work-ends-with-a-look-back-the-question.md)).
 - Ten higher is one concrete thing that would have made the first try better.
 - Change names the test, the check, the spec or the step that catches it from now on, or the page the next agent reads and what it should say there. Where nothing should change, the part reads `none:` and the reason.
-- Beyond, in a project that is a contributor, says whether another project would meet this too ([Beyond The Project](work-ends-with-a-look-back-beyond-the-project.md)).
+- Beyond, in a project that is a contributor, says whether another project would meet this too. Filed then names its issue, and reads `open` until there is one ([Beyond The Project](work-ends-with-a-look-back-beyond-the-project.md)).
 - Something the director praised takes the same form.
 - Happened counts by code where code can count: the tries, the failed runs, the rounds with the director. What is normal comes from the ticket's size and earlier work of the kind ([A Ticket Has A Size](../tickets-workflow/a-ticket-has-a-size.md)).
 - Feedback that sounds harsh is read for what is true in it. Feedback that does not hold is answered with its reason, never passed over.

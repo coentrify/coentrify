@@ -2,11 +2,11 @@
 
 Relevant for: a project that says `contributor: true` in `coentrify.json`.
 
-Each lesson says whether another project would meet the same thing, so what one project learns reaches the source. The lesson's form is in [The Lesson](work-ends-with-a-look-back-the-lesson.md).
+Each lesson says whether another project would meet the same thing. One that would is filed right away as a signal, and the source weighs what comes of it. The lesson's form is in [The Lesson](work-ends-with-a-look-back-the-lesson.md).
 
 ## Why
 
-A lesson's change goes to the nearest place, which is nearly always inside the project. The one who knows whether it holds elsewhere is gone by the time somebody wonders.
+A lesson's change goes to the nearest place, which is nearly always inside the project. The one who knows whether it holds elsewhere is gone by the time somebody wonders. An agent told to wait for a second case waits forever, since a case in another project is one it never sees.
 
 ## Writing It
 
@@ -14,19 +14,21 @@ A lesson's change goes to the nearest place, which is nearly always inside the p
 - The answer is `no:` with its reason, or one sentence that states the rule without the project's own names.
 - A lesson about a kind of work, such as what makes a good dial, counts for more than one about a tool that failed. A run of tool faults hides that nobody wrote down what was learned about the craft.
 
+## Filing It
+
+- A lesson that holds beyond the project becomes an issue the moment it is written, before anybody judges it, and the work goes on ([File A Change With Coentrify](file-a-change-with-coentrify.md)).
+- The issue is a signal with its one case. The source sees the cases of every project, so the source says whether the signal goes in as it is, needs a second case or stays out.
+- A lesson never waits, whether for a second case, a batch or a yes. The Lesson script refuses a `waits:` with any reason ([Lesson](../../tools/specs/lesson.md)).
+- A lesson that can't be filed at that moment, such as in the middle of a mend, stands on the list. The list is every lesson whose Filed line reads `open`, and `lesson.mjs beyond` prints it.
+- The list is emptied at the next landing, and at the latest as the day closes. The Lesson Check names what is left on it: beside the question after a landing, and from the next day on at the end of every turn ([Lesson Check](../../tools/specs/lesson-check.md)).
+- With `filing` on `review` the lesson's draft is written right away instead, and the director gets the drafts in one list.
+- Many filings at first are how it should be, and fewer come as the steps learn.
+
 ## Judging It
 
-- The judge answers the question as well, and says under Filed where a kept lesson went: its issue, its draft, `waits:` with a reason, or `no:` where it holds for this project alone.
-- What came back or cost much, or what coentrify's own text caused, is filed at once ([File A Change With Coentrify](file-a-change-with-coentrify.md)).
-- What happened once waits for a second case, and what needs an answer from the source waits for that answer.
-- `waits:` names something that can be seen to have happened. The Lesson script refuses one that names a batch, a day or "later", since such a moment comes by itself and nobody asks again. With `filing` on `automatic` a lesson never waits for the director, who said yes with the setting.
-
-## What Waits
-
-- Lessons that say the same about one kind of work are filed as one issue about that kind, stronger than each alone. The second one is the case the first waited for, and the Lesson script names it at the verdict.
-- The end of a turn names each lesson that has waited for more than a day on a batch, a day or a yes already given ([Lesson Check](../../tools/specs/lesson-check.md)). The agent files it, joins it with others of its kind, or writes `no:` with the reason.
-- With `filing` on `review` the same moment shows the director the drafts in one list.
-- At the day's close the conductor lists what waits by kind, with the count of lessons kept beside those filed ([Lesson](../../tools/specs/lesson.md)). Many kept and none filed is a signal.
+- The verdict is about the change in the project, and the filing never waits for it.
+- A judge who finds that a lesson holds for this project alone has its Filed line read `no:` with the reason.
+- A filed lesson that turns out to be untrue gets that said in a comment on its issue.
 
 ## Related
 
