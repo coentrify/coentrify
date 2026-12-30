@@ -1,0 +1,26 @@
+# Test Design: Records Come From The Product
+
+How a test gets the records it works on: the product makes each one, and the test sets only what its case is about. The rest of test design is in [Test Design](test-design.md).
+
+## Why
+
+A record typed by hand holds the fields it had that day. A field added later breaks the test while the product is right, and the red test holds up every landing after it.
+
+## How To Apply
+
+- A test makes a record of the product through the product's own constructor or factory, then sets the fields its case is about.
+- Where the product has neither, the tests of that record share one factory.
+- A field added to the record later then reaches every test by itself.
+- The import ties the test to the record, so a change to the record picks the test ([Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md#the-pick)).
+- A record from outside the product, such as an old save or an API's answer, stays a sample of the real thing, and no constructor makes it ([Test The System Behind A Mock](test-the-system-behind-a-mock.md#sample-output)).
+- A project's lint can refuse a literal in a test that holds several fields of a known record, naming the record's constructor. The project lists the records that count.
+
+## Example
+
+A test of an overdue invoice makes the invoice the way the shop does, then sets its due date. The test never types the whole invoice.
+
+## Related
+
+- [Test Design](test-design.md)
+- [Realistic Test Data Variance](realistic-test-data-variance.md)
+- [Test The System Behind A Mock](test-the-system-behind-a-mock.md)

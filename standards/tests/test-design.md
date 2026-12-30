@@ -22,6 +22,10 @@ Unit, integration, e2e, scenario and styleguide tests each carry implied princip
 
 No test depends on state, fixtures or side effects left behind by another. Each test owns its setup and cleanup, so ordering, parallelism and partial reruns all produce the same result.
 
+## Records Come From The Product
+
+A test makes a record through the product's own constructor, and sets only the fields its case is about ([Test Design: Records Come From The Product](test-design-records-come-from-the-product.md)).
+
 ## Every Case Earns Its Run
 
 Each case catches a failure no other case catches, runs once and checks a spec line ([Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)).
@@ -51,6 +55,7 @@ Each test type mocks the backend at exactly one layer, never at two for the same
 ## Related
 
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)
+- [Test Design: Records Come From The Product](test-design-records-come-from-the-product.md)
 - [Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md)
 - [Test Design: The Browser Suite](test-design-the-browser-suite.md)
 - [The Gap Analysis Of Docs, Specs And Cases](the-gap-analysis-of-docs-specs-and-cases.md)

@@ -20,6 +20,7 @@ A bug that only shows in varied data is caught before production.
 
 ## Related
 
+- [Test Design: Records Come From The Product](test-design-records-come-from-the-product.md)
 - [A Check Runs At Full Size](a-check-runs-at-full-size.md)
 - [Seed Surfaces Every State On Page 1](seed-surfaces-every-state-on-page-1.md)
 - [Bracket State Changes With Contrast Assertions](bracket-state-changes-with-contrast-assertions.md)
