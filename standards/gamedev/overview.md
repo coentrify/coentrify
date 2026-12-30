@@ -25,6 +25,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [A Game Is Tuned For Its Genre](a-game-is-tuned-for-its-genre.md) - a game starts from its genre's conventions and numbers, and departs from them on purpose, where it is its own
 - [A Goal Is One Simple Step](a-goal-is-one-simple-step.md) - for a game that writes its goals out for the player: one verb and one thing, and the rest is found out in the world
 - [A Level Is Sized By The Body](a-level-is-sized-by-the-body.md) - for a game whose levels a character moves through: sizes from the body, held by code before the art, and dressing that never changes how a level plays
+- [Achievements](achievements.md) - for a game with achievements: a mark for something worth remembering, never for hours, days or luck, and a surprise where the thing is fun already
 - [Audience Profile Template](audience-profile-template.md) - who a game is for, by what binds them and how broad or niche they are, never a persona. The profile rules flavors out and favors others
 - [Content Template](content-template.md) - a game's decided content in `docs/content/`, a folder per kind such as characters and questlines: an overview with the kind's fields, and a file per entry that names where it hangs on the skeleton
 - [Dialog Holds No Figures](dialog-holds-no-figures.md) - for dialog: a line gives the feeling of a price or a time, and the screen shows the figure
@@ -45,9 +46,11 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Gameplay Chain Template](gameplay-chain-template.md) - the chain of wants written down as a spec: each want, what makes it felt, its answer, the want it opens, and where the player meets that one before
 - [Goal Legibility Check](goal-legibility-check.md) - for a game with objectives the player follows: a check over the objectives' data that each step's target is seen, its prompt true, its walk short and its goal clear, by thresholds from the design
 - [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration
+- [Incremental Pacing: What Keeps The Player Going](incremental-pacing-what-keeps-the-player-going.md) - steps felt as a share, prices in minutes, and a grind as a fault in the pacing
 - [Placing Feedback Starts From The Least](placing-feedback-starts-from-the-least.md) - for a game in which the player places things: the thing stands where the player points, and a mark only on what is wrong
 - [Wayfinding](wayfinding.md) - for a world the player finds the way in: paths, edges, districts, nodes and landmarks, strong and clear, after Kevin Lynch. A sketch-map test after a playtest checks it
 - [Weighing A Game](weighing-a-game.md) - `coentrify weigh` reads a game's choices as a whole, at the Game Design gate and before Release: a cost nothing answers, choices that pull against each other, choices left unmade
+- [Weighing A Mechanic](weighing-a-mechanic.md) - is it honest, is it any good, and which good idea sits in a bad example, with an honest form for each
 - [What Agents Get Wrong In A Game](what-agents-get-wrong-in-a-game.md) - people, places and things agents make well and badly, each with the known fault and the way that worked
 - [Written Dialog Says Its Thing And Stops](written-dialog-says-its-thing-and-stops.md) - for dialog: one idea a line, few jokes at the end of one, and a set read aloud before it is shown
 

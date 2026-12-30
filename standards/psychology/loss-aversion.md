@@ -23,6 +23,8 @@ A player who expects to lose something while away dreads coming back, and may no
 ## The Laws On It
 
 - [AFK Safe](../gamedev/game-design-laws-experience.md#afk-safe) - nothing is lost while the player is away
+- [Capped Catch-Up](../gamedev/game-flavors-away-time.md#capped-catch-up) - a full store reads as full, never as what was lost
+- [Crafting](../gamedev/game-flavors-crafting.md#chance-in-a-craft) - a roll never takes away the thing made
 - [No Fear Of Missing Out](../gamedev/game-design-laws-values.md#no-fear-of-missing-out) - no streak over real days that a day away would break
 - [Odds Are True](../gamedev/game-design-laws-values.md#odds-are-true) - a loss weighs more than a win, so the one lie allowed takes losses away
 - [No Softlock](../gamedev/game-design-laws-progress.md#no-softlock) - a needed item is never lost for good

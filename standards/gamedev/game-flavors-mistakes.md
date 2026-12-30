@@ -14,13 +14,15 @@ Conflicts: Costly.
 
 ## Costly
 
-A mistake costs material or time, and failing is part of the play.
+A mistake costs material or time, and failing is part of the play. The player sees what went wrong and can do it better next time. Bad luck is no mistake, and costs nothing here.
 
 Example: a cake left too long in the oven is lost, and so are its eggs.
 
 Weighs: failing means something, and a costly mistake frustrates.
 
 Conflicts: Forgiving.
+
+Rests on: [Failure That Leads On](../psychology/failure-that-leads-on.md), [Suspense](../psychology/suspense.md), [Controllability](../psychology/controllability.md).
 
 ## Related
 

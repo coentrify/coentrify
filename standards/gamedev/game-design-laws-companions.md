@@ -64,7 +64,7 @@ Relevant for: a game with companions or allies.
 
 A companion involves the player only in major things, never in menial ones.
 
-Rests on: [Resuming An Interrupted Task](../psychology/resuming-an-interrupted-task.md), [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md).
+Rests on: [Resuming An Interrupted Task](../psychology/resuming-an-interrupted-task.md), [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [The Cost Of Switching](../psychology/the-cost-of-switching.md).
 
 ## A Loss Is Grieved
 

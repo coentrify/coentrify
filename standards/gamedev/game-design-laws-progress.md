@@ -25,7 +25,7 @@ Rests on: [Hedonic Adaptation](../psychology/hedonic-adaptation.md), [The Peak-E
 
 Completing the game 100% is reasonably doable. No orthogonal gameplay, like a parkour section in an automation game, that demands a different skill for completion. Pride in 100% comes from playing the entire game and doing all the side quests. A player grinding, bored, because of one missing side quest means the side challenges were designed wrong.
 
-Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md).
+Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Sunk Cost](../psychology/sunk-cost.md).
 
 ## No Try Hard
 
@@ -67,11 +67,12 @@ Rests on: [The Goal Gradient](../psychology/the-goal-gradient.md), [Wanting Apar
 The player feels the progress made, so the gap between where the player starts and ends is as big as it can be: the player starts with as little as possible and earns the rest. Nothing that can be earned is handed over. What comes for free is worth nothing. A free first step that starts a climb is no gift but the climb's first rung.
 
 - Quality of life is earned too. A task is done by hand first and automated later, so losing friction is progress.
-- Upgrades come in small, regular steps that are felt in play.
+- Upgrades come in small, regular steps that are felt in play. A step grows with the numbers it stands beside, since one more on top of a thousand is not felt.
+- A bar never starts part filled for nothing. The first step it shows is one the player took.
 - The player still remembers the humble beginnings, and the game brings back a reminder where and when it chooses: a flashback, a level without gear, a reference to the start, or an ending cutscene that saves it all up. Letting several things come back in cycles is a good pattern.
 - Relevant for an economy: every step up brings a new risk beside the new unlock.
 
-Rests on: [Effort And The IKEA Effect](../psychology/effort-and-the-ikea-effect.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md), [Reference Dependence](../psychology/reference-dependence.md), [The Power Law Of Forgetting](../psychology/the-power-law-of-forgetting.md).
+Rests on: [Effort And The IKEA Effect](../psychology/effort-and-the-ikea-effect.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md), [Reference Dependence](../psychology/reference-dependence.md), [The Power Law Of Forgetting](../psychology/the-power-law-of-forgetting.md), [Weber's Law](../psychology/weber-law.md), [The Goal Gradient](../psychology/the-goal-gradient.md).
 
 ## Lasting Impact
 
@@ -95,13 +96,13 @@ Rests on: [The Goal Gradient](../psychology/the-goal-gradient.md).
 
 Good art has an implicit cadence, and without it there is no harmony ([In Harmony](game-design-laws-own-style.md#in-harmony)). Play runs on a groove: a beat of loops and rewards the player comes to expect, nested in larger ones, bigger and bigger, each opening the next ([Each Loop Opens The Next](#each-loop-opens-the-next)). The first loop is small and teaches the mechanics in miniature ([Adopt, Repeat, Confirm (ARC)](game-design-laws-guidance.md#adopt-repeat-confirm-arc)), and the loop expands as the game goes on. As the mechanics grow familiar, time moves faster and the player has more patience for the next reward, and each reward comes bigger, or feels bigger, to land the same. A steady groove leaves room for a solo that colors it in.
 
-Rests on: [Reward Prediction Error](../psychology/reward-prediction-error.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md), [Reference Dependence](../psychology/reference-dependence.md), [Cognitive Load](../psychology/cognitive-load.md).
+Rests on: [Reward Prediction Error](../psychology/reward-prediction-error.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md), [Reference Dependence](../psychology/reference-dependence.md), [Cognitive Load](../psychology/cognitive-load.md), [Weber's Law](../psychology/weber-law.md).
 
 ## No Softlock
 
 Whatever the game's flavors, a mistake never makes the game unwinnable. An item the game needs that leaves the world, falls out of reach or is used up comes back, and a scarce item is never the only way through. What the player blocked can always be cleared again, also once the tool for it is broken or gone. The player can fail, and can always go on.
 
-Rests on: [Controllability](../psychology/controllability.md), [Loss Aversion](../psychology/loss-aversion.md).
+Rests on: [Controllability](../psychology/controllability.md), [Loss Aversion](../psychology/loss-aversion.md), [Failure That Leads On](../psychology/failure-that-leads-on.md).
 
 ## Related
 

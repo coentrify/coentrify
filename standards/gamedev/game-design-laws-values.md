@@ -6,7 +6,10 @@ Laws about what a game does to the person playing it. The laws aim for truth and
 
 Compulsion is always explicitly considered. Where the player is compelled, the compulsion comes from blocked paths and perhaps a setback, never from being made to do aggravating work. A level built around forced labor exists to break free from it: the player wants to escape, or to defeat whoever holds them.
 
-Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Controllability](../psychology/controllability.md), [Reactance](../psychology/reactance.md).
+- The hours a player has put in are never used to keep them. No screen counts what stopping would waste, and what is no longer fun can be left without losing the rest.
+- A player may play for as long as they want to. A player who goes on because they feel they have to is the warning sign, and the mechanic that does it is weighed again ([Weighing A Mechanic](weighing-a-mechanic.md)).
+
+Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Controllability](../psychology/controllability.md), [Reactance](../psychology/reactance.md), [Sunk Cost](../psychology/sunk-cost.md), [Harmonious And Obsessive Passion](../psychology/harmonious-and-obsessive-passion.md).
 
 ## No Real Money In Play
 
@@ -21,8 +24,9 @@ A player who stays away for a day, a month or a year misses nothing that matters
 - No streak counts real days. A streak over the game's own days is a feature, since the player decides when a day in the game passes.
 - An event on the real calendar is a touch, such as snow on the roofs in December. No content, reward or progress hangs on being there.
 - Nothing is offered for a limited number of real days, and no countdown in the real calendar pushes a choice. A timed choice inside a scene is play, and stays.
+- Stopping is one step, and nothing pleads. No character begs or sulks when the player quits, no screen lists what will be missed, and no notification calls the player back. A character may be glad at the return.
 
-Rests on: [Loss Aversion](../psychology/loss-aversion.md), [Scarcity](../psychology/scarcity.md).
+Rests on: [Loss Aversion](../psychology/loss-aversion.md), [Scarcity](../psychology/scarcity.md), [Harmonious And Obsessive Passion](../psychology/harmonious-and-obsessive-passion.md).
 
 ## Odds Are True
 

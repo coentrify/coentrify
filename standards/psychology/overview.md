@@ -8,6 +8,7 @@ The Psychology standards: findings about people that the laws of games and film 
 - [Baby Schema](baby-schema.md) - baby-like features look cute and move people to take care
 - [Benign Violations](benign-violations.md) - funny is a break with how things should be that stays harmless, which depends on the audience
 - [Bridging A Cut](bridging-a-cut.md) - viewers look at much the same place, and a cut goes unseen when what they follow carries on across it
+- [Choice Overload](choice-overload.md) - more options hurt only where they are hard to compare or the taste is unsure. Mixed evidence
 - [Cognitive Load](cognitive-load.md) - working memory is narrow when material is new, and guidance for novices hinders experts
 - [Cognitive Maps](cognitive-maps.md) - the inner picture of a place, patchy and different per person
 - [Color Vision Deficiency](color-vision-deficiency.md) - about 8 in 100 men of European ancestry see red and green poorly
@@ -17,9 +18,11 @@ The Psychology standards: findings about people that the laws of games and film 
 - [Curved Over Sharp Contours](curved-over-sharp-contours.md) - a moderate, widespread liking for curves
 - [Effort And The IKEA Effect](effort-and-the-ikea-effect.md) - what people make themselves they value more, when the effort succeeds, and work is judged by the effort seen in it
 - [Event Segmentation](event-segmentation.md) - people cut what they see into events where the action changes, and remember the borders best
+- [Failure That Leads On](failure-that-leads-on.md) - a failure the player can get past is part of the pleasure of getting past it. Moderate evidence
 - [Fitts's Law](fitts-law.md) - pointing time rises with distance and falls with target size
 - [Flow](flow.md) - deep absorption, with clear goals, immediate feedback and a fitting challenge
 - [Habituation](habituation.md) - a repeated stimulus fades, and recovers after a pause
+- [Harmonious And Obsessive Passion](harmonious-and-obsessive-passion.md) - playing from wanting to or from having to, which the hours alone do not tell
 - [Hedonic Adaptation](hedonic-adaptation.md) - the feeling of a gain fades, and a break restores it
 - [Limited Attention](limited-attention.md) - attention is on one thing at the cost of another, and each call for it costs what the person was doing
 - [Loss Aversion](loss-aversion.md) - a loss weighs about twice a gain, on average
@@ -48,10 +51,14 @@ The Psychology standards: findings about people that the laws of games and film 
 - [Shared Experience](shared-experience.md) - people seek to share experiences, and sharing can strengthen the feeling and the bond. Mixed evidence
 - [Similarity](similarity.md) - people are drawn to those like them
 - [Spatial Memory](spatial-memory.md) - people learn where controls are and go there from memory, so a layout keeps its places
+- [Sunk Cost](sunk-cost.md) - what was already put in keeps people going, though it cannot be had back. Mixed evidence for time and effort
+- [Suspense](suspense.md) - an outcome that matters and is still open grips, and a close game beats an easy win. Moderate evidence
 - [The Cost Of Switching](the-cost-of-switching.md) - a change of task costs time and care, and part of the attention stays with what was left
 - [The Goal Gradient](the-goal-gradient.md) - effort rises as a goal comes near
 - [The Peak-End Rule](the-peak-end-rule.md) - a short experience is remembered by its peak and its end
 - [The Power Law Of Forgetting](the-power-law-of-forgetting.md) - a memory fades as a power of the time since its last use, and each use adds strength
+- [The Sense Of Agency](the-sense-of-agency.md) - people feel they caused what comes soon, follows the hand and was meant
 - [Unity In Variety](unity-in-variety.md) - a design pleases most with unity and variety at once, and unity weighs more. Moderate evidence
 - [Variable Reward Schedules](variable-reward-schedules.md) - unpredictable rewards keep behavior up, and spending on paid random ones goes with problem gambling
 - [Wanting Apart From Liking](wanting-apart-from-liking.md) - wanting and liking run on separate systems
+- [Weber's Law](weber-law.md) - a change is noticed as a share of what was there

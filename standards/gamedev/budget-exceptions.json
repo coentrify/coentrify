@@ -55,6 +55,10 @@
     "long": true,
     "reason": "the quiet launch, the other choices and what to weigh between them, read together for one pick"
   },
+  "weighing-a-mechanic.md": {
+    "long": true,
+    "reason": "the three questions a mechanic is asked, with the table of good ideas in bad examples beside them"
+  },
   "what-agents-get-wrong-in-a-game.md": {
     "long": true,
     "reason": "one table of the known faults, a row per kind of thing, looked up as a whole"

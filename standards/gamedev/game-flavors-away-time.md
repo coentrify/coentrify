@@ -5,6 +5,7 @@ What the world does while the game is closed. [Game Flavors: Time](game-flavors-
 ## How Away Time Mixes
 
 - Away time mixes by scope: the mines catch up while the story waits: `- Away Time: Capped Catch-Up - the mines`, `- Away Time: Frozen World - the story`.
+- Whatever the flavor, a return opens with what is there and what comes next, never with what was missed ([No Fear Of Missing Out](game-design-laws-values.md#no-fear-of-missing-out)).
 - A game whose world has no life between sessions leaves the layer out.
 
 ## Frozen World
@@ -13,15 +14,19 @@ Nothing happens while the game is closed, and the world waits for the player.
 
 Example: in a bakery game the ovens stand cold until the player is back.
 
-Weighs: no pull to come back, and no reward for it either.
+Weighs: nothing is lost and nothing waits, so what pulls the player back is the goal left open.
+
+Rests on: [Resuming An Interrupted Task](../psychology/resuming-an-interrupted-task.md).
 
 ## Capped Catch-Up
 
-The world earns for the time away, up to a limit.
+The world earns for the time away, up to a limit. The limit is wide enough for days away, so nobody plans a day around it. A cap of a few hours has the player come back on the game's schedule. A full store reads as full, never as what was lost.
 
-Example: a mining game pays out at most eight hours of ore on the return.
+Example: a mining game pays out up to three days of ore on the return.
 
 Weighs: a reason to come back and an economy kept in hand, and a cap reached can feel like a loss.
+
+Rests on: [Loss Aversion](../psychology/loss-aversion.md).
 
 ## Full Catch-Up
 

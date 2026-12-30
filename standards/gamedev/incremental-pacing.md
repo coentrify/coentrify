@@ -30,6 +30,7 @@ A limit that runs through every level, such as a supply that only shrinks, can b
 
 ## Related
 
+- [Incremental Pacing: What Keeps The Player Going](incremental-pacing-what-keeps-the-player-going.md)
 - [Gameplay Chain Template](gameplay-chain-template.md)
 - [Substring Locator Collisions](../e2e/substring-locator-collisions.md)
 - [Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md)

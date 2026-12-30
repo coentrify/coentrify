@@ -6,6 +6,7 @@ How much the player's decisions shape the story. What the player decides lasts (
 
 - Choices mix by scope: a linear main story with branching side stories, say: `- Choice: Linear Story - main`, `- Choice: Branching - the side stories`.
 - A choice is worth making when it is an interesting decision, with no answer that is plainly right.
+- The options clearly differ. Many that look alike make choosing a chore for a player who does not know yet what they want ([Choice Overload](../psychology/choice-overload.md)).
 
 ## Linear Story
 
@@ -46,6 +47,8 @@ Choices that feel meaningful and come back together. Sometimes a story has to co
 Example: whatever the player answers, the captain sails at dawn.
 
 Weighs: the feel of agency at low cost, and once noticed it cheapens every choice.
+
+Rests on: [The Sense Of Agency](../psychology/the-sense-of-agency.md).
 
 ## Sources
 

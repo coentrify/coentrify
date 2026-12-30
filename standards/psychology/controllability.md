@@ -25,6 +25,7 @@ A risk the player can steer teaches, and a setback the player can do nothing abo
 - [No Softlock](../gamedev/game-design-laws-progress.md#no-softlock) - a mistake never takes the way forward out of the player's hands
 - [A Loss Is Grieved](../gamedev/game-design-laws-companions.md#a-loss-is-grieved) - never to chance
 - [Compulsion Is Considered](../gamedev/game-design-laws-values.md#compulsion-is-considered) - a forced situation is there to break free from
+- [Crafting](../gamedev/game-flavors-crafting.md#chance-in-a-craft) and [Costly](../gamedev/game-flavors-mistakes.md#costly) mistakes - a loss follows from what the player did, never from a roll
 - [Coyote Time And Input Buffer](../gamedev/game-design-patterns.md#coyote-time-and-input-buffer) - the game does what the player meant, and the player can still fail
 - [Invincibility Frames](../gamedev/game-design-patterns.md#invincibility-frames) - one danger costs one hit, with a moment to recover
 - [Acceleration And Friction](../gamedev/game-design-patterns.md#acceleration-and-friction) - movement with weight that the player still steers precisely

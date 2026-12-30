@@ -25,7 +25,7 @@ Rests on: [Controllability](../psychology/controllability.md), [Predictability](
 
 The world acknowledges the player's presence: an action leaves a trace that can be seen. A trace may fade again. The reaction is what counts.
 
-Rests on: [Presence](../psychology/presence.md).
+Rests on: [Presence](../psychology/presence.md), [The Sense Of Agency](../psychology/the-sense-of-agency.md).
 
 ## Friction In The World
 

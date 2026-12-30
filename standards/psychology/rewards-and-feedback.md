@@ -12,6 +12,8 @@ What a game says when the player succeeds can feed the player's own interest or 
 - Deci, Koestner and Ryan 1999, A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation, Psychological Bulletin 125(6), 627-668, [doi:10.1037/0033-2909.125.6.627](https://doi.org/10.1037/0033-2909.125.6.627). Expected tangible rewards lowered intrinsic motivation, and positive verbal feedback raised it.
 - Henderlong and Lepper 2002, The effects of praise on children's intrinsic motivation: a review and synthesis, Psychological Bulletin 128(5), 774-795, [doi:10.1037/0033-2909.128.5.774](https://doi.org/10.1037/0033-2909.128.5.774). Praise helps when sincere, about the process, and free of pressure, and harms when it judges the person or conveys low expectations.
 - Meyer et al. 1979, The informational value of evaluative behavior: influences of praise and blame on perceptions of ability, Journal of Educational Psychology 71(2), 259-268, [doi:10.1037/0022-0663.71.2.259](https://doi.org/10.1037/0022-0663.71.2.259). Praise for an easy success led observers to judge the praised person's ability low. Replications are mixed.
+- Mekler, Brühlmann, Tuch and Opwis 2017, Towards understanding the effects of individual gamification elements on intrinsic motivation and performance, Computers in Human Behavior 71, 525-534, [doi:10.1016/j.chb.2015.08.048](https://doi.org/10.1016/j.chb.2015.08.048). Points, levels and leaderboards made people do more, and changed neither their interest nor how able they felt.
+- Groening and Binnewies 2019, "Achievement unlocked!", Computers in Human Behavior 97, 151-166, [doi:10.1016/j.chb.2019.02.026](https://doi.org/10.1016/j.chb.2019.02.026). In three experiments, achievements made people keep at a task longer without enjoying it more, and a few hard ones worked better than many easy ones.
 - How solid: solid, with the size of the effect still debated.
 
 ## Limits
@@ -27,6 +29,7 @@ What a game says when the player succeeds can feed the player's own interest or 
 - [Juice](../gamedev/game-design-patterns.md#juice) - every action answered at once, across the senses
 - [Hitstop And Impact Frame](../gamedev/game-design-patterns.md#hitstop-and-impact-frame) - a landed hit held for a beat, so its weight reads
 - [Breadcrumbs](../gamedev/game-design-patterns.md#breadcrumbs) - small rewards that mark the way without a sign
+- [Achievements](../gamedev/achievements.md) - what the player did is marked, and nothing is promised for what is fun already
 - [Odds Are True](../gamedev/game-design-laws-values.md#odds-are-true) - a near miss in a game of skill informs, so the player sees how close it was
 
 ## Related

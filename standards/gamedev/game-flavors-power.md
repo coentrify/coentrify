@@ -17,11 +17,13 @@ Weighs: pure mastery and fairness, and it is try-hard by nature, so a casual pla
 
 ## Stats
 
-The numbers grow: levels, attributes, a skill tree.
+The numbers grow: levels, attributes, a skill tree. A level that needs old fights fought again is priced wrong. A skill tree shows a new player the next few steps, never all of it.
 
 Example: each level adds a point to strength, patience or charm.
 
 Weighs: steady growth, and a fallback for a less skilled player, who can level past a wall, and numbers can replace play and invite grinding.
+
+Rests on: [Weber's Law](../psychology/weber-law.md), [Choice Overload](../psychology/choice-overload.md).
 
 ## Gear
 
@@ -62,6 +64,8 @@ Power carries over between runs or deaths.
 Example: each failed descent leaves a coin for the shrine, which grows stronger.
 
 Weighs: failure still pays, and the player can grind past a challenge instead of mastering it.
+
+Rests on: [Failure That Leads On](../psychology/failure-that-leads-on.md).
 
 ## Sources
 

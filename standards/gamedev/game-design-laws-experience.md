@@ -12,7 +12,7 @@ Rests on: [Flow](../psychology/flow.md), [Resuming An Interrupted Task](../psych
 
 Play has natural breaks: quiet moments where stopping feels right, such as right after a high, a level or a loop just done, with the next one in view. The player can step away for a moment or stop for the day, and chooses the pace. The pull to play on comes from wanting, the feel of let me just do this and this before I go, never from pressure. A player so absorbed that everything else is forgotten, a primary need included, passes the bathroom test: the game is that much fun, and no hook holds the player there. After a break, such as walking the dog, the doorbell, a meal or the bathroom, the player wants to come back, jumps right in and is soon immersed again: the game stands as it was left, with the next goal in view and nothing between the player and play. A clock that drives the day may stop at its end and wait until the player ends the day: nothing progresses, and the player finishes what they were doing first, a breather from the clock. A natural break is no moment of what now: the next goal stays in view, and the world waits ([Always Something To Do](#always-something-to-do)).
 
-Rests on: [Flow](../psychology/flow.md), [The Goal Gradient](../psychology/the-goal-gradient.md), [Resuming An Interrupted Task](../psychology/resuming-an-interrupted-task.md), [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [The Peak-End Rule](../psychology/the-peak-end-rule.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md).
+Rests on: [Flow](../psychology/flow.md), [The Goal Gradient](../psychology/the-goal-gradient.md), [Resuming An Interrupted Task](../psychology/resuming-an-interrupted-task.md), [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [The Peak-End Rule](../psychology/the-peak-end-rule.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md), [Harmonious And Obsessive Passion](../psychology/harmonious-and-obsessive-passion.md).
 
 ## Exploration Is Rewarded
 
@@ -31,7 +31,7 @@ Work by hand, such as a minigame or a machine to operate, never holds the player
 - The player can walk away at any point, and comes back to the work as it stood.
 - The player moves again the moment the work is done.
 
-Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md).
+Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [The Sense Of Agency](../psychology/the-sense-of-agency.md).
 
 ## Player Agency
 
@@ -42,7 +42,7 @@ The player is free to do the wrong thing. Making a mistake, finding out and taki
 - The one limit is a softlock. The design then gives the player a way back, and never takes the choice away ([No Softlock](game-design-laws-progress.md#no-softlock)).
 - What a mistake costs is the game's own choice ([Game Flavors: Mistakes](game-flavors-mistakes.md)).
 
-Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Controllability](../psychology/controllability.md).
+Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Controllability](../psychology/controllability.md), [The Sense Of Agency](../psychology/the-sense-of-agency.md), [Failure That Leads On](../psychology/failure-that-leads-on.md).
 
 ## Your Own Hands
 

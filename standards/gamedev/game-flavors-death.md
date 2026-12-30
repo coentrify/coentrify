@@ -10,6 +10,8 @@ Example: a fallen party member stays gone, and so does their seat at the campfir
 
 Weighs: killing becomes a real choice with lasting consequences, and the story has to hold up without anyone the player can kill.
 
+Rests on: [Suspense](../psychology/suspense.md).
+
 ## Nobody Really Dies
 
 The hurt always come back, and the player may learn the rule as a surprise.
@@ -20,11 +22,13 @@ Weighs: the world stays whole, and a fall loses its stakes.
 
 ## Respawn
 
-Coming back is a convention of the game. Whether anyone explains the convention is up to [Conventions](game-flavors-conventions.md).
+Coming back is a convention of the game, and quick: the way back to the fall is short, since walking it again teaches nothing. Whether anyone explains the convention is up to [Conventions](game-flavors-conventions.md).
 
 Example: the player reappears at the last campfire after a fall.
 
 Weighs: play keeps flowing, and a death means little.
+
+Rests on: [Failure That Leads On](../psychology/failure-that-leads-on.md).
 
 ## Scripted Deaths Only
 

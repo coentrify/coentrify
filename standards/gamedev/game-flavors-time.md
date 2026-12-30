@@ -38,7 +38,9 @@ A day or a calendar runs and drives the game.
 
 Example: the bakery opens at six, and the bread has to be ready.
 
-Weighs: urgency and a rhythm of days, and its pressure can push the player.
+Weighs: urgency, a rhythm of days and a good moment to stop at the end of each, and its pressure can push the player.
+
+Rests on: [Suspense](../psychology/suspense.md).
 
 ## Bendable Time
 

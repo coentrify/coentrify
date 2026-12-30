@@ -191,12 +191,14 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - bad luck protection - the chance of a reward grows with each miss
 - compulsion loop - a habit loop of action and reward
 - core loop - the main repeated cycle of play
+- dark pattern - a mechanic that works by a trick on the player
 - dynamic difficulty adjustment - the challenge adapts to how the player does
 - emergent gameplay - play that arises from interacting systems
 - first playable - the first build where the core loop can be played
 - flow - full absorption where challenge matches skill
 - gameplay chain - loops that each open the next
 - greybox - a level built from plain shapes to test layout and play
+- grind - the same play again for a number, with nothing new on the way
 - intensity curve - the rise and fall of tension over a level or a game
 - juice - generous feedback across the senses for every action
 - kishotenketsu - a four-beat structure of introduction, development, twist and conclusion

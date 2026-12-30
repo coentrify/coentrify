@@ -18,11 +18,13 @@ Weighs: mastery and fairness matter, and the less skilled are shut out, so a com
 
 ## Chance
 
-Fate decides, and the thrill is in the luck. Caillois's alea.
+Fate decides, and the thrill is in the luck. Caillois's alea. Luck that falls before a choice, such as the day's weather, gives the player something to work with, and luck that falls after one can undo a good choice.
 
 Example: a market whose prices are drawn from a deck each dawn.
 
 Weighs: excitement and replay, and an equalizer, and it can feel unfair. Never with real money, and compulsion is always weighed ([Game Design Laws: Values](game-design-laws-values.md)).
+
+Rests on: [Suspense](../psychology/suspense.md), [Variable Reward Schedules](../psychology/variable-reward-schedules.md), [Near Misses](../psychology/near-misses.md).
 
 ## Make-Believe
 

@@ -26,6 +26,16 @@ Example: conveyor belts from the first minute, and the craft is the line.
 
 Weighs: the player designs systems, and loses the touch of making one thing.
 
+## Chance In A Craft
+
+Chance in a craft is a pick of its own ([Chance](game-flavors-kind-of-play.md#chance)), beside any of the flavors here. The good idea in it is a result worth holding one's breath for.
+
+- A roll adds something on top, such as a finer crust or a rare color. No roll breaks the thing made or eats what went into it.
+- A loss in a craft follows from what the player did, never from the roll.
+- The odds are told, and the player can better them, with a hotter oven or a steadier hand ([Odds Are True](game-design-laws-values.md#odds-are-true)).
+
+Rests on: [Suspense](../psychology/suspense.md), [Controllability](../psychology/controllability.md), [Loss Aversion](../psychology/loss-aversion.md).
+
 ## Related
 
 - [Game Flavors](game-flavors.md)

@@ -1,6 +1,6 @@
 # Steam Achievements
 
-The achievements a game holds on Steam, unlocked through the engine's Steam addon, with a run without Steam left as it was.
+The achievements a game holds on Steam, unlocked through the engine's Steam addon, with a run without Steam left as it was. What an achievement marks is in [Achievements](../gamedev/achievements.md).
 
 ## Why
 
@@ -21,5 +21,6 @@ An achievement that fails silently, or a game that needs Steam to start, costs p
 
 ## Related
 
+- [Achievements](../gamedev/achievements.md)
 - [Steam Depots](steam-depots.md)
 - [Steam Pipeline](steam-pipeline.md)

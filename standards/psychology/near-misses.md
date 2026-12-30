@@ -22,6 +22,7 @@ A game of chance can stage near misses at will, and the pull they give rests on 
 ## The Laws On It
 
 - [Odds Are True](../gamedev/game-design-laws-values.md#odds-are-true) - a near miss that happened is shown, tells more where skill counts, and is never staged
+- [Chance](../gamedev/game-flavors-kind-of-play.md#chance) - luck pulls by itself, so nothing is added to its pull
 
 ## Related
 

@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
+- [0.12.6](0.12.6.md) - the work toward 0.12.6
 - [0.12.5](0.12.5.md) - film, browser games and three.js join, odds are true and nobody is made to miss out, each step is held against the next, and an archive no longer stops every builder
 - [0.12.4](0.12.4.md) - the player is free to make a mistake, each loop opens the next, and a test makes its records through the product
 - [0.12.3](0.12.3.md) - next work marks real work alone, clothes are judged in the game's own light, and an update brings part pages along

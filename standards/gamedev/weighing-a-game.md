@@ -20,6 +20,7 @@ A cost looks small on its own layer. Beside the other picks a cost can double, c
 - One cost taken on at several layers, so it doubles down, such as Permanent Death beside Costly mistakes and a Fixed difficulty set high.
 - A choice left implicit: a layer the game needs with no pick, or a pick whose scope stays open.
 - A pick the audience profile would rule out ([Audience Profile Template](audience-profile-template.md)).
+- A mechanic that pulls at the player by a trick, with the good idea in it and an honest form ([Weighing A Mechanic](weighing-a-mechanic.md)).
 - Rules broken on purpose that crowd the groove, or a break that does not resonate ([Rules Broken On Purpose](game-design-laws-own-style.md#rules-broken-on-purpose)).
 
 ## How To Apply
@@ -35,5 +36,6 @@ A cost looks small on its own layer. Beside the other picks a cost can double, c
 - [Game Flavors](game-flavors.md)
 - [Game Design Laws](game-design-laws.md)
 - [Gate Check Questions](gate-check-questions.md)
+- [Weighing A Mechanic](weighing-a-mechanic.md)
 - [Audience Profile Template](audience-profile-template.md)
 - [Design Control](../behavior/design-control.md)
