@@ -24,6 +24,7 @@ A result that can go either way is worth playing for, and one already settled is
 - [Costly](../gamedev/game-flavors-mistakes.md#costly) mistakes and [Permanent Death](../gamedev/game-flavors-death.md#permanent-death) - an outcome matters where something can be lost
 - [The Clock](../gamedev/game-flavors-time.md#the-clock) - whether the work is done in time stays open to the end
 - [Crafting](../gamedev/game-flavors-crafting.md#chance-in-a-craft) - a result worth holding one's breath for
+- [Hidden Mercy](../gamedev/game-design-patterns.md#hidden-mercy) - the outcome stays open a moment past the end of the clock
 
 ## Related
 

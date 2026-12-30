@@ -34,7 +34,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 ## Aim And Combat
 
 - adhesion - the reticle follows a moving target slightly
-- aim assist - hidden help that makes controller aim feel precise
+- aim assist - quiet help that makes controller aim feel precise
 - aim down sights - the view moves up to the weapon's sight
 - aim friction - aim turns slower while a target is near the reticle
 - animation cancel - a new action ends the current animation early

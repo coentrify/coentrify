@@ -30,7 +30,7 @@ A faithful simulation is hard to drive and rarely fun. A car built to feel good,
 ## Assists
 
 - An assist reads the player's intent from the input and drives the car well in its context, such as braking into a corner, the way a racing simulation's optional assists do.
-- Each assist can be switched off, since a player feels it when the car does what the hand did not.
+- An assist that does part of the driving can be a setting, so a player can turn it off and drive by hand.
 - An arcade game may add forces and change the car's properties during a maneuver, until the maneuver is simple to do.
 
 ## Collisions

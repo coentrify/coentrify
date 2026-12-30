@@ -26,7 +26,7 @@ A controller points far less precisely than a mouse, and a shot that looked righ
 - Friction and adhesion are for a controller alone, since on a mouse they fight the player's muscle memory. Magnetism may help a mouse too, against an enemy that animates much.
 - Between players, magnetism matters less, since a player's model animates less than an enemy's.
 - The assists stay subtle in play. A shot that visibly passes beside the target misses, since players notice a hit they did not make, even while they do well.
-- The help is no secret: the settings name it, and it can be turned off there. Players told of such help enjoyed a shooter no less, and players who had it learned to aim as well as players without it.
+- The help evens out a controller against a mouse, such as where the difficulty is graded on precise shooting, or where players on both meet in one game (crossplay). Aim help can then be a setting, so a player can turn it off for a more manual, authentic feel.
 
 ## How To Apply
 

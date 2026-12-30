@@ -19,9 +19,8 @@ Many games help the player's hand in secret, for fear that the player would mind
 
 ## The Laws On It
 
-- [Aim Feel](../gamedev/aim-feel.md#strength) - the help is named in the settings, and a shot that visibly passes the target misses
-- [Hidden Mercy](../gamedev/game-design-patterns.md#hidden-mercy) - the mercy is unseen as it works, and no secret to keep
-- [Driving Feel](../gamedev/driving-feel.md#assists) - each assist can be switched off
+- [Aim Feel](../gamedev/aim-feel.md#strength) - the help evens out a controller against a mouse, and can be a setting
+- [Driving Feel](../gamedev/driving-feel.md#assists) - an assist can be a setting, for a player who wants to drive by hand
 
 ## Related
 

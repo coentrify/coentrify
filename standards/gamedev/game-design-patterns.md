@@ -129,10 +129,11 @@ Rests on: [Cognitive Load](../psychology/cognitive-load.md), [Controllability](.
 
 ## Hidden Mercy
 
-Small hidden tricks tilt a tense moment toward the player, so a narrow escape feels earned. The mercy stays unseen as it works, since a trick caught in the act feels like cheating. That the game is merciful is no secret.
+Small hidden tricks tilt a tense moment toward the player, so a narrow escape feels earned. The mercy stays unseen, since a trick the player sees feels like cheating. Mercy belongs to the design and is never a setting, and a little of it goes a long way.
 
 - The last part of the health bar holds more than it shows, such as 30% of the health behind the last 15% of the bar.
 - A hit that would kill a player on very low health grants a moment of invulnerability instead.
+- A limit that runs out leaves a last moment for what the player already began. A diver's air reaches zero, the screen darkens, the body still drifts up from its last stroke, and it breaks the surface alive.
 - An enemy's first shot misses, so the player gets a moment to react, and an enemy close by aims and hits less.
 - An enemy off screen, or behind the player's back, holds or slows its attack.
 - The player's last bullet in a fight does extra damage, so a fight is more often won by a hair.
@@ -140,9 +141,9 @@ Small hidden tricks tilt a tense moment toward the player, so a narrow escape fe
 - Mercy works on the danger, never on the player's own hand: no blow lands and no jump is made that the player visibly missed.
 - In a competitive game, mercy holds the same for every player.
 - Each trick is a lie that forgives, and is written out as one in the game's laws doc ([Odds Are True](game-design-laws-values.md#odds-are-true)).
-- A number the player is told, such as health in figures, stays true. Only a bar or a picture may hold more than it shows.
+- A number the player is told, such as health in figures, stays true. Only a bar or a picture may hold more than it shows, and a zero that is true need not be the end yet.
 
-Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Loss Aversion](../psychology/loss-aversion.md), [The Sense Of Agency](../psychology/the-sense-of-agency.md), [Skill Assistance](../psychology/skill-assistance.md).
+Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Loss Aversion](../psychology/loss-aversion.md), [The Sense Of Agency](../psychology/the-sense-of-agency.md), [Suspense](../psychology/suspense.md).
 
 ## Pity Timer
 
