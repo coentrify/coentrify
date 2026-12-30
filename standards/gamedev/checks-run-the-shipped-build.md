@@ -10,12 +10,18 @@ A check run in the editor on the development machine never sees what the export 
 
 ## How To Apply
 
-- Every build the pipeline makes runs the whole-game check, one round played through, inside the packed build, before the build is uploaded.
+- Every build the pipeline makes runs the whole-game check, one short round stepped by a script, inside the packed build, before the build is uploaded. A long game starts each part from a saved state, and no agent plays it through ([A Whole Is Proven By Its Parts And Their Gaps](../tests/a-whole-is-proven-by-its-parts-and-their-gaps.md)).
 - The run happens on each target platform the project can reach, a machine of that platform or a runner of the pipeline's.
 - A target platform no machine reaches is named unverified in the build's report, never passed.
 - A failed run blocks the upload and names the platform.
 - The checks that read the drawn picture run once per reached platform, on a real GPU of that platform, since a renderer fault can show on one platform's GPU alone.
 - The run stays quiet and off the director's screen, as every agent's run does ([Silent Runs](silent-runs.md)).
+
+## The Start
+
+- One run starts where a player starts: no cache, no save, no cheat, from the title through the menu into play.
+- A second run starts from the save and the settings of the version before.
+- Both runs read that sound reaches the output, with the system muted ([Silent Runs](silent-runs.md)).
 
 ## The Source Assets
 

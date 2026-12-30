@@ -2,35 +2,13 @@
 
 The work toward 0.12.5.
 
-## What OpenGame's Skills Teach
+## The Psychology Sweep
 
-The director asked to take what is worth it from [OpenGame's skills](https://opengame.io/create), critically. The skills carry no license, so an idea is taken in our own words and never their text, and their numbers stay theirs. An idea is taken only where it rests on a finding or on the craft, and a game is tuned for its genre.
+The director asked to deepen the psychology module on the current supply of standards, and to weigh each mechanic for what it does to the player. A good idea whose example is bad stays, without the example.
 
-Built: the cause before the tuning, feedback that changes the system first, a whole proven by its gaps, the limit on flashing, a taken asset that fits the blueprint, the modules Browser Games and Three.js, and the laws, flavors and passes of film.
-
-Left to build, strongest first. The proof comes from the spec and the layers, and no agent plays a game through:
-
-1. A check that cannot lie: a check says how many things it looked at, never changes together with what it guards, and fails on the very capture the director turned down.
-2. The first minute as its player starts it: from the title with empty caches and old settings, with every first-use hitch counted. A timing on a busy machine is inconclusive.
-3. A level's sizes come from the body, and are held as data: openings, stairs and jumps against what the player can do, and collision against the picture. Dressing never changes how a level plays.
-4. Prices and pacing in the player's minutes, held by the gaps between the levels.
-5. Everybody can play: subtitles and a sign for each sound that matters, controls from one table that can be rebound, text that fits every screen by code, and settings that survive a restart.
-6. Motion and time: smoothing gives one curve at any frame rate, play and interface each run on a clock of their own, holds have a cap per second, and a press belongs to one screen.
-7. Combat from the receiving end: an attack shows itself, a move the player has beats it by arithmetic, a hit shows how hard and from where, and all feedback reads one resolved hit.
-8. The view in first person: what is held stays still when the player does, clear of the lens and the walls.
-9. The look by measure: light set with a gray card, material values read back in the engine, thin detail mended at its source, and what the player must find checked at its hardest. A style is taken apart into layers and built in, never laid over the finished frame.
-10. Loading, crashes and pools: a loading time with a budget and an honest bar, a report a crash leaves behind, and a full pool that says so.
-11. The mix by what stands over what, measured in a recording of real play.
-12. Paid generation is spending: one asset goes the whole way before a batch is bought.
-13. The craft terms these bring, and a genre's own numbers as a layer of the blueprint.
-
-## Mechanics That Pull At The Player
-
-The director asked to weigh each mechanic for what it does to the player, keep a good idea whose example is bad, and rest it all on the psychology findings.
-
-Built: No Fear Of Missing Out, Odds Are True and Focus Has A Reason, with two new findings, and Hidden Mercy, Pity Timer, Away Time and Real World Time held against them.
-
-- A sweep that deepens the psychology module is proposed with its scope first. All 80 laws and 16 patterns rested on a finding, 19 of the 27 flavor pages link none, and the pages on jumping, driving, combat and pacing link none either.
+- All laws and patterns rest on a finding. Of the 27 flavor pages, 19 link none, and the pages on jumping, driving, combat and pacing link none either.
+- Each of those pages is asked which finding it rests on. A finding the module lacks is looked up at its source, with what speaks against it.
+- A mechanic that pulls by loss, by chance that lies or by focus taken for its own sake is mended by the [Values](../standards/gamedev/game-design-laws-values.md) laws.
 
 ## The Flow
 

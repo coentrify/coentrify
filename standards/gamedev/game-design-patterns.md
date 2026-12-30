@@ -63,6 +63,7 @@ A hit that lands is held for a beat, so its weight reads in time as well as in s
 - Hitstop: as a hit lands, the attacker and the target freeze for a few frames, while the sound and the screen's nudge play on.
 - Impact frame: the frame of contact is drawn apart for a frame or two, such as a flash, a stark silhouette, a smear or a burst, so the eye catches the moment.
 - The hold follows the hit: a light jab gets a frame or two, a finishing blow a longer hold, and a miss gets none.
+- Holds have a limit per second, and rapid fire gets none, since many short holds read as a game that stutters.
 - The hold comes after the hit lands, so the action itself stays instant, and an input during the hold is buffered and acted on as the game moves again ([Coyote Time And Input Buffer](#coyote-time-and-input-buffer)).
 - A setting tones down the flashes of an impact frame for the players who need it, as with Juice.
 

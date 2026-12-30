@@ -8,6 +8,7 @@ Detail narrower than a pixel at range, such as grass tips, foliage edges and wir
 
 ## The Choice
 
+- Thin detail is mended at its source first: a wire is drawn thicker with distance, slats become a texture, and grass fades out. The filter is chosen for what is left.
 - The choice is made on a clip of a walk and a turn, with a count of the pixels that flicker from frame to frame ([Captures And Reels](captures-and-reels.md#clips)).
 - Post-process antialiasing, such as SMAA or FXAA, smooths a speck differently each frame, and can add to the shimmer.
 - Low multisampling does not hold such detail still.

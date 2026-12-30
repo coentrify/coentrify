@@ -30,6 +30,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 - Materials - the material language the assets share, and the library of the materials and textures the game uses, each proven before an asset wears it ([Materials Are Proven First](materials-are-proven-first.md)).
 - Light - how the world is lit.
 - References - what the style draws on, and the style sample.
+- Layers - a style with a look of its own is taken apart into what makes it, such as the line, the shading, the grain, the lens and the palette, each with its technique and a number read off the picked picture. "Stronger" is then a question about one layer.
 
 ## The Taste
 

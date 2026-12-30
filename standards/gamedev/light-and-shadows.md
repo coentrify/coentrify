@@ -16,6 +16,12 @@ A shadow edge that steps or swims reads as a fault in the whole picture, and a f
 - A shadow-casting light moves in rare small steps, never a little every frame, since every move redraws the shadow maps and makes them swim (shadow swimming).
 - A project's graphics settings check can refuse a soft light under a low filter or with a penumbra too narrow up close, and a nearest cascade past its depth.
 
+## The Exposure
+
+- A gray card of 18 percent stands in the main light of each place, and code reads how bright it comes out on screen. The number is about the same in every place, and a place meant to be darker or brighter says by how much.
+- The share of light left in the shade is a number too, and stands beside it.
+- A surface that burns out gets less light or less exposure, never a darker base color, which would make it wrong in every other light.
+
 ## The Judging
 
 - A shadow edge is judged up close, 2 to 5 meters from the camera at human scale, where a player looks most, and on a crop 10 to 20 meters out, each enlarged four times with no smoothing.

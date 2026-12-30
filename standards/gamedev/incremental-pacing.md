@@ -14,6 +14,8 @@ The director tunes a level's pacing from its pacing doc, without reading code.
 - An unlock gate is written as a rule the player can feel, such as the next producer after the second upgrade, with the reason next to it.
 - A getting-used period sits between a new mechanic and the next: the new one is used by hand for a while, such as a few dozen clicks, before anything runs on its own.
 - A level's pacing doc says what the player starts with and ends with at the least, so a gap to the next level shows ([A Whole Is Proven By Its Parts And Their Gaps](../tests/a-whole-is-proven-by-its-parts-and-their-gaps.md)).
+- Prices and lulls stand in the player's unit: a price in minutes of earning, the longest stretch with nothing new in minutes, and what is left unspent at the end.
+- Those numbers are worked out from the level's data by code, and held against the first real playtest.
 - Names within one family never contain each other.
 
 ## Related

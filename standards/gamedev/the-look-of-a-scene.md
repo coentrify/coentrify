@@ -11,6 +11,7 @@ A model reaches for bloom, fog and a filmic curve all at once, so its games look
 ## Picked For The Style
 
 - The art style decides which techniques belong ([Game Flavors: Art Style](game-flavors-art-style.md)). A realistic game asks for most of them. A flat, stylized one may want soft shadows and a tint of fog, and nothing on its surfaces.
+- The style is built into the shapes, the materials and the light. The picture reads as the style with its last pass switched off, since a filter over the finished picture treats a face, a wall and a letter alike.
 - A technique answers something the scene shows: caustics under water, planar reflection on a calm lake, subsurface scattering in skin, leaves or wax.
 - A surface of nature, such as snow or water, is built in layers, each with a switch and a known sign when it is missing ([Snow Is Built In Layers](snow-is-built-in-layers.md), [Water Is Built In Layers](water-is-built-in-layers.md)).
 - The picks stand in the game's style with their strength, so every scene shares them ([A Few Before Many](../behavior/a-few-before-many.md)).
@@ -27,6 +28,7 @@ A model reaches for bloom, fog and a filmic curve all at once, so its games look
 ## Judging It
 
 - Each technique is judged with it on and off, side by side, in the game, from the player's camera, by day and by night where the game has both.
+- What the player has to find, such as a threat, a pickup or a way out, is captured where it is hardest to see: far off, in the shade, before its worst background, moving, in each weather and on the lowest graphics setting. Somebody who does not know the game names each.
 - A technique nobody can tell from its absence is left out.
 - A technique the eye goes to before the game is turned down.
 - The cost of each is measured on the benchmark scene, and a costly one is a graphics setting ([Frame Budget](frame-budget.md)).

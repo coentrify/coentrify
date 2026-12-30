@@ -30,6 +30,7 @@ A few release runs started by hand can use up a month's free storage and most of
 
 ## Related
 
+- [Paid Generation Is Spending](paid-generation-is-spending.md)
 - [The Pipeline Stands Before It Is Needed](the-pipeline-stands-before-it-is-needed.md)
 - [A Changed Pipeline Is Tried Before It Gates](a-changed-pipeline-is-tried-before-it-gates.md)
 - [Defer Tooling Until The Cost Shows Up](defer-tooling-until-the-cost-shows-up.md)

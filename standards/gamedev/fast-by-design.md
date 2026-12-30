@@ -14,7 +14,7 @@ Most slowness is designed in, and a design choice made early keeps the work free
 
 ## Memory
 
-- Nothing is allocated in the frame loop. Bullets, particles, hit events and anything else made and dropped often come from a pool and go back to it.
+- Nothing is allocated in the frame loop. Bullets, particles, hit events and anything else made and dropped often come from a pool and go back to it. A pool that runs empty says so in the log, and gives up its least important item.
 - A list a system fills each frame is cleared and reused, never made new.
 - A string is never built in the frame loop, a label's text set only when its value changes.
 

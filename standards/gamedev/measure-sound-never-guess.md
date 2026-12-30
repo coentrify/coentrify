@@ -15,6 +15,13 @@ Every sound sits at the right level beside the others.
 - A sound is measured where the director hears it, at the speakers or in a recording's own track, since the path from its source filters it.
 - A measure shows a sound's level, its frequency band and its timing, never how it sounds. A change to how a sound sounds lands as unheard until the director has listened, and its report says so.
 
+## The Mix
+
+- What the player has to hear is named in an order, such as speech, a threat, their own actions, the world and the music. The mix is judged by what stands over what, never by each sound alone.
+- When many sounds play at once, the quietest of the least important give way first.
+- A limiter stands at the output, so a crowded moment never distorts.
+- The mix is measured in a recording of a busy stretch and a quiet one.
+
 ## In A Browser
 
 - A throwaway probe spec taps an analyzer onto everything reaching the speakers.

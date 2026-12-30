@@ -21,6 +21,7 @@ A diff and an audit find what an eye misses in a capture: a point that moved una
 ## The Export Round Trip
 
 - A model build imports the file it exported into the engine, and checks it there: one known dimension at its real size, the pivot at its contact, grip or hinge point, the forward axis, the material slot count, and no black faces.
+- The import is asked for each material's values as the engine holds them: its metalness, its roughness, its transparency and its shader. A value that fell back to a default fails, and the same check runs again after an update of the engine.
 - A wrong scale, pivot or axis passes every capture taken in the modeling tool, so the round trip runs before the first capture in the test world.
 
 ## Related

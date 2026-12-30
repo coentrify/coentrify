@@ -21,6 +21,7 @@ A navigation mesh drawn apart from the level sends a character into a wall or pa
 
 ## The Check
 
+- An enemy is judged by its progress: one that has a way to the player and comes no nearer for a few seconds is stuck, and is logged with its place.
 - A test walks each size class between the level's marked points, and fails on a path that is missing or that crosses where its body cannot pass.
 
 ## Related

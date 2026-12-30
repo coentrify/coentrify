@@ -22,10 +22,13 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 
 ### Design
 
+- [A Game Is Tuned For Its Genre](a-game-is-tuned-for-its-genre.md) - a game starts from its genre's conventions and numbers, and departs from them on purpose, where it is its own
 - [A Goal Is One Simple Step](a-goal-is-one-simple-step.md) - for a game that writes its goals out for the player: one verb and one thing, and the rest is found out in the world
+- [A Level Is Sized By The Body](a-level-is-sized-by-the-body.md) - for a game whose levels a character moves through: sizes from the body, held by code before the art, and dressing that never changes how a level plays
 - [Audience Profile Template](audience-profile-template.md) - who a game is for, by what binds them and how broad or niche they are, never a persona. The profile rules flavors out and favors others
 - [Content Template](content-template.md) - a game's decided content in `docs/content/`, a folder per kind such as characters and questlines: an overview with the kind's fields, and a file per entry that names where it hangs on the skeleton
 - [Dialog Holds No Figures](dialog-holds-no-figures.md) - for dialog: a line gives the feeling of a price or a time, and the screen shows the figure
+- [Every Player Can Play](every-player-can-play.md) - sound that also shows, one table of controls the player can change, larger letters, and settings that hold after a restart
 - [Explain A Refusal, Never Warn](explain-a-refusal-never-warn.md) - the game says why an action does nothing, and leaves what an allowed choice brings to be found out
 - [Game Design Laws](game-design-laws.md) - the generic game design laws as an index. A game's laws doc adopts, leaves out or overrides the generic laws by name
 - [Game Design Laws: Companions](game-design-laws-companions.md) - the characters who stand with the player
@@ -83,8 +86,10 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 
 - [Aim Feel](aim-feel.md) - for a game where the player aims: friction, adhesion and magnetism around the reticle, tuned per weapon and kept subtle
 - [Combat Feel](combat-feel.md) - for a game with close combat: cancels that answer the next press, hits with weight, and a crowd that takes turns
+- [Combat Feel: The Receiving End](combat-feel-the-receiving-end.md) - for a game with combat: each attack shows itself, can be beaten by arithmetic, and says how hard it hit and from where
 - [Driving Feel](driving-feel.md) - for a game with vehicles the player drives: steering that narrows with speed, assists that read intent, and simple collisions
 - [Jump Feel](jump-feel.md) - for a game with a jump: the corrections around a plain gravity jump, in 2D and 3D: variable height, fast fall, apex hang, forgiveness at corners, ledges and walls, and squash and dust, with starting numbers
+- [The View In First Person](the-view-in-first-person.md) - for a game seen through the character's eyes: what is held rides with the view, stands still when the player does, and never touches the lens or a wall
 
 ### Assets And Models
 
@@ -142,6 +147,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 
 ### Engine And Performance
 
+- [A Crash Leaves A Report](a-crash-leaves-a-report.md) - for a game played outside the team: a log as it runs, a next start that notices, a report sent on the player's yes, and a long run that finds leaks
 - [Deterministic Simulation](deterministic-simulation.md) - the simulation plays the same from one seeded scenario: a fixed step, a fixed order, real units near the origin, and a check that runs it twice
 - [Fast By Design](fast-by-design.md) - from the First Playable on, a game is built fast by design: no allocation in the frame loop, data laid out as it is walked, bitmasks for flag sets, a spatial partition, work only on what changed, batched drawing and nothing loaded during play
 - [Fast By Design: Drawing And Loading](fast-by-design-drawing-and-loading.md) - draw calls batched and instanced, the unseen culled, and everything loaded, compiled and converted ahead of play

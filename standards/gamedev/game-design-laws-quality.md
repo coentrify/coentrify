@@ -27,6 +27,9 @@ Rests on: [Cognitive Load](../psychology/cognitive-load.md).
 The game plays the same at 30 frames a second and at 240, and holds its frame rate in its heaviest scene, so how it feels never depends on the machine.
 
 - Movement, timers and cooldowns run per second, never per frame.
+- An ease, a spring or a camera that follows is worked out from the time that passed, never as a fixed share per frame, so it draws the same curve on any machine. A spring stays calm after one long frame.
+- The picture between two physics steps is worked out from both, so a body never jitters on a fast screen.
+- Play and the interface each run on a clock of their own. Hitstop, slow motion and pause touch the clock of play alone.
 - Physics runs on a fixed step, and a fast object is checked along its path, so it never passes through a wall between two frames.
 - A frame keeps within its budget, 16.67 milliseconds at 60 frames a second, in the heaviest scene the game has, measured by its slowest frames, never by the average of an empty level.
 - A frame that misses its budget is found by its timing per system, and fixed where the time goes ([Frame Budget](frame-budget.md)).
