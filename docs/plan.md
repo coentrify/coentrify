@@ -1,6 +1,6 @@
 # Plan
 
-What stands next, after 0.12.10.
+What stands next, after 0.12.11.
 
 ## The Look Back
 
