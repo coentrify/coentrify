@@ -2,14 +2,16 @@
 
 The Tickets Workflow standards: the work tracked in tickets.
 
-- [A Bug Is A Signal](a-bug-is-a-signal.md) - a bug delivers its problem and the tickets that follow, and makes nothing new itself
+- [A Bug Is A Signal](a-bug-is-a-signal.md) - a bug delivers its problem and the tickets that follow, says how its cause is known, and makes nothing new itself
 - [A Builder Starts On A Small Ticket](a-builder-starts-on-a-small-ticket.md) - a larger ticket is cut first or says why it cannot be, and a new wish never joins a ticket at work
 - [A Deciding Ticket Answers One Question](a-deciding-ticket-answers-one-question.md) - a second question becomes a ticket of its own, and a long ticket is first asked whether it holds two
 - [A Round Of Options Is A Ticket](a-round-of-options-is-a-ticket.md) - a small ticket ends in options for the director, and the answer starts the next one, a layer deeper, until every branch reaches its base
+- [A Round Starts From The Newest Version](a-round-starts-from-the-newest-version.md) - a brief names the newest accepted version of each thing in the picture, and a replaced one says so on its own page
 - [A Run Of One Kind](a-run-of-one-kind.md) - many things of one kind are a ticket each, up to ten in a row by one builder, each landing by itself, once the kind is established
 - [A Ticket Has A Size](a-ticket-has-a-size.md) - small, medium or large beside landed tickets, by novelty, complexity, skill and clarity, never in hours, so work far past its normal tries shows early
 - [Advanced Release Workflow](advanced-release-workflow.md) - for a live product, stories land on develop, a release branch is accepted, and main holds only what is live
 - [Agent Roles](agent-roles.md) - the conductor runs the agents, a builder per story until its landing, a docs agent for sweeps and queues, a scout for spikes, a designer before a build, a tester after it. The number of agents follows token and machine capacity. A brief reads like a page, a section per subject. No agent names in the docs
+- [An Ask That Comes Back](an-ask-that-comes-back.md) - a thing asked for twice is found among the tickets, counted by its days and moved up among its equals, with no second ticket
 - [Building A Ticket](building-a-ticket.md) - the builder's page: work comes from the plan only, one ticket in flight. A ticket lands right, solved now, a follow-up only as a split. The Definition of Done: every criterion met and verified, checks green by exit code, proof in the Done part, docs synced, no new debt, own decisions under Veto, a commit of its own
 - [Judgment Is Handed Over Per Kind](judgment-is-handed-over-per-kind.md) - the first of each kind waits for the director's verdict, right guesses of it make a kind's level of design control lighter and a veto takes it back, while what is new, known by or costly to undo is always asked
 - [Making And Using Are Separate Tickets](making-and-using-are-separate-tickets.md) - a new thing, or an addition to one, such as a component, a character or a service, is made alone by a fresh agent, before the ticket that uses it
@@ -33,6 +35,7 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [The Skill Profile](the-skill-profile.md) - what agents do well and badly, a line per kind, and the way it is made: by which model, by a person, found or bought, or always shown to the director
 - [The Skill Profile: What Agents Get Wrong](the-skill-profile-what-agents-get-wrong.md) - what agents do well and badly in any product, a line per kind with the known fault and the way that worked
 - [The Studio](the-studio.md) - one place for what waits for the director to look at, listen to, read, play or record, one entry at a time with its context, the one that sets the most work free first
+- [The Studio: A Fresh Reader](the-studio-a-fresh-reader.md) - an agent that knows nothing of it says what a question asks, why now and what each answer leads to, before the director sees it
 - [The Work Goes On By Itself](the-work-goes-on-by-itself.md) - a go for a goal covers the tickets it needs, a question holds up only what its answer decides, and nobody asks whether to go on
 - [Ticket Template](ticket-template.md) - a ticket is one file of sections that each answer one question. The sections each type carries, the front matter fields, the file layout
 - [What Is Built Next](what-is-built-next.md) - one order for all that waits, read off the tickets by code: a new message is taken in at once and waits its turn, unless the director asks for it now

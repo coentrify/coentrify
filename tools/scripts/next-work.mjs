@@ -11,7 +11,8 @@
 // is done. On the tickets workflow a story waited on holds while a ticket of it with its go is open, or nothing of it is
 // finished. The order: a priority
 // of now that names the director's log entry or a red trunk, a story that has begun, the priority, a bug before the
-// rest, what the most stories wait on, and the oldest go. A ticket that is not small keeps its place and is marked to be cut first.
+// rest, what the most stories wait on, what was asked for on the most days, and the oldest go. A ticket that is not small
+// keeps its place and is marked to be cut first. Landed work with a rework still open is listed apart.
 import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { isFlow, landsFirst, openWork, treeOf } from './flow.mjs';
@@ -43,6 +44,9 @@ function holdersOf(id, all) {
   const open = tickets.filter(({ done, go }) => !done && go).map((ticket) => ticket.id);
   return open.length > 0 || (tickets.length > 0 && !tickets.some(({ done }) => done)) ? open : undefined;
 }
+
+// A ticket that names no entry was asked for once.
+const askedOn = (tickets) => Math.max(1, ...tickets.map((ticket) => ticket.askedOn));
 
 // The first value that tells two places apart decides.
 function byKey({ key: one }, { key: other }) {
@@ -78,7 +82,7 @@ export function workOf(folder, config) {
       name,
       tickets,
       branches: [...new Set(tickets.flatMap(({ id }) => begunOn(config).get(id) ?? []))],
-      key: [best(tickets, rank) === 0 ? 0 : 1, begun.has(name) ? 0 : 1, best(tickets, rank), tickets.some(({ id }) => BUG.test(id)) ? 0 : 1, -waitedOn(name, tickets), best(tickets, ({ since }) => since), name],
+      key: [best(tickets, rank) === 0 ? 0 : 1, begun.has(name) ? 0 : 1, best(tickets, rank), tickets.some(({ id }) => BUG.test(id)) ? 0 : 1, -waitedOn(name, tickets), -askedOn(tickets), best(tickets, ({ since }) => since), name],
     }))
     .toSorted(byKey);
   return { line, held: free.filter(({ waitsOn }) => waitsOn.length > 0) };
@@ -90,11 +94,13 @@ function flowOf(folder, config) {
   const { free, held } = openWork(tree, folder);
   const begun = new Set([...tree.values()].filter(({ done }) => done).map(({ line }) => line.at(-1)));
   const line = free
+    // A part is asked for with the ask it stands under.
+    .map((ticket) => ({ ...ticket, askedOn: askedOn(ticket.line.map((id) => tree.get(id))) }))
     .map((ticket) => ({
       name: ticket.id,
       tickets: [ticket],
       branches: begunOn(config).get(ticket.id) ?? [],
-      key: [rank(ticket) === 0 ? 0 : 1, begun.has(ticket.line.at(-1)) ? 0 : 1, rank(ticket), BUG.test(ticket.id) ? 0 : 1, -ticket.setsFree.length, ticket.since, ticket.id],
+      key: [rank(ticket) === 0 ? 0 : 1, begun.has(ticket.line.at(-1)) ? 0 : 1, rank(ticket), BUG.test(ticket.id) ? 0 : 1, -ticket.setsFree.length, -ticket.askedOn, ticket.since, ticket.id],
     }))
     .toSorted(byKey);
   const nameOf = (id) => (tree.get(id)?.done ? `${id} (the director)` : id);
@@ -112,11 +118,18 @@ function heldLineOf({ name, tickets, waitsOn }) {
   return `- ${name}${count}: waits on ${why.join(', ')}`;
 }
 
+// What came back after it was done: each landed ticket with its reworks still open.
+export function cameBackOf(folder) {
+  const open = ticketsWith('rework: *[A-Z]+-[0-9]+', folder).filter(({ archived, done }) => !archived && !done);
+  return [...Map.groupBy(open, ({ rework }) => rework)].map(([id, tickets]) => ({ id, tickets: tickets.map((ticket) => ticket.id) }));
+}
+
 // The line that shows one place in the order.
 export function lineOf({ name, tickets, branches }, index) {
   const notes = [
     ...(tickets.length > 1 || tickets[0].id !== name ? [tickets.map(({ id }) => id).join(', ')] : []),
     ...(tickets.some(isLarge) ? [`cut it first: ${tickets.filter(isLarge).map(({ id, size }) => `${id} is ${size ?? 'of no size'}`).join(', ')}`] : []),
+    ...(askedOn(tickets) > 1 ? [`asked on ${askedOn(tickets)} days`] : []),
     ...(branches.length > 0 ? [`begun on ${branches.join(', ')}`] : []),
     ...tickets.filter(isBareNow).map(({ id }) => `${id} says now and names no log entry of the director's`),
   ];
@@ -125,12 +138,15 @@ export function lineOf({ name, tickets, branches }, index) {
 
 if (isEntryPoint(import.meta.url)) {
   const config = existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {};
-  const { line, held } = workOf(`${config.folders?.docs ?? 'docs'}/development`, config);
+  const folder = `${config.folders?.docs ?? 'docs'}/development`;
+  const { line, held } = workOf(folder, config);
+  const cameBack = cameBackOf(folder);
   const found = landsFirst(config);
   const parts = [
     ...(found.length > 0 ? [`Lands first:\n${list(found)}`] : []),
     ...(line.length > 0 ? [line.map(lineOf).join('\n')] : []),
     ...(held.length > 0 ? [`Held back:\n${held.map(heldLineOf).join('\n')}`] : []),
+    ...(cameBack.length > 0 ? [`Came back after it was done:\n${cameBack.map(({ id, tickets }) => `- ${id}: ${tickets.join(', ')}`).join('\n')}`] : []),
   ];
   console.log(parts.join('\n\n') || 'Nothing with its go waits for a builder.');
 }

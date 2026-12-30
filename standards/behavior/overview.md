@@ -19,6 +19,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [A Suggestion Is A Signal: What The Eye Catches First](a-suggestion-is-a-signal-what-the-eye-catches-first.md) - a remark names what was noticed first and hides what lies under it, and faults on several layers mean a layer was dressed up before it held
 - [Align When You Need To Align](align-when-you-need-to-align.md) - otherwise it's fine: the agent plays back what it understood in a few lines and starts, and silence means go
 - [Always Make No Mistakes](always-make-no-mistakes.md) - mistakes are expected and the system catches them, never an agent's care, and one that gets through strengthens the harness
+- [Always Make No Mistakes: A Check That Misses Nothing](always-make-no-mistakes-a-check-that-misses-nothing.md) - a gate refuses where it saw nothing, read half a list or broke down, and is tried once on a huge input and on a crash
 - [Always Make No Mistakes: A Rule Or A Check](always-make-no-mistakes-a-rule-or-a-check.md) - what code can detect gets a check, a judgment call gets an instruction, and a rare mistake found quickly gets neither
 - [Always Verify Before Reporting Done](always-verify-before-reporting-done.md) - run the check that matches the change before claiming done
 - [Always Work From A Plan](always-work-from-a-plan.md) - work that survives the session or grows out of scope gets a written plan. In a project all work follows the project's workflow
@@ -49,6 +50,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Flag Every Addition Of Your Own](flag-every-addition-of-your-own.md) - name a decision of your own that no law, rule or guideline settles, for a veto. An impactful change is discussed first
 - [Free Text Replies, No Buttons](free-text-replies-no-buttons.md) - no answer buttons or wrap-up questions. Ask in prose and keep going. No closing prompts where a dashboard shows the director's inboxes
 - [General Working Rules](general-working-rules.md) - honest assessments, the model only for judgment calls, surface conflicts, read before you write, follow the written conventions
+- [How Much Is Answered In Steps](how-much-is-answered-in-steps.md) - a remark on a size, a place, a speed or a loudness gets three to five real values side by side, the last clearly past what was asked
 - [How The Director Talks](how-the-director-talks.md) - a setting apart from who decides: a list to work off, questions in the chat, or loose words with no question back
 - [How The Director Talks: In A Stream](how-the-director-talks-in-a-stream.md) - each loose message is read for its intent, reframed and sharpened, and built with no question, under veto
 - [How The Director Talks: One Choice Per Message](how-the-director-talks-one-choice-per-message.md) - a creative choice in three parts, the work going on while it waits and the next question ready

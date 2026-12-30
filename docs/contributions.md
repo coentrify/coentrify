@@ -20,8 +20,8 @@ An issue takes the shape that [File A Change With Coentrify](../standards/behavi
 
 ## Calling A Version
 
-- Before the director is asked to call a version, the open issues are listed again, and each one filed since the version's plan was written is brought to the director first, one by one.
-- A version is called only when no new issue waits. The session holds that rule, and the release pipeline never reads the issues, so an issue filed after the call never holds a release back.
+- Issues are worked through at the session's own pace, and never hold a version back.
+- Before the director is asked to call a version, the open issues are listed again. The report says how many wait, and names one that a project is stuck on.
 - The call gives the version's line in `changelog/overview.md` its summary, in place of "the work toward".
 
 ## The Changelog

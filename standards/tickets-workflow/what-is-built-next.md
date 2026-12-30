@@ -26,7 +26,8 @@ Finished work lands before any of it ([Ready Work Goes First](ready-work-goes-fi
 3. The director's priority: high, medium where none is given, low.
 4. What is broken, before what is new ([Stabilize Before Adding](stabilize-before-adding.md)).
 5. What the most stories wait on, such as a base or a system.
-6. The oldest go.
+6. What the director asked for on the most days ([An Ask That Comes Back](an-ask-that-comes-back.md)).
+7. The oldest go.
 
 - A story stands in line once, by the best of its tickets.
 - The first in line that is not small keeps its place, and cutting it is the next work.
@@ -52,5 +53,6 @@ A shop has its payment page half built, a wrong total filed yesterday and a sear
 ## Related
 
 - [The Conductor](the-conductor.md)
+- [An Ask That Comes Back](an-ask-that-comes-back.md)
 - [Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md)
 - [One Thing At A Time](../behavior/one-thing-at-a-time.md)

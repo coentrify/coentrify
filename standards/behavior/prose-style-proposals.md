@@ -11,7 +11,7 @@ A clipped phrase such as "the run, at the filler" passes every check of style, s
 - A sentence names who acts and what they do: "a user adds water before filling the jars", never "water: the run, at the filler".
 - A project's own word is used only where the sentence shows what the word means.
 - A table holds values that are compared, such as sizes and prices. Ideas and options stand in sentences.
-- The test: somebody who knows the product and not the conversation reads the text once, and says what a user would do.
+- The test: somebody who knows the product and not the conversation reads the text once, and says what a user would do. An agent with no part in the work takes that place ([The Studio: A Fresh Reader](../tickets-workflow/the-studio-a-fresh-reader.md)).
 
 ## Related
 

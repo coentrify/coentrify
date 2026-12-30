@@ -8,11 +8,7 @@ What the spec says and what the tests verify should be easy to check against eac
 
 ## User Routes Only
 
-- An e2e case walks a route the user can take:
-  - In an app, a sign-in or a search.
-  - In a game, a new game or a continue.
-- A developer tool, such as a debug panel or a seed endpoint, may seed the state a case starts from. A tool's own routes (a jump, a scenario, a reset) are never the flow under test.
-- A bug only a tool can reach belongs to the tool and gets a unit test of the tool.
+An e2e case walks a route the user can take, and a state it seeds is entered once the user's own way ([User Routes Only](../tests/user-routes-only.md)).
 
 ## File And Describe
 
@@ -57,5 +53,6 @@ The test title is the use-case name, as its spec's heading has it: no "happy pat
 
 ## Related
 
+- [User Routes Only](../tests/user-routes-only.md)
 - [No Magic Values](../typescript/no-magic-values.md)
 - [Always Add Explicit Types](../typescript/always-add-explicit-types.md)

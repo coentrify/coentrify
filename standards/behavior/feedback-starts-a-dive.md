@@ -10,7 +10,7 @@ A new version within minutes looks like good service, and moves the thinking to 
 
 - A label, a color or a wrong sound needs no dive, and becomes a small ticket with a place in line ([What Is Built Next](../tickets-workflow/what-is-built-next.md)).
 - A remark on how something is told, works or feels starts a dive.
-- A small remark that comes back a second time starts one too.
+- A small remark that comes back a second time starts one too, and Next Work shows which did ([An Ask That Comes Back](../tickets-workflow/an-ask-that-comes-back.md)).
 
 ## The Reply
 

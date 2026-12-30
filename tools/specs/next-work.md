@@ -22,6 +22,8 @@ The base script that prints the work that waits for a builder in the order it is
 
 - Finished work that waits to land stands above the line under Lands First, each branch with its tickets ([Ready Work Gate](ready-work-gate.md#what-waits)).
 - Work with its go that waits on something stands under the line under Held Back, with the number of its tickets, what it waits on and the open tickets there.
+- A landed ticket with an open ticket that names it under `rework` stands last, under Came Back After It Was Done, with each of those tickets ([An Ask That Comes Back](../../standards/tickets-workflow/an-ask-that-comes-back.md)).
+- A place in the line whose ticket was asked for on two days or more says so, such as `asked on 3 days`.
 
 ## The Time It Takes
 
@@ -36,6 +38,7 @@ The base script that prints the work that waits for a builder in the order it is
 - The priority, medium where none is given.
 - A story with a bug, before the rest.
 - What the most stories wait on.
+- What the director asked for on the most days, by the log entries under Source. Two entries of one day count once, a ticket with no entry counts as asked once, and an entry named anywhere else on the page counts for nothing.
 - The oldest go, by the log entry in the `go` field.
 - A `now` that names no log entry counts as none, and the line says so.
 - A ticket that is not small and does not say why keeps its place, marked `cut it first`.
@@ -45,6 +48,10 @@ The base script that prints the work that waits for a builder in the order it is
 - Three tickets come in the order of their go, the newest last.
 - A `now` with its entry comes first, then high, no priority and low. A bare `now` changes nothing and is named.
 - A bug comes before a feature with the same go, and a story another one waits on before one nobody waits on.
+- Of two tickets of one priority, the one asked for on three days comes before the older one asked for once, and after one of high priority.
+- Two entries of one day change nothing, and neither does an entry named under Context.
+- A story counts the days of the ticket asked for most.
+- A landed ticket is listed apart with its two open reworks, and is gone from the list once they are done.
 - A story with two tickets stands once, by the better priority, and names both.
 - A ticket at a builder, finished, aside, with no go or with a question is left out.
 - A story comes free once its blocker is finished on the trunk, also where a rework of the blocker is open. A blocker finished on its branch alone still holds the story.

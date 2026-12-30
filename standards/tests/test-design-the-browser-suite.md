@@ -10,7 +10,7 @@ A browser case costs the most to run, so a suite that leans on it grows slow, an
 
 - A suite is as fast as what it must check allows, and checks only what needs checking.
 - Most checks stand in unit tests, the look in story tests, and the browser suite checks only what needs the running product, such as input, a flow between stages, timing or sound.
-- A browser case reaches its moment by seeded state, and walks there only where the walk is what it checks.
+- A browser case reaches its moment by seeded state, and walks there only where the walk is what it checks. One case walks into each state that others seed ([User Routes Only](user-routes-only.md)).
 - A filing's Check that proposes a browser case names what in it needs the running product.
 
 ## The Time Budget

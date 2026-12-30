@@ -20,6 +20,7 @@ A value within reach gets tuned round after round, while the fault sits somewher
 
 ## Related
 
+- [A Bug Is A Signal](../tickets-workflow/a-bug-is-a-signal.md)
 - [Fix The Root Cause](fix-the-root-cause.md)
 - [A Suggestion Is A Signal](a-suggestion-is-a-signal.md)
 - [Profile Before Optimizing](../gamedev/profile-before-optimizing.md)

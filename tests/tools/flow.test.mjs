@@ -68,6 +68,13 @@ test('a ticket takes the priority of what it stands under, and its own goes firs
   assert.deepEqual(order(), ['FEAT-2', 'FEAT-4', 'FEAT-3']);
 });
 
+test('a part counts the days its ask was asked for', () => {
+  const asked = '## Source\n\n- [One](/records/log/2026-10-22#0900)\n- [Two](/records/log/2026-10-24#1100)\n';
+  setUp({ 'FEAT-1': { go: '2026-10-20#0900' }, 'FEAT-2': { go: '2026-10-22#0900', body: asked }, 'FEAT-3': { parent: 'FEAT-2' } });
+  const output = run('next-work.mjs');
+  assert.match(output, /1\. FEAT-3 - asked on 2 days\n2\. FEAT-1$/m);
+});
+
 test('an ask that has begun is finished before a new one', () => {
   setUp({ 'FEAT-1': { go: '2026-10-20#0900' }, 'FEAT-2': { go: GO }, 'FEAT-3': { parent: 'FEAT-2', body: DONE }, 'FEAT-4': { parent: 'FEAT-2' } });
   assert.deepEqual(order(), ['FEAT-4', 'FEAT-1']);
@@ -140,10 +147,12 @@ test('an ask with parts is small once they are done, whatever its size says', ()
   assert.match(next(), /2\. FEAT-3.*cut it first/);
 });
 
+const READ = '"The entry asks for one of three emblems. The door is made next and carries it. Each letter gives the door that emblem."';
+
 test('the studio shows one entry, the one that sets the most free, and how many come after', () => {
   setUp({
-    'FEAT-1': { go: GO }, 'FEAT-2': { parent: 'FEAT-1', asks: 'pick', body: SHOWN },
-    'FEAT-3': { go: '2026-10-20#0900', asks: 'look', body: SHOWN }, 'FEAT-4': { go: GO, body: '## Question\n\nDay or night?' },
+    'FEAT-1': { go: GO }, 'FEAT-2': { parent: 'FEAT-1', asks: 'pick', body: SHOWN, read: READ },
+    'FEAT-3': { go: '2026-10-20#0900', asks: 'look', body: SHOWN }, 'FEAT-4': { go: GO, body: '## Question\n\nDay or night?', read: READ },
   });
   const output = run('studio.mjs');
   assert.match(output, /^FEAT-2 - Name Of FEAT-2 - pick\n/);
@@ -164,6 +173,33 @@ test('the studio refuses an entry that shows nothing, and one that asks for some
   assert.equal(status, 1);
   assert.match(output, /FEAT-2.*For The Director/);
   assert.match(output, /FEAT-3.*ponder/);
+});
+
+test('the studio refuses an entry work waits for that no fresh reader has read, and asks no reader for a look', () => {
+  setUp({
+    'FEAT-1': { go: GO, body: '## Question\n\nDay or night?', read: '"It asks for a time of day. I cannot tell why."' },
+    'FEAT-2': { go: GO, asks: 'pick', body: SHOWN }, 'FEAT-3': { go: GO, asks: 'pick', body: SHOWN, read: READ }, 'FEAT-4': { go: GO, asks: 'look', body: SHOWN },
+  });
+  const { status, output } = project.run('studio.mjs');
+  assert.equal(status, 1);
+  assert.match(output, /FEAT-1 holds work back.*"read"/);
+  assert.match(output, /FEAT-2 holds work back/);
+  assert.doesNotMatch(output, /FEAT-3|FEAT-4/);
+});
+
+test('the studio refuses an entry made from a version that was replaced or is gone', () => {
+  const shown = { go: GO, asks: 'look', body: SHOWN };
+  setUp({
+    'FEAT-1': { ...shown, from: 'docs/design/header.md, docs/design/footer.md' }, 'FEAT-2': { ...shown, from: 'docs/design/old-header.md' }, 'FEAT-3': { ...shown, from: 'docs/design/gone.md' },
+  });
+  project.write('docs/design/header.md', '# Header\n\nThe header of every page.\n\n## History\n\nReplaced by nothing so far.\n');
+  project.write('docs/design/footer.md', '# Footer\n');
+  project.write('docs/design/old-header.md', '# Old Header\n\nReplaced by [Header](header.md)\n');
+  const { status, output } = project.run('studio.mjs');
+  assert.equal(status, 1);
+  assert.match(output, /FEAT-2 was made from docs\/design\/old-header\.md, whose page says "Replaced by \[Header\]\(header\.md\)"/);
+  assert.match(output, /FEAT-3 was made from docs\/design\/gone\.md, which does not exist/);
+  assert.doesNotMatch(output, /FEAT-1/);
 });
 
 test('a commit takes the id of the ticket its archived tickets stand under', () => {

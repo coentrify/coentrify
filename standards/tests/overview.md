@@ -13,6 +13,7 @@ The Tests standards: test design.
 - [Realistic Test Data Variance](realistic-test-data-variance.md) - seeds vary every dimension a feature acts on
 - [Seed Surfaces Every State On Page 1](seed-surfaces-every-state-on-page-1.md) - the seed's first page shows every state a test names
 - [Test Design](test-design.md) - a test profile per app-shield layer, independent tests, every case catching what no other does, one mock layer
+- [Test Design: A Miss Teaches The Pick](test-design-a-miss-teaches-the-pick.md) - a check that turns red on main outside the pick is traced to its landing, and the pair is picked from then on
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md) - each case catches what no other does, passes a change to the internals and fails a change to the behavior, runs once and checks a line
 - [Test Design: Picking Inside A File](test-design-picking-inside-a-file.md) - a change no check reads picks nothing: a comment, a blank line, or a settings key no check reads
 - [Test Design: Picking Inside A List](test-design-picking-inside-a-list.md) - a changed entry of a shared list asks for its own checks, never for those of the whole list
@@ -40,3 +41,4 @@ The Tests standards: test design.
 - [The Thought Walk: The Screen](the-thought-walk-the-screen.md) - a cold player plays the running product by its picture alone, through real inputs
 - [The Thought Walk: The World](the-thought-walk-the-world.md) - the text of the design, a graph of one part or the build, which never hints and names what the design leaves open
 - [The Thought Walk: Two Reports](the-thought-walk-two-reports.md) - what happened and what it may mean are told apart, and nothing is a full answer to a signal
+- [User Routes Only](user-routes-only.md) - a case walks a route the user can take, and a state set up by a shortcut is also entered once the user's own way

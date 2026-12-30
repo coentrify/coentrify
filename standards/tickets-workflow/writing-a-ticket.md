@@ -23,6 +23,7 @@ A builder can build from the ticket alone.
 - A ticket with its Done part, one held by a `## Question`, a `## To Refine` or a workshop mark, and an archived ticket pass the commit hook.
 - The summary, Why, Current Situation, Acceptance Criteria and Source always hold a real answer.
 - History stays behind the Source link.
+- A fact copied from an older ticket or a page links it, so the builder can look whether it still holds.
 - Every check runs on every ticket. An answer is never skipped because the tickets before it had the same one.
 - Past about 300 words before Done a ticket counts as long, headings and the dash of an empty section not counted, and the agent grooming it ([Agent Roles](agent-roles.md)) trims it unless the length is necessary. A ticket kept long carries `long: true`, which a hygiene check requires. A long ticket never loses an important point, and never splits for its length alone, only where it answers two questions ([A Deciding Ticket Answers One Question](a-deciding-ticket-answers-one-question.md)).
 - The check's failure names this standard, and says to trim the fluff, the repetition and the fuzzy wording, to mark the ticket `long: true` where every point is needed, and never to cut a point, its meaning or its intent ([Prose Style](../behavior/prose-style.md#length)).

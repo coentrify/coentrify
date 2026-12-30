@@ -24,6 +24,7 @@ A step up in a game has to grow with the numbers it stands beside, or the player
 - [Earned Progress](../gamedev/game-design-laws-progress.md#earned-progress) - an upgrade is felt in play
 - [Cadence](../gamedev/game-design-laws-progress.md#cadence) - each reward comes bigger to land the same
 - [Stats](../gamedev/game-flavors-power.md#stats) - a point means less at level forty than at level two
+- [How Much Is Answered In Steps](../behavior/how-much-is-answered-in-steps.md) - a step is a share of the value, so it can be seen
 - [What Keeps The Player Going](../gamedev/incremental-pacing-what-keeps-the-player-going.md) - an upgrade grows with the numbers around it
 
 ## Related

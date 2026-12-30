@@ -84,8 +84,10 @@ A role is what an agent knows, what it may decide and whom it answers to. "You a
 - A hand-over between agents stands in the ticket's own sections on the branch, and the trunk's copy of the ticket names the branch ([The Conductor](the-conductor.md#the-words-to-stop)). A scratchpad, a temp folder or a notes file outside git holds temporary data alone, since the next agent and the director cannot find it.
 - A brief never asks for commit hashes in a Done part ([The Done Part](the-done-part.md)).
 - The director's words and the conductor's own calls are kept apart in the brief ([Docs State Knowledge](../docs/docs-state-knowledge.md)).
-- A remark of the director's on something shown is briefed with its limit: how far it goes and what stays as it is, as the conductor reads it. "Rougher" alone comes back rough everywhere, and "rougher at the edges, the face as it is" does not.
+- A remark of the director's on something shown is briefed with its limit: how far it goes and what stays as it is, as the conductor reads it. A remark on how much is answered with a row of steps instead ([How Much Is Answered In Steps](../behavior/how-much-is-answered-in-steps.md)). "Rougher" alone comes back rough everywhere, and "rougher at the edges, the face as it is" does not.
 - What the director liked already is listed in the brief of the next round as fixed.
+- The newest accepted version of each thing in a picture is named by its address, with the date of the director's last word on it ([A Round Starts From The Newest Version](a-round-starts-from-the-newest-version.md)).
+- A cause the brief gives says how it is known ([A Bug Is A Signal](a-bug-is-a-signal.md#the-cause)).
 - The director's reference pictures reach the agent as files, each saved as a reference picture of its asset or at a path the brief names, since a description carries the describer's reading, and its errors, into the work ([Asset Layers: Parts And Stand-Ins](../gamedev/asset-layers-parts-and-stand-ins.md#a-real-world-object)). A description in words stands in for no picture.
 - A picture the chat holds no file of is asked from the director as a file, once.
 - A web reference, such as a font, reaches the agent as a saved capture of what it shows.

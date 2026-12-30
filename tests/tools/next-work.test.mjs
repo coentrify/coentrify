@@ -120,6 +120,43 @@ test('a story that has begun comes before a new one of a higher priority, and af
   assert.deepEqual(order(), ['HEAL-4', 'STORY-1', 'FEAT-3']);
 });
 
+const asked = (...entries) => `## Source\n\n${entries.map((entry) => `- [The entry](/records/log/${entry})`).join('\n')}`;
+
+test('of one priority, the ticket asked for on more days comes before the oldest go, and says so', () => {
+  setUp({
+    'FEAT-1': { go: '2026-10-20#0900', body: asked('2026-10-20#0900') },
+    'FEAT-2': { go: '2026-10-22#0900', body: asked('2026-10-22#0900', '2026-10-24#1100', '2026-10-27#1530') },
+    'FEAT-3': { go: '2026-10-25#0900', priority: 'high' },
+  });
+  assert.deepEqual(order(), ['FEAT-3', 'FEAT-2', 'FEAT-1']);
+  assert.match(next(), /FEAT-2 - asked on 3 days/);
+  assert.doesNotMatch(next(), /FEAT-1 - asked/);
+});
+
+test('two asks on one day count once, and an entry named outside the Source counts for nothing', () => {
+  setUp({
+    'FEAT-1': { go: '2026-10-20#0900' },
+    'FEAT-2': { go: '2026-10-22#0900', body: `## Context\n\n[An older talk](/records/log/2026-10-01#0900)\n\n${asked('2026-10-22#0900', '2026-10-22#1700')}` },
+  });
+  assert.deepEqual(order(), ['FEAT-1', 'FEAT-2']);
+  assert.doesNotMatch(next(), /asked on/);
+});
+
+test('a story stands by the ticket of it that was asked for on the most days', () => {
+  setUp({
+    'FEAT-1': { go: '2026-10-20#0900' },
+    'FEAT-2': { story: 'STORY-1', go: '2026-10-22#0900', body: asked('2026-10-22#0900', '2026-10-24#1100') }, 'FEAT-3': { story: 'STORY-1', go: '2026-10-22#0900' },
+  });
+  assert.deepEqual(order(), ['STORY-1', 'FEAT-1']);
+  assert.match(next(), /STORY-1 - FEAT-2, FEAT-3 - asked on 2 days/);
+});
+
+test('what comes back after it was done is listed apart, until its rework is done too', () => {
+  setUp({ 'FEAT-1': { body: DONE }, 'BUG-2': { rework: 'FEAT-1' }, 'BUG-3': { rework: 'FEAT-1', go: '' }, 'FEAT-4': { body: DONE }, 'BUG-5': { rework: 'FEAT-4', body: DONE } });
+  assert.match(next(), /Came back after it was done:\n- FEAT-1: BUG-2, BUG-3$/m);
+  assert.doesNotMatch(next(), /FEAT-4/);
+});
+
 test('a rework left open holds no story that waits on the reworked one', () => {
   setUp({
     'FEAT-1': { story: 'STORY-3', body: DONE }, 'FEAT-2': { story: 'STORY-3', rework: 'FEAT-1', go: '' }, 'FEAT-6': { story: 'STORY-2' },

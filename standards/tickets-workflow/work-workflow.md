@@ -14,6 +14,7 @@ Every message from the director runs through these steps before any work on it s
 
 - Log the message first ([Request Log](../records/request-log.md)).
 - Split the message into units: one unit is one thing to do, to decide or to remember. Each unit of work goes straight into a ticket, which links its log entry under Source. Nothing sits between the log and the tickets.
+- Search the tickets for each unit before filing it. A thing asked for before goes to the ticket it has ([An Ask That Comes Back](an-ask-that-comes-back.md)).
 - Classify every unit in the same pass ([Classifying A Unit](#classifying-a-unit)).
 - Work out the need behind each unit of work ([The Ask Is Worked Out First](../behavior/the-ask-is-worked-out-first.md)), and turn it into a ticket that meets the Definition of Ready. A unit that needs no explanation becomes a short ticket, its empty sections `` `-` ``. A ticket holds the director's words parsed, never extended ([Docs Hold Only What The Director Decided](../behavior/docs-hold-only-what-the-director-decided.md)). A unit that cannot be made ready yet becomes a ticket all the same, with its question.
 - Work the director wants now, however small or urgent, still gets its ticket first, and takes its place in line ([What Is Built Next](what-is-built-next.md)).

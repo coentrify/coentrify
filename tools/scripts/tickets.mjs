@@ -10,6 +10,7 @@ const HELD = /^## (?:Question|To Refine)[ \t]*$/m;
 export const PARENT = new RegExp(`^(?:${PARENT_PREFIXES.join('|')})-`);
 const PARENT_ID = `id: *(${PARENT_PREFIXES.join('|')})-[0-9]+`;
 const EMPTY = /^[\s`-]*$/;
+const LOG_DAY = /\b\d{4}-\d{2}-\d{2}(?=#\d{4}\b)/g;
 const HEADINGS = /^#+ .*$/gm;
 const SMALL = /^['"]?small\b/i;
 const PATIENCE = 3000;
@@ -31,6 +32,9 @@ export const lines = (text) => text.split('\n').filter(Boolean);
 // What the Depends On of a page names.
 export const dependsOn = (text) => [...new Set(text.split(/^## Depends On[ \t]*$/m)[1]?.split(/^## /m)[0].match(ANY_ID) ?? [])];
 
+// The days on which the director asked for it, read off the log entries under Source.
+const daysOf = (text) => new Set(text.split(/^## Source[ \t]*$/m)[1]?.split(/^## /m)[0].match(LOG_DAY)).size;
+
 export function ticketOf(text) {
   const front = text.match(FRONT)?.[1] ?? '';
   const field = (name) => front.match(new RegExp(`^${name}:[ \\t]*(.*)$`, 'm'))?.[1].trim() || undefined;
@@ -38,7 +42,7 @@ export function ticketOf(text) {
   const done = text.split(/^## Done[ \t]*$/m)[1]?.split(/^## /m)[0] ?? '';
   const proof = done.split(/^### Proof[ \t]*$/m)[1]?.split(/^### /m)[0] ?? '';
   return id !== undefined && ID.test(id) && !PARENT.test(id)
-    ? { id, parent: field('parent') ?? field('story'), story: field('story') ?? field('parent'), asks: field('asks')?.split(/[\s,]/)[0], answer: field('answer'), size: field('size'), go: field('go') !== undefined, aside: field('aside') !== undefined, agent: field('agent')?.split(/\s/)[0], priority: field('priority'), rework: field('rework') !== undefined,
+    ? { id, parent: field('parent') ?? field('story'), story: field('story') ?? field('parent'), asks: field('asks')?.split(/[\s,]/)[0], answer: field('answer'), size: field('size'), go: field('go') !== undefined, aside: field('aside') !== undefined, agent: field('agent')?.split(/\s/)[0], priority: field('priority'), rework: field('rework'), read: field('read'), from: field('from'), askedOn: daysOf(text),
         since: field('go') ?? '', isHeld: HELD.test(text), dependsOn: dependsOn(text), done: !EMPTY.test(proof), isWritten: !EMPTY.test(done.replace(HEADINGS, '')) }
     : undefined;
 }

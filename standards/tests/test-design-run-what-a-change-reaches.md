@@ -44,10 +44,12 @@ Builders working at once wait on slow checks that start the whole product, such 
 
 - Every check runs on main's last commit on a schedule of its own, the net under the picking.
 - A check that fails there is filed as a bug at once, once, and never a second time while the first stays open.
+- A break the pick left out teaches the pick that pair ([A Miss Teaches The Pick](test-design-a-miss-teaches-the-pick.md)).
 
 ## Related
 
 - [Test Design](test-design.md)
+- [Test Design: A Miss Teaches The Pick](test-design-a-miss-teaches-the-pick.md)
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)
 - [Parallel Agents](../tooling/parallel-agents.md)
 - [Landing](../../tools/specs/landing.md)

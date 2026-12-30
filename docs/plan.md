@@ -2,11 +2,9 @@
 
 What stands next, after 0.12.7.
 
-## The Filings Toward 0.12.8
+## The Look Back
 
-- Taken one by one, the ones that stop something first. Each leaves this list with its commit.
-- [578](https://github.com/coentrify/coentrify/issues/578) and [579](https://github.com/coentrify/coentrify/issues/579) change when a look back is asked for, and go to the director as one.
-- Still to take: 580 to 590.
+- [578](https://github.com/coentrify/coentrify/issues/578) and [579](https://github.com/coentrify/coentrify/issues/579) change when a look back is asked for and what it leaves behind, and wait on the director as one.
 
 ## Launch Strategy
 
@@ -28,6 +26,8 @@ The last page of the psychology sweep waits on a call of the director's: whether
 - A bug's branch that adds a new asset, a new component or a page of its kind is refused, with the hint to give the new thing a ticket.
 - The landing script names a long check run under way on another branch before it lands one.
 - A base script ranks the files by how often they changed times how long the checks they picked ran.
+- A base script holds the rows of a ticket that clears a dump against the lines its commit takes off: a line with no row, words that do not stand on the page named, and a replacement older than the idea ([585](https://github.com/coentrify/coentrify/issues/585)).
+- A base script refuses a cause in an open bug with no word on how it is known, so no project builds that check by hand ([590](https://github.com/coentrify/coentrify/issues/590)).
 
 ## The Thought Walk
 

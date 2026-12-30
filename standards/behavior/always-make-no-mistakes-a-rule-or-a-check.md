@@ -11,18 +11,12 @@ A check holds every time and an instruction only guides, and both cost something
 - A judgment call gets an instruction, since prevention is cheaper.
 - A mistake code can detect gets a check first, with the instruction beside it, since nothing fails when an agent skips an instruction ([Use The Model Only For Judgment Calls](general-working-rules.md#use-the-model-only-for-judgment-calls)).
 - An instruction that is easy to get wrong gets a check beside it.
+- A check is built so that it cannot pass on nothing ([A Check That Misses Nothing](always-make-no-mistakes-a-check-that-misses-nothing.md)).
 - A check's failure names its standard and the fix the standard asks for, never the limit alone. An agent reads a failure as an order, and takes the quickest way to pass.
 - The harness change is judged outside the context of the task at hand, the way `healing` in `coentrify.json` says.
 - Automatic, the default: a subagent makes the change, its entry in the [Healing Log](../records/healing-log.md) lands with the turn's records, and the report names it for a veto.
 - Review: the change is filed in the project's workflow, like any other ticket, for the director.
 - A sub-agent never heals on its own: it tells its conductor, who starts the healing subagent or files the change under review.
-
-## A Check That Misses Nothing
-
-- A gate names what it needs to have seen, and refuses on a missing run as it does on a failed one, since an empty list of failures looks the same for a clean run and for none. The gate's test holds an empty record and a run stopped halfway.
-- A gate is tried once on an input far larger than usual, and once on a crash of its own. A gate that breaks down refuses what it guards, or says so to somebody, since a hook that fails lets everything pass in silence.
-- A check that reads a list kept by hand compares the list with the set it stands for, read at its source, and fails on a member the list leaves out. One left out on purpose stands in the list with its reason.
-- Before a gate is built, its ticket names every command that refuses until the gated action is done. The gate lets the action through where one of them asks for it, with a test per pair.
 
 ## The Cost Of A Rule
 
@@ -45,4 +39,5 @@ A rule is kept on a judgment that it would have caught the mistake. The work aft
 ## Related
 
 - [Always Make No Mistakes](always-make-no-mistakes.md)
+- [Always Make No Mistakes: A Check That Misses Nothing](always-make-no-mistakes-a-check-that-misses-nothing.md)
 - [Healing Log](../records/healing-log.md)

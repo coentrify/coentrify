@@ -24,6 +24,7 @@ A tester who knows that hair comes out as wood asks before the director does.
 | Layout | poor | too large and too far apart | walking time as a criterion, and the map shown before the build |
 | Terrain and water | fair | shapes too regular, a ground blurry or too detailed | real land as the reference, judged at eye height |
 | Roads and paths | fair | the edge, the joins and the ends | each end walked |
+| Heights in first person | poor | right by the measure and low to the eye, work tables most of all | judged through the player's camera, one height per use ([Judged At The Eye](asset-layers-parts-and-stand-ins.md#judged-at-the-eye)) |
 | Signs and decor | fair | parts miss each other, or float above the ground | each joint and each foot seen up close |
 | Trees and plants | good | leaves in the air | from photos of the real tree, its crown one mass |
 | Sky and light | good | shadows and rain that flicker | judged in motion, on a slow machine too |

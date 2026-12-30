@@ -20,6 +20,7 @@ The UI standards: components and styling.
 - [UI Library Is Domain-Agnostic](ui-library-is-domain-agnostic.md) - ui stays domain-agnostic, and domain maps live in the app layer
 - [UI Refactor: Preserve, Don't Redesign](ui-refactor-preserve-dont-redesign.md) - a ui extraction looks exactly as before, and differences become variants
 - [UI Styleguide](ui-styleguide.md) - every workspace with a ui layer gets a styleguide with variants and a testbox
+- [UI Styleguide: The Sweep](ui-styleguide-the-sweep.md) - every component and view is measured at its longest, emptiest and smallest, and fails on what is covered or cut
 - [UI Variants By Function, Not By Color](ui-variants-by-function-not-by-color.md) - variant inputs are named by function, not color
 - [Validation Errors Fire On Submit](validation-errors-fire-on-submit.md) - submit reveals validation errors from any gesture
 - [Visual Grouping](visual-grouping.md) - a screen groups by spacing, likeness, regions, lines and shared motion, and what matters stands out as figure

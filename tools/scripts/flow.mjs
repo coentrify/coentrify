@@ -8,7 +8,7 @@ import { git, isFinished, isSmall, ticketsWith, waiting, waitsOf } from './ticke
 export const FLOW = 'flow';
 export const isFlow = ({ workflow }) => workflow === FLOW;
 // What the director is asked for. The first two hold what rests on the ticket until the answer.
-const HOLDING = ['pick', 'record'];
+export const HOLDING = ['pick', 'record'];
 export const ASKS = [...HOLDING, 'look', 'listen', 'read', 'play'];
 const BRANCH_ID = new RegExp(`(?:^|/)((?:${TICKET_PREFIXES.join('|')})-\\d+)(?![\\d])`, 'i');
 

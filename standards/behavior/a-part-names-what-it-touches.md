@@ -26,7 +26,7 @@ Ears are calibrated on one head. The head changes, and the ears float. Each part
 - A part that comes in several forms is tried with the ones that differ most, such as the widest and the narrowest of five heads.
 - What fills a slot and changes alone, such as a label, asks for no check of the card. The card, its slot or its size does.
 - The relation is checked by code where code can see it, such as a gap or an overlap, and otherwise in one capture with the neighbors in place.
-- A break nobody expected becomes a relation in the spec, and its check stands from then on.
+- A break nobody expected becomes a relation in the spec, and its check stands from then on. In a UI the sweep reads the relations and finds the pairs nobody named ([UI Styleguide: The Sweep](../ui/ui-styleguide-the-sweep.md)).
 
 ## Related
 

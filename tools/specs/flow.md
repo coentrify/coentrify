@@ -28,7 +28,7 @@ What the base scripts read off the tickets of a project on the flow, and the scr
 
 ## Next Work On The Flow
 
-- Each ready ticket has a place of its own, in the order of [Next Work](next-work.md#the-order). An ask has begun once a ticket under it is finished, and a ticket goes further ahead the more tickets it sets free, those behind them included.
+- Each ready ticket has a place of its own, in the order of [Next Work](next-work.md#the-order). An ask has begun once a ticket under it is finished, a part counts the days its ask was asked for, and a ticket goes further ahead the more tickets it sets free, those behind them included.
 - What is held back names what it waits on, with "the director" beside a ticket whose answer is missing.
 
 ## The Gate On The Flow
@@ -48,6 +48,8 @@ What the base scripts read off the tickets of a project on the flow, and the scr
 - The first entry is printed whole: its id, its title, what it asks for, its page, what it shows and the tickets it sets free. After it comes the number of those that follow, and nothing else of them.
 - The entry that sets the most free comes first, then the priority and the oldest go.
 - An answered ticket still outside the archive is named, so no answer is left lying.
+- A Question, a pick or a recording refuses with fewer than three sentences in its `read` field ([The Studio: A Fresh Reader](../../standards/tickets-workflow/the-studio-a-fresh-reader.md)).
+- A path under `from` refuses where nothing stands there, and where its page opens with a line `Replaced by` above its first `##` heading ([A Round Starts From The Newest Version](../../standards/tickets-workflow/a-round-starts-from-the-newest-version.md)).
 - An entry that shows nothing refuses, and so does one that asks for anything but pick, record, look, listen, read or play.
 
 ## The Check
@@ -67,6 +69,8 @@ What the base scripts read off the tickets of a project on the flow, and the scr
 - A finished part another ask waits on, and one that asks for a pick, wait to land beside open parts.
 - A next builder starts on the branch of a batch at work.
 - The studio shows the entry that sets the most free, and counts the other two without naming them.
+- A Question whose reader wrote two sentences and a pick with none refuse, and a look with none passes.
+- An entry made from a replaced page and one made from a page that is gone refuse, and one made from two pages that stand passes.
 - An answered ticket is named, and an entry with nothing to show or an unknown word refuses.
 - A commit that archives parts passes under the id of the ticket they stand under.
 - A part of a kind with no example refuses, and passes with a ticket for its system under it.

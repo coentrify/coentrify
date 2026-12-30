@@ -18,6 +18,8 @@ Epics, stories and tickets are three shapes for one thing, and each agent first 
 | `size`, `kind`, `system`, `tags` | how large it is and what it makes ([Ticket Template](../tickets-workflow/ticket-template.md)) | every one |
 | `asks` | what the director is asked for | one that ends in the studio |
 | `answer` | the log entry of the director's answer | one that was answered |
+| `read` | what a fresh reader says it asks ([The Studio: A Fresh Reader](../tickets-workflow/the-studio-a-fresh-reader.md)) | one that asks for a pick or a recording, or holds a Question |
+| `from` | the versions its pictures were made from ([A Round Starts From The Newest Version](../tickets-workflow/a-round-starts-from-the-newest-version.md)) | one that shows a picture |
 | `aside` | why it cannot go on, while it cannot | the one held up |
 
 - A part takes the go, the phase and the priority of what stands above it.

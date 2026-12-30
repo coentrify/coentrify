@@ -10,7 +10,7 @@ Three drawings and two recordings pass by in a chat, each under the next message
 
 - On the flow the ticket itself is the entry, with an `asks` field ([A Ticket In The Flow](../flow/a-ticket-in-the-flow.md#asking-the-director)).
 - Elsewhere an entry is one file in `docs/development/studio/`, since what is judged is smaller than a ticket and often comes before one is ready.
-- The fields of an entry are read by code: `id`, `state` as waiting, answered or done, `asks` as look, listen, read, play or record, `order`, `ticket` and `date`.
+- Code reads the fields of an entry: `id`, `state` as waiting, answered or done, `asks` as look, listen, read, play or record, `order`, `ticket`, `date`, `read` ([A Fresh Reader](the-studio-a-fresh-reader.md)) and `from` ([A Round Starts From The Newest Version](a-round-starts-from-the-newest-version.md)).
 - An entry asks one thing and is judged from its page alone, with the pictures, the sounds or the stories on it.
 - Concepts carry a letter and separate items a number, so "B" is a full answer.
 - The entry opens with its context in two lines: where the thing sits in the product and what it is for. All options stand on it at once, each with a few words, so nothing has to be opened or asked for to pick.
@@ -34,7 +34,7 @@ Three drawings and two recordings pass by in a chat, each under the next message
 ## In The Chat
 
 - The chat names an entry by its title with its id after it, and a picture shown in the chat stands on an entry too.
-- A message still asks for one thing, the entry that holds up most work ([What The Director Sees](what-the-director-sees.md#the-message)). The studio is for a director who wants to go on.
+- The studio is for a director who wants to go on after a message's one question ([What The Director Sees](what-the-director-sees.md#the-message)).
 
 ## Held By Checks
 
