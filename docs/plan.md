@@ -36,7 +36,6 @@ The director asked to weigh each mechanic for what it does to the player, keep a
 Built: No Fear Of Missing Out, Odds Are True and Focus Has A Reason, with two new findings, and Hidden Mercy, Pity Timer, Away Time and Real World Time held against them.
 
 - Open for the director: [Natural Breaks](../standards/gamedev/game-design-laws-experience.md#natural-breaks) praises a player who ignores a bodily need to keep playing, against the Values laws.
-- Open for the director: when a near miss feels good and when it baits. The law forbids a staged one alone, and leaves a missed jump alone.
 - A sweep that deepens the psychology module is proposed with its scope first. All 80 laws and 16 patterns rested on a finding, 19 of the 27 flavor pages link none, and the pages on jumping, driving, combat and pacing link none either.
 
 ## The Flow

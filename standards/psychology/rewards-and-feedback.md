@@ -27,6 +27,7 @@ What a game says when the player succeeds can feed the player's own interest or 
 - [Juice](../gamedev/game-design-patterns.md#juice) - every action answered at once, across the senses
 - [Hitstop And Impact Frame](../gamedev/game-design-patterns.md#hitstop-and-impact-frame) - a landed hit held for a beat, so its weight reads
 - [Breadcrumbs](../gamedev/game-design-patterns.md#breadcrumbs) - small rewards that mark the way without a sign
+- [Odds Are True](../gamedev/game-design-laws-values.md#odds-are-true) - a near miss in a game of skill informs, so the player sees how close it was
 
 ## Related
 

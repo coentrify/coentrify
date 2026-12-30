@@ -31,6 +31,10 @@
     "long": true,
     "reason": "nine laws of one theme in one part, each with the findings it rests on"
   },
+  "game-design-laws-values.md": {
+    "long": true,
+    "reason": "five laws of one theme in one part, each with the findings it rests on"
+  },
   "game-design-laws-world.md": {
     "long": true,
     "reason": "six laws of one theme in one part, each with the findings it rests on"

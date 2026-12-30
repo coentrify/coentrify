@@ -16,11 +16,12 @@ A game of chance can stage near misses at will, and the pull they give rests on 
 ## Limits
 
 - The studies used slot machines, where the player's skill changes nothing. A near miss in a game of skill tells the player something true: the aim was almost right.
+- That an honest near miss reminds a player of the odds, and keeps chance from feeling rigged, is a designer's judgment. No study here measured it.
 - What the finding makes possible is no reason to use it. Keeping staged near misses out of a game is a value choice.
 
 ## The Laws On It
 
-- [Odds Are True](../gamedev/game-design-laws-values.md#odds-are-true) - a near miss is never staged
+- [Odds Are True](../gamedev/game-design-laws-values.md#odds-are-true) - a near miss that happened is shown, tells more where skill counts, and is never staged
 
 ## Related
 

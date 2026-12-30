@@ -28,12 +28,14 @@ Rests on: [Loss Aversion](../psychology/loss-aversion.md), [Scarcity](../psychol
 
 A chance the game tells the player is the chance it draws. A game whose odds lie takes away what the odds are worth, and with it the player's reason to weigh a risk.
 
-- A near miss is never staged: a reel, a wheel or a card that stops just short does so by chance.
+- A near miss that happened is shown: two of the three were there, the catch broke loose at the last shake. The player sees that the odds are real, which gives honest hope, where one bare loss after another feels rigged.
+- The more the player's skill counts, the more a near miss tells: how close it was, and what would have made it.
+- A near miss is never staged. A reel, a wheel or a card stops just short only when the draw did, and never more often than chance gives.
 - The one exception is a lie that forgives: the real chance is better for the player than the told one, such as a rare catch told at one in a hundred and drawn at three.
 - Each such lie is written out in full in the game's laws doc: what the player is told, what is true, how it helps the player, and why telling the truth would be worse. A lie nobody can explain that way goes.
 - The exception stays rare, since each one makes the next easier to excuse.
 
-Rests on: [Near Misses](../psychology/near-misses.md), [Loss Aversion](../psychology/loss-aversion.md).
+Rests on: [Near Misses](../psychology/near-misses.md), [Rewards And Feedback](../psychology/rewards-and-feedback.md), [Loss Aversion](../psychology/loss-aversion.md).
 
 ## Focus Has A Reason
 
