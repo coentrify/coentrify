@@ -41,6 +41,7 @@ The base script of a hook that refuses the start of a builder while finished wor
 
 - The work a launch names has its place in the line [Next Work](next-work.md) prints. A place further back than `builders`, 3 by default, refuses, so a conductor picks among the first few and never past them.
 - The refusal shows the first in line, and the way on where the director asked for it now: `priority: now, <the log entry>` ([What Is Built Next](../../standards/tickets-workflow/what-is-built-next.md#now)).
+- Work that is no part of what the director put first refuses while a part of that is in line, and the refusal lists those parts ([What Comes First](next-work.md#what-comes-first)). Work asked for now passes. A builder that has started leaves the line once the `agent` field of its ticket says so.
 - Work that is not in line, such as a ticket a builder already holds, passes, since the launch takes it over.
 
 ## Which Sizes
@@ -65,6 +66,7 @@ The base script of a hook that refuses the start of a builder while finished wor
 - `tester-2 for builder-1`, `healer-3` and a search whose brief mentions a builder start. A session titled `Shop - dec 27 - builder-2` is refused.
 - A project whose trunk is `dev` is read against `dev`, and a promoted branch never waits.
 - The answer is the same from a worktree, the finished branch's own included.
+- With a part of the director's order in line, a builder on other work is refused, naming that part. A builder on the part itself and one on a red trunk start, and so does other work once the part's ticket names its agent.
 - A small ticket starts. A medium one, a large one and one with no size are refused, each named with its size.
 - `'large, uncut: every page changes at once'` and `small, was medium` start, and `'large, uncut:'` does not.
 - `large, uncut: every page changes at once` outside quotes is refused with the same words in quotes, and a finished ticket with it starts its builder again, to land.

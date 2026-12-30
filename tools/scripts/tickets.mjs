@@ -42,7 +42,7 @@ export function ticketOf(text) {
   const done = text.split(/^## Done[ \t]*$/m)[1]?.split(/^## /m)[0] ?? '';
   const proof = done.split(/^### Proof[ \t]*$/m)[1]?.split(/^### /m)[0] ?? '';
   return id !== undefined && ID.test(id) && !PARENT.test(id)
-    ? { id, parent: field('parent') ?? field('story'), story: field('story') ?? field('parent'), asks: field('asks')?.split(/[\s,]/)[0], answer: field('answer'), size: field('size'), go: field('go') !== undefined, aside: field('aside') !== undefined, agent: field('agent')?.split(/\s/)[0], priority: field('priority'), rework: field('rework'), read: field('read'), from: field('from'), askedOn: daysOf(text),
+    ? { id, parent: field('parent') ?? field('story'), story: field('story') ?? field('parent'), epic: field('epic'), asks: field('asks')?.split(/[\s,]/)[0], answer: field('answer'), size: field('size'), go: field('go') !== undefined, aside: field('aside') !== undefined, agent: field('agent')?.split(/\s/)[0], priority: field('priority'), rework: field('rework'), read: field('read'), from: field('from'), askedOn: daysOf(text),
         since: field('go') ?? '', isHeld: HELD.test(text), dependsOn: dependsOn(text), done: !EMPTY.test(proof), isWritten: !EMPTY.test(done.replace(HEADINGS, '')) }
     : undefined;
 }
@@ -69,13 +69,25 @@ export function ticketsWith(line, folder) {
   });
 }
 
-// What each story's page waits on, by the story's id.
-export function waitsOf(folder) {
+// Each story's and epic's page, by its id, with what it waits on and the epic it belongs to.
+export function parentsOf(folder) {
   const pages = lines(git('grep', '-l', '-E', '--untracked', `^${PARENT_ID}[[:space:]]*$`, '--', folder)).filter((path) => existsSync(path));
   return new Map(pages.map((path) => {
     const text = readFileSync(path, 'utf8');
-    return [text.match(/^id:[ \t]*(\S+)/m)[1], dependsOn(text)];
+    return [text.match(/^id:[ \t]*(\S+)/m)[1], { waits: dependsOn(text), epic: text.match(/^epic:[ \t]*(\S+)/m)?.[1] }];
   }));
+}
+
+// What each story's page waits on, by the story's id.
+export const waitsOf = (folder) => new Map([...parentsOf(folder)].map(([id, { waits }]) => [id, waits]));
+
+// What the director put first: the numbered lines under First in the roadmap, each with its name and the ids it names, and
+// whether the section names the log entry it came from.
+export function firstOf(folder) {
+  const roadmap = `${folder}/roadmap.md`;
+  const section = (existsSync(roadmap) ? readFileSync(roadmap, 'utf8') : '').split(/^## First[ \t]*$/m)[1]?.split(/^## /m)[0] ?? '';
+  const steps = [...section.matchAll(/^\d+\.[ \t]+(.+)$/gm)].map(([, step]) => ({ name: step.split(':')[0].trim(), ids: [...new Set(step.match(ANY_ID) ?? [])] }));
+  return { steps, isNamed: section.match(LOG_DAY) !== null };
 }
 
 // The folders and the pages a tree of git holds itself. Each entry is a mode, a space, a name, a zero byte and the id.

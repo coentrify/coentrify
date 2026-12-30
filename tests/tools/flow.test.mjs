@@ -284,3 +284,10 @@ test('what the director said is committed by itself at once', () => {
   project.stage({ 'docs/records/log/2026-12-20.md': '# 2026-12-20\n' });
   assert.equal(project.message('log-alone-check.mjs', 'docs(log): the clock tower\n').status, 0);
 });
+
+test('what the director put first reaches every part under it, before an ask that has begun', () => {
+  setUp({ 'FEAT-1': { go: GO }, 'FEAT-2': { parent: 'FEAT-1', body: DONE }, 'FEAT-3': { parent: 'FEAT-1' }, 'FEAT-4': { go: GO }, 'FEAT-5': { parent: 'FEAT-4' } });
+  assert.deepEqual(order(), ['FEAT-3', 'FEAT-5']);
+  project.commit({ 'docs/development/roadmap.md': '# Roadmap\n\n## First\n\nFrom [the entry](/records/log/2026-10-20#1500).\n\n1. The loop: [FEAT-4](/tickets/FEAT-4)\n' });
+  assert.deepEqual(order(), ['FEAT-5', 'FEAT-3']);
+});

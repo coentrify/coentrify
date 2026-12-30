@@ -40,6 +40,7 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [The Work Goes On By Itself](the-work-goes-on-by-itself.md) - a go for a goal covers the tickets it needs, a question holds up only what its answer decides, and nobody asks whether to go on
 - [Ticket Template](ticket-template.md) - a ticket is one file of sections that each answer one question. The sections each type carries, the front matter fields, the file layout
 - [What Is Built Next](what-is-built-next.md) - one order for all that waits, read off the tickets by code: a new message is taken in at once and waits its turn, unless the director asks for it now
+- [What Is Built Next: What Comes First](what-is-built-next-what-comes-first.md) - what the director calls most important is a short list the scripts read, and no builder starts beside it while a part of it waits
 - [What The Director Sees](what-the-director-sees.md) - a message comes only when there is something to judge, to play or to decide, says that first and fits a phone screen, and progress stands in the wiki
 - [Work Item Names](work-item-names.md) - work names show type, topic and direction, in Title Case. A changed behavior is named by its end state, subject first
 - [Work Tracking](work-tracking.md) - docs/development: phases and areas over epics over stories over tickets, an id per ticket kept for life, a type that never changes, every list generated from the tickets, archive at the verdict, no status field

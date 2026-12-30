@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
+- [0.12.17](0.12.17.md) - the work toward 0.12.17
 - [0.12.16](0.12.16.md) - quick checks play first, a log carries its times, and nothing is added to a screen nobody designed
 - [0.12.15](0.12.15.md) - a world remembers what the player changed in it, a 3D model is measured against its reference, saves survive a synced folder, and a landing never costs another branch its long run
 - [0.12.14](0.12.14.md) - a gate's refusal is read before a long run plays again, a time measured beside other work stays open, and tests stop at the slowest pace and on the edges a rule makes

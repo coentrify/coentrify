@@ -19,7 +19,8 @@
 // as many are at work as builders in coentrify.json says, 3 by default, not counting one whose ticket it takes over.
 // On the flow the go comes from the ask above a ticket, a builder at work is a worktree on a branch named after its
 // ticket, so the brief names that branch, and a ticket that still waits on another one is refused.
-// A launch is refused as well where its work stands further back in line than that number (What Is Built Next).
+// A launch is refused as well where its work stands further back in line than that number (What Is Built Next), and where
+// it is no part of what the director put first while a part of that waits in line (What Is Built Next: What Comes First).
 import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint, isOnTickets } from './docs-checks.mjs';
 import { ticketIds } from './agent-field-reminder.mjs';
@@ -122,6 +123,14 @@ function hook(config) {
   }
   const line = inLine(folder, config);
   const place = line.findIndex(({ tickets }) => tickets.some(({ id }) => given.some((ticket) => ticket.id === id)));
+  const ahead = place > 0 && !line[place].isNow && line[place].first === undefined ? line.filter(({ first }) => first !== undefined) : [];
+  if (ahead.length > 0) {
+    refuse(
+      `${line[place].name} is no part of what the director put first, and work that is waits for a builder:\n${ahead.slice(0, most).map(lineOf).join('\n')}\n` +
+        'Start on that. Where its builder has started, write the `agent` field of its ticket first. Where it cannot be built ' +
+        'now, its ticket says why, as `aside: <reason>` (What Is Built Next: What Comes First).',
+    );
+  }
   if (place >= most) {
     refuse(
       `${line[place].name} stands at place ${place + 1} in line, and a builder starts on one of the first ${most}:\n${line.slice(0, most).map(lineOf).join('\n')}\n` +

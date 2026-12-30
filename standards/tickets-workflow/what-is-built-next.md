@@ -22,12 +22,13 @@ Taking a message in is always the first work, and none of it is building.
 Finished work lands before any of it ([Ready Work Goes First](ready-work-goes-first.md)). Then, the first line that tells two stories apart decides:
 
 1. What the director asked for now, and a trunk that is red.
-2. A story that has begun.
-3. The director's priority: high, medium where none is given, low.
-4. What is broken, before what is new ([Stabilize Before Adding](stabilize-before-adding.md)).
-5. What the most stories wait on, such as a base or a system.
-6. What the director asked for on the most days ([An Ask That Comes Back](an-ask-that-comes-back.md)).
-7. The oldest go.
+2. What the director put first ([What Comes First](what-is-built-next-what-comes-first.md)).
+3. A story that has begun.
+4. The director's priority: high, medium where none is given, low.
+5. What is broken, before what is new ([Stabilize Before Adding](stabilize-before-adding.md)).
+6. What the most stories wait on, such as a base or a system.
+7. What the director asked for on the most days ([An Ask That Comes Back](an-ask-that-comes-back.md)).
+8. The oldest go.
 
 - A story stands in line once, by the best of its tickets.
 - The first in line that is not small keeps its place, and cutting it is the next work.
@@ -52,6 +53,7 @@ A shop has its payment page half built, a wrong total filed yesterday and a sear
 
 ## Related
 
+- [What Is Built Next: What Comes First](what-is-built-next-what-comes-first.md)
 - [The Conductor](the-conductor.md)
 - [An Ask That Comes Back](an-ask-that-comes-back.md)
 - [Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md)

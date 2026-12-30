@@ -346,3 +346,59 @@ test('one builder with two tickets takes one place, and one place left reads as 
   setUp({ 'FEAT-1': { agent: 'builder-1' }, 'FEAT-2': { agent: 'builder-1' }, 'FEAT-3': {} }, { builders: 2 });
   assert.match(free(), /^1 of 2 builder places is free/);
 });
+
+const ROADMAP = 'docs/development/roadmap.md';
+const first = (steps, entry = 'From [the entry](/records/log/2026-10-20#1500).') => ({ [ROADMAP]: `# Roadmap\n\n## First\n\n${entry}\n\n${steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\n\n## Demo\n\n- [EPIC-9](/epics/EPIC-9)\n` });
+const parent = (id, epic) => `---\nid: ${id}\n${epic ? `epic: ${epic}\n` : ''}---\n\n# Name Of ${id}\n`;
+
+test('what the director put first comes before a story that has begun and a high priority, in its order, and after a now', () => {
+  setUp({
+    'FEAT-1': { story: 'STORY-1', body: DONE }, 'FEAT-2': { story: 'STORY-1' }, 'FEAT-3': { priority: 'high' },
+    'FEAT-4': { go: '2026-10-24#0900' }, 'FEAT-5': { story: 'STORY-5', go: '2026-10-25#0900' }, 'FEAT-6': { story: 'STORY-6', go: '2026-10-26#0900' },
+    'HEAL-7': { priority: 'now, main is red' },
+  });
+  assert.deepEqual(order(), ['HEAL-7', 'STORY-1', 'FEAT-3', 'FEAT-4', 'STORY-5', 'STORY-6'], 'with no order of the director');
+  project.commit({ ...first(['The loop: [STORY-6](/stories/STORY-6)', 'The jars: EPIC-2, [FEAT-4](/tickets/FEAT-4)']), [at('STORY-5')]: parent('STORY-5', 'EPIC-2') });
+  assert.deepEqual(order(), ['HEAL-7', 'STORY-6', 'FEAT-4', 'STORY-5', 'STORY-1', 'FEAT-3']);
+  assert.match(next(), /STORY-6 - first: The loop.*\n.*FEAT-4 - first: The jars/);
+});
+
+test('an order that names no log entry changes nothing, and the list says so', () => {
+  setUp({ 'FEAT-1': {}, 'FEAT-2': { go: '2026-10-24#0900' } });
+  project.commit(first(['The loop: FEAT-2'], 'What matters most.'));
+  assert.deepEqual(order(), ['FEAT-1', 'FEAT-2']);
+  assert.match(next(), /First.*names no log entry/);
+});
+
+test('with less of the first work ready than places free, the list names what to make ready', () => {
+  setUp({ 'FEAT-1': {}, 'FEAT-2': {}, 'FEAT-3': { go: '' }, 'FEAT-4': { body: '## Question\n\nWhich one?' }, 'FEAT-5': { body: DONE }, 'FEAT-6': { agent: 'builder-1' } });
+  project.commit(first(['The loop: FEAT-2, FEAT-3, FEAT-4, FEAT-5, FEAT-6', 'The empty room']));
+  const said = /1 ready for 2 free builder places.*Make ready next: FEAT-3, FEAT-4\b(?!.*FEAT-[56]).*The empty room names nothing that is filed/s;
+  assert.match(next(), said);
+  assert.match(free(), /1 ready for 2 free builder places/);
+  project.commit({ [at('FEAT-3')]: page('FEAT-3') });
+  assert.doesNotMatch(next(), /Make ready next/, 'two ready for two places');
+});
+
+test('a builder starts on nothing else while the first work waits, and on anything near once none of it does', () => {
+  setUp({ 'FEAT-1': {}, 'FEAT-2': {}, 'BUG-3': { priority: 'now, main is red' } });
+  project.commit(first(['The loop: FEAT-2']));
+  const refused = launch('FEAT-1');
+  assert.equal(refused.status, 2);
+  assert.match(refused.output, /FEAT-2.*The loop.*agent/s);
+  assert.equal(launch('FEAT-2').status, 0);
+  assert.equal(launch('BUG-3').status, 0);
+  project.commit({ [at('FEAT-2')]: page('FEAT-2', { agent: 'builder-1' }) });
+  assert.equal(launch('FEAT-1').status, 0);
+});
+
+test('what the first work waits on goes first with it, a story and a ticket alike', () => {
+  setUp({
+    'FEAT-1': { priority: 'high' }, 'FEAT-2': { waits: '- DEBT-3' }, 'DEBT-3': { go: '2026-10-25#0900', priority: 'low' },
+    'FEAT-4': { story: 'STORY-4' }, 'FEAT-5': { story: 'STORY-5', go: '2026-10-26#0900' },
+    'STORY-4': { go: '', size: '', waits: '- [STORY-5](/stories/STORY-5), for its map' },
+  });
+  assert.deepEqual(order(), ['FEAT-1', 'STORY-5', 'DEBT-3'], 'with no order of the director');
+  project.commit(first(['The loop: FEAT-2', 'The town: STORY-4']));
+  assert.deepEqual(order(), ['DEBT-3', 'STORY-5', 'FEAT-1']);
+});
