@@ -1,4 +1,6 @@
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { text } from 'node:stream/consumers';
 import { Exit } from '../tools/scripts/exit.mjs';
 
 const STANDARDS_FOLDER = 'standards';
@@ -6,6 +8,8 @@ const INDEX_PAGE = 'overview.md';
 const VERSION_TAG_PATTERN = 'v[0-9]*';
 const MODEL = 'claude-sonnet-5-5';
 const BUDGET_USD = '5';
+const PAGES_PER_SHARE = 26;
+const AGENTS_AT_ONCE = 4;
 const COUNT_LINE = /^FINDINGS: (\d+)$/m;
 const ALL_FLAG = '--all';
 const GLOSSARY = 'glossary.md';
@@ -30,7 +34,7 @@ if (pages.length === 0) {
   throw new Exit(0);
 }
 
-const prompt = `You check the standards of coentrify for content left over from one project. Coentrify is a set of generic standards that any project adopts, so every line has to make sense to a reader in a project they have never seen.
+const promptFor = (share) => `You check the standards of coentrify for content left over from one project. Coentrify is a set of generic standards that any project adopts, so every line has to make sense to a reader in a project they have never seen.
 
 Coentrify has a vocabulary of its own, and every adopting project gets it. ${GLOSSARY} holds its most used terms: read it first. The standards define more: roles such as the director and the conductor, ticket kinds, workflow steps such as Veto, phase gates, hygiene checks, specs and docs a project keeps. Before you report a term, search the repository for it: a term that ${GLOSSARY} or a standard defines or prescribes is generic, and never a finding.
 
@@ -48,25 +52,63 @@ These are fine:
 - a game term inside standards/gamedev/, and the names of public tools
 
 Read each of these files in full:
-${pages.map((page) => `- ${page}`).join('\n')}
+${share.map((page) => `- ${page}`).join('\n')}
 
 Report one finding per line as \`path:line - the quoted text - why only one project would recognize it\`. Report only what you are sure of. End with exactly one line \`FINDINGS: <count>\`, with 0 when there is nothing.`;
 
-console.log(`specifics: a fresh agent reads ${pages.length} standards${named.length > 0 || process.argv.includes(ALL_FLAG) ? '' : ` changed since ${tag}`}`);
-const run = spawnSync(
-  'claude',
-  ['-p', prompt, '--model', MODEL, '--setting-sources', '', '--allowedTools', 'Read,Grep,Glob', '--max-budget-usd', BUDGET_USD],
-  { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 },
-);
-if (run.status !== 0) {
-  console.error(`specifics: the agent did not finish: ${run.stderr.trim()}`);
+function split(count) {
+  const start = (index) => Math.floor((index * pages.length) / count);
+  return Array.from({ length: count }, (_, index) => pages.slice(start(index), start(index + 1)));
+}
+
+async function runAgent(share) {
+  // An agent whose standard input stays open waits for it before it starts.
+  const agent = spawn(
+    'claude',
+    ['-p', promptFor(share), '--model', MODEL, '--setting-sources', '', '--allowedTools', 'Read,Grep,Glob', '--max-budget-usd', BUDGET_USD],
+    { stdio: ['ignore', 'pipe', 'pipe'] },
+  );
+  try {
+    const [output, problem, [status]] = await Promise.all([text(agent.stdout), text(agent.stderr), once(agent, 'close')]);
+    return { finished: status === 0, output: output.trim(), problem: problem.trim() };
+  } catch (error) {
+    return { finished: false, output: '', problem: error.message };
+  }
+}
+
+async function checkShare(share, name) {
+  const { finished, output, problem } = await runAgent(share);
+  // The agent prints some of its failures, such as a spent budget, on standard output alone.
+  console.log(`\nspecifics: ${name}\n${output}`);
+  if (!finished) {
+    console.error(`specifics: ${name}: the agent did not finish${problem === '' ? '' : `: ${problem}`}`);
+    return undefined;
+  }
+  const count = output.match(COUNT_LINE);
+  if (!count) {
+    console.error(`specifics: ${name}: the agent gave no FINDINGS line, so the check did not pass`);
+    return undefined;
+  }
+  return Number(count[1]);
+}
+
+const shares = split(Math.ceil(pages.length / PAGES_PER_SHARE));
+const inShares = `${shares.length} ${shares.length === 1 ? 'share' : 'shares'}`;
+console.log(`specifics: a fresh agent reads ${pages.length} standards${named.length > 0 || process.argv.includes(ALL_FLAG) ? '' : ` changed since ${tag}`}, in ${inShares}`);
+
+const counts = [];
+// One iterator for all the takers, so each share is taken once.
+const waiting = shares.entries();
+async function takeShares() {
+  for (const [index, share] of waiting) {
+    counts.push(await checkShare(share, `share ${index + 1} of ${shares.length}`));
+  }
+}
+await Promise.all(Array.from({ length: AGENTS_AT_ONCE }, takeShares));
+
+if (counts.includes(undefined)) {
   throw new Exit(2);
 }
-const output = run.stdout.trim();
-console.log(output);
-const count = output.match(COUNT_LINE);
-if (!count) {
-  console.error('specifics: the agent gave no FINDINGS line, so the check did not pass');
-  throw new Exit(2);
-}
-throw new Exit(Number(count[1]) === 0 ? 0 : 1);
+const total = counts.reduce((sum, count) => sum + count, 0);
+console.log(`\nspecifics: ${inShares} together\nFINDINGS: ${total}`);
+throw new Exit(total === 0 ? 0 : 1);
