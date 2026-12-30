@@ -40,9 +40,11 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Every Product Is Made To Last](every-product-is-made-to-last.md) - high quality is the level from the first ask on, nothing is temporary unless the director says so, and slop is never made
 - [Every Shot Says What It Shows And Why](every-shot-says-what-it-shows-and-why.md) - two lines under each shot, slide or step, and one with no reason of its own goes, and a moving shot also says what it holds back
 - [Feature Workflow](feature-workflow.md) - plan -> doc -> laws -> spec -> failing e2e -> implement -> regression -> proof the director can verify
+- [Feedback Changes The System First](feedback-changes-the-system-first.md) - feedback on a made thing changes the rules, the flavor or the taste it came from before the thing itself, and a critic's remark is a signal while its solution is a guess
 - [Feedback Starts A Dive](feedback-starts-a-dive.md) - a remark on a story, a system or a feel is thought through and argued against before anything comes back, and a small fix stays quick
 - [File A Change With Coentrify](file-a-change-with-coentrify.md) - a contributor files a harness change that holds beyond its project, and creates the issue itself: one point per issue, without project details
 - [Filling A Gap](filling-a-gap.md) - a creative choice draws on the director's words, the project, the laws and then the agent's own reasoning, and is never the average
+- [Find The Cause Before Tuning](find-the-cause-before-tuning.md) - one part at a time is switched off until it is known which one causes a fault, and only then is anything changed
 - [Fix The Root Cause](fix-the-root-cause.md) - a state that should never exist is traced to its cause, never guarded, and a refuted hypothesis is reverted with what it motivated
 - [Flag Every Addition Of Your Own](flag-every-addition-of-your-own.md) - name a decision of your own that no law, rule or guideline settles, for a veto. An impactful change is discussed first
 - [Free Text Replies, No Buttons](free-text-replies-no-buttons.md) - no answer buttons or wrap-up questions. Ask in prose and keep going. No closing prompts where a dashboard shows the director's inboxes

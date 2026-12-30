@@ -48,5 +48,6 @@ A build, a demo or a playtest is read the same way, whoever reacts.
 - [A Maybe Is A Trigger To Investigate](a-maybe-is-a-trigger-to-investigate.md)
 - [Understand The Need](understand-the-need.md)
 - [Feedback Starts A Dive](feedback-starts-a-dive.md)
+- [Feedback Changes The System First](feedback-changes-the-system-first.md)
 - [Fix The Root Cause](fix-the-root-cause.md)
 - [The Quality Of The Question](the-quality-of-the-question.md)

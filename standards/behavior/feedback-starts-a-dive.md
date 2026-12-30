@@ -36,5 +36,6 @@ The director of a budgeting app says that the reminders feel wrong. The quick an
 ## Related
 
 - [A Suggestion Is A Signal](a-suggestion-is-a-signal.md)
+- [Feedback Changes The System First](feedback-changes-the-system-first.md)
 - [The Ask Is Worked Out First](the-ask-is-worked-out-first.md)
 - [What The Director Sees](../tickets-workflow/what-the-director-sees.md)
