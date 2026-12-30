@@ -24,12 +24,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint, isOnTickets } from './docs-checks.mjs';
 import { ticketIds } from './agent-field-reminder.mjs';
 import { Exit } from './exit.mjs';
-import { atWorkOf, isFlow, landsFirst, namedIn, treeOf } from './flow.mjs';
-import { inLine, lineOf, list } from './next-work.mjs';
+import { isFlow, landsFirst, namedIn, treeOf } from './flow.mjs';
+import { buildersAtWork, inLine, lineOf, list, placesOf } from './next-work.mjs';
 import { PARENT, isFinished, isSmall, ticketsWith } from './tickets.mjs';
 
 const REFUSED = 2;
-const BUILDERS = 3;
 const ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)(?:-\d+)?\b/i;
 const NUMBERED_ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)-\d+\b/i;
 // A reason why a ticket is uncut, in a size with no quotes around it.
@@ -41,17 +40,6 @@ export const MATCHER = 'Agent|Task|mcp__.*(start_session|create_session)';
 // The tickets a launch names, and those of each story it names, each once.
 function ticketsOf(named, folder) {
   return [...new Map(named.flatMap((id) => ticketsWith(`${PARENT.test(id) ? 'story' : 'id'}: ${id}`, folder)).map((ticket) => [ticket.id, ticket])).values()];
-}
-
-// The builders at work: each with its tickets that have their go and are not finished.
-function atWork(folder) {
-  const builders = new Map();
-  for (const ticket of ticketsWith('agent: *builder-[0-9]+.*', folder)) {
-    if (ticket.go && !ticket.aside && !isFinished(ticket, folder)) {
-      builders.set(ticket.agent, [...(builders.get(ticket.agent) ?? []), ticket.id]);
-    }
-  }
-  return builders;
 }
 
 // Whether a launch starts a builder: the first role its name, its title or its description names, or the first
@@ -123,8 +111,8 @@ function hook(config) {
         '(A Builder Starts On A Small Ticket)',
     );
   }
-  const most = config.builders ?? BUILDERS;
-  const others = [...(tree ? atWorkOf(tree, folder) : atWork(folder))].filter(([, tickets]) => !tickets.some((id) => given.some((ticket) => ticket.id === id)));
+  const most = placesOf(config);
+  const others = [...buildersAtWork(folder, config)].filter(([, tickets]) => !tickets.some((id) => given.some((ticket) => ticket.id === id)));
   if (others.length >= most) {
     refuse(
       `${others.length} builders are at work, and the project runs ${most} at once:\n${others.map(([name, tickets]) => `- ${name}: ${tickets.join(', ')}`).join('\n')}\n` +

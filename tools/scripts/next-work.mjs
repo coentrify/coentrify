@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Next Work: prints the work that waits for a builder in the order it is built (What Is Built Next).
 //
-// usage: next-work.mjs
+// usage: next-work.mjs           prints the line
+//        next-work.mjs --free    prints the free builder places and the first in line that could take them, or nothing
 //
 // Run from the root of a project on the tickets workflow. It reads the tickets that have their go, no Proof, no agent,
 // no aside, no Question and no To Refine. A story stands once, by the best of its tickets, and a ticket outside a story
@@ -13,10 +14,15 @@
 // of now that names the director's log entry or a red trunk, a story that has begun, the priority, a bug before the
 // rest, what the most stories wait on, what was asked for on the most days, and the oldest go. A ticket that is not small
 // keeps its place and is marked to be cut first. Landed work with a rework still open is listed apart.
+// With --free nothing shows while every place is taken, nothing is in line, or finished work waits to land.
 import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
-import { isFlow, landsFirst, openWork, treeOf } from './flow.mjs';
+import { atWorkOf, isFlow, landsFirst, openWork, treeOf } from './flow.mjs';
 import { PARENT, begunOn, isFinished, isSmall, ticketsWith, waitsOf } from './tickets.mjs';
+
+// The builders a project runs at once where coentrify.json says nothing.
+const BUILDERS = 3;
+export const placesOf = ({ builders = BUILDERS }) => builders;
 
 const PRIORITIES = ['now', 'high', 'medium', 'low'];
 const MEDIUM = PRIORITIES.indexOf('medium');
@@ -118,6 +124,24 @@ function heldLineOf({ name, tickets, waitsOn }) {
   return `- ${name}${count}: waits on ${why.join(', ')}`;
 }
 
+// The builders at work: each with its tickets that have their go and are not finished.
+export function buildersAtWork(folder, config) {
+  if (isFlow(config)) {
+    return atWorkOf(treeOf(folder), folder);
+  }
+  const held = ticketsWith('agent: *builder-[0-9]+.*', folder).filter((ticket) => ticket.go && !ticket.aside && !isFinished(ticket, folder));
+  return new Map([...Map.groupBy(held, ({ agent }) => agent)].map(([agent, tickets]) => [agent, tickets.map(({ id }) => id)]));
+}
+
+// The free places and what could take them, for the last lines of a landing. A builder starts on nothing while finished
+// work waits to land, so nothing is said then.
+export function freePlaces(folder, config) {
+  const places = placesOf(config);
+  const free = places - buildersAtWork(folder, config).size;
+  const line = free > 0 && landsFirst(config).length === 0 ? inLine(folder, config).slice(0, free) : [];
+  return line.length > 0 ? `${free} of ${places} builder places ${free === 1 ? 'is' : 'are'} free, and next in line:\n${line.map(lineOf).join('\n')}` : '';
+}
+
 // What came back after it was done: each landed ticket with its reworks still open.
 export function cameBackOf(folder) {
   const open = ticketsWith('rework: *[A-Z]+-[0-9]+', folder).filter(({ archived, done }) => !archived && !done);
@@ -136,9 +160,8 @@ export function lineOf({ name, tickets, branches }, index) {
   return `${index + 1}. ${name}${notes.length > 0 ? ` - ${notes.join(' - ')}` : ''}`;
 }
 
-if (isEntryPoint(import.meta.url)) {
-  const config = existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {};
-  const folder = `${config.folders?.docs ?? 'docs'}/development`;
+// Prints the line, with what lands first above it, and what is held back and what came back below it.
+function printLine(folder, config) {
   const { line, held } = workOf(folder, config);
   const cameBack = cameBackOf(folder);
   const found = landsFirst(config);
@@ -149,4 +172,17 @@ if (isEntryPoint(import.meta.url)) {
     ...(cameBack.length > 0 ? [`Came back after it was done:\n${cameBack.map(({ id, tickets }) => `- ${id}: ${tickets.join(', ')}`).join('\n')}`] : []),
   ];
   console.log(parts.join('\n\n') || 'Nothing with its go waits for a builder.');
+}
+
+if (isEntryPoint(import.meta.url)) {
+  const config = existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {};
+  const folder = `${config.folders?.docs ?? 'docs'}/development`;
+  if (process.argv[2] === '--free') {
+    const free = freePlaces(folder, config);
+    if (free) {
+      console.log(free);
+    }
+  } else {
+    printLine(folder, config);
+  }
 }

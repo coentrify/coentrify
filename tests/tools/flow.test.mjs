@@ -80,6 +80,11 @@ test('an ask that has begun is finished before a new one', () => {
   assert.deepEqual(order(), ['FEAT-4', 'FEAT-1']);
 });
 
+test('--free on the flow names the free places and what is ready', () => {
+  setUp({ 'FEAT-1': { go: GO, agent: 'builder-1' }, 'FEAT-2': { go: GO }, 'FEAT-3': { parent: 'FEAT-2' } });
+  assert.match(project.run('next-work.mjs', '--free').output, /^2 of 3 builder places are free, and next in line:\n1\. FEAT-3\n$/);
+});
+
 test('options hold what rests on them until the director has picked', () => {
   const waits = '- [FEAT-2](/tickets/FEAT-2)';
   setUp({ 'FEAT-1': { go: GO, waits }, 'FEAT-2': { go: GO, asks: 'pick', body: SHOWN }, 'FEAT-3': { go: GO } });

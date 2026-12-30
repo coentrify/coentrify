@@ -314,3 +314,35 @@ test('a ticket that landed before the Proof is out of the line outside the archi
   });
   assert.deepEqual(order(), ['FEAT-2']);
 });
+
+const free = () => {
+  const { status, output } = project.run('next-work.mjs', '--free');
+  assert.equal(status, 0, output);
+  return output.trim();
+};
+
+test('with one builder at work, --free names two free places and the two tickets that could take them', () => {
+  setUp({ 'FEAT-1': { agent: 'builder-1' }, 'FEAT-2': {}, 'FEAT-3': {}, 'FEAT-4': {} }, { builders: 3 });
+  assert.match(free(), /^2 of 3 builder places are free/);
+  assert.deepEqual([...free().matchAll(/^\d+\. (\S+)/gm)].map((match) => match[1]), ['FEAT-2', 'FEAT-3']);
+});
+
+test('--free prints nothing with every place taken, with nothing ready, and while finished work waits to land', () => {
+  setUp({ 'FEAT-1': { agent: 'builder-1' }, 'FEAT-2': { agent: 'builder-2' }, 'FEAT-3': { agent: 'builder-3' }, 'FEAT-4': {} });
+  assert.equal(free(), '');
+  project.remove();
+  setUp({ 'FEAT-1': { agent: 'builder-1' } });
+  assert.equal(free(), '');
+  project.remove();
+  setUp({ 'FEAT-1': {}, 'FEAT-2': {} });
+  assert.match(free(), /FEAT-1/);
+  project.git('switch', '-q', '-c', 'feat-1', 'main');
+  project.commit({ [at('FEAT-1')]: page('FEAT-1', { body: DONE }) });
+  project.git('switch', '-q', 'main');
+  assert.equal(free(), '');
+});
+
+test('one builder with two tickets takes one place, and one place left reads as one', () => {
+  setUp({ 'FEAT-1': { agent: 'builder-1' }, 'FEAT-2': { agent: 'builder-1' }, 'FEAT-3': {} }, { builders: 2 });
+  assert.match(free(), /^1 of 2 builder places is free/);
+});
