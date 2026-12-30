@@ -9,8 +9,10 @@ Yellow paint is steering applied too much, the exemplary case being the painted 
 - A hint is a context clue: it encloses what is already on screen in a narrative and gives it meaning, ambiguous and indirect, innocent without the context. A hint never motivates.
 - A line never judges or pushes the player: no well done, keep going or nearly there. Judging and pushing lines say nothing about the world, and praise for an easy success can read as a low opinion of the player. Feedback states what happened, and a character's own feeling is in how they say it ([Written Dialog Says Its Thing And Stops](written-dialog-says-its-thing-and-stops.md#nobody-reports-a-feeling)). A line that works on the player's feelings, warmly or harshly, is manipulation.
 - Telling the player what to do belongs to a concept the player has not met before, and then once. A mechanic that has been introduced is never hinted again, and the line goes as soon as the concept has landed.
+- Handholding is yellow paint too: the game takes the wrong options away and leaves only the good ones, such as a thing that jumps to the nearest place it fits, or a hand that stops short of what the player reaches for. The player can try anything, and what cannot work is refused with its reason ([Explain A Refusal, Never Warn](explain-a-refusal-never-warn.md)).
+- Help that does what the player meant is no handholding, such as a jump that still counts a moment late ([Coyote Time And Input Buffer](game-design-patterns.md#coyote-time-and-input-buffer)).
 
-Rests on: [Curiosity As An Information Gap](../psychology/curiosity-as-an-information-gap.md), [Rewards And Feedback](../psychology/rewards-and-feedback.md).
+Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Curiosity As An Information Gap](../psychology/curiosity-as-an-information-gap.md), [Rewards And Feedback](../psychology/rewards-and-feedback.md).
 
 ## Answer The Player's Next Question
 

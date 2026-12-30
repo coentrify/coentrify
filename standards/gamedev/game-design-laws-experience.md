@@ -24,6 +24,13 @@ Rests on: [Curiosity As An Information Gap](../psychology/curiosity-as-an-inform
 
 The player feels in full control. Nothing is decided and nothing happens without the player taking action. A surprise of the world answers the player ([Fair Surprise](game-design-laws-world.md#fair-surprise)).
 
+Work by hand, such as a minigame or a machine to operate, never holds the player:
+
+- The hand goes wherever the player moves it. Where something to take lies outside the view, the view follows the hand.
+- What the player points at is what they take, and it stays in the hand until they let go.
+- The player can walk away at any point, and comes back to the work as it stood.
+- The player moves again the moment the work is done.
+
 Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md).
 
 ## Your Own Hands

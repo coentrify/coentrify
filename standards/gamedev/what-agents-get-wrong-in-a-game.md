@@ -33,7 +33,7 @@ A tester who knows that hair comes out as wood asks before the director does.
 | Kind | How | The known fault | The way |
 | --- | --- | --- | --- |
 | Driving | poor | faults are fixed as numbers, and nobody judges the whole | a few complete setups to drive and pick from ([Driving Feel](driving-feel.md)) |
-| Minigames | poor | right in its logic, unclear to play | played by a newcomer, with no text to lean on |
+| Minigames | poor | right in its logic, unclear to play, and only the good options can be tried | played by a newcomer, with no text to lean on, who also tries what cannot work |
 | Vehicles | good | parts that float, clip or leave a gap | from a sheet the director accepted |
 | Engine sound | fair | a new layer too loud and too tonal | a config of an accepted one, new layers quiet |
 | Furniture and machines | good | a reference from the wrong time, blank buttons | a simpler model, after an accepted one |
