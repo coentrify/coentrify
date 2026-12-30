@@ -12,7 +12,7 @@ The base script of a hook that refuses the start of a builder while finished wor
 ## What Waits
 
 - The script reads the local branches against the trunk, apart from the trunk itself and the branches `promoted` names.
-- A ticket is finished once its Done part holds a Proof with something in it.
+- A ticket is finished once its Done part holds a Proof with something in it. On the trunk any Done part with something in it counts, since a ticket may have landed before the Proof existed.
 - A branch waits once it holds a finished ticket the trunk's copy does not show as finished, whatever else its story still holds.
 - A branch is at work, and holds nothing up, while somebody builds another ticket of the story on it. Such a ticket has its go, is not finished, and names an agent in the working tree that also holds the finished one, or has begun on the branch: a commit there carries its id or changes its page.
 - A landed branch waits no more, its commits squashed and its ticket archived included, since the trunk's copy of the ticket is finished.
@@ -32,10 +32,10 @@ The base script of a hook that refuses the start of a builder while finished wor
 
 ## How Many
 
-- A builder is at work while the `agent` field of a ticket names it, such as `builder-2`, and the ticket has its go, no Proof and no reason under `aside`. An archived ticket is over, with a Proof or without one. One builder counts once, whatever number of tickets it holds.
+- A builder is at work while the `agent` field of a ticket names it, such as `builder-2`, and the ticket has its go, no Proof and no reason under `aside`. An archived ticket is over, and so is one whose Done part is written on the trunk, with a Proof or without one. One builder counts once, whatever number of tickets it holds.
 - A launch refuses once as many are at work as `builders` in `coentrify.json` says, 3 by default.
 - A builder whose own ticket the launch names is not counted, since the launch takes that ticket over.
-- The refusal names each builder with its tickets. A builder that is gone is taken out of the field, and only the director raises `builders`.
+- The refusal names each builder with its tickets. A builder that is gone is taken out of the field, so its tickets wait for a builder again, and only the director raises `builders`.
 
 ## Whose Turn
 
@@ -74,6 +74,7 @@ The base script of a hook that refuses the start of a builder while finished wor
 - "Fix the crooked header" with no ticket refuses, and so do a ticket without its go and one nobody filed. A scout with the same brief starts.
 - With three builders at work the fourth refuses, naming each with its tickets, and starts where `builders` is 4.
 - A builder with two tickets counts once, and a finished ticket's builder and a tester do not count.
+- A ticket that landed before the Proof and still names its builder holds no builder back, with the name or without it. The same ticket with an empty Done part, or with one that stands on a branch alone, does.
 - A launch that names the ticket of a builder that is gone starts.
 - Of four tickets, the one with the newest go refuses, naming the three before it, and starts once it says `priority: now` with its log entry.
 - Where `builders` is 1, only the first in line starts.

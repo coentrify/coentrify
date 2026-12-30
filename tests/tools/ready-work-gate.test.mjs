@@ -259,3 +259,22 @@ test('an archived ticket is over, with a Proof or without one, and holds no buil
   project.commit({ [at('FEAT-3')]: page('FEAT-3', held(3)) });
   assertRefused(builder(), '1 builders', 'builder-3: FEAT-3');
 });
+
+test('a landed ticket from before the Proof is over outside the archive too, and the way out the refusal names holds', () => {
+  const landed = '\n## Done\n\n- The button saves.\n';
+  setUp({ 'FEAT-1': { ...held(1), done: landed }, 'FEAT-2': { ...held(2), done: landed } }, { builders: 1 });
+  assert.equal(builder().status, 0, builder().output);
+  project.commit({ [at('FEAT-1')]: page('FEAT-1', { fields: 'size: small\n', done: landed }) });
+  assert.equal(builder().status, 0, 'with the agent taken out, the ticket takes no place in line');
+  project.commit({ [at('FEAT-3')]: page('FEAT-3', held(3)) });
+  assertRefused(builder(), '1 builders', 'builder-3: FEAT-3', 'wait for a builder again');
+  project.commit({ [at('FEAT-3')]: page('FEAT-3', { ...held(3), done: '\n## Done\n\n### Proof\n\n### Veto\n\n-\n' }) });
+  assertRefused(builder(), 'builder-3: FEAT-3');
+});
+
+test('a Done part without a Proof that stands on a branch alone has not landed, so its builder is at work', () => {
+  setUp({ 'FEAT-1': held(1) }, { builders: 1 });
+  project.git('switch', '-q', '-c', 'story-1', 'main');
+  project.commit({ [at('FEAT-1')]: page('FEAT-1', { ...held(1), done: '\n## Done\n\n- The button saves.\n' }) });
+  assertRefused(builder(), 'builder-1: FEAT-1');
+});

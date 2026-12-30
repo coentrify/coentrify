@@ -10,10 +10,12 @@ const HELD = /^## (?:Question|To Refine)[ \t]*$/m;
 export const PARENT = new RegExp(`^(?:${PARENT_PREFIXES.join('|')})-`);
 const PARENT_ID = `id: *(${PARENT_PREFIXES.join('|')})-[0-9]+`;
 const EMPTY = /^[\s`-]*$/;
+const HEADINGS = /^#+ .*$/gm;
 const SMALL = /^['"]?small\b/i;
 const PATIENCE = 3000;
 const FOLDER = '40000 ';
 const TRUNK = 'main';
+const CONFIG = 'coentrify.json';
 const HEADS = 'refs/heads/';
 const SCOPE = /^\w+\(([A-Z]+-\d+)\)/;
 const ONLY_FILED = /^docs\((?:FEAT|BUG|DEBT|HEAL)-\d+\)/;
@@ -37,8 +39,20 @@ export function ticketOf(text) {
   const proof = done.split(/^### Proof[ \t]*$/m)[1]?.split(/^### /m)[0] ?? '';
   return id !== undefined && ID.test(id) && !PARENT.test(id)
     ? { id, parent: field('parent') ?? field('story'), story: field('story') ?? field('parent'), asks: field('asks')?.split(/[\s,]/)[0], answer: field('answer'), size: field('size'), go: field('go') !== undefined, aside: field('aside') !== undefined, agent: field('agent')?.split(/\s/)[0], priority: field('priority'), rework: field('rework') !== undefined,
-        since: field('go') ?? '', isHeld: HELD.test(text), dependsOn: dependsOn(text), done: !EMPTY.test(proof) }
+        since: field('go') ?? '', isHeld: HELD.test(text), dependsOn: dependsOn(text), done: !EMPTY.test(proof), isWritten: !EMPTY.test(done.replace(HEADINGS, '')) }
     : undefined;
+}
+
+// Whether the trunk holds a ticket with its Done part written. The part is written when the ticket lands, so the ticket is
+// done there, one from before the Proof included.
+const landed = new Map();
+function hasLanded({ id }, folder) {
+  if (!landed.has(folder)) {
+    const trunk = (existsSync(CONFIG) ? JSON.parse(readFileSync(CONFIG, 'utf8')) : {}).trunk ?? TRUNK;
+    const tickets = ticketsOfBranches(folder).get(`${HEADS}${trunk}`) ?? [];
+    landed.set(folder, new Set(tickets.filter(({ isWritten }) => isWritten).map((ticket) => ticket.id)));
+  }
+  return landed.get(folder).has(id);
 }
 
 // The tickets of the working tree whose front matter holds a line.
@@ -46,7 +60,8 @@ export function ticketsWith(line, folder) {
   const found = lines(git('grep', '-l', '-E', '--untracked', `^${line}[[:space:]]*$`, '--', folder));
   return found.flatMap((path) => {
     const ticket = ticketOf(existsSync(path) ? readFileSync(path, 'utf8') : '');
-    return ticket ? [{ ...ticket, path, archived: path.startsWith(`${folder}/archive/`) }] : [];
+    const archived = path.startsWith(`${folder}/archive/`);
+    return ticket ? [{ ...ticket, path, archived, done: ticket.done || (!archived && ticket.isWritten && hasLanded(ticket, folder)) }] : [];
   });
 }
 
@@ -117,8 +132,8 @@ function readBranches(folder) {
   return new Map(refs.map((ref, index) => [ref, roots[index] ? inTree(roots[index]) : []]));
 }
 
-// Whether a ticket is over: archived, or with a Proof in the working tree or on any branch. An archived one may be older
-// than the Proof.
+// Whether a ticket is over: archived, landed, or with a Proof in the working tree or on any branch. An archived one may be
+// older than the Proof.
 const finished = new Map();
 export function isFinished({ id, done, archived }, folder) {
   if (archived) {

@@ -15,7 +15,7 @@
 // and no Proof on any branch. A size other than small refuses, and so does none, unless the size says why the ticket
 // cannot be cut, in quotes, since the wiki's YAML refuses a second colon without them: "size: 'large, uncut: <reason>'".
 //
-// A builder is at work while the agent field of a ticket with a go and no Proof names it. A launch is refused once
+// A builder is at work while the agent field of a ticket with a go that has neither landed nor a Proof names it. A launch is refused once
 // as many are at work as builders in coentrify.json says, 3 by default, not counting one whose ticket it takes over.
 // On the flow the go comes from the ask above a ticket, a builder at work is a worktree on a branch named after its
 // ticket, so the brief names that branch, and a ticket that still waits on another one is refused.
@@ -128,7 +128,7 @@ function hook(config) {
   if (others.length >= most) {
     refuse(
       `${others.length} builders are at work, and the project runs ${most} at once:\n${others.map(([name, tickets]) => `- ${name}: ${tickets.join(', ')}`).join('\n')}\n` +
-        `Help one of them finish and land. ${tree ? 'The worktree of a builder that is gone is removed, and its branch stays.' : 'A builder that is gone is taken out of the `agent` field of its tickets.'} ` +
+        `Help one of them finish and land. ${tree ? 'The worktree of a builder that is gone is removed, and its branch stays.' : 'A builder that is gone is taken out of the `agent` field of its tickets, which then wait for a builder again.'} ` +
         'Only the director raises `builders` in coentrify.json (Agent Roles, How Many).',
     );
   }

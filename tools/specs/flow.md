@@ -14,7 +14,7 @@ What the base scripts read off the tickets of a project on the flow, and the scr
 
 - A ticket's `parent` names the ticket it is a part of. A `story` field reads the same, so a ticket from the tickets workflow is built with nothing changed.
 - The `go` and the `priority` of a ticket reach every ticket under it, and a ticket's own priority goes before them.
-- A ticket is over once it stands in the archive, or its Done part holds a Proof on the trunk. One that `asks` for a pick or a recording is over once it has its `answer` as well.
+- A ticket is over once it stands in the archive, or its Done part holds a Proof on the trunk. A Done part written on the trunk before the Proof existed counts too. One that `asks` for a pick or a recording is over once it has its `answer` as well.
 - A ticket is ready once it has a go, every ticket under it is over and so is each one under its Depends On.
 - A ticket with parts counts as small, since its parts are the cut.
 - A ticket of a story whose page still names something under Depends On waits on it too.

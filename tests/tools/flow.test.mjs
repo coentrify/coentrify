@@ -44,6 +44,12 @@ test('a ticket comes free by itself once everything under it is done, up to the 
   assert.deepEqual(order(), ['FEAT-1']);
 });
 
+test('a part that landed before the Proof existed is over, and holds nothing up', () => {
+  setUp({ 'FEAT-1': { go: GO }, 'FEAT-2': { parent: 'FEAT-1', agent: 'builder-1', body: '## Done\n\n- The bell rings.' } }, { builders: 1 });
+  assert.deepEqual(order(), ['FEAT-1']);
+  assert.equal(launch('You are builder-9. Build FEAT-1 on the branch feat-1.').status, 0);
+});
+
 test('a dropped ticket in the archive holds nothing up', () => {
   setUp({ 'FEAT-1': { go: GO }, 'FEAT-2': { parent: 'FEAT-1', folder: 'archive/features' } });
   assert.deepEqual(order(), ['FEAT-1']);

@@ -269,3 +269,11 @@ test('a commit whose subject stands on the trunk too begins nothing', () => {
   project.git('commit', '-q', '-m', 'feat(FEAT-2): half a map');
   assert.doesNotMatch(next(), /begun on/);
 });
+
+test('a ticket that landed before the Proof is out of the line outside the archive too, and frees what waits on it', () => {
+  setUp({
+    'FEAT-1': { story: 'STORY-1', body: '## Done\n\n- The button saves.' },
+    'FEAT-2': { waits: '- FEAT-1' },
+  });
+  assert.deepEqual(order(), ['FEAT-2']);
+});
