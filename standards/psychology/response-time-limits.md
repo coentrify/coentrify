@@ -31,6 +31,8 @@ An action answered at once feels like the player's own, and a wait the player ca
 - [Hitstop And Impact Frame](../gamedev/game-design-patterns.md#hitstop-and-impact-frame) - a hold of a few frames after a hit lands, short enough to stay instant, with input buffered through it
 - [Smooth At Any Frame Rate](../gamedev/game-design-laws-quality.md#smooth-at-any-frame-rate) - every frame within its budget, and the time from a press to its picture measured
 - [Combat Feel](../gamedev/combat-feel.md#cancels) - the next press is answered inside the attack that runs
+- [Communicate State](../ui/communicate-state.md) - a wait shows that it works, and a long one how far it is
+- [An Interactive Part Is Judged Live](../ui/an-interactive-part-is-judged-live.md) - the time of an answer is felt, and no still shows it
 
 ## Related
 

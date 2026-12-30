@@ -15,6 +15,9 @@ Every screen answers the questions the user has.
 - Each step of the journey is one question, and a question is a screen ([A Screen Asks One Thing](a-screen-asks-one-thing.md)).
 - At each step ask what the user wonders and whether the screen answers it. A word or number that answers nothing the user asks goes ([Everything On A Screen Earns Its Place](everything-on-a-screen-earns-its-place.md)).
 - A number needs a reference: for a value with steps, such as a plan or a level, show where the user stands, where it goes and the difference, and what it comes to.
+- What is filled in ahead is what serves the user, since most people keep it. A choice about money, privacy or consent has nothing filled in.
+- No screen tricks: no question worded to be misread, and a way out as easy as the way in. A trick that nobody complains about is still one.
+- Nothing has to be read before the screen can be used, since most people try first.
 - No spoilers: copy never names an event, a reward or a step the user has not reached yet, though the docs and tickets already hold it.
 - What lies ahead can still show, locked or disabled, such as a step locked until the one before it is done, and it is told in words the user already knows.
 - Foreshadowing is the exception: a hint placed on purpose, vague enough to pass now and plain on a second visit. Foreshadowing is designed in the product's narrative, never leaked from a ticket.
@@ -22,8 +25,10 @@ Every screen answers the questions the user has.
 
 ## Examples
 
-- A price of 0 means nothing on its own. "Free" says this is a purchase, that things here normally cost something and that this one costs nothing, and naming what it includes says where to look next.
+- A price of 0 means nothing on its own. "Free" says this is a purchase, that things here normally cost something and that this one costs nothing, and naming what it includes says where to look next. The word pulls hard, so it stands only where nothing is paid later.
 - A screen can be fully consistent with the code and still answer nothing the user asks.
+
+Rests on: [Learning By Trying](../psychology/learning-by-trying.md), [Evaluability](../psychology/evaluability.md), [Defaults](../psychology/defaults.md), [Dark Patterns](../psychology/dark-patterns.md), [The Pull Of Free](../psychology/the-pull-of-free.md).
 
 ## Related
 

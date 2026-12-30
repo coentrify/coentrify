@@ -46,7 +46,7 @@ Rests on: [Cognitive Load](../psychology/cognitive-load.md), [Memory Reconsolida
 
 A quest log is a to-do list, never a job description: it tracks, and never instructs. A task comes with a reason the player cares about, and a request inside it comes from the world. A bare order to help, when the player neither knows nor cares why, is weak design, and so is a game rigged so the player wants to follow its instructions.
 
-Rests on: [Reactance](../psychology/reactance.md), [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md).
+Rests on: [Reactance](../psychology/reactance.md), [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Learning By Trying](../psychology/learning-by-trying.md).
 
 ## Related
 

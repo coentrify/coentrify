@@ -33,6 +33,7 @@ A new player has little room to spare, so a game spends it on what matters, and 
 - [In Medias Res](../gamedev/game-flavors-opening.md#in-medias-res) - a start with no context leaves little room for the controls
 - [Narrator](../gamedev/game-flavors-story-delivery.md#narrator) - a voice leaves the eyes free for the play
 - [Fragmented](../gamedev/game-flavors-story-structure.md#fragmented) - loose pieces have to be held in mind
+- [Everything On A Screen Earns Its Place](../ui/everything-on-a-screen-earns-its-place.md) - what helps nobody decide costs room
 
 ## Related
 

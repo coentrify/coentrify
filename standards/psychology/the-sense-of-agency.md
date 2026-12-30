@@ -31,6 +31,7 @@ A game is something the player does, so the feeling of having done it is what ev
 - [Hidden Mercy](../gamedev/game-design-patterns.md#hidden-mercy) - mercy works on the danger, never on the player's own hand
 - [Driving Feel](../gamedev/driving-feel.md#assists) - an assist drives what the player meant
 - [Cutscenes](../gamedev/game-flavors-story-delivery.md#cutscenes) - while a scene plays, the player causes nothing
+- [An Interactive Part Is Judged Live](../ui/an-interactive-part-is-judged-live.md) - whether a part answers the hand is felt by the hand
 
 ## Related
 

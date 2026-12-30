@@ -20,6 +20,8 @@ A control the keyboard or a screen reader cannot reach is a feature some users d
 - Nothing flashes more than three times in any second, since faster flashing can set off a seizure ([WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)). The limit holds by default, and never waits for a setting.
 - A new screen is walked once with the keyboard alone before it is reported done.
 
+Rests on: [Color Vision Deficiency](../psychology/color-vision-deficiency.md), [Luminance Contrast](../psychology/luminance-contrast.md), [Motion Sickness](../psychology/motion-sickness.md), [Redundant Signals](../psychology/redundant-signals.md).
+
 ## Related
 
 - [UI Components First](ui-components-first.md)

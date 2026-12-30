@@ -7,27 +7,35 @@ The Psychology standards: findings about people that the laws of games and film 
 - [Autonomy, Competence And Relatedness](autonomy-competence-and-relatedness.md) - the three needs of Self-Determination Theory, and why people play
 - [Avatar Identification](avatar-identification.md) - a player who identifies with the character enjoys the game more, and making the character oneself feeds it
 - [Baby Schema](baby-schema.md) - baby-like features look cute and move people to take care
+- [Beauty And Ease Of Use](beauty-and-ease-of-use.md) - looks are judged in a blink and taken for ease, until real trouble comes. Mixed evidence
 - [Being Moved](being-moved.md) - people like to be moved, sadness included, and look for meaning beside fun. Moderate evidence
 - [Benign Violations](benign-violations.md) - funny is a break with how things should be that stays harmless, which depends on the audience
 - [Bridging A Cut](bridging-a-cut.md) - viewers look at much the same place, and a cut goes unseen when what they follow carries on across it
+- [Change Blindness](change-blindness.md) - a change is missed when the view breaks or nobody was looking there
 - [Choice Overload](choice-overload.md) - more options hurt only where they are hard to compare or the taste is unsure. Mixed evidence
 - [Cognitive Load](cognitive-load.md) - working memory is narrow when material is new, and guidance for novices hinders experts
 - [Cognitive Maps](cognitive-maps.md) - the inner picture of a place, patchy and different per person
+- [Color Harmony](color-harmony.md) - colors near in hue seem to belong together. Moderate evidence
 - [Color Vision Deficiency](color-vision-deficiency.md) - about 8 in 100 men of European ancestry see red and green poorly
 - [Context Colors A Picture](context-colors-a-picture.md) - the music under a picture and the picture beside it decide what it is taken to mean
 - [Controllability](controllability.md) - bad outcomes beyond control breed passivity, and learned control protects
 - [Curiosity As An Information Gap](curiosity-as-an-information-gap.md) - curiosity is a gap in knowing, and the answer is the reward
 - [Curved Over Sharp Contours](curved-over-sharp-contours.md) - a moderate, widespread liking for curves
+- [Dark Patterns](dark-patterns.md) - a mild trick works and nobody complains
+- [Defaults](defaults.md) - what is chosen ahead tends to stay chosen
 - [Effort And The IKEA Effect](effort-and-the-ikea-effect.md) - what people make themselves they value more, when the effort succeeds, and work is judged by the effort seen in it
 - [Emotions Across Cultures](emotions-across-cultures.md) - basic feelings are recognized everywhere, and best within one culture
+- [Evaluability](evaluability.md) - a number that cannot be compared hardly counts in a judgment
 - [Event Segmentation](event-segmentation.md) - people cut what they see into events where the action changes, and remember the borders best
 - [Failure That Leads On](failure-that-leads-on.md) - a failure the player can get past is part of the pleasure of getting past it. Moderate evidence
+- [Filling In And Correcting](filling-in-and-correcting.md) - an error shown during the typing is ignored or annoys. Contested when after that
 - [Fitts's Law](fitts-law.md) - pointing time rises with distance and falls with target size
 - [Flow](flow.md) - deep absorption, with clear goals, immediate feedback and a fitting challenge
 - [Habituation](habituation.md) - a repeated stimulus fades, and recovers after a pause
 - [Harmonious And Obsessive Passion](harmonious-and-obsessive-passion.md) - playing from wanting to or from having to, which the hours alone do not tell
 - [Hedonic Adaptation](hedonic-adaptation.md) - the feeling of a gain fades, and a break restores it
 - [Juiciness](juiciness.md) - feedback beyond the need helps up to a point, and none or far too much both hurt
+- [Learning By Trying](learning-by-trying.md) - people try before they read, and a tutorial helps only where a thing is complex. Moderate evidence
 - [Limited Attention](limited-attention.md) - attention is on one thing at the cost of another, and each call for it costs what the person was doing
 - [Loss Aversion](loss-aversion.md) - a loss weighs about twice a gain, on average
 - [Luminance Contrast](luminance-contrast.md) - text is legible by its difference in brightness from what lies behind it
@@ -64,12 +72,14 @@ The Psychology standards: findings about people that the laws of games and film 
 - [Reward Prediction Error](reward-prediction-error.md) - a reward better than expected stirs dopamine, and one as expected stirs nothing new
 - [Rewards And Feedback](rewards-and-feedback.md) - expected rewards and controlling feedback lower intrinsic motivation, and feedback that informs raises it
 - [Scarcity](scarcity.md) - scarce things are valued more, when the scarcity is noticed
+- [Seductive Details](seductive-details.md) - interesting extras make the point itself stay less
 - [Shared Experience](shared-experience.md) - people seek to share experiences, and sharing can strengthen the feeling and the bond. Mixed evidence
 - [Similarity](similarity.md) - people are drawn to those like them
 - [Skill Assistance](skill-assistance.md) - help with a skill spoiled neither the fun nor the learning when it was told. Moderate evidence
 - [Sound Symbolism](sound-symbolism.md) - soft sounds seem round and hard sounds sharp, in names as well
 - [Spatial Memory](spatial-memory.md) - people learn where controls are and go there from memory, so a layout keeps its places
 - [Spoilers](spoilers.md) - knowing the end does not always spoil a story. Mixed evidence
+- [Standing Out](standing-out.md) - one thing that differs from the rest is seen at once, unless it passes for an advertisement
 - [Story Shapes](story-shapes.md) - stories share a shape, and keeping to it was not found to make them more popular
 - [Sunk Cost](sunk-cost.md) - what was already put in keeps people going, though it cannot be had back. Mixed evidence for time and effort
 - [Suspense](suspense.md) - an outcome that matters and is still open grips, and a close game beats an easy win. Moderate evidence
@@ -80,6 +90,7 @@ The Psychology standards: findings about people that the laws of games and film 
 - [The Need For Closure](the-need-for-closure.md) - people differ in how much they need an answer, and an open ending divides them
 - [The Peak-End Rule](the-peak-end-rule.md) - a short experience is remembered by its peak and its end
 - [The Power Law Of Forgetting](the-power-law-of-forgetting.md) - a memory fades as a power of the time since its last use, and each use adds strength
+- [The Pull Of Free](the-pull-of-free.md) - people turn to what is free even where paying a little gains them more. Moderate evidence
 - [The Sense Of Agency](the-sense-of-agency.md) - people feel they caused what comes soon, follows the hand and was meant
 - [The Sense Of Speed](the-sense-of-speed.md) - speed is read from the edges that pass and from how wide the view is
 - [The Steering Law](the-steering-law.md) - the width of a path sets the speed people take it at

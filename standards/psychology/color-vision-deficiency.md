@@ -19,6 +19,7 @@ State shown by color alone is invisible to a part of the players.
 ## The Laws On It
 
 - [Every Sense Carries It](../gamedev/game-design-laws-ui.md#every-sense-carries-it) - nothing rests on color alone
+- [Accessible By Default](../ui/accessible-by-default.md) - color is never the only sign
 
 ## Related
 

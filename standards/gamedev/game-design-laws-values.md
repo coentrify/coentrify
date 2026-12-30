@@ -9,7 +9,7 @@ Compulsion is always explicitly considered. Where the player is compelled, the c
 - The hours a player has put in are never used to keep them. No screen counts what stopping would waste, and what is no longer fun can be left without losing the rest.
 - A player may play for as long as they want to. A player who goes on because they feel they have to is the warning sign, and the mechanic that does it is weighed again ([Weighing A Mechanic](weighing-a-mechanic.md)).
 
-Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Controllability](../psychology/controllability.md), [Reactance](../psychology/reactance.md), [Sunk Cost](../psychology/sunk-cost.md), [Harmonious And Obsessive Passion](../psychology/harmonious-and-obsessive-passion.md).
+Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Controllability](../psychology/controllability.md), [Reactance](../psychology/reactance.md), [Sunk Cost](../psychology/sunk-cost.md), [Harmonious And Obsessive Passion](../psychology/harmonious-and-obsessive-passion.md), [Dark Patterns](../psychology/dark-patterns.md).
 
 ## No Real Money In Play
 

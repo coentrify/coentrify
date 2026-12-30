@@ -27,6 +27,8 @@ Colors added one at a time, each for one button, all pass on their own. Together
 
 A warm, light set held one icy tint and one neon green. Measured, all the lights shared a hue but for the tint, and all the marks one strength but for the green. Four tones moved, no hue did, and the set held.
 
+Rests on: [Color Harmony](../psychology/color-harmony.md), [Standing Out](../psychology/standing-out.md), [Unity In Variety](../psychology/unity-in-variety.md).
+
 ## Related
 
 - [A Base Is Made With The Same Care](../behavior/a-base-is-made-with-the-same-care.md)

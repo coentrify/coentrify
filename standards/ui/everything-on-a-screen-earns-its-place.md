@@ -25,6 +25,7 @@ A word that adds nothing, a number nobody can place and a color that means nothi
 ## What Stands Out
 
 - One thing leads, by a step more than the rest and never double.
+- What leads stands among the rest and looks like a part of the screen. A bright box off to the side is taken for an advertisement and skipped.
 - One button is bright: the one that answers the screen's question ([A Screen Asks One Thing](a-screen-asks-one-thing.md)).
 - Three sizes of lettering are enough for a screen.
 - What the user acts on has a body, such as a button's. What the user only keeps in mind stays quiet.
@@ -36,6 +37,8 @@ A word that adds nothing, a number nobody can place and a color that means nothi
 - A list or a catalog is drawn full, with the kinds still to come in it, since three rows hide what thirty do.
 - Somebody who has not seen the screen says what each number counts and what to click ([A Cold Look Judges The Result](../behavior/a-cold-look-judges-the-result.md)).
 - Where screens are built from tokens, code can count the sizes of lettering and the bright buttons in one view. Where actions stand as data, code can hold that each has a kind and an effect.
+
+Rests on: [Standing Out](../psychology/standing-out.md), [Seductive Details](../psychology/seductive-details.md), [Evaluability](../psychology/evaluability.md), [Cognitive Load](../psychology/cognitive-load.md).
 
 ## Related
 

@@ -13,10 +13,6 @@ The director asked to deepen the psychology module on the current supply of stan
 
 The page waits on a call of the director's: whether nothing for a limited time holds for a launch discount too.
 
-### The Interface
-
-- The UI pages on what a user sees and understands are asked the same. The technical ones stay as they are.
-
 ## The Flow
 
 - The studio as a page in each project's wiki, from its concepts on: the first entry of the studio's list, answered by a tap or in words.

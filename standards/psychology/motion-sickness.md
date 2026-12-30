@@ -23,6 +23,7 @@ A player who feels sick stops, and seldom says why.
 - [The View In First Person](../gamedev/the-view-in-first-person.md#the-view-itself) - the view moves by the player's hand, and what the game adds can be turned off
 - [Driving Feel](../gamedev/driving-feel.md#the-sense-of-speed) - the field of view is a setting
 - [View](../gamedev/film-flavors.md#view) - a viewer feels the swings of a recorded view sooner than the player who made them
+- [Accessible By Default](../ui/accessible-by-default.md) - a user who asks for less motion gets a fade
 
 ## Related
 

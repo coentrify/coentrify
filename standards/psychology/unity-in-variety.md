@@ -22,6 +22,7 @@ A world whose areas share a recurring set of things reads as one world, and each
 ## The Laws On It
 
 - [Recurring Props](../gamedev/game-design-laws-world.md#recurring-props) - a set of props recurs in every area, and each area keeps its own character against it
+- [Colors Are Judged As One Family](../ui/colors-are-judged-as-one-family.md) - every color shares something with the rest
 
 ## Related
 

@@ -9,7 +9,7 @@ A still answers what a button looks like, and a button is mostly how it answers.
 ## Two Rounds
 
 - The look comes first, in stills side by side.
-- The feel comes second, live, with the pointer, the keys and the sound.
+- The feel comes second, live, with the pointer, the keys and the sound. A picture that is liked is taken for easy to use, so its praise never counts for the feel.
 
 ## The Live Page
 
@@ -21,6 +21,8 @@ A still answers what a button looks like, and a button is mostly how it answers.
 
 - An interactive part offered to the director with pictures alone goes back once its look is picked.
 - Somebody who never read the page finds every state with the mouse and the keys within a minute.
+
+Rests on: [Beauty And Ease Of Use](../psychology/beauty-and-ease-of-use.md), [Response Time Limits](../psychology/response-time-limits.md), [The Sense Of Agency](../psychology/the-sense-of-agency.md).
 
 ## Related
 

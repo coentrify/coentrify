@@ -20,6 +20,7 @@ A glow behind a text is the text's background, so it needs enough brightness con
 ## The Laws On It
 
 - [Glow In Contrast](../gamedev/game-design-laws-ui.md#glow-in-contrast) - a glow contrasts the text it wraps
+- [Accessible By Default](../ui/accessible-by-default.md) - a text is measured against its ground in every theme
 
 ## Related
 
