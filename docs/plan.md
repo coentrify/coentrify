@@ -1,6 +1,6 @@
 # Plan
 
-What stands next, after 0.12.15.
+What stands next, after 0.12.16.
 
 ## The Look Back
 
