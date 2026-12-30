@@ -23,7 +23,8 @@ A blow, a push and a shot are pictures that never really touch. That one caused 
 ## The Laws On It
 
 - [Hitstop And Impact Frame](../gamedev/game-design-patterns.md#hitstop-and-impact-frame) - a short hold reads as one blow, and a longer one as a blow that bites
-- [Combat Feel](../gamedev/combat-feel.md#the-hit) - the sound and the flash fall on the frame of contact
+- [Combat Feel: The Hit](../gamedev/combat-feel-the-hit.md) - the sound and the flash fall on the frame of contact
+- [Combat Feel: The Swing](../gamedev/combat-feel-the-swing.md#the-sound) - the contact sounds on contact alone
 
 ## Related
 

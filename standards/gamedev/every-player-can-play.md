@@ -19,6 +19,8 @@ A player who cannot hear the lines, reach a key or read the letters stops in the
 - A controller reaches every menu and every button, with no mouse.
 - A press belongs to one screen: what a menu takes never reaches the game behind it, and the press that closes a menu does nothing in play.
 - A key held while the window loses its focus counts as let go.
+- A controller that loses its connection pauses the game, and the game says so.
+- The hints show the device last used, and change as the player picks up another.
 
 ## The Letters
 

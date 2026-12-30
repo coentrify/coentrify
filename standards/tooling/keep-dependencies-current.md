@@ -17,6 +17,7 @@ Updates left to pile up arrive as one large migration, and a tool that a depende
 
 ## Related
 
+- [A Library Is Picked For A Need](a-library-is-picked-for-a-need.md)
 - [Node Versions](node-versions.md)
 - [Pre-Empt Recurring Code-Review Nits](../code/pre-empt-recurring-code-review-nits.md)
 - [Verify APIs Against Docs And The Installed Artifact](../behavior/verify-apis-against-docs-and-the-installed-artifact.md)

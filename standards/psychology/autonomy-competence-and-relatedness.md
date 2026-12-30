@@ -37,6 +37,9 @@ The three needs are the best supported account of why people play at all, so mos
 - [Tracks, Never Instructs](../gamedev/game-design-laws-guidance.md#tracks-never-instructs) - a task comes with a reason the player cares about
 - [Compulsion Is Considered](../gamedev/game-design-laws-values.md#compulsion-is-considered) - compulsion only from blocked paths, always on purpose
 - [Hidden Mercy](../gamedev/game-design-patterns.md#hidden-mercy) - a narrow escape, tilted unseen, feels like the player's own skill
+- [A Choice In Play Has No Best Answer](../gamedev/a-choice-in-play-has-no-best-answer.md) - a pick is the player's own where more than one is good
+- [Risk Beside Reward](../gamedev/game-design-patterns-stakes.md#risk-beside-reward) - the danger is taken by choice, since the safe way stays open
+- [One Resource, Two Uses](../gamedev/game-design-patterns-choices.md#one-resource-two-uses) - the player decides what the scarce thing is for
 
 ## Related
 

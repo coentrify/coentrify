@@ -27,6 +27,7 @@ State and meaning carried on several senses reach every player, whatever each ta
 - [Combat Feel: The Receiving End](../gamedev/combat-feel-the-receiving-end.md#the-hit) - a hit speaks at the screen's edge, in sound and in the body at once
 - [Accessible By Default](../ui/accessible-by-default.md) - a state is said by more than its color
 - [A Thumbnail Shows The Item Alone](../ui/a-thumbnail-shows-the-item-alone.md) - a category has an icon and a word
+- [Counters In A Circle](../gamedev/game-design-patterns-choices.md#counters-in-a-circle) - a kind is told by its shape and its color at once
 
 ## Related
 

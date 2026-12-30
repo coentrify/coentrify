@@ -22,6 +22,7 @@ A world is found through the picture the player builds of it, and that picture r
 
 - [Wayfinding](../gamedev/wayfinding.md) - the five elements, strong and clear
 - [No Dead Ends](../gamedev/game-design-laws-world.md#no-dead-ends) - routes that join into loops, so the map holds together
+- [A Tool That Opens The World](../gamedev/game-design-patterns-systems.md#a-tool-that-opens-the-world) - the player goes back to places they remember
 
 ## Related
 

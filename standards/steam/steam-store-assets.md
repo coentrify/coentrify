@@ -44,6 +44,8 @@ The table follows the Steamworks graphical assets pages ([Steamworks: Graphical 
 ## The Check
 
 - The Steam Store Pack Check, a base script in the tools, refuses a missing required file, a file off its size or format, and fewer screenshots than the table asks for ([Steam Store Pack Check](../../tools/specs/steam-store-pack-check.md)).
+- Somebody who does not know the game sees the small capsule for five seconds and names one thing they would do in the game.
+- The screenshots lie among those of other games of the kind, with every name covered, and somebody new to them picks out the ones that belong together.
 - The library assets show in the Steam client only once the store page is published, so they are judged on the contact sheet first.
 
 ## Related

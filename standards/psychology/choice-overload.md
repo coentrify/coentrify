@@ -23,6 +23,7 @@ What tires a player in a long list is telling the options apart, so that is what
 - [Choice](../gamedev/game-flavors-choice.md#how-choices-mix) - options that clearly differ
 - [Stats](../gamedev/game-flavors-power.md#stats) - a skill tree shows the next few steps to a new player, never all of it
 - [Never Obscure Information The User Needs](../ui/never-obscure-information-the-user-needs.md) - options that look the same cannot be compared
+- [One Of Three](../gamedev/game-design-patterns-choices.md#one-of-three) - two or three options that clearly differ, compared at a glance
 
 ## Related
 

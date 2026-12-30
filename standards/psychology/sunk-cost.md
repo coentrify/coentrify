@@ -25,6 +25,7 @@ A player can go on for the hours already spent, long after the fun is gone, and 
 - [Compulsion Is Considered](../gamedev/game-design-laws-values.md#compulsion-is-considered) - the hours put in are never used to keep a player
 - [Doable 100%](../gamedev/game-design-laws-progress.md#doable-100) - nobody grinds on, bored, to save what they already did
 - [What Keeps The Player Going](../gamedev/incremental-pacing-what-keeps-the-player-going.md) - the pull is the next thing, never the hours behind it
+- [Weighing A Mechanic: Bad Examples](../gamedev/weighing-a-mechanic-bad-examples.md) - a nearly full page is no reason to pay
 
 ## Related
 

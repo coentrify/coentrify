@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
+- [0.12.13](0.12.13.md) - the work toward 0.12.13
 - [0.12.12](0.12.12.md) - a standard's own example refuses no commit that adopts it, and every standard is tried against every check of a commit
 - [0.12.11](0.12.11.md) - a table leads from what makes a scene look fake to the one thing that is missing, ground and wet ground are built in layers, and light gives a scene its shape
 - [0.12.10](0.12.10.md) - an update asks a refusing gate twice and names each standard a migration links, a rewrite is compared over the steps its callers take, and a page of steps names every field of the screen it leads through

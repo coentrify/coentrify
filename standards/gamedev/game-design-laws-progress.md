@@ -82,7 +82,7 @@ Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competen
 
 ## Emergent Gameplay
 
-Systems whose mere existence opens possibilities for the player, play styles among them, rather than features that each do one thing.
+Systems whose mere existence opens possibilities for the player, play styles among them, rather than features that each do one thing ([Game Design Patterns: Systems](game-design-patterns-systems.md)).
 
 Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Effort And The IKEA Effect](../psychology/effort-and-the-ikea-effect.md).
 

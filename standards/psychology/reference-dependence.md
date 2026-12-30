@@ -29,6 +29,7 @@ What the player sees means something only against what stands beside it, or what
 - [Ordinary World](../gamedev/game-flavors-opening.md#ordinary-world) - an everyday life first, so the change is felt against it
 - [Taste Of Power](../gamedev/game-flavors-opening.md#taste-of-power) - the climb is measured against what the player once had
 - [A Launch Discount](../gamedev/launch-strategy.md#a-launch-discount) - a steep first discount becomes the price the game is held against
+- [Power Spike](../gamedev/game-design-patterns-stakes.md#power-spike) - strength is felt against the weakness just before it
 
 ## Related
 

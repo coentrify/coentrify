@@ -22,6 +22,8 @@ The maker of a clue, a twist or a menu is the one person who cannot tell whether
 - [Environmental Storytelling](../gamedev/game-flavors-story-delivery.md#environmental-storytelling) - a trace that is plain to its maker is missed by the player
 - [Telling Names](../gamedev/game-flavors-naming.md#telling-names) - a name hidden to its maker may be plain to the player, or the other way round
 - [A Cold Look Judges The Result](../behavior/a-cold-look-judges-the-result.md) - the judge is somebody who was never told what it should be
+- [A Playtest Asks One Question](../gamedev/a-playtest-asks-one-question.md) - whoever knows the way cannot see where a newcomer stops
+- [Telling Strangers About A Product](../docs/telling-strangers-about-a-product.md) - somebody new tells it back, since the maker cannot hear what is missing
 
 ## Related
 

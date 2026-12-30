@@ -26,6 +26,7 @@ Absorption is what a player comes back for, and its conditions are the part a ga
 - [Natural Breaks](../gamedev/game-design-laws-experience.md#natural-breaks) - the bathroom test, a player absorbed by fun alone, and a quick way back in after a break
 - [Fun First](../gamedev/game-design-laws-experience.md#fun-first) and [Friction In The World](../gamedev/game-design-laws-world.md#friction-in-the-world) - absorption in the loop
 - [No Dead Ends](../gamedev/game-design-laws-world.md#no-dead-ends) - movement that never has to turn back
+- [Combo](../gamedev/game-design-patterns-skill.md#combo) - a clear goal and an answer to each action, one right after the other
 
 ## Related
 

@@ -20,7 +20,8 @@ More sparks, shake and sound are easy to add, and nothing in the adding says whe
 ## The Laws On It
 
 - [Juice](../gamedev/game-design-patterns.md#juice) - the feedback has a top, found by turning it past and back
-- [Combat Feel](../gamedev/combat-feel.md#the-hit) - a hit lands through its hold, its sound and its camera
+- [Combat Feel: The Hit](../gamedev/combat-feel-the-hit.md) - a hit lands through its hold, its sound and its camera
+- [Combat Feel: The Swing](../gamedev/combat-feel-the-swing.md) - weight comes from the pose, the trail and the sound
 
 ## Related
 

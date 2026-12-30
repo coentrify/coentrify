@@ -6,6 +6,13 @@ Named patterns a game can use, each with what it does and when it fits: devices 
 
 A named pattern is reused on purpose and recognized when it comes up, so it never has to be invented again.
 
+## Parts
+
+- [Game Design Patterns: Choices](game-design-patterns-choices.md) - One Of Three, Counters In A Circle, and One Resource, Two Uses
+- [Game Design Patterns: Skill](game-design-patterns-skill.md) - The Perfect Window, Combo, Race Your Own Best and The Quick Retry
+- [Game Design Patterns: Stakes](game-design-patterns-stakes.md) - Risk Beside Reward, Press Your Luck and Power Spike
+- [Game Design Patterns: Systems](game-design-patterns-systems.md) - Parts That Work Together, A Tool That Opens The World and Rules That Meet
+
 ## No-Gear Level
 
 A No-Gear level takes the player's gear away for a while: the tools, the money, the places, the network. The player plays the core loop again from nothing, in a limited place.

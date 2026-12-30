@@ -28,6 +28,7 @@ A goal whose distance the player sees pulls the player toward it, harder as it c
 - [Natural Breaks](../gamedev/game-design-laws-experience.md#natural-breaks) - a goal close by pulls the player to finish it first, and the drop after it is a good place to stop
 - [What Keeps The Player Going](../gamedev/incremental-pacing-what-keeps-the-player-going.md) - the next thing stands in view before the last one is bought
 - [Breadcrumbs](../gamedev/game-design-patterns.md#breadcrumbs) - the next small reward in view pulls the player along the path
+- [Race Your Own Best](../gamedev/game-design-patterns-skill.md#race-your-own-best) - the mark to beat is close, and seen
 
 ## Related
 

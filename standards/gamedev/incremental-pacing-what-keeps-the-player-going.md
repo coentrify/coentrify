@@ -30,4 +30,5 @@ Rests on: [Weber's Law](../psychology/weber-law.md), [The Goal Gradient](../psyc
 
 - [Incremental Pacing](incremental-pacing.md)
 - [Gameplay Chain Template](gameplay-chain-template.md)
+- [A Choice In Play Has No Best Answer](a-choice-in-play-has-no-best-answer.md)
 - [Weighing A Mechanic](weighing-a-mechanic.md)

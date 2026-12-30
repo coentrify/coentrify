@@ -32,6 +32,7 @@ What a game says when the player succeeds can feed the player's own interest or 
 - [Achievements](../gamedev/achievements.md) - what the player did is marked, and nothing is promised for what is fun already
 - [Odds Are True](../gamedev/game-design-laws-values.md#odds-are-true) - a near miss in a game of skill informs, so the player sees how close it was
 - [Karma Meter](../gamedev/game-flavors-morality.md#karma-meter) - a score on a deed judges, and turns the deed into a way to score
+- [The Perfect Window](../gamedev/game-design-patterns-skill.md#the-perfect-window) - a perfect try has an answer of its own, and a plain one is still enough
 
 ## Related
 

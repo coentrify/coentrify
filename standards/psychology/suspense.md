@@ -27,6 +27,8 @@ A result that can go either way is worth playing for, and one already settled is
 - [Hidden Mercy](../gamedev/game-design-patterns.md#hidden-mercy) - the outcome stays open a moment past the end of the clock
 - [Cold Open](../gamedev/game-flavors-opening.md#cold-open) - the player has seen what is coming
 - [Known From The Start](../gamedev/game-flavors-reveal.md#known-from-the-start) - the player knows the danger, and the characters do not
+- [Risk Beside Reward](../gamedev/game-design-patterns-stakes.md#risk-beside-reward) - whether it works out is open, and it matters
+- [Press Your Luck](../gamedev/game-design-patterns-stakes.md#press-your-luck) - the next step stays open until it is taken
 
 ## Related
 

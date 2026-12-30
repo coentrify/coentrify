@@ -33,6 +33,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 
 ## Aim And Combat
 
+- active frames - the part of an attack in which it hurts
 - adhesion - the reticle follows a moving target slightly
 - aim assist - quiet help that makes controller aim feel precise
 - aim down sights - the view moves up to the weapon's sight
@@ -50,8 +51,13 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - invincibility frames - a short window after a hit that ignores damage
 - knockback - the target is pushed back along the blow
 - melee magnetism - a swing turns toward the nearest enemy within a cone
+- parry - a guard at the exact moment turns the blow away
+- punish window - the opening an enemy leaves after an attack
+- recovery frames - the part of an attack after it hurts
 - screen shake - a short nudge of the camera on impact
 - snap to target - the aim jumps to the enemy the stick tilts toward
+- stagger - a strong hit breaks off what the target was doing
+- startup frames - the wind-up before an attack hurts
 - stun-lock - one hit leads into the next with no way out
 - telegraph - the sign an attack gives before it lands
 - time to kill - how long a target stands under steady fire
@@ -189,14 +195,18 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 
 - assist mode - options that lower the challenge for any player
 - bad luck protection - the chance of a reward grows with each miss
+- combo - actions that follow closely build a count
 - compulsion loop - a habit loop of action and reward
 - core loop - the main repeated cycle of play
 - dark pattern - a mechanic that works by a trick on the player
+- dominant strategy - an option that beats the others everywhere
 - dynamic difficulty adjustment - the challenge adapts to how the player does
 - emergent gameplay - play that arises from interacting systems
+- feature creep - a game that grows by one more thing at a time
 - first playable - the first build where the core loop can be played
 - flow - full absorption where challenge matches skill
 - gameplay chain - loops that each open the next
+- ghost - an earlier run shown beside the player
 - greybox - a level built from plain shapes to test layout and play
 - grind - the same play again for a number, with nothing new on the way
 - intensity curve - the rise and fall of tension over a level or a game
@@ -204,7 +214,10 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - kishotenketsu - a four-beat structure of introduction, development, twist and conclusion
 - player agency - the power to make choices that matter, the wrong ones included
 - playtest - observed play by players to test the design
+- press your luck - a pot that grows, to be kept or lost
 - softlock - a state the player cannot progress out of
+- synergy - parts that do more together than apart
+- systemic design - rules that hold for everything and act on each other
 - vertical slice - one complete section at final quality
 
 ## Image Quality
@@ -228,6 +241,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 
 ## Level Design
 
+- ability gate - a place that a later tool or skill opens
 - breadcrumbs - small rewards that lead the player along a path
 - critical path - the route a player must take to finish
 - districts - areas with a shared character

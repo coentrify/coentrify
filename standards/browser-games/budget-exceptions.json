@@ -1,0 +1,6 @@
+{
+  "libraries-for-a-browser-game.md": {
+    "long": true,
+    "reason": "the known libraries side by side in tables, each with its license, its size and what to know, compared together"
+  }
+}

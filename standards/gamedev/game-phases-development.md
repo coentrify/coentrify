@@ -24,7 +24,7 @@ Completeness: everything implemented properly everywhere and looking good, its p
 
 ## Beta
 
-External, controlled playtesters. Gate: do strangers get it and keep playing?
+External, controlled playtesters, a question to each session ([A Playtest Asks One Question](a-playtest-asks-one-question.md)). Gate: do strangers get it and keep playing?
 
 ## Related
 

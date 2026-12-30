@@ -28,6 +28,7 @@ The thrill of every upgrade fades, so a game keeps the steps coming and ends bef
 - [Cadence](../gamedev/game-design-laws-progress.md#cadence) - each reward comes bigger, or feels bigger, to land the same
 - The [Ma](../gamedev/game-design-patterns.md#ma) pattern - a designed pause lets the pleasure of what follows land again
 - [What Keeps The Player Going](../gamedev/incremental-pacing-what-keeps-the-player-going.md) - the same play again, with nothing new on the way, wears out
+- [Power Spike](../gamedev/game-design-patterns-stakes.md#power-spike) - a strong state that comes often becomes the normal one
 
 ## Related
 

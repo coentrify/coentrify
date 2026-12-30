@@ -20,6 +20,7 @@ Steam cuts the first video up, plays it where the sound may be off, and shows it
 - Any second of the first video can end up in the microtrailer, so black frames, title cards and empty views stay few and short.
 - The studio's name and the logos come after the first moment of play.
 - What the player does over and over is shown two or three times, and a side activity once, since a single showing can pass for a one-time event ([Derek Lieu, a trailer editor](https://www.derek-lieu.com/blog/2022/11/14/the-rule-of-threes-in-game-trailers)).
+- What the first video shows first is something the player can do early, and the minutes of play until then are counted.
 - A game with a quiet launch uploads its video of play as the trailer Steam asks for ([Launch Strategy](../gamedev/launch-strategy.md)).
 - A cinematic or a story film stands second. Each video gets the category that is true of it, since the store shows it.
 

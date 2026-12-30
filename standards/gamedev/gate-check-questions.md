@@ -33,6 +33,7 @@ A gate that waits on taste stalls an agent, and a question tied to a law turns t
 ### Outline
 
 - Does it name the core loop to prototype, with every main Kind Of Play pick in it? ([Loop First](game-design-laws-experience.md#loop-first), [Prototype Phase Template](prototype-phase-template.md))
+- Is the smallest whole game named, from New Game to the credits, and is what one more of each kind costs counted? ([What One More Costs](what-one-more-costs.md))
 - Does every mechanic in it add value? ([Every Mechanic Matters](game-design-laws-quality.md#every-mechanic-matters))
 
 ## Design
@@ -53,6 +54,7 @@ A gate that waits on taste stalls an agent, and a question tied to a law turns t
 
 - Does the player want each thing before having it, and earn it? ([Desire Before Reward](game-design-laws-progress.md#desire-before-reward), [Earned Progress](game-design-laws-progress.md#earned-progress))
 - Do the systems open possibilities? ([Emergent Gameplay](game-design-laws-progress.md#emergent-gameplay))
+- Is every option the player picks between the best one somewhere? ([A Choice In Play Has No Best Answer](a-choice-in-play-has-no-best-answer.md))
 
 ### Demo
 
@@ -82,6 +84,7 @@ A gate that waits on taste stalls an agent, and a question tied to a law turns t
 
 ### Beta
 
+- Was the result that would change the game written down before each playtest? ([A Playtest Asks One Question](a-playtest-asks-one-question.md))
 - Do strangers find their way without being told? ([No Yellow Paint](game-design-laws-guidance.md#no-yellow-paint))
 - Can every play style finish the game? ([No Try Hard](game-design-laws-progress.md#no-try-hard), [Doable 100%](game-design-laws-progress.md#doable-100))
 

@@ -15,5 +15,6 @@ Catalog pages disagree about a license, and the maker's own text settles it. Kep
 
 ## Related
 
+- [A Library Is Picked For A Need](../tooling/a-library-is-picked-for-a-need.md)
 - [Game Design Laws: Own Style](game-design-laws-own-style.md)
 - [Asset Layers: Parts And Stand-Ins](asset-layers-parts-and-stand-ins.md)

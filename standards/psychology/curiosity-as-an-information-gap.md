@@ -27,6 +27,8 @@ A game raises curiosity by opening a gap the player can see, and pays it off wit
 - [Cold Open](../gamedev/game-flavors-opening.md#cold-open) - a scene that raises a question the story then answers
 - [Nested Secrets](../gamedev/game-flavors-reveal.md#nested-secrets) - one answer opens the next question
 - [One True Theory](../gamedev/game-flavors-the-secret.md#one-true-theory) - several answers, and one that is right
+- [A Tool That Opens The World](../gamedev/game-design-patterns-systems.md#a-tool-that-opens-the-world) - a closed place seen early stays a question
+- [Telling Strangers About A Product](../docs/telling-strangers-about-a-product.md) - a question the opening raises is answered before the end
 
 ## Related
 

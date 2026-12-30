@@ -25,6 +25,7 @@ A win means something after the tries before it, so a game keeps failure in and 
 - [Costly](../gamedev/game-flavors-mistakes.md#costly) mistakes - a loss the player can do better than next time
 - [Respawn](../gamedev/game-flavors-death.md#respawn) - the next try comes soon
 - [Meta Progression](../gamedev/game-flavors-power.md#meta-progression) - a failed run leads on
+- [The Quick Retry](../gamedev/game-design-patterns-skill.md#the-quick-retry) - the next try stands right behind the failure
 
 ## Related
 

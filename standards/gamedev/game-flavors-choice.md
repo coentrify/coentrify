@@ -5,7 +5,7 @@ How much the player's decisions shape the story. What the player decides lasts (
 ## How Choices Mix
 
 - Choices mix by scope: a linear main story with branching side stories, say: `- Choice: Linear Story - main`, `- Choice: Branching - the side stories`.
-- A choice is worth making when it is an interesting decision, with no answer that is plainly right.
+- A choice is worth making when it is an interesting decision, with no answer that is plainly right. A choice of play, such as a weapon or a route, is held to the same by [A Choice In Play Has No Best Answer](a-choice-in-play-has-no-best-answer.md).
 - The options clearly differ. Many that look alike make choosing a chore for a player who does not know yet what they want ([Choice Overload](../psychology/choice-overload.md)).
 
 ## Linear Story

@@ -98,3 +98,4 @@ The Psychology standards: findings about people that the laws of games and film 
 - [Variable Reward Schedules](variable-reward-schedules.md) - unpredictable rewards keep behavior up, and spending on paid random ones goes with problem gambling
 - [Wanting Apart From Liking](wanting-apart-from-liking.md) - wanting and liking run on separate systems
 - [Weber's Law](weber-law.md) - a change is noticed as a share of what was there
+- [What People Pass On](what-people-pass-on.md) - wonder and amusement travel, and so does anger, while being stirred up does not explain it. Mixed evidence

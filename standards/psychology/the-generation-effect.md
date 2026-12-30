@@ -23,6 +23,8 @@ A story, a rule or a clue that the player puts together stays, where the same wo
 - [Fragmented](../gamedev/game-flavors-story-structure.md#fragmented) - the player puts the story together
 - [One True Theory](../gamedev/game-flavors-the-secret.md#one-true-theory) - the player sorts out which one is right
 - [Slow Burn](../gamedev/game-flavors-reveal.md#slow-burn) - the clues add up in the player's own head
+- [Parts That Work Together](../gamedev/game-design-patterns-systems.md#parts-that-work-together) - a pair the player finds stays with them
+- [Rules That Meet](../gamedev/game-design-patterns-systems.md#rules-that-meet) - a trick worked out from the rules is the player's own
 
 ## Related
 

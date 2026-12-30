@@ -21,6 +21,7 @@ What the hand has learned is the player's own, and a game that changes the numbe
 - [Jump Feel](../gamedev/jump-feel.md#how-to-apply) - the jump's numbers hold through the whole game
 - [Aim Feel](../gamedev/aim-feel.md#strength) - help that slows the aim stays off the mouse, where the hand has learned its own scale
 - [Smooth At Any Frame Rate](../gamedev/game-design-laws-quality.md#smooth-at-any-frame-rate) - what the hand learned holds on any machine
+- [The Perfect Window](../gamedev/game-design-patterns-skill.md#the-perfect-window) - the hand comes closer to the moment over days
 
 ## Related
 

@@ -61,6 +61,7 @@ Rests on: [Scarcity](../psychology/scarcity.md), [Reactance](../psychology/react
 ## Related
 
 - [Film Flavors](film-flavors.md)
+- [Telling Strangers About A Product](../docs/telling-strangers-about-a-product.md)
 - [Steam](../steam/overview.md)
 - [Game Design Laws: Values](game-design-laws-values.md#no-fear-of-missing-out)
 - [Game Phases: Live](game-phases-live.md)

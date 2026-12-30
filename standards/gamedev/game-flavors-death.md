@@ -22,7 +22,7 @@ Weighs: the world stays whole, and a fall loses its stakes.
 
 ## Respawn
 
-Coming back is a convention of the game, and quick: the way back to the fall is short, since walking it again teaches nothing. Whether anyone explains the convention is up to [Conventions](game-flavors-conventions.md).
+Coming back is a convention of the game, and quick: the way back to the fall is short, since walking it again teaches nothing ([The Quick Retry](game-design-patterns-skill.md#the-quick-retry)). Whether anyone explains the convention is up to [Conventions](game-flavors-conventions.md).
 
 Example: the player reappears at the last campfire after a fall.
 

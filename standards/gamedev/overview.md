@@ -6,6 +6,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 
 ### Phases And Workflow
 
+- [A Playtest Asks One Question](a-playtest-asks-one-question.md) - for a game that people outside the project play: the question, what is watched and what each result means are written before, and nobody helps
 - [Game Onboarding](game-onboarding.md) - `coentrify game` asks for the mode first, sets the project up, and runs the phases: a jam entry in one sitting, a full game over many sessions with playtests
 - [Game Onboarding: The Run](game-onboarding-the-run.md) - a run as long as its scope, phase by phase to a playable build, its gates called by the director or by the agent at streamer and autonomous
 - [Game Phases](game-phases.md) - a game's phases in four stages, each phase but Post-Release ending at a phase gate, with the greybox and outside playtests
@@ -22,6 +23,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 
 ### Design
 
+- [A Choice In Play Has No Best Answer](a-choice-in-play-has-no-best-answer.md) - for a game whose player picks between weapons, routes, upgrades or recipes: each is the best one somewhere, what is kept is also used, and code reads the table
 - [A Game Is Tuned For Its Genre](a-game-is-tuned-for-its-genre.md) - a game starts from its genre's conventions and numbers, and departs from them on purpose, where it is its own
 - [A Goal Is One Simple Step](a-goal-is-one-simple-step.md) - for a game that writes its goals out for the player: one verb and one thing, and the rest is found out in the world
 - [A Level Is Sized By The Body](a-level-is-sized-by-the-body.md) - for a game whose levels a character moves through: sizes from the body, held by code before the art, and dressing that never changes how a level plays
@@ -43,6 +45,10 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Game Design Laws: Values](game-design-laws-values.md) - what a game does to the person playing it
 - [Game Design Laws: World](game-design-laws-world.md) - the world the player moves through
 - [Game Design Patterns](game-design-patterns.md) - named patterns a game uses where they fit, such as the No-Gear level, The Fall, the Kishōtenketsu level, Juice, Hitstop And Impact Frame, Coyote Time And Input Buffer, Invincibility Frames, Hidden Mercy, Acceleration And Friction, Easing, Camera Deadzone, the Pity Timer, Chekhov's Gun, Breadcrumbs, The Body Tells The Story and Ma
+- [Game Design Patterns: Choices](game-design-patterns-choices.md) - One Of Three, Counters In A Circle, and One Resource, Two Uses, each with where it fails
+- [Game Design Patterns: Skill](game-design-patterns-skill.md) - The Perfect Window, Combo, Race Your Own Best and The Quick Retry, each with where it fails
+- [Game Design Patterns: Stakes](game-design-patterns-stakes.md) - Risk Beside Reward, Press Your Luck and Power Spike, each with where it fails
+- [Game Design Patterns: Systems](game-design-patterns-systems.md) - Parts That Work Together, A Tool That Opens The World and Rules That Meet, each with where it fails
 - [Gameplay Chain Template](gameplay-chain-template.md) - the chain of wants written down as a spec: each want, what makes it felt, its answer, the want it opens, and where the player meets that one before
 - [Goal Legibility Check](goal-legibility-check.md) - for a game with objectives the player follows: a check over the objectives' data that each step's target is seen, its prompt true, its walk short and its goal clear, by thresholds from the design
 - [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration
@@ -50,8 +56,10 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Placing Feedback Starts From The Least](placing-feedback-starts-from-the-least.md) - for a game in which the player places things: the thing stands where the player points, and a mark only on what is wrong
 - [Wayfinding](wayfinding.md) - for a world the player finds the way in: paths, edges, districts, nodes and landmarks, strong and clear, after Kevin Lynch. A sketch-map test after a playtest checks it
 - [Weighing A Game](weighing-a-game.md) - `coentrify weigh` reads a game's choices as a whole, at the Game Design gate and before Release: a cost nothing answers, choices that pull against each other, choices left unmade
-- [Weighing A Mechanic](weighing-a-mechanic.md) - is it honest, is it any good, and which good idea sits in a bad example, with an honest form for each
+- [Weighing A Mechanic](weighing-a-mechanic.md) - is it honest, is it any good, and which good idea sits in a bad example
+- [Weighing A Mechanic: Bad Examples](weighing-a-mechanic-bad-examples.md) - known mechanics by what their trick pulls at, each with the good idea in it and an honest form
 - [What Agents Get Wrong In A Game](what-agents-get-wrong-in-a-game.md) - people, places and things agents make well and badly, each with the known fault and the way that worked
+- [What One More Costs](what-one-more-costs.md) - one more hero, weapon or mode is counted before it is promised, and the smallest whole game is named
 - [Written Dialog Says Its Thing And Stops](written-dialog-says-its-thing-and-stops.md) - for dialog: one idea a line, few jokes at the end of one, and a set read aloud before it is shown
 
 ### Flavors
@@ -88,8 +96,10 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 ### Feel
 
 - [Aim Feel](aim-feel.md) - for a game where the player aims: friction, adhesion and magnetism around the reticle, tuned per weapon and kept subtle
-- [Combat Feel](combat-feel.md) - for a game with close combat: cancels that answer the next press, hits with weight, and a crowd that takes turns
+- [Combat Feel](combat-feel.md) - for a game with close combat: cancels that answer the next press, and a crowd that takes turns
+- [Combat Feel: The Hit](combat-feel-the-hit.md) - for a game with close combat: the moment of contact, the screen, the push, the stagger and the last blow, with values to start from
 - [Combat Feel: The Receiving End](combat-feel-the-receiving-end.md) - for a game with combat: each attack shows itself, can be beaten by arithmetic, and says how hard it hit and from where
+- [Combat Feel: The Swing](combat-feel-the-swing.md) - for a game with close combat: an attack in three parts, a trail that tells the truth, its sound, and a chain of blows
 - [Driving Feel](driving-feel.md) - for a game with vehicles the player drives: steering that narrows with speed, a speed that is felt, a road as wide as its speed, assists that read intent, and simple collisions
 - [Jump Feel](jump-feel.md) - for a game with a jump: the corrections around a plain gravity jump, in 2D and 3D: variable height, fast fall, apex hang, forgiveness at corners, ledges and walls, and squash and dust, with starting numbers
 - [The View In First Person](the-view-in-first-person.md) - for a game seen through the character's eyes: the view moves by the player's hand, and what is held rides with it, stands still when the player does, and never touches the lens or a wall

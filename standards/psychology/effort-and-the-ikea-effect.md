@@ -30,6 +30,7 @@ Earned progress is worth more to the player than progress handed over, and only 
 - [Helps, Never Takes Over](../gamedev/game-design-laws-companions.md#helps-never-takes-over) - what the player does themselves is worth more
 - [The Fall](../gamedev/game-design-patterns.md#the-fall) - rebuilding one's own creation, quicker the second time
 - [The Body Tells The Story](../gamedev/game-design-patterns.md#the-body-tells-the-story) - a look that was earned
+- [Parts That Work Together](../gamedev/game-design-patterns-systems.md#parts-that-work-together) - a way of playing the player put together is worth more to them
 
 ## Related
 

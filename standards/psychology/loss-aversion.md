@@ -33,6 +33,9 @@ A player who expects to lose something while away dreads coming back, and may no
 - [Invincibility Frames](../gamedev/game-design-patterns.md#invincibility-frames) - a chain of hits from one danger feels like an unfair loss
 - [Hidden Mercy](../gamedev/game-design-patterns.md#hidden-mercy) - a death by a hair weighs more than the win, so the hair is tilted
 - [Taste Of Power](../gamedev/game-flavors-opening.md#taste-of-power) - what is taken in the first minutes weighs double, so the game takes it for a reason
+- [A Choice In Play Has No Best Answer](../gamedev/a-choice-in-play-has-no-best-answer.md) - a scarce thing is kept rather than used, unless the next one is in sight
+- [Press Your Luck](../gamedev/game-design-patterns-stakes.md#press-your-luck) - what was won in the round is felt as owned, so nothing older is ever staked
+- [Weighing A Mechanic: Bad Examples](../gamedev/weighing-a-mechanic-bad-examples.md) - a mechanic that shows what will be lost pulls by fear
 
 ## Related
 
