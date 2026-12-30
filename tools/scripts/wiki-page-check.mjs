@@ -12,6 +12,8 @@
 //   from the wiki's config, and Vue's template compiler, as the build compiles it.
 // - A compiler error refuses, naming the page, the error, the text it stands at, and the fix: a bare tag in
 //   code marks, and braces in a code block or under v-pre.
+// - A front matter that does not parse refuses, naming the page, the line and the fix: a value that holds a colon and
+//   a space in quotes.
 // - A page is named once, by its first error, since the errors after it follow from it, such as the wrapper's
 //   div the build puts around the page left unclosed.
 // - A page the wiki excludes, and a commit that stages no page, read nothing, and the wiki is never loaded.
@@ -27,6 +29,7 @@ const NEAR = 40;
 const INNER = '<div>';
 const WRAPPER = `<template>${INNER}`;
 const FIX = 'Put a bare tag in code marks, `<name>`, and braces in a code block or under v-pre (VitePress Wiki)';
+const FRONT_FIX = 'Put a value that holds a colon and a space in quotes, double ones where it holds an apostrophe, on that line or the one above (Ticket Template)';
 
 // The wiki's root: the docs folder when it holds the wiki's config, or the project's root.
 function wikiRoot(docs) {
@@ -37,6 +40,13 @@ function wikiRoot(docs) {
 function near(source, offset) {
   const words = source.slice(offset, offset + NEAR).split('\n')[0].trim();
   return words.length > 0 ? `, at "${words}"` : '';
+}
+
+// What a front matter that does not parse says, from the YAML error. Its lines count from the page's first.
+function frontProblem({ reason, message, mark }, text) {
+  const line = mark?.line;
+  const at = line === undefined ? '' : ` at line ${line + 1}, "${text.split('\n')[line]?.trim()}"`;
+  return `the front matter does not parse${at}: ${reason ?? message}. ${FRONT_FIX}`;
 }
 
 const { docs } = project();
@@ -62,7 +72,17 @@ if (root !== undefined && staged.length > 0) {
       const markdown = await wiki.createMarkdownRenderer(config.srcDir, config.markdown, config.site.base, config.logger);
       for (const path of pages) {
         const relativePath = relative(config.srcDir, resolve(path)).split('\\').join('/');
-        const html = markdown.render(stagedText(path), { path: resolve(path), relativePath, cleanUrls: config.cleanUrls });
+        const page = stagedText(path);
+        let html;
+        try {
+          html = markdown.render(page, { path: resolve(path), relativePath, cleanUrls: config.cleanUrls });
+        } catch (error) {
+          if (error.name !== 'YAMLException') {
+            throw error;
+          }
+          problems.push(`${path}: ${frontProblem(error, page)}`);
+          continue;
+        }
         const source = `${WRAPPER}${html}</div></template>`;
         const { descriptor, errors } = compiler.parse(source, { filename: path });
         let text = source;

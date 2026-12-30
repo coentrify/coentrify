@@ -19,6 +19,7 @@ The base script of a check that compiles every page a commit stages the way the 
 - Each staged page the wiki serves, at its staged text, goes through the wiki's own markdown renderer, from the wiki's config, and Vue's template compiler, as the build compiles it.
 - A page the wiki excludes is never read.
 - A compiler error refuses, naming the page, the error, the text it stands at and the fix: a bare tag in code marks, `<name>`, and braces in a code block or under `v-pre`.
+- A front matter that does not parse refuses, naming the page, the line, the error and the fix: a value that holds a colon and a space goes in quotes.
 - A page is named once, by its first error, since the errors after it follow from it.
 - The check takes well under a second, where a full wiki build takes tens of seconds, so a docs commit holds the wiki working without the build.
 
@@ -26,6 +27,7 @@ The base script of a check that compiles every page a commit stages the way the 
 
 - A page with `A <name> stands here.` refuses, naming the page, `Element is missing end tag` and the text from `<name>` on.
 - A page with `<name>` in code marks, braces in a code block, front matter and closed html passes.
+- A ticket with `size: large, uncut: every page changes at once` refuses, naming the page, line 3 and the quotes, and the other pages of the commit are still read. The same value in quotes passes.
 - A page under a folder the wiki excludes passes, and so does a commit that stages code alone while a broken page waits unstaged.
 - A page broken in its staged text and fixed in the working tree refuses, since the staged text is what lands.
 - A project with no `.vitepress` passes.

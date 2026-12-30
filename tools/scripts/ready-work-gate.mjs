@@ -13,7 +13,7 @@
 //
 // It then reads the size of each ticket the launch names, and of each ticket of a story it names, that has its go
 // and no Proof on any branch. A size other than small refuses, and so does none, unless the size says why the ticket
-// cannot be cut: "size: large, uncut: <reason>".
+// cannot be cut, in quotes, since the wiki's YAML refuses a second colon without them: "size: 'large, uncut: <reason>'".
 //
 // A builder is at work while the agent field of a ticket with a go and no Proof names it. A launch is refused once
 // as many are at work as builders in coentrify.json says, 3 by default, not counting one whose ticket it takes over.
@@ -32,6 +32,8 @@ const REFUSED = 2;
 const BUILDERS = 3;
 const ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)(?:-\d+)?\b/i;
 const NUMBERED_ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)-\d+\b/i;
+// A reason why a ticket is uncut, in a size with no quotes around it.
+const BARE_REASON = /^(?!(['"]).*\1).*\buncut:/i;
 
 // The matcher a project wires the hook under: the Agent tool, and the start of a session of its own.
 export const MATCHER = 'Agent|Task|mcp__.*(start_session|create_session)';
@@ -59,6 +61,9 @@ export function startsBuilder({ name, title, description, prompt }) {
   const brief = String(prompt ?? '').trimStart().split('\n')[0].match(NUMBERED_ROLE)?.[1];
   return [...roles, brief].find(Boolean)?.toLowerCase() === 'builder';
 }
+
+// A value the way the front matter takes it: in single quotes, or in double ones where it holds an apostrophe.
+const inQuotes = (value) => (value.includes("'") ? `"${value}"` : `'${value}'`);
 
 function refuse(reason) {
   console.error(reason);
@@ -108,7 +113,14 @@ function hook(config) {
     refuse(
       `A builder starts on a small ticket alone:\n${large.map(({ id, size }) => `- ${id}: ${size ?? 'no size'}`).join('\n')}\n` +
         'Give it a size, and cut one that is not small into small ones first. One that cannot be cut says why in its ' +
-        'front matter: `size: large, uncut: <reason>` (A Builder Starts On A Small Ticket).',
+        'front matter, in quotes: `size: \'large, uncut: <reason>\'` (A Builder Starts On A Small Ticket).',
+    );
+  }
+  const bare = given.filter((ticket) => BARE_REASON.test(ticket.size ?? '') && !isFinished(ticket, folder));
+  if (bare.length > 0) {
+    refuse(
+      `A size that says why stands in quotes, since its second colon stops the wiki's build without them. Write:\n${bare.map(({ id, size }) => `- ${id}: size: ${inQuotes(size)}`).join('\n')}\n` +
+        '(A Builder Starts On A Small Ticket)',
     );
   }
   const most = config.builders ?? BUILDERS;

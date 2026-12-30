@@ -39,6 +39,21 @@ test('a page with a tag in code marks, braces in a code block, front matter and 
   assert.equal(result.status, 0, result.output);
 });
 
+const ticket = (size) => `---\nid: FEAT-1\nsize: ${size}\ngo: 2026-10-23#1405\n---\n\n# Lamp\n`;
+
+test('a front matter that does not parse refuses, naming the page, the line and the fix, beside the other pages', () => {
+  const result = check({ 'docs/a.md': ticket('large, uncut: every page changes at once'), 'docs/b.md': '# Lamp\n\nA <name> here.\n' });
+  assert.equal(result.status, 1);
+  assert.match(result.output, /docs\/a\.md: the front matter does not parse at line 3, "size: large, uncut: every page changes at once": .*Put a value that holds a colon and a space in quotes/);
+  assert.match(result.output, /docs\/b\.md: Element is missing end tag/);
+  assert.doesNotMatch(result.output, /^\s+at /m, 'no stack');
+});
+
+test('a value in quotes that holds a colon passes', () => {
+  const result = check({ 'docs/a.md': ticket("'large, uncut: every page changes at once'") });
+  assert.equal(result.status, 0, result.output);
+});
+
 test('a page the wiki excludes, a page left unstaged and a commit of no page read nothing', () => {
   const excluded = check({ 'docs/drafts/lamp.md': '# Lamp\n\nA <name> here.\n' });
   assert.equal(excluded.status, 0, excluded.output);

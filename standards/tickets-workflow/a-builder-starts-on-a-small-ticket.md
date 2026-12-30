@@ -10,7 +10,7 @@ A ticket that takes in each new wish is never finished. Finished parts wait for 
 
 - Small is one thing a user sees or does, landed in one or two tries ([A Ticket Has A Size](a-ticket-has-a-size.md)).
 - A medium or a large ticket is cut into small ones before its builder starts ([Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md#splitting-a-large-one)).
-- A ticket that cannot be cut says why in its size: `size: large, uncut: every page changes at once`. The reason is about the work, never about the time a cut takes.
+- A ticket that cannot be cut says why in its size: `size: 'large, uncut: every page changes at once'`. The value stands in quotes, since its second colon stops the wiki's build without them. The reason is about the work, never about the time a cut takes.
 - A ticket that turns out bigger while it is built lands what stands, and the rest becomes a ticket of its own.
 
 ## A New Wish
@@ -22,7 +22,7 @@ A ticket that takes in each new wish is never finished. Finished parts wait for 
 
 ## The Check
 
-- The Ready Work Gate, a base script in the tools, refuses the start of a builder on a ticket that is not small and does not say why it is uncut ([Ready Work Gate](../../tools/specs/ready-work-gate.md#which-sizes)).
+- The Ready Work Gate, a base script in the tools, refuses the start of a builder on a ticket that is not small and does not say why it is uncut, or says it outside quotes ([Ready Work Gate](../../tools/specs/ready-work-gate.md#which-sizes)).
 - No check sees a wish slipped into a ticket at work. A ticket whose criteria grew after its builder started is the sign.
 
 ## Example

@@ -59,7 +59,7 @@ priority: high               (every ticket but an epic: now, high, medium, low; 
 tags: component, form        (its kinds of work, which name the standards read first: Work Names Its Standards)
 kind: dial                   (what it makes, or none)
 system: dial                 (whose system it makes)
-size: small                  (small, medium or large, `uncut:` with why, when not small)
+size: small                  (small, medium or large, and why when not small: 'large, uncut: every page changes at once')
 workshop: true               (while it needs a workshop or waits on one)
 last: true                   (a ticket that closes its phase, a phase gate spike say)
 long: true                   (a ticket kept past about 300 words before Done)
@@ -97,6 +97,8 @@ What should change, in one or two plain sentences.
 ### Learned                (the lesson, and for a rework each point's rule)
 ### Issue For Coentrify    (when its change holds beyond the project)
 ```
+
+A value that holds a colon and a space stands in quotes, double ones where it holds an apostrophe, since the wiki's build stops on it without them. The [Wiki Page Check](../../tools/specs/wiki-page-check.md) refuses such a page at its commit.
 
 The `epic` and `story` fields name their epic and story by id, never by name, so a name used twice never moves a ticket. A hygiene check fails a field that names no epic or story by its id.
 

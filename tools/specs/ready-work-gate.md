@@ -47,8 +47,9 @@ The base script of a hook that refuses the start of a builder while finished wor
 
 - The gate reads the size of each ticket a builder's launch names, and of each ticket of a story the launch names. A ticket filed and not yet committed counts.
 - A ticket with no go, and one whose Done part holds a Proof on the trunk or on any branch, passes at any size.
-- A size that opens with `small` passes. A size of medium or large refuses, and so does none.
-- `size: large, uncut: <reason>` passes, and `uncut:` with no reason does not.
+- A size that opens with `small` passes, in quotes or not. A size of medium or large refuses, and so does none.
+- `size: 'large, uncut: <reason>'` passes, and `uncut:` with no reason does not.
+- A size with `uncut:` outside quotes refuses, since its second colon stops the wiki's build. The refusal gives the line to write, in double quotes where the reason holds an apostrophe.
 - The refusal names each such ticket with its size, and both ways on: cut the ticket, or say why it cannot be cut.
 - The gate cannot tell a ticket the brief gives from one it only mentions, so a brief leaves out a large ticket that is not the builder's.
 
@@ -65,7 +66,8 @@ The base script of a hook that refuses the start of a builder while finished wor
 - A project whose trunk is `dev` is read against `dev`, and a promoted branch never waits.
 - The answer is the same from a worktree, the finished branch's own included.
 - A small ticket starts. A medium one, a large one and one with no size are refused, each named with its size.
-- `large, uncut: every page changes at once` and `small, was medium` start, and `large, uncut:` does not.
+- `'large, uncut: every page changes at once'` and `small, was medium` start, and `'large, uncut:'` does not.
+- `large, uncut: every page changes at once` outside quotes is refused with the same words in quotes, and a finished ticket with it starts its builder again, to land.
 - Of a story, only the tickets with a go that are left to build are read, and a ticket of another story is not.
 - A large ticket finished on its branch starts its builder again, to land.
 - A large ticket not yet committed is refused, and a designer sent to cut it starts.

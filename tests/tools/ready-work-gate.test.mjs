@@ -183,10 +183,22 @@ test('a builder starts on a small ticket alone', () => {
 });
 
 test('a size that says why the ticket cannot be cut starts, and one with an empty reason does not', () => {
-  setUp({ 'FEAT-1': sized('large, uncut: every page changes at once'), 'FEAT-2': sized('large, uncut:'), 'FEAT-3': sized('small, was medium') });
-  assert.equal(builder('Build FEAT-1.').status, 0);
-  assertRefused(builder('Build FEAT-2.'), 'FEAT-2');
-  assert.equal(builder('Build FEAT-3.').status, 0);
+  setUp({
+    'FEAT-1': sized("'large, uncut: every page changes at once'"), 'FEAT-2': sized("'large, uncut:'"), 'FEAT-3': sized('small, was medium'),
+    'FEAT-4': sized('"large, uncut: the shop\'s every page changes"'), 'FEAT-5': sized("'small, was medium: one page less'"),
+  });
+  for (const id of ['FEAT-1', 'FEAT-3', 'FEAT-4', 'FEAT-5']) {
+    assert.equal(builder(`Build ${id}.`).status, 0, id);
+  }
+  assertRefused(builder('Build FEAT-2.'), 'FEAT-2', "size: 'large, uncut: <reason>'");
+});
+
+test('a reason outside quotes is refused with the line to write, since the wiki cannot read it, and a finished ticket still lands', () => {
+  setUp({ 'FEAT-1': sized('large, uncut: every page changes at once'), 'FEAT-2': sized("medium, uncut: the shop's pages share it") });
+  assertRefused(builder('Build FEAT-1.'), 'FEAT-1', "size: 'large, uncut: every page changes at once'", 'quotes');
+  assertRefused(builder('Build FEAT-2.'), `size: "medium, uncut: the shop's pages share it"`);
+  build('story-1', { 'FEAT-1': sized('large, uncut: every page changes at once', { done: DONE }) });
+  assert.equal(builder('Fix what the checks found on FEAT-1.').status, 0);
 });
 
 test('a story is read by its tickets with a go that are left to build', () => {
