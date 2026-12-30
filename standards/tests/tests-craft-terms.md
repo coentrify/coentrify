@@ -59,6 +59,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 
 - code coverage - the share of code a suite executes
 - contract test - a check that a mock and the real system still agree on their interface
+- differential testing - running two versions of a program on the same input and comparing what they do
 - end-to-end test - a case that drives the running product through its real interface
 - flaky test - a case that passes and fails on the same code, usually from a race or a timing wait
 - happy path - the use case as intended, with no error or edge

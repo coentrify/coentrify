@@ -23,7 +23,8 @@
 //   script the project runs tracked, which the update itself brings
 // - a tool spec removed at the source, named by its old path, so the project removes what it built from it
 // - a base script that changed, for a check the project runs customized, to bring its own in line
-// - a gate the project runs tracked that changed, tried here on an ordinary call that has to pass, with what it said
+// - a gate the project runs tracked that changed, tried here on an ordinary call that has to pass, with what it said. A gate
+//   that refuses is asked again in a scratch copy with the right reasons taken away, so a wrong one behind them shows
 // - the unlink script, once the replaced standards bring their links back
 //
 // With --adopt it adopts the standards and modules the director accepted, once the project is at the
@@ -33,8 +34,9 @@
 // return and the others stay words. It lists each customized standard whose source links an adopted
 // standard that its own text does not, for the agent to add the link where it fits.
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, isAbsolute, join } from 'node:path';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { Exit } from './exit.mjs';
@@ -57,6 +59,7 @@ const MIGRATIONS = 'changelog/migrations';
 const MIGRATION_PAGE = /^(\d+\.\d+\.\d+)\.md$/;
 const EVERY_PROJECT = '- Every project - ';
 const SCRIPT = '.mjs';
+const TEXT_PAGE = /\.(md|json)$/;
 const CUSTOMIZED = 'customized';
 const INDEX_PAGE = 'overview.md';
 const BUDGET_LIST = 'budget-exceptions.json';
@@ -601,15 +604,17 @@ const ownChecks = Object.keys(checks)
   .filter((script) => changedScripts.has(script));
 const diff = (path) => `git diff --no-index ${old}/${path} ${current}/${path}`;
 
-// An ordinary call per gate that holds up everybody's work when it refuses wrongly, with the gate's own arguments.
+// An ordinary call per gate that holds up everybody's work when it refuses wrongly, with the gate's own arguments, for the
+// folder the gate is asked in.
+const docs = config.folders?.docs ?? 'docs';
 const bash = (command) => ({ input: { tool_name: 'Bash', tool_input: { command } } });
-const edit = (path) => ({ input: { tool_name: 'Write', tool_input: { file_path: join(process.cwd(), path), content: '' } } });
+const edit = (root, path) => ({ input: { tool_name: 'Write', tool_input: { file_path: join(root, path), content: '' } } });
 const ORDINARY = {
   'commit-gate': () => bash('npm test && git commit -m "docs: a line"'),
-  'conductor-gate': () => edit(`${config.folders?.docs ?? 'docs'}/notes.md`),
-  'memory-gate': () => edit(`${config.folders?.docs ?? 'docs'}/notes.md`),
+  'conductor-gate': (root) => edit(root, `${docs}/notes.md`),
+  'memory-gate': (root) => edit(root, `${docs}/notes.md`),
   'ready-work-gate': () => {
-    const first = inLine(`${config.folders?.docs ?? 'docs'}/development`, config)[0]?.name;
+    const first = inLine(`${docs}/development`, config)[0]?.name;
     return first && { args: ['hook'], input: { tool_name: 'Agent', tool_input: { description: 'builder-99', prompt: `Build ${first}. Start with git branch -m ${first.toLowerCase()}.` } } };
   },
   'wait-gate': () => bash('git status'),
@@ -625,17 +630,66 @@ function isChanged(name, seen = new Set()) {
   return changedScripts.has(script) || [...readFileSync(`${current}/${script}`, 'utf8').matchAll(IMPORTED)].some(([, other]) => isChanged(other, seen));
 }
 
+// A scratch copy of the project without the right reasons for a refusal: no branch but the trunk and the one checked
+// out, so none waits to land, no worktree of a builder, and a slot for every builder. The copy shares the project's
+// history and holds its pages, the ones not committed yet included, while large files such as videos and installed packages stay out.
+function scratchCopy() {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'coentrify-gate-')));
+  const inCopy = (...args) => spawnSync('git', args, { cwd: root, encoding: 'utf8' }).status === 0;
+  if (!inCopy('clone', '-q', '--shared', '--no-checkout', process.cwd(), '.')) {
+    rmSync(root, { recursive: true, force: true });
+    return undefined;
+  }
+  inCopy('reset', '-q');
+  const trunk = config.trunk ?? 'main';
+  if (!inCopy('show-ref', '--verify', '--quiet', `refs/heads/${trunk}`)) {
+    inCopy('branch', '-q', '--no-track', trunk, `origin/${trunk}`);
+  }
+  if (isFolder(docs)) {
+    cpSync(docs, join(root, docs), { recursive: true, filter: (path) => (isFolder(path) ? basename(path) !== NODE_MODULES : TEXT_PAGE.test(path)) });
+  }
+  writeFileSync(join(root, FILE), JSON.stringify({ ...config, builders: Number.MAX_SAFE_INTEGER }));
+  return root;
+}
+
+// What a gate says to a call in a folder, with the folder's own path left out.
+function askGate(name, call, root) {
+  const script = join(process.cwd(), `${current}/${BASE_SCRIPTS}/${name}${SCRIPT}`);
+  const { status, stderr } = spawnSync(process.execPath, [script, ...(call.args ?? [])], { cwd: root, input: JSON.stringify(call.input), encoding: 'utf8' });
+  return { status, reason: stderr.replaceAll(root, '.').trim() };
+}
+
+// What a gate that refused says once the right reasons are gone, since a wrong one can stand behind a right one.
+function askAgain(name, call, first) {
+  const root = scratchCopy();
+  if (!root) {
+    return 'No scratch copy of the project could be made, so nothing is known of what stands behind this reason.';
+  }
+  const asked = "Asked again in a scratch copy with no branch that waits and every builder's slot free, the gate";
+  try {
+    const second = askGate(name, ORDINARY[name](root) ?? call, root);
+    if (second.status === 0) {
+      return `${asked} lets the call through, so this reason alone holds it.`;
+    }
+    return second.reason === first.reason ? `${asked} refuses for the same reason.` : `${asked} refuses for another reason, which has to hold as well:\n${second.reason}`;
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+
 // What a changed gate says to its ordinary call.
 function tryGate(name) {
-  const call = ORDINARY[name]();
+  const root = process.cwd();
+  const call = ORDINARY[name](root);
   if (!call) {
     return 'no work stands in line to try it on, so try it at the next launch';
   }
-  const { status, stderr } = spawnSync(process.execPath, [`${current}/${BASE_SCRIPTS}/${name}${SCRIPT}`, ...(call.args ?? [])], { input: JSON.stringify(call.input), encoding: 'utf8' });
-  if (status === 0) {
+  const first = askGate(name, call, root);
+  if (first.status === 0) {
     return 'lets an ordinary call through';
   }
-  return `${status === REFUSED ? 'refuses' : `ends with ${status} on`} an ordinary call, ${JSON.stringify(call.input.tool_input)}:\n${stderr.trim()}`;
+  const verdict = first.status === REFUSED ? 'refuses' : `ends with ${first.status} on`;
+  return `${verdict} an ordinary call, ${JSON.stringify(call.input.tool_input)}:\n${first.reason}\n${askAgain(name, call, first)}`;
 }
 const gates = Object.keys(ORDINARY).filter((name) => checks[name] === TRACKED && isChanged(name));
 

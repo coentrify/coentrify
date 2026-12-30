@@ -1,6 +1,7 @@
 // The removed specs of the update plan, and the adoption beside work in flight, run against the base script.
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
 import { Project } from './project.mjs';
@@ -156,5 +157,64 @@ test('the real launch gate is tried on the first work in line, and says so where
   project.commit({ 'docs/development/features/feat-2.md': ticket('FEAT-2', ''), 'docs/development/archive/features/feat-1.md': ticket('FEAT-1', 'agent: builder-1\n') });
   assert.match(project.run('coentrify-update.mjs').output, /- ready-work-gate lets an ordinary call through/);
   project.commit({ 'docs/development/features/feat-3.md': ticket('FEAT-3', 'agent: builder-3\n') });
-  assert.match(project.run('coentrify-update.mjs').output, /- ready-work-gate refuses an ordinary call, [^\n]*FEAT-2[^\n]*\n1 builders are at work/);
+  const { output } = project.run('coentrify-update.mjs');
+  assert.match(output, /- ready-work-gate refuses an ordinary call, [^\n]*FEAT-2[^\n]*\n1 builders are at work/);
+  assert.match(output, /Asked again in a scratch copy with no branch that waits and every builder's slot free, the gate lets the call through/);
+  project.commit({ 'docs/development/features/feat-3.md': ticket('FEAT-3', '') });
+  project.git('switch', '-q', '-c', 'feat-3');
+  project.commit({ 'docs/development/features/feat-3.md': `${ticket('FEAT-3', '')}\n## Done\n\n### Proof\n\n- npm test: passed\n` });
+  project.git('switch', '-q', 'main');
+  const waits = project.run('coentrify-update.mjs').output;
+  assert.match(waits, /- ready-work-gate refuses an ordinary call, [^\n]*\nFinished work waits to land/);
+  assert.match(waits, /Asked again in a scratch copy [^\n]*, the gate lets the call through/);
+});
+
+// A project whose changed gate holds the text given, with the settings and the files given beside it.
+function withGate(name, text, settings = {}, files = {}) {
+  const scripts = 'tools/scripts';
+  project = setUp('0.1.0').commit({ [`${OLD}/${scripts}/${name}.mjs`]: '', [`${SOURCE}/${scripts}/${name}.mjs`]: text, ...files });
+  const config = JSON.parse(readFileSync(join(project.root, 'coentrify.json'), 'utf8'));
+  return project.commit({ 'coentrify.json': JSON.stringify({ ...config, ...settings, checks: { [name]: 'tracked' } }) });
+}
+const LAUNCH = "---\nid: FEAT-2\ngo: 2026-10-23#1405\nsize: small\n---\n\n# Name Of FEAT-2\n";
+const TICKETS = { workflow: 'tickets', builders: 1 };
+const refuses = (reason) => `console.error(${JSON.stringify(reason)}); process.exitCode = 2;`;
+
+test('a wrong refusal behind a right one is named, and the copy leaves the project as it was', () => {
+  const gate = `import { readFileSync } from 'node:fs';\nif (JSON.parse(readFileSync('coentrify.json', 'utf8')).builders < 2) { ${refuses('every slot is taken')} } else { ${refuses('no ticket may start on a Tuesday')} }\n`;
+  withGate('ready-work-gate', gate, TICKETS);
+  project.write('docs/development/features/feat-2.md', LAUNCH);
+  const before = [project.git('status', '--porcelain'), project.git('for-each-ref'), readFileSync(join(project.root, 'coentrify.json'), 'utf8')];
+  const temporary = mkdtempSync(join(tmpdir(), 'coentrify-check-'));
+  const { status, output } = project.within({ TMPDIR: temporary, TEMP: temporary }, 'coentrify-update.mjs', '');
+  const left = readdirSync(temporary);
+  rmSync(temporary, { recursive: true, force: true });
+  assert.equal(status, 0, output);
+  assert.match(output, /- ready-work-gate refuses an ordinary call, [^\n]*\nevery slot is taken\n/);
+  assert.match(output, /Asked again in a scratch copy [^\n]*, the gate refuses for another reason, which has to hold as well:\nno ticket may start on a Tuesday/);
+  assert.deepEqual([project.git('status', '--porcelain'), project.git('for-each-ref'), readFileSync(join(project.root, 'coentrify.json'), 'utf8')], before);
+  assert.deepEqual(left, []);
+});
+
+test('a refusal that stands in the copy too is told as the same one, and a gate that passes is asked once', () => {
+  withGate('commit-gate', `${refuses('no commit today')}\n`);
+  assert.match(project.run('coentrify-update.mjs').output, /no commit today\nAsked again in a scratch copy [^\n]*, the gate refuses for the same reason/);
+  project.remove();
+  withGate('commit-gate', 'process.exitCode = 0;\n');
+  assert.doesNotMatch(project.run('coentrify-update.mjs').output, /Asked again/);
+});
+
+test('the copy holds the pages not committed yet and the trunk, whatever branch is checked out', () => {
+  const gate = `import { existsSync, readFileSync } from 'node:fs';\nimport { execFileSync } from 'node:child_process';\nconst taken = JSON.parse(readFileSync('coentrify.json', 'utf8')).builders < 2;\nconst heads = execFileSync('git', ['for-each-ref', '--format=%(refname:short)', 'refs/heads'], { encoding: 'utf8' }).split('\\n').filter(Boolean).join(' ');\nconsole.error(taken ? 'taken' : [heads, existsSync('docs/development/features/feat-2.md'), existsSync('docs/film.mp4'), existsSync('docs/node_modules/a/package.json')].join(', ')); process.exitCode = 2;\n`;
+  withGate('ready-work-gate', gate, TICKETS, { 'docs/film.mp4': 'large', 'docs/node_modules/a/package.json': '{}' });
+  project.git('switch', '-q', '-c', 'update');
+  project.git('branch', '-q', 'feat-9');
+  project.write('docs/development/features/feat-2.md', LAUNCH);
+  assert.match(project.run('coentrify-update.mjs').output, /which has to hold as well:\nmain update, true, false, false/);
+});
+
+test('a gate whose call holds a path is asked about that path in the copy', () => {
+  const gate = `import { readFileSync } from 'node:fs';\nconst { file_path: path } = JSON.parse(readFileSync(0, 'utf8')).tool_input;\nconsole.error(path.startsWith(process.cwd()) ? 'inside' : 'outside'); process.exitCode = 2;\n`;
+  withGate('memory-gate', gate);
+  assert.match(project.run('coentrify-update.mjs').output, /\ninside\nAsked again [^\n]*, the gate refuses for the same reason/);
 });

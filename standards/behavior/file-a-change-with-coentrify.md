@@ -27,6 +27,8 @@ What one project learns reaches every project. Only the source sees whether a se
 - A mistake that coentrify's own text or steps cause is always filed, since every project goes through that step.
 - The test: would another project, following the same steps, meet the mistake too?
 - An issue states the trigger, the proposal and the check: what happened, the rule to add, change or loosen and the standards it touches, and whether code could catch it instead, and which.
+- A proposal rests only on fields, files, headings and commands that coentrify's own templates and scripts hold. Where it needs one that only the project has, the issue says so and proposes that one as well, since the source otherwise leaves that half out and the fix comes back half done.
+- Before the filing, each name the proposal puts in backticks is searched in the installed package, with `grep -rlF "<name>" node_modules/coentrify/src`. A name with no hit is the project's own.
 - The source is public, and it expects issues from the projects that use it. An issue tells nothing of its project's content for that reason: its story, its world, its characters, its mechanics and its names stay out.
 - An issue states the strategy or the gap in the abstract, the trigger included, and an example in it is made up for the filing.
 - Before a draft is saved, the agent reads it as one who knows the project would: that reader finds nothing to recognize the project by.

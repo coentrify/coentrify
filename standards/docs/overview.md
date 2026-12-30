@@ -15,6 +15,7 @@ The Docs standards: documentation rules and templates.
 - [Glossary](glossary.md) - the terms a project uses most, one entry each, described in plain words
 - [Library Feedback](library-feedback.md) - library friction is surfaced to the director in the report, or filed with a library the project contributes to, never kept as a doc in the project. A workaround gets a why-comment
 - [No Faux Headers In Lists](no-faux-headers-in-lists.md) - no bold-label bullets: promote them to headings
+- [Steps In Somebody Else's Interface](steps-in-somebody-elses-interface.md) - a page of steps through another company's screens names every field they show, and is walked one screen at a time
 - [UI Vocabulary](ui-vocabulary.md) - functional UI names: drawer, sheet, never 'surface'
 - [Workspace Levels](workspace-levels.md) - a maturity scale for a workspace, from unknown to suite complete
 - [Workspace Suite](workspace-suite.md) - the deliverables of a complete workspace

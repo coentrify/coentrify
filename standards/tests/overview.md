@@ -4,6 +4,7 @@ The Tests standards: test design.
 
 - [A Bug's Test Reproduces With Real Input](a-bugs-test-reproduces-with-real-input.md) - a bug's test uses real input and is seen failing first
 - [A Check Runs At Full Size](a-check-runs-at-full-size.md) - whatever others wait for is timed once in a project as large as the largest it will meet, against a limit
+- [A Rewrite Is Compared With The Old Code](a-rewrite-is-compared-with-the-old-code.md) - code written again runs beside the old code over steps taken from its callers, and a step never taken fails the run
 - [A Scripted Player Acts At A Person's Pace](a-scripted-player-acts-at-a-persons-pace.md) - for a product checked by scripted end-to-end play: one driver waits a seeded, person-like delay in the product's own time, a fuzz pass tries input early, late and twice, and a mode that takes over the input is tried with every other input halfway
 - [A Whole Is Proven By Its Parts And Their Gaps](a-whole-is-proven-by-its-parts-and-their-gaps.md) - each step says what it asks for and what it leaves behind, code holds the two against each other, and no agent plays the whole through
 - [Bracket State Changes With Contrast Assertions](bracket-state-changes-with-contrast-assertions.md) - assert both states before and after a change
