@@ -26,5 +26,6 @@ Irregular rewards keep a player exploring, and the line between curiosity and co
 
 ## Related
 
+- [Near Misses](near-misses.md)
 - [Wanting Apart From Liking](wanting-apart-from-liking.md)
 - [Curiosity As An Information Gap](curiosity-as-an-information-gap.md)

@@ -20,6 +20,7 @@ A sound that repeats the same way fades into the background, which suits an ambi
 ## The Laws On It
 
 - [Soft Sound](../gamedev/game-design-laws-experience.md#soft-sound) - a repeated sound varies, a cue the player must notice is spaced, and an ambient layer may fade into the background
+- [Focus Has A Reason](../gamedev/game-design-laws-values.md#focus-has-a-reason) - a call for focus used for its own sake weakens the next one
 - [Contrast](../gamedev/game-design-laws-world.md#contrast) - busy and calm alternate, so each hits again after the other
 - [Dequantization](../gamedev/game-design-laws-own-style.md#dequantization) - exact copies side by side fade into a pattern, so each copy varies
 - [No Looping Lines](../gamedev/game-design-laws-companions.md#no-looping-lines) - a line said again and again stops landing

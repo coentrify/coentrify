@@ -135,6 +135,8 @@ Small hidden tricks tilt a tense moment toward the player, so a narrow escape fe
 - The player's last bullet in a fight does extra damage, so a fight is more often won by a hair.
 - A chase eases after deaths in a row: the pursuers lose a sense at each respawn, and grow fewer if the player keeps dying.
 - In a competitive game, mercy holds the same for every player.
+- Each trick is a lie that forgives, and is written out as one in the game's laws doc ([Odds Are True](game-design-laws-values.md#odds-are-true)).
+- A number the player is told, such as health in figures, stays true. Only a bar or a picture may hold more than it shows.
 
 Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Loss Aversion](../psychology/loss-aversion.md).
 
@@ -143,7 +145,7 @@ Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competen
 Bad luck protection for a random reward: each miss raises the chance of the next, so a cruel streak cannot happen. A pity timer makes chance livable over a long game ([Game Flavors: Kind Of Play](game-flavors-kind-of-play.md#chance)).
 
 - The chance grows with every miss and resets on a hit, or the reward comes by a set number of tries at the latest.
-- Shown, a pity timer turns the gamble into a countdown ([Know What Is Coming](game-design-laws-progress.md#know-what-is-coming)). Hidden, a pity timer keeps the hope of luck.
+- Shown, a pity timer turns the gamble into a countdown ([Know What Is Coming](game-design-laws-progress.md#know-what-is-coming)). Shown is the default. Hidden, a pity timer is a lie that forgives, and is explained as one ([Odds Are True](game-design-laws-values.md#odds-are-true)).
 - A pity timer softens chance and never feeds a slot machine: never with real money, and compulsion is always weighed. A pity timer in a paid gacha is exactly what the Values laws rule out ([No Real Money In Play](game-design-laws-values.md#no-real-money-in-play), [Compulsion Is Considered](game-design-laws-values.md#compulsion-is-considered)).
 
 Rests on: [Variable Reward Schedules](../psychology/variable-reward-schedules.md), [Loss Aversion](../psychology/loss-aversion.md).

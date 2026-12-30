@@ -21,6 +21,7 @@ Something the player can miss gains value, if the player knows it can be missed.
 ## The Laws On It
 
 - [Worth Reading](../gamedev/game-design-laws-story.md#worth-reading) - a missed line stays missed, once the player knows it, and a line waits for the player
+- [No Fear Of Missing Out](../gamedev/game-design-laws-values.md#no-fear-of-missing-out) - nothing is made scarce in real time to pull a player back
 
 ## Related
 

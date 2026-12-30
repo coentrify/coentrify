@@ -21,6 +21,7 @@ A world can move all the time without pulling at the player, and every start cal
 ## The Laws On It
 
 - [Alive World, Static Actions](../gamedev/game-design-laws-ui.md#alive-world-static-actions) - the world moves steadily, a start or a stop is placed on purpose, and a setting for less motion is worth considering
+- [Focus Has A Reason](../gamedev/game-design-laws-values.md#focus-has-a-reason) - a movement starts only where the player gains by looking
 
 ## Related
 

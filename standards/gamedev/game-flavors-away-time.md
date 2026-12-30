@@ -37,7 +37,7 @@ The world goes on while the game is closed, for good and for ill. World Moves On
 
 Example: the village market sells out of bread, and weeds come up between the cabbages.
 
-Weighs: a world that lives beside the player and a reason to visit, and an absence costs something, so its pull is weighed ([Compulsion Is Considered](game-design-laws-values.md#compulsion-is-considered)).
+Weighs: a world that lives beside the player and a reason to visit, and an absence costs something, so what an absence costs stays small and is made good quickly ([No Fear Of Missing Out](game-design-laws-values.md#no-fear-of-missing-out)).
 
 ## Sources
 

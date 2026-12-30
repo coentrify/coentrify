@@ -54,7 +54,7 @@ The game follows the real clock and calendar.
 
 Example: it is snowing in the game because it is December outside.
 
-Weighs: the game lives alongside the player's life and invites daily visits, and it waits on the calendar, and skipping time tempts.
+Weighs: the game lives alongside the player's life, it waits on the calendar, and skipping time tempts. A day the player missed never locks anything away ([No Fear Of Missing Out](game-design-laws-values.md#no-fear-of-missing-out)).
 
 ## Sources
 

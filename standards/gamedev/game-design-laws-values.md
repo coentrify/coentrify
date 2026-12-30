@@ -14,6 +14,37 @@ No loot boxes, no in-game currency bought with real money, and no subscriptions.
 
 Rests on: [Variable Reward Schedules](../psychology/variable-reward-schedules.md).
 
+## No Fear Of Missing Out
+
+A player who stays away for a day, a month or a year misses nothing that matters. The pull to come back is wanting to, never the fear of losing something.
+
+- No streak counts real days. A streak over the game's own days is a feature, since the player decides when a day in the game passes.
+- An event on the real calendar is a touch, such as snow on the roofs in December. No content, reward or progress hangs on being there.
+- Nothing is offered for a limited number of real days, and no countdown in the real calendar pushes a choice. A timed choice inside a scene is play, and stays.
+
+Rests on: [Loss Aversion](../psychology/loss-aversion.md), [Scarcity](../psychology/scarcity.md).
+
+## Odds Are True
+
+A chance the game tells the player is the chance it draws. A game whose odds lie takes away what the odds are worth, and with it the player's reason to weigh a risk.
+
+- A near miss is never staged: a reel, a wheel or a card that stops just short does so by chance.
+- The one exception is a lie that forgives: the real chance is better for the player than the told one, such as a rare catch told at one in a hundred and drawn at three.
+- Each such lie is written out in full in the game's laws doc: what the player is told, what is true, how it helps the player, and why telling the truth would be worse. A lie nobody can explain that way goes.
+- The exception stays rare, since each one makes the next easier to excuse.
+
+Rests on: [Near Misses](../psychology/near-misses.md), [Loss Aversion](../psychology/loss-aversion.md).
+
+## Focus Has A Reason
+
+The player's focus is taken only where it serves the player: a danger, a choice, a story beat, an answer to what they did. Focus is sparse, so each use for its own sake weakens every other use and tires the player.
+
+- Each flash, sound, badge, pop-up and start of a movement says what the player gains by looking. One without an answer goes.
+- One thing at a time asks for focus.
+- A shop inside the game never calls for focus. The player who wants it knows where it is.
+
+Rests on: [Limited Attention](../psychology/limited-attention.md), [Habituation](../psychology/habituation.md), [Motion Onset](../psychology/motion-onset.md).
+
 ## Related
 
 - [Game Design Laws: Experience](game-design-laws-experience.md)

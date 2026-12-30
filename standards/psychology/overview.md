@@ -18,11 +18,13 @@ The Psychology standards: findings about people that the game laws rest on, each
 - [Flow](flow.md) - deep absorption, with clear goals, immediate feedback and a fitting challenge
 - [Habituation](habituation.md) - a repeated stimulus fades, and recovers after a pause
 - [Hedonic Adaptation](hedonic-adaptation.md) - the feeling of a gain fades, and a break restores it
+- [Limited Attention](limited-attention.md) - attention is on one thing at the cost of another, and each call for it costs what the person was doing
 - [Loss Aversion](loss-aversion.md) - a loss weighs about twice a gain, on average
 - [Luminance Contrast](luminance-contrast.md) - text is legible by its difference in brightness from what lies behind it
 - [Memory Reconsolidation](memory-reconsolidation.md) - a recall reopens a memory when what happens differs a little from what was expected, and it is stored again, stronger. A large difference starts a new memory. Mixed evidence in people
 - [Motion Onset](motion-onset.md) - a movement that starts draws the eye, and steady motion does not
 - [Narrative Transportation](narrative-transportation.md) - absorption into a story, fiction as much as fact
+- [Near Misses](near-misses.md) - a loss that looks almost like a win makes people want to go on. Moderate evidence
 - [Optimal Arousal](optimal-arousal.md) - too little stimulation bores and too much repels, with a peak that differs per person
 - [Parasocial Bonds](parasocial-bonds.md) - one-sided bonds with media figures, and with game characters
 - [Perceptual Grouping](perceptual-grouping.md) - the Gestalt principles: near, alike, in one region, joined, on one line or moving together reads as one group, and a figure stands on a ground
