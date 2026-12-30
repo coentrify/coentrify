@@ -23,6 +23,7 @@ Per beat of the loop, the questions are written for the game: a group per step o
 For the whole loop, the questions are the same for every game:
 
 - After one round, does the player want to start the next? ([Desire Before Reward](game-design-laws-progress.md#desire-before-reward))
+- Which want does reaching the goal open, and did the player see it before getting there? ([Each Loop Opens The Next](game-design-laws-progress.md#each-loop-opens-the-next))
 - How long does one round take?
 - Is there always something next to do, with a choice in it? ([Always Something To Do](game-design-laws-experience.md#always-something-to-do))
 - Does the loop start small enough for each new thing to land? ([Adopt, Repeat, Confirm](game-design-laws-guidance.md#adopt-repeat-confirm-arc))

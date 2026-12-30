@@ -49,6 +49,19 @@ The player wants a thing before they can have it. A wreck on the horizon is seen
 
 Rests on: [Wanting Apart From Liking](../psychology/wanting-apart-from-liking.md), [Reference Dependence](../psychology/reference-dependence.md).
 
+## Each Loop Opens The Next
+
+A gameplay loop never ends where it began. Getting what the player wants opens the next want, so the loops form a chain.
+
+- The next goal is introduced before the current one is reached. A goal reached with nothing in view is a black hole, and the moment a player quits ([Always Something To Do](game-design-laws-experience.md#always-something-to-do)).
+- On the way to one goal, the player already meets the next one, still out of reach ([Desire Before Reward](#desire-before-reward)).
+- The game sets the dots on the horizon, and the player connects them ([Player Agency](game-design-laws-experience.md#player-agency)).
+- A player who sees the path has hope, and hope gives patience for the work along it. What the game lets the player hope for can really be reached ([Chekhov's Gun](game-design-patterns.md#chekhovs-gun)).
+- A want that nothing answers breaks the chain, and so does an answer that opens no want. The chain ends where the game does ([Start And End](#start-and-end)).
+- A game writes its chain down ([Gameplay Chain Template](gameplay-chain-template.md)).
+
+Rests on: [The Goal Gradient](../psychology/the-goal-gradient.md), [Wanting Apart From Liking](../psychology/wanting-apart-from-liking.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md).
+
 ## Earned Progress
 
 The player feels the progress made, so the gap between where the player starts and ends is as big as it can be: the player starts with as little as possible and earns the rest. Nothing that can be earned is handed over. What comes for free is worth nothing. A free first step that starts a climb is no gift but the climb's first rung.
@@ -74,13 +87,13 @@ Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competen
 
 ## Know What Is Coming
 
-The player always knows what is coming in the short future: the next upgrade, the next unlock, the distance to the next goal, and when it is the end. There is always something coming, so the next upgrade or level is always looming. Knowing needs no overview or progress bar: the world can show it, by a billboard, a glimpse or a line of dialog. Nothing unlocks before it is introduced ([Adopt, Repeat, Confirm](game-design-laws-guidance.md#adopt-repeat-confirm-arc)). The world still keeps its secrets ([Fair Surprise](game-design-laws-world.md#fair-surprise)).
+The player always knows what is coming in the short future: the next upgrade, the next unlock, the distance to the next goal, and when it is the end. There is always something coming, so the next upgrade or level is always looming ([Each Loop Opens The Next](#each-loop-opens-the-next)). Knowing needs no overview or progress bar: the world can show it, by a billboard, a glimpse or a line of dialog. Nothing unlocks before it is introduced ([Adopt, Repeat, Confirm](game-design-laws-guidance.md#adopt-repeat-confirm-arc)). The world still keeps its secrets ([Fair Surprise](game-design-laws-world.md#fair-surprise)).
 
 Rests on: [The Goal Gradient](../psychology/the-goal-gradient.md).
 
 ## Cadence
 
-Good art has an implicit cadence, and without it there is no harmony ([In Harmony](game-design-laws-own-style.md#in-harmony)). Play runs on a groove: a beat of loops and rewards the player comes to expect, nested in larger ones, bigger and bigger. The first loop is small and teaches the mechanics in miniature ([Adopt, Repeat, Confirm (ARC)](game-design-laws-guidance.md#adopt-repeat-confirm-arc)), and the loop expands as the game goes on. As the mechanics grow familiar, time moves faster and the player has more patience for the next reward, and each reward comes bigger, or feels bigger, to land the same. A steady groove leaves room for a solo that colors it in.
+Good art has an implicit cadence, and without it there is no harmony ([In Harmony](game-design-laws-own-style.md#in-harmony)). Play runs on a groove: a beat of loops and rewards the player comes to expect, nested in larger ones, bigger and bigger, each opening the next ([Each Loop Opens The Next](#each-loop-opens-the-next)). The first loop is small and teaches the mechanics in miniature ([Adopt, Repeat, Confirm (ARC)](game-design-laws-guidance.md#adopt-repeat-confirm-arc)), and the loop expands as the game goes on. As the mechanics grow familiar, time moves faster and the player has more patience for the next reward, and each reward comes bigger, or feels bigger, to land the same. A steady groove leaves room for a solo that colors it in.
 
 Rests on: [Reward Prediction Error](../psychology/reward-prediction-error.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md), [Reference Dependence](../psychology/reference-dependence.md), [Cognitive Load](../psychology/cognitive-load.md).
 

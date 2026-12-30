@@ -156,6 +156,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - emergent gameplay - play that arises from interacting systems
 - first playable - the first build where the core loop can be played
 - flow - full absorption where challenge matches skill
+- gameplay chain - loops that each open the next
 - greybox - a level built from plain shapes to test layout and play
 - intensity curve - the rise and fall of tension over a level or a game
 - juice - generous feedback across the senses for every action

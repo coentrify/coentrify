@@ -17,6 +17,7 @@ The director tunes a level's pacing from its pacing doc, without reading code.
 
 ## Related
 
+- [Gameplay Chain Template](gameplay-chain-template.md)
 - [Substring Locator Collisions](../e2e/substring-locator-collisions.md)
 - [Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md)
 - [Feature Template](../docs/feature-template.md)

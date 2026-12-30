@@ -39,6 +39,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Game Design Laws: Values](game-design-laws-values.md) - what a game does to the person playing it
 - [Game Design Laws: World](game-design-laws-world.md) - the world the player moves through
 - [Game Design Patterns](game-design-patterns.md) - named patterns a game uses where they fit, such as the No-Gear level, The Fall, the Kishōtenketsu level, Juice, Hitstop And Impact Frame, Coyote Time And Input Buffer, Invincibility Frames, Hidden Mercy, Acceleration And Friction, Easing, Camera Deadzone, the Pity Timer, Chekhov's Gun, Breadcrumbs, The Body Tells The Story and Ma
+- [Gameplay Chain Template](gameplay-chain-template.md) - the chain of wants written down as a spec: each want, what makes it felt, its answer, the want it opens, and where the player meets that one before
 - [Goal Legibility Check](goal-legibility-check.md) - for a game with objectives the player follows: a check over the objectives' data that each step's target is seen, its prompt true, its walk short and its goal clear, by thresholds from the design
 - [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration
 - [Placing Feedback Starts From The Least](placing-feedback-starts-from-the-least.md) - for a game in which the player places things: the thing stands where the player points, and a mark only on what is wrong

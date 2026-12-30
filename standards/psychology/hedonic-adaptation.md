@@ -21,6 +21,7 @@ The thrill of every upgrade fades, so a game keeps the steps coming and ends bef
 ## The Laws On It
 
 - [Earned Progress](../gamedev/game-design-laws-progress.md#earned-progress) - small, regular steps felt in play
+- [Each Loop Opens The Next](../gamedev/game-design-laws-progress.md#each-loop-opens-the-next) - the thrill of what was won fades, and the next want is there
 - [As Long As It Is Interesting](../gamedev/game-design-laws-progress.md#as-long-as-it-is-interesting) - the game ends before its fun flattens
 - [Easy Pause](../gamedev/game-design-laws-experience.md#easy-pause) and [Natural Breaks](../gamedev/game-design-laws-experience.md#natural-breaks) - a break restores the pleasure
 - [Speedrun Ready](../gamedev/game-design-laws-experience.md#speedrun-ready) and [Once Per Save](../gamedev/game-design-laws-experience.md#once-per-save) - a repeat loses its pull, so a returning player goes past what they have seen

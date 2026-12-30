@@ -38,6 +38,7 @@ The full text is in [Game Design Laws: Progress](game-design-laws-progress.md).
 - [No Try Hard](game-design-laws-progress.md#no-try-hard) - for a game made for every type of player: every play style is supported
 - [Bands, Not Bullseyes](game-design-laws-progress.md#bands-not-bullseyes) - success is a tolerance window, never an exact point
 - [Desire Before Reward](game-design-laws-progress.md#desire-before-reward) - the player wants a thing before they can have it
+- [Each Loop Opens The Next](game-design-laws-progress.md#each-loop-opens-the-next) - the loops form a chain, and the next goal is in view before the current one is reached
 - [Earned Progress](game-design-laws-progress.md#earned-progress) - start with as little as possible and earn the rest
 - [Lasting Impact](game-design-laws-progress.md#lasting-impact) - what the player decides lasts
 - [Emergent Gameplay](game-design-laws-progress.md#emergent-gameplay) - systems that open possibilities

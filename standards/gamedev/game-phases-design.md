@@ -20,7 +20,7 @@ Optional, for a game whose look is the bigger unknown: a prototype at a higher l
 
 ## Gameplay
 
-The main gameplay: the core loop and the main mechanics. Gameplay's work is Game tickets. Gate: is the main gameplay decided?
+The main gameplay: the core loop, the chain it opens ([Gameplay Chain Template](gameplay-chain-template.md)) and the main mechanics. Gameplay's work is Game tickets. Gate: is the main gameplay decided?
 
 ## First Playable
 
