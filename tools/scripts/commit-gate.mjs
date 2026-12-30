@@ -23,8 +23,10 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { asHook } from './as-hook.mjs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
+import { entriesFromEnd } from './transcript.mjs';
 import { programWords, simpleCommands } from './shell-words.mjs';
 
 const REFUSAL =
@@ -68,6 +70,7 @@ const TAG_LISTING = /^\s*(?:$|\||-l\b|--list\b|-n\d*\b|--(?:sort|contains|no-con
 const FILTER_PIPE = /\|\s*(?:grep|egrep|fgrep|tail|head)\b/;
 const OPERATORS = /(&&|\|\||;|\n)/;
 const QUOTED = '"Q"';
+const MAY_COMMIT = /\bgit\b[\s\S]*\b(?:commit|tag|stash|rebase|pull|merge)\b/;
 
 function skipDoubleQuoted(text, start) {
   let index = start;
@@ -309,17 +312,11 @@ const commits = (command) =>
 // Whether the call was sent in one batch after another that can change something: the calls of one batch share the
 // id of their message in the transcript, and each stands there before the hook of the next one runs.
 function batched(transcript, id) {
-  if (!id || !transcript || !existsSync(transcript)) {
+  if (!id) {
     return false;
   }
   let message;
-  for (const line of readFileSync(transcript, 'utf8').split('\n').toReversed()) {
-    let entry;
-    try {
-      entry = JSON.parse(line);
-    } catch {
-      continue;
-    }
+  for (const entry of entriesFromEnd(transcript, '"tool_use"')) {
     const calls = Array.isArray(entry.message?.content) ? entry.message.content.filter((part) => part?.type === 'tool_use').toReversed() : [];
     for (const call of entry.type === 'assistant' ? calls : []) {
       if (call.id === id) {
@@ -348,15 +345,30 @@ export function refusals(command, folder = process.cwd()) {
 }
 
 if (isEntryPoint(import.meta.url)) {
-  const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
-  const folder = typeof payload.cwd === 'string' && existsSync(payload.cwd) ? payload.cwd : process.cwd();
-  const command = payload.tool_input?.command ?? '';
-  const found = refusals(command, folder);
-  if (commits(command) && batched(payload.transcript_path, payload.tool_use_id)) {
-    found.push(BATCH_REFUSAL);
-  }
-  if (found.length > 0) {
-    console.error(found.join('\n'));
-    throw new Exit(2);
-  }
+  // A gate that breaks down refuses every command that may commit, told by the word alone, since what reads the
+  // command may be the part that broke.
+  const guards = (payload) => MAY_COMMIT.test(String(payload.tool_input?.command ?? ''));
+  asHook(
+    'The Commit Gate',
+    (payload) => {
+      const folder = typeof payload.cwd === 'string' && existsSync(payload.cwd) ? payload.cwd : process.cwd();
+      const command = payload.tool_input?.command ?? '';
+      const found = refusals(command, folder);
+      try {
+        if (commits(command) && batched(payload.transcript_path, payload.tool_use_id)) {
+          found.push(BATCH_REFUSAL);
+        }
+      } catch (error) {
+        // What the gate already found refuses by itself.
+        if (found.length === 0) {
+          throw error;
+        }
+      }
+      if (found.length > 0) {
+        console.error(found.join('\n'));
+        throw new Exit(2);
+      }
+    },
+    guards,
+  );
 }

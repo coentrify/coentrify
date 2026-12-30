@@ -20,8 +20,10 @@
 // disk.
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { asHook } from './as-hook.mjs';
 import { git, isEntryPoint, project } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
+import { entriesFromEnd, textOf } from './transcript.mjs';
 
 const CONFIG = 'coentrify.json';
 const LOG = 'log';
@@ -82,11 +84,7 @@ export function unanswered(page, minutes) {
 }
 
 // The words of an entry, its system reminders taken out.
-function words(entry) {
-  const content = entry.message?.content;
-  const text = typeof content === 'string' ? content : Array.isArray(content) ? content.filter((block) => block?.type === 'text').map((block) => block.text ?? '').join('\n') : '';
-  return text.replace(REMINDER, '').trim();
-}
+const words = (entry) => textOf(entry).replace(REMINDER, '').trim();
 
 // Whether an entry is a message of the director's: of kind human, with words of its own that no app tag wraps.
 const spoken = (line) => {
@@ -97,26 +95,22 @@ const spoken = (line) => {
   return text !== '' && !APP_TAG.test(text);
 };
 
-// The moments of the director's messages: the user entries of kind human that hold the director's words.
-export function messages(transcript) {
-  return transcript.filter(spoken).map((entry) => new Date(entry.timestamp)).filter((moment) => !Number.isNaN(moment.getTime()));
-}
-
-function entries(path) {
-  if (!path || !existsSync(path)) {
-    return [];
+// The page, time and minute of each message of the director's on the latest one's page, in their order, read from the
+// entries the latest first, so the walk ends at the day before.
+export function heardOnLastPage(entries) {
+  const heard = [];
+  for (const entry of entries) {
+    const moment = spoken(entry) ? new Date(entry.timestamp) : undefined;
+    if (moment === undefined || Number.isNaN(moment.getTime())) {
+      continue;
+    }
+    const message = entryOf(moment);
+    if (heard.length > 0 && heard[0].page !== message.page) {
+      break;
+    }
+    heard.push(message);
   }
-  return readFileSync(path, 'utf8')
-    .split('\n')
-    .filter(Boolean)
-    .map((line) => {
-      try {
-        return JSON.parse(line);
-      } catch {
-        return undefined;
-      }
-    })
-    .filter(Boolean);
+  return heard.toReversed();
 }
 
 function keepsLog() {
@@ -139,33 +133,34 @@ function logHome() {
 }
 
 if (isEntryPoint(import.meta.url)) {
-  const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
-  if (typeof payload.cwd === 'string' && existsSync(payload.cwd)) {
-    process.chdir(payload.cwd);
-  }
-  const home = payload.stop_hook_active === true ? null : logHome();
-  if (home !== null) {
-    process.chdir(home);
-  }
-  if (home !== null && keepsLog()) {
-    const heard = messages(entries(payload.transcript_path)).map(entryOf);
-    if (heard.length > 0) {
-      const { page, time, minute } = heard.at(-1);
-      const path = join(project().docs, LOG_FOLDER, page);
-      const text = existsSync(path) ? readFileSync(path, 'utf8') : '';
-      if (!logged(text, minute)) {
-        console.error(
-          `Refused: the director's message of ${time} has no entry in the request log, ${path}. Every message is logged before the turn ends (The Request Log, ${SOURCE}/standards/records/request-log.md). Run Log Append, node ${SOURCE}/tools/scripts/log-append.mjs, write the entry under the heading it prints, then end the turn.`,
-        );
-        throw new Exit(2);
-      }
-      const open = unanswered(text, heard.filter((message) => message.page === page).map((message) => message.minute));
-      if (open.length > 0) {
-        console.error(
-          `Refused: the entry of ${open.join(', ')} in ${path} does not say what the message taught. Ask of each piece of feedback what would have caught it before the director saw it, then end the entry with a line for each: "Lesson: [the rule or the filing](its address)", "Lesson: none: <the reason>", or "Lesson: -" where the message holds no feedback (Work Ends With A Look Back: The Signal, ${SOURCE}/standards/behavior/work-ends-with-a-look-back-the-signal.md).`,
-        );
-        throw new Exit(2);
+  asHook('The Logged Message Check', (payload) => {
+    if (typeof payload.cwd === 'string' && existsSync(payload.cwd)) {
+      process.chdir(payload.cwd);
+    }
+    const home = payload.stop_hook_active === true ? null : logHome();
+    if (home !== null) {
+      process.chdir(home);
+    }
+    if (home !== null && keepsLog()) {
+      const heard = heardOnLastPage(entriesFromEnd(payload.transcript_path, '"human"'));
+      if (heard.length > 0) {
+        const { page, time, minute } = heard.at(-1);
+        const path = join(project().docs, LOG_FOLDER, page);
+        const text = existsSync(path) ? readFileSync(path, 'utf8') : '';
+        if (!logged(text, minute)) {
+          console.error(
+            `Refused: the director's message of ${time} has no entry in the request log, ${path}. Every message is logged before the turn ends (The Request Log, ${SOURCE}/standards/records/request-log.md). Run Log Append, node ${SOURCE}/tools/scripts/log-append.mjs, write the entry under the heading it prints, then end the turn.`,
+          );
+          throw new Exit(2);
+        }
+        const open = unanswered(text, heard.map((message) => message.minute));
+        if (open.length > 0) {
+          console.error(
+            `Refused: the entry of ${open.join(', ')} in ${path} does not say what the message taught. Ask of each piece of feedback what would have caught it before the director saw it, then end the entry with a line for each: "Lesson: [the rule or the filing](its address)", "Lesson: none: <the reason>", or "Lesson: -" where the message holds no feedback (Work Ends With A Look Back: The Signal, ${SOURCE}/standards/behavior/work-ends-with-a-look-back-the-signal.md).`,
+          );
+          throw new Exit(2);
+        }
       }
     }
-  }
+  });
 }

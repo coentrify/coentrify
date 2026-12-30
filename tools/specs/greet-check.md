@@ -35,6 +35,8 @@ The base script of a hook that holds the greeting to one closing reply per new c
 - Each refusal names the greeting line and Greet, and the fix: the greeting shows once per new version, at the top of the first closing reply in the main checkout, exactly as the banner, with no other block before it.
 - The banner is read from the fenced block under the entry point's greeting line, or else from Greet in the onboarding page, so the hook follows a change of the banner.
 - A turn a stop hook already refused is never refused again.
+- The transcript is read from its end, and only as far back as the last reply, so its length never stops the hook.
+- A hook that breaks down lets the turn end, and tells the user in one line.
 
 ## The Check
 
@@ -48,3 +50,5 @@ The base script of a hook that holds the greeting to one closing reply per new c
 - A reply that opens with a misspelled greeting block before the banner, a reply with the banner twice, a reply with another block before the banner and a misspelled greeting alone are each refused.
 - The greeting once at the top, the full banner, and a block holding a command line pass.
 - The banner in Greet holds no run of two or more spaces and no line past 50 columns.
+- A refusable turn at the end of a transcript of 540 MB refuses.
+- A transcript that cannot be read passes, with a line to the user that names the crash.

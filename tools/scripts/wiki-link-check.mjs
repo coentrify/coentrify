@@ -11,8 +11,10 @@
 // port. The refusal names each address on the wiki's name, with its path and no port. A turn that goes on because
 // a stop hook refused it is let through. A refusal exits 2 with its reason, which Claude Code hands back to the agent.
 import { existsSync, readFileSync } from 'node:fs';
+import { asHook } from './as-hook.mjs';
 import { isEntryPoint, proseLines } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
+import { lastReply } from './transcript.mjs';
 
 const PORT_FLAG = /--port[= ](\d+)/;
 const LOCAL_HOSTS = '(?:localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0)';
@@ -42,41 +44,18 @@ export function refusal(links) {
   );
 }
 
-// The reply that ends the turn: the hook's own field, or else the last reply in the transcript.
-function lastReply(payload) {
-  if (typeof payload.last_assistant_message === 'string') {
-    return payload.last_assistant_message;
-  }
-  if (!payload.transcript_path || !existsSync(payload.transcript_path)) {
-    return '';
-  }
-  const replies = readFileSync(payload.transcript_path, 'utf8')
-    .split('\n')
-    .filter(Boolean)
-    .map((line) => {
-      try {
-        return JSON.parse(line);
-      } catch {
-        return undefined;
-      }
-    })
-    .filter((entry) => entry?.type === 'assistant')
-    .map((entry) => (Array.isArray(entry.message?.content) ? entry.message.content : []).filter((part) => part.type === 'text').map((part) => part.text).join('\n'))
-    .filter(Boolean);
-  return replies.at(-1) ?? '';
-}
-
 function readJson(path) {
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
 }
 
 if (isEntryPoint(import.meta.url)) {
-  const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
-  const domain = readJson('coentrify.json').wikiDomain;
-  const port = readJson('package.json').scripts?.['start:wiki']?.match(PORT_FLAG)?.[1];
-  const reason = payload.stop_hook_active === true ? undefined : refusal(localLinks(lastReply(payload), domain, port));
-  if (reason !== undefined) {
-    console.error(reason);
-    throw new Exit(2);
-  }
+  asHook('The Wiki Link Check', (payload) => {
+    const domain = readJson('coentrify.json').wikiDomain;
+    const port = readJson('package.json').scripts?.['start:wiki']?.match(PORT_FLAG)?.[1];
+    const reason = payload.stop_hook_active === true ? undefined : refusal(localLinks(lastReply(payload), domain, port));
+    if (reason !== undefined) {
+      console.error(reason);
+      throw new Exit(2);
+    }
+  });
 }

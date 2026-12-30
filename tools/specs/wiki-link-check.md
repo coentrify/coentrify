@@ -20,6 +20,8 @@ The base script of a hook that keeps a reply's links to the wiki on its `.local`
 - The hook refuses the end of a turn once when the reply's prose, outside code blocks and code spans, names the wiki's port on `localhost`, `127.0.0.1` or `0.0.0.0`, with or without its scheme.
 - The refusal names VitePress Wiki and each such address beside its address on the wiki's name, with its path and no port, a sentence's closing point left out.
 - A turn that goes on because a stop hook refused it is let through, so the corrected reply always gets out.
+- The transcript is read from its end, and only as far back as the last reply, so its length never stops the hook.
+- A hook that breaks down lets the turn end, and tells the user in one line.
 
 ## The Check
 
@@ -28,3 +30,5 @@ The base script of a hook that keeps a reply's links to the wiki on its `.local`
 - A reply naming `http://lamp.local/development/refine`, `http://localhost:5173` or `localhost:417370` passes, and so does one with the address in a code block or a code span.
 - A project without `wikiDomain`, one whose `start:wiki` has no `--port`, and a turn a stop hook already refused, pass.
 - Without `last_assistant_message`, the hook reads the last reply in the transcript.
+- A refusable turn at the end of a transcript of 540 MB refuses.
+- A transcript that cannot be read passes, with a line to the user that names the crash.

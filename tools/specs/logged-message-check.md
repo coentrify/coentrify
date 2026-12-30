@@ -41,6 +41,8 @@ The base script of a hook that holds every message of the director to its reques
 - The reason of the refusal names the time of each open entry, the three answers and the standard.
 - The check cannot tell feedback from a go-ahead, and never opens the link.
 - A turn a stop hook already refused passes, so a failed entry never loops.
+- The transcript is read from its end, and only as far back as the day of the latest message, so its length never stops the hook.
+- A hook that breaks down lets the turn end, and tells the user in one line.
 
 ## The Check
 
@@ -62,3 +64,5 @@ The base script of a hook that holds every message of the director to its reques
 - Two messages logged under one later heading are asked there.
 - A page with Windows line ends reads the same.
 - A project that keeps no request log passes.
+- A refusable turn at the end of a transcript of 540 MB refuses.
+- A transcript that cannot be read passes, with a line to the user that names the crash.

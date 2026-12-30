@@ -11,8 +11,10 @@
 // let through, so the pointer always gets out, and the hook stands aside with talk on questions, where the chat asks
 // a creative choice in full. A refusal exits 2 with its reason, which Claude Code hands back to the agent.
 import { existsSync, readFileSync } from 'node:fs';
+import { asHook } from './as-hook.mjs';
 import { isEntryPoint, proseLines } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
+import { lastReply } from './transcript.mjs';
 
 const QUESTIONS = 'questions';
 const REFUSAL =
@@ -43,35 +45,12 @@ export function laysOutOptions(reply) {
   });
 }
 
-// The reply that ends the turn: the hook's own field, or else the last reply in the transcript.
-function lastReply(payload) {
-  if (typeof payload.last_assistant_message === 'string') {
-    return payload.last_assistant_message;
-  }
-  if (!payload.transcript_path || !existsSync(payload.transcript_path)) {
-    return '';
-  }
-  const replies = readFileSync(payload.transcript_path, 'utf8')
-    .split('\n')
-    .filter(Boolean)
-    .map((line) => {
-      try {
-        return JSON.parse(line);
-      } catch {
-        return undefined;
-      }
-    })
-    .filter((entry) => entry?.type === 'assistant')
-    .map((entry) => (Array.isArray(entry.message?.content) ? entry.message.content : []).filter((part) => part.type === 'text').map((part) => part.text).join('\n'))
-    .filter(Boolean);
-  return replies.at(-1) ?? '';
-}
-
 if (isEntryPoint(import.meta.url)) {
-  const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
-  const config = existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {};
-  if (payload.stop_hook_active !== true && config.talk !== QUESTIONS && laysOutOptions(lastReply(payload))) {
-    console.error(REFUSAL);
-    throw new Exit(2);
-  }
+  asHook('The Chat Options Check', (payload) => {
+    const config = existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {};
+    if (payload.stop_hook_active !== true && config.talk !== QUESTIONS && laysOutOptions(lastReply(payload))) {
+      console.error(REFUSAL);
+      throw new Exit(2);
+    }
+  });
 }

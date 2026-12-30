@@ -20,6 +20,7 @@ A check holds every time and an instruction only guides, and both cost something
 ## A Check That Misses Nothing
 
 - A gate names what it needs to have seen, and refuses on a missing run as it does on a failed one, since an empty list of failures looks the same for a clean run and for none. The gate's test holds an empty record and a run stopped halfway.
+- A gate is tried once on an input far larger than usual, and once on a crash of its own. A gate that breaks down refuses what it guards, or says so to somebody, since a hook that fails lets everything pass in silence.
 - A check that reads a list kept by hand compares the list with the set it stands for, read at its source, and fails on a member the list leaves out. One left out on purpose stands in the list with its reason.
 - Before a gate is built, its ticket names every command that refuses until the gated action is done. The gate lets the action through where one of them asks for it, with a test per pair.
 

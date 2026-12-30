@@ -2,6 +2,12 @@
 
 What stands next, after 0.12.7.
 
+## The Filings Toward 0.12.8
+
+- Taken one by one, the ones that stop something first. Each leaves this list with its commit.
+- [578](https://github.com/coentrify/coentrify/issues/578) and [579](https://github.com/coentrify/coentrify/issues/579) change when a look back is asked for, and go to the director as one.
+- Still to take: 580 to 590.
+
 ## Launch Strategy
 
 The last page of the psychology sweep waits on a call of the director's: whether nothing for a limited time holds for a launch discount too.

@@ -16,8 +16,10 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
+import { asHook } from './as-hook.mjs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
+import { lastReply } from './transcript.mjs';
 
 const SOURCE = join('node_modules', 'coentrify', 'src');
 const ONBOARDING = join(SOURCE, 'onboarding.md');
@@ -72,33 +74,6 @@ export function greets(reply, text) {
   return reply.split('\n').some((line) => line.trim() === last);
 }
 
-function entries(path) {
-  if (!path || !existsSync(path)) {
-    return [];
-  }
-  return readFileSync(path, 'utf8')
-    .split('\n')
-    .filter(Boolean)
-    .map((line) => {
-      try {
-        return JSON.parse(line);
-      } catch {
-        return undefined;
-      }
-    })
-    .filter(Boolean);
-}
-
-const textOf = (content) =>
-  typeof content === 'string' ? content : Array.isArray(content) ? content.filter((part) => part.type === 'text').map((part) => part.text).join('\n') : '';
-
-function lastReply(payload, transcript) {
-  if (typeof payload.last_assistant_message === 'string') {
-    return payload.last_assistant_message;
-  }
-  return transcript.filter((entry) => entry.type === 'assistant').map((entry) => textOf(entry.message?.content)).filter(Boolean).at(-1) ?? '';
-}
-
 const read = (path) => (existsSync(path) ? readFileSync(path, 'utf8') : undefined);
 
 // What the check asks of a closing reply, if anything, and the version to record: the greeting once per new version
@@ -134,33 +109,34 @@ const refuse = (reason, text) => {
 };
 
 if (isEntryPoint(import.meta.url)) {
-  const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
-  const active = payload.stop_hook_active === true;
-  const onboarding = read(ONBOARDING);
-  const text = banner(ENTRY_POINTS.map(read).find((entry) => entry !== undefined), onboarding);
-  if (text !== undefined) {
-    const reply = lastReply(payload, entries(payload.transcript_path));
-    const wrong = wrongGreeting(reply, [text, fullBanner(onboarding)].filter(Boolean));
-    if (wrong !== undefined && !active) {
-      refuse(wrong, text);
-    }
-    const [own, common] = [gitPath('--git-dir'), gitPath('--git-common-dir')];
-    const config = existsSync(CONFIG) ? JSON.parse(readFileSync(CONFIG, 'utf8')) : {};
-    if (common !== null) {
-      const file = join(common, GREETED);
-      const { record, refuse: reason } = decide({
-        shows: greets(reply, text),
-        version: typeof config.version === 'string' ? config.version : undefined,
-        greeted: existsSync(file) ? readFileSync(file, 'utf8').trim() : undefined,
-        main: own === common,
-        active,
-      });
-      if (record !== undefined) {
-        writeFileSync(file, `${record}\n`);
+  asHook('The Greet Check', (payload) => {
+    const active = payload.stop_hook_active === true;
+    const onboarding = read(ONBOARDING);
+    const text = banner(ENTRY_POINTS.map(read).find((entry) => entry !== undefined), onboarding);
+    if (text !== undefined) {
+      const reply = lastReply(payload);
+      const wrong = wrongGreeting(reply, [text, fullBanner(onboarding)].filter(Boolean));
+      if (wrong !== undefined && !active) {
+        refuse(wrong, text);
       }
-      if (reason !== undefined) {
-        refuse(reason, text);
+      const [own, common] = [gitPath('--git-dir'), gitPath('--git-common-dir')];
+      const config = existsSync(CONFIG) ? JSON.parse(readFileSync(CONFIG, 'utf8')) : {};
+      if (common !== null) {
+        const file = join(common, GREETED);
+        const { record, refuse: reason } = decide({
+          shows: greets(reply, text),
+          version: typeof config.version === 'string' ? config.version : undefined,
+          greeted: existsSync(file) ? readFileSync(file, 'utf8').trim() : undefined,
+          main: own === common,
+          active,
+        });
+        if (record !== undefined) {
+          writeFileSync(file, `${record}\n`);
+        }
+        if (reason !== undefined) {
+          refuse(reason, text);
+        }
       }
     }
-  }
+  });
 }

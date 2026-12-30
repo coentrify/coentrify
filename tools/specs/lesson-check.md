@@ -22,7 +22,9 @@ The base script of a hook that asks how the work went before a turn that committ
 - A look back is a call of the [Lesson](lesson.md) script that wrote or judged a lesson, read from the call and its result in the transcript. A call through a package script, such as `npm run lesson`, counts by the line the script prints. A line in a reply counts for nothing, since an app may store a working note in a shape no hook can read.
 - Without a look back after the stretch's last commit the hook refuses once. The reason asks the open questions, gives the script's command with every part of a lesson, and names what code counted in the stretch: the commits, the director's messages and the tool calls that failed.
 - In a session that committed work, a lesson on `records/lessons.md` in the docs that waits more than a day to be judged refuses once a turn, with its kind and the command for the verdict.
-- After three look backs in a session, the middle number of failed calls in their stretches stands beside the count as the usual one.
+- After three look backs in a session, the middle number of failed calls in the latest stretches, nine at most, stands beside the count as the usual one.
+- The transcript is read from its end, and only as far back as those stretches, so its length never stops the hook.
+- A hook that breaks down lets the turn end, and tells the user in one line.
 - A turn a stop hook already refused passes, so the hook asks and never loops.
 - The hook checks that a lesson was written, and the script checks its form. Whether the lesson is good is for its judge.
 
@@ -40,3 +42,5 @@ The base script of a hook that asks how the work went before a turn that committ
 - Twelve commits of docs pages alone pass, refuse once more calls failed than usual, and refuse at once where one also changes a code file.
 - A turn a stop hook already refused passes.
 - A repository with no commit and a missing transcript pass.
+- Work with no look back refuses at the end of a transcript of 540 MB.
+- A transcript that cannot be read passes, with a line to the user that names the crash.

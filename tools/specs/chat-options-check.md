@@ -21,6 +21,8 @@ The base script of a hook that keeps a ticket's options out of the chat, and its
 - The refusal names The Conductor and the fix: write the options into the ticket's Question where it lacks them, then answer with one line that names the ticket's story by its id and title, and the ticket by its id.
 - A turn that goes on because a stop hook refused it is let through, so the pointer always gets out.
 - With `talk` on `questions` the chat asks a creative choice in full, and the hook stands aside ([How The Director Talks](../../standards/behavior/how-the-director-talks.md)).
+- The transcript is read from its end, and only as far back as the last reply, so its length never stops the hook.
+- A hook that breaks down lets the turn end, and tells the user in one line.
 
 ## The Check
 
@@ -28,3 +30,5 @@ The base script of a hook that keeps a ticket's options out of the chat, and its
 - A pointer to a ticket, a first option alone, a second option before a first, a numbered list of events, options inside code and calls such as `f(a)` pass.
 - A turn a stop hook already refused passes, and so does a reply with options with `talk` on `questions`.
 - Without `last_assistant_message`, the hook reads the last reply in the transcript, and refuses its options the same way.
+- A refusable turn at the end of a transcript of 540 MB refuses.
+- A transcript that cannot be read passes, with a line to the user that names the crash.
