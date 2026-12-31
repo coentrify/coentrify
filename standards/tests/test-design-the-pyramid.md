@@ -37,6 +37,7 @@ An agent asked for tests writes long ones that walk the same ground in new words
 
 ## Related
 
+- [Test Design: A Reworked Suite Gets Smaller](test-design-a-reworked-suite-gets-smaller.md)
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)
 - [Test Design: The Browser Suite](test-design-the-browser-suite.md)
 - [A Whole Is Proven By Its Parts And Their Gaps](a-whole-is-proven-by-its-parts-and-their-gaps.md)

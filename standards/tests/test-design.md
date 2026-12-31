@@ -20,7 +20,7 @@ Unit, integration, e2e, scenario and styleguide tests each carry implied princip
 
 ## Tests Must Be Independent
 
-No test depends on state, fixtures or side effects left behind by another. Each test owns its setup and cleanup, so ordering, parallelism and partial reruns all produce the same result.
+No test depends on state, fixtures or side effects left behind by another. Each test owns its setup and cleanup ([Test Design: A Run Leaves Nothing Behind](test-design-a-run-leaves-nothing-behind.md)), so ordering, parallelism and partial reruns all produce the same result.
 
 ## Records Come From The Product
 

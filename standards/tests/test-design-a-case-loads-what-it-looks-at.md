@@ -26,13 +26,21 @@ A machine tested inside a furnished house pays for the house. Half of a six-seco
 - A part that works on a bare floor can be out of reach where it really stands. Whether the user can get to it is a line of the place, checked on the place's data where that can tell.
 - One case loads the whole product, since only that shows that the product starts.
 
+## A Whole Product Is Loaded For A Reason
+
+- A suite that loads the whole product names what of the whole it holds, such as that a save opens in the packed app, beside its entry in the project's list of suites. In a project with no such list, the reason stands in the suite's first comment.
+- A suite with no such reason names the open ticket it leaves with.
+- What another test holds is no reason ([Test Design: A Reworked Suite Gets Smaller](test-design-a-reworked-suite-gets-smaller.md)).
+
 ## The Check
 
 - A run prints for each test it plays the seconds before its first line beside the seconds of its lines, and names each test that loads longer than it plays, the costliest first ([Suite Budget](../../tools/specs/suite-budget.md#what-a-test-loads)).
 - A named test is looked at and never refused, since a small scene with one quick line also loads longer than it plays.
+- A test of the suite list refuses an entry that loads the whole product and names neither a reason nor a ticket, seen red on a planted one.
 
 ## Related
 
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)
 - [Test Design: Quick Checks First](test-design-quick-checks-first.md)
 - [Godot Unit Tests Without A Scene](../godot/godot-unit-tests-without-a-scene.md)
+- [Systems Stand Apart From What Shows Them](../architecture/systems-stand-apart-from-what-shows-them.md)

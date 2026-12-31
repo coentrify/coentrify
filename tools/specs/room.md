@@ -53,5 +53,6 @@ The base script that starts a heavy command only while the computer has room for
 
 ## Related
 
+- [Clean Run](clean-run.md)
 - [Quiet Runner](quiet-runner.md)
 - [Wait Gate](wait-gate.md)

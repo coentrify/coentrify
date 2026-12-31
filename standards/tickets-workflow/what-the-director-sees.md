@@ -46,6 +46,7 @@ A start, a filing, a landing, a passing check and a fix that failed once make no
 
 ## Related
 
+- [A Short Agreement Is A Go For One Offer](../behavior/a-short-agreement-is-a-go-for-one-offer.md)
 - [The Conductor](the-conductor.md)
 - [The Work Goes On By Itself](the-work-goes-on-by-itself.md)
 - [The Done Part](the-done-part.md)

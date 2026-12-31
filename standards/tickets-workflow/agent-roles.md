@@ -78,6 +78,7 @@ A role is what an agent knows, what it may decide and whom it answers to. "You a
 
 - A brief reads like a page ([Docs Are Hierarchical, Explicit And Short](../docs/docs-are-hierarchical-explicit-and-short.md#a-page)): a title, a summary of a line, then a `##` section per subject, such as Setup, Change and Report, each a short paragraph or a short list. A brief in one long list sets the example for the pages its agent writes.
 - The ticket the agent works, linked and never retyped. The ticket's acceptance criteria are the target ([Work Workflow](work-workflow.md)).
+- The reading of the area it rests on, for the first ticket of an area ([An Area Is Read Before Its First Builder](an-area-is-read-before-its-first-builder.md)).
 - The setup commands, exact and with absolute paths.
 - The worktree the agent works in, by its path and its branch, where the harness gives it none. The choice is never left to the agent, since nobody then knows which folder is taken.
 - A scratch folder of the agent's own, a path that ends in its name, such as `builder-2`, for every script, draft and log. The harness gives every agent of a session the same folder. The Brief Check, a base script in the tools, refuses a brief without one ([Brief Check](../../tools/specs/brief-check.md)).

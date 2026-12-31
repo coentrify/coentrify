@@ -21,6 +21,7 @@ Godot offers no obvious unit level, since a test that loads a scene is the defau
 
 ## Related
 
+- [Systems Stand Apart From What Shows Them](../architecture/systems-stand-apart-from-what-shows-them.md)
 - [Test Design](../tests/test-design.md)
 - [Test Design: A Case Loads What It Looks At](../tests/test-design-a-case-loads-what-it-looks-at.md)
 - [Godot Suites On A Fixed Step](godot-suites-on-a-fixed-step.md)

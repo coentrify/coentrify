@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { latestVersion, versionPage } from './latest-version.mjs';
@@ -62,7 +62,12 @@ if (!tagged) {
   console.log(`tag: ${tag} set on ${run('git', ['rev-parse', '--short', 'HEAD'])}`);
 }
 
-const file = join(mkdtempSync(join(tmpdir(), 'release-')), 'notes.md');
-writeFileSync(file, notes);
-run('gh', ['release', 'create', tag, '--title', version, '--notes-file', file, '--verify-tag']);
+const folder = mkdtempSync(join(tmpdir(), 'release-'));
+try {
+  const file = join(folder, 'notes.md');
+  writeFileSync(file, notes);
+  run('gh', ['release', 'create', tag, '--title', version, '--notes-file', file, '--verify-tag']);
+} finally {
+  rmSync(folder, { recursive: true, force: true });
+}
 console.log(`tag: the release of ${tag} is published`);

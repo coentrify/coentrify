@@ -41,6 +41,7 @@ The agent the director talks to, the conductor in project work, is an expert hir
 
 ## Related
 
+- [A Short Agreement Is A Go For One Offer](a-short-agreement-is-a-go-for-one-offer.md)
 - [The Ask Is Worked Out First](the-ask-is-worked-out-first.md)
 - [What The Director Sees](../tickets-workflow/what-the-director-sees.md)
 - [The Work Goes On By Itself](../tickets-workflow/the-work-goes-on-by-itself.md)

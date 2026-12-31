@@ -153,20 +153,9 @@ function settings() {
   return { heavy: room?.heavy ?? [], whole: room?.whole ?? [] };
 }
 
-// The words of a program past its wrappers, a timeout and its options among them, the program by its bare name.
+// The words of a program past its wrappers, the program by its bare name.
 function plain(words) {
-  let rest = programWords(words);
-  while (rest[0] !== undefined && basename(rest[0]) === 'timeout') {
-    let at = 1;
-    while (rest[at]?.startsWith('-')) {
-      at += /^-[ks]$/.test(rest[at]) ? 2 : 1;
-    }
-    rest = programWords(rest.slice(at + 1));
-  }
-  // nice -n 5 leaves its number in front of the program.
-  if (/^\d+$/.test(rest[0] ?? '')) {
-    rest = programWords(rest.slice(1));
-  }
+  const rest = programWords(words);
   return rest.length > 0 ? [basename(rest[0]), ...rest.slice(1)] : [];
 }
 

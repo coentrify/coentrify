@@ -39,6 +39,7 @@ A case that catches nothing new still costs every run, and one pinned to the int
 - [Test Design](test-design.md)
 - [Test Design: The Pyramid](test-design-the-pyramid.md)
 - [Test Design: A Test Holds A System](test-design-a-test-holds-a-system.md)
+- [Test Design: A Reworked Suite Gets Smaller](test-design-a-reworked-suite-gets-smaller.md)
 - [The Gap Analysis Of Docs, Specs And Cases](the-gap-analysis-of-docs-specs-and-cases.md)
 - [Gestures In Tests](gestures-in-tests.md)
 - [Test Design: A Case Loads What It Looks At](test-design-a-case-loads-what-it-looks-at.md)

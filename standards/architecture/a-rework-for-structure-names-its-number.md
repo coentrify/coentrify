@@ -25,6 +25,8 @@ Every step passes by its own tests, its lines and its time, and the code is as t
 
 ## Related
 
+- [Systems Stand Apart From What Shows Them](systems-stand-apart-from-what-shows-them.md)
+- [Test Design: A Reworked Suite Gets Smaller](../tests/test-design-a-reworked-suite-gets-smaller.md)
 - [Consolidation Is A Phase Of Its Own](../behavior/consolidation-is-a-phase-of-its-own.md)
 - [A Rewrite Is Compared With The Old Code](../tests/a-rewrite-is-compared-with-the-old-code.md)
 - [Separation Before Layer Standards](separation-before-layer-standards.md)

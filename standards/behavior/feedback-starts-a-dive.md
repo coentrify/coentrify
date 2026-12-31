@@ -35,6 +35,7 @@ The director of a budgeting app says that the reminders feel wrong. The quick an
 
 ## Related
 
+- [An Area Is Read Before Its First Builder](../tickets-workflow/an-area-is-read-before-its-first-builder.md)
 - [A Suggestion Is A Signal](a-suggestion-is-a-signal.md)
 - [Feedback Changes The System First](feedback-changes-the-system-first.md)
 - [The Ask Is Worked Out First](the-ask-is-worked-out-first.md)

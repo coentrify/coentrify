@@ -54,3 +54,16 @@ test('a list of many values is read in no time', () => {
   runs(`for a in ${values}; do for b in ${values}; do git branch -D $a $b; done; done; git status`, 'git status');
   assert.ok(Date.now() - start < 1000);
 });
+
+test('a wrapper goes with its options, the value of each and what it reads before its command', () => {
+  for (const wrapped of [
+    'nice', 'nice -n 10', 'nice -n10', 'nice -10', 'nice --adjustment 10', 'nice --adjustment=10', 'timeout 60', 'timeout -k 5 60s', 'timeout -sKILL 60', 'timeout --signal=KILL --foreground 1m', 'sudo', 'sudo -u me', 'sudo -nu me', 'sudo -ume -E',
+    'sudo --user me A=1', 'sudo --', 'env -u HOME', 'env -i -C /x A=1', 'xargs -n 1', 'xargs -0 -I {}', 'xargs -0n 1 -P4', 'exec -a name', 'time -p', 'time -f %e -o log', 'stdbuf -oL -e 0', 'ionice -c 3', 'ionice -c2 -n 7', 'setsid -w', 'nohup nice -n 5 timeout 60',
+    'flock /tmp/lock', 'flock -w 10 /tmp/lock', 'A=1 /usr/bin/timeout 60 /usr/bin/nice -n 1', 'caffeinate -i -t 60', 'command',
+  ]) {
+    assert.deepEqual(programs(`${wrapped} ${DROP}`), [DROP], wrapped);
+  }
+  assert.deepEqual(programs('timeout 60 bash -c "git branch -D side"'), ['bash -c git branch -D side', DROP], 'a script behind a wrapper');
+  assert.deepEqual(programs('echo timeout 60 git stash'), ['echo timeout 60 git stash'], 'a word that only names a wrapper');
+  assert.deepEqual(programs('timeout 60'), [], 'a wrapper with nothing behind it');
+});

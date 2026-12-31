@@ -8,9 +8,14 @@ import { fileURLToPath } from 'node:url';
 const SCRIPTS = fileURLToPath(new URL('../../tools/scripts/', import.meta.url));
 const UTC = 'UTC';
 
+// Every project of a test file, so one a case left behind goes as the file ends.
+const made = [];
+process.on('exit', () => made.forEach((project) => project.remove()));
+
 export class Project {
   constructor(settings = {}) {
     this.root = mkdtempSync(join(tmpdir(), 'coentrify-check-'));
+    made.push(this);
     this.git('init', '-q', '-b', 'main');
     this.git('config', 'user.email', 'test@example.com');
     this.git('config', 'user.name', 'Test');

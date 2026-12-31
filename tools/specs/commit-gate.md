@@ -33,6 +33,11 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 - A command that only names a stash runs none, so an `echo`, a `grep` pattern, a commit message and a heredoc no shell runs pass.
 - The refusal names Parallel Agents and the fix: `git show <rev>:<path>` for a file, `git worktree add <scratch folder> <rev>` for a whole state, removed after.
 
+## Behind A Wrapper
+
+- A program that runs the command after it changes nothing of what the hook says: `env`, `sudo`, `doas`, `nice`, `ionice`, `timeout`, `nohup`, `setsid`, `stdbuf`, `flock`, `time`, `caffeinate`, `xargs`, `exec` and `command`, one behind another too.
+- The hook passes over the options of each with the value they take, such as the number of `nice -n 10`, and over what the program reads before the command, such as the duration of `timeout 60`.
+
 ## A Command Nobody Can Read
 
 - A variable the command sets itself is filled in, with each value it can have, so `x=stash; git $x` and a `for` over three names are read like the commands they run.
@@ -103,6 +108,7 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 - `for x in 1; do git stash; done`, `if ls; then git stash; fi`, `x=stash; git $x` and `for x in list pop; do git stash $x; done` refuse, and `x=list; git stash $x` passes.
 - `git $1`, `g() { git -C app "$@"; }; g status` and `x=$(cat verb); git $x` refuse, and `git log $1` passes.
 - `git commit --no-verify`, `-n`, `-qn`, `-anm x` and `--no-veri`, `git push --no-verify`, `git merge --no-verify`, `git -c core.hooksPath= commit`, `git --config-env=core.hooksPath=NONE commit` and `HUSKY=0 git commit` refuse. `git push -n`, `git log -n 3`, `git commit -m -n`, `git commit -mn`, `git commit --no-verify --verify` and `git commit -m x -- -n` pass.
+- `nice -n 10 git commit -n -m x`, `timeout 60 git push --no-verify origin main` and `sudo -u me git commit -n -m x` refuse. Behind each of the three wrappers, `git status` and a commit after `npm test &&` pass, and a commit or a push after `npm test;` or `npm test | tail -3;`, a commit after a `git add` and a stash refuse.
 - A script with a commit after a wait refuses run as `./wait.sh`, `sh wait.sh`, `bash -e wait.sh`, `. ./wait.sh` and after a `cd`. A script that only reads, one that makes a scratch repository, one git holds, `cat wait.sh` and a file of 200 KB pass, and the one git holds refuses once a line of it changed.
 - With an untracked file in a worktree on `feat-1`, `git -C <worktree> switch side`, `cd <worktree> && git checkout side`, a rebase, a reset, a restore and a clean refuse from the main checkout, naming the folder, the branch and the file. A clean worktree, a status, a dry run, another repository and the agent's own switch in its own worktree pass.
 - `git rebase --autostash main`, `git pull --rebase --autostash`, `git merge --autostash side`, `git -c rebase.autoStash=true rebase main`, `git -c merge.autostash merge side`, `git --config-env rebase.autoStash=STASH rebase main`, `bash -c "git pull --autostash"`, `git config rebase.autoStash true`, `git config --global merge.autostash yes` and `git config set rebase.autostash true` refuse, naming the fix.

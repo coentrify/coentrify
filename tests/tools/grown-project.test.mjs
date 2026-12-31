@@ -57,7 +57,7 @@ const RUNS = {
 
 // The scripts no hook and no commit waits for, or that a run here would tell nothing of.
 const LEFT_OUT = {
-  'changelog-append': 'writes one entry', 'coentrify-update': 'runs by hand', 'hook-scripts-check': 'reads one hook and the package', 'healing-append': 'writes one entry', 'issue-link': 'runs by hand', lesson: 'writes one entry',
+  'changelog-append': 'writes one entry', 'clean-run': 'runs a suite', 'coentrify-update': 'runs by hand', 'hook-scripts-check': 'reads one hook and the package', 'healing-append': 'writes one entry', 'issue-link': 'runs by hand', lesson: 'writes one entry',
   'log-append': 'writes one entry', 'roll-flavors': 'runs by hand', room: 'waits for room on the machine by design', 'steam-upload-guard': 'reads one ref', 'suite-watch': 'runs in a test suite',
   studio: 'timed on the flow', 'suite-watch-setup': 'runs in a test suite', 'thought-walk': 'runs by hand', 'unlink-missing-standards': 'runs by hand', 'walk-replay': 'runs by hand', 'walk-tally': 'runs by hand',
   'wiki-start': 'starts the wiki', 'world-graph': 'runs by hand',

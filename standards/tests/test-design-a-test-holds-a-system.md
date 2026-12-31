@@ -28,6 +28,7 @@ Forty quests run on one quest system. A test per quest says forty times that the
 
 ## Related
 
+- [Systems Stand Apart From What Shows Them](../architecture/systems-stand-apart-from-what-shows-them.md)
 - [Test Design: The Pyramid](test-design-the-pyramid.md)
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)
 - [A Run Of One Kind](../tickets-workflow/a-run-of-one-kind.md)

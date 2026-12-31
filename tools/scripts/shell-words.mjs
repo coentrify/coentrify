@@ -15,7 +15,25 @@
 // - Arithmetic, a comment and the target of a redirect are no words.
 
 export const SHELLS = new Set(['sh', 'bash', 'zsh', 'dash', 'ksh', 'fish']);
-const WRAPPERS = new Set(['env', 'sudo', 'command', 'exec', 'nohup', 'time', 'nice', 'xargs']);
+// The programs that run the command after them: the options of each that take a value, short and long, and how many words it
+// reads before the command, such as the duration of a timeout.
+const WRAPPERS = {
+  caffeinate: { short: 'tw' },
+  command: {},
+  doas: { short: 'Cu' },
+  env: { short: 'CSu', long: ['chdir', 'unset'] },
+  exec: { short: 'a' },
+  flock: { short: 'Ew', long: ['conflict-exit-code', 'timeout', 'wait'], reads: 1 },
+  ionice: { short: 'cn', long: ['class', 'classdata'] },
+  nice: { short: 'n', long: ['adjustment'] },
+  nohup: {},
+  setsid: {},
+  stdbuf: { short: 'eio', long: ['error', 'input', 'output'] },
+  sudo: { short: 'CDRTUghprtu', long: ['chdir', 'chroot', 'close-from', 'command-timeout', 'group', 'host', 'other-user', 'prompt', 'role', 'type', 'user'] },
+  time: { short: 'fo', long: ['format', 'output'] },
+  timeout: { short: 'ks', long: ['kill-after', 'signal'], reads: 1 },
+  xargs: { short: 'EILPadns', long: ['arg-file', 'delimiter', 'max-args', 'max-chars', 'max-lines', 'max-procs'] },
+};
 // What can stand before a command in the body of a loop, a condition or a group.
 const KEYWORDS = new Set(['if', 'then', 'elif', 'else', 'while', 'until', 'do', '!', '{', 'coproc']);
 const SETTERS = new Set(['export', 'declare', 'typeset', 'local', 'readonly']);
@@ -40,19 +58,36 @@ export function basename(word) {
 // Whether a word holds something only the run knows, such as $1 or what another command prints.
 export const isUnread = (word) => UNREAD.test(word);
 
+// Whether an option of a wrapper takes the next word as its value: --user me does, and --user=me, -n10 and -oL hold theirs.
+function takesNext(word, { short = '', long = [] }) {
+  if (word.startsWith('--')) {
+    return long.includes(word.slice(2));
+  }
+  const letters = [...word.slice(1)];
+  const first = letters.findIndex((letter) => short.includes(letter));
+  return first !== -1 && first === letters.length - 1;
+}
+
+// The index past a wrapper's options with their values, its assignments and the words it reads before its command.
+function pastWrapper(words, start) {
+  const wrapper = WRAPPERS[basename(words[start])];
+  let at = start + 1;
+  while (at < words.length && words[at] !== '--' && (words[at].startsWith('-') || ASSIGNMENT.test(words[at]))) {
+    at += words[at].startsWith('-') && takesNext(words[at], wrapper) ? 2 : 1;
+  }
+  return at + (words[at] === '--' ? 1 : 0) + (wrapper.reads ?? 0);
+}
+
 // The words of a command past the do or the then before it, its assignments and its wrappers, such as env, sudo and
-// their options.
+// timeout with their options.
 export function programWords(words) {
   let at = 0;
   while (at < words.length) {
     const word = words[at];
     if (ASSIGNMENT.test(word) || KEYWORDS.has(word)) {
       at += 1;
-    } else if (WRAPPERS.has(basename(word))) {
-      at += 1;
-      while (at < words.length && (words[at].startsWith('-') || ASSIGNMENT.test(words[at]))) {
-        at += 1;
-      }
+    } else if (Object.hasOwn(WRAPPERS, basename(word))) {
+      at = pastWrapper(words, at);
     } else {
       break;
     }

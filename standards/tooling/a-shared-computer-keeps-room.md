@@ -30,6 +30,7 @@ The test runs and model builds of several agents side by side can take more memo
 - A run past twice the longest time it ever took, and past ten minutes, is ended and reported.
 - A run looks for its caller itself, and ends with the caller, along with everything the run started.
 - One command shows what runs, since when, for whom and with how much memory.
+- A run takes its temporary files with it ([Test Design: A Run Leaves Nothing Behind](../tests/test-design-a-run-leaves-nothing-behind.md)).
 
 ## The Room Script
 

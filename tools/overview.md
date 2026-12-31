@@ -44,6 +44,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Hook Scripts Check](specs/hook-scripts-check.md) - names the scripts a git hook calls that the branch lacks, and the rebase that brings them, where worktrees share one set of hooks
 - [Wait Gate](specs/wait-gate.md) - refuses a wait that never ends: a loop that polls a process by pattern, with `pgrep -f` or `ps | grep`, or waits on a file with no cap
 - [Room](specs/room.md) - starts a heavy command only while the computer has room for it, ends it with its caller, lists what plays, and refuses a heavy command started another way
+- [Clean Run](specs/clean-run.md) - runs a suite in a temporary folder of its own, removes the folder as the run ends, names what was left in it, and removes what a killed run left
 - [Lesson](specs/lesson.md) - writes what a piece of work taught in one form, and records the verdict of somebody who did not write it
 - [Lesson Check](specs/lesson-check.md) - asks once at the end of a turn that landed work what went wrong that no step caught, and names the lessons that wait to be judged or filed
 - [Chat Options Check](specs/chat-options-check.md) - refuses the end of a turn whose reply lays out a ticket's options, which stand in the ticket

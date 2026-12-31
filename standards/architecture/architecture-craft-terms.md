@@ -43,8 +43,11 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - acyclic dependencies principle - module dependencies form no cycle
 - container component - a component that wires data and state into presentational ones
 - dependency rule - dependencies point one way, never from a lower layer up
+- functional core - rules as plain code, with every side effect in a thin shell around them
+- humble object - a part that is hard to test, kept so thin that it decides nothing
 - layered architecture - code split into layers, each with its own responsibility
 - module boundary - a fixed line between layers or libraries, often checked by a lint rule
+- ports and adapters - a core that names what it needs, and thin parts that connect it to the outside
 - presentational component - a component that only renders what it is given
 
 ## Reuse

@@ -17,6 +17,7 @@ A simulation that drifts between two runs makes a bug that cannot be repeated, a
 
 ## Related
 
+- [Systems Stand Apart From What Shows Them](../architecture/systems-stand-apart-from-what-shows-them.md)
 - [Devbox](devbox.md)
 - [Captures And Reels](captures-and-reels.md)
 - [Generated Worlds](generated-worlds.md)

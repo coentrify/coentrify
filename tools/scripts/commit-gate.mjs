@@ -227,10 +227,13 @@ function segmentsOf(command) {
   return segments;
 }
 
+// A segment's text past a wrapper before its program, such as timeout 60.
+const unwrapped = (text) => programWords(text.trim().split(/\s+/)).join(' ');
+
 function ungated(command) {
   const segments = segmentsOf(command);
   return segments.some(({ text, operator }, position) => {
-    const match = text.match(COMMIT);
+    const match = unwrapped(text).match(COMMIT);
     if (!match || (match[1] === 'tag' && TAG_LISTING.test(match[2])) || (match[1] === 'push' && PUSH_WITHOUT_COMMITS.test(match[2]))) {
       return false;
     }
@@ -261,11 +264,11 @@ function unread(command) {
     if (operator !== '&&') {
       addedPaths = undefined;
     }
-    if (ADD.test(text)) {
+    if (ADD.test(unwrapped(text))) {
       const list = added ? undefined : text.match(PLAIN_ADD)?.[1];
       addedPaths = list === undefined ? undefined : plainPaths(list);
       added = true;
-    } else if (added && text.match(COMMIT)?.[1] === 'commit' && !samePaths(addedPaths, text)) {
+    } else if (added && unwrapped(text).match(COMMIT)?.[1] === 'commit' && !samePaths(addedPaths, text)) {
       return true;
     }
   }

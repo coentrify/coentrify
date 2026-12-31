@@ -37,6 +37,17 @@ test('a commit in the body of a loop or a condition hangs on its check like any 
   refuses('for f in a b; do git add $f && git commit -m x; done', /Verify Staging Before Committing/);
 });
 
+test('a wrapper before git, with the value it takes, changes nothing of what the gate says', () => {
+  for (const wrapper of ['nice -n 10', 'timeout 60', 'sudo -u me']) {
+    passes(`${wrapper} git status`);
+    passes(`npm test && ${wrapper} git commit -m x`);
+    refuses(`npm test; ${wrapper} git commit -m x`, /Gate Commits On Exit Codes/);
+    refuses(`npm test | tail -3; ${wrapper} git push origin main`, /Gate Commits On Exit Codes/);
+    refuses(`${wrapper} git add . && git commit -m x`, /Verify Staging Before Committing/);
+    refuses(`${wrapper} git stash`, /git stash/);
+  }
+});
+
 test('a stash refuses wherever it stands, and behind a variable the command sets', () => {
   for (const command of ['for x in 1; do git stash; done', 'if ls; then git stash; fi', '{ git stash; }', '(git stash)', '! git stash', 'x=stash; git $x', 'for x in list pop; do git stash $x; done', 'c="git stash"; $c']) {
     refuses(command, /Parallel Agents/);
@@ -57,7 +68,8 @@ test('a git command nobody can read refuses, and says how to write it', () => {
 test('a commit, a push and a merge that skip their hooks refuse, and what only looks like it passes', () => {
   for (const command of ['git commit --no-verify -m x', 'git commit -n -m x', 'git commit -qn -m x', 'git commit -anm x', 'git commit --no-veri -m x', 'git push --no-verify origin main', 'git merge --no-verify side', 'git -c core.hooksPath= commit -m x',
     'git -c core.hooksPath=/dev/null push origin main', 'git -c CORE.HOOKSPATH=x commit -m x', 'git --config-env=core.hooksPath=NONE commit -m x', 'git --config-env core.hooksPath=NONE commit -m x', 'for x in 1; do git commit --no-verify -m x; done',
-    'bash -c "git commit -n -m x"', 'git commit --verify --no-verify -m x', 'HUSKY=0 git commit -m x', 'env HUSKY=0 git push origin main', 'export HUSKY=0; ls && git commit -m x']) {
+    'bash -c "git commit -n -m x"', 'git commit --verify --no-verify -m x', 'HUSKY=0 git commit -m x', 'env HUSKY=0 git push origin main', 'export HUSKY=0; ls && git commit -m x',
+    'nice -n 10 git commit -n -m x', 'timeout 60 git push --no-verify origin main', 'sudo -u me git commit -n -m x']) {
     refuses(command, /skips[\s\S]*Read the red check/);
   }
   for (const command of ['git push -n origin main', 'git log -n 3', 'git log --no-verify', 'git commit -m "-n"', 'git commit -m -n', 'git commit -m "say --no-verify"', 'git commit -mn', 'git commit --no-verify --verify -m x', 'git commit -m x -- -n',

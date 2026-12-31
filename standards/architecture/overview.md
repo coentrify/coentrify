@@ -12,4 +12,5 @@ The Architecture standards: patterns that cut across a codebase.
 - [House Package: What Goes Where](house-package-what-goes-where.md) - the folders of a house package, and the question that places a thing in the house or the project
 - [Per-Application Split Over Shared Branching](per-application-split-over-shared-branching.md) - split per application instead of branching on app flags, whitelist gates
 - [Separation Before Layer Standards](separation-before-layer-standards.md) - clean up layer placement before per-layer standards
+- [Systems Stand Apart From What Shows Them](systems-stand-apart-from-what-shows-them.md) - in a product with an engine or a heavy screen, each system's rules in a module that knows no scene, no screen and no other system
 - [Unique Where It Counts](unique-where-it-counts.md) - unique in what makes the project that project, best practice for the rest
