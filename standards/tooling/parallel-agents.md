@@ -58,6 +58,7 @@ Agents that work at the same time should not conflict.
 
 - Once a story's landing is reported, the conductor ends the builder's session in the landing's turn, confirms its worktree is gone, then deletes its branch ([The Conductor](../tickets-workflow/the-conductor.md#landing)). Another agent's worktree goes after its final report, never at a landing.
 - Once the session ends, the worktree's removal and the branch's deletion run in one command through the landing's cleanup script, which removes the worktree and deletes the branch under the conditions below, and refuses on any doubt, naming what it kept and why ([Landing](../../tools/specs/landing.md#cleanup)).
+- The command says `--ended`, and only once the agent in the worktree has ended. A clean, landed worktree looks the same while its agent is moving on to its next branch, and removed under it, the agent's next git command can reach the main checkout.
 - Ending a session can leave its worktree on disk, so the cleanup reads `git worktree list` afterward.
 - A branch has landed when merging it into main changes nothing: `git merge-tree --write-tree main refs/heads/<branch>` prints main's own tree. A tag with the branch's name wins over the short name. `git cherry` and `git merge-base --is-ancestor` list a squashed branch's commits as missing.
 - A builder's worktree still listed goes with `git worktree remove` once it is clean and its branch has landed, never with `--force`.
