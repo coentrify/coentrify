@@ -8,7 +8,7 @@ A browser case costs the most to run, so a suite that leans on it makes every la
 
 ## What A Browser Case Checks
 
-- The browser suite checks only what needs the running product, such as input, a flow between stages, timing or sound. Everything else stands lower ([Test Design: The Pyramid](test-design-the-pyramid.md)).
+- The browser suite checks only what needs the running product, such as input, what one stage hands the next, timing or sound. Everything else stands lower ([Test Design: The Pyramid](test-design-the-pyramid.md)).
 - A browser case reaches its moment by seeded state, and walks there only where the walk is what it checks. One case walks into each state that others seed ([User Routes Only](user-routes-only.md)).
 - A filing's Check that proposes a browser case names what in it needs the running product.
 

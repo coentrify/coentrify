@@ -42,7 +42,7 @@ What must be observably true, from the user's side, for the work to count as don
 - One check per bullet, never compound: "glows while, and stops once" is two criteria.
 - A spec line: the moment, then what you see, "when you open the settings, the volume shows its last value".
 - A criterion states the rule for every case it covers, never one case alone.
-- No test kind, spec id or doc in a criterion.
+- No test kind, spec id or doc in a criterion. Where a test is the work itself, such as a debt ticket on a suite, the criterion names the one thing the test holds, and never a flow through several ([Test Design: The Pyramid](../tests/test-design-the-pyramid.md#the-whole-takes-its-parts-as-working)).
 - No vague word ("properly", "where needed", "nice") without a measure.
 - A number an agent set, such as a time, a size or a count, says in its criterion what breaks when it is missed: "the suite ends within five minutes, where the runner stops it". Where nothing breaks, the criterion names what the number is for in place of the number.
 - The brief and any message to the director name such a number as the agent's own. A result that does what the number was for lands, and the rest is a ticket of its own or nothing.
