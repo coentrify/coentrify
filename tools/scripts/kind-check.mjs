@@ -10,9 +10,9 @@
 //
 // On a commit that gives a ticket its go, each of its kinds has to stand, or a ticket under its Depends On that is
 // not archived makes the kind's system. A second open ticket for the system of one kind refuses, unless one waits on
-// the other (One Line Per Kind). A feature or a game ticket with no kind refuses as well, and so does one tagged
-// "screen" that links no knowledge page of the docs, unless it waits on a docs ticket or a spike tagged "screen", which
-// works the screen out (Making And Using Are Separate Tickets: Adding To A Thing). A ticket that had
+// the other (One Line Per Kind). A feature or a game ticket with no kind refuses as well, and so does a feature tagged
+// "screen" that links no knowledge page of the docs, unless it waits on a ticket tagged "screen" that ends in a decided
+// page, a docs ticket, a spike or a game's design ticket, which works the screen out (Making And Using Are Separate Tickets: Adding To A Thing). A ticket that had
 // its go before is left alone, so a project is asked at its next go and never for its past.
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -30,7 +30,9 @@ const FRONT = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
 const ID = new RegExp(`^(?:${TICKET_PREFIXES.join('|')})-\\d+$`);
 const ANY_ID = new RegExp(`\\b(?:${[...TICKET_PREFIXES, ...PARENT_PREFIXES].join('|')})-\\d+\\b`, 'g');
 const MAKES_THINGS = /^(?:FEAT|GAME)-/;
-const WORKS_OUT = /^(?:DOCS|SPIKE)-/;
+const BUILDS = /^FEAT-/;
+// The types that end in what was found out or decided, a game's design tickets among them.
+const WORKS_OUT = /^(?:DOCS|SPIKE|GAME|LORE)-/;
 const DEPENDS = /^## Depends On[ \t]*$/m;
 const SOURCE = /^## Source[ \t]*$/m;
 const ADDRESS = /\]\(([^)#\s]+)[^)]*\)/;
@@ -91,7 +93,7 @@ function linksDesign({ path, links }, { docs, standards }) {
   });
 }
 
-// The open docs tickets and spikes tagged as a screen, each of which works one out.
+// The open tickets tagged as a screen that end in a decided page, each of which works one out.
 function screensAtWork(docs) {
   const work = `${docs}/development/`;
   const found = git('grep', '--cached', '-l', '-E', `^tags:.*${SCREEN}`, '--', work).split('\n').filter((path) => path && !path.startsWith(`${work}archive/`));
@@ -100,14 +102,14 @@ function screensAtWork(docs) {
 
 // A ticket that builds on a screen with no page that says how the screen works, and waits on nobody who writes it.
 function screenProblem(ticket, settings) {
-  if (!MAKES_THINGS.test(ticket.id) || !ticket.tags.includes(SCREEN) || ticket.systems.length > 0 || linksDesign(ticket, settings)) {
+  if (!BUILDS.test(ticket.id) || !ticket.tags.includes(SCREEN) || ticket.systems.length > 0 || linksDesign(ticket, settings)) {
     return [];
   }
   if (screensAtWork(settings.docs).some(({ id, parent }) => ticket.dependsOn.includes(id) || parent === ticket.id)) {
     return [];
   }
   return [`${ticket.id} gets its go to build on a screen, and links no page of the docs that says how that screen works. Link the page, or have the screen ` +
-    `worked out first, by a docs ticket or a spike with "tags: ${SCREEN}" under Depends On ${ADDS}`];
+    `worked out first, by a docs, a spike or a design ticket with "tags: ${SCREEN}" under Depends On ${ADDS}`];
 }
 
 // The kinds the docs know: each with its accepted example, the open tickets that make its system and those that ask for one.

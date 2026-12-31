@@ -26,6 +26,8 @@
 //   script the project runs tracked, which the update itself brings
 // - a tool spec removed at the source, named by its old path, so the project removes what it built from it
 // - a base script that changed, for a check the project runs customized, to bring its own in line
+// - a base script that changed, for a check the project runs tracked, one it imports included, with its difference, since
+//   the new one runs from the next commit on
 // - a gate the project runs tracked that changed, tried here on an ordinary call that has to pass, with what it said. A gate
 //   that refuses is asked again in a scratch copy with the right reasons taken away, so a wrong one behind them shows
 // - the unlink script, once the replaced standards bring their links back
@@ -625,15 +627,23 @@ const ORDINARY = {
   'wait-gate': () => bash('git status'),
 };
 
-// Whether a base script changed, or one it imports.
-function isChanged(name, seen = new Set()) {
-  const script = `${BASE_SCRIPTS}/${name}${SCRIPT}`;
-  if (seen.has(name) || !existsSync(`${current}/${script}`)) {
-    return false;
+// The base scripts a check runs, its own first and then each one it imports, by name.
+const scriptOf = (name) => `${BASE_SCRIPTS}/${name}${SCRIPT}`;
+function scriptsOf(name, seen = new Set()) {
+  if (!seen.has(name) && existsSync(`${current}/${scriptOf(name)}`)) {
+    seen.add(name);
+    [...readFileSync(`${current}/${scriptOf(name)}`, 'utf8').matchAll(IMPORTED)].forEach(([, other]) => scriptsOf(other, seen));
   }
-  seen.add(name);
-  return changedScripts.has(script) || [...readFileSync(`${current}/${script}`, 'utf8').matchAll(IMPORTED)].some(([, other]) => isChanged(other, seen));
+  return seen;
 }
+const changedOf = (name) => [...scriptsOf(name)].filter((script) => changedScripts.has(scriptOf(script)));
+
+// Each changed base script with the tracked checks that run it, so a shared one stands once.
+const trackedChanges = new Map();
+for (const name of Object.keys(checks).filter((check) => checks[check] === TRACKED).toSorted()) {
+  changedOf(name).forEach((script) => trackedChanges.set(script, [...(trackedChanges.get(script) ?? []), name]));
+}
+const readBy = (script, names) => (names.includes(script) ? '' : `, read by ${names.join(', ')}`);
 
 // A scratch copy of the project without the right reasons for a refusal: no branch but the trunk and the one checked
 // out, so none waits to land, no worktree of a builder, and a slot for every builder. The copy shares the project's
@@ -696,7 +706,7 @@ function tryGate(name) {
   const verdict = first.status === REFUSED ? 'refuses' : `ends with ${first.status} on`;
   return `${verdict} an ordinary call, ${JSON.stringify(call.input.tool_input)}:\n${first.reason}\n${askAgain(name, call, first)}`;
 }
-const gates = Object.keys(ORDINARY).filter((name) => checks[name] === TRACKED && isChanged(name));
+const gates = Object.keys(ORDINARY).filter((name) => checks[name] === TRACKED && changedOf(name).length > 0);
 
 // The migrations of the versions after the project's, up to the installed one, oldest first, with their lines.
 const migrations = (isFolder(`${current}/${MIGRATIONS}`) ? readdirSync(`${current}/${MIGRATIONS}`) : [])
@@ -806,6 +816,10 @@ for (const spec of removedSpecs) {
 console.log(`\nBase scripts that changed, for a check the project runs customized: ${ownChecks.length}`);
 for (const script of ownChecks) {
   console.log(`- ${script}: ${diff(script)}`);
+}
+console.log(`\nBase scripts that changed, for a check the project runs tracked, each running from the next commit on: ${trackedChanges.size}`);
+for (const [script, names] of [...trackedChanges].toSorted(([one], [other]) => one.localeCompare(other))) {
+  console.log(`- ${script}${readBy(script, names)}: ${diff(scriptOf(script))}`);
 }
 console.log(`\nGates that changed, each tried on an ordinary call that has to pass: ${gates.length}`);
 for (const name of gates) {

@@ -233,6 +233,20 @@ test('a changed gate the project runs tracked is tried on an ordinary call, one 
   assert.match(project.run('coentrify-update.mjs').output, /Gates that changed, [^\n]*: 2\n/);
 });
 
+test('the plan names each changed base script a tracked check runs, with its difference, one it imports included', () => {
+  const under = (folder, files) => Object.fromEntries(Object.entries(files).map(([name, text]) => [`${folder}/tools/scripts/${name}`, text]));
+  const same = { 'image-check.mjs': '// same\n', 'kind-check.mjs': '// old\n', 'names-check.mjs': "import { a } from './shared.mjs';\n", 'cause-check.mjs': "import { a } from './shared.mjs';\n", 'lesson-check.mjs': '// old\n', 'shared.mjs': 'export const a = 1;\n', 'left-out-check.mjs': '// old\n' };
+  const now = { ...same, 'kind-check.mjs': '// new\n', 'shared.mjs': 'export const a = 2;\n', 'lesson-check.mjs': '// new\n', 'left-out-check.mjs': '// new\n' };
+  project = setUp('0.1.0').commit({ ...under(OLD, same), ...under(SOURCE, now) });
+  const config = JSON.parse(readFileSync(join(project.root, 'coentrify.json'), 'utf8'));
+  const checks = { 'image-check': 'tracked', 'kind-check': 'tracked', 'names-check': 'tracked', 'cause-check': 'tracked', 'lesson-check': 'customized', landing: 'tracked' };
+  project.write('coentrify.json', JSON.stringify({ ...config, checks }));
+  const section = () => project.run('coentrify-update.mjs').output.split('\n\n').find((part) => part.includes('for a check the project runs tracked'));
+  assert.match(section(), /^Base scripts that changed, for a check the project runs tracked[^\n]*: 2\n- kind-check: git diff --no-index [^\n]*0\.1\.0[^\n]*kind-check\.mjs [^\n]*kind-check\.mjs\n- shared, read by cause-check, names-check: git diff [^\n]*shared\.mjs$/);
+  project.commit(under(SOURCE, same));
+  assert.match(section(), /: 0$/);
+});
+
 test('the real launch gate is tried on the first work in line, and says so where none stands', () => {
   const scripts = `${SOURCE}/tools/scripts`;
   const real = (name) => readFileSync(new URL(`../../tools/scripts/${name}`, import.meta.url), 'utf8');

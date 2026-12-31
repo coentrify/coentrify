@@ -125,13 +125,15 @@ test('a ticket on a screen passes with the page linked, from the root, from the 
 
 test('a ticket on a screen passes while it waits on the ticket that works the screen out', () => {
   const plan = (id) => ({ [`${FOLDER}/${id.toLowerCase()}-the-settings.md`]: screen({ id }).replace(/^go:.*\n/m, '') });
-  assert.equal(check({ ...plan('DOCS-4'), [ROW]: screen({ waits: '- DOCS-4' }) }).status, 0);
+  for (const id of ['DOCS-4', 'SPIKE-4', 'GAME-4', 'LORE-4']) {
+    assert.equal(check({ ...plan(id), [ROW]: screen({ waits: `- ${id}` }) }).status, 0, id);
+  }
   assert.equal(check({ [ROW]: screen({ waits: '- DOCS-5' }) }).status, 1, 'a ticket nobody filed');
   assert.equal(check({ ...plan('FEAT-8'), [ROW]: screen({ waits: '- FEAT-8' }) }).status, 1, 'another addition to it');
 });
 
 test('only what builds on a screen is asked for its page', () => {
-  for (const fine of [{ tags: 'component' }, { id: 'BUG-9' }, { id: 'DOCS-9' }, { system: 'screen' }]) {
+  for (const fine of [{ tags: 'component' }, { id: 'BUG-9' }, { id: 'DOCS-9' }, { id: 'GAME-9' }, { system: 'screen' }]) {
     assert.equal(check({ [ROW]: screen(fine) }).status, 0, JSON.stringify(fine));
   }
 });
