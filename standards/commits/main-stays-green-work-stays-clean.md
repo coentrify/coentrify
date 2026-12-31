@@ -8,7 +8,7 @@ A version can be cut from main at any moment, and red always means something.
 
 ## How To Apply
 
-- A story's branch is rebased onto main, and its types, unit specs, build and touched suites run green, before it merges ([Parallel Agents](../tooling/parallel-agents.md#landing)). Two branches green apart can be red together (a new field from one, a spec without it from the other).
+- A story's branch is rebased onto main, and its types, its build and the checks its change picks run green, before it merges ([Parallel Agents](../tooling/parallel-agents.md#landing)). Two branches green apart can be red together (a new field from one, a spec without it from the other).
 - A red main is priority one: it is fixed before anything else lands ([Dev Tiers](../behavior/dev-tiers.md)).
 - Nothing lands red. Tests written failing first live with their work until the implementation turns them green, and land together with it.
 - A failing test gets fixed - the code or the test, whichever is wrong.

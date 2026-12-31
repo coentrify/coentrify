@@ -11,13 +11,13 @@ A machine tested inside a furnished house pays for the house. Half of a six-seco
 - A part of a game stands on a bare floor with the user, with no light, no decoration and no neighbors. A component of an app stands alone with its data, with no page around it.
 - A case that needs a wall, a sink or a shelf stands that one thing.
 - What the case looks at decides: a case about a shadow loads its light.
-- A rule that reads data alone loads no scene ([Test Design: The Browser Suite](test-design-the-browser-suite.md#the-pyramid)).
+- A rule that reads data alone loads no scene ([Test Design: The Pyramid](test-design-the-pyramid.md)).
 
 ## Sharing A Load
 
 - A change to one part plays that part's cases alone, never those of its whole kind ([Test Design: Picking Inside A List](test-design-picking-inside-a-list.md)).
 - Cases share one load only where the share is faster for every one of them. Both runs are timed: one part's cases alone, and all of them together.
-- A share that makes one part's own run slower is left out, however much the full run gains.
+- A share that makes one part's own run slower is left out, however much a run of them all gains.
 - A shared scene stands only the parts the run asks for, so a changed machine is loaded alone.
 - Each case stands its own part anew, so no case rests on what another left behind ([Test Design](test-design.md#tests-must-be-independent)).
 
@@ -28,7 +28,7 @@ A machine tested inside a furnished house pays for the house. Half of a six-seco
 
 ## The Check
 
-- The scheduled full run prints for each test the seconds before its first line beside the seconds of its lines, and names each test that loads longer than it plays, the costliest first ([Suite Budget](../../tools/specs/suite-budget.md#what-a-test-loads)).
+- A run prints for each test it plays the seconds before its first line beside the seconds of its lines, and names each test that loads longer than it plays, the costliest first ([Suite Budget](../../tools/specs/suite-budget.md#what-a-test-loads)).
 - A named test is looked at and never refused, since a small scene with one quick line also loads longer than it plays.
 
 ## Related

@@ -45,7 +45,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A branch with no worktree of its own whose added lines embed no video lands, such as a coentrify update's from the main checkout.
 - The merge refuses a branch where the last run of a check on its tip's tree failed, naming the check and its log. A pass after it on that tree takes the failure away, and a failure on an older tree of the branch holds nothing up.
 - The merge refuses a branch where a check its change picks has no pass on the branch's tree and none that carries, naming the check and the command that runs it. A check that never ran is missing, and missing is never passed.
-- The merge reads the tests a branch adds off the branch itself, since the main branch knows none of them. A branch refuses while a test it adds has no pass on the tree that lands and none that carries, naming the test and the run that plays it. A test that normally waits for the full run plays that one time.
+- The merge reads the tests a branch adds off the branch itself, since the main branch knows none of them. A branch refuses while a test it adds has no pass on the tree that lands and none that carries, naming the test and the run that plays it, apart from an overview test, which plays where it is recorded.
 - The merge refuses a branch whose change would cost another branch its long run: main's new change, with this branch landed, would pick a slow check the other one is playing now, or has passed on its tip without having landed. The picking is the one that decides whether a pass carries.
 - The refusal names the other branch, the checks it would lose and the minutes they took, or have run so far. The ways on are to land the other branch first, or to land the two as one ([Parallel Agents: Joint Landings](../../standards/tooling/parallel-agents-joint-landings.md)).
 - Of two branches that would each cost the other its run, the one whose run began first lands, so the two never hold each other back.
@@ -82,7 +82,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - On the main branch each check picks its cases by the change since the last commit it passed on, read from the record, or since the last commit pushed where the record holds none. The pick never counts from the commit before the head: a commit of pages on top of a landing would then pick no case, and the landing would reach the remote untested.
 - A landing's unit run takes the specs its branch's change reaches, found by the runner's import graph, such as `vitest related` on the files the branch changed.
 - A landing's browser run takes the specs whose cases pass through a screen the branch changed, by a list per spec of the screens it passes through.
-- A change to a file every case rests on, such as the app's shell, its routes, a shared helper or the runner's config, runs the whole suite. A browser spec missing from the lists runs on every landing.
+- A change to a file every case rests on, such as the app's shell, its routes, a shared helper or the runner's config, plays the short fixed list the testing doc names: the product starts, and one way through it works ([Test Design: The Pyramid](../../standards/tests/test-design-the-pyramid.md#what-plays)). An overview test plays with no landing. A browser spec missing from the lists runs on every landing.
 - A slow domain check, such as a model or asset build that stops on its own assertions, runs at a landing whose branch changes a file on its list of the files it reads. A slow check missing from the lists runs on every landing.
 - A slow check runs on the landed tree in a scratch copy, never over tracked outputs, and prints a heartbeat line within each idle interval, so the idle watch never takes it for hung.
 - A slow check's failure names its error line, its log and the fix, never a looser limit.
@@ -125,7 +125,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - `--check` takes every word after it up to the next flag or `--`, the way the usage line reads, `--check <check>...`, and a second `--check` adds its own.
 - The script refuses an argument it does not read, such as a stray word before `--`, naming it and the fix, so no check is dropped without a word.
 - A docs commit runs no hygiene check of its own. The pre-commit hook runs the hygiene specs its staged files reach, so a commit of one page runs only the specs that read it ([Pre-Commit](#pre-commit)).
-- The script refuses a check list that names the hygiene check, naming Parallel Agents: the whole suite runs at the next landing's main checks and at the tag gate.
+- The script refuses a check list that names the hygiene check, naming Parallel Agents: the whole suite runs at the next landing's main checks.
 - The pre-commit hook's Anchor Check and Wiki Page Check hold every link and every page the commit stages, so the wiki keeps working.
 - A docs commit whose paths are all pages refuses the wiki build, naming Parallel Agents: the next landing's main checks run it.
 - A failing check's failures are printed before the line naming the check, and nothing is committed, as in the main checks, so the cause of the failure stays in sight ([Output](#output)).
@@ -159,37 +159,23 @@ A check runs once on a tree: every step reads the record of the checks that pass
 
 ## Push
 
-- A push runs no check and is answered at once, from the record alone. The main checks gate every landing, and the tag gate the version.
+- A push runs no check and is answered at once, from the record alone. The main checks gate every landing, and the tag gate the build.
 - A pre-push hook refuses a push of main while the commit it sends holds code that has not passed the main checks. A line on the screen that says so holds nobody back.
 - The commit has passed where the record holds a pass of each main check on its tree, or one the checks would carry to it ([Main Checks](#main-checks)). A commit of pages alone on top of a checked one goes through, and so does a push whose commits all hold pages alone.
 - The refusal of main names each failed check with its log, or the command that runs the checks where a pass is missing, and the last commit that has passed, which goes out by itself: `git push <remote> <commit>:main`.
 - Where the main checks run on the remote after a push, such as in its CI, nothing is recorded before it, so the hook refuses nothing of main.
 - Where builders work in worktrees of one repository, a pre-push hook refuses a push of any branch but main and the branches `promoted` in `coentrify.json` names ([Parallel Agents](../../standards/tooling/parallel-agents.md#landing)).
 - The hook reads git's lines on its input, `<local ref> <local oid> <remote ref> <remote oid>`, and refuses a line that sends a commit to `refs/heads/<name>` outside that list.
-- A tag passes, since the tag gate ran its checks, and so does a deletion, whose local oid is all zeros, so the cleanup can remove a stray copy.
+- A tag passes, since the tag gate read its checks, and so does a deletion, whose local oid is all zeros, so the cleanup can remove a stray copy.
 - The refusal of another branch names Parallel Agents and the fix: keep the branch local, and the conductor lands it.
 - A project whose builders push from repositories of their own refuses no branch by its name.
 
 ## Tag Gate
 
-- What the gate plays follows `testing` in `coentrify.json` ([Test Design: How Much Is Tested](../../standards/tests/test-design-how-much-is-tested.md)).
-- On `own` the gate reads that main's last commit passed its main checks, makes the build once and plays the one or two checks of the build on it. The points that follow hold for `whole`.
-- A script runs the whole of every suite on the main branch's last commit, in a working tree of that commit alone, so no agent's unfinished work reaches it, and tags the version only once every check passes.
-- The gate skips each check the record holds as passed on that tree, naming it, so the run at a version's close is never repeated.
+- A script reads that the main branch's last commit has passed its main checks, by the record, and refuses with what is missing. The gate plays no suite again ([Test Design: The Pyramid](../../standards/tests/test-design-the-pyramid.md#what-plays)).
+- The gate makes the build once, in a working tree of that commit alone, so no agent's unfinished work reaches it, and plays on it the one or two checks the testing doc names for the build, such as a save that survives a restart. The version is tagged only once they pass.
+- A project whose CI makes the build plays those checks there, on the build that is released.
 - A run closes on the same last line as the main checks, `failed: <checks>` or `passed: all <n> checks`, and a failing run tags nothing.
-
-## Full Run
-
-- A project on `own` has no full run ([Test Design: How Much Is Tested](../../standards/tests/test-design-how-much-is-tested.md)).
-- A script runs every check of the main checks on the main branch's last commit, in a working tree of that commit alone, on a schedule the project's settings name, such as nightly, the net under the picking.
-- The full run takes every place in the suite lock, and its schedule names an hour when nobody builds, so it judges the time a run beside other work left open ([Suite Budget](suite-budget.md)).
-- The full run skips no check the record holds, so a check the picking missed still runs.
-- A check that fails is filed at once as a bug in the project's workflow, naming the check, the commit and its failure.
-- The bug's failure lists the suite's distinct lines that carry the runner's failure marker, and where the suite printed none, its last error lines, with the whole log linked. A banner, load timings and passing lines stay in the log.
-- A bug names the suites it holds, in the tickets workflow in its front matter, such as `suites: lighting, saves`, and the full run's own bug lists its suite there.
-- A check that an open bug names, filed by an earlier full run or by hand, is never filed again, and the run prints the bugs that hold it, so one failure stays one bug.
-- A full run takes the build lock as the main checks do, and closes on the same last line.
-- The project's testing doc names the full run's schedule.
 
 ## The Check
 
@@ -204,7 +190,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - Two branches that each add a README of much the same text in a folder of their own both land, the second without a rebase.
 - A merge of a branch whose browser check failed on its tip's tree refuses, naming the check and its log, and lands once a later run of the check passed there. A failure on an older tree of the branch refuses nothing.
 - A merge of a branch refuses where a check its change picks never ran on its tree, with an empty record and with a run stopped halfway, naming the check and its command.
-- A branch that adds a test refuses with no pass of that test on its tree, naming the test and the run, also where every check the main branch knows has passed and where the test normally waits for the full run. The branch lands once the test passed there, and refuses again after a rebase whose change reaches the test. `--ready` names the test and the run before the merge does.
+- A branch that adds a test refuses with no pass of that test on its tree, naming the test and the run, also where every check the main branch knows has passed. The branch lands once the test passed there, and refuses again after a rebase whose change reaches the test. `--ready` names the test and the run before the merge does.
 - The same branch lands with `--past` naming the check and a reason, the landing printing both, and refuses with `--past` and no reason.
 - A slow check writes a file and a quick one reads it: the quick one plays after the slow one. With the slow one planted to fail, the quick one is left out and named. With the slow one passed on the tree before and its file gone, both play.
 - A pass carries over a change to the entry of another check in the table of the checks. A change to the check's own entry and a changed rule in the file each play it again.
@@ -274,19 +260,16 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - With builders in worktrees of one repository, a push of `builder-1/feat-1-a-thing` to a scratch bare remote refuses, naming Parallel Agents, and the remote stays without it. A push of a checked main, of a branch `promoted` names, of a tag and a `--delete` pass.
 - A cleanup of a landed branch with a remote copy deletes the copy on the remote with the branch, and one whose copy is gone from the remote drops its remote-tracking ref alone.
 - A commit of a log entry runs only the hygiene specs that read the records, and a hygiene check fails a spec the lists lack.
-- A landing that changes one screen runs the browser specs that pass through it, and one that changes a shared helper runs every spec.
-- On `own` a tag gate plays the checks of the build and no suite, and tags nothing on a commit whose main checks have not passed.
-- A tag gate whose chain fails tags nothing, and one whose chain passes tags the commit, skipping each check the record holds for its tree.
+- A landing that changes one screen runs the browser specs that pass through it, and one that changes a shared helper runs the fixed list of the testing doc. Neither runs an overview test.
+- A tag gate tags nothing on a commit whose main checks have not passed, naming what is missing, and makes no build there.
+- A tag gate whose check of the build fails tags nothing, and one whose checks pass tags the commit. Neither plays a suite the main checks played.
 - Given a branch whose page embeds `/media/door-opens.mp4`, recorded in its worktree, the landing copies it and names it, and the main tree's wiki build passes. A take of another video the branch never embedded leaves the main tree's own in place.
 - Given a page that embeds `/media/caf%C3%A9%20door.mp4`, recorded in the branch's worktree as `café door.mp4`, the landing copies the file and names it.
 - Given a page that embeds a video from an ignored folder, a wiki build in a fresh worktree copies the file and passes, and the main tree's folder is as it was.
 - Main checks after a rebase onto a main whose new change reaches none of a check's files carry that check's pass from the commit before the rebase, naming it, and run a check the change reaches.
-- `--pick <base>` after a change to one screen lists the browser specs that pass through it, and after a change to a shared helper lists every spec, and runs none.
+- `--pick <base>` after a change to one screen lists the browser specs that pass through it, and after a change to a shared helper lists the fixed list, and runs none.
 - A registry test with a check of the main checks on none of the picking's lists fails, naming the check and the list.
 - On the project's own settings and a real script, a change of comments and blank lines alone picks no check, a changed directive comment picks as code, a change of the name's key picks no check, a key a check reads picks that check, and a key the map lacks picks as the whole file. With the name's key left out of the map, the name's case fails.
 - A main checks run after a change the picking finds inert carries every pass from the tree before it.
 - A branch whose rebase took in a main change that touches none of a whole-product check's guarded paths lands on the carried pass, and one whose rebase took in a change to a guarded path refuses until the check runs.
-- A full run with a stand-in failing check files one bug, a second full run while that bug is open files none and names it, and a passing full run files nothing.
-- Given a log with a banner, passing lines and two failing lines, the full run's bug lists the two alone.
-- Given an open bug filed by hand that names the failing suite, the full run files nothing.
 - Two runs that build on one tree, started together, both pass: the second waits for the first's build. A lock left by a killed run never stops the next.

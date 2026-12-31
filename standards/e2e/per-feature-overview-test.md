@@ -8,7 +8,8 @@ An overview video per feature isolates that feature: for onboarding a user or a 
 
 ## How To Apply
 
-- One overview test per feature spec, at the bottom of the file. Living in the same spec as the per-flow tests keeps the overview test in step with the code on every run.
+- One overview test per feature spec, at the bottom of the file, beside the per-flow tests it strings together.
+- The overview test plays where its recording is made, and with no landing, since every thing in it has its own case ([Test Design: The Pyramid](../tests/test-design-the-pyramid.md)).
 - Title `<Feature> - Overview`, tagged `@demo`, `@<feature-id>-overview` and the pattern tags the per-flow tests use ([E2E Test Conventions](e2e-test-conventions.md)). The overview tag carries no use-case number, since it identifies the take.
 - Reuse the locators and boot helper of the per-flow tests. No new helpers, no new scenarios.
 - The application overview (`<Application> - Overview`) stays a separate, broader take ([E2E Test Conventions](e2e-test-conventions.md)).

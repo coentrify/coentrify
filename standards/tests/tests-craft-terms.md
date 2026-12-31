@@ -81,7 +81,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 
 - affected tests - the checks a change's files reach through the dependency graph
 - dependency graph - the import references between files, walked to find what a change touches
-- full regression run - every check on the main branch on a schedule, the net under the selection
+- full regression run - every check on the main branch, on a schedule or before a release. These standards have none ([Test Design: The Pyramid](test-design-the-pyramid.md#what-plays))
 - test impact analysis - choosing the checks to run from what a change touches
 
 ## Related

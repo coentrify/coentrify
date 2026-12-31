@@ -8,6 +8,7 @@ A changed file and the check it breaks often share no reference, and what ties t
 
 ## Finding The Landing
 
+- A miss shows at the next change whose pick holds the check, since no run plays every case ([Test Design: The Pyramid](test-design-the-pyramid.md#what-plays)). The check then turns red on main as well, without that change.
 - A check that turns red on main is played on the landings since its last pass, halving them each time, until the landing that turned it red is known.
 - A check that turns red by itself, with no landing that explains it, is an unsteady case and no pair ([Building A Ticket](../tickets-workflow/building-a-ticket.md#definition-of-done)).
 

@@ -19,9 +19,9 @@ A commit per record buries the work in bookkeeping. One commit after a landing h
 - The open records are committed before a builder starts, so the builder's worktree holds its story's tickets.
 - The open records are committed when the day closes on the director's word, before main is pushed, so no record stays open overnight.
 - At any other moment the records stay open, and the next of those commits bundles them.
-- A records commit is quick: its pre-commit hook runs only the hygiene specs that read the records, and the whole suite checks them at the next landing's main checks or the tag gate.
+- A records commit is quick: its pre-commit hook runs only the hygiene specs that read the records, and the next landing's main checks run them all.
 - The work itself keeps its own commits, grouped by review interest ([Commits](commits.md#size)).
-- With `push` on `automatic`, a turn that committed to main ends with main pushed, once its records have landed: a plain `git push origin main`. A push runs no check, and refuses a main whose code has not passed the main checks ([Landing](../../tools/specs/landing.md#push)). The full chain runs once, in the tag gate at a version's close. The Push Check, a base script in the tools, holds the rule.
+- With `push` on `automatic`, a turn that committed to main ends with main pushed, once its records have landed: a plain `git push origin main`. A push runs no check, and refuses a main whose code has not passed the main checks ([Landing](../../tools/specs/landing.md#push)). The Push Check, a base script in the tools, holds the rule.
 - With `push` on `automatic`, a tag is pushed by name the moment it is added, `git push origin main <tag>`, since `--follow-tags` leaves a lightweight tag behind.
 - In a tickets project the conductor commits the records. A builder or a healer hands its words to the conductor in its report ([The Conductor](../tickets-workflow/the-conductor.md)).
 

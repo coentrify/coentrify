@@ -34,9 +34,13 @@ Each case catches a failure no other case catches, runs once and checks a spec l
 
 A case loads the bare minimum it needs to test its thing properly ([Test Design: A Case Loads What It Looks At](test-design-a-case-loads-what-it-looks-at.md)).
 
+## The Pyramid
+
+Each thing is tested once, by itself, at the lowest level that can test it, and a test of the whole never tests its parts again ([Test Design: The Pyramid](test-design-the-pyramid.md)).
+
 ## The Browser Suite
 
-The pyramid of a project's suites and the browser suite's time budget are in [Test Design: The Browser Suite](test-design-the-browser-suite.md).
+What a browser case checks and the browser suite's time budget are in [Test Design: The Browser Suite](test-design-the-browser-suite.md).
 
 ## One Mock Layer Per Test Type
 
@@ -44,8 +48,7 @@ Each test type mocks the backend at exactly one layer, never at two for the same
 
 ## Execution Strategy
 
-- A change runs the checks it reaches, each case once ([Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md)).
-- Whether every check also runs on a schedule is the director's choice ([Test Design: How Much Is Tested](test-design-how-much-is-tested.md)).
+- A change runs the checks it reaches, each case once, and no run plays every case ([Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md)).
 - Reports upload as build artifacts every run.
 - Expensive diagnostics (traces, videos, screenshots) upload only on failure.
 
@@ -55,7 +58,7 @@ Each test type mocks the backend at exactly one layer, never at two for the same
 - A check that needs no browser is a unit test, never an e2e case.
 - A test in an engine's scene tree finds its nodes by a tag of their own, such as a group or a meta value, never by name, since an engine renames a second node of one name and a search by name misses it.
 - A test on a script's exit code hands the script's output to the expectation as its message, so the first failure holds its cause.
-- When behavior spans layers, test it once, at the lowest level that runs those layers together ([The Pyramid](test-design-the-browser-suite.md#the-pyramid)).
+- When behavior spans layers, test it once, at the lowest level that runs those layers together ([Test Design: The Pyramid](test-design-the-pyramid.md)).
 - Set coverage thresholds only after the test design has stabilized. Start with critical-path coverage and tighten over time.
 
 ## Related

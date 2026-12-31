@@ -31,7 +31,6 @@ const CHOICES = ['automatic', 'review'];
 const CHOICE_KEYS = ['healing', 'filing', 'update', 'push'];
 const LEVELS = ['direction', 'concept', 'system', 'thing', 'detail'];
 const TALKS = ['studio', 'questions', 'stream'];
-const TESTINGS = ['own', 'whole'];
 // What a project wrote as its agency up to 0.11, and what says the same now.
 const AGENCIES = {
   manual: { designControl: 'thing' },
@@ -132,9 +131,6 @@ function validate(config) {
   }
   if ('talk' in config && !TALKS.includes(config.talk)) {
     problems.push(`talk is ${config.talk}. It takes ${TALKS.join(', ')} ${READ_IT}`);
-  }
-  if ('testing' in config && !TESTINGS.includes(config.testing)) {
-    problems.push(`testing is ${config.testing}. It takes ${TESTINGS.join(' or ')} ${READ_IT}`);
   }
   if ('visibility' in config && !VISIBILITIES.includes(config.visibility)) {
     problems.push(`visibility is ${config.visibility}. It takes private or public ${READ_IT}`);

@@ -25,10 +25,6 @@ A run that starts with its longest check ends soonest when everything passes. Wh
 - A check that failed beside others runs again alone before anything new starts, and that verdict decides ([Quiet Runner](../../tools/specs/quiet-runner.md)).
 - The report names each check that did not play. Such a check has neither passed nor failed.
 
-## The Full Run
-
-- The scheduled full run plays everything, the longest first, whatever turns red, since it looks for every fault at once.
-
 ## The Check
 
 - A run holds a unit check of 3 seconds, a unit check of 90 and a whole-product check of 60. The first plays alone, and the other two start together after it.

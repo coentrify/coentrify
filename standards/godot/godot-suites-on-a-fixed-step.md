@@ -16,9 +16,9 @@ The rules that run in physics steps stay the same at every step. What is drawn, 
 - A landing keeps the coarsest step, so its time stays.
 - The engine's start and the first scene's load stay as long, since no step shortens them ([Godot Suites Sharing One Engine](godot-suites-sharing-one-engine.md)).
 
-## The Full Run Turns The Step
+## A Change Turns The Step
 
-- The scheduled full run plays each suite once, at a step drawn by a seed from 20, 60 and 120, in place of its usual one ([The Full Run](../tests/test-design-run-what-a-change-reaches.md#the-full-run)).
+- A ticket that changes what is drawn, read or moved once a frame plays its suite once more, at a step drawn by a seed from 20, 60 and 120 other than its usual one. No landing repeats that run ([Test Design: The Pyramid](../tests/test-design-the-pyramid.md#what-plays)).
 - A suite whose check samples once a frame draws from 60 and 120.
 - A failure prints the step and the seed, so the run plays again the same.
 - The turn is proven on a planted fault that shows at 120 alone, such as a camera moved in the physics steps.
@@ -32,7 +32,7 @@ The rules that run in physics steps stay the same at every step. What is drawn, 
 
 ## The Check
 
-- A runner test holds that the setting reaches Godot as `--fixed-fps`, and that the full run passes a step from the set.
+- A runner test holds that the setting reaches Godot as `--fixed-fps`, and that a turned run passes a step from the set.
 - The Steady Cases Check refuses a check script that times a play by `Time.get_ticks_msec()` or `Time.get_ticks_usec()`, or waits on a sound's `finished` or its `playing` ([Steady Cases Check](../../tools/specs/steady-cases-check.md)).
 - A wait on a count of frames stays with the builder's reading, since code cannot tell it from a check that samples each frame.
 

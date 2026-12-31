@@ -20,18 +20,13 @@ Every playtest plays a named version, and knows what changed in it.
 ## Per Item
 
 - Every item lands with its proof, since an item without proof has to be checked again by hand.
-- Tests run as [Building A Ticket](../tickets-workflow/building-a-ticket.md#building) says, and the full suites once at the version's close, where `testing` is `whole` ([Test Design: How Much Is Tested](../tests/test-design-how-much-is-tested.md)).
+- Tests run as [Building A Ticket](../tickets-workflow/building-a-ticket.md#building) says, and none run again at the version's close.
 
 ## Version Close
 
 - What a version is follows the game's phase ([Game Phases](game-phases.md)). A version closes on the director's go, and the day may go on after it. Once builds go out, a version is a build, and a playtest names the version it played.
-- A version closes with the suites green and the version tagged.
-- Nothing lands between the full suites and the tag without its touched suite run again.
-
-## In A Browser
-
-- Green at the close is the tag gate's pass on the main branch's last commit, by its exit code: every suite in full on `whole`, and the checks of the build on `own` ([Landing](../../tools/specs/landing.md#tag-gate)).
-- The full browser suite runs as two halves when it outlasts the background cap ([Playwright Parallel Runs](../tooling/playwright-parallel-runs.md)).
+- A version closes with main's checks green and the version tagged.
+- The tag gate reads that main's last commit passed its checks, makes the build once and plays the one or two checks of the build on it ([Landing](../../tools/specs/landing.md#tag-gate)).
 
 ## Wind-Down
 

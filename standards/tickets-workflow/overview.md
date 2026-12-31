@@ -23,7 +23,7 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [Processing The Ideas](processing-the-ideas.md) - raw ideas wait in a dump in docs/ideas, with a page per category, sorted by phase, and are processed per topic once their phase is next
 - [Processing The Ideas: Clearing The Dump](processing-the-ideas-clearing-the-dump.md) - an idea is processed once it has a place, built or not, and a full dump is cleared topic by topic, the one the work of now rests on first
 - [Processing The Ideas: The Rows](processing-the-ideas-the-rows.md) - each part of an idea leaves the dump with a row that quotes the page holding it now
-- [Ready Work Goes First](ready-work-goes-first.md) - no builder starts while a finished branch waits to land, one branch at a time plays its full run, and a refusal is read before a long run plays again
+- [Ready Work Goes First](ready-work-goes-first.md) - no builder starts while a finished branch waits to land, one branch at a time plays its long checks, and a refusal is read before a long run plays again
 - [Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md) - large work is split wherever each piece can be checked alone, each hands over to the next at once, and ceremony is paid once per story
 - [Somebody Else Tests The Work](somebody-else-tests-the-work.md) - whoever makes something never signs it off: a fresh tester uses it as its user does, from the need and the criteria alone
 - [Stabilize Before Adding](stabilize-before-adding.md) - while stabilizing, only bugs and tweaks. New things go later

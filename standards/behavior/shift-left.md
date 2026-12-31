@@ -22,7 +22,7 @@ A wrong idea costs a sentence to change while it is an idea, a day once it is bu
 - A few prove the system before the many are made ([A Few Before Many](a-few-before-many.md)).
 - The test is written before the work ([The Test Comes Before The Work](the-test-comes-before-the-work.md)).
 - A simulated player walks the design before it is built ([The Thought Walk](../tests/the-thought-walk.md)).
-- The test pyramid checks each fact at the lowest level that can ([Test Design: The Browser Suite](../tests/test-design-the-browser-suite.md#the-pyramid)).
+- The test pyramid checks each fact at the lowest level that can ([Test Design: The Pyramid](../tests/test-design-the-pyramid.md)).
 - A commit is checked before it lands, and a landing before it is released.
 
 ## Related

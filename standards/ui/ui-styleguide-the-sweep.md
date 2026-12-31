@@ -32,7 +32,7 @@ Each entry is drawn at its ends, where a layout breaks:
 - The failure names the view, the state, the content, the window and both parts.
 - The sweep prints how many views and boxes it read, and fails at none.
 - Two planted faults prove the sweep: a label given its longest text, and a notice laid on a button.
-- A landing measures the views its change reaches, and the full run measures them all ([Run What A Change Reaches](../tests/test-design-run-what-a-change-reaches.md)).
+- A landing measures the views its change reaches, and no run measures them all ([Run What A Change Reaches](../tests/test-design-run-what-a-change-reaches.md)).
 - A check written for one pair stays only for what the sweep cannot see.
 
 ## Related

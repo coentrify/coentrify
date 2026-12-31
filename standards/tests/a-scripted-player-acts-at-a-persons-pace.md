@@ -26,15 +26,14 @@ A scripted player acts frame-perfect: no wait, every input in order, never twice
 
 - A fuzz pass of its own runs the variants on a seeded sample of steps: the input sent early, before the previous move settles, sent late, after a long wait, and sent twice, the second press once short and once held down.
 - A fourth variant holds one frame of half a second right after the input, since a hitch can lose a click or eat a short notice whole.
-- The fuzz pass runs on the scheduled full run on main, never in every check, so a landing's suites keep their time budget. Without a full run it plays while its input is built or changed ([Test Design: How Much Is Tested](test-design-how-much-is-tested.md#own)).
-- Every variant of a check names its run where it is added, a landing's or the full run's. One at another pace is always the full run's.
-- The sample turns with the seed from run to run, so the steps are covered over time.
+- The fuzz pass plays while an input, or what answers it, is built or changed, over the steps that use it. No landing plays it, and it has no run of its own ([Test Design: The Pyramid](test-design-the-pyramid.md#what-plays)).
+- The sample turns with the seed from one pass to the next, so the steps are covered over time.
 - A failure names the step, the variant and the seed, and becomes a case of its own in the regular suite once found ([A Bug's Test Reproduces With Real Input](a-bugs-test-reproduces-with-real-input.md)).
 
 ## The Check
 
 - A lint refuses a scripted input sent outside the driver, and names this standard and the driver.
-- A test fails on a variant that names no run, and on one at another pace that a landing picks. The test knows a variant by what makes it one, such as its flag, never by a list of names.
+- A test fails on a variant that a landing picks. The test knows a variant by what makes it one, such as its flag, never by a list of names.
 
 ## Related
 

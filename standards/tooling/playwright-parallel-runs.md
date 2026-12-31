@@ -13,13 +13,13 @@ Runs on a shared machine should not get in each other's way, and each should end
 - When the machine is loaded, the agents on debt pause first.
 - An agent never adds load of its own making, busy loops or CPU burners, to reproduce or steady a flaky case ([Main Stays Green, Work Stays Clean](../commits/main-stays-green-work-stays-clean.md)).
 
-## A Full Suite
+## A Long Run
 
-A full browser suite runs as one background command with a time limit above the suite's length, gated on its exit code. A killed run proves nothing.
+A long browser run, such as one of a change that reaches many specs, runs as one background command with a time limit above its length, gated on its exit code. A killed run proves nothing.
 
-A full suite that runs while no builder works, such as at a version's close, takes its workers from the free capacity: the core count less the load, from the load line the main checks print, and one at least ([Landing](../../tools/specs/landing.md#main-checks)). A suite that still outlasts the limit is split.
+A long run while no builder works takes its workers from the free capacity: the core count less the load, from the load line the main checks print, and one at least ([Landing](../../tools/specs/landing.md#main-checks)). A run that still outlasts the limit is split.
 
-Where a suite outlasts the longest a background command may run, it splits into parts:
+Where a run outlasts the longest a background command may take, it splits into parts:
 
 - As many parts as bring each under the limit, as many at once as the free capacity holds, each on its own port, in its own background command and gated on its own exit code.
 - Each part gets its own output folder (`--output`) and its own html report folder (`PLAYWRIGHT_HTML_OUTPUT_DIR`). Two runs sharing Playwright's artifact folder delete each other's traces.

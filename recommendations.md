@@ -6,7 +6,6 @@ Recommendations and considerations for adopting coentrify.
 - Workflow - how the work is tracked
 - Records - which dated trails the project keeps
 - Wiki - whether the docs are served as a wiki
-- Testing - how much of the checks plays, and when
 - Healing - who strengthens the harness after a mistake
 - Folders - where the docs and the standards go
 - Models And Effort - which model does which work
@@ -93,15 +92,6 @@ Records also keep their value. A newer or better model can go back through the r
 
 - A wiki - recommended for every project that keeps docs, built with VitePress or a similar tool
 - No wiki - for a project too small to need one
-
-## Testing
-
-`testing` in `coentrify.json` says how much plays beside the cases a change reaches ([Test Design: How Much Is Tested](standards/tests/test-design-how-much-is-tested.md)). The question names the minutes each takes in the project, counted where its checks stand and guessed where they do not.
-
-- Own - recommended: each thing is tested by itself, the build is made once at a release, and one or two checks play on that build
-- Whole - every case also plays on a schedule and before a version's tag, for a product where a fault costs its users money, data or safety, or one that many hands change at once
-
-A project that says nothing is on `whole`, so an update never takes a run away by itself.
 
 ## Healing
 

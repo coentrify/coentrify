@@ -27,7 +27,7 @@ The smaller the ask, the better the result: an agent that only builds a skeleton
 
 ## Staying Fast
 
-- What does not grow with the work is done once per story: the worktree, the setup, the full suite, the landing, the verdict. In [A Run Of One Kind](a-run-of-one-kind.md) each item lands by itself.
+- What does not grow with the work is done once per story: the worktree, the setup, the long checks, the landing, the verdict. In [A Run Of One Kind](a-run-of-one-kind.md) each item lands by itself.
 - What is done per ticket is only what catches its own mistake: its criteria, the checks its files reach, and its commit.
 - A small ticket is written in a few lines, and an empty section takes a dash.
 - Tickets of one kind run through one agent in a row, up to ten, since the setup is paid once. A new thing gets its fresh agent ([Making And Using Are Separate Tickets](making-and-using-are-separate-tickets.md)).

@@ -24,7 +24,7 @@ The director can reproduce every state a capture shows.
 
 ## Reels
 
-- Reels are recorded on demand only, never at a version's close: with a playtest on every version the director sees the motion and sound first hand. The reels' flows still run quickly as tests, without recording.
+- Reels are recorded on demand only, never at a version's close: with a playtest on every version the director sees the motion and sound first hand. A reel's flow plays only where it is recorded, since each thing in it has its own case ([Test Design: The Pyramid](../tests/test-design-the-pyramid.md)).
 - A segment starts from a scenario, marks its cut when the scene is on screen, records the sound, and saves both. The joiner orders the segments by recording time, since a shortened folder name loses its number.
 - A level's reel runs on into the next level's opening. The changelog keeps a copy of a reel, when one is made, under the version's name.
 - An edge flow worked on in the iteration goes into the level's reel or a small video of its own, so the director sees the flow that changed.

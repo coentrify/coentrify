@@ -11,7 +11,7 @@ A spec for the script that runs a project's engine for an agent without reaching
 - Every run is muted.
 - A run of a suite the project's suite list marks drawn, one that reads instanced or drawn state, refuses to start headless, at once, before any lock, naming the suite and the reason ([Godot Drawn Suites](../../standards/godot/godot-drawn-suites.md)).
 - A run that needs a picture reads whether the screen is locked before it waits on any lock, and refuses at once while it is, since a system can draw no window on a locked screen, as macOS does. The runner reads the lock by the platform's own means: on macOS `CGSSessionScreenIsLocked` in `ioreg -n Root -d1 -a`, on Linux with systemd `loginctl show-session -p LockedHint` ([Godot Drawn Runs On A Locked Screen](../../standards/godot/godot-drawn-runs-on-a-locked-screen.md)).
-- A run that measures or gates, such as a run of every suite, is taken with the screen awake, and its report says so.
+- A run that measures or gates, such as one that times its frames, is taken with the screen awake, and its report says so.
 - A setting of the runner steps a whole-game suite on a fixed frame rate with no wait for the clock, in Godot `--fixed-fps` ([Godot Suites On A Fixed Step](../../standards/godot/godot-suites-on-a-fixed-step.md)).
 - A generation of git-ignored data writes beside the data a record of its inputs: each file under the project it loaded or read, with its hash.
 - The record comes from tracing the generator's reads, such as a module loader hook and a wrapper of file reads for a Node generator, so no list of inputs is kept by hand.
@@ -28,11 +28,11 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A capture run takes the capture lock first, in the repository's shared git folder, and waits while the lock is full. The lock holds as many captures as the graphics card keeps steady beside the machine's other work: the most captures at once whose recordings keep every frame, measured once on the machine, and one until measured. A lock whose process is gone holds nothing.
 - A suite run that starts the engine or another heavy tool, such as a browser suite, an engine's checks or the component stories, takes the suite lock first, in the repository's shared git folder, and waits while the lock is full. The lock admits a suite while the machine's free capacity holds one more, read as the suite starts, and one at a time until the load one suite adds is measured.
 - A run of several suites runs its own suites side by side, each taking a place in the suite lock as the free capacity allows.
-- A run of picked suites, such as a landing's, plays the quick ones first and the long ones after, by the seconds each took last, and a red suite starts no further one ([Test Design: Quick Checks First](../../standards/tests/test-design-quick-checks-first.md)). A run of every suite plays the longest first, whatever turns red.
+- A run of picked suites, such as a landing's, plays the quick ones first and the long ones after, by the seconds each took last, and a red suite starts no further one ([Test Design: Quick Checks First](../../standards/tests/test-design-quick-checks-first.md)).
 - The pool's width follows the machine's free capacity, read before each suite starts: the core count less the load, divided by the load one suite adds, and one at least. Load counts the same whatever process makes it, a person's or an agent's.
 - A run that needs the machine alone, such as one that times its frames, takes every place in the suite lock. Once another run waits, it keeps them for a set time at most, three minutes by default, stated in the testing doc.
 - At that limit the run ends, says that it proved nothing, and fails. With nobody waiting it plays on.
-- A run whose timed run in the testing doc is longer than the limit refuses to start while a builder is at work. The refusal names the short route to what it measures, and the hour when nobody builds, which is the full run's too ([Landing](landing.md#full-run)).
+- A run whose timed run in the testing doc is longer than the limit refuses to start while a builder is at work. The refusal names the short route to what it measures, and the hour when nobody builds.
 - A suite heavy in memory starts only where free memory holds it, by the most memory that suite held in earlier runs, and never beside another heavy one.
 - Drawn suites take a lane of their own, as wide as the graphics card holds: the most drawn suites at once whose frame checks still pass, measured once on the machine. Past it, the engine stalls on the card's fences ([Godot Drawn Suites](../../standards/godot/godot-drawn-suites.md)).
 - Headless suites beside a drawn one run under `nice`, so the drawn suite's frames keep their time.
@@ -96,7 +96,7 @@ A spec for the script that runs a project's engine for an agent without reaching
 - A waiter under a short idle watch lives while another run holds the lock, by its repeated line, and ends as hung with the repeat planted out.
 - A waiter, and a headless run, whose parent ends stop within the interval, and a killed waiter leaves no file.
 - With free capacity for one suite alone, two suites of different kinds started together run one after the other, the second naming the first while it waits, and with capacity for two, side by side.
-- A run of picked suites of 3, 90 and 60 seconds plays the first alone and then the other two together. With the first red neither starts, and the report names both. A run of every suite starts all it has room for, the longest first.
+- A run of picked suites of 3, 90 and 60 seconds plays the first alone and then the other two together. With the first red neither starts, and the report names both.
 - A check that prints three lines, the second after two seconds, has a time on each line of its log, and the two seconds stand before the second line and nowhere else.
 - A page check started while the suite lock is full finishes at once, and an engine check started then waits for it.
 - A run that holds the whole machine ends at the limit once another waits, says that it proved nothing and exits 1, and the other starts. With nobody waiting, the same run plays to its end.
