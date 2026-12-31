@@ -14,6 +14,8 @@ A director describes an idea in ten messages over two months. A brief that links
 
 ## What The Log Answers
 
+- A value the director sends, such as a name, a price or an id of an outside service, goes in the same turn onto the page or into the file that needs it, beside its log entry. A page that still shows it as missing gets it asked again. A secret goes to neither ([Keep Secrets Away From Agents](../security/keep-secrets-away-from-agents.md)).
+- Before a value is asked for, the log is searched for it and for whatever it follows from. A value that can be worked out is put to the director for a yes.
 - Where the log answers the question, nothing is asked, and the answer is written on the page it belongs to.
 - Words spread over many days are gathered on one page the first time their subject comes up, so the next agent finds them in one place.
 

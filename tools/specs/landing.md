@@ -172,12 +172,15 @@ A check runs once on a tree: every step reads the record of the checks that pass
 
 ## Tag Gate
 
+- What the gate plays follows `testing` in `coentrify.json` ([Test Design: How Much Is Tested](../../standards/tests/test-design-how-much-is-tested.md)).
+- On `own` the gate reads that main's last commit passed its main checks, makes the build once and plays the one or two checks of the build on it. The points that follow hold for `whole`.
 - A script runs the whole of every suite on the main branch's last commit, in a working tree of that commit alone, so no agent's unfinished work reaches it, and tags the version only once every check passes.
 - The gate skips each check the record holds as passed on that tree, naming it, so the run at a version's close is never repeated.
 - A run closes on the same last line as the main checks, `failed: <checks>` or `passed: all <n> checks`, and a failing run tags nothing.
 
 ## Full Run
 
+- A project on `own` has no full run ([Test Design: How Much Is Tested](../../standards/tests/test-design-how-much-is-tested.md)).
 - A script runs every check of the main checks on the main branch's last commit, in a working tree of that commit alone, on a schedule the project's settings name, such as nightly, the net under the picking.
 - The full run takes every place in the suite lock, and its schedule names an hour when nobody builds, so it judges the time a run beside other work left open ([Suite Budget](suite-budget.md)).
 - The full run skips no check the record holds, so a check the picking missed still runs.
@@ -272,6 +275,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A cleanup of a landed branch with a remote copy deletes the copy on the remote with the branch, and one whose copy is gone from the remote drops its remote-tracking ref alone.
 - A commit of a log entry runs only the hygiene specs that read the records, and a hygiene check fails a spec the lists lack.
 - A landing that changes one screen runs the browser specs that pass through it, and one that changes a shared helper runs every spec.
+- On `own` a tag gate plays the checks of the build and no suite, and tags nothing on a commit whose main checks have not passed.
 - A tag gate whose chain fails tags nothing, and one whose chain passes tags the commit, skipping each check the record holds for its tree.
 - Given a branch whose page embeds `/media/door-opens.mp4`, recorded in its worktree, the landing copies it and names it, and the main tree's wiki build passes. A take of another video the branch never embedded leaves the main tree's own in place.
 - Given a page that embeds `/media/caf%C3%A9%20door.mp4`, recorded in the branch's worktree as `café door.mp4`, the landing copies the file and names it.

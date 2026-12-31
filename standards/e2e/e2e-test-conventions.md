@@ -48,7 +48,7 @@ The test title is the use-case name, as its spec's heading has it: no "happy pat
 
 ## Filtering
 
-- A landing runs the e2e specs its change reaches, and the tag gate the full set, no filter ([Landing](../../tools/specs/landing.md#main-checks)).
+- A landing runs the e2e specs its change reaches, and on `whole` the tag gate the full set, no filter ([Landing](../../tools/specs/landing.md#main-checks)).
 - Local exploration greps by tag (`--grep "@error"`, `--grep "@list"`, `--grep "@create-user-1"`).
 
 ## Related

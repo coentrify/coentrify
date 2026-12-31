@@ -12,7 +12,7 @@ Builders working at once wait on slow checks that start the whole product, such 
 - Check Once - no check runs another check's cases
 - The Pick - the checks a change's files reach
 - A Rebase - a pass carried where main's change reaches nothing
-- The Full Run - every check on main, on a schedule
+- The Full Run - on `whole`, every check on main, on a schedule
 
 ## The Pyramid
 
@@ -42,7 +42,7 @@ Builders working at once wait on slow checks that start the whole product, such 
 
 ## The Full Run
 
-- Every check runs on main's last commit on a schedule of its own, the net under the picking.
+- Where `testing` is `whole`, every check runs on main's last commit on a schedule of its own, the net under the picking. A project on `own` has no full run ([Test Design: How Much Is Tested](test-design-how-much-is-tested.md)).
 - A check that fails there is filed as a bug at once, once, and never a second time while the first stays open.
 - A break the pick left out teaches the pick that pair ([A Miss Teaches The Pick](test-design-a-miss-teaches-the-pick.md)).
 

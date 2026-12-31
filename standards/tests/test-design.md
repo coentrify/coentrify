@@ -44,7 +44,8 @@ Each test type mocks the backend at exactly one layer, never at two for the same
 
 ## Execution Strategy
 
-- A change runs the checks it reaches, each case once, and every check runs on main on a schedule ([Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md)).
+- A change runs the checks it reaches, each case once ([Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md)).
+- Whether every check also runs on a schedule is the director's choice ([Test Design: How Much Is Tested](test-design-how-much-is-tested.md)).
 - Reports upload as build artifacts every run.
 - Expensive diagnostics (traces, videos, screenshots) upload only on failure.
 

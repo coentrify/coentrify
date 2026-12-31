@@ -91,6 +91,8 @@ The agent shows the recommendations as one short list. The director accepts a de
 
 With `coentrify make no mistakes` the agent asks nothing. The agent takes every recommendation, and makes a best guess where there is none. A conflict is settled on a recommendation or a best guess too, and listed in the report.
 
+How much is tested is asked once, with the minutes each choice takes, since nobody sees that price later ([Testing](recommendations.md#testing)).
+
 ## Set Up
 
 - Install coentrify as a dev dependency, `npm install --save-dev coentrify`, so its source sits in the project, in `node_modules/coentrify/src`. A project without a `package.json` gets one.

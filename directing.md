@@ -48,6 +48,7 @@ In the simple workflow you ask one question, what's next, and pick from the reco
 - `make no mistakes` - a set up where the agent makes every choice and you veto afterward.
 - `designControl` - how much of the design you decide, from the direction alone to every detail, per area if you like ([Design Control](standards/behavior/design-control.md)).
 - `talk` - how choices reach you: on a list to work off, as questions in the chat, or not at all while you talk and the agents build ([How The Director Talks](standards/behavior/how-the-director-talks.md)).
+- `testing` - how much is tested: each thing by itself, or every case besides, on a schedule and before each version ([Test Design: How Much Is Tested](standards/tests/test-design-how-much-is-tested.md)).
 
 Each setting trades your attention for speed. Start from the defaults, and turn a setting back to `review` when its reports surprise you.
 

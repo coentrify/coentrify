@@ -53,6 +53,7 @@ The onboarding writes `coentrify.json`, and the director changes it after.
 - `filing` - for a contributor: `review` by default, where the director looks at an issue before it is filed at the source, or `automatic`, where the subagent files it on its own
 - `designControl` - left out by default, which means `system`. How deep the director's say over the design goes: `direction`, `concept`, `system`, `thing` or `detail`, or a level per area beside a `default`, such as `{ "default": "system", "characters": "detail" }` ([Design Control](standards/behavior/design-control.md))
 - `talk` - left out by default, which means `studio`. How choices reach the director: `studio`, `questions` or `stream` ([How The Director Talks](standards/behavior/how-the-director-talks.md))
+- `testing` - left out by default, which means `whole`. How much is tested: `own`, where a change plays the cases of what it changed and nothing plays every case, or `whole`, where every case also plays on a schedule and before a version's tag. The onboarding asks for it, and the director alone changes it ([Test Design: How Much Is Tested](standards/tests/test-design-how-much-is-tested.md))
 - `libraries` - left out by default. Each library the project contributes to, by name, with its `source` and a `filing` of its own, which takes the values of the project's `filing` ([Library Feedback](standards/docs/library-feedback.md))
 - `visibility` - `private` or `public`, the director's setting, left out by default, which reads as `public`. Only a private repository keeps reference pictures ([Asset Layers: Parts And Stand-Ins](standards/gamedev/asset-layers-parts-and-stand-ins.md#a-real-world-object)). A repository that turns public publishes its history, the reference pictures in it included.
 - `checks` - every base script the project runs from the installed package, by name, with its state, as a standard has one ([Tools](tools/overview.md#base-scripts))
@@ -93,6 +94,7 @@ The Coentrify JSON Check, a base script in the [tools](tools/overview.md), keeps
 - `healing`, `filing` and `update` are `automatic` or `review`, and `filing` stands only beside `contributor: true`.
 - `designControl` is `direction`, `concept`, `system`, `thing` or `detail`, or a table with one of them per area and under `default`.
 - `talk` is `studio`, `questions` or `stream`.
+- `testing` is `own` or `whole`.
 - `visibility` is `private` or `public`.
 - A check under `checks` is `tracked` or `customized`, and names a base script the installed package holds.
 - `tags` holds a list of pages on disk per tag.

@@ -18,11 +18,12 @@ The Tests standards: test design.
 - [Test Design: A Case Loads What It Looks At](test-design-a-case-loads-what-it-looks-at.md) - a case loads the bare minimum its one thing needs, and shares a load only where every case gets faster
 - [Test Design: A Miss Teaches The Pick](test-design-a-miss-teaches-the-pick.md) - a check that turns red on main outside the pick is traced to its landing, and the pair is picked from then on
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md) - each case holds one thing and catches what no other does, passes a change to the internals and fails a change to the behavior, runs once and checks a line
+- [Test Design: How Much Is Tested](test-design-how-much-is-tested.md) - the director's choice in one word, each thing by itself or every case besides, and a new standing run shown before it is built
 - [Test Design: Picking Inside A File](test-design-picking-inside-a-file.md) - a change no check reads picks nothing: a comment, a blank line, or a settings key no check reads
 - [Test Design: Picking Inside A List](test-design-picking-inside-a-list.md) - a changed entry of a shared list asks for its own checks, never for those of the whole list
 - [Test Design: Quick Checks First](test-design-quick-checks-first.md) - a run of picked checks plays the quick ones first, by their measured seconds, and a red one starts no further one
 - [Test Design: Records Come From The Product](test-design-records-come-from-the-product.md) - a test makes its records through the product's own constructor and sets only what its case is about, so a field added later breaks nothing, and reads the id a record was given
-- [Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md) - a change runs the checks its files reach, each case once, a pass carried across a rebase, and every check on main on a schedule
+- [Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md) - a change runs the checks its files reach, each case once, a pass carried across a rebase, and on `whole` every check on main on a schedule
 - [Test Design: The Browser Suite](test-design-the-browser-suite.md) - most checks in unit tests, the browser suite for what needs the running product, reached by seeded state, within its own time budget
 - [Test The System Behind A Mock](test-the-system-behind-a-mock.md) - a spec test of its own for the real system. Where no test can run, a spec and recorded manual tests are the proof
 - [Tests Craft Terms](tests-craft-terms.md) - the established terms of the crafts the Tests standards cover, such as assertions and locators, simulated playtesting, test data
