@@ -8,6 +8,8 @@ const ROLES = 'builder|tester|designer|scout|healer|docs-agent|reviewer|conducto
 const ROLE = new RegExp(`\\b(${ROLES})(?:-(\\d+))?\\b`, 'i');
 const NUMBERED_ROLE = new RegExp(`\\b(${ROLES})-(\\d+)\\b`, 'i');
 const NEW_NAME = new RegExp(`\\byou are (?:now )?(${ROLES})-(\\d+)\\b`, 'i');
+// The same name on any line of a message that reached an agent, since the harness can open such a message with lines of its own.
+const NAME_TOLD = new RegExp(`^\\W*you are (?:now )?(${ROLES})-(\\d+)\\b`, 'im');
 const TRANSCRIPT = /\.jsonl$/;
 const RECORD = /^agent-(.+)\.meta\.json$/;
 const BUILDER = 'builder';
@@ -47,18 +49,28 @@ const briefOf = ({ path }) => textOf(firstEntry(path, ({ type }) => type === 'us
 // Whether a message that reached an agent, its brief included, named a ticket.
 export const wasTold = ({ path }, id) =>
   [...entriesFromEnd(path, id)].some((entry) => entry.type === 'user' && new RegExp(`\\b${id}(?!\\d)`).test(textOf(entry)));
+// The last name a message gave an agent, its brief included, as a role and a number.
+function nameTold({ path }) {
+  for (const entry of entriesFromEnd(path, 'ou are ')) {
+    const name = entry.type === 'user' ? read(textOf(entry).match(NAME_TOLD)) : undefined;
+    if (name) {
+      return name;
+    }
+  }
+  return undefined;
+}
 const roleOfAgent = (agent) => roleOf([agent.name, agent.description]) ?? roleOf([], briefOf(agent));
 
 // Whether a session has started a builder, which makes it the conductor. The session check, npm/bin/coentrify.js, reads the
 // same from the name and the description, and cannot import this file.
 export const hasStartedBuilder = (transcript) => agentsOf(transcript).some(({ name, description }) => isBuilder(roleOf([name, description])));
 
-// The agent a message goes to, by its id or its name, with its role.
+// The agent a message goes to, by its id or its name, with its role under the last name it was given.
 export function agentAt(to, transcript) {
   const name = String(to ?? '').replace(/ \[[^\]]*\]$/, '');
   const found = agentsOf(transcript).filter((agent) => agent.id === name || agent.name === name);
   const agent = found.find(({ isAtWork }) => isAtWork) ?? found[0];
-  return agent ? { ...agent, ...roleOfAgent(agent) } : { ...roleOf([name]) };
+  return agent ? { ...agent, ...(nameTold(agent) ?? roleOfAgent(agent)) } : { ...roleOf([name]) };
 }
 
 // The numbers of the builders this session has at work: given to a start that has no answer yet, and said by a record or

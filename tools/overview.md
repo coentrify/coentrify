@@ -16,7 +16,7 @@ The scripts run with Node from the installed package, in `node_modules/coentrify
 
 The checks, the append scripts and the Claude Code hooks of the default tracking, run with Node from the installed package like the scripts. A project's hooks or its agent call each one, and `checks` in `coentrify.json` marks each `tracked`, or `customized` where the project runs its own ([coentrify.json](../coentrify-json.md)). A check's page holds its spec and its cases.
 
-- [Writing Check](specs/writing-check.md) - holds the shape of what a commit adds to the docs: a link's text or a caption that opens with a pronoun or a pointing word, a sentence or an item that opens with a personal pronoun, a list whose items repeat one label, and on a knowledge page a word of the work, a phase, an idea not decided, a word that leans on an earlier state, a file path or a command
+- [Writing Check](specs/writing-check.md) - holds the shape of what a commit adds to the docs: a link's text or a caption that opens with a pronoun or a pointing word, a sentence or an item that opens with a personal pronoun, a list whose items repeat one label, and on a knowledge page a word of the work, a phase, an idea not decided, a word that leans on an earlier state, a file path or a command, and warns about a total of the page's own rows
 - [Image Check](specs/image-check.md) - refuses an image under the docs past the size cap, on what a commit adds or changes, and a reference picture in a repository that is not private
 - [Cause Check](specs/cause-check.md) - refuses a cause in an open bug with no word on how the cause is known, checked or argued
 - [Cleared Ideas Check](specs/cleared-ideas-check.md) - refuses an idea that leaves the dump with no row on where it stands now, and a row whose page does not hold the quoted words
@@ -40,7 +40,8 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Walk Replay](specs/walk-replay.md) - runs a thought walk's trace again on a world graph in code, a regression test of the part it walked
 - [Changelog Append](specs/changelog-append.md) - one line in a version's changelog, in a fixed shape
 - [Healing Append](specs/healing-append.md) - one entry in the healing log, in a fixed shape
-- [Commit Gate](specs/commit-gate.md) - refuses a commit, a tag or a push that does not hang on its check, a commit that follows a `git add` in the same command, a `git stash`, autostash included, and an issue at the source created behind a search nobody has read
+- [Commit Gate](specs/commit-gate.md) - refuses a commit, a tag or a push that does not hang on its check, a commit that follows a `git add` in the same command, a `git stash`, autostash included, a commit that skips its hooks or stands in a script, a switch in another agent's folder, and an issue at the source created behind a search nobody has read
+- [Hook Scripts Check](specs/hook-scripts-check.md) - names the scripts a git hook calls that the branch lacks, and the rebase that brings them, where worktrees share one set of hooks
 - [Wait Gate](specs/wait-gate.md) - refuses a wait that never ends: a loop that polls a process by pattern, with `pgrep -f` or `ps | grep`, or waits on a file with no cap
 - [Room](specs/room.md) - starts a heavy command only while the computer has room for it, ends it with its caller, lists what plays, and refuses a heavy command started another way
 - [Lesson](specs/lesson.md) - writes what a piece of work taught in one form, and records the verdict of somebody who did not write it
@@ -55,6 +56,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Wiki Link Check](specs/wiki-link-check.md) - refuses the end of a turn whose reply links the wiki by its localhost address where `wikiDomain` is set, and names its `.local` address
 - [Conductor Gate](specs/conductor-gate.md) - refuses an edit of the product from the main session, whose hands stay on the log, the lists and the landings
 - [Ready Work Gate](specs/ready-work-gate.md) - refuses the start of a builder while a finished branch waits to land, on no ticket with a go, on one that is not small, past the number the project runs at once, under a name that is not the lowest free one, ahead of what waits longer or outside the plan, reads a message that gives a builder work the same way, and lists what waits
+- [Brief Check](specs/brief-check.md) - refuses the start of an agent in a worktree whose brief gives it no scratch folder of its own, or leaves the worktree to the agent
 - [Flow](specs/flow.md) - works out which tickets are ready on the flow, who is at work, and the one thing that waits for the director
 - [Next Work](specs/next-work.md) - prints the work that waits for a builder in the order it is built, by the plan and by facts in the tickets
 - [Agent Field Reminder](specs/agent-field-reminder.md) - reminds the conductor, right after a launch whose brief names a ticket, to write the started agent into each ticket's `agent` field

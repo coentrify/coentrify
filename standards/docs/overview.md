@@ -2,6 +2,7 @@
 
 The Docs standards: documentation rules and templates.
 
+- [A Page Holds No Total Of Its Own Rows](a-page-holds-no-total-of-its-own-rows.md) - a table many branches change holds no count of its rows, since code reads one
 - [Application Template](application-template.md) - per-app overview (users, features, views) and architecture
 - [Craft Terms](craft-terms.md) - a craft's techniques named by their established terms, each module keeping a short list
 - [Docs Are Hierarchical, Explicit And Short](docs-are-hierarchical-explicit-and-short.md) - summary, contents with a fitting heading, a heading or page per item, name things outright

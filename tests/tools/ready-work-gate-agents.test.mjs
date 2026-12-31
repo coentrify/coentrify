@@ -176,3 +176,43 @@ test('a woken builder takes a free name, said on the first line, and keeps its o
   passes(message('a3', 'Go on with FEAT-1, then FEAT-2.'), 'its own ticket is open');
   passes(message('a3', 'FEAT-2 comes after it.'), 'also where the message names the next one alone');
 });
+
+test('a builder that ended its turn halfway goes on with its own ticket while another branch waits to land', () => {
+  setUp({ 'FEAT-1': { agent: 'builder-1', story: 'STORY-1' }, 'FEAT-2': {}, 'FEAT-3': { agent: 'builder-2' }, 'FEAT-4': { story: 'STORY-1' }, 'FEAT-5': { agent: 'builder-1' }, 'FEAT-6': { story: 'STORY-2' } });
+  const branch = (name, files = {}) => {
+    project.git('checkout', '-q', '-b', name);
+    project.commit(files);
+    project.git('checkout', '-q', 'main');
+  };
+  branch('builder-1/feat-1-a-bell');
+  branch('builder-2/feat-3-a-badge', pagesOf({ 'FEAT-3': { agent: 'builder-2', body: DONE } }));
+  agent('a1', 'builder-1 on the bell', false);
+  passes(message('a1', 'The machine is yours, go on with FEAT-1.'), 'its own ticket');
+  passes(message('a1', 'Go on with STORY-1.'), 'its story');
+  passes(message('builder-1', 'Go on with FEAT-1.'), 'a session of its own');
+  refuses(message('a1', 'Go on with FEAT-1, then build FEAT-2.'), /Finished work waits to land/);
+  refuses(message('a1', 'Go on with FEAT-1, then build FEAT-4.'), /Finished work waits to land/, 'a second ticket of its story');
+  refuses(message('a1', 'Go on with FEAT-1, then build STORY-2.'), /Finished work waits to land/, 'another story');
+  refuses(message('a1', 'Build FEAT-5.'), /Finished work waits to land/, 'its page names the builder, and no branch stands');
+  agent('a4', 'builder-4 on the lamp', false);
+  refuses(message('a4', 'Go on with FEAT-1.'), /Finished work waits to land/, 'the ticket of another builder');
+  agent('a5', 'builder-5 on the lamp', false);
+  project.write('.git/session/subagents/agent-a5.jsonl', `${JSON.stringify({ type: 'user', message: { role: 'user', content: 'You are builder-1 now.\nBuild FEAT-1.' } })}\n`);
+  passes(message('a5', 'Go on with FEAT-1.'), 'a builder that took a new name');
+  project.git('checkout', '-q', 'builder-1/feat-1-a-bell');
+  project.commit(pagesOf({ 'FEAT-1': { agent: 'builder-1', story: 'STORY-1', body: DONE } }));
+  project.git('checkout', '-q', 'main');
+  refuses(message('a1', 'Build FEAT-2.'), /Finished work waits to land/, 'its work has ended');
+});
+
+test('on the flow a woken builder goes on with the ticket its branch and its brief name', () => {
+  setUp({}, { settings: { workflow: 'flow' }, files: { [at('FEAT-1')]: page('FEAT-1', { go: '2026-10-23#1200' }), [at('FEAT-2')]: page('FEAT-2', { go: '2026-10-23#1200' }), [at('FEAT-3')]: page('FEAT-3', { go: '2026-10-23#1200' }) } });
+  project.git('checkout', '-q', '-b', 'feat-3');
+  project.commit(pagesOf({ 'FEAT-3': { body: DONE } }));
+  project.git('checkout', '-q', 'main');
+  project.git('branch', 'feat-1');
+  agent('a1', 'builder-1 on the bell', false);
+  project.write('.git/session/subagents/agent-a1.jsonl', `${JSON.stringify({ type: 'user', message: { role: 'user', content: 'You are builder-1.\nBuild FEAT-1.' } })}\n`);
+  passes(message('a1', 'Go on with FEAT-1.'), 'told of the ticket, and its branch stands');
+  refuses(message('a1', 'Build FEAT-2.'), /Finished work waits to land/);
+});

@@ -7,7 +7,8 @@
 // It reads the command, and for a commit or a tag the transcript the JSON names. It refuses a commit sent in one
 // batch after a call that can change something, since that call's result was not read. It refuses a git commit, a git tag or a git push that runs right after a ;, or
 // follows a check piped into grep, tail or head anywhere before it, since the pipe hides the check's exit
-// code. It refuses a git commit that follows a git add in the same command, since the staged list was not
+// code. A command in the body of a condition hangs on its condition, one in a loop on what the loop hangs on, and one in a
+// case on its pattern. It refuses a git commit that follows a git add in the same command, since the staged list was not
 // read in between, apart from one form: git add -- <paths> && ... && git commit ... -- <paths>, the same plain
 // paths in both, joined by && alone, which commits only what it stages and stops at a bad pathspec. What is quoted, a heredoc body, a command substitution and a comment are ignored, so a
 // message with a ; in it passes. A git tag that only lists tags passes. It also refuses a git stash, apart from
@@ -21,13 +22,16 @@
 // rebase's or a merge's --continue, --abort, --skip and --quit make no new stash and pass. It refuses a command that
 // creates an issue at the source coentrify.json names, by gh issue create or by gh api, after any other command, and one
 // sent in one batch after any other call, since the search that was to come before it was not read. A cd and a variable
-// set before it pass. A refusal exits 2 with its reason, which Claude Code hands back to the agent.
+// set before it pass. It refuses a commit, a merge or a push that skips the repository's hooks, a git command whose name
+// only the run knows, a script file git does not hold that makes a commit, a tag, a push or a stash, and a branch switched
+// or a tree reset in another agent's worktree that holds uncommitted work (git-commands.mjs). A refusal exits 2 with its reason, which Claude Code hands back to the agent.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { asHook } from './as-hook.mjs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
+import { TAG_LISTING, foldersOfOthers, gitParts, hasUnreadGit, scriptsThatCommit, skipsHooks } from './git-commands.mjs';
 import { entriesFromEnd } from './transcript.mjs';
 import { programWords, simpleCommands } from './shell-words.mjs';
 
@@ -56,6 +60,18 @@ const AUTOSTASH_REFUSAL =
 const ISSUE_REFUSAL =
   'Refused: an issue at the source is public the moment it is created, and what ran before it in this command or this batch has not been read. ' +
   'Search the open issues and the installed standards first, read both answers, and create the issue in a command of its own (File A Change With Coentrify).';
+const HIDDEN_REFUSAL =
+  'Refused: this gate cannot read which git command runs here, since a variable or a substitution stands in its place. ' +
+  'Write the command out, such as `git status`, with the variable among its arguments (Gate Commits On Exit Codes: Scripts And Hooks).';
+const SKIP_REFUSAL =
+  "Refused: this skips the repository's own checks, by --no-verify, a changed core.hooksPath or HUSKY=0, so whatever they would have stopped lands. " +
+  'Read the red check and mend what it names. Where the check itself is wrong, say so to the conductor or the director, and leave the commit out until it is mended (Gate Commits On Exit Codes: Scripts And Hooks).';
+const scriptRefusal = ({ file, made }) =>
+  `Refused: ${file} runs git ${made} itself, where neither this gate nor the person reading the command sees it. ` +
+  'A commit, a tag, a push and a stash stand in the command, never in a script: run what the script prepares or waits for, read its result, and send the git command in a call of its own (Gate Commits On Exit Codes: Scripts And Hooks).';
+const folderRefusal = ({ root, branch, files }) =>
+  `Refused: ${root} is on ${branch} and holds work nobody committed: ${files}. Another agent may be at work there, and this would take its branch or its files away. ` +
+  'Make a folder of your own with `git worktree add <folder> <branch>`, or, where the work is yours, commit it first (Parallel Agents).';
 const CONFIG = 'coentrify.json';
 const GH_FIELDS = new Set(['-f', '-F', '--field', '--raw-field', '--input']);
 const GH_CREATES = new Set(['create', 'new']);
@@ -69,7 +85,6 @@ const NO_NEW_STASH = new Set(['--continue', '--abort', '--skip', '--quit', '--ed
 const FALSE_VALUES = new Set(['false', 'no', 'off', '0', '']);
 const CONFIG_READS = new Set(['get', 'unset', 'list', 'edit', 'rename-section', 'remove-section', '--get', '--get-all', '--get-regexp', '--get-urlmatch', '--get-color', '--get-colorbool', '--unset', '--unset-all', '--list', '-l', '--edit', '-e', '--rename-section', '--remove-section']);
 const CONFIG_OPTIONS_WITH_VALUE = new Set(['-f', '--file', '--blob', '--type', '--default', '--comment', '--value']);
-const GIT_OPTIONS_WITH_VALUE = new Set(['-C', '-c', '--git-dir', '--work-tree', '--namespace', '--super-prefix', '--config-env']);
 const STASH_READS = new Set(['list', 'show']);
 const HEREDOC = /^<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/;
 const COMMIT = /^\s*(?:\w+=\S+\s+)*git(?:\s+-[cC]\s+\S+)*\s+(commit|tag|push)\b([\s\S]*)$/;
@@ -79,7 +94,13 @@ const AFTER_DASHES = /\s--\s+(.+?)\s*$/;
 const PLAIN_PATH = /^[\w@+.-][\w@+./-]*$/;
 // A push that sends no commit.
 const PUSH_WITHOUT_COMMITS = /\s(?:--delete|-d|--dry-run|-n)\b/;
-const TAG_LISTING = /^\s*(?:$|\||-l\b|--list\b|-n\d*\b|--(?:sort|contains|no-contains|merged|no-merged|points-at|format|column)\b)/;
+// What opens the body of a condition, a loop, a case, a group, a subshell or a function, before the first command in it.
+const OPENING = /^\s*(\(|(?:function\s+)?[\w-]+\s*\(\)|(?:if|then|elif|else|while|until|for|select|do|case|!|\{)(?=[\s(]|$))\s*/;
+const HANGS_ON_CONDITION = new Set(['then', 'elif', 'else']);
+const LOOPS = new Set(['while', 'until', 'for', 'select']);
+const CASE_HEAD = /^[\s\S]*?\sin(?=\s|$)/;
+const CASE_PATTERN = /^\s*\(?[^()]*\)\s*/;
+const CASE_END = /^\s*esac\b/;
 const FILTER_PIPE = /\|\s*(?:grep|egrep|fgrep|tail|head)\b/;
 const OPERATORS = /(&&|\|\||;|\n)/;
 const QUOTED = '"Q"';
@@ -161,16 +182,59 @@ function scan(text, start, insideSubstitution) {
   return [out.join(''), index];
 }
 
-function ungated(command) {
+// The segments of a command between its operators, past the words that open a body, each with the operator it hangs on:
+// what follows a then hangs on its condition, the body of a loop on what the loop hangs on, and an arm of a case on its pattern.
+function segmentsOf(command) {
   const parts = scan(command, 0, false)[0].split(OPERATORS);
-  const segments = parts.filter((_, index) => index % 2 === 0);
-  const operators = parts.filter((_, index) => index % 2 === 1);
-  return segments.some((segment, position) => {
-    const match = segment.match(COMMIT);
+  const segments = [];
+  const loops = [];
+  let cases = 0;
+  let isArm = false;
+  let carried;
+  for (let index = 0; index < parts.length; index += 2) {
+    let text = parts[index];
+    let operator = carried ?? parts[index - 1];
+    carried = undefined;
+    if (cases > 0 && CASE_END.test(text)) {
+      cases -= 1;
+      isArm = false;
+    }
+    let opening = text.match(OPENING);
+    while (opening || (isArm && CASE_PATTERN.test(text))) {
+      if (isArm) {
+        text = text.replace(CASE_PATTERN, '');
+        operator = '&&';
+        isArm = false;
+      } else {
+        const [all, word] = opening;
+        text = text.slice(all.length);
+        operator = HANGS_ON_CONDITION.has(word) ? '&&' : word === 'do' ? loops.pop() : operator;
+        if (LOOPS.has(word)) {
+          loops.push(operator);
+        }
+        if (word === 'case') {
+          text = text.replace(CASE_HEAD, '');
+          cases += 1;
+          isArm = true;
+        }
+      }
+      carried = text.trim() === '' ? operator : undefined;
+      opening = isArm ? null : text.match(OPENING);
+    }
+    isArm ||= cases > 0 && text.trim() === '' && parts[index - 1] === ';' && parts[index + 1] === ';';
+    segments.push({ text: text.replace(/[\s)]+$/, ''), operator });
+  }
+  return segments;
+}
+
+function ungated(command) {
+  const segments = segmentsOf(command);
+  return segments.some(({ text, operator }, position) => {
+    const match = text.match(COMMIT);
     if (!match || (match[1] === 'tag' && TAG_LISTING.test(match[2])) || (match[1] === 'push' && PUSH_WITHOUT_COMMITS.test(match[2]))) {
       return false;
     }
-    return (position > 0 && operators[position - 1] === ';') || segments.slice(0, position).some((earlier) => FILTER_PIPE.test(earlier));
+    return operator === ';' || segments.slice(0, position).some((earlier) => FILTER_PIPE.test(earlier.text));
   });
 }
 
@@ -191,23 +255,18 @@ function samePaths(added, commit) {
 }
 
 function unread(command) {
-  const parts = scan(command, 0, false)[0].split(OPERATORS);
   let added = false;
   let addedPaths;
-  for (let index = 0; index < parts.length; index += 1) {
-    const part = parts[index];
-    if (index % 2 === 1) {
-      if (part !== '&&') {
-        addedPaths = undefined;
-      }
-    } else if (ADD.test(part)) {
-      const list = added ? undefined : part.match(PLAIN_ADD)?.[1];
+  for (const { text, operator } of segmentsOf(command)) {
+    if (operator !== '&&') {
+      addedPaths = undefined;
+    }
+    if (ADD.test(text)) {
+      const list = added ? undefined : text.match(PLAIN_ADD)?.[1];
       addedPaths = list === undefined ? undefined : plainPaths(list);
       added = true;
-    } else if (added && part.match(COMMIT)?.[1] === 'commit') {
-      if (!samePaths(addedPaths, part)) {
-        return true;
-      }
+    } else if (added && text.match(COMMIT)?.[1] === 'commit' && !samePaths(addedPaths, text)) {
+      return true;
     }
   }
   return false;
@@ -217,36 +276,9 @@ function unread(command) {
 // subcommand and anything but list or show after it.
 function stashes(command) {
   return simpleCommands(command).some((words) => {
-    const [program, ...rest] = programWords(words);
-    if (program === undefined || program.slice(program.lastIndexOf('/') + 1) !== 'git') {
-      return false;
-    }
-    let at = 0;
-    while (at < rest.length && rest[at].startsWith('-')) {
-      at += GIT_OPTIONS_WITH_VALUE.has(rest[at]) ? 2 : 1;
-    }
-    return rest[at] === 'stash' && !STASH_READS.has(rest[at + 1]);
+    const [subcommand, action] = gitParts(words)?.command ?? [];
+    return subcommand === 'stash' && !STASH_READS.has(action);
   });
-}
-
-// A git command's global options, by key and value, and the words from its subcommand on.
-function gitParts(words) {
-  const [program, ...rest] = programWords(words);
-  if (program === undefined || program.slice(program.lastIndexOf('/') + 1) !== 'git') {
-    return undefined;
-  }
-  const options = [];
-  let at = 0;
-  while (at < rest.length && rest[at].startsWith('-')) {
-    const word = rest[at];
-    if (GIT_OPTIONS_WITH_VALUE.has(word)) {
-      options.push([word, rest[at + 1] ?? '']);
-      at += 2;
-    } else {
-      at += 1;
-    }
-  }
-  return { options, command: rest.slice(at) };
 }
 
 // What a -c or --config-env does to the autostash keys a command reads: true, false, or undefined where it
@@ -382,13 +414,17 @@ function batched(transcript, id, isAny = false) {
   return false;
 }
 
-// The refusals a command earns, none when it is gated, read in the folder it runs in.
-export function refusals(command, folder = process.cwd()) {
+// The refusals a command earns, none when it is gated, read in the folder it runs in and with what the hook says of its caller.
+export function refusals(command, folder = process.cwd(), caller = {}) {
   return [
     ...(ungated(command) ? [REFUSAL] : []),
     ...(unread(command) ? [STAGING_REFUSAL] : []),
     ...(stashes(command) ? [STASH_REFUSAL] : []),
     ...(autostashes(command, folder) ? [AUTOSTASH_REFUSAL] : []),
+    ...(hasUnreadGit(command) ? [HIDDEN_REFUSAL] : []),
+    ...(skipsHooks(command) ? [SKIP_REFUSAL] : []),
+    ...scriptsThatCommit(command, folder).map(scriptRefusal),
+    ...foldersOfOthers(command, folder, caller).map(folderRefusal),
   ];
 }
 
@@ -401,7 +437,7 @@ if (isEntryPoint(import.meta.url)) {
     (payload) => {
       const folder = typeof payload.cwd === 'string' && existsSync(payload.cwd) ? payload.cwd : process.cwd();
       const command = payload.tool_input?.command ?? '';
-      const found = refusals(command, folder);
+      const found = refusals(command, folder, payload);
       try {
         if (commits(command) && batched(payload.transcript_path, payload.tool_use_id)) {
           found.push(BATCH_REFUSAL);

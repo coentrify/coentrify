@@ -1,31 +1,52 @@
 // Shell Words: reads a shell command into its simple commands, each a list of its words with the quotes read,
 // for a gate that judges which program a command runs, never the text it names.
 //
-// usage: import { simpleCommands } from './shell-words.mjs'
+// usage: import { programWords, simpleCommands } from './shell-words.mjs'
 //
 // - A command splits at ;, &, |, &&, ||, a newline and a parenthesis, and a word ends at a space or a tab.
 // - A word reads its quotes and its escapes: 'a b', "a b" and a\ b are each one word, a b.
 // - A command substitution, $(...) or `...`, quoted or not, is read as commands of its own.
 // - A shell's -c script and an eval's words are read as commands of their own.
+// - The body of a loop, a condition, a case, a group and a function is read, and programWords drops the do, the then or
+//   the brace before a command.
+// - A variable the text sets itself is filled in, with each value it can have, so one command in a loop over three names is
+//   read as three. A word that holds anything else, such as $1, stays as it is written, and isUnread says so.
 // - A heredoc's text is left out, unless the command that opens it runs a shell, which runs the text.
 // - Arithmetic, a comment and the target of a redirect are no words.
 
-const SHELLS = new Set(['sh', 'bash', 'zsh', 'dash', 'ksh', 'fish']);
+export const SHELLS = new Set(['sh', 'bash', 'zsh', 'dash', 'ksh', 'fish']);
 const WRAPPERS = new Set(['env', 'sudo', 'command', 'exec', 'nohup', 'time', 'nice', 'xargs']);
-const ASSIGNMENT = /^[A-Za-z_][A-Za-z0-9_]*=/;
+// What can stand before a command in the body of a loop, a condition or a group.
+const KEYWORDS = new Set(['if', 'then', 'elif', 'else', 'while', 'until', 'do', '!', '{', 'coproc']);
+const SETTERS = new Set(['export', 'declare', 'typeset', 'local', 'readonly']);
+const ASSIGNMENT = /^([A-Za-z_][A-Za-z0-9_]*)=/;
 const HEREDOC = /^<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/;
 const SUBSTITUTED = '\0';
+const UNREAD = /\0|\$[\w{@*#?!$-]/;
+// A variable of the text is marked by its name: one in double quotes stays in its word, and a plain one splits it at a space.
+const VARIABLE = /^\$(?:\{([A-Za-z_][A-Za-z0-9_]*)\}|([A-Za-z_][A-Za-z0-9_]*))/;
+const IN_QUOTES = '\x01';
+const PLAIN = '\x02';
+const END = '\x03';
+const SPLIT = '\x04';
+const MARKED = /([\x01\x02])([A-Za-z0-9_]+)\x03/g;
+// The most readings of one command. One with more, such as in two long loops, keeps its variables unread.
+const MOST_READINGS = 500;
 
-function basename(word) {
+export function basename(word) {
   return word.slice(word.lastIndexOf('/') + 1);
 }
 
-// The words of a command past its assignments and its wrappers, such as env, sudo and their options.
+// Whether a word holds something only the run knows, such as $1 or what another command prints.
+export const isUnread = (word) => UNREAD.test(word);
+
+// The words of a command past the do or the then before it, its assignments and its wrappers, such as env, sudo and
+// their options.
 export function programWords(words) {
   let at = 0;
   while (at < words.length) {
     const word = words[at];
-    if (ASSIGNMENT.test(word)) {
+    if (ASSIGNMENT.test(word) || KEYWORDS.has(word)) {
       at += 1;
     } else if (WRAPPERS.has(basename(word))) {
       at += 1;
@@ -52,15 +73,19 @@ function arithmeticEnd(text, index) {
   return text.length;
 }
 
+const read = (text) => scan(text, 0, undefined).commands;
+// A text a shell reads a second time, where a variable filled in the first time stands without its quotes.
+const readAgain = (text) => read(text.replaceAll(IN_QUOTES, PLAIN));
+
 // The commands a finished command adds: itself, and the script of a shell's -c or an eval's words.
 function nested(words) {
   const program = programWords(words);
   const name = basename(program[0] ?? '');
   if (SHELLS.has(name)) {
     const flag = program.findIndex((word, at) => at > 0 && /^-[a-z]*c[a-z]*$/.test(word));
-    return flag !== -1 && program[flag + 1] !== undefined ? simpleCommands(program[flag + 1]) : [];
+    return flag !== -1 && program[flag + 1] !== undefined ? readAgain(program[flag + 1]) : [];
   }
-  return name === 'eval' ? simpleCommands(program.slice(1).join(' ')) : [];
+  return name === 'eval' ? readAgain(program.slice(1).join(' ')) : [];
 }
 
 // Reads the text from the index into commands, up to its end, or up to the ) that closes a substitution.
@@ -91,6 +116,12 @@ function scan(text, start, closing) {
   const append = (chars) => {
     word = (word ?? '') + chars;
   };
+  // Reads the character at the index into the word, or the variable that opens there, and returns the index past it.
+  const character = (at, mark) => {
+    const match = text[at] === '$' ? text.slice(at, at + 200).match(VARIABLE) : null;
+    append(match ? `${mark}${match[1] ?? match[2]}${END}` : text[at]);
+    return at + (match ? match[0].length : 1);
+  };
   const substitution = (from) => {
     const inner = scan(text, from, ')');
     commands.push(...inner.commands);
@@ -104,7 +135,7 @@ function scan(text, start, closing) {
       body += text[at] === '\\' ? text[++at] ?? '' : text[at];
       at += 1;
     }
-    commands.push(...simpleCommands(body));
+    commands.push(...read(body));
     append(SUBSTITUTED);
     return at + 1;
   };
@@ -124,8 +155,7 @@ function scan(text, start, closing) {
       } else if (text[at] === '`') {
         at = backticks(at + 1);
       } else {
-        append(text[at]);
-        at += 1;
+        at = character(at, IN_QUOTES);
       }
     }
     return at + 1;
@@ -144,7 +174,7 @@ function scan(text, start, closing) {
         body += `${line}\n`;
       }
       if (run) {
-        commands.push(...simpleCommands(body));
+        commands.push(...read(body));
       }
     }
     pending = [];
@@ -209,15 +239,50 @@ function scan(text, start, closing) {
       endWord();
       index += 1;
     } else {
-      append(char);
-      index += 1;
+      index = character(index, PLAIN);
     }
   }
   endCommand();
   return { commands, end: index };
 }
 
-// Every simple command the text runs, each a list of its words, nested ones included.
-export function simpleCommands(text) {
-  return scan(text, 0, undefined).commands;
+// The readings of a command's words, one for each way to fill in the variables whose values are known.
+function readings(words, values) {
+  const names = [...new Set(words.flatMap((word) => [...word.matchAll(MARKED)].map((match) => match[2])))].filter((name) => values.has(name));
+  const isTooMany = names.reduce((count, name) => count * values.get(name).size, 1) > MOST_READINGS;
+  let ways = [new Map()];
+  for (const name of isTooMany ? [] : names) {
+    ways = ways.flatMap((way) => [...values.get(name)].map((value) => new Map([...way, [name, value]])));
+  }
+  const filled = (word, way) =>
+    word.replace(MARKED, (_, mark, name) => {
+      const value = way.get(name) ?? `$${name}`;
+      return mark === PLAIN ? value.replace(/\s+/g, SPLIT) : value;
+    });
+  return ways.map((way) => words.flatMap((word) => (word.includes(PLAIN) ? filled(word, way).split(SPLIT).filter(Boolean) : [filled(word, way)])));
 }
+
+// The commands with their variables filled in. Each value a variable was given stays, since a condition can leave any.
+function fillIn(commands) {
+  const values = new Map();
+  const set = (name, found) => {
+    values.set(name, new Set([...(values.get(name) ?? []), ...found].slice(0, MOST_READINGS + 1)));
+  };
+  return commands.flatMap((words) => {
+    const first = words.findIndex((word) => !KEYWORDS.has(word));
+    const own = first === -1 ? [] : words.slice(first);
+    if (own[0] === 'for' && own[2] === 'in') {
+      set(own[1], own.slice(3).flatMap((word) => readings([word], values).flat()));
+      return [];
+    }
+    const settings = own.every((word) => ASSIGNMENT.test(word)) ? own : SETTERS.has(own[0]) ? own.filter((word) => ASSIGNMENT.test(word)) : [];
+    for (const setting of settings) {
+      const [start, name] = setting.match(ASSIGNMENT);
+      set(name, readings([setting.slice(start.length).replaceAll(PLAIN, IN_QUOTES)], values).flat());
+    }
+    return readings(words, values);
+  });
+}
+
+// Every simple command the text runs, each a list of its words, nested ones included.
+export const simpleCommands = (text) => fillIn(read(text));

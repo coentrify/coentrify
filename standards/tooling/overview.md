@@ -18,6 +18,7 @@ The Tooling standards: development tools.
 - [Paid Generation Is Spending](paid-generation-is-spending.md) - a service paid per call is bought in a batch only once one piece has gone the whole way, at an amount the director named
 - [Parallel Agents](parallel-agents.md) - a git worktree, an e2e port and a scratchpad per agent. Reset to main first, never stash a shared tree, commit then rebase, the model picked by the ticket, a story lands through the project's merge script, clean up only after git cherry
 - [Parallel Agents: Joint Landings](parallel-agents-joint-landings.md) - branches whose long check runs play at once land as one, closed at a fixed time
+- [Parallel Agents: Shared Hooks](parallel-agents-shared-hooks.md) - every worktree runs the main checkout's git hooks, and a branch that lacks a hook's script is told so
 - [Playwright Parallel Runs](playwright-parallel-runs.md) - workers from the machine's free capacity, no load an agent makes, and a full suite as one background command, in parts only past its limit
 - [Playwright Video Recording](playwright-video-recording.md) - video options per file, and variants share one flow function
 - [Read Before You Truncate](read-before-you-truncate.md) - read a file into a variable before opening it for write

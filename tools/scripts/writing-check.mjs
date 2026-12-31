@@ -19,6 +19,8 @@
 // - on a knowledge page, a file path, a token with a slash and a file extension, in code or prose, outside link
 //   addresses, HTML tags and web addresses, and a command: a fenced block in a shell language, or a code span
 //   that holds a word and a flag or opens with npm, npx, node, git or ./
+// It warns, and refuses nothing, about a number that equals the count of a table's rows on the same page, or of its rows
+// that share a cell, since a number can match by chance.
 import { posix } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
 import { addedLines, finish, git, isDocsPage, isKnowledgePage, isUnread, project, proseLines, stagedChanges, stagedText, stagesAny, withoutAddresses, worktreeChanges } from './docs-checks.mjs';
@@ -53,6 +55,10 @@ const CODE = /`([^`]+)`/g;
 const FLAGGED = /^[\w./-]+\s+(?:.*\s)?--?[A-Za-z]/;
 const RUNNER = /^(?:(?:npm|npx|node|git)(?:\s|$)|\.\/)/;
 const SHELL_FENCE = /^\s*```\s*(bash|sh|shell|zsh|fish|console|powershell|ps1|pwsh|cmd|bat)\b/i;
+const TABLE_ROW = /^\s*\|/;
+const RULE_CELL = /^:?-+:?$/;
+// A count in a sentence, with no unit, date, version or path around it.
+const COUNT = /(?<![\w.,:/#$-])\d{2,}(?![\w%:/-]|[.,]\d)/g;
 const WIRING = '(Docs Describe Behavior, Not Wiring)';
 
 // The lines of a draft for coentrify whose state reads Filed: its issue's link has taken its place.
@@ -238,7 +244,34 @@ function phaseReading(text, page) {
   });
   return { blanked, linkedPhases };
 }
+
+// The counts of a page's tables, each with what it counts: all rows of a table, and the rows that share a cell.
+function countsOf(prose) {
+  const counts = new Map();
+  let rows = [];
+  const settle = () => {
+    const cells = rows.map((line) => line.trim().replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim()));
+    const body = cells.slice(cells[1]?.every((cell) => RULE_CELL.test(cell)) ? 2 : 0);
+    const shared = Map.groupBy(body.flatMap((row) => row.map((cell, column) => `${column}|${cell}`)), (cell) => cell);
+    for (const [cell, found] of shared) {
+      const said = cell.slice(cell.indexOf("|") + 1);
+      counts.set(found.length, said === "" ? "the rows with one cell empty" : `the rows that say "${said}"`);
+    }
+    counts.set(body.length, 'the rows of its table');
+    rows = [];
+  };
+  for (const [, line] of [...prose, [0, '']]) {
+    if (TABLE_ROW.test(line)) {
+      rows.push(line);
+    } else if (rows.length > 0) {
+      settle();
+    }
+  }
+  return counts;
+}
+
 const problems = [];
+const warnings = [];
 const pages = changes
   .map(({ path }) => path)
   .filter((path) => isDocsPage(path, docs) && !isUnread(path, docs));
@@ -250,6 +283,13 @@ for (const page of pages) {
   const prose = proseLines(text);
   const knowledge = isKnowledgePage(page, docs, standards);
   const raw = text.split('\n');
+  const counts = countsOf(prose);
+  for (const [number, line] of prose.filter(([number, line]) => counts.size > 0 && added.has(number) && !TABLE_ROW.test(line))) {
+    const total = withoutAddresses(line).match(COUNT)?.find((count) => counts.has(Number(count)));
+    if (total) {
+      warnings.push(`${page}:${number}: ${total} is also the count of ${counts.get(Number(total))}. A total beside its rows stops every branch that changes a row. Take it out, and let whoever asks count the rows (A Page Holds No Total Of Its Own Rows)`);
+    }
+  }
   if (knowledge) {
     for (const [number, language] of shellFences(text)) {
       if (added.has(number)) {
@@ -324,6 +364,9 @@ for (const page of pages) {
   }
 }
 
+for (const warning of warnings) {
+  console.error(`${NAME}: look at ${warning}`);
+}
 finish(NAME, problems);
 if (worktree) {
   console.log(`${NAME}: read ${pages.length} changed page${pages.length === 1 ? '' : 's'} of the working tree, untracked included`);

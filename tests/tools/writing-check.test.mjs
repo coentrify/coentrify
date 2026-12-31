@@ -260,3 +260,27 @@ test("a name that shares a word with a phase passes, and the phase beside it ref
   }
   project = new Project();
 });
+
+test('a total of the page\'s own rows warns on an added line, and never refuses', () => {
+  const row = (index) => `| case ${index} | ${index <= 12 ? 'goes' : 'stays'} |`;
+  const table = ['| Case | Verdict |', '| --- | --- |', ...Array.from({ length: 30 }, (_, index) => row(index + 1))].join('\n');
+  const page = 'docs/development/cases.md';
+  const checked = (text) => {
+    project?.remove();
+    project = new Project().commit({ [page]: `# Cases\n\n${table}\n` }).stage({ [page]: `# Cases\n\n${text}\n\n${table}\n` });
+    return project.run('writing-check.mjs');
+  };
+  for (const text of ['The table holds 30 cases.', 'Of these, 12 go.', '- 18 cases stay']) {
+    const { status, output } = checked(text);
+    assert.equal(status, 0, output);
+    assert.match(output, /cases\.md:3: .*(30|12|18)[\s\S]*A Page Holds No Total Of Its Own Rows/, text);
+  }
+  for (const text of ['The table holds every case.', 'A run takes 31 seconds.', 'Version 0.12.30 holds them.', 'On 2026-12-30 they were read.', 'See `30` in the code.', 'A case is 30px wide.']) {
+    const { status, output } = checked(text);
+    assert.equal(status, 0);
+    assert.doesNotMatch(output, /No Total/, text);
+  }
+  project.remove();
+  project = new Project().commit({ [page]: `# Cases\n\nThe table holds 30 cases.\n\n${table}\n` }).stage({ [page]: `# Cases\n\nThe table holds 30 cases.\n\nEach case has an owner.\n\n${table}\n`, 'docs/development/other.md': '# Other\n\nThere are 30 doors.\n' });
+  assert.doesNotMatch(project.run('writing-check.mjs').output, /No Total/, 'an older line, and a page with no table');
+});

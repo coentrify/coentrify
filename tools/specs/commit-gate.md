@@ -17,6 +17,7 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 
 - The hook refuses a `git commit`, a `git tag` or a `git push` that runs right after a `;`, since it then runs whatever the check before it said.
 - The hook refuses a `git commit`, a `git tag` or a `git push` that follows a check piped into `grep`, `tail` or `head` anywhere before it in the command, since the pipe hides the check's exit code, saved in a variable or not.
+- A command in the body of a condition hangs on its condition, one in the body of a loop on what the loop hangs on, and one in an arm of a case on its pattern. A group, a subshell and a function change nothing, so the two refusals hold inside each of them.
 - The hook refuses a `git commit` that follows a `git add` in the same command, since the staged list was not read in between, apart from one form.
 - The hook refuses a commit or a tag sent in one batch after a call that can change something: a shell command, an edit or a write. The calls of one batch share their message's id in the transcript, and the hook finds its own call there by `tool_use_id`.
 - The transcript is read from its end, and only as far back as the batch, so its length never stops the hook.
@@ -28,9 +29,34 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 - The hook ignores what is quoted, a heredoc body, a command substitution and a comment, so a message with a `;` in it passes.
 - A `git tag` that only lists tags passes, piped onward or not, a listing option such as `--sort` or `--contains` included.
 - The hook refuses a `git stash`, since a stash takes every uncommitted edit in the tree, another agent's included, and a conflict on its pop loses them. `git stash list` and `git stash show` pass.
-- For the stash the hook reads the simple commands the command runs, a shell's `-c` script, an `eval`, a command substitution and a heredoc a shell runs included, and refuses one whose program is `git`, past its global options and a wrapper such as `env`, with `stash` as its subcommand.
+- For the stash the hook reads the simple commands the command runs, a shell's `-c` script, an `eval`, a command substitution, a heredoc a shell runs and the body of a loop, a condition or a group included, and refuses one whose program is `git`, past its global options and a wrapper such as `env`, with `stash` as its subcommand.
 - A command that only names a stash runs none, so an `echo`, a `grep` pattern, a commit message and a heredoc no shell runs pass.
 - The refusal names Parallel Agents and the fix: `git show <rev>:<path>` for a file, `git worktree add <scratch folder> <rev>` for a whole state, removed after.
+
+## A Command Nobody Can Read
+
+- A variable the command sets itself is filled in, with each value it can have, so `x=stash; git $x` and a `for` over three names are read like the commands they run.
+- A git command whose name only the run knows, such as `git $1` or `git "$(cat verb)"`, refuses, and the refusal says to write the command out. A variable among its arguments passes.
+
+## Skipped Hooks
+
+- The hook refuses a commit, a merge or a push that skips the repository's own hooks: `--no-verify` and its short forms, the last of `--no-verify` and `--verify` deciding, `git commit -n`, in a cluster such as `-qn` too, another `core.hooksPath` by `-c` or `--config-env`, and `HUSKY=0`.
+- The value of an option is no flag, so a message `-n` passes, and so do `git push -n`, a dry run, and `git log -n 3`.
+- The refusal says what to do instead: read the red check and mend it, or tell the conductor or the director where the check is wrong ([Gate Commits On Exit Codes: Scripts And Hooks](../../standards/commits/gate-commits-on-exit-codes-scripts-and-hooks.md#through-the-hooks)).
+
+## A Script File
+
+- The hook opens a script file the command runs, by a shell, by `source` or by its own path, and refuses one that makes a commit, a tag, a push or a stash, naming the file and what it makes.
+- A file git holds as it stands passes, since somebody read it when it was committed. The same file changed and not committed refuses.
+- A file past 64 KB, one in `node_modules`, one in another language, and one that makes a repository of its own by `git init` or `git clone` pass.
+- A script started by another script goes unread, so the repository's own hooks hold what a hook can hold.
+
+## Another Agent's Folder
+
+- The hook refuses a `switch`, a `checkout`, a `rebase`, a `reset`, a `restore` or a `clean` in another worktree of the repository, by `-C` or after a `cd`, while that worktree holds uncommitted files, untracked ones included.
+- The main session's own folder is the one the session started in. An agent's own is the worktree it stands in. An agent that shares the main checkout is not held, since nothing says which folder is its own.
+- A worktree with nothing uncommitted passes, and so do a dry run, `--abort` and `--continue`.
+- The refusal names the folder, its branch, its files, and the fix: a folder of one's own with `git worktree add`, or a commit first where the work is one's own ([Parallel Agents](../../standards/tooling/parallel-agents.md#worktrees)).
 
 ## An Issue At The Source
 
@@ -73,6 +99,12 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 - A transcript that cannot be read refuses `git commit -m x` with the crash named, and passes `ls`.
 - Run through a linked folder, as a worktree's linked `node_modules` reaches it, the hook refuses `npm test; git commit -m x`.
 - `git stash`, `git stash pop`, `git -C x stash push`, `bash -c "git stash"`, `eval git stash`, `echo "$(git stash)"`, `env GIT_DIR=.git git stash` and `git stash` in a heredoc `bash` runs refuse, naming the fix.
+- `npm test; for f in a b; do git push origin $f; done`, `npm test; { git commit -m x; }`, `npm test; (git commit -m x)`, `for f in a b; do npm test; git commit -m x; done` and `case $a in x) npm test; git commit -m x;; esac` refuse. `if npm test; then git commit -m x; fi`, `npm test && for f in a b; do git push origin $f; done` and `for i in 1 2 3; do git push origin main && break; sleep 2; done` pass.
+- `for x in 1; do git stash; done`, `if ls; then git stash; fi`, `x=stash; git $x` and `for x in list pop; do git stash $x; done` refuse, and `x=list; git stash $x` passes.
+- `git $1`, `g() { git -C app "$@"; }; g status` and `x=$(cat verb); git $x` refuse, and `git log $1` passes.
+- `git commit --no-verify`, `-n`, `-qn`, `-anm x` and `--no-veri`, `git push --no-verify`, `git merge --no-verify`, `git -c core.hooksPath= commit`, `git --config-env=core.hooksPath=NONE commit` and `HUSKY=0 git commit` refuse. `git push -n`, `git log -n 3`, `git commit -m -n`, `git commit -mn`, `git commit --no-verify --verify` and `git commit -m x -- -n` pass.
+- A script with a commit after a wait refuses run as `./wait.sh`, `sh wait.sh`, `bash -e wait.sh`, `. ./wait.sh` and after a `cd`. A script that only reads, one that makes a scratch repository, one git holds, `cat wait.sh` and a file of 200 KB pass, and the one git holds refuses once a line of it changed.
+- With an untracked file in a worktree on `feat-1`, `git -C <worktree> switch side`, `cd <worktree> && git checkout side`, a rebase, a reset, a restore and a clean refuse from the main checkout, naming the folder, the branch and the file. A clean worktree, a status, a dry run, another repository and the agent's own switch in its own worktree pass.
 - `git rebase --autostash main`, `git pull --rebase --autostash`, `git merge --autostash side`, `git -c rebase.autoStash=true rebase main`, `git -c merge.autostash merge side`, `git --config-env rebase.autoStash=STASH rebase main`, `bash -c "git pull --autostash"`, `git config rebase.autoStash true`, `git config --global merge.autostash yes` and `git config set rebase.autostash true` refuse, naming the fix.
 - `git rebase main`, `git rebase --autostash --no-autostash main`, `git -c rebase.autoStash=false rebase main`, `git config --get rebase.autostash`, `git config get rebase.autostash`, `git config --unset rebase.autostash`, `git config --unset-all rebase.autostash true`, `git config rebase.autostash false`, `echo git rebase --autostash` and a commit message that names it pass.
 - In a checkout with `rebase.autoStash` on, `git rebase main` and `git pull` refuse, while `git merge side`, `--no-autostash`, `-c rebase.autostash=false` and `git rebase --continue` pass. With `merge.autostash` on too, `git merge side` refuses and `git merge --abort` passes.

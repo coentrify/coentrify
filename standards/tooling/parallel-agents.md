@@ -11,6 +11,8 @@ Agents that work at the same time should not conflict.
 - Agents run in parallel on separate features, whose code does not overlap apart from the core, so no two builders change one function.
 - Where two builders still touch one file, the first lands, and the later one rebases and fixes what conflicts or fails before its own landing.
 - Each agent works in a git worktree of its own, with the main tree's node modules linked, its own e2e port by argument, its own scratchpad folder for logs and captures, and a second port of its own for any second run.
+- An agent runs no script from outside its own scratchpad folder, apart from the ones the project keeps, since another agent can write over it at any moment.
+- Every worktree runs the git hooks of the main checkout ([Parallel Agents: Shared Hooks](parallel-agents-shared-hooks.md)).
 - The main tree's node modules are linked only where the worktree holds no `node_modules` of its own, never inside an existing folder, so a brief tests first: `[ -e node_modules ] || ln -s <main>/node_modules node_modules`.
 - The linked node modules are ignored as `node_modules`, with no trailing slash, since `node_modules/` matches a folder alone and leaves the link untracked, a dirty tree the main checks record nothing on.
 - A fresh worktree lacks what git ignores, and the tool that needs it brings it in: an Electron shell's node modules ([Electron Shell Shape](../electron/electron-shell-shape.md)), the wiki's videos ([Landing](../../tools/specs/landing.md)) and an engine's import ([Quiet Runner](../../tools/specs/quiet-runner.md)).
@@ -18,10 +20,11 @@ Agents that work at the same time should not conflict.
 - A run in any worktree generates ignored data again where an input its record traced changed, so a worktree that lives through several landings never checks data from an older tree ([Quiet Runner](../../tools/specs/quiet-runner.md)).
 - Every brief starts with `git reset --hard main` on the new branch, before any code is read: the worktree branches from origin's main, which lags the local one.
 - An agent never runs `git stash`, and never resets or checks out files, on a tree another agent edits, since each takes every uncommitted edit in the tree, not only the agent's own.
+- A branch is never switched, rebased or reset in a folder another agent works in, since git carries uncommitted files over without a word, and the agent's next commit lands on the wrong branch. Whoever needs the branch makes a folder of its own with `git worktree add`.
 - A rebase, a pull or a merge never runs with autostash on a tree another agent edits, since autostash is the same stash. The change is committed first, or set aside in a scratch worktree, and the rebase runs on a clean tree.
 - The shared repository has `git config merge.directoryRenames false`, which every worktree reads, so a rebase by hand never moves a file main gained in a folder the branch emptied ([Landing](../../tools/specs/landing.md#branches-paths-and-environment)).
 - A state to compare against comes from its commit without touching the tree: `git show <rev>:<path>` for a file, and `git worktree add <scratch folder> <rev>` for a whole state, removed after.
-- The Commit Gate, a base script in the tools, refuses a `git stash` and an autostash ([Commit Gate](../../tools/specs/commit-gate.md)).
+- The Commit Gate, a base script in the tools, refuses a `git stash`, an autostash, and a switch, a rebase or a reset in another agent's worktree while it holds uncommitted work ([Commit Gate](../../tools/specs/commit-gate.md)).
 - A builder whose conductor commits never touches the index: no `git add` of any kind, `git add -N` included, which marks every untracked file in the shared tree, other agents' included.
 - A check a builder runs before handing over reads the working tree, its untracked files that git does not ignore included, such as the Writing Check with `--worktree` and the builder's paths, and the Names Check with `--worktree` ([Writing Check](../../tools/specs/writing-check.md#where-it-runs), [Names Check](../../tools/specs/names-check.md#where-it-runs)).
 - A pass in a working-tree mode names the count of pages it read, so a pass never reads as covering files the check never saw.

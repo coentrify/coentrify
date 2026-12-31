@@ -16,6 +16,11 @@ A person presses a second thing while still holding the first. Each input tested
 - The cases run at the lowest level that holds the state of the input, so all of them stay cheap.
 - A planted fault that drops what is held turns the cases red.
 
+## An Input Taken Away
+
+- A change that swallows an input or delays it, such as one that ignores the second press of a double click, names every listener of that input in its ticket before it is built.
+- The change is tried with the input short, held, repeated and dragged. A hold swallowed at its first press never begins, and the repeats of a held key count as no new press.
+
 ## Related
 
 - [A Scripted Player Acts At A Person's Pace](a-scripted-player-acts-at-a-persons-pace.md)

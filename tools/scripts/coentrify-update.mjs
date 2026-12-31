@@ -617,6 +617,7 @@ const docs = config.folders?.docs ?? 'docs';
 const bash = (command) => ({ input: { tool_name: 'Bash', tool_input: { command } } });
 const edit = (root, path) => ({ input: { tool_name: 'Write', tool_input: { file_path: join(root, path), content: '' } } });
 const ORDINARY = {
+  'brief-check': () => ({ input: { tool_name: 'Agent', tool_input: { description: 'scout', prompt: `Read ${docs}/notes.md.` } } }),
   'commit-gate': () => bash('npm test && git commit -m "docs: a line"'),
   'conductor-gate': (root) => edit(root, `${docs}/notes.md`),
   'memory-gate': (root) => edit(root, `${docs}/notes.md`),

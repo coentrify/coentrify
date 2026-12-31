@@ -36,6 +36,12 @@ The base script of a check that holds the shape of what an agent writes in the d
 - A blank line, a heading or a line of text ends a list, and a deeper item opens a list of its own.
 - The check reads only the lists a commit adds a line to. Two items with the same label pass.
 
+## Totals
+
+- The check warns about a number on an added line that is also the count of a table's rows on the same page, or of its rows that share a cell, on any page of the docs ([A Page Holds No Total Of Its Own Rows](../../standards/docs/a-page-holds-no-total-of-its-own-rows.md)).
+- A warning refuses nothing, since a number can match by chance. The line names the page, the number and what it counts.
+- A number below 10, one in code, one with a unit written onto it, and one in a date, a version or an address are left out.
+
 ## The Work On A Knowledge Page
 
 - On a knowledge page, the check refuses an added line that names demo, prototype or greybox in any form, outside code and link addresses ([Docs State Knowledge](../../standards/docs/docs-state-knowledge.md#the-product-alone)).
@@ -73,6 +79,7 @@ The base script of a check that holds the shape of what an agent writes in the d
 - A commit of code alone passes without reading a page.
 - `[Bulbs](/parts/bulbs)` passes, a link in code passes, a link in a code span split over two lines passes, and an untouched older line passes.
 - An added line "- Its points are grouped in four" refuses, naming the page, the line and the word. "- A config's points are grouped in four" passes, and so does an older line that opens with "It".
+- On a page with a table of 30 rows, of which 12 say "goes", an added line with 30, 12 or 18 warns and passes. An added line with 31, `0.12.30`, `2026-12-30`, 30px or 30 in code says nothing, and so do an older line and a page with no table.
 - A commit that adds a third `- Billing:` item to a list refuses, naming the page, the line and the label. A list with two such items passes, and so does an older list no line was added to.
 - An added line "The prototype tried this in a mockup" on a feature doc refuses, naming the page, the line and the word. The same line on a page of the development docs passes, and so does the word inside code or a link's address.
 - With the standards in `docs/standards`, an added line "The demo follows the prototype" on a standard passes, the same line on a feature page refuses, and an added item "- It opens with the concept" on a standard refuses.

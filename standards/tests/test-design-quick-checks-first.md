@@ -12,6 +12,13 @@ A run that starts with its longest check ends soonest when everything passes. Wh
 - A check is quick up to ten seconds, or the figure the testing doc states. One with no time yet counts as long.
 - The quick ones play first, side by side. The long ones start once every quick one passed, the longest first, as many at once as the machine holds.
 
+## A Check That Reads Another's Output
+
+- A check that reads what another check of the run makes, such as one that measures a built bundle, plays after its maker, whatever the seconds of each.
+- Each check names what it reads of another once, beside the list of the checks.
+- A red maker leaves its reader out, and the report names both.
+- A maker that passed on the same tree before plays again where its output is missing, as in a fresh worktree.
+
 ## A Red Check
 
 - A red check starts no further one. What plays already plays to its end, since its verdict still counts.
@@ -26,6 +33,7 @@ A run that starts with its longest check ends soonest when everything passes. Wh
 
 - A run holds a unit check of 3 seconds, a unit check of 90 and a whole-product check of 60. The first plays alone, and the other two start together after it.
 - With the first one red, neither of the others starts, and the report names both.
+- A check of 90 seconds writes a file and one of 2 seconds reads it. The reader plays after the writer, and is left out and named once the writer is red.
 
 ## Related
 

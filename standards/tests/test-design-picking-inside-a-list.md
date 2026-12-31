@@ -11,6 +11,7 @@ One word added to a few entries of a shared list can rebuild and test everything
 - The list is compared with its state before the change, and only entries that changed pick.
 - A field no check and no build reads picks nothing.
 - A field everything rests on picks everything, and is named as such beside the list.
+- A table of the checks themselves, such as the files each one reads, is a list like any other: the entry of another check undoes no pass, the check's own entry undoes its pass, and a changed rule in the file undoes them all.
 - A part of the file the comparison cannot place picks as the whole file, so a gap costs time and never skips a check.
 
 ## The Proof

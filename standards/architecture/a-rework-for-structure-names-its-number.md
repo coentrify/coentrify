@@ -19,7 +19,7 @@ Every step passes by its own tests, its lines and its time, and the code is as t
 - The number is counted before the first step, by a script or a tool of the stack, and stands in the rework's Why with its count and the count that ends the rework.
 - The steps are picked by the number. The first one takes the tie whose cut makes the circle smallest, which is seldom the easiest file to move.
 - Each step counts again, and its Done part gives the count before and after.
-- A step may leave the number where it was only where the step it prepares is named.
+- A step may leave the number where it was only where the step it prepares is named. The two are commits of one ticket, since the first gives nothing by itself ([A Ticket Has A Size: Where A Split Stops](../tickets-workflow/a-ticket-has-a-size-where-a-split-stops.md)).
 - Two steps in a row that move nothing stop the rework: the cut is in the wrong place, and the director hears so with the counts.
 - Today's count is a limit in the project's checks that only goes down, so a feature built meanwhile ties nothing back.
 

@@ -14,6 +14,7 @@ Done means it works, and only the matching check shows that.
 - The report names the planted fault and the failure it gave.
 - A check made for a complaint fails on the very capture or state the complaint was about, and passes on one the director accepted.
 - A check says how many things it looked at, and one that found nothing to look at fails.
+- A count that gets better is read beside the number of things looked at, before and after. A fall in that number is explained before the better count is believed.
 - A check is never changed in one step with what it guards, and a limit is never loosened to reach a pass.
 - A fix is measured another way than the one that made it, since a wrong measure passes its own fix.
 - A check of something missing first shows that everything around the missing thing stands. A first red run is read with one question: what else would make this check fail?

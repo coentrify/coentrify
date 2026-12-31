@@ -28,7 +28,10 @@ The base script of a hook that refuses the start of a builder while finished wor
 ## Which Messages
 
 - A message can give a builder work, so the gate reads messages too. The agent a message goes to is looked up by its id or its name in the records the harness keeps beside the session's transcript, which also say whether an agent has finished. A session of its own is read by its title, and is at work while an open ticket names it.
-- A message to a builder that has finished is a start, held to everything a start is.
+- A message to a builder that has finished is a start, held to everything a start is, apart from work of its own.
+- Work of a builder's own is an open ticket whose branch stands and whose page names the builder. Where the page names nobody, a message that named the ticket to the builder makes it its own.
+- A builder that ended its turn halfway through such a ticket goes on with it by a message that names the ticket, its story or an ask above it, whatever waits to land. A second ticket in the same message is held like a start.
+- The name of an agent is the last one a message gave it, its brief included.
 - A message to a builder at work is held for each ticket it names that has its go, no branch and no earlier message to that builder, the brief included: by its size, the plan and its place in line. Every other ticket passes, since the builder is on it.
 - A branch is a ticket's where its name holds the id of the ticket, its story or an ask above it, or where a commit on it is made for the ticket.
 - A message to anyone but a builder, one that names no ticket and one whose tickets are all finished pass, so a builder can be asked about what it made. A message that only asks something else leaves the ticket's id out.
@@ -114,6 +117,8 @@ The base script of a hook that refuses the start of a builder while finished wor
 - A message with a ticket outside the plan refuses to a builder that has finished, and passes where it names a landed ticket, no ticket, or goes to a tester or the conductor.
 - To a builder at work, the same message passes for the ticket of its brief and for one whose branch stands, and refuses for a third.
 - A message that wakes `builder-5` for a new ticket refuses, names `builder-1`, and passes with "You are builder-1 now." on its first line. `builder-3` is woken for its own open ticket under its name.
+- While another branch waits to land, a finished builder goes on with its own ticket, by the ticket or by its story. The message refuses with a second ticket in it, one of the same story included, for a ticket of its own with no branch, for the ticket of another builder, and once its own work has ended.
+- On the flow a finished builder goes on with the ticket its brief named, once the branch of that ticket stands.
 - Another workflow, and a trunk that does not exist, refuse nothing.
 
 ## Related

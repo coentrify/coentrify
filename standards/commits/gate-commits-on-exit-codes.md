@@ -15,10 +15,9 @@ Only the exit code tells whether a check passed.
 - A run is never judged by counting the lines of its output, its failure lines included. A run can fail with no failure line, from an error an engine prints at its exit, say.
 - A runner keeps a check's exit code true to its output: a run whose output holds a failed requirement's line fails, whatever the engine's own exit code, so the exit code stays the one thing read.
 - Re-read the last check's output before committing, even when it was green by construction. A script whose last line is its verdict, such as the main checks' `passed: all <n> checks`, needs that line alone, read in the run's own output.
-- Where a rule keeps being broken by hand, the check moves into a hook or a script that refuses on its own, a project's commit hook running the hygiene suite on every commit, say ([Parallel Agents](../tooling/parallel-agents.md) lists the scripts).
 - A pipe returns the exit code of its last command, so `build | grep ERROR && git commit` and `suite | tail -30` report green while the check failed. A `;` or an `echo $?` between test and commit, or test and push, runs the second whatever the first said. Each of these shapes has landed broken work, even with this rule loaded.
 - A suite that gates a commit or a landing ends when nothing in it moves for its idle time, a little past its case limit, with exit code 1, naming the cases running and ending every process the run started. A case blocked in a synchronous call stops the runner's own case limit with it, and such a gate can wait for hours. The Suite Watch, a base script in the tools, is the watch for vitest.
-- A hook refuses a `git commit`, a `git tag` or a `git push` right after a `;`, or after a piped check anywhere before it. A newline between test and commit is not caught, so the same rule holds there.
+- A commit, a tag and a push stand in the command itself, never in a script the agent wrote, and never skip the repository's hooks ([Gate Commits On Exit Codes: Scripts And Hooks](gate-commits-on-exit-codes-scripts-and-hooks.md)).
 
 ## Related
 

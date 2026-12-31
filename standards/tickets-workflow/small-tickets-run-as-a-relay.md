@@ -16,7 +16,7 @@ The smaller the ask, the better the result: an agent that only builds a skeleton
 - By count, in a sweep: one instance proven, then the rest in batches ([A Few Before Many](../behavior/a-few-before-many.md)).
 - Every piece ends in something that can be checked alone. A cut that leaves two halves nobody can judge, such as half a function, is no split.
 - A ticket that stays medium or large says in its size why it cannot be cut, such as one change that has to reach everything at once.
-- The split stops where the handover would take more than the piece itself.
+- The split stops where the handover would take more than the piece itself, and at the smallest piece that gives something by itself ([A Ticket Has A Size: Where A Split Stops](a-ticket-has-a-size-where-a-split-stops.md)).
 
 ## The Baton
 

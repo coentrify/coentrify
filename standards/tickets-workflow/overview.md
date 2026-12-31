@@ -9,6 +9,7 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [A Round Starts From The Newest Version](a-round-starts-from-the-newest-version.md) - a brief names the newest accepted version of each thing in the picture, and a replaced one says so on its own page
 - [A Run Of One Kind](a-run-of-one-kind.md) - many things of one kind are a ticket each, up to ten in a row by one builder, each landing by itself, once the kind is established
 - [A Ticket Has A Size](a-ticket-has-a-size.md) - small, medium or large beside landed tickets, by novelty, complexity, skill and clarity, never in hours, so work far past its normal tries shows early
+- [A Ticket Has A Size: Where A Split Stops](a-ticket-has-a-size-where-a-split-stops.md) - at the smallest piece that gives something by itself on the day it lands
 - [Advanced Release Workflow](advanced-release-workflow.md) - for a live product, stories land on develop, a release branch is accepted, and main holds only what is live
 - [Agent Roles](agent-roles.md) - the conductor runs the agents, a builder per story until its landing, a docs agent for sweeps and queues, a scout for spikes, a designer before a build, a tester after it. The number of agents follows token and machine capacity. A brief reads like a page, a section per subject. No agent names in the docs
 - [An Ask That Comes Back](an-ask-that-comes-back.md) - a thing asked for twice is found among the tickets, counted by its days and moved up among its equals, with no second ticket

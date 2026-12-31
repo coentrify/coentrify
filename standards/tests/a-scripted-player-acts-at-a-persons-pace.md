@@ -24,7 +24,7 @@ A scripted player acts frame-perfect: no wait, every input in order, never twice
 
 ## The Fuzz Pass
 
-- A fuzz pass of its own runs the variants on a seeded sample of steps: the input sent early, before the previous move settles, sent late, after a long wait, and sent twice.
+- A fuzz pass of its own runs the variants on a seeded sample of steps: the input sent early, before the previous move settles, sent late, after a long wait, and sent twice, the second press once short and once held down.
 - A fourth variant holds one frame of half a second right after the input, since a hitch can lose a click or eat a short notice whole.
 - The fuzz pass runs on the scheduled full run on main, never in every check, so a landing's suites keep their time budget ([Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md)).
 - Every variant of a check names its run where it is added, a landing's or the full run's. One at another pace is always the full run's.

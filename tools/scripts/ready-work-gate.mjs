@@ -24,7 +24,8 @@
 // the plan, read from disk at each launch, leaves its work out or names it under What Does Not Start (The Plan Page).
 // A ticket whose page names an agent is held to it as well, since a start is never a builder that goes on.
 //
-// A message to a builder that has finished is a start too, read as one. A message to a builder at work is held for the tickets
+// A message to a builder that has finished is a start too, read as one, apart from the builder's own ticket whose branch
+// stands: a builder that ended its turn halfway goes on with it, whatever waits. A message to a builder at work is held for the tickets
 // it names whose branch does not exist yet and that no message to it named before, by their size, the plan and their place.
 import { existsSync, readFileSync } from 'node:fs';
 import { agentAt, isBuilder, newNameIn, numbersGiven, roleOf, wasTold } from './agents.mjs';
@@ -97,6 +98,17 @@ function hasBranch({ id, story, line = [] }, config) {
   const ids = [id, story, ...line].filter(Boolean).join('|');
   const isOf = new RegExp(`(?:^|[^a-z0-9])(?:${ids})(?!\\d)`, 'i');
   return begunOn(config).has(id) || lines(git('for-each-ref', '--format=%(refname:short)', 'refs/heads')).some((name) => isOf.test(name));
+}
+
+// What a message to a finished builder starts anew: nothing where the builder only goes on with an open ticket of its own
+// whose branch stands, or with the story of one, and else the other work the message names.
+function startedAnew(given, { named, agent }, config, folder) {
+  const isMine = (ticket) => (numberIn(ticket.agent ?? '') === undefined ? agent.id !== undefined && wasTold(agent, ticket.id) : numberIn(ticket.agent) === agent.number);
+  const open = given.filter((ticket) => !isFinished(ticket, folder));
+  const begun = open.filter((ticket) => isMine(ticket) && hasBranch(ticket, config));
+  const isPartOf = (ticket, id) => ticket.id === id || ticket.story === id || (ticket.line ?? []).includes(id);
+  const others = named.filter((id) => !begun.some((ticket) => isPartOf(ticket, id)));
+  return { goesOn: begun.length > 0, given: open.filter((ticket) => !begun.includes(ticket) && others.some((id) => isPartOf(ticket, id))) };
 }
 
 function refuseLarge(given, folder) {
@@ -236,6 +248,13 @@ function hook(config) {
   let given = (tree ? namedIn(tree, named) : ticketsOf(named, folder)).filter(({ go }) => go);
   let others;
   if (isStart) {
+    const anew = isMessage ? startedAnew(given, call, config, folder) : { goesOn: false };
+    if (anew.goesOn) {
+      if (anew.given.length === 0) {
+        return;
+      }
+      given = anew.given;
+    }
     others = refuseStart(call, given, tree, folder, config);
   } else {
     given = given.filter((ticket) => !isFinished(ticket, folder) && !isOwn(ticket) && !hasBranch(ticket, config));
