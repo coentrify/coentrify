@@ -15,7 +15,7 @@ A control the keyboard or a screen reader cannot reach is a feature some users d
 - Every field has a `<label>`, and its error is tied to it by `aria-describedby` with `aria-invalid` set ([Validation Errors Fire On Submit](validation-errors-fire-on-submit.md)).
 - An icon alone on a control has an accessible name.
 - Text holds a contrast of 4.5 to 1 with its background, and large text, icons and a control's edge 3 to 1, checked on the design tokens in every theme.
-- Color is never the only sign of a state ([Communicate State](communicate-state.md)).
+- Color is never the only sign of a state ([Communicate State](communicate-state.md)), which a set of marks shows on a sheet in gray ([Marks For States Differ In Shape](marks-for-states-differ-in-shape.md)).
 - Under `prefers-reduced-motion: reduce`, a movement across the screen becomes a fade or an instant change.
 - Nothing flashes more than three times in any second, since faster flashing can set off a seizure ([WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)). The limit holds by default, and never waits for a setting.
 - A new screen is walked once with the keyboard alone before it is reported done.

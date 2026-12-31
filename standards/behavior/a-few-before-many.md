@@ -39,6 +39,7 @@ One button never seems to need a design system, and neither does the alert after
 
 ## Related
 
+- [A Step Waits For What Replaces Its Base](../tickets-workflow/a-step-waits-for-what-replaces-its-base.md)
 - [Build In Passes](build-in-passes.md)
 - [Things Of One Kind Are Consistent](things-of-one-kind-are-consistent.md)
 - [Converge Only Once Proven](../architecture/converge-only-once-proven.md)

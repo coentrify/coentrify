@@ -11,6 +11,7 @@ The UI standards: components and styling.
 - [Communicate State](communicate-state.md) - every state is visible, never let error look like empty
 - [Everything On A Screen Earns Its Place](everything-on-a-screen-earns-its-place.md) - a text says what the thing does, and each word, number, color and ornament helps the user or goes
 - [Layers Are One Named Scale](layers-are-one-named-scale.md) - what stands above what is one scale in one file, and a check refuses a number written outside it
+- [Marks For States Differ In Shape](marks-for-states-differ-in-shape.md) - a set of marks is looked at in gray, one at a time and at its smallest size, before any of it is used
 - [Never Obscure Information The User Needs](never-obscure-information-the-user-needs.md) - never collapse distinct states or offer ambiguous choices
 - [Pixel-Perfect Design Check](pixel-perfect-design-check.md) - compare app and design side by side at the widths that matter
 - [UI Component Design](ui-component-design.md) - shared ui is pure: inputs, slots, strict BEM

@@ -9,6 +9,7 @@
 // imports it, CLAUDE.md or an AGENTS.md that one imports. An AGENTS.md alone, whose app may import nothing, names it by its
 // path instead. On the tickets workflow and the flow it also fails for a plan past 50 lines, for one without What Goes Now
 // or What Does Not Start, for parts whose section names no log entry of the director's, and for a stop that names none.
+// Where the plan names the stages of the user's journey, a plan that passes says which stage no part serves.
 import { existsSync, readFileSync } from 'node:fs';
 import { finish, git, isOnTickets, project, stagedPaths, stagedText } from './docs-checks.mjs';
 import { GOES_NOW, STARTS_NOT, readPlan } from './tickets.mjs';
@@ -57,7 +58,20 @@ function pageProblems(text) {
   ];
 }
 
+// The stages of the user's journey no part serves. A stage can wait on purpose, so this refuses nothing.
+function nameUnserved(text) {
+  const { parts, stages } = readPlan(text);
+  const unserved = stages.filter((stage) => !parts.some(({ serves }) => serves.includes(stage)));
+  if (unserved.length > 0) {
+    const listed = unserved.length === 1 ? unserved[0] : `${unserved.slice(0, -1).join(', ')} or ${unserved.at(-1)}`;
+    console.log(`plan-check: no part of ${plan} serves ${listed}. Where that is on purpose, nothing is to do (The Plan Page: The User's Journey)`);
+  }
+}
+
 if (!isStaged || stagedPaths().some((path) => [plan, CLAUDE, AGENTS].includes(path))) {
   const text = textOf(plan);
   finish('plan-check', text === undefined ? [`The project has no plan at ${plan} ${PAGE}`] : [...entryProblems(), ...(isOnTickets(config) ? pageProblems(text) : [])]);
+  if (isOnTickets(config)) {
+    nameUnserved(text);
+  }
 }

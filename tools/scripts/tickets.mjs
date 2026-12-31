@@ -16,6 +16,8 @@ const BEFORE_THE_TURN = /#0([0-3])/;
 export const GOES_NOW = 'What Goes Now';
 export const STARTS_NOT = 'What Does Not Start';
 const REST = /^the rest of the line\b/i;
+const JOURNEY = /^The user['’]s journey:[ \t]*(.+?)\.?[ \t]*$/m;
+const SERVES = ', for ';
 const APART = /\bapart from\b/i;
 const TYPE = new RegExp(`\`(${TICKET_PREFIXES.join('|')})\``, 'g');
 const HEADINGS = /^#+ .*$/gm;
@@ -93,7 +95,7 @@ export function parentsOf(folder) {
 export const waitsOf = (folder) => new Map([...parentsOf(folder)].map(([id, { waits }]) => [id, waits]));
 
 // The plan, plan.md in the development docs. Its parts are the numbered lines under What Goes Now, each with its name and
-// the ids it names, or the rest of the line. A part list counts once the section names the log entry it came from. Its
+// the ids it names, or the rest of the line, and the stages of the user's journey it serves. A part list counts once the section names the log entry it came from. Its
 // stops are the items under What Does Not Start, each with the ids and the types it holds, those it leaves out after
 // "apart from", and the log entry it came from.
 export function planOf(folder) {
@@ -105,12 +107,22 @@ export function readPlan(text) {
   const nameOf = (line) => line.split(':')[0].trim();
   const idsIn = (line) => [...new Set(line.match(ANY_ID) ?? [])];
   const now = section(GOES_NOW);
-  const parts = [...now.matchAll(/^\d+\.[ \t]+(.+)$/gm)].map(([, line]) => ({ name: nameOf(line), ids: idsIn(line), isRest: REST.test(line) }));
+  const stages = now.match(JOURNEY)?.[1].split(/,\s*(?:and\s+)?/) ?? [];
+  // A part names the stages it serves behind its own name: Paying works, for paying.
+  const partOf = (line) => {
+    const full = nameOf(line);
+    const at = full.lastIndexOf(SERVES);
+    const tail = at === -1 ? '' : full.slice(at + SERVES.length).toLowerCase();
+    const named = [tail, ...tail.split(/,\s*|\s+and\s+/)];
+    const serves = stages.filter((stage) => named.includes(stage.toLowerCase()));
+    return { name: serves.length > 0 ? full.slice(0, at) : full, serves, ids: idsIn(line), isRest: REST.test(line) };
+  };
+  const parts = [...now.matchAll(/^\d+\.[ \t]+(.+)$/gm)].map(([, line]) => partOf(line));
   const stops = [...section(STARTS_NOT).matchAll(/^- (.+)$/gm)].map(([, line]) => {
     const [held, apart = ''] = line.split(APART);
     return { name: nameOf(line), ids: idsIn(held), types: [...held.matchAll(TYPE)].map((match) => match[1]), apart: idsIn(apart), entry: line.match(LOG_ENTRY)?.[0] };
   });
-  return { parts, stops, isNamed: LOG_ENTRY.test(now) };
+  return { parts, stops, stages, isNamed: LOG_ENTRY.test(now) };
 }
 
 // The folders and the pages a tree of git holds itself. Each entry is a mode, a space, a name, a zero byte and the id.

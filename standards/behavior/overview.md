@@ -93,6 +93,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [The Events Come Before The Lines](the-events-come-before-the-lines.md) - a story, a scene or a tour is agreed event by event, then how it is shown, then its words
 - [The Plan Page](the-plan-page.md) - what goes now and what does not start, on one short page the entry point loads, so no compaction loses it, and a gate that holds each start against it
 - [The Plan Page: Changing It](the-plan-page-changing-it.md) - the page changes in the turn the director speaks, an older rule that says otherwise leaves with it, and a wish in between waits
+- [The Plan Page: The User's Journey](the-plan-page-the-users-journey.md) - each part names the stage of the user's journey it serves, so a stage with nothing planned shows, and the next stage's concepts come one stage ahead
 - [The Quality Of The Question](the-quality-of-the-question.md) - an answer is as good as its question. Suspect the question first, and ask a vector question over a binary one
 - [The Test Comes Before The Work](the-test-comes-before-the-work.md) - the designer writes each criterion with the way to try it, before the build, and the tester judges by it alone
 - [The Whole Is Looked At](the-whole-is-looked-at.md) - an overview video of the whole product with every release, and in between a look as deep as the change reaches

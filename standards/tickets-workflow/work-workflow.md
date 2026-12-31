@@ -127,6 +127,7 @@ This policy is a starting point. Every deviation that happens anyway is a gap in
 
 ## Related
 
+- [A Step Waits For What Replaces Its Base](a-step-waits-for-what-replaces-its-base.md)
 - [A Short Agreement Is A Go For One Offer](../behavior/a-short-agreement-is-a-go-for-one-offer.md)
 - [Work Workflow: Spikes, Workshops And Experiments](work-workflow-spikes-workshops-and-experiments.md)
 - [Work Tracking](work-tracking.md)

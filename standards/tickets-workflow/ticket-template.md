@@ -24,7 +24,7 @@ A ticket's filename is the slug of its name ([Work Item Names](work-item-names.m
 | What did an agent decide? | Veto | a decision per bullet, each checked in refinement for what it implies |
 | Can we split it, or leave something out? | Left Out | each part split off into a ticket of its own, or left out with its reason |
 | What could go wrong? | Risks | each risk with its mitigation, decided in refinement: a step inside the ticket when it is small and relevant, a design risk mitigated by design say, otherwise the ticket that closes the gap. A mitigation never grows the ticket's work ([Building A Ticket](building-a-ticket.md#a-ticket-lands-right)) |
-| What does it wait on? | Depends On | the tickets of its own story it waits on |
+| What does it wait on? | Depends On | the tickets of its own story it waits on, one that replaces the part it is fitted to included ([A Step Waits For What Replaces Its Base](a-step-waits-for-what-replaces-its-base.md)) |
 | Where did it come from? | Source | the log entries it came from, linked from the root: `/records/log/2026-10-25#1257` |
 
 ## Sections Per Type

@@ -20,6 +20,7 @@ State shown by color alone is invisible to a part of the players.
 
 - [Every Sense Carries It](../gamedev/game-design-laws-ui.md#every-sense-carries-it) - nothing rests on color alone
 - [Accessible By Default](../ui/accessible-by-default.md) - color is never the only sign
+- [Marks For States Differ In Shape](../ui/marks-for-states-differ-in-shape.md) - a set of marks is told apart in gray
 - [What Matters Reads Against Its Background](../gamedev/what-matters-reads-against-its-background.md) - light and dark first, color second
 
 ## Related

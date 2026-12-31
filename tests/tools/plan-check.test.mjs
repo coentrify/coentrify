@@ -55,6 +55,20 @@ test('a missing heading, and a part or a stop with no log entry, refuse, and an 
   assert.equal(check(files(page({ now: '`-`', stop: '`-`' }))).status, 0);
 });
 
+test("a stage of the user's journey that no part serves is named, and refuses nothing", () => {
+  const plan = (journey, ...parts) => check({ 'CLAUDE.md': IMPORT, [PLAN]: page({ now: `From the director ${LOG}.\n\n${journey}\n\n${parts.map((part, at) => `${at + 1}. ${part}: STORY-${at + 1}`).join('\n')}` }) });
+  const JOURNEY = "The user's journey: finding, trying, paying, coming back.";
+  const { status, output } = plan(JOURNEY, 'Paying works, for paying', 'A new page for trying things');
+  assert.equal(status, 0, output);
+  assert.match(output, /serves finding, trying or coming back\./);
+  assert.match(output, /\(The Plan Page: The User's Journey\)/);
+  assert.match(plan(JOURNEY, 'Search, for finding and Trying', 'Paying works, for paying').output, /serves coming back\./);
+  assert.match(plan(JOURNEY, 'A faster start, for the whole journey', 'The rest of the line').output, /serves finding, trying, paying or coming back/);
+  assert.deepEqual(plan(JOURNEY, 'Search, for finding, trying', 'Paying works, for paying', 'Reminders, for coming back'), { status: 0, output: '' });
+  assert.match(plan("The user's journey: looking and picking, paying, and coming back", 'Search, for looking and picking').output, /serves paying or coming back\./);
+  assert.deepEqual(plan('Every part in its order.', 'Paying works, for paying'), { status: 0, output: '' }, 'a plan with no journey');
+});
+
 test('on the simple workflow the import alone is asked for', () => {
   assert.equal(check({ 'CLAUDE.md': IMPORT, [PLAN]: '# Plan\n\nPaying works first.\n' }, { workflow: 'simple' }).status, 0);
   refuses({ 'CLAUDE.md': '# Shop\n', [PLAN]: '# Plan\n' }, /CLAUDE\.md/, { workflow: 'simple' });

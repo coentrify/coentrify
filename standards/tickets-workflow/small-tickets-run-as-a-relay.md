@@ -37,6 +37,7 @@ The smaller the ask, the better the result: an agent that only builds a skeleton
 
 ## Related
 
+- [A Step Waits For What Replaces Its Base](a-step-waits-for-what-replaces-its-base.md)
 - [An Area Is Read Before Its First Builder](an-area-is-read-before-its-first-builder.md)
 - [A Ticket Has A Size](a-ticket-has-a-size.md)
 - [One Layer At A Time](making-and-using-are-separate-tickets-one-layer-at-a-time.md)

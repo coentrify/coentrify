@@ -16,6 +16,7 @@ A capture is proof, so it is checked before the director sees it.
 - A motion is reviewed in every frame from its start to its end. Frames seconds apart show no motion.
 - A changed part, a reference compared with a capture and a shading fix are reviewed by [Review Every Capture: Close-Ups And References](review-every-capture-close-ups-and-references.md).
 - A build warning at the close, such as a crossed size budget, counts as a finding of the capture pass: it is fixed or filed before the release, never carried as "clean".
+- Marks that tell states apart are looked at with their colors taken out ([Marks For States Differ In Shape](../ui/marks-for-states-differ-in-shape.md)).
 - Every oddity a capture shows is written down before it is judged.
 - An oddity passes only on a reason checked against its reference, and the review names the check. Every other oddity goes back to its builder, or to the director as a doubt with its still.
 - A review calls no part fine that it did not check, and judges a changed part whole, never only the symptom its ticket names.

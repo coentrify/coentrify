@@ -388,6 +388,8 @@ test('with less of the plan ready than places free, the list names what to make 
   project.commit(plan(['The loop: FEAT-2, FEAT-3, FEAT-4, FEAT-5, FEAT-6', 'The empty room']));
   assert.match(next(), /The plan has 1 ready for 2 free builder places\. Make ready next: FEAT-3, FEAT-4\n/);
   assert.match(next(), /The empty room names nothing that is filed/);
+  project.commit(plan(['The loop: FEAT-2, FEAT-3, FEAT-4, FEAT-5, FEAT-6', 'The empty room, for resting'], { entry: `${ENTRY}\n\nThe user's journey: looping, resting.` }));
+  assert.match(next(), /The empty room names nothing that is filed/, 'a part is named without the stage it serves');
   assert.match(free(), /The plan has 1 ready for 2 free builder places/);
   project.commit({ [at('FEAT-3')]: page('FEAT-3') });
   assert.doesNotMatch(next(), /Make ready next/, 'two ready for two places');

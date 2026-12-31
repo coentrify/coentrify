@@ -17,7 +17,7 @@ An area is a part of the product with a page of its own, such as the checkout of
 - A rule on the page that no message of the director's supports goes into the Veto of the ticket that builds it ([Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md#the-flag-goes-along)).
 - Tickets that overlap are joined.
 - A ticket that a later word overtook is dropped, and named to the director with the words that overtook it.
-- What is left becomes small steps, in an order in which none undoes another ([Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md)).
+- What is left becomes small steps, in an order in which none undoes another ([Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md)). A step fitted to a part another one replaces waits for it ([A Step Waits For What Replaces Its Base](a-step-waits-for-what-replaces-its-base.md)).
 - Two words that pull apart, with neither clearly the newer thought, are read by [Understand The Need](../behavior/understand-the-need.md#inconsistent-words).
 
 ## When

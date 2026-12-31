@@ -31,6 +31,7 @@ From [what the director said](/records/log/2026-10-23#1405).
 - A last part named "The rest of the line" opens the plan to all other work, once nothing of the parts before it waits.
 - Promised holds what the director was told would come. What waits on the director stands in the studio or on the lists, never here a second time.
 - The page changes in the turn the director speaks ([The Plan Page: Changing It](the-plan-page-changing-it.md)).
+- Each part names the stage of the user's journey it serves ([The Plan Page: The User's Journey](the-plan-page-the-users-journey.md)).
 - The page stays under 50 lines, since every session loads it. What a part needs stands in its tickets.
 - The simple workflow has a shape of its own for the page ([Plan Template](../simple-workflow/plan-template.md)).
 
@@ -55,6 +56,7 @@ From [what the director said](/records/log/2026-10-23#1405).
 
 ## Related
 
+- [The Plan Page: The User's Journey](the-plan-page-the-users-journey.md)
 - [The Plan Page: Changing It](the-plan-page-changing-it.md)
 - [Always Work From A Plan](always-work-from-a-plan.md)
 - [What Is Built Next](../tickets-workflow/what-is-built-next.md)

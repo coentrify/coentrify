@@ -26,6 +26,7 @@ State and meaning carried on several senses reach every player, whatever each ta
 - [Every Sense Carries It](../gamedev/game-design-laws-ui.md#every-sense-carries-it) - state and meaning travel on several senses, never on color alone
 - [Combat Feel: The Receiving End](../gamedev/combat-feel-the-receiving-end.md#the-hit) - a hit speaks at the screen's edge, in sound and in the body at once
 - [Accessible By Default](../ui/accessible-by-default.md) - a state is said by more than its color
+- [Marks For States Differ In Shape](../ui/marks-for-states-differ-in-shape.md) - a state's mark speaks by its shape and its color at once
 - [A Thumbnail Shows The Item Alone](../ui/a-thumbnail-shows-the-item-alone.md) - a category has an icon and a word
 - [Counters In A Circle](../gamedev/game-design-patterns-choices.md#counters-in-a-circle) - a kind is told by its shape and its color at once
 
