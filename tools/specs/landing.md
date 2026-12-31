@@ -137,7 +137,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - The script takes a landed branch and runs the cleanup [Parallel Agents](../../standards/tooling/parallel-agents.md#cleanup) asks for, in one command, once the conductor has ended the builder's session.
 - A branch checked out in a worktree is cleaned up only with `--ended` in the command, which says that the agent in that worktree has ended. Without the flag the script removes nothing, exits with an error and names both ways on: end the agent and run the command with `--ended`, or wait until the agent stands on its next branch, where the cleanup deletes the landed branch and leaves the worktree alone.
 - A clean worktree whose branch has landed looks the same while its agent is moving on to the next branch, so its state never tells the script that nobody works there. Removed under an agent at work, a worktree inside the main checkout takes its `.git` along, and the agent's next git command reaches the main checkout.
-- A script that sweeps up several leftover worktrees keeps each one that changed within the last hour, by the last entry of its own `HEAD` log and by its newest file, and names it.
+- A script that sweeps up several leftover worktrees removes only the ones its command names as ended, `--ended <branch>...`, and lists every other clean, landed one with that way on. How long a worktree stood still says nothing, since an agent can wait for hours on its next word.
 - A branch has landed when merging it into main changes nothing: `git merge-tree --write-tree main refs/heads/<branch>` prints main's own tree. `git cherry` and `git merge-base --is-ancestor` list a squashed branch's commits as missing, so the cleanup never reads them.
 - The script removes the branch's worktree where `git worktree list` still names it, only when the worktree is clean and its branch has landed, and never with `--force`.
 - The script deletes the branch only when it has landed.
@@ -224,7 +224,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A branch that touches no guarded path lands with no run of the check.
 - A merge of a branch with a worktree ends with a line naming the session to end and the cleanup command for the branch.
 - A cleanup of a landed branch checked out in a clean worktree, without `--ended`, removes nothing, names both ways on and exits with an error. Once that worktree stands on another branch, the same command deletes the landed branch, and the worktree is as it was. Each cleanup case with a worktree after this one runs with `--ended`.
-- A sweep of leftover worktrees keeps a clean, landed one whose branch was switched a minute ago, names it, and removes one that stood still for two hours.
+- Of two clean, landed worktrees that stood still for two hours, a sweep that names one as ended removes that one, and keeps and lists the other.
 - A cleanup of a squashed branch with a clean worktree removes the worktree and deletes the branch, and so does a cleanup of a rebased copy of a landed branch. A cleanup keeps a branch with a change main lacks. A cleanup whose worktree holds a change, or whose branch holds a change main lacks, removes nothing, names what it kept and exits with an error.
 - With a tag `lamp` on main and an unlanded branch `lamp`, the cleanup removes nothing, and a landing of the branch lands the branch's change.
 - A cleanup of a landed branch whose remote copy got a commit after the last fetch keeps the copy, names it and exits with an error.
