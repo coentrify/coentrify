@@ -17,6 +17,7 @@ The Tests standards: test design.
 - [Test Design](test-design.md) - a test profile per app-shield layer, independent tests, every case catching what no other does, one mock layer
 - [Test Design: A Case Loads What It Looks At](test-design-a-case-loads-what-it-looks-at.md) - a case loads the bare minimum its one thing needs, and shares a load only where every case gets faster
 - [Test Design: A Miss Teaches The Pick](test-design-a-miss-teaches-the-pick.md) - a check that turns red on main outside the pick is traced to its landing, and the pair is picked from then on
+- [Test Design: A Test Holds A System](test-design-a-test-holds-a-system.md) - how a system works is tested on a made-up entry, and a quest, an item, a text or a price gets no test of its own
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md) - each case holds one thing and catches what no other does, is written only for a fault no standing case turns red on, passes a change to the internals, runs once and checks a line
 - [Test Design: Picking Inside A File](test-design-picking-inside-a-file.md) - a change no check reads picks nothing: a comment, a blank line, or a settings key no check reads
 - [Test Design: Picking Inside A List](test-design-picking-inside-a-list.md) - a changed entry of a shared list asks for its own checks, never for those of the whole list

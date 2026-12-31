@@ -10,7 +10,7 @@ A check run in the editor on the development machine never sees what the export 
 
 ## How To Apply
 
-- Every build the pipeline makes runs the whole-game check, one short round stepped by a script, inside the packed build, before the build is uploaded. A long game starts each part from a saved state, and no agent plays it through ([A Whole Is Proven By Its Parts And Their Gaps](../tests/a-whole-is-proven-by-its-parts-and-their-gaps.md)).
+- Every build the pipeline makes is started by a script, packed, before it is uploaded, for what only the build can show: that it starts, that every file is in it and that a save of the version before opens. The run plays no round of the game, since each system has its own cases ([Test Design: The Pyramid](../tests/test-design-the-pyramid.md#what-plays)).
 - The run happens on each target platform the project can reach, a machine of that platform or a runner of the pipeline's.
 - A target platform no machine reaches is named unverified in the build's report, never passed.
 - A failed run blocks the upload and names the platform.
@@ -19,7 +19,7 @@ A check run in the editor on the development machine never sees what the export 
 
 ## The Start
 
-- One run starts where a player starts: no cache, no save, no cheat, from the title through the menu into play.
+- One run starts where a player starts, with no cache, no save and no cheat, and gets from the title through the menu into play.
 - A second run starts from the save and the settings of the version before.
 - Both runs read that sound reaches the output, with the system muted ([Silent Runs](silent-runs.md)).
 
@@ -39,7 +39,7 @@ A check run in the editor on the development machine never sees what the export 
 
 - The check is proven with one file taken out of the pack ([Always Verify Before Reporting Done](../behavior/always-verify-before-reporting-done.md)).
 
-- The pipeline's run of the packed build exits non-zero on a failed round and names the platform, and the upload hangs on its exit code ([Gate Commits On Exit Codes](../commits/gate-commits-on-exit-codes.md)).
+- The pipeline's run of the packed build exits non-zero on a failed check and names the platform, and the upload hangs on its exit code ([Gate Commits On Exit Codes](../commits/gate-commits-on-exit-codes.md)).
 - The engine's static check refuses a source asset read by its path, run with the project's other checks.
 
 ## Related

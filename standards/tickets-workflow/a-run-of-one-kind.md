@@ -8,7 +8,7 @@ A builder with 45 pieces of clothing in one ticket mixes them up, lands late, an
 
 ## Each Item
 
-- Every item is a ticket of its own, with a small test of its own and only the checks its files reach.
+- Every item is a ticket of its own, with criteria of its own and only the checks its files reach. No item brings a test, since the system it runs on has its cases ([Test Design: A Test Holds A System](../tests/test-design-a-test-holds-a-system.md)).
 - Each item lands by itself, before the next one starts.
 - What a builder works on lands as one piece, whether that is a ticket or a story ([Commits](../commits/commits.md#ticket-scope)).
 

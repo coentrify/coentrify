@@ -8,9 +8,11 @@ An agent asked for tests writes long ones that walk the same ground in new words
 
 ## The Levels
 
+- A test holds a system, never the content that runs on it ([Test Design: A Test Holds A System](test-design-a-test-holds-a-system.md)).
 - Unit: a rule, a count, a chance or a state. Most tests stand here.
 - Component: the look, the place and the text of one part, alone with its data.
 - Whole: what only the running product can show, such as input, what one stage hands the next, timing or sound. The fewest stand here.
+- Behavior that spans layers is tested once, at the lowest level that runs those layers together.
 - A suite checks only what needs checking, and is as fast as that allows.
 - A line checked higher than it needs moves down, and its higher case goes ([The Gap Analysis Of Docs, Specs And Cases](the-gap-analysis-of-docs-specs-and-cases.md)).
 

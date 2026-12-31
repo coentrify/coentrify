@@ -183,7 +183,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 ### Proof
 
 - [Captures And Reels](captures-and-reels.md) - proof from scripted captures per item, never by hand, reels on demand, videos untracked in git
-- [Checks Run The Shipped Build](checks-run-the-shipped-build.md) - for a game that ships as an exported build: the whole-game check runs in the packed build on each target platform the project reaches before the upload, and an unreached platform is named unverified
+- [Checks Run The Shipped Build](checks-run-the-shipped-build.md) - for a game that ships as an exported build: the packed build is started and checked for what only it can show, on each target platform the project reaches before the upload, and an unreached platform is named unverified
 - [Devbox](devbox.md) - a one-key devbox on every scene, on the shared seeded scenarios
 - [Silent Runs](silent-runs.md) - an agent's runs of a game make no sound and stay off the director's screen and keyboard: muted captures, headless or windowless runs, captures as many at once as the graphics card keeps steady, never the browser pane on a game with sound
 

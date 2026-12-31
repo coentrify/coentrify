@@ -36,7 +36,7 @@ A case loads the bare minimum it needs to test its thing properly ([Test Design:
 
 ## The Pyramid
 
-Each thing is tested once, by itself, at the lowest level that can test it, and a test of the whole never tests its parts again ([Test Design: The Pyramid](test-design-the-pyramid.md)).
+Each thing is tested once, by itself, at the lowest level that can test it, and a test of the whole never tests its parts again ([Test Design: The Pyramid](test-design-the-pyramid.md)). A test holds a system, and content gets none ([Test Design: A Test Holds A System](test-design-a-test-holds-a-system.md)).
 
 ## The Browser Suite
 
@@ -58,7 +58,6 @@ Each test type mocks the backend at exactly one layer, never at two for the same
 - A check that needs no browser is a unit test, never an e2e case.
 - A test in an engine's scene tree finds its nodes by a tag of their own, such as a group or a meta value, never by name, since an engine renames a second node of one name and a search by name misses it.
 - A test on a script's exit code hands the script's output to the expectation as its message, so the first failure holds its cause.
-- When behavior spans layers, test it once, at the lowest level that runs those layers together ([Test Design: The Pyramid](test-design-the-pyramid.md)).
 - Set coverage thresholds only after the test design has stabilized. Start with critical-path coverage and tighten over time.
 
 ## Related

@@ -23,6 +23,7 @@ A test written after the work tests what was made. Written before, a test holds 
 ## In Proportion
 
 - A change a check already covers needs no new test.
+- Content, such as a quest or an item, gets criteria for whoever looks at it, and no test in code ([Test Design: A Test Holds A System](../tests/test-design-a-test-holds-a-system.md)).
 - The first of a kind gets the most care, since the rest of its kind take over its tests.
 
 ## Related

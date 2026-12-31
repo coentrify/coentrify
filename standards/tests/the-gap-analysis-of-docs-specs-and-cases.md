@@ -9,6 +9,7 @@ A line without a case is a claim no one checks. A case without a line checks wha
 ## The Rules
 
 - Every spec line has one case, at the lowest level that can check it ([Test Design: The Pyramid](test-design-the-pyramid.md)).
+- A line that states content, such as a text, a price or a reward, has no case ([Test Design: A Test Holds A System](test-design-a-test-holds-a-system.md)).
 - No case runs without a spec line it checks.
 - A line is called unmet only after a search of the whole code, never from the line's own module alone.
 - A check that cannot fail on its own fault is removed, or rebuilt until a planted fault fails it ([Always Verify Before Reporting Done](../behavior/always-verify-before-reporting-done.md)).

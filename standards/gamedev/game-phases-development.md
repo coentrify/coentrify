@@ -14,8 +14,8 @@ Functionally complete: the full game playable from start to finish, perhaps badl
 - Content the director has not decided takes the agent's recommendation under Veto ([Game Work Workflow](game-work-workflow.md#content)), and Alpha polishes it.
 - A ticket names the parts it adds in refinement, by kind, so a story shows what it brings: ten sound effects, say.
 - Before a level lands, an inventory checks every part its tickets and its feature doc name: each is present and reads as what it is.
-- The levels are held against each other: a unit case per pair takes the end state of one, reached through the game's own rules, and fails where it does not meet the start of the next ([A Whole Is Proven By Its Parts And Their Gaps](../tests/a-whole-is-proven-by-its-parts-and-their-gaps.md)).
-- Once every pair holds, the full game is walked through on one save, from the first start to the end, with nothing prepared in between. A script walks it where the project has one that plays, and a person where it has none, never an agent.
+- The levels are held against each other: one check reads what each leaves behind and what the next asks for, and names the pair that does not meet ([A Whole Is Proven By Its Parts And Their Gaps](../tests/a-whole-is-proven-by-its-parts-and-their-gaps.md)).
+- Once every pair holds, a person plays the full game on one save, from the first start to the end, with nothing prepared in between. No script and no agent does.
 - The [Launch Strategy](launch-strategy.md) is picked before Alpha.
 
 ## Alpha
