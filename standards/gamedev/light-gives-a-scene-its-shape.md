@@ -21,6 +21,12 @@ A light behind the camera hides every form, a sun straight above leaves hardly a
 - What the scene is about stands where the two meet, with one side warm and one side cool.
 - The two differ in strength as well. Two equal lights cancel each other's shapes.
 
+## Shade Has A Color
+
+- Shade takes the color of what still lights it: blue under a clear sky, warm beside a sunlit wall. A shade that only turns darker looks dirty, and a black one is a hole in the picture.
+- A color grows stronger where light turns to shade, and a drawn style can push that on purpose.
+- A scene that wants black shade, such as one in the style of an old crime film, decides that.
+
 ## Light On What Stands Near
 
 - A thing that glows lights what is close to it in its own color: lava on the rock, a fire on a face. A halo around it comes after that ([The Look Of A Scene](the-look-of-a-scene.md#the-order)).
@@ -28,7 +34,7 @@ A light behind the camera hides every form, a sun straight above leaves hardly a
 
 ## Beams
 
-- A beam needs something that blocks the light, such as a tree, a window or a gap, and something in the air to catch it, such as dust or thin haze.
+- A beam needs something that blocks the light, such as a tree, a window or a gap, and something in the air to catch it, such as dust or thin haze ([What Drifts In The Air](what-drifts-in-the-air.md)).
 - A beam is strongest at its gap and gone before it reaches everything. A few in the right place say more than a screen full.
 - The eye follows a beam, so what the beam ends on is chosen.
 
@@ -39,8 +45,13 @@ A light behind the camera hides every form, a sun straight above leaves hardly a
 
 Rests on: [Luminance Contrast](../psychology/luminance-contrast.md), [Standing Out](../psychology/standing-out.md).
 
+## Sources
+
+- [Illustrative Rendering In Team Fortress 2](https://www.cs.princeton.edu/courses/archive/fall07/cos597B/papers/mitchell-team-fortress.pdf), Mitchell, Francke and Eng, 2007, on shade that goes cool and never black.
+
 ## Related
 
+- [What Matters Reads Against Its Background](what-matters-reads-against-its-background.md)
 - [What Makes A Scene Look Fake](what-makes-a-scene-look-fake.md)
 - [Wayfinding](wayfinding.md)
 - [Frame Budget](frame-budget.md)

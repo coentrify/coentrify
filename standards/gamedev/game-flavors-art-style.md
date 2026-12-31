@@ -41,7 +41,7 @@ Weighs: unique and warm, and costly for every frame.
 
 ## Cel Shaded
 
-3D with flat bands of shadow and dark outlines, the look of animation painted on celluloid.
+3D with flat bands of shadow and drawn outlines ([Drawn Outlines](drawn-outlines.md)), the look of animation painted on celluloid.
 
 Example: a 3D knight with black outlines and two tones of shadow.
 

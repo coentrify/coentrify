@@ -20,6 +20,10 @@ An effect that pops on and off reads as a glitch, and one drawn from loose rando
 - White is kept for the hottest core alone.
 - A ramp starts at about eight steps.
 
+## A Shell
+
+- A shield or a bubble is clear in the middle and bright at its rim, so what it holds stays in view, and it glows where it meets the ground.
+
 ## Flashes
 
 - A flash says something heavy, such as an explosion or a last hit. A bright flash with nothing to say only annoys, and goes ([Focus Has A Reason](game-design-laws-values.md#focus-has-a-reason)).
@@ -47,6 +51,7 @@ An effect that pops on and off reads as a glitch, and one drawn from loose rando
 ## Related
 
 - [Combat Feel](combat-feel.md)
+- [What Drifts In The Air](what-drifts-in-the-air.md)
 - [Game Design Patterns](game-design-patterns.md)
 - [Captures And Reels](captures-and-reels.md)
 - [Game Flavors: Art Style](game-flavors-art-style.md)

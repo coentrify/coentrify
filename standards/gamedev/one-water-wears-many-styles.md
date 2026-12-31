@@ -16,6 +16,12 @@ A shader per style is built, fixed and tuned once per style. One shader with nam
 - Most styles start by turning things down. Reflection, fine ripples and highlights are what make water look real, so a drawn look lowers them first.
 - The colors are changed after the settings, since a new color on realistic water is only tinted realistic water.
 
+## The Foam At The Shore
+
+- Foam in a drawn style has a hard edge, broken up by a pattern that moves. A soft edge reads as mist.
+- The foam stands where the water is shallow, measured straight down. Measured along the view, which is cheaper, the line grows and shrinks as the camera turns, so its width is then set against the view.
+- A second, thinner line that runs toward the shore makes the water arrive.
+
 ## Recipes
 
 Each starts from realistic water ([Water Is Built In Layers](water-is-built-in-layers.md)), then changes its colors.
@@ -39,6 +45,8 @@ Each starts from realistic water ([Water Is Built In Layers](water-is-built-in-l
 ## Sources
 
 - [Wobble FX: Stylized Water](https://github.com/dxu/wobble-fx/tree/main/stylized-water), a demo with a slider per setting, and the source of the recipes, its code under the MIT license.
+
+- [10 Tricks That Make Indie 3D Look Pro](https://x.com/Kong_Hank/status/2138581990542868943), on foam with a hard edge and a second line.
 
 ## Related
 

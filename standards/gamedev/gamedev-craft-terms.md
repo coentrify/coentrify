@@ -458,6 +458,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - Fresnel effect - a surface reflects more the flatter the angle it is seen at
 - glints - tiny flashes where grains of a surface mirror the light into the camera
 - interior mapping - rooms drawn behind flat glass by the window's shader, with no room built
+- inverted hull - a copy of a shape, larger and turned inside out, that shows around the shape as a drawn line
 - linear color space - stored values proportional to light, for data maps
 - material instance - a copy of a material with its own parameter values
 - metallic - a map that marks metal from non-metal

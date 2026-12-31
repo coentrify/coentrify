@@ -21,6 +21,7 @@ A screen can make one thing impossible to miss, and spends that power with every
 
 - [Everything On A Screen Earns Its Place](../ui/everything-on-a-screen-earns-its-place.md#what-stands-out) - one thing leads, and it looks like a part of the screen
 - [Light Gives A Scene Its Shape](../gamedev/light-gives-a-scene-its-shape.md) - what the scene is about stands where warm and cool light meet
+- [What Matters Reads Against Its Background](../gamedev/what-matters-reads-against-its-background.md) - a color kept for one kind of thing, in a scene that stays calm
 - [Colors Are Judged As One Family](../ui/colors-are-judged-as-one-family.md) - a quiet family lets the one color that must be seen be seen
 
 ## Related

@@ -28,6 +28,8 @@ Ground often fills more of the picture than anything else. "The ground looks bor
 - Large patches, the broken repeat and the seams come first, since small things never hide a pattern.
 - A larger texture is no cure for a repeat, since the pattern stays and only gets blurry.
 - Tracks and their fading are one decision ([Snow Is Built In Layers](snow-is-built-in-layers.md#which-ones)).
+- Grass is a stack of its own ([Grass Is Built In Layers](grass-is-built-in-layers.md)).
+- A thing that never moves can take a little of the ground's color at its foot. A thing the player can lift keeps its own, since the stain would go along.
 - The place decides what lies there. Leaves lie under a tree, and gravel lies beside a road.
 
 ## When It Looks Off

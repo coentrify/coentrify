@@ -142,10 +142,12 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [A Reference Can Be Made](a-reference-can-be-made.md) - for a game with things that move by nature, such as foliage in wind, liquids, smoke, cloth or debris: a heavy simulation run once and filmed, and the light version built after it
 - [Antialiasing](antialiasing.md) - chosen per setting from a moving clip and a flicker count, never from stills alone
 - [Depth Cues](depth-cues.md) - parallax shows depth while the camera moves and atmospheric perspective in a still, so a scene uses both, one distance setting each layer's speed and haze, and a known size beside what has to look large
+- [Drawn Outlines](drawn-outlines.md) - for a 3D game whose style draws lines around its shapes: a copy turned inside out, a thickness per point, a color the style picks, and a clip that shows where the line breaks
+- [Grass Is Built In Layers](grass-is-built-in-layers.md) - for a 3D game with grass: eight layers, from the color of the ground to the far field, each with a switch and the sign that it is missing
 - [Ground Is Built In Layers](ground-is-built-in-layers.md) - for a 3D game with ground the player sees up close: nine layers from relief to tracks, each with a switch and the sign that it is missing
 - [Ground Is Built In Layers: Wet Ground](ground-is-built-in-layers-wet-ground.md) - for a 3D game with rain or wet ground: darker and shinier ground, puddles in the low spots, lamps drawn out between them, and rings where drops land
 - [Light And Shadows](light-and-shadows.md) - a soft light under a high filter, a shallow near cascade and a light that seldom moves, and a shadow judged apart from what it falls on
-- [Light Gives A Scene Its Shape](light-gives-a-scene-its-shape.md) - for a 3D game: the main light from the side, a warm and a cool one, light on what stands near a glow, and few beams, each ending on something chosen
+- [Light Gives A Scene Its Shape](light-gives-a-scene-its-shape.md) - for a 3D game: the main light from the side, a warm and a cool one, shade with a color, light on what stands near a glow, and few beams, each ending on something chosen
 - [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, where the director hears it, never guessed
 - [One Water Wears Many Styles](one-water-wears-many-styles.md) - for a 3D game with stylized water: one shader with named settings, and a recipe per style, from a cartoon to lava
 - [Snow Is Built In Layers](snow-is-built-in-layers.md) - for a 3D game with snow: twelve layers, each with a switch and the sign that it is missing
@@ -157,7 +159,9 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [The Music Of A Win Keeps Some Tension](the-music-of-a-win-keeps-some-tension.md) - for a game that plays music on a win: an ending that rewards the player and leaves them wanting more, until a real end
 - [Visual Effects](visual-effects.md) - an effect plays in phases, fast to release and slow to decay, colored by one ramp, drawn from its seed and stepped at a fixed rate
 - [Water Is Built In Layers](water-is-built-in-layers.md) - for a 3D game with water: eleven layers, each with a switch and the sign that it is missing
+- [What Drifts In The Air](what-drifts-in-the-air.md) - for a 3D game, or a 2D scene with depth: a few slow specks that belong to the place, uneven and faded, never in the player's way
 - [What Makes A Scene Look Fake](what-makes-a-scene-look-fake.md) - for a 3D game: a table from what the eye sees to the one thing that is missing, and what too much of it looks like
+- [What Matters Reads Against Its Background](what-matters-reads-against-its-background.md) - for a game with a scene the player moves through: the player, a threat and a way out stand apart by light and dark before color, in a scene kept calm around them, checked with the color taken out
 
 ### Film
 
