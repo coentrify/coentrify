@@ -1,6 +1,6 @@
 # Plan
 
-What stands next, after 0.12.17. Every session loads this page ([The Plan Page](../standards/behavior/the-plan-page.md)).
+What stands next, after 0.12.18. Every session loads this page ([The Plan Page](../standards/behavior/the-plan-page.md)).
 
 ## What Goes Now
 

@@ -4,7 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
-- [0.12.18](0.12.18.md) - the work toward 0.12.18
+- [0.12.18](0.12.18.md) - nothing outside the plan is offered, a push hangs on its check, and a link needs its page in the commit
 - [0.12.17](0.12.17.md) - the plan is a page every session loads, a stop is written as a stop, and a gate holds each start to it
 - [0.12.16](0.12.16.md) - quick checks play first, a log carries its times, and nothing is added to a screen nobody designed
 - [0.12.15](0.12.15.md) - a world remembers what the player changed in it, a 3D model is measured against its reference, saves survive a synced folder, and a landing never costs another branch its long run
