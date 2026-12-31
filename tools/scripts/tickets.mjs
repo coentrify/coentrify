@@ -12,6 +12,7 @@ const PARENT_ID = `id: *(${PARENT_PREFIXES.join('|')})-[0-9]+`;
 const EMPTY = /^[\s`-]*$/;
 const LOG_DAY = /\b\d{4}-\d{2}-\d{2}(?=#\d{4}\b)/g;
 const LOG_ENTRY = /\b\d{4}-\d{2}-\d{2}#\d{4}\b/;
+const BEFORE_THE_TURN = /#0([0-3])/;
 export const GOES_NOW = 'What Goes Now';
 export const STARTS_NOT = 'What Does Not Start';
 const REST = /^the rest of the line\b/i;
@@ -35,6 +36,10 @@ export function git(...args) {
 }
 export const lines = (text) => text.split('\n').filter(Boolean);
 
+// A log entry as a text that sorts by time. The log's day turns at 04:00 (The DEV Day), so an hour before that is later than
+// every other hour under its date.
+export const momentOf = (entry = '') => entry.replace(BEFORE_THE_TURN, (_, hour) => `#${24 + Number(hour)}`);
+
 // What the Depends On of a page names.
 export const dependsOn = (text) => [...new Set(text.split(/^## Depends On[ \t]*$/m)[1]?.split(/^## /m)[0].match(ANY_ID) ?? [])];
 
@@ -48,8 +53,8 @@ export function ticketOf(text) {
   const done = text.split(/^## Done[ \t]*$/m)[1]?.split(/^## /m)[0] ?? '';
   const proof = done.split(/^### Proof[ \t]*$/m)[1]?.split(/^### /m)[0] ?? '';
   return id !== undefined && ID.test(id) && !PARENT.test(id)
-    ? { id, parent: field('parent') ?? field('story'), story: field('story') ?? field('parent'), epic: field('epic'), asks: field('asks')?.split(/[\s,]/)[0], answer: field('answer'), size: field('size'), go: field('go') !== undefined, aside: field('aside') !== undefined, agent: field('agent')?.split(/\s/)[0], priority: field('priority'), rework: field('rework'), read: field('read'), from: field('from'), askedOn: daysOf(text),
-        since: field('go') ?? '', isHeld: HELD.test(text), dependsOn: dependsOn(text), done: !EMPTY.test(proof), isWritten: !EMPTY.test(done.replace(HEADINGS, '')) }
+    ? { id, parent: field('parent') ?? field('story'), story: field('story') ?? field('parent'), epic: field('epic'), asks: field('asks')?.split(/[\s,]/)[0], answer: field('answer'), size: field('size'), go: field('go') !== undefined, aside: field('aside') !== undefined, agent: field('agent')?.split(/\s/)[0], priority: field('priority'), rework: field('rework'), coentrify: field('coentrify')?.replace(/['"]/g, ''), read: field('read'), from: field('from'), askedOn: daysOf(text),
+        since: momentOf(field('go')), isHeld: HELD.test(text), dependsOn: dependsOn(text), done: !EMPTY.test(proof), isWritten: !EMPTY.test(done.replace(HEADINGS, '')) }
     : undefined;
 }
 

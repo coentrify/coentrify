@@ -622,7 +622,7 @@ const ORDINARY = {
   'memory-gate': (root) => edit(root, `${docs}/notes.md`),
   'ready-work-gate': () => {
     const first = inLine(`${docs}/development`, config)[0]?.name;
-    return first && { args: ['hook'], input: { tool_name: 'Agent', tool_input: { description: 'builder-99', prompt: `Build ${first}. Start with git branch -m ${first.toLowerCase()}.` } } };
+    return first && { args: ['hook'], input: { tool_name: 'Agent', tool_input: { description: 'builder', prompt: `Build ${first}. Start with git branch -m ${first.toLowerCase()}.` } } };
   },
   'wait-gate': () => bash('git status'),
 };

@@ -29,7 +29,7 @@ function run(script) {
 }
 const next = () => run('next-work.mjs');
 const order = () => [...next().matchAll(/^\d+\. ([A-Z]+-\d+)/gm)].map((match) => match[1]);
-const launch = (prompt) => project.hook('ready-work-gate.mjs', JSON.stringify({ tool_input: { name: 'builder-9', prompt } }), 'hook');
+const launch = (prompt) => project.hook('ready-work-gate.mjs', JSON.stringify({ tool_input: { name: 'builder', prompt } }), 'hook');
 
 test('the go of an ask reaches every ticket under it, and a ticket waits on what is under it', () => {
   setUp({ 'FEAT-1': { go: GO }, 'FEAT-2': { parent: 'FEAT-1' }, 'FEAT-3': { parent: 'FEAT-2' }, 'FEAT-4': {} });

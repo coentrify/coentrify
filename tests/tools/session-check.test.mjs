@@ -1,7 +1,8 @@
 // The session check prints the name to set when the project adopts Name The Session After Its Project.
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,14 +38,15 @@ test('a project without the standard gets no name line', () => {
 });
 
 // The whole output of a check run with coentrify installed at a version, and npm's latest given.
-function checkInstalled(config, installed, latest) {
+function checkInstalled(config, installed, latest, input) {
   mkdirSync(join(root, 'node_modules', 'coentrify'), { recursive: true });
   writeFileSync(join(root, 'node_modules', 'coentrify', 'package.json'), JSON.stringify({ name: 'coentrify', version: installed }));
   writeFileSync(join(root, 'coentrify.json'), JSON.stringify(config));
-  const result = spawnSync(process.execPath, [BIN, 'check', '--latest', latest], { cwd: root, encoding: 'utf8' });
+  const result = spawnSync(process.execPath, [BIN, 'check', '--latest', latest], { cwd: root, encoding: 'utf8', input });
   assert.equal(result.status, 0);
   return result.stdout;
 }
+const HOOK = JSON.stringify({ hook_event_name: 'SessionStart', source: 'startup' });
 
 test('with update on automatic, a newer version on npm names the raise to it past the cache, with no other go', () => {
   const output = checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.5');
@@ -64,16 +66,16 @@ const git = (...args) => spawnSync('git', args, { cwd: root, encoding: 'utf8' })
 
 test('in git, a newer version on npm is named once, and the next newer one again', () => {
   git('init', '-q');
-  assert.match(checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.5'), /0\.7\.5 is out/);
-  assert.doesNotMatch(checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.5'), /coentrify:|Next step/);
-  assert.match(checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.6'), /0\.7\.6 is out/);
+  assert.match(checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.5', HOOK), /0\.7\.5 is out/);
+  assert.doesNotMatch(checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.5', HOOK), /coentrify:|Next step/);
+  assert.match(checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.6', HOOK), /0\.7\.6 is out/);
 });
 
 test('in git, an installed coentrify ahead of the project is named once', () => {
   git('init', '-q');
   mkdirSync(join(root, 'node_modules', 'coentrify', 'src', 'changelog'), { recursive: true });
-  assert.match(checkInstalled({ version: '0.7.0' }, '0.7.5', '0.7.5'), /coentrify\.json is at 0\.7\.0, and the installed coentrify is 0\.7\.5/);
-  assert.doesNotMatch(checkInstalled({ version: '0.7.0' }, '0.7.5', '0.7.5'), /coentrify:|Next step/);
+  assert.match(checkInstalled({ version: '0.7.0' }, '0.7.5', '0.7.5', HOOK), /coentrify\.json is at 0\.7\.0, and the installed coentrify is 0\.7\.5/);
+  assert.doesNotMatch(checkInstalled({ version: '0.7.0' }, '0.7.5', '0.7.5', HOOK), /coentrify:|Next step/);
 });
 
 test('outside git, every check names a newer version', () => {
@@ -117,4 +119,66 @@ test('on the flow, the main checkout is the conductor and reads The Flow', () =>
 
 test('off the tickets workflow, the session reads the simple workflow', () => {
   assert.match(roleIn(root, { workflow: 'simple' }), /simple workflow.*simple-workflow\/overview\.md$/);
+});
+
+// The check as a session's hook runs it, with the hook's JSON on standard input.
+function checkHooked(folder, input) {
+  const result = spawnSync(process.execPath, [BIN, 'check', '--latest', '0.7.5'], { cwd: folder, encoding: 'utf8', input: JSON.stringify({ hook_event_name: 'SessionStart', source: 'compact', ...input }) });
+  assert.equal(result.status, 0);
+  return result.stdout;
+}
+const recorded = () => existsSync(join(root, '.git', 'coentrify-announced'));
+
+// A project with a worktree, a newer version on npm, and a session whose records name the agents it started.
+function withWorktree(workflow = 'tickets') {
+  git('init', '-q');
+  git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'start');
+  const tree = join(root, 'tree');
+  git('worktree', 'add', '-q', tree);
+  for (const folder of [root, tree]) {
+    mkdirSync(join(folder, 'node_modules', 'coentrify'), { recursive: true });
+    writeFileSync(join(folder, 'node_modules', 'coentrify', 'package.json'), JSON.stringify({ name: 'coentrify', version: '0.7.0' }));
+    writeFileSync(join(folder, 'coentrify.json'), JSON.stringify({ version: '0.7.0', workflow, ...ADOPTED }));
+  }
+  return tree;
+}
+function sessionThatStarted(...descriptions) {
+  mkdirSync(join(root, 'session', 'subagents'), { recursive: true });
+  descriptions.forEach((description, index) => writeFileSync(join(root, 'session', 'subagents', `agent-${index}.meta.json`), JSON.stringify({ description })));
+  return join(root, 'session.jsonl');
+}
+
+test('inside an agent the check gives a builder\'s pages, names no version and no session, and writes nothing down', () => {
+  withWorktree();
+  const output = checkHooked(root, { agent_id: 'a1', agent_type: 'general-purpose', transcript_path: sessionThatStarted('builder-1 on the bell') });
+  assert.match(output, /inside an agent.*the-builder\.md.*building-a-ticket\.md/);
+  assert.doesNotMatch(output, /is out|conductor, and reads|Name this session/);
+  assert.ok(!recorded());
+  assert.match(checkHooked(root, {}), /0\.7\.5 is out[\s\S]*so it is the conductor/);
+  assert.ok(recorded());
+});
+
+test('a session that has started a builder is the conductor in a worktree too, and one that has not hears of no version', () => {
+  const tree = withWorktree();
+  const builder = checkHooked(tree, { transcript_path: sessionThatStarted('tester-1 for builder-1') });
+  assert.match(builder, /so it is a builder or a healer/);
+  assert.doesNotMatch(builder, /is out/);
+  assert.ok(!recorded());
+  const conductor = { transcript_path: sessionThatStarted('builder-1 on the bell') };
+  assert.match(checkHooked(tree, conductor), /0\.7\.5 is out[\s\S]*has started a builder, so it is the conductor.*the-conductor\.md/);
+  assert.doesNotMatch(checkHooked(tree, conductor), /is out/, 'named once');
+});
+
+test('on the simple workflow a session in a worktree hears of a version', () => {
+  assert.match(checkHooked(withWorktree('simple'), {}), /0\.7\.5 is out/);
+});
+
+test('a run by hand names a version each time, writes nothing down, and waits for no input', async () => {
+  withWorktree();
+  assert.match(checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.5'), /0\.7\.5 is out/);
+  assert.match(checkInstalled({ version: '0.7.0' }, '0.7.0', '0.7.5'), /0\.7\.5 is out/);
+  assert.ok(!recorded());
+  const open = spawn(process.execPath, [BIN, 'check', '--latest', '0.7.0'], { cwd: root, timeout: 8000 });
+  const [code] = await once(open, 'exit');
+  assert.equal(code, 0, 'an input that stays open and silent');
 });

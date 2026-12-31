@@ -33,7 +33,7 @@ function build(branch, pages, trunk = 'main') {
 }
 
 const launch = (input) => project.hook(SCRIPT, JSON.stringify({ tool_name: 'Agent', tool_input: input }), 'hook');
-const builder = (prompt = 'Build STORY-9.') => launch({ description: 'builder-4', prompt });
+const builder = (prompt = 'Build STORY-9.') => launch({ description: 'builder', prompt });
 
 function assertRefused(result, ...words) {
   assert.equal(result.status, REFUSED, result.output);

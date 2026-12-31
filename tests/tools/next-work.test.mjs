@@ -86,7 +86,7 @@ test('it says when nothing waits', () => {
   assert.match(next(), /nothing with its go waits/i);
 });
 
-const launch = (prompt) => project.hook('ready-work-gate.mjs', JSON.stringify({ tool_input: { description: 'builder-4', prompt } }), 'hook');
+const launch = (prompt) => project.hook('ready-work-gate.mjs', JSON.stringify({ tool_input: { description: 'builder', prompt } }), 'hook');
 const FOUR = { 'FEAT-1': { go: '2026-10-21#0900' }, 'FEAT-2': { go: '2026-10-22#0900' }, 'FEAT-3': { go: '2026-10-23#0900' }, 'FEAT-4': { go: '2026-10-25#0900' } };
 
 test('a builder starts on one of the first in line, and never on the newest ask because it is new', () => {
@@ -437,7 +437,8 @@ test('a builder starts on nothing outside the plan, on nothing it stops, and on 
   const outside = launch('Build FEAT-1.');
   assert.equal(outside.status, 2);
   assert.match(outside.output, /FEAT-1 is not in the plan.*DEBT-2.*priority: now/s);
-  for (const fine of ['DEBT-2', 'BUG-3', 'DEBT-4']) {
+  assert.equal(launch('Build DEBT-4.').status, 2, 'a page that names an agent starts nothing');
+  for (const fine of ['DEBT-2', 'BUG-3']) {
     assert.equal(launch(`Build ${fine}.`).status, 0, fine);
   }
   project.commit(plan(['The foundation: DEBT-2', 'The rest of the line']));

@@ -44,6 +44,8 @@ What must be observably true, from the user's side, for the work to count as don
 - A criterion states the rule for every case it covers, never one case alone.
 - No test kind, spec id or doc in a criterion.
 - No vague word ("properly", "where needed", "nice") without a measure.
+- A number an agent set, such as a time, a size or a count, says in its criterion what breaks when it is missed: "the suite ends within five minutes, where the runner stops it". Where nothing breaks, the criterion names what the number is for in place of the number.
+- The brief and any message to the director name such a number as the agent's own. A result that does what the number was for lands, and the rest is a ticket of its own or nothing.
 - A criterion that needs a measurement names one that settles in a single run. A measure not yet proven gets a spike first.
 - At least one criterion shows the change against today.
 - Every fact in the Current Situation and every ask in the Source has its criterion.

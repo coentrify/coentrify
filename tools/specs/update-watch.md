@@ -5,7 +5,7 @@ The base script of a hook that starts the update once a newer coentrify is out, 
 ## Parts
 
 - The Base Script - where a project wires it
-- Where It Runs - at the end of a turn, in the main checkout
+- Where It Runs - at the end of a turn, in the conductor's session
 - What It Does - the lookup, the refusal and the raise
 - The Check - the cases
 
@@ -17,7 +17,8 @@ The base script of a hook that starts the update once a newer coentrify is out, 
 ## Where It Runs
 
 - At the end of a turn, as a stop hook, where the app has one.
-- In the main checkout alone, the conductor's. A worktree passes silently and asks npm nothing.
+- In the conductor's session alone: one in the main checkout, or one that has started a builder, in any folder. The records the harness keeps beside the input's `transcript_path` say which agents a session started, each with its name and its description, and the first role either names tells a builder.
+- Any other worktree, and a turn inside an agent, which the input's `agent_id` names, pass silently and ask npm nothing.
 - On `update: automatic` alone. On `review`, offline and on a turn a stop hook refused already, the hook passes silently.
 
 ## What It Does
@@ -36,4 +37,5 @@ The base script of a hook that starts the update once a newer coentrify is out, 
 - A version the session check named already passes.
 - An installed coentrify newer than the project refuses with no raise.
 - Review, offline and a turn a stop hook refused pass silently.
-- A worktree passes silently, and asks npm nothing.
+- A worktree passes silently, and asks npm nothing, also where its session started a tester for a builder.
+- A worktree whose session started a builder is refused once for a newer version. A turn inside that builder passes.

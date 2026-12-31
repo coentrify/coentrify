@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // The Ready Work Gate: refuses the start of a builder while finished work waits to land, on no ticket with a go, on a
-// ticket that is not small, past the number of builders the project runs at once or ahead of what waits longer, as a Claude Code PreToolUse
-// hook (Ready Work Goes First, Building A Ticket, A Builder Starts On A Small Ticket, Agent Roles, What Is Built Next).
+// ticket that is not small, past the number of builders the project runs at once, under a number while a lower one is free or
+// ahead of what waits longer, as a Claude Code PreToolUse hook (Ready Work Goes First, Building A Ticket, A Builder Starts On
+// A Small Ticket, Agent Roles, What Is Built Next).
 //
 // usage: ready-work-gate.mjs        lists the branches that wait to land
 //        ready-work-gate.mjs hook   the hook, with its JSON on standard input
@@ -21,83 +22,84 @@
 // ticket, so the brief names that branch, and a ticket that still waits on another one is refused.
 // A launch is refused as well where its work stands further back in line than that number (What Is Built Next), and where
 // the plan, read from disk at each launch, leaves its work out or names it under What Does Not Start (The Plan Page).
+// A ticket whose page names an agent is held to it as well, since a start is never a builder that goes on.
+//
+// A message to a builder that has finished is a start too, read as one. A message to a builder at work is held for the tickets
+// it names whose branch does not exist yet and that no message to it named before, by their size, the plan and their place.
 import { existsSync, readFileSync } from 'node:fs';
+import { agentAt, isBuilder, newNameIn, numbersGiven, roleOf, wasTold } from './agents.mjs';
 import { isEntryPoint, isOnTickets } from './docs-checks.mjs';
 import { ticketIds } from './agent-field-reminder.mjs';
 import { Exit } from './exit.mjs';
 import { isFlow, landsFirst, namedIn, treeOf } from './flow.mjs';
 import { buildersAtWork, isNow, lineOf, list, placesOf, workOf } from './next-work.mjs';
-import { PARENT, STARTS_NOT, isFinished, isSmall, ticketsWith } from './tickets.mjs';
+import { PARENT, STARTS_NOT, begunOn, git, isFinished, isSmall, lines, ticketsWith } from './tickets.mjs';
 
 const REFUSED = 2;
 const PLAN_PAGE = '(The Plan Page)';
-const ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)(?:-\d+)?\b/i;
-const NUMBERED_ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)-\d+\b/i;
+const MESSAGE = 'SendMessage';
+const NUMBER = /\bbuilder-(\d+)\b/i;
 // A reason why a ticket is uncut, in a size with no quotes around it.
 const BARE_REASON = /^(?!(['"]).*\1).*\buncut:/i;
 
-// The matcher a project wires the hook under: the Agent tool, and the start of a session of its own.
-export const MATCHER = 'Agent|Task|mcp__.*(start_session|create_session)';
+// The matcher a project wires the hook under: the Agent tool, the start of a session of its own, and a message to an agent.
+export const MATCHER = 'Agent|Task|SendMessage|mcp__.*(start_session|create_session)';
 
 // The tickets a launch names, and those of each story it names, each once.
 function ticketsOf(named, folder) {
   return [...new Map(named.flatMap((id) => ticketsWith(`${PARENT.test(id) ? 'story' : 'id'}: ${id}`, folder)).map((ticket) => [ticket.id, ticket])).values()];
 }
 
-// Whether a launch starts a builder: the first role its name, its title or its description names, or the first
-// role with a number in its brief's first line where those name none.
-export function startsBuilder({ name, title, description, prompt }) {
-  const roles = [name, title, description].map((text) => String(text ?? '').match(ROLE)?.[1]);
-  const brief = String(prompt ?? '').trimStart().split('\n')[0].match(NUMBERED_ROLE)?.[1];
-  return [...roles, brief].find(Boolean)?.toLowerCase() === 'builder';
-}
-
 // A value the way the front matter takes it: in single quotes, or in double ones where it holds an apostrophe.
 const inQuotes = (value) => (value.includes("'") ? `"${value}"` : `'${value}'`);
+const nameOf = (number) => `builder-${number}`;
+const numberIn = (name) => Number(name.match(NUMBER)?.[1]) || undefined;
 
 function refuse(reason) {
   console.error(reason);
   throw new Exit(REFUSED);
 }
 
+// What a call gives a builder: the tickets it names, the number of its name, and, for a message, who it goes to and whether
+// that builder has finished. Nothing for a call that starts no builder and gives none any work.
+function callOf({ tool_name: tool, tool_input: input = {}, transcript_path: transcript }, folder) {
+  if (tool !== MESSAGE) {
+    const role = roleOf([input.name, input.title, input.description], input.prompt);
+    return isBuilder(role) ? { named: ticketIds(input), number: role.number, brief: input, isStart: true } : undefined;
+  }
+  const { to, summary, message } = input;
+  const agent = agentAt(to, transcript);
+  const named = ticketIds({ summary, message });
+  if (!isBuilder(agent) || named.length === 0) {
+    return undefined;
+  }
+  const newName = newNameIn(message);
+  const isOwn = (ticket) => (agent.id === undefined ? agent.number !== undefined && numberIn(ticket.agent ?? '') === agent.number : wasTold(agent, ticket.id));
+  const isAtWork = agent.isAtWork ?? ticketsWith('agent: *builder-[0-9]+.*', folder).some((ticket) => isOwn(ticket) && !isFinished(ticket, folder));
+  return { named, number: newName?.number ?? agent.number, brief: { message }, isStart: !isAtWork, isMessage: true, agent, isRenamed: newName !== undefined, isOwn };
+}
+
 // What the flow asks of a launch besides: nothing it builds still waits, and the branch says what is built on it.
-function refuseOnFlow(given, named, input) {
+function refuseOnFlow(given, { named, brief, isStart }) {
   const waits = given.filter(({ waitsOn }) => waitsOn.length > 0);
   if (waits.length > 0) {
     refuse(`${waits.map(({ id, waitsOn }) => `${id} waits on ${waitsOn.join(', ')}`).join('\n')}\nBuild what it waits on first: the work starts at the bottom (The Flow).`);
   }
-  const brief = Object.values(input).filter((value) => typeof value === 'string').join('\n');
-  if (!named.some((id) => new RegExp(`\\b${id.toLowerCase()}(?!\\d)`).test(brief))) {
+  const words = Object.values(brief).filter((value) => typeof value === 'string').join('\n');
+  if (isStart && !named.some((id) => new RegExp(`\\b${id.toLowerCase()}(?!\\d)`).test(words))) {
     refuse(`The brief names no branch, and who is at work is read off the branches. Have the builder start with \`git branch -m ${named[0].toLowerCase()}\` in its worktree (The Flow).`);
   }
 }
 
-function hook(config) {
-  const input = JSON.parse(readFileSync(0, 'utf8') || '{}').tool_input ?? {};
-  if (!startsBuilder(input)) {
-    return;
-  }
-  const folder = `${config.folders?.docs ?? 'docs'}/development`;
-  const named = ticketIds(input);
-  const found = landsFirst(config);
-  if (found.length > 0 && !found.some(({ tickets, stories }) => [...tickets, ...stories].some((id) => named.includes(id)))) {
-    refuse(
-      `Finished work waits to land, so no builder starts:\n${list(found)}\n` +
-        'Land it first, then start the builder. A branch that cannot land soon is set aside with ' +
-        '`aside: <reason>` in the front matter of its ticket on the trunk (Ready Work Goes First).',
-    );
-  }
-  const tree = isFlow(config) ? treeOf(folder) : undefined;
-  const given = (tree ? namedIn(tree, named) : ticketsOf(named, folder)).filter(({ go }) => go);
-  if (given.length === 0) {
-    refuse(
-      `${named.length > 0 ? `No ticket of ${named.join(', ')} is filed with its go` : 'The launch names no ticket'}, so no builder starts. ` +
-        'File the work as a ticket, give it the go the director gave, and name it in the brief (Building A Ticket).',
-    );
-  }
-  if (tree) {
-    refuseOnFlow(given, named, input);
-  }
+// Whether work on a ticket has begun on a branch, which is named after the ticket, its story or its ask, or holds a commit
+// made for it.
+function hasBranch({ id, story, line = [] }, config) {
+  const ids = [id, story, ...line].filter(Boolean).join('|');
+  const isOf = new RegExp(`(?:^|[^a-z0-9])(?:${ids})(?!\\d)`, 'i');
+  return begunOn(config).has(id) || lines(git('for-each-ref', '--format=%(refname:short)', 'refs/heads')).some((name) => isOf.test(name));
+}
+
+function refuseLarge(given, folder) {
   const large = given.filter((ticket) => !(ticket.isSmall ?? isSmall(ticket)) && !isFinished(ticket, folder));
   if (large.length > 0) {
     refuse(
@@ -113,24 +115,44 @@ function hook(config) {
         '(A Builder Starts On A Small Ticket)',
     );
   }
-  const most = placesOf(config);
-  const others = [...buildersAtWork(folder, config)].filter(([, tickets]) => !tickets.some((id) => given.some((ticket) => ticket.id === id)));
-  if (others.length >= most) {
-    refuse(
-      `${others.length} builders are at work, and the project runs ${most} at once:\n${others.map(([name, tickets]) => `- ${name}: ${tickets.join(', ')}`).join('\n')}\n` +
-        `Help one of them finish and land. ${tree ? 'The worktree of a builder that is gone is removed, and its branch stays.' : 'A builder that is gone is taken out of the `agent` field of its tickets, which then wait for a builder again.'} ` +
-        'Only the director raises `builders` in coentrify.json (Agent Roles, How Many).',
-    );
+}
+
+// Holds the number of a start's name: no other builder has it, and no lower one is free. Begun work keeps the name of its
+// builder, and a woken builder keeps its own while a ticket of its own is open.
+function refuseNumber(call, given, others, payload, config) {
+  const { number, isMessage, isRenamed, agent } = call;
+  if (number === undefined || given.some((ticket) => numberIn(ticket.agent ?? '') === number && (isMessage || hasBranch(ticket, config)))) {
+    return;
   }
-  const { line, says } = workOf(folder, config);
-  const stop = says.stopped.find(({ tickets }) => tickets.some((id) => given.some((ticket) => ticket.id === id)));
+  const { starting, said } = numbersGiven(payload, agent?.id);
+  const holder = others.find(([name]) => numberIn(name) === number);
+  const taken = new Set([...others.map(([name]) => numberIn(name)), ...starting]);
+  const maybe = new Set([...taken, ...said]);
+  let lowest = 1;
+  while (maybe.has(lowest)) {
+    lowest += 1;
+  }
+  // On the flow a worktree says that a builder is at work, and not under which name.
+  const nameless = others.filter(([name]) => numberIn(name) === undefined).length;
+  const lower = Array.from({ length: number - 1 }, (_, index) => index + 1).filter((one) => !maybe.has(one)).length;
+  if (!taken.has(number) && lower <= nameless) {
+    return;
+  }
+  const why = holder ? `${nameOf(number)} is at work on ${holder[1].join(', ')}.` : taken.has(number) ? `${nameOf(number)} is the name of another start in this turn.` : `${nameOf(number)} is no name to give while a lower number is free.`;
+  const how = isMessage ? `A builder whose work has landed takes a new name for its next ticket, said on the message's first line: "You are ${nameOf(lowest)} now."` : `Start it as ${nameOf(lowest)}.`;
+  refuse(`${why} The lowest free name is ${nameOf(lowest)}. ${isRenamed ? `Say "You are ${nameOf(lowest)} now." on the message's first line.` : how} A name is free again once the tickets that name it have landed, so its number says how many are at work (Agent Roles, Numbers).`);
+}
+
+function refuseOffPlan(given, { line, plan }, most, folder) {
+  const open = given.filter((ticket) => !isFinished(ticket, folder));
+  const [stop] = open.map((ticket) => plan.stopOf(ticket)).filter(Boolean);
   if (stop) {
     refuse(
-      `${given.map(({ id }) => id).filter((id) => stop.tickets.includes(id)).join(', ')} does not start: the plan says "${stop.name}" under ${STARTS_NOT}. ` +
+      `${open.filter((ticket) => plan.stopOf(ticket) === stop).map(({ id }) => id).join(', ')} does not start: the plan says "${stop.name}" under ${STARTS_NOT}. ` +
         `Only the director ends that. Words of the director later than the stop go into the ticket, as \`priority: now, <the log entry>\` ${PLAN_PAGE}.`,
     );
   }
-  const outside = given.map(({ id }) => id).filter((id) => says.outside.includes(id));
+  const outside = open.filter((ticket) => !plan.isIn(ticket)).map(({ id }) => id);
   if (outside.length > 0) {
     refuse(
       `${outside.join(', ')} is not in the plan, ${folder}/plan.md. In line there:\n${line.slice(0, most).map(lineOf).join('\n') || 'nothing that is ready'}\n` +
@@ -138,6 +160,9 @@ function hook(config) {
         `director asked for it now, in so many words, its ticket says \`priority: now, <the log entry>\` ${PLAN_PAGE}.`,
     );
   }
+}
+
+function refuseOutOfTurn(given, line, most) {
   const place = line.findIndex(({ tickets }) => tickets.some(({ id }) => given.some((ticket) => ticket.id === id)));
   const ahead = place > 0 && !isNow(line[place]) && line[place].part === undefined ? line.filter(({ part }) => part !== undefined) : [];
   if (ahead.length > 0) {
@@ -153,6 +178,78 @@ function hook(config) {
         'The newest ask waits its turn like any other. Where the director asked for it now, in so many words, its ticket says ' +
         '`priority: now, <the log entry>` (What Is Built Next).',
     );
+  }
+}
+
+// What a start alone is held to: no finished work waits to land, a ticket with its go and a free place. Returns the builders
+// its name is held against, or nothing for a woken builder that keeps its own.
+function refuseStart(call, given, tree, folder, config) {
+  const { named, isMessage, isRenamed, agent } = call;
+  const found = landsFirst(config);
+  if (found.length > 0 && !found.some(({ tickets, stories }) => [...tickets, ...stories].some((id) => named.includes(id)))) {
+    refuse(
+      `Finished work waits to land, so no builder starts:\n${list(found)}\n` +
+        'Land it first, then start the builder. A branch that cannot land soon is set aside with ' +
+        '`aside: <reason>` in the front matter of its ticket on the trunk (Ready Work Goes First).',
+    );
+  }
+  if (given.length === 0) {
+    refuse(
+      `${named.length > 0 ? `No ticket of ${named.join(', ')} is filed with its go` : 'The launch names no ticket'}, so no builder starts. ` +
+        'File the work as a ticket, give it the go the director gave, and name it in the brief (Building A Ticket).' +
+        (isMessage ? ' A message that only asks a finished builder something names no ticket.' : ''),
+    );
+  }
+  if (tree) {
+    refuseOnFlow(given, call);
+  }
+  refuseLarge(given, folder);
+  const most = placesOf(config);
+  const isGiven = ([, tickets]) => tickets.some((id) => given.some((ticket) => ticket.id === id));
+  const isOwn = ([name]) => isMessage && !isRenamed && agent.number !== undefined && numberIn(name) === agent.number;
+  const atWork = [...buildersAtWork(folder, config)];
+  const others = atWork.filter((builder) => !isGiven(builder) && !isOwn(builder));
+  if (others.length >= most) {
+    refuse(
+      `${others.length} builders are at work, and the project runs ${most} at once:\n${others.map(([name, tickets]) => `- ${name}: ${tickets.join(', ')}`).join('\n')}\n` +
+        `Help one of them finish and land. ${tree ? 'The worktree of a builder that is gone is removed, and its branch stays.' : 'A builder that is gone is taken out of the `agent` field of its tickets, which then wait for a builder again.'} ` +
+        'Only the director raises `builders` in coentrify.json (Agent Roles, How Many).',
+    );
+  }
+  return atWork.some(isOwn) ? undefined : others;
+}
+
+function hook(config) {
+  const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
+  const folder = `${config.folders?.docs ?? 'docs'}/development`;
+  const call = callOf(payload, folder);
+  if (call === undefined) {
+    return;
+  }
+  const { named, isStart, isMessage, isOwn } = call;
+  // A message on what has landed gives no work.
+  const filed = isMessage ? ticketsOf(named, folder) : [];
+  if (filed.length > 0 && filed.every((ticket) => isFinished(ticket, folder))) {
+    return;
+  }
+  const tree = isFlow(config) ? treeOf(folder) : undefined;
+  let given = (tree ? namedIn(tree, named) : ticketsOf(named, folder)).filter(({ go }) => go);
+  let others;
+  if (isStart) {
+    others = refuseStart(call, given, tree, folder, config);
+  } else {
+    given = given.filter((ticket) => !isFinished(ticket, folder) && !isOwn(ticket) && !hasBranch(ticket, config));
+    if (given.length === 0) {
+      return;
+    }
+    refuseLarge(given, folder);
+  }
+  const work = workOf(folder, config);
+  refuseOffPlan(given, work, placesOf(config), folder);
+  refuseOutOfTurn(given, work.line, placesOf(config));
+  // The name comes last, so nobody gives a start a new name and hears of the plan after that.
+  if (others !== undefined) {
+    refuseNumber(call, given, others, payload, config);
   }
 }
 

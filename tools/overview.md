@@ -40,7 +40,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Walk Replay](specs/walk-replay.md) - runs a thought walk's trace again on a world graph in code, a regression test of the part it walked
 - [Changelog Append](specs/changelog-append.md) - one line in a version's changelog, in a fixed shape
 - [Healing Append](specs/healing-append.md) - one entry in the healing log, in a fixed shape
-- [Commit Gate](specs/commit-gate.md) - refuses a commit, a tag or a push that does not hang on its check, a commit that follows a `git add` in the same command, and a `git stash`, autostash included
+- [Commit Gate](specs/commit-gate.md) - refuses a commit, a tag or a push that does not hang on its check, a commit that follows a `git add` in the same command, a `git stash`, autostash included, and an issue at the source created behind a search nobody has read
 - [Wait Gate](specs/wait-gate.md) - refuses a wait that never ends: a loop that polls a process by pattern, with `pgrep -f` or `ps | grep`, or waits on a file with no cap
 - [Room](specs/room.md) - starts a heavy command only while the computer has room for it, ends it with its caller, lists what plays, and refuses a heavy command started another way
 - [Lesson](specs/lesson.md) - writes what a piece of work taught in one form, and records the verdict of somebody who did not write it
@@ -54,7 +54,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Wiki Address Gate](specs/wiki-address-gate.md) - refuses a browser tool's call that would open the wiki by its `.local` name, and names its localhost address
 - [Wiki Link Check](specs/wiki-link-check.md) - refuses the end of a turn whose reply links the wiki by its localhost address where `wikiDomain` is set, and names its `.local` address
 - [Conductor Gate](specs/conductor-gate.md) - refuses an edit of the product from the main session, whose hands stay on the log, the lists and the landings
-- [Ready Work Gate](specs/ready-work-gate.md) - refuses the start of a builder while a finished branch waits to land, on no ticket with a go, on one that is not small past the number the project runs at once or ahead of what waits longer, or outside the plan, and lists what waits
+- [Ready Work Gate](specs/ready-work-gate.md) - refuses the start of a builder while a finished branch waits to land, on no ticket with a go, on one that is not small, past the number the project runs at once, under a name that is not the lowest free one, ahead of what waits longer or outside the plan, reads a message that gives a builder work the same way, and lists what waits
 - [Flow](specs/flow.md) - works out which tickets are ready on the flow, who is at work, and the one thing that waits for the director
 - [Next Work](specs/next-work.md) - prints the work that waits for a builder in the order it is built, by the plan and by facts in the tickets
 - [Agent Field Reminder](specs/agent-field-reminder.md) - reminds the conductor, right after a launch whose brief names a ticket, to write the started agent into each ticket's `agent` field

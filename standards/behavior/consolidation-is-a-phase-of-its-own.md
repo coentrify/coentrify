@@ -39,4 +39,5 @@ Parts brought together in passing leave one more variant beside the old ones. Do
 - [Project Lifecycle](project-lifecycle.md)
 - [UI Components First](../ui/ui-components-first.md)
 - [Converge Only Once Proven](../architecture/converge-only-once-proven.md)
+- [A Rework For Structure Names Its Number](../architecture/a-rework-for-structure-names-its-number.md)
 - [Quality Has A Number](quality-has-a-number.md)

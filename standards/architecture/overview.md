@@ -2,6 +2,7 @@
 
 The Architecture standards: patterns that cut across a codebase.
 
+- [A Rework For Structure Names Its Number](a-rework-for-structure-names-its-number.md) - a rework for a better structure counts what it improves, such as the largest circle of files that need each other, before the first step and at every one
 - [Adopt, Configure, Override](adopt-configure-override.md) - anything made for reuse comes in three layers: defaults that just work with no choices, configs to choose a flavor, overrides to customize. The default does everything relevant by itself and asks only what is the person's to decide
 - [App-Shield](app-shield.md) - five layers ui/app/data/core/config, one-way deps, all presentation in dumb ui components
 - [Architecture Craft Terms](architecture-craft-terms.md) - the established terms of the crafts the Architecture standards cover, such as defaults and configuration, feature gating, folder structure

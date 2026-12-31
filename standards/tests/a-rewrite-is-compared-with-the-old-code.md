@@ -6,6 +6,14 @@ Code that is written again and has to do the same, such as a system moved into a
 
 A comparison sees only the states its steps reach. Hundreds of thousands of random steps can all pass while the new code has merged two states the old one kept apart, because no step ever stopped halfway. Random amounts up to 10,000 hardly ever land on the 10 at which a discount starts, so a new code that starts it at 11 passes too.
 
+## What Is Held Exactly
+
+- Before the comparison is written, each result is sorted by whether its user can tell a difference.
+- A result the user acts on or notices, such as a price, a count or an hour, is held exactly.
+- A result that one of many would do for, such as a route or a layout, is held by what makes it good: a route arrives, breaks no limit and costs no more than the old one by a margin named beforehand.
+- Code whose only purpose is to copy a library's rounding or its order of ties shows that a result was sorted wrongly.
+- The reviewer asks of each criterion that says "the same as today": who would notice a difference?
+
 ## The Steps
 
 - Before the first run, each public function of the old code that changes its state is listed as a step of its own.
@@ -17,7 +25,7 @@ A comparison sees only the states its steps reach. Hundreds of thousands of rand
 ## The Run
 
 - Both versions take the same steps, drawn from a seed, so a difference can be played again.
-- What a caller can read is compared after every step, since two mistakes can cancel each other out by the end.
+- What a caller can read is compared after every step, each result as it was sorted, since two mistakes can cancel each other out by the end.
 - The run prints how often it took each step, and a listed step it never took fails the run.
 - A fault planted in the new code, such as half a move it ignores, turns the comparison red before a green one is believed ([Always Verify Before Reporting Done](../behavior/always-verify-before-reporting-done.md)).
 - Where a rule turns on a number, one planted fault moves its edge by the smallest step there is, such as 60 minutes to 59.
@@ -29,6 +37,7 @@ A comparison sees only the states its steps reach. Hundreds of thousands of rand
 
 ## Related
 
+- [A Rework For Structure Names Its Number](../architecture/a-rework-for-structure-names-its-number.md)
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)
 - [A Scripted Player Acts At A Person's Pace](a-scripted-player-acts-at-a-persons-pace.md)
 - [UI Refactor: Preserve, Don't Redesign](../ui/ui-refactor-preserve-dont-redesign.md)

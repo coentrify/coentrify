@@ -33,6 +33,8 @@ The base script that prints the work that waits for a builder in the order it is
 - Each place in line shows its part, such as `for: Paying works from start to finish`.
 - An item under What Does Not Start holds the tickets it names by an id, by their story, their epic or an ask above them, or by their type in code, such as `` `FEAT` ``, apart from those after "apart from". Held tickets are out of the line whatever the parts say, and listed under Does not start with the stop's name. A stop that names no id and no type is held by its reader alone.
 - `priority: now` passes the parts, and a stop only where the log entry it names is later than the stop's. A red trunk passes both.
+- A log entry is placed by the day that turns at 04:00, as the log is, so 00:30 is later than 23:00 under the same date ([The DEV Day](../../standards/records/the-dev-day.md)).
+- An update of coentrify stands before the parts, named or not, as `for: the update of coentrify`: a heal ticket whose `coentrify` field names a version newer than the project's, while `update` is `automatic`, the default. On `review`, and for a version the project has, the ticket is held like any other. A stop holds an update too.
 - A ticket at a builder goes on, whatever the plan says since.
 - Parts that name no log entry hold nothing, and the script says so. A page without the two headings, such as an older list of what is built, holds nothing either.
 - With fewer tickets of the plan in line than builder places free, the script names those to make ready: with no go, a Question or a To Refine, five at most. `--free` prints the same.
@@ -56,6 +58,7 @@ The base script that prints the work that waits for a builder in the order it is
 ## The Order
 
 - `priority: now` with the director's log entry, or with `main is red`.
+- The update of coentrify, on `update: automatic`.
 - The parts of the plan, in their order.
 - A story with a finished ticket.
 - The priority, medium where none is given.
@@ -77,6 +80,8 @@ The base script that prints the work that waits for a builder in the order it is
 - With the plan's one ticket at a builder and two others with their go, neither the line nor `--free` names the two, and both say that nothing of the plan is ready.
 - A stop on `FEAT` and an epic holds both out of the line although the parts name them, leaves in the ticket after "apart from", and holds with no parts written.
 - A `now` from a minute before the stop stays out, and one from a minute after it comes in, as does a red trunk.
+- A `now` from 00:30 is later than a stop from 23:00 under the same date, and one from 16:55 is no later than a stop from 00:10. A go from 00:30 stands after one from 23:00.
+- With the project at 0.12.9, a heal ticket with `coentrify: 0.13.0` comes first beside a plan that leaves it out, with `update` left out or on `automatic`. On `review`, for a project at 0.13.0 or past it, and on a feature, the field changes nothing. A stop on `HEAL` holds it.
 - On the flow a part that names an ask reaches each ticket under it, and so does a stop.
 - A bug comes before a feature with the same go, and a story another one waits on before one nobody waits on.
 - Of two tickets of one priority, the one asked for on three days comes before the older one asked for once, and after one of high priority.

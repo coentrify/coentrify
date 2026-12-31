@@ -25,9 +25,9 @@ function setUp({ version = '1.0.0', installed = '1.0.0', update = 'automatic' } 
 
 const calls = () => (existsSync(join(project.root, 'npm.log')) ? readFileSync(join(project.root, 'npm.log'), 'utf8').trim().split('\n') : []);
 
-function stop(latest, { folder = '.', active = false } = {}) {
+function stop(latest, { folder = '.', active = false, ...input } = {}) {
   const variables = { PATH: `${join(project.root, 'bin')}:${process.env.PATH}`, NPM_LOG: join(project.root, 'npm.log'), FAKE_LATEST: latest };
-  return project.withinIn(folder, variables, 'update-watch.mjs', JSON.stringify({ stop_hook_active: active }));
+  return project.withinIn(folder, variables, 'update-watch.mjs', JSON.stringify({ stop_hook_active: active, ...input }));
 }
 
 test('the lookup goes past npm\'s cache, and npm is asked once within the hour', () => {
@@ -87,4 +87,18 @@ test('a worktree passes silently, and asks npm nothing', () => {
   const result = stop('1.2.0', { folder: 'tree' });
   assert.deepEqual([result.status, result.output], [0, '']);
   assert.deepEqual(calls(), []);
+});
+
+test('a conductor in a worktree hears of the version once, known by the builder it started', () => {
+  setUp();
+  project.write('.gitignore', 'node_modules\nbin\nnpm.log\n').commit({ 'coentrify.json': JSON.stringify({ version: '1.0.0', workflow: 'tickets' }) });
+  project.git('worktree', 'add', '-q', 'tree');
+  project.write('tree/node_modules/coentrify/package.json', JSON.stringify({ name: 'coentrify', version: '1.0.0' }));
+  const inTree = { folder: 'tree', transcript_path: join(project.root, '.git/session.jsonl') };
+  project.write('.git/session/subagents/agent-a.meta.json', JSON.stringify({ description: 'tester-1 for builder-1' }));
+  assert.deepEqual([stop('1.2.0', inTree).status, calls().length], [0, 0], 'a tester alone makes no conductor');
+  project.write('.git/session/subagents/agent-b.meta.json', JSON.stringify({ description: 'builder-1 on the bell' }));
+  assert.equal(stop('1.2.0', { ...inTree, agent_id: 'b' }).status, 0, 'inside the agent itself');
+  assert.equal(stop('1.2.0', inTree).status, 2);
+  assert.equal(stop('1.2.0', inTree).status, 0);
 });

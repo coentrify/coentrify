@@ -40,6 +40,12 @@ const HOUR = 60 * 60 * 1000;
 const ANNOUNCED = 'coentrify-announced';
 const TICKETS = 'tickets';
 const FLOW = 'flow';
+// How long the check waits for a hook's input before it counts as run by hand.
+const PATIENCE = 1000;
+const TRANSCRIPT = /\.jsonl$/;
+const RECORD = /^agent-.+\.meta\.json$/;
+const ROLE = /\b(builder|tester|designer|scout|healer|docs-agent|reviewer|conductor)(?:-\d+)?\b/i;
+const BUILDER = 'builder';
 const GO = "The director's words carry the go. Where they did not ask for a part of the step, such as the install, ask the director first.";
 
 // The banner, the full one for a first setup, then the instruction from Greet itself, so the two never drift.
@@ -102,14 +108,74 @@ function clock(args) {
   return index === -1 ? new Date() : new Date(args[index + 1]);
 }
 
-function check(args) {
+// The JSON a session's hook hands over on standard input, or nothing for a run by hand, whose input may stay open and silent.
+function hookInput() {
+  if (process.stdin.isTTY) {
+    return undefined;
+  }
+  return new Promise((resolve) => {
+    let text = '';
+    const read = () => {
+      try {
+        const input = JSON.parse(text);
+        return typeof input?.hook_event_name === 'string' ? input : undefined;
+      } catch {
+        return undefined;
+      }
+    };
+    const end = () => {
+      clearTimeout(timer);
+      process.stdin.destroy();
+      resolve(read());
+    };
+    const timer = setTimeout(end, PATIENCE);
+    process.stdin.setEncoding('utf8').on('end', end).on('error', end).on('data', (piece) => {
+      text += piece;
+      if (read() !== undefined) {
+        end();
+      }
+    });
+  });
+}
+
+// Whether the session has started a builder, which makes it the conductor in any folder: the harness keeps a record of
+// each agent beside the session's transcript. The base scripts read the same in agents.mjs, which this file cannot
+// import, since it runs before anything is known to be installed.
+function hasStartedBuilder({ transcript_path: transcript = '' }) {
+  const folder = join(transcript.replace(TRANSCRIPT, ''), 'subagents');
+  return TRANSCRIPT.test(transcript) && existsSync(folder) && readdirSync(folder).some((file) => {
+    if (!RECORD.test(file)) {
+      return false;
+    }
+    try {
+      const { name, description } = readJson(join(folder, file));
+      return [name, description].map((text) => String(text ?? '').match(ROLE)?.[1]).find(Boolean)?.toLowerCase() === BUILDER;
+    } catch {
+      // A record still being written says nothing yet.
+      return false;
+    }
+  });
+}
+
+// The place a check runs in: inside an agent, in the main checkout or in another worktree, and whether by hand.
+function placeOf(input) {
+  const [own, common] = [gitPath('--git-dir'), gitPath('--git-common-dir')];
+  return { isByHand: input === undefined, isInAgent: input?.agent_id !== undefined, isMain: own === null || own === common, isConductor: input !== undefined && hasStartedBuilder(input) };
+}
+
+async function check(args) {
   if (!existsSync(CONFIG)) {
     console.log(`coentrify: no ${CONFIG} here. Set the project up with npx coentrify.`);
     return;
   }
   const config = readJson(CONFIG);
-  checkVersion(config, args);
-  console.log(role(config));
+  const place = placeOf(await hookInput());
+  if (place.isInAgent) {
+    console.log(role(config, place));
+    return;
+  }
+  checkVersion(config, args, place);
+  console.log(role(config, place));
   if (Object.values(config.modules ?? {}).some((standards) => SESSION_NAME_STANDARD in standards)) {
     console.log(
       `Name this session: <project> - ${sessionDay(clock(args))}, with the project's display name for <project>, by Name The Session After Its Project, ${SOURCE}/standards/behavior/${SESSION_NAME_STANDARD}.md`,
@@ -130,26 +196,29 @@ function page(config, module, name) {
   return existsSync(own) ? own : `${SOURCE}/standards/${module}/${name}.md`;
 }
 
+const hasRoles = ({ workflow }) => workflow === TICKETS || workflow === FLOW;
+
 // The session's role and the pages it reads before its first reply, by the workflow. On the tickets workflow and the flow,
-// the main checkout holds the conductor, and another worktree a builder or a healer.
-function role(config) {
+// a session that has started a builder is the conductor, and so is one in the main checkout. Another worktree holds a
+// builder or a healer, and so does an agent, whose hooks run in the folder of the session that started it.
+function role(config, { isInAgent, isMain, isConductor }) {
   const workflow = (name) => page(config, 'tickets-workflow', name);
   const isFlow = config.workflow === FLOW;
-  if (config.workflow !== TICKETS && !isFlow) {
+  if (!hasRoles(config)) {
     return `This session works by the simple workflow, and reads its overview before its first reply: ${page(config, 'simple-workflow', 'overview')}`;
   }
-  const [own, common] = [gitPath('--git-dir'), gitPath('--git-common-dir')];
-  if (own !== null && own !== common) {
-    return `This session runs in a worktree, so it is a builder or a healer, and reads before its first reply The Builder, ${workflow('the-builder')}, and Building A Ticket, ${workflow('building-a-ticket')}${isFlow ? `, after The Flow, ${page(config, 'flow', 'the-flow')}` : ''}`;
+  if (isInAgent || (!isMain && !isConductor)) {
+    const why = isInAgent ? 'This check ran inside an agent, so its reader is a builder or a healer' : 'This session runs in a worktree, so it is a builder or a healer';
+    return `${why}, and reads before its first reply The Builder, ${workflow('the-builder')}, and Building A Ticket, ${workflow('building-a-ticket')}${isFlow ? `, after The Flow, ${page(config, 'flow', 'the-flow')}` : ''}`;
   }
-  return `This session runs in the main checkout, so it is the conductor, and reads before its first reply The Conductor, ${workflow('the-conductor')}, and ${isFlow ? `The Flow, ${page(config, 'flow', 'the-flow')}` : `the Work Workflow, ${workflow('work-workflow')}`}`;
+  return `This session ${isMain ? 'runs in the main checkout' : 'has started a builder'}, so it is the conductor, and reads before its first reply The Conductor, ${workflow('the-conductor')}, and ${isFlow ? `The Flow, ${page(config, 'flow', 'the-flow')}` : `the Work Workflow, ${workflow('work-workflow')}`}`;
 }
 
-// Whether a newer version is news: a check names each newer version once, and keeps it in the git common dir,
-// shared by every worktree. Outside git, every check names it.
-function announce(version) {
+// Whether a newer version is news: a session's check names each newer version once, and keeps it in the git common dir,
+// shared by every worktree. A check run by hand names it each time and keeps nothing, and so does one outside git.
+function announce(version, { isByHand }) {
   const common = gitPath('--git-common-dir');
-  if (common === null) {
+  if (common === null || isByHand) {
     return true;
   }
   const file = join(common, ANNOUNCED);
@@ -160,10 +229,14 @@ function announce(version) {
   return true;
 }
 
-function checkVersion(config, args) {
+function checkVersion(config, args, place) {
   if (!existsSync(INSTALLED_MANIFEST)) {
     const declared = existsSync(PROJECT_MANIFEST) && PACKAGE in (readJson(PROJECT_MANIFEST).devDependencies ?? {});
     console.log(`coentrify: the project uses coentrify, and it is not installed. Install it with ${declared ? DEPENDENCIES_INSTALL : INSTALL}.`);
+    return;
+  }
+  // A version is the conductor's to hear, and a session of a builder's own leaves it alone.
+  if (hasRoles(config) && !place.isMain && !place.isConductor && !place.isByHand) {
     return;
   }
   const { version: project, update = AUTOMATIC } = config;
@@ -171,7 +244,7 @@ function checkVersion(config, args) {
   if (typeof project !== 'string') {
     console.log(`coentrify: ${CONFIG} has no version. Next step: ${UPDATE_STEP}`);
   } else if (compare(installed, project) > 0) {
-    if (!announce(installed)) {
+    if (!announce(installed, place)) {
       return;
     }
     console.log(`coentrify: ${CONFIG} is at ${project}, and the installed coentrify is ${installed}.`);
@@ -182,7 +255,7 @@ function checkVersion(config, args) {
     console.log(`coentrify: ${CONFIG} is at ${project}, ahead of the installed coentrify ${installed}. Install it with ${INSTALL}@${project}.`);
   } else {
     const latest = latestVersion(args);
-    if (latest && compare(latest, installed) > 0 && announce(latest)) {
+    if (latest && compare(latest, installed) > 0 && announce(latest, place)) {
       console.log(`coentrify: ${latest} is out, and the project and the installed coentrify are at ${installed}.`);
       console.log(update === AUTOMATIC ? RAISE_STEP(latest) : RAISE_REVIEW_STEP(latest));
     }
@@ -221,4 +294,4 @@ if (run === undefined) {
   console.error(USAGE);
   process.exit(1);
 }
-run(command === GAME ? args.slice(1).join(' ') : command === 'check' ? args.slice(1) : extracting ? args.slice(2).join(' ') : undefined);
+await run(command === GAME ? args.slice(1).join(' ') : command === 'check' ? args.slice(1) : extracting ? args.slice(2).join(' ') : undefined);

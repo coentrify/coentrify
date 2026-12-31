@@ -19,7 +19,8 @@ What one project learns reaches every project. Only the source sees whether a se
 - A draft opens with its state, `Waits for the director's look`, `Filed` with its link, `Dropped` or `Not filed`, which a hygiene check holds, then a `Title:` line, Trigger, Proposal and Check. The decisions link the draft while it waits, so a claim without a draft fails the link check.
 - A change to a module with a source of its own is filed with coentrify only when it is generic, as an addition of the module or the standard that coentrify lacks.
 - An issue holds one point, so issues close one by one.
-- Before filing, search the open issues.
+- Before filing, the open issues and the installed standards are both searched for the point. Both answers are read before the issue is created, in a command of its own, which the Commit Gate holds ([Commit Gate](../../tools/specs/commit-gate.md#an-issue-at-the-source)).
+- An issue on a rule that a page holds already names the page and says what the page misses.
 - A point that adds to a filed issue gets a new issue of its own, which links the filed one.
 - A point filed already in full gets no new issue. A comment on the filed one says that it was met again, and how, which is the second case the source looks for.
 - A trigger is a mistake that got through and that another project could make too, and one time is enough. The issue says how often it was seen. A rule a project keeps for itself is no trigger on its own.

@@ -138,14 +138,19 @@ The entry point also says to read the Core Rules and the plan again after a comp
 
 ### The Session Check
 
-Every session runs `coentrify check` at its start and after a compaction. The check says when `coentrify.json` is behind the installed coentrify, and what changed in between, and when npm has a newer coentrify than the one installed, and it never blocks. The check names each newer version once, and keeps the version it named in the git common dir, which every worktree shares.
+Every session runs `coentrify check` at its start and after a compaction. The check says when `coentrify.json` is behind the installed coentrify, and what changed in between, and when npm has a newer coentrify than the one installed, and it never blocks. The check names each newer version once, to the conductor, and keeps the version it named in the git common dir, which every worktree shares. A check run by hand names the version each time and keeps nothing.
 
 The check then names the session's role and the pages the session reads before its first reply. On the tickets workflow, a session in the main checkout is the conductor and reads [The Conductor](standards/tickets-workflow/the-conductor.md) and the [Work Workflow](standards/tickets-workflow/work-workflow.md), and a session in another worktree is a builder or a healer and reads [The Builder](standards/tickets-workflow/the-builder.md) and [Building A Ticket](standards/tickets-workflow/building-a-ticket.md). On the flow both read [The Flow](standards/flow/the-flow.md) beside their own page. On the simple workflow, the session reads the [Simple Workflow](standards/simple-workflow/overview.md) overview.
+
+A hook hands the check its input on standard input, and the check reads two things from it:
+
+- An `agent_id` says that the hook fired inside an agent, such as after a builder's compaction, which runs the hooks of the session that started it, in that session's folder. The check then gives a builder's pages, names no version and no session name, and keeps nothing.
+- The records the harness keeps beside `transcript_path` say which agents the session started. A session that has started a builder is the conductor in a worktree too, and one that has not hears of no version there.
 
 Where the project adopts [Name The Session After Its Project](standards/behavior/name-the-session-after-its-project.md), the check's last line gives the session's name, and the agent sets it. With `update` on `automatic`, the director's setting, the agent then raises coentrify where npm has a newer one, to the version the check names, past npm's cache, and brings the project up to date at once ([Commands](commands.md#coentrify-update)).
 
 - Where the agent has a session start hook, such as Claude Code, the hook runs on `startup` and on `compact`, never on a resume, and runs the check through the project's npm scripts ([Thin Wrappers In CI And Hooks](standards/scripts/thin-wrappers-in-ci-and-hooks.md)).
-- A long session meets neither a start nor a compaction for days. Where the agent has a stop hook, the Update Watch, a base script in the [tools](tools/overview.md), asks npm at most once an hour in the main checkout, and starts the update on `automatic` once a newer coentrify is out, wired for Claude Code as a `Stop` hook in `.claude/settings.json`.
+- A long session meets neither a start nor a compaction for days. Where the agent has a stop hook, the Update Watch, a base script in the [tools](tools/overview.md), asks npm at most once an hour in the conductor's session, and starts the update on `automatic` once a newer coentrify is out, wired for Claude Code as a `Stop` hook in `.claude/settings.json`.
 - Elsewhere, the entry point asks for the check at the start of a session, and for the session's name it prints.
 - A session that starts without `node_modules`, such as one in a fresh cloud container, runs `npm install` first, and the entry point says so.
 

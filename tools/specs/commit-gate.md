@@ -11,7 +11,7 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 ## Where It Runs
 
 - Before every shell command an agent runs, where the agent's app supports such a hook.
-- The hook reads the command, and for a commit or a tag the transcript its input names, and refuses with a message that says what to do instead.
+- The hook reads the command, and for a commit, a tag or an issue at the source the transcript its input names, and refuses with a message that says what to do instead.
 
 ## What It Does
 
@@ -31,6 +31,13 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 - For the stash the hook reads the simple commands the command runs, a shell's `-c` script, an `eval`, a command substitution and a heredoc a shell runs included, and refuses one whose program is `git`, past its global options and a wrapper such as `env`, with `stash` as its subcommand.
 - A command that only names a stash runs none, so an `echo`, a `grep` pattern, a commit message and a heredoc no shell runs pass.
 - The refusal names Parallel Agents and the fix: `git show <rev>:<path>` for a file, `git worktree add <scratch folder> <rev>` for a whole state, removed after.
+
+## An Issue At The Source
+
+- An issue at the source that `coentrify.json` names is public the moment it is created, so what was searched before it has to be read first ([File A Change With Coentrify](../../standards/behavior/file-a-change-with-coentrify.md)).
+- The hook refuses a command that creates one after any other command, by `gh issue create` or by a `gh api` call that sends something to the source's `issues`. A `cd`, a variable set and another such issue before it pass, and so does what feeds the command through a pipe or a substitution.
+- The hook refuses such a command sent in one batch after any other call, one that only reads included.
+- An issue elsewhere, a list of issues and a comment on one pass.
 
 ## Autostash
 
@@ -70,4 +77,5 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 - `git rebase main`, `git rebase --autostash --no-autostash main`, `git -c rebase.autoStash=false rebase main`, `git config --get rebase.autostash`, `git config get rebase.autostash`, `git config --unset rebase.autostash`, `git config --unset-all rebase.autostash true`, `git config rebase.autostash false`, `echo git rebase --autostash` and a commit message that names it pass.
 - In a checkout with `rebase.autoStash` on, `git rebase main` and `git pull` refuse, while `git merge side`, `--no-autostash`, `-c rebase.autostash=false` and `git rebase --continue` pass. With `merge.autostash` on too, `git merge side` refuses and `git merge --abort` passes.
 - The checkout's config is read in the input's `cwd`, and in a folder `-C` names.
+- With `source` at `acme/rules`: `grep -rn lamp standards; gh issue create -R acme/rules -t x`, the same after `&&` or a new line, and `ls; gh api repos/acme/rules/issues -f title=x` refuse, and so does the creation alone in one batch after a search. The creation alone, after a `cd docs &&` or with its body from a pipe, passes. So do an issue at `acme/shop`, `gh issue list` and a comment by `gh api`, each after a search.
 - `git stash list`, `git stash show -p`, `echo git stash`, `grep -rn "git stash" docs`, `git commit -m "no git stash"`, a commit message in a heredoc that names it, and `gh issue create --body "$(cat <<'EOF' ... EOF)"` naming it pass.

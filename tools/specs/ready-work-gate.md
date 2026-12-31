@@ -1,10 +1,10 @@
 # Ready Work Gate
 
-The base script of a hook that refuses the start of a builder while finished work waits to land, on no ticket with a go, on a ticket that is not small, past the number the project runs at once or ahead of what waits longer, and its spec ([Ready Work Goes First](../../standards/tickets-workflow/ready-work-goes-first.md), [A Builder Starts On A Small Ticket](../../standards/tickets-workflow/a-builder-starts-on-a-small-ticket.md)).
+The base script of a hook that refuses the start of a builder while finished work waits to land, on no ticket with a go, on a ticket that is not small, past the number the project runs at once, under a name that is not the lowest free one or ahead of what waits longer, and its spec ([Ready Work Goes First](../../standards/tickets-workflow/ready-work-goes-first.md), [A Builder Starts On A Small Ticket](../../standards/tickets-workflow/a-builder-starts-on-a-small-ticket.md)).
 
 ## The Base Script
 
-- `tools/scripts/ready-work-gate.mjs` in the installed package is the hook for Claude Code. A project on the tickets workflow wires it in `.claude/settings.json` as a `PreToolUse` hook on the matcher `Agent|Task|mcp__.*(start_session|create_session)`, which takes the Agent tool and the start of a session of its own, that runs `node node_modules/coentrify/src/tools/scripts/ready-work-gate.mjs hook`.
+- `tools/scripts/ready-work-gate.mjs` in the installed package is the hook for Claude Code. A project on the tickets workflow wires it in `.claude/settings.json` as a `PreToolUse` hook on the matcher `Agent|Task|SendMessage|mcp__.*(start_session|create_session)`, which takes the Agent tool, a message to an agent and the start of a session of its own, that runs `node node_modules/coentrify/src/tools/scripts/ready-work-gate.mjs hook`.
 - Run by hand with no argument, the script lists each branch that waits, with its finished tickets.
 - Another app builds the hook from this spec, and a project that needs a hook of its own marks `ready-work-gate` as `customized` under `checks` in `coentrify.json`.
 - The cases under The Check run against the base script in coentrify's own tests.
@@ -25,6 +25,14 @@ The base script of a hook that refuses the start of a builder while finished wor
 - A builder whose launch names a waiting ticket or its story starts, since the work it is for is the work that waits.
 - The refusal names each waiting branch with its tickets, and both ways on: land the branch, or set it aside.
 
+## Which Messages
+
+- A message can give a builder work, so the gate reads messages too. The agent a message goes to is looked up by its id or its name in the records the harness keeps beside the session's transcript, which also say whether an agent has finished. A session of its own is read by its title, and is at work while an open ticket names it.
+- A message to a builder that has finished is a start, held to everything a start is.
+- A message to a builder at work is held for each ticket it names that has its go, no branch and no earlier message to that builder, the brief included: by its size, the plan and its place in line. Every other ticket passes, since the builder is on it.
+- A branch is a ticket's where its name holds the id of the ticket, its story or an ask above it, or where a commit on it is made for the ticket.
+- A message to anyone but a builder, one that names no ticket and one whose tickets are all finished pass, so a builder can be asked about what it made. A message that only asks something else leaves the ticket's id out.
+
 ## Which Tickets
 
 - A builder's launch names a ticket with its go, or a story with such a ticket, in an id such as `FEAT-12`. A launch that names none refuses, and so does one whose tickets are not filed or have no go.
@@ -36,6 +44,16 @@ The base script of a hook that refuses the start of a builder while finished wor
 - A launch refuses once as many are at work as `builders` in `coentrify.json` says, 3 by default.
 - A builder whose own ticket the launch names is not counted, since the launch takes that ticket over.
 - The refusal names each builder with its tickets. A builder that is gone is taken out of the field, so its tickets wait for a builder again, and only the director raises `builders`.
+
+## Whose Name
+
+- A builder's start under a number refuses while a lower number is free, or while an open ticket of another start names it, and gives the lowest free name ([Agent Roles](../../standards/tickets-workflow/agent-roles.md#numbers)). A start with no number passes.
+- The name is judged last, so a start refused for its name alone starts under the one given.
+- A number counts as taken by the `agent` field of an open ticket, by a start in the same batch and by the record of a builder at work, so a second builder can start before the first one's ticket is written. The record alone refuses no start under its number, since an agent that was stopped can look at work.
+- A start that takes over a ticket with a branch keeps the name on its page.
+- A message to a finished builder counts as a start under the builder's name, or under the one its first line gives, "You are builder-1 now." The builder keeps its own name while a ticket of its own is open.
+- On the flow a worktree says that a builder is at work and not under which name, so each one leaves room for one lower number.
+- Only a builder's number is held, since the tickets name no tester and no scout. A commit that writes the `agent` field is not held to it: a lower number can fall free between a right start and that commit.
 
 ## Whose Turn
 
@@ -49,7 +67,8 @@ The base script of a hook that refuses the start of a builder while finished wor
 - Work outside the plan refuses. The refusal names the page, the first in line, and the ways on: that work, more of the plan made ready, a plan changed in the same turn where the director put this first, or `priority: now, <the log entry>`.
 - Work a stop holds refuses with the stop's name, and says that the director alone ends it.
 - Work in the rest of the line refuses while work of a part before it is in line. A builder that has started leaves the line once the `agent` field of its ticket says so.
-- Work a builder already holds passes.
+- A ticket whose page names an agent is held like any other, since a start is never a builder that goes on. Next Work leaves such a ticket out of its line.
+- An update of coentrify passes the parts on `update: automatic`, and no stop ([Next Work](next-work.md#the-plan)).
 
 ## Which Sizes
 
@@ -73,7 +92,7 @@ The base script of a hook that refuses the start of a builder while finished wor
 - `tester-2 for builder-1`, `healer-3` and a search whose brief mentions a builder start. A session titled `Shop - dec 27 - builder-2` is refused.
 - A project whose trunk is `dev` is read against `dev`, and a promoted branch never waits.
 - The answer is the same from a worktree, the finished branch's own included.
-- With a plan that names one ticket, a builder on another refuses, naming both. A builder on the plan's ticket, on a red trunk and on a ticket another builder left start.
+- With a plan that names one ticket, a builder on another refuses, naming both. A builder on the plan's ticket and on a red trunk start. A builder on a ticket outside the plan, or on one a stop holds, refuses with its `agent` field empty and with it filled.
 - With "The rest of the line" after that ticket, other work refuses until the ticket's page names its agent, and starts then. With a stop on its type, the same work refuses and the stop is named.
 - A small ticket starts. A medium one, a large one and one with no size are refused, each named with its size.
 - `'large, uncut: every page changes at once'` and `small, was medium` start, and `'large, uncut:'` does not.
@@ -89,6 +108,12 @@ The base script of a hook that refuses the start of a builder while finished wor
 - Of four tickets, the one with the newest go refuses, naming the three before it, and starts once it says `priority: now` with its log entry.
 - Where `builders` is 1, only the first in line starts.
 - A ticket whose builder is gone is taken over wherever it stands.
+- With nobody at work, `builder-70` refuses and names `builder-1`. With `builder-1` on an open ticket, `builder-2` starts, and `builder-1` and `builder-3` refuse. Once that ticket is finished, `builder-1` starts again.
+- `builder-70`, written on its ticket before the start, refuses, and starts once the ticket has a branch.
+- `builder-2` starts beside `builder-1` in one batch, and while the record of `builder-1` says that it is at work. Once that one has finished, `builder-2` refuses.
+- A message with a ticket outside the plan refuses to a builder that has finished, and passes where it names a landed ticket, no ticket, or goes to a tester or the conductor.
+- To a builder at work, the same message passes for the ticket of its brief and for one whose branch stands, and refuses for a third.
+- A message that wakes `builder-5` for a new ticket refuses, names `builder-1`, and passes with "You are builder-1 now." on its first line. `builder-3` is woken for its own open ticket under its name.
 - Another workflow, and a trunk that does not exist, refuse nothing.
 
 ## Related

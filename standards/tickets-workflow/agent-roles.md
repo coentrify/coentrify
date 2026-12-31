@@ -53,6 +53,9 @@ A role is what an agent knows, what it may decide and whom it answers to. "You a
 - An agent's name is its role and a number, such as `builder-3`, which the conductor gives as it starts the agent.
 - A new builder, docs agent, scout, designer or tester takes the lowest number of its role that no live session or running subagent holds, so the number of an archived session or an ended subagent serves again and names stay short.
 - A number is never the count of the day's agents plus one.
+- A builder's number is held while the `agent` field of an open ticket names it. The Ready Work Gate refuses a start under a held number, or under one with a lower number free, and names the lowest free one ([Ready Work Gate](../../tools/specs/ready-work-gate.md#whose-name)).
+- A builder that takes over begun work keeps the name of that work.
+- An agent whose work has landed takes a new name with its next ticket, and the message that wakes it says so on its first line: "You are builder-1 now."
 - A ticket's `agent` field holds the name the agent had while it worked the ticket, and the ticket tells a name used again apart.
 - An agent's session takes the agent's name as its topic ([Name The Session After Its Project](../behavior/name-the-session-after-its-project.md)).
 

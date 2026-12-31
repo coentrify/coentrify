@@ -18,8 +18,10 @@
 // last of --autostash and --no-autostash deciding, rebase.autoStash or merge.autoStash turned on by -c or
 // --config-env, a git config that sets either key to anything but a false value, and a rebase, pull or merge in
 // a checkout whose config turns either key on, unless it passes --no-autostash or -c with the key false. A
-// rebase's or a merge's --continue, --abort, --skip and --quit make no new stash and pass. A refusal exits 2 with
-// its reason, which Claude Code hands back to the agent.
+// rebase's or a merge's --continue, --abort, --skip and --quit make no new stash and pass. It refuses a command that
+// creates an issue at the source coentrify.json names, by gh issue create or by gh api, after any other command, and one
+// sent in one batch after any other call, since the search that was to come before it was not read. A cd and a variable
+// set before it pass. A refusal exits 2 with its reason, which Claude Code hands back to the agent.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -51,6 +53,15 @@ const AUTOSTASH_REFUSAL =
   "Refused: autostash stashes every uncommitted edit in the tree, another agent's included, and a conflict on its pop loses them. " +
   'Commit the change first, or set it aside in a scratch worktree, and run the rebase, pull or merge on a clean tree, ' +
   'with --no-autostash where the config turns autostash on (Parallel Agents).';
+const ISSUE_REFUSAL =
+  'Refused: an issue at the source is public the moment it is created, and what ran before it in this command or this batch has not been read. ' +
+  'Search the open issues and the installed standards first, read both answers, and create the issue in a command of its own (File A Change With Coentrify).';
+const CONFIG = 'coentrify.json';
+const GH_FIELDS = new Set(['-f', '-F', '--field', '--raw-field', '--input']);
+const GH_CREATES = new Set(['create', 'new']);
+const CREATES_ISSUE = /\bgh\s[\s\S]*\b(?:issue\s[\s\S]*\b(?:create|new)\b|api\b[\s\S]*(?:\s(?:-f|-F|--field|--raw-field|--input)\b|\bPOST\b))/;
+const PREPARES = /^\s*(?:(?:cd|export|set)\b|\w+=\S*\s*$|$)/;
+const REPOSITORY = /^(?:.*github\.com[/:])?([^/\s]+\/[^/\s]+?)(?:\.git)?\/?$/;
 const CHANGING_TOOLS = new Set(['Bash', 'Edit', 'MultiEdit', 'Write', 'NotebookEdit']);
 const AUTOSTASH_KEYS = new Set(['rebase.autostash', 'merge.autostash']);
 const AUTOSTASH_COMMANDS = new Set(['rebase', 'pull', 'merge']);
@@ -311,9 +322,44 @@ const commits = (command) =>
     return subcommand === 'commit' || (subcommand === 'tag' && !TAG_LISTING.test(args.join(' ')));
   });
 
-// Whether the call was sent in one batch after another that can change something: the calls of one batch share the
+const repositoryOf = (address) => String(address ?? '').match(REPOSITORY)?.[1].toLowerCase();
+
+// The value of an option among a command's words, given apart or behind an equals sign.
+function valueOf(words, ...names) {
+  const at = words.findIndex((word) => names.some((name) => word === name || word.startsWith(`${name}=`)));
+  return at === -1 ? undefined : words[at].includes('=') ? words[at].slice(words[at].indexOf('=') + 1) : words[at + 1];
+}
+
+// Whether a simple command creates an issue at the source, by gh issue create or by a gh api call that sends something.
+function createsIssueAt(words, source, folder) {
+  const [program, group, ...rest] = programWords(words);
+  if (program !== 'gh') {
+    return false;
+  }
+  if (group === 'issue') {
+    const repository = valueOf(rest, '-R', '--repo') ?? spawnSync('git', ['config', '--get', 'remote.origin.url'], { cwd: folder, encoding: 'utf8' }).stdout?.trim();
+    return rest.some((word) => GH_CREATES.has(word)) && repositoryOf(repository) === source;
+  }
+  const method = valueOf(rest, '-X', '--method')?.toUpperCase();
+  const isSent = method === 'POST' || (method === undefined && rest.some((word) => GH_FIELDS.has(word.split('=')[0])));
+  return group === 'api' && isSent && rest.some((word) => word.replace(/^\//, '').toLowerCase() === `repos/${source}/issues`);
+}
+
+// Whether the command creates an issue at the project's source, and whether another one runs before it.
+function filing(command, folder) {
+  const config = existsSync(resolve(folder, CONFIG)) ? JSON.parse(readFileSync(resolve(folder, CONFIG), 'utf8')) : {};
+  const source = repositoryOf(config.source);
+  if (source === undefined || !command.includes('gh') || !simpleCommands(command).some((words) => createsIssueAt(words, source, folder))) {
+    return { isFiled: false, isBehind: false };
+  }
+  const segments = scan(command, 0, false)[0].split(OPERATORS).filter((_, index) => index % 2 === 0);
+  const last = segments.findLastIndex((segment) => CREATES_ISSUE.test(segment));
+  return { isFiled: true, isBehind: segments.slice(0, Math.max(last, 0)).some((segment) => !PREPARES.test(segment) && !CREATES_ISSUE.test(segment)) };
+}
+
+// Whether the call was sent in one batch after another that can change something, or after any other: the calls of one batch share the
 // id of their message in the transcript, and each stands there before the hook of the next one runs.
-function batched(transcript, id) {
+function batched(transcript, id, isAny = false) {
   if (!id) {
     return false;
   }
@@ -327,7 +373,7 @@ function batched(transcript, id) {
         if (entry.message.id !== message) {
           return false;
         }
-        if (CHANGING_TOOLS.has(call.name)) {
+        if (isAny || CHANGING_TOOLS.has(call.name)) {
           return true;
         }
       }
@@ -359,6 +405,10 @@ if (isEntryPoint(import.meta.url)) {
       try {
         if (commits(command) && batched(payload.transcript_path, payload.tool_use_id)) {
           found.push(BATCH_REFUSAL);
+        }
+        const { isFiled, isBehind } = filing(command, folder);
+        if (isBehind || (isFiled && batched(payload.transcript_path, payload.tool_use_id, true))) {
+          found.push(ISSUE_REFUSAL);
         }
       } catch (error) {
         // What the gate already found refuses by itself.

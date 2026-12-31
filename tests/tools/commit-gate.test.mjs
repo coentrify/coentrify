@@ -180,3 +180,24 @@ test('a commit sent in one batch after a call that changes something refuses, an
   assert.equal(sent([add, call('c', 'one', 'Bash', { command: 'ls' })], { command: 'ls' }).status, 0);
   assert.equal(sent([add, call('c', 'one', 'Bash', { command: 'git tag -l' })], { command: 'git tag -l' }).status, 0);
 });
+
+test('an issue at the source is created in a command of its own, after the answers before it were read', () => {
+  project = new Project({ source: 'https://github.com/acme/rules' });
+  const run = (command, entries = []) => {
+    project.write('.git/transcript.jsonl', entries.map((entry) => `${JSON.stringify(entry)}\n`).join(''));
+    return project.hook('commit-gate.mjs', JSON.stringify({ tool_name: 'Bash', tool_use_id: 'c', transcript_path: `${project.root}/.git/transcript.jsonl`, tool_input: { command } }));
+  };
+  const create = 'gh issue create -R acme/rules --title "A; b" --body-file draft.md';
+  for (const alone of [create, `cd docs && ${create}`, 'gh issue create --repo=acme/rules --body "$(cat <<\'EOF\'\na; b\nEOF\n)"', 'cat draft.md | gh issue create -R acme/rules -F -',
+    'grep -rn lamp standards; gh issue create -R acme/shop -t x', 'grep -rn lamp standards; gh issue list -R acme/rules', 'ls; gh api repos/acme/rules/issues/12/comments -f body=x', 'ls; gh api repos/acme/rules/issues']) {
+    assert.equal(run(alone).status, 0, alone);
+  }
+  for (const together of [`grep -rn lamp standards; ${create}`, `grep -rn lamp standards && ${create}`, `gh issue list -R acme/rules\n${create}`, 'ls; gh api repos/acme/rules/issues -f title=x', 'ls && gh api -X POST /repos/acme/rules/issues --input draft.json']) {
+    const refused = run(together);
+    assert.equal(refused.status, 2, together);
+    assert.match(refused.output, /File A Change With Coentrify/);
+  }
+  const call = (id, name) => ({ type: 'assistant', message: { id: 'one', content: [{ type: 'tool_use', id, name, input: {} }] } });
+  assert.equal(run(create, [call('b', 'Grep'), call('c', 'Bash')]).status, 2, 'a search in the same batch');
+  assert.equal(run(create, [call('c', 'Bash')]).status, 0);
+});

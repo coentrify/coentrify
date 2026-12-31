@@ -11,7 +11,7 @@
 // line with what it waits on. On the flow each ticket stands by itself, once everything under it and all it waits on
 // is done. On the tickets workflow a story waited on holds while a ticket of it with its go is open, or nothing of it is
 // finished. The order: a priority
-// of now that names the director's log entry or a red trunk, the parts of the plan in their order, each with all it waits
+// of now that names the director's log entry or a red trunk, an update of coentrify while update is automatic, the parts of the plan in their order, each with all it waits
 // on, a story that has begun, the priority, a bug before the
 // rest, what the most stories wait on, what was asked for on the most days, and the oldest go. A ticket that is not small
 // keeps its place and is marked to be cut first. Landed work with a rework still open is listed apart.
@@ -23,7 +23,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { atWorkOf, isFlow, landsFirst, openWork, treeOf } from './flow.mjs';
-import { GOES_NOW, PARENT, begunOn, isFinished, isSmall, parentsOf, planOf, ticketsWith } from './tickets.mjs';
+import { GOES_NOW, PARENT, begunOn, isFinished, isSmall, momentOf, parentsOf, planOf, ticketsWith } from './tickets.mjs';
+import { newer } from './update-watch.mjs';
 
 // How many tickets a line about the plan names at most.
 const NAMED = 5;
@@ -37,6 +38,12 @@ const ENTRY = /\d{4}-\d{2}-\d{2}#\d{4}/;
 const RED = /\bis red\b/;
 const REASON = new RegExp(`${ENTRY.source}|${RED.source}`);
 const BUG = /^BUG-/;
+const HEAL = /^HEAL-/;
+const VERSION = /^\d+\.\d+\.\d+$/;
+const AUTOMATIC = 'automatic';
+// The place of an update of coentrify, before the parts of the plan.
+const UPDATE = -1;
+const UPDATE_NAME = 'the update of coentrify';
 
 // An ask on the flow counts as cut once it has parts, which its tree says.
 const isLarge = (ticket) => !(ticket.isSmall ?? isSmall(ticket));
@@ -47,6 +54,10 @@ export function rank(ticket) {
   const place = isBareNow(ticket) ? -1 : PRIORITIES.indexOf(wordOf(ticket));
   return place === -1 ? MEDIUM : place;
 }
+
+// Whether a ticket brings a newer coentrify into a project that updates with no other go.
+const isUpdate = ({ id, coentrify = '' }, { version = '', update = AUTOMATIC }) =>
+  update === AUTOMATIC && HEAL.test(id) && VERSION.test(version) && VERSION.test(coentrify) && newer(coentrify, version);
 
 // Whether a place in the line stands there by the director's now or a red trunk.
 export const isNow = ({ tickets }) => tickets.some((ticket) => rank(ticket) === 0);
@@ -74,8 +85,9 @@ function byKey({ key: one }, { key: other }) {
 
 // The plan held against the tickets: the place of the part a ticket belongs to, or undefined for one outside the plan, and
 // the stop that holds a ticket, if any. What a ticket of a part waits on belongs to the part too. Without parts, or with
-// parts that name no log entry, nothing is outside. A stop holds whatever the parts say.
-function holdTo(folder, tickets, namesOf, waitsOn) {
+// parts that name no log entry, nothing is outside. An update of coentrify stands before the parts, whether they name it or
+// not. A stop holds whatever the parts say.
+function holdTo(folder, config, tickets, namesOf, waitsOn) {
   const { parts: written, stops, isNamed } = planOf(folder);
   const parts = isNamed ? written : [];
   const rest = parts.findIndex(({ isRest }) => isRest);
@@ -93,18 +105,21 @@ function holdTo(folder, tickets, namesOf, waitsOn) {
     }
   }
   const placeOf = (ticket) => {
+    if (isUpdate(ticket, config)) {
+      return UPDATE;
+    }
     const place = named(ticket);
     return place < parts.length || parts.length === 0 ? place : rest === -1 ? undefined : rest;
   };
   // The director's now starts what a stop holds where the words are later than the stop, and so does a red trunk.
-  const isFreed = (ticket, { entry = '' }) => rank(ticket) === 0 && (RED.test(ticket.priority) || (ticket.priority.match(ENTRY)?.[0] ?? '') > entry);
+  const isFreed = (ticket, { entry = '' }) => rank(ticket) === 0 && (RED.test(ticket.priority) || momentOf(ticket.priority.match(ENTRY)?.[0]) > momentOf(entry));
   const stopOf = (ticket) => stops.find((stop) => {
     const names = namesOf(ticket);
     const isHeld = names.some((name) => stop.ids.includes(name)) || stop.types.includes(ticket.id.split('-')[0]);
     return isHeld && !names.some((name) => stop.apart.includes(name)) && !isFreed(ticket, stop);
   });
   const isIn = (ticket) => placeOf(ticket) !== undefined || rank(ticket) === 0;
-  return { parts, stopOf, isIn, placeOf: (ticket) => placeOf(ticket) ?? parts.length, nameOf: (place) => (parts[place]?.isRest ? undefined : parts[place]?.name), isBare: written.length > 0 && !isNamed };
+  return { parts, stopOf, isIn, placeOf: (ticket) => placeOf(ticket) ?? parts.length, nameOf: (place) => (place === UPDATE ? UPDATE_NAME : parts[place]?.isRest ? undefined : parts[place]?.name), isBare: written.length > 0 && !isNamed };
 }
 
 const byId = (one, other) => one.localeCompare(other, 'en', { numeric: true });
@@ -113,7 +128,7 @@ const byId = (one, other) => one.localeCompare(other, 'en', { numeric: true });
 // the parts that name nothing filed, and whether nothing of it is left open.
 function saysOf(plan, open, ready, isUnready, known) {
   const parts = plan.parts.filter(({ isRest }) => !isRest);
-  const inParts = open.filter((ticket) => plan.nameOf(plan.placeOf(ticket)) !== undefined && !plan.stopOf(ticket));
+  const inParts = open.filter((ticket) => plan.placeOf(ticket) !== UPDATE && plan.nameOf(plan.placeOf(ticket)) !== undefined && !plan.stopOf(ticket));
   const stopped = Map.groupBy(ready.filter((ticket) => plan.stopOf(ticket)), (ticket) => plan.stopOf(ticket).name);
   return {
     isBare: plan.isBare, isHeldTo: plan.parts.length > 0, isOver: plan.parts.length > 0 && parts.length === plan.parts.length && inParts.length === 0,
@@ -135,7 +150,7 @@ export function workOf(folder, config) {
   const waits = new Map([...parents].map(([id, page]) => [id, page.waits]));
   const namesOf = ({ id, story, epic }) => [id, story, epic, parents.get(story)?.epic].filter(Boolean);
   const open = all.filter(({ archived, done }) => !archived && !done);
-  const plan = holdTo(folder, open, namesOf, ({ dependsOn, story }) => [...dependsOn, ...(waits.get(story) ?? [])]);
+  const plan = holdTo(folder, config, open, namesOf, ({ dependsOn, story }) => [...dependsOn, ...(waits.get(story) ?? [])]);
   const ready = all.filter(({ archived, done, go, aside, isHeld }) => !archived && !done && go && !aside && !isHeld);
   const finished = new Set(ready.filter((ticket) => isFinished(ticket, folder)));
   const begun = new Set([...all.filter(({ done }) => done), ...finished].map(({ story }) => story).filter(Boolean));
@@ -164,7 +179,7 @@ export function workOf(folder, config) {
     .toSorted(byKey);
   const isUnready = (ticket) => !ticket.aside && !ticket.agent && (!ticket.go || ticket.isHeld) && !isFinished(ticket, folder);
   const says = saysOf(plan, open, waiting.filter(({ agent }) => !agent), isUnready, new Set([...parents.keys(), ...all.flatMap(namesOf)]));
-  return { line, held: free.filter(({ waitsOn }) => waitsOn.length > 0), says };
+  return { line, held: free.filter(({ waitsOn }) => waitsOn.length > 0), says, plan };
 }
 
 // The same on the flow, where each ticket stands by itself. What is held back says whether it waits on the director.
@@ -172,7 +187,7 @@ function flowOf(folder, config) {
   const tree = treeOf(folder);
   const work = openWork(tree, folder);
   const open = [...tree.values()].filter(({ isOver }) => !isOver);
-  const plan = holdTo(folder, open, (ticket) => ticket.line, ({ waitsOn }) => waitsOn);
+  const plan = holdTo(folder, config, open, (ticket) => ticket.line, ({ waitsOn }) => waitsOn);
   const [free, held] = [work.free, work.held].map((tickets) => tickets.filter((ticket) => plan.isIn(ticket) && !plan.stopOf(ticket)));
   const begun = new Set([...tree.values()].filter(({ done }) => done).map(({ line }) => line.at(-1)));
   const line = free
@@ -189,7 +204,7 @@ function flowOf(folder, config) {
   const nameOf = (id) => (tree.get(id)?.done ? `${id} (the director)` : id);
   const isUnready = (ticket) => !ticket.aside && !ticket.done && (!ticket.go || ticket.isHeld);
   const says = saysOf(plan, open, [...work.free, ...work.held], isUnready, new Set(tree.keys()));
-  return { line, says, held: held.map((ticket) => ({ name: ticket.id, tickets: [ticket], waitsOn: ticket.waitsOn.map((id) => ({ id: nameOf(id) })) })).toSorted((one, other) => one.name.localeCompare(other.name, 'en', { numeric: true })) };
+  return { line, says, plan, held: held.map((ticket) => ({ name: ticket.id, tickets: [ticket], waitsOn: ticket.waitsOn.map((id) => ({ id: nameOf(id) })) })).toSorted((one, other) => one.name.localeCompare(other.name, 'en', { numeric: true })) };
 }
 export const inLine = (folder, config) => workOf(folder, config).line;
 

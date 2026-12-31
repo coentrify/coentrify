@@ -49,7 +49,7 @@ From [what the director said](/records/log/2026-10-23#1405).
 ## The Check
 
 - The Plan Check, a base script in the tools, refuses an entry point that leaves the page out, a page past 50 lines, and a stop with no log entry ([Plan Check](../../tools/specs/plan-check.md)).
-- The Ready Work Gate reads the page from disk at each start of a builder, and refuses what the plan leaves out or stops ([Ready Work Gate](../../tools/specs/ready-work-gate.md#the-plan)).
+- The Ready Work Gate reads the page from disk at each start of a builder, and refuses what the plan leaves out or stops ([Ready Work Gate](../../tools/specs/ready-work-gate.md#the-plan)). With `update` on `automatic`, the update of coentrify starts beside the plan.
 - Every line that names work to start takes it from Next Work, which names nothing outside the plan ([Next Work](../../tools/specs/next-work.md#the-plan)).
 - No script can tell whether the page still says what the director means. Whenever the director asks what is being worked on, the page is read again and the answer comes from it.
 

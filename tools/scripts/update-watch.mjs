@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The Update Watch: starts the update once a newer coentrify is out, in a session that runs on, as a Claude Code
-// Stop hook in the main checkout.
+// Stop hook in the conductor's session.
 //
 // usage: update-watch.mjs, with the hook's JSON on standard input
 //
@@ -10,10 +10,12 @@
 // than the project, it refuses the end of a turn once per version with exit 2, and names the update's first step:
 // the raise to that version past the cache, or no raise where the installed coentrify is the version to reach. It
 // names a version once, in the session check's own record, so the two never name one version twice. Offline, on
-// update review, in a worktree and on a turn a stop hook refused already, it passes silently.
+// update review, inside an agent and on a turn a stop hook refused already, it passes silently, and so it does in a
+// worktree, unless the session has started a builder, which makes it the conductor in any folder.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
+import { hasStartedBuilder } from './agents.mjs';
 import { isEntryPoint } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
 
@@ -93,12 +95,13 @@ if (isEntryPoint(import.meta.url)) {
   const [own, common] = [gitPath('--git-dir'), gitPath('--git-common-dir')];
   const quiet =
     payload.stop_hook_active === true ||
+    payload.agent_id !== undefined ||
     config === undefined ||
     (config.update ?? AUTOMATIC) !== AUTOMATIC ||
     typeof config.version !== 'string' ||
     typeof installed !== 'string' ||
     common === null ||
-    own !== common;
+    (own !== common && !hasStartedBuilder(payload.transcript_path));
   if (!quiet) {
     const announcedFile = join(common, ANNOUNCED);
     const announced = existsSync(announcedFile) ? readFileSync(announcedFile, 'utf8').trim() : undefined;
