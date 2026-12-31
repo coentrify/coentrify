@@ -57,6 +57,72 @@ test('the plan opens with the migrations after the project, up to the installed 
   assert.doesNotMatch(output, /set 0\.1\.0|set 0\.3\.0|line of the index/);
 });
 
+// A project whose decisions link filings, with a changelog that answers three of them.
+const ISSUES = 'https://github.com/coentrify/coentrify/issues';
+const DECISIONS = [
+  '# Decisions',
+  '',
+  `- Gamma is customized, since an open link fails ([31](${ISSUES}/31)).`,
+  `- The Wait Gate waits for a fix, coentrify#32.`,
+  `- Gamma leaves a line out ([33](${ISSUES}/33)).`,
+  `- Gamma counts by hand ([3](${ISSUES}/3)).`,
+  `- The Kind Check is the project's own ([34](${ISSUES}/34)).`,
+  '- Alpha was adopted at the setup.',
+  '',
+].join('\n');
+function withDecisions(version, files = { 'standards/decisions.md': DECISIONS }) {
+  const answers = (number, line) => ({ [`${SOURCE}/changelog/${number}.md`]: `# ${number}\n\n${line}\n- 3 standards in 1 module\n` });
+  project = setUp(version).commit({
+    ...answers('0.1.0', '- Kind Check: a kind has a name, #34'),
+    ...answers('0.1.2', `- Anchor Check: an open link passes ([31](${ISSUES}/31))`),
+    ...answers('0.2.0', `- Wait Gate: a loop is read ([32](${ISSUES}/32))`),
+    ...answers('0.1.5', '- Beta: see [Rules](../standards/ui/beta.md#33) and the [list](#3-rules)'),
+    ...answers('0.3.0', `- Gamma holds the line ([33](${ISSUES}/33))`),
+    ...files,
+  });
+  const config = JSON.parse(readFileSync(join(project.root, 'coentrify.json'), 'utf8'));
+  return project.commit({ 'coentrify.json': JSON.stringify({ ...config, checks: { 'kind-check': 'customized', 'wait-gate': 'tracked' } }) });
+}
+
+test('the plan names each line of the decisions whose filing a version after the project answers, with the answer', () => {
+  const { status, output } = withDecisions('0.1.0').run('coentrify-update.mjs');
+  assert.equal(status, 0, output);
+  const section = output.split('\n\n').find((part) => part.startsWith('Exceptions'));
+  assert.match(section, /^Exceptions [^\n]*: 2, of 5 lines in standards\/decisions\.md that link a filing\n/);
+  assert.match(section, /- standards\/decisions\.md:3, Gamma is customized, since an open link fails[^\n]*\n {2}31, answered in 0\.1\.2: Anchor Check: an open link passes/);
+  assert.match(section, /- standards\/decisions\.md:4, The Wait Gate waits[^\n]*\n {2}32, answered in 0\.2\.0: Wait Gate: a loop is read/);
+  assert.doesNotMatch(section, /:5,|:6,|:7,|:8,/);
+});
+
+test('--answered reads every version up to the installed one, at the installed version too, and keeps to what is customized now', () => {
+  const { status, output } = withDecisions('0.2.0').run('coentrify-update.mjs', '--answered');
+  assert.equal(status, 0, output);
+  assert.match(output, /^Exceptions [^\n]*: 2, of 5 lines in standards\/decisions\.md that link a filing\n/);
+  assert.match(output, /decisions\.md:3, Gamma[^\n]*\n {2}31, answered in 0\.1\.2: /);
+  assert.match(output, /decisions\.md:7, The Kind Check[^\n]*\n {2}34, answered in 0\.1\.0: /);
+  assert.match(output, /Answered too, in a line that names no standard and no check customized now: standards\/decisions\.md:4\n/);
+  assert.doesNotMatch(output, /Migrations|:5,|:6,/);
+});
+
+test('a project whose decisions link no filing, or that has none, is told how little was read', () => {
+  for (const files of [{ 'standards/decisions.md': '# Decisions\n\n- Gamma is customized.\n' }, {}]) {
+    withDecisions('0.1.0', files);
+    for (const flags of [[], ['--answered']]) {
+      const { status, output } = project.run('coentrify-update.mjs', ...flags);
+      assert.equal(status, 0, output);
+      assert.match(output, /Exceptions [^\n]*: 0, of 0 lines in standards\/decisions\.md that link a filing\n/);
+    }
+    project.remove();
+  }
+  project = undefined;
+});
+
+test('--answered beside another flag is refused with the usage', () => {
+  const { status, output } = withDecisions('0.1.0').run('coentrify-update.mjs', '--answered', '--apply');
+  assert.equal(status, 2);
+  assert.match(output, /usage: .*--answered/);
+});
+
 test('a package without migrations plans none', () => {
   project = setUp('0.1.0');
   assert.match(project.run('coentrify-update.mjs').output, /Migrations, [^\n]*: 0\n/);

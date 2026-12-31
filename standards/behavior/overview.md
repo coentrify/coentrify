@@ -23,6 +23,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Always Make No Mistakes: A Rule Or A Check](always-make-no-mistakes-a-rule-or-a-check.md) - what code can detect gets a check, a judgment call gets an instruction, and a rare mistake found quickly gets neither
 - [Always Verify Before Reporting Done](always-verify-before-reporting-done.md) - run the check that matches the change before claiming done
 - [Always Work From A Plan](always-work-from-a-plan.md) - work that survives the session or grows out of scope gets a written plan. In a project all work follows the project's workflow
+- [An Exception Has An End](an-exception-has-an-end.md) - a customized standard, a check or a hook that works around coentrify stands only as long as its reason, and is tried again once its filing is answered
 - [Anchor Edits After Formatting](anchor-edits-after-formatting.md) - no write while a commit hook runs, check every anchor of a batch first, no edit by line number after a formatter
 - [Backward-Trace Missing Prerequisites](backward-trace-missing-prerequisites.md) - a missing prerequisite is filed above the item. Recurse, never patch around
 - [Build In Passes](build-in-passes.md) - work goes from coarse to fine: the idea, its structure, a proof in the real context, its quality and its detail, each pass gated, and detail never repairs an earlier pass

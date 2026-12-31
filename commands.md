@@ -44,6 +44,7 @@ With `update` on `automatic`, the director's setting in `coentrify.json`, the se
 - Run the update script from the installed package for the plan, `node node_modules/coentrify/src/tools/scripts/coentrify-update.mjs`. The plan opens with the [migrations](changelog/migrations/overview.md) from the project's version on, so no changelog page has to be read. The script fetches the project's version from npm to compare with.
 - A project from before 0.1.0 sets coentrify up again, the way the [onboarding](onboarding.md#an-earlier-coentrify) says for an earlier coentrify.
 - Read `standards/decisions.md` for the reasoning behind the earlier choices.
+- Try each exception the plan names once more without it. The plan lists the lines of the decisions whose filing one of the new versions answers, with the answer, and an exception whose reason is gone goes with everything it brought ([An Exception Has An End](standards/behavior/an-exception-has-an-end.md)).
 - With `update` on `review`, show the director a changed rule in a tracked standard before it is replaced. With `automatic`, the changed rule is replaced at once, and the report names it.
 - A standard whose update the director declines is set to `customized` first, with the reason in the decisions.
 - Run the update script again with `--apply`, which replaces the tracked standards, their overview lines and their entries in each module's budget list, and writes the new version.

@@ -50,6 +50,6 @@ if (MERGE_SUBJECT.test(subject) || merging) {
 const log = `${settings.folders?.docs ?? DEFAULT_DOCS}/records/${LOG}/`;
 const paths = stagedPaths();
 if (paths.length > 0 && paths.every((path) => path.startsWith(log))) {
-  console.error(`log-alone: "${subject}" commits the request log alone, ${paths.join(', ')}. Unstage the entry and commit it with the turn's next record or change (A Turn's Records Land Together)`);
+  console.error(`log-alone: "${subject}" commits the request log alone, ${paths.join(', ')}. Unstage the entry and commit it with the turn's next record or change (A Turn's Records Land Together). A brief or a ticket in a worktree can cite the entry while it stays open, since the Anchor Check reads the main checkout's log too`);
   throw new Exit(1);
 }

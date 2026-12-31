@@ -15,12 +15,15 @@ A project files what it saw at once, on one case, since it can't know whether an
 - A signal needs a second case where one says too little: the cause could be the project's own, or the change would cost every project something for a mistake that may never come back. The issue then stays open, with a comment that says so and what a second case would show.
 - The second case comes as a comment on the issue or as a filing of its own, and brings the signal up again.
 - A signal that does not hold is closed with its reason.
+- A signal that rests on a project's own exception is followed down to that exception first: what made the project build it, and does that still stand?
 - Signals that say the same become one change, which closes them all.
 - Many signals at first are how it should be. The count per version shows whether they settle.
 
 ## Closing An Issue
 
 - When work from an issue lands, a comment on the issue says what was done, and names the version it ships in.
+- A comment that solves the issue in another way than it proposed names what the project can drop: the exception, the hook or the check it built in the meantime. The version's migration page names that workaround too.
+- The line on the version's changelog page links each issue it answers, one answered without a change included, since an update finds a project's exceptions by that link ([An Exception Has An End](../standards/behavior/an-exception-has-an-end.md)).
 - An issue closes once every point in it is processed.
 - An issue is read again, comments included, right before it closes.
 - A closing keyword in a pull request closes the issue on merge, so it is used only once every point in the issue is processed.

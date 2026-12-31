@@ -16,6 +16,7 @@ test('a commit of a log page alone refuses, naming the page, the standard and th
   assert.match(result.output, /docs\/records\/log\/2026-12-20\.md/);
   assert.match(result.output, /A Turn's Records Land Together/);
   assert.match(result.output, /commit it with the turn's next record or change/);
+  assert.match(result.output, /A brief or a ticket in a worktree can cite the entry while it stays open/);
 });
 
 test('a commit of two log pages alone refuses, and so does one that deletes a log page alone', () => {

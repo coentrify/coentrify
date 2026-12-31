@@ -160,7 +160,7 @@ Where the project adopts [Name The Session After Its Project](standards/behavior
 
 ### The Decisions
 
-`standards/decisions.md` holds the reasoning behind the choices, in free form: why a standard was adopted or customized, and what to revisit later, such as a module to adopt once the project switches stack. A standard or a module that was offered and waits for the director's answer stands under `## Offered`, so no offer drops out of sight.
+`standards/decisions.md` holds the reasoning behind the choices, in free form: why a standard was adopted or customized, with a link to the filing it led to, and what to revisit later, such as a module to adopt once the project switches stack. A standard or a module that was offered and waits for the director's answer stands under `## Offered`, so no offer drops out of sight.
 
 ### Personal Content
 

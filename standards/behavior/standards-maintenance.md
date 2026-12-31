@@ -16,6 +16,7 @@ A sweep analyzes the standards, documents what it finds, and files it as work to
 - Drift - the line in the overview no longer matches the standard's gist. Rewrite the line.
 - Format violations - em dashes, numbered lists, non-Title-Case headers, hard-wrapped lines.
 - Dead cross-links - links to files that have been renamed or deleted.
+- Spent exceptions - customized standards and checks whose reason is gone ([An Exception Has An End](an-exception-has-an-end.md)).
 
 ## Format
 
@@ -51,7 +52,7 @@ A rule with a home is added there, and a new standard follows the template and g
 
 - Apply format fixes freely.
 - A rule change goes the way `healing` says, and the report names it ([Always Make No Mistakes](always-make-no-mistakes.md)).
-- A standard from coentrify that a project changes turns `customized` in `coentrify.json`, with the reason in `standards/decisions.md`.
+- A standard from coentrify that a project changes turns `customized` in `coentrify.json`, with the reason in `standards/decisions.md`, and stays so only as long as the reason holds ([An Exception Has An End](an-exception-has-an-end.md)).
 - A contributor files a changed or added standard with coentrify, if relevant ([File A Change With Coentrify](file-a-change-with-coentrify.md)).
 
 ## Related

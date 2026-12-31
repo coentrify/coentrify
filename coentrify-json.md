@@ -69,7 +69,7 @@ A module whose standards come from somewhere else can carry a `source` of its ow
 - `tracked` - an update replaces the file
 - `customized` - an update reports the changes
 
-A tracked standard that is changed by hand becomes customized. So does a standard whose update the director declines. The reason goes in `standards/decisions.md`.
+A tracked standard that is changed by hand becomes customized. So does a standard whose update the director declines. The reason goes in `standards/decisions.md`, with a link to the filing it led to, and once the reason is gone the standard turns tracked again ([An Exception Has An End](standards/behavior/an-exception-has-an-end.md)).
 
 A customized standard that matches its source again may turn tracked, in any commit, and its reason leaves `standards/decisions.md`.
 

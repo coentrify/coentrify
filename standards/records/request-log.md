@@ -25,6 +25,7 @@ Every doc and ticket can be checked against the words that produced it.
 - New understanding gets a new entry.
 - On the flow the entry is committed by itself at once, and what became of it after ([A Fact Is Written Once](../flow/a-fact-is-written-once.md#three-commits)).
 - Elsewhere a log entry is committed once, with the other open records, in the same commit as what was parsed from it, never ahead of a brief or a reply ([A Turn's Records Land Together](../commits/a-turns-records-land-together.md)).
+- A brief and a ticket cite an entry while it is still open. The Anchor Check of an agent in a worktree reads the main checkout's log too, so the link passes ([Anchor Check](../../tools/specs/anchor-check.md)).
 - The raw chat transcripts stay where the tool keeps them, on disk and uncommitted. The log is the curated record. The project's upkeep holds the raw transcripts against the log and the docs, looking for interpretation errors ([Upkeep Has Its Moment](../behavior/upkeep-has-its-moment.md)).
 
 ## Related

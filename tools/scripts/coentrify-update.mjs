@@ -3,6 +3,7 @@
 //
 // usage: coentrify-update.mjs [--apply]
 //        coentrify-update.mjs --adopt <module>[/<standard>]...
+//        coentrify-update.mjs --answered
 //
 // Run from the root of the project, once the package that coentrify.json names is raised to the new
 // version. The update runs from the project's version to the installed one. The script fetches the
@@ -13,6 +14,8 @@
 // replaced tracked standard now rests on or a migration asks every project for, with its overview line and its budget entry, and writes the new
 // version to coentrify.json. The rest stays with the agent, as the plan says:
 // - the migrations between the two versions, oldest first: what the project changes in its own setup
+// - a line of the decisions that links a filing one of the new versions answers, with the answer, since the exception it
+//   gives the reason for may have lost it
 // - a customized standard that changed, to show the director
 // - a standard that was renamed, moved or removed at the source
 // - a new standard that a replaced tracked standard now links to, or that a migration asks every project for, which --apply adopts with its part pages, unless it shares its
@@ -38,6 +41,9 @@
 // standard back to the package's text and runs the unlink script, so the links to the adopted standards
 // return and the others stay words. It lists each customized standard whose source links an adopted
 // standard that its own text does not, for the agent to add the link where it fits.
+//
+// With --answered it reads the changelog of every version up to the installed one, for the exceptions an earlier update
+// passed by, and lists the answered lines that name a standard or a check customized now. The others are named by number.
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -50,7 +56,8 @@ import { inLine } from './next-work.mjs';
 const FILE = 'coentrify.json';
 const APPLY_FLAG = '--apply';
 const ADOPT_FLAG = '--adopt';
-const USAGE = 'usage: coentrify-update.mjs [--apply], or coentrify-update.mjs --adopt <module>[/<standard>]...';
+const ANSWERED_FLAG = '--answered';
+const USAGE = 'usage: coentrify-update.mjs [--apply], or coentrify-update.mjs --adopt <module>[/<standard>]..., or coentrify-update.mjs --answered';
 const DEFAULT_PACKAGE = 'coentrify';
 const NODE_MODULES = 'node_modules';
 const CACHE = `${NODE_MODULES}/.cache`;
@@ -61,7 +68,12 @@ const STANDARDS = 'standards';
 const SPECS = 'tools/specs';
 const BASE_SCRIPTS = 'tools/scripts';
 const MIGRATIONS = 'changelog/migrations';
-const MIGRATION_PAGE = /^(\d+\.\d+\.\d+)\.md$/;
+const VERSION_PAGE = /^(\d+\.\d+\.\d+)\.md$/;
+const CHANGELOG = 'changelog';
+const DECISIONS = 'decisions.md';
+const ISSUE = /(?:\/issues\/|(?<![\w/&.(-])(?:coentrify)?#)(\d+)(?![\w-])/g;
+const LIST_MARK = /^\s*- /;
+const EXCERPT = 160;
 const EVERY_PROJECT = '- Every project - ';
 const AUDIENCE = /^- (.+?) - /;
 const LINKED_STANDARD = /\/standards\/([^/)#]+)\/([^/)#]+)\.md/g;
@@ -438,6 +450,53 @@ function customizedLinking(chosen) {
   return found;
 }
 
+// The versions that hold a page in a folder of the installed package, after one version and up to the installed one, oldest first.
+function versionsIn(pages, after) {
+  return (isFolder(`${current}/${pages}`) ? readdirSync(`${current}/${pages}`) : [])
+    .map((file) => file.match(VERSION_PAGE)?.[1])
+    .filter((version) => version !== undefined && compareVersions(version, after) > 0 && compareVersions(version, end) <= 0)
+    .sort(compareVersions);
+}
+
+// The lines of the decisions that link a filing with coentrify, each with the answers of the versions after the one given.
+// The decisions name the filing beside the package, as a link to the issue or as a short reference.
+function exceptions(after) {
+  const path = join(folder, DECISIONS);
+  const answers = new Map();
+  for (const version of versionsIn(CHANGELOG, after)) {
+    for (const line of readFileSync(`${current}/${CHANGELOG}/${version}${MARKDOWN}`, 'utf8').split('\n').filter((row) => LIST_MARK.test(row))) {
+      for (const number of new Set([...line.matchAll(ISSUE)].map(([, found]) => found))) {
+        answers.set(number, [...(answers.get(number) ?? []), `${number}, answered in ${version}: ${line.replace(LIST_MARK, '')}`]);
+      }
+    }
+  }
+  const filed = new RegExp(`${basename(packageName)}(?:/issues/|#)(\\d+)\\b`, 'g');
+  const linking = (existsSync(path) ? readFileSync(path, 'utf8').split('\n') : [])
+    .map((line, index) => ({ at: `${path.replaceAll('\\', '/')}:${index + 1}`, line, numbers: [...new Set([...line.matchAll(filed)].map(([, number]) => number))] }))
+    .filter(({ numbers }) => numbers.length > 0);
+  const answered = linking.map((one) => ({ ...one, answers: one.numbers.flatMap((number) => answers.get(number) ?? []) })).filter((one) => one.answers.length > 0);
+  return { answered, read: linking.length };
+}
+
+function printExceptions(answered, read) {
+  console.log(`Exceptions that rest on a filing answered since, each tried again and dropped where its reason is gone: ${answered.length}, of ${read} lines in ${folder}/${DECISIONS} that link a filing`);
+  for (const { at, line, answers } of answered) {
+    const said = line.replace(LIST_MARK, '');
+    console.log([`- ${at}, ${said.length > EXCERPT ? `${said.slice(0, EXCERPT)}...` : said}`, ...answers.map((answer) => `  ${answer}`)].join('\n'));
+  }
+}
+
+// The titles of the standards and the checks the project runs customized, the way the decisions name them.
+function customizedTitles() {
+  const heading = (path) => (existsSync(path) ? readFileSync(path, 'utf8').match(TITLE)?.[1] : undefined);
+  const inWords = (name) => name.split('-').map((word) => word[0].toUpperCase() + word.slice(1)).join(' ');
+  const customizedIn = (states) => Object.keys(states).filter((name) => states[name] === CUSTOMIZED);
+  return [
+    ...Object.entries(config.modules).flatMap(([module, states]) => customizedIn(states).map((name) => heading(join(folder, module, `${name}${MARKDOWN}`)) ?? inWords(name))),
+    ...customizedIn(config.checks ?? {}).map((name) => heading(`${current}/${SPECS}/${name}${MARKDOWN}`) ?? inWords(name)),
+  ];
+}
+
 // Copies the standards in from the installed package, lists them as tracked, and adds their overview lines,
 // a new module's line in the index and their budget entries. Returns what is left to add by hand.
 function bringIn(chosen) {
@@ -501,7 +560,8 @@ function bringIn(chosen) {
 const args = process.argv.slice(2);
 const adopting = args[0] === ADOPT_FLAG;
 const targets = adopting ? args.slice(1) : [];
-if (adopting ? targets.length === 0 || targets.some((arg) => arg.startsWith('-')) : args.some((arg) => arg !== APPLY_FLAG)) {
+const answeredOnly = args.length === 1 && args[0] === ANSWERED_FLAG;
+if (adopting ? targets.length === 0 || targets.some((arg) => arg.startsWith('-')) : !answeredOnly && args.some((arg) => arg !== APPLY_FLAG)) {
   console.error(USAGE);
   throw new Exit(2);
 }
@@ -518,6 +578,17 @@ const current = `${NODE_MODULES}/${packageName}/${SOURCE_FOLDER}`;
 const folder = config.folders[STANDARDS];
 if (adopting) {
   adopt(targets);
+  throw new Exit(0);
+}
+if (answeredOnly) {
+  const { answered, read } = exceptions('0.0.0');
+  const titles = customizedTitles();
+  const standing = answered.filter(({ line }) => titles.some((name) => line.includes(name)));
+  printExceptions(standing, read);
+  const others = answered.filter((one) => !standing.includes(one));
+  if (others.length) {
+    console.log(`Answered too, in a line that names no standard and no check customized now: ${others.map(({ at }) => at).join(', ')}`);
+  }
   throw new Exit(0);
 }
 if (compareVersions(end, start) <= 0) {
@@ -710,11 +781,7 @@ function tryGate(name) {
 const gates = Object.keys(ORDINARY).filter((name) => checks[name] === TRACKED && changedOf(name).length > 0);
 
 // The migrations of the versions after the project's, up to the installed one, oldest first, with their lines.
-const migrations = (isFolder(`${current}/${MIGRATIONS}`) ? readdirSync(`${current}/${MIGRATIONS}`) : [])
-  .map((file) => file.match(MIGRATION_PAGE)?.[1])
-  .filter((version) => version !== undefined && compareVersions(version, start) > 0 && compareVersions(version, end) <= 0)
-  .sort(compareVersions)
-  .map((version) => [version, readFileSync(`${current}/${MIGRATIONS}/${version}${MARKDOWN}`, 'utf8').split('\n').filter((line) => line.startsWith('- '))]);
+const migrations = versionsIn(MIGRATIONS, start).map((version) => [version, readFileSync(`${current}/${MIGRATIONS}/${version}${MARKDOWN}`, 'utf8').split('\n').filter((line) => line.startsWith('- '))]);
 
 // A new standard a migration asks every project for is required too, since the project's own setup now names it.
 const asked = migrations.flatMap(([, lines]) => lines).filter((line) => line.startsWith(EVERY_PROJECT));
@@ -755,7 +822,9 @@ for (const [version, lines] of migrations) {
   console.log([`To ${version}, ${MIGRATIONS}/${version}${MARKDOWN}:`, ...lines].join('\n'));
 }
 console.log('');
-console.log(`Replace, tracked and changed: ${replace.length}`);
+const { answered, read } = exceptions(start);
+printExceptions(answered, read);
+console.log(`\nReplace, tracked and changed: ${replace.length}`);
 for (const [module, name] of replace) {
   console.log(`- ${module}/${name}`);
 }
