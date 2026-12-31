@@ -43,6 +43,7 @@ Rests on: [Standing Out](../psychology/standing-out.md), [Seductive Details](../
 
 ## Related
 
+- [A Shown Value Is Live](a-shown-value-is-live.md)
 - [Walk The User's Journey](walk-the-users-journey.md)
 - [Visual Grouping](visual-grouping.md)
 - [Prose Style](../behavior/prose-style.md)

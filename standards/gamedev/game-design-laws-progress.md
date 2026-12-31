@@ -102,6 +102,8 @@ Rests on: [Reward Prediction Error](../psychology/reward-prediction-error.md), [
 
 Whatever the game's flavors, a mistake never makes the game unwinnable. An item the game needs that leaves the world, falls out of reach or is used up comes back, and a scarce item is never the only way through. What the player blocked can always be cleared again, also once the tool for it is broken or gone. The player can fail, and can always go on.
 
+The way out of a dead end uses what the game already has, such as a small job that always pays. An exception to a rule the player is just learning is no way out, since the player learns the exception, which is gone the next time. Where nothing the game has gets the player going again, a new mechanic is named to the director before it is built.
+
 Rests on: [Controllability](../psychology/controllability.md), [Loss Aversion](../psychology/loss-aversion.md), [Failure That Leads On](../psychology/failure-that-leads-on.md).
 
 ## Related

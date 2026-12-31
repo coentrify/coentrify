@@ -20,6 +20,7 @@ A layer is worked on once the one before it holds.
 - The ending is counted at its least: what somebody holds who did only what the step demands.
 - A step that leaves 40 gold behind, before one that asks for 60, disproves the chain between the two. Each of the two may work perfectly.
 - What is held against each other is anything a step rests on: a resource, an item, a skill the user has learned, a fact they were told, a saved state.
+- What a screen shows is held against what changes it, so no value stands still for good ([A Shown Value Is Live](../ui/a-shown-value-is-live.md)).
 - A gap is closed in the spec first, on the side where the fault sits: the step gives too little, or the next one asks too much.
 - Where the numbers stand as data, a check compares every pair of steps at each change, in the unit tests.
 - A step with several endings is held against the next with each of them.

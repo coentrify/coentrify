@@ -32,7 +32,7 @@ Ears are calibrated on one head. The head changes, and the ears float. Each part
 
 - A part that takes something from its place, such as light, a reflection or an echo, names it as a relation, with the places it can come to. A thing the user can carry comes to more than one.
 - The part is looked at in each place before it lands. Of many places, those that differ most are enough, such as the brightest room and the darkest.
-- A check asks every place for what it has to give, so a new place is caught the day it is made.
+- A new place is looked at with each kind of thing that can come to it, since what landed earlier was never seen there. A check asks each place for what it has to give.
 - Where a place gives nothing, the place is mended, and never the part tuned to it.
 - A component of a UI has places too, such as each theme, a dialog and a narrow column.
 

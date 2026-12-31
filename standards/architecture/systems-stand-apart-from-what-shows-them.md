@@ -38,6 +38,7 @@ A rule in a screen's script can only be tried by loading the screen, so a small 
 
 ## Related
 
+- [A Shown Value Is Live](../ui/a-shown-value-is-live.md)
 - [Converge Only Once Proven](converge-only-once-proven.md)
 - [Test Design: A Case Loads What It Looks At](../tests/test-design-a-case-loads-what-it-looks-at.md)
 - [Test Design: A Test Holds A System](../tests/test-design-a-test-holds-a-system.md)

@@ -21,6 +21,7 @@ Rests on: [Change Blindness](../psychology/change-blindness.md), [Response Time 
 
 ## Related
 
+- [A Shown Value Is Live](a-shown-value-is-live.md)
 - [Validation Errors Fire On Submit](validation-errors-fire-on-submit.md)
 - [UI Component Design](ui-component-design.md)
 - [UI Copy In Template](../angular/ui-copy-in-template.md)

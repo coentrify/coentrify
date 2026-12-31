@@ -11,7 +11,7 @@ An agent opens a page only when it knows it needs one. A button gets built witho
 | Tag | The kind of work | Its set |
 | --- | --- | --- |
 | `component` | A part of the UI, such as a button | [UI Components First](../ui/ui-components-first.md), [UI Component Design](../ui/ui-component-design.md), [UI Variants By Function, Not By Color](../ui/ui-variants-by-function-not-by-color.md), [Accessible By Default](../ui/accessible-by-default.md), [Marks For States Differ In Shape](../ui/marks-for-states-differ-in-shape.md) |
-| `screen` | A screen or a page | [A Screen Asks One Thing](../ui/a-screen-asks-one-thing.md), [Walk The User's Journey](../ui/walk-the-users-journey.md), [Communicate State](../ui/communicate-state.md), [Visual Grouping](../ui/visual-grouping.md) |
+| `screen` | A screen or a page | [A Screen Asks One Thing](../ui/a-screen-asks-one-thing.md), [Walk The User's Journey](../ui/walk-the-users-journey.md), [Communicate State](../ui/communicate-state.md), [Visual Grouping](../ui/visual-grouping.md), [A Shown Value Is Live](../ui/a-shown-value-is-live.md) |
 | `form` | A form | [Validation Errors Fire On Submit](../ui/validation-errors-fire-on-submit.md), [Communicate State](../ui/communicate-state.md), [Accessible By Default](../ui/accessible-by-default.md) |
 | `bug` | A fix | [Fix The Root Cause](fix-the-root-cause.md), [A Bug's Test Reproduces With Real Input](../tests/a-bugs-test-reproduces-with-real-input.md) |
 | `outside-data` | Data from a service, a file or a user | [Parse At The Boundary](../code/parse-at-the-boundary.md), [Make Impossible States Unrepresentable](../code/make-impossible-states-unrepresentable.md) |

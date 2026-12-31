@@ -4,7 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
-- [0.12.27](0.12.27.md) - a thing that takes something from its place is looked at in the places it can come to
+- [0.12.27](0.12.27.md) - a thing is looked at in the places it can come to, every value a user sees is moved by something, and a way out of a dead end uses what the game has
 - [0.12.26](0.12.26.md) - the plan names the stages of the user's journey, a step waits for what replaces its base, and marks for states are told apart in gray
 - [0.12.25](0.12.25.md) - a rule an agent added to a page is named again in the ticket that builds it, so the director hears of it before it is built
 - [0.12.24](0.12.24.md) - a test run leaves nothing behind, a reworked suite gets smaller, a short agreement is a go for one offer, and an area is read as one before its first builder
