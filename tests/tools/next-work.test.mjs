@@ -363,10 +363,10 @@ test('the plan holds the line to its parts, in its order, before a begun story a
   project.commit({ ...plan(parts), [at('STORY-5')]: parent('STORY-5', 'EPIC-2') });
   assert.deepEqual(order(), ['HEAL-7', 'STORY-6', 'STORY-8', 'FEAT-4', 'STORY-5']);
   assert.match(next(), /STORY-6 - for: The loop.*\n.*STORY-8 - for: The jars - FEAT-9\n.*FEAT-4 - for: The jars/);
-  assert.match(next(), /Outside the plan: FEAT-2, FEAT-3, FEAT-8/);
+  assert.match(next(), /3 tickets with their go stand outside the plan/);
   project.commit(plan([...parts, 'The rest of the line']));
   assert.deepEqual(order(), ['HEAL-7', 'STORY-6', 'STORY-8', 'FEAT-4', 'STORY-5', 'STORY-1', 'FEAT-3']);
-  assert.doesNotMatch(next(), /Outside the plan/);
+  assert.doesNotMatch(next(), /outside the plan/);
 });
 
 test('a plan that names no log entry holds nothing, and the list says so', () => {
@@ -448,4 +448,13 @@ test('a builder starts on nothing outside the plan, on nothing it stops, and on 
   const stopped = launch('Build FEAT-1.');
   assert.equal(stopped.status, 2);
   assert.match(stopped.output, /FEAT-1 does not start.*No new feature until the foundation stands.*director/s);
+});
+
+test('no line names work outside the plan, and the free places say so where nothing of the plan is ready', () => {
+  setUp({ 'FEAT-1': {}, 'FEAT-2': { agent: 'builder-1' }, 'FEAT-3': {} });
+  project.commit(plan(['The loop: FEAT-2']));
+  assert.match(free(), /^Nothing of the plan is ready for the 2 free builder places\.$/);
+  assert.match(next(), /2 tickets with their go stand outside the plan/);
+  assert.doesNotMatch(`${free()}${next()}`, /FEAT-[13]/);
+  assert.match(next(), /Nothing of the plan is ready/);
 });

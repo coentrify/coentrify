@@ -15,15 +15,16 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 
 ## What It Does
 
-- The hook refuses a `git commit` or a `git tag` that runs right after a `;`.
-- The hook refuses a `git commit` or a `git tag` that follows a check piped into `grep`, `tail` or `head` anywhere before it in the command, since the pipe hides the check's exit code, saved in a variable or not.
+- The hook refuses a `git commit`, a `git tag` or a `git push` that runs right after a `;`, since it then runs whatever the check before it said.
+- The hook refuses a `git commit`, a `git tag` or a `git push` that follows a check piped into `grep`, `tail` or `head` anywhere before it in the command, since the pipe hides the check's exit code, saved in a variable or not.
 - The hook refuses a `git commit` that follows a `git add` in the same command, since the staged list was not read in between, apart from one form.
 - The hook refuses a commit or a tag sent in one batch after a call that can change something: a shell command, an edit or a write. The calls of one batch share their message's id in the transcript, and the hook finds its own call there by `tool_use_id`.
 - The transcript is read from its end, and only as far back as the batch, so its length never stops the hook.
-- A hook that breaks down refuses every command that may commit, tag or stash, and names the crash. What it had found before the crash refuses by itself.
+- A hook that breaks down refuses every command that may commit, tag, push or stash, and names the crash. What it had found before the crash refuses by itself.
 - A call that only reads, such as a file read, and a call that stands after the commit in its batch pass. A call the hook cannot find in the transcript passes too, so another agent's calls never refuse it.
 - The form names the same plain paths after `--` in the add and in the commit, joined by `&&` alone: `git add -- a b && git diff --cached --name-status && git commit -m ... -- a b`. The commit holds those paths alone, whatever else stands in the index, and a bad pathspec stops it at the add.
 - A path in the form is plain: no quote, no glob, no folder ending in `/`, no `.` and no `..`, since each could stage more than its name says.
+- A push that sends no commit, by `--delete` or `--dry-run`, passes.
 - The hook ignores what is quoted, a heredoc body, a command substitution and a comment, so a message with a `;` in it passes.
 - A `git tag` that only lists tags passes, piped onward or not, a listing option such as `--sort` or `--contains` included.
 - The hook refuses a `git stash`, since a stash takes every uncommitted edit in the tree, another agent's included, and a conflict on its pop loses them. `git stash list` and `git stash show` pass.
@@ -60,6 +61,7 @@ The base script of a hook that refuses a commit an agent did not gate on its che
 - `ls; git tag | sort` passes.
 - `ls; git tag --sort=-v:refname` passes.
 - `ls; git tag v1` refuses.
+- `npm test; git push origin main`, `npm test | tail -3 && git push origin main` and `npm test; git -C app push` refuse. `npm test && git push origin main`, a `--delete` and a `--dry-run` after a `;` pass.
 - A commit in one batch after an edit refuses at the end of a transcript of 540 MB.
 - A transcript that cannot be read refuses `git commit -m x` with the crash named, and passes `ls`.
 - Run through a linked folder, as a worktree's linked `node_modules` reaches it, the hook refuses `npm test; git commit -m x`.

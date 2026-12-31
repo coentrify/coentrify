@@ -23,7 +23,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Mended Bugs Check](specs/mended-bugs-check.md) - refuses a branch that removes a line naming a mended bug and says nothing of what became of it
 - [Names Check](specs/names-check.md) - links every name a content entry holds to its entry, at its first mention in each section of a knowledge page, with a `--fix` that writes the links
 - [Wiki Page Check](specs/wiki-page-check.md) - compiles each page a commit stages the way the wiki build does, and refuses a page the build would fail on
-- [Anchor Check](specs/anchor-check.md) - refuses a link to a missing page, a link whose anchor names no heading on its page, and a ticket's `go` or `feedback` that names no log entry
+- [Anchor Check](specs/anchor-check.md) - refuses a link to a page the commit leaves missing, a link whose anchor names no heading on its page, and a ticket's `go` or `feedback` that names no log entry
 - [Attribution Check](specs/attribution-check.md) - refuses a commit message with a line that opens with attribution
 - [Log Alone Check](specs/log-alone-check.md) - refuses a commit that holds the request log alone
 - [Kind Check](specs/kind-check.md) - refuses the go of a ticket whose kind of thing has no accepted example, unless a ticket for the system of that kind comes first, and of one on a screen no page describes
@@ -40,7 +40,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Walk Replay](specs/walk-replay.md) - runs a thought walk's trace again on a world graph in code, a regression test of the part it walked
 - [Changelog Append](specs/changelog-append.md) - one line in a version's changelog, in a fixed shape
 - [Healing Append](specs/healing-append.md) - one entry in the healing log, in a fixed shape
-- [Commit Gate](specs/commit-gate.md) - refuses a commit that does not hang on its check, one that follows a `git add` in the same command, and a `git stash`, autostash included
+- [Commit Gate](specs/commit-gate.md) - refuses a commit, a tag or a push that does not hang on its check, a commit that follows a `git add` in the same command, and a `git stash`, autostash included
 - [Wait Gate](specs/wait-gate.md) - refuses a wait that never ends: a loop that polls a process by pattern, with `pgrep -f` or `ps | grep`, or waits on a file with no cap
 - [Room](specs/room.md) - starts a heavy command only while the computer has room for it, ends it with its caller, lists what plays, and refuses a heavy command started another way
 - [Lesson](specs/lesson.md) - writes what a piece of work taught in one form, and records the verdict of somebody who did not write it

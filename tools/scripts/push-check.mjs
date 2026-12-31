@@ -6,7 +6,7 @@
 // It runs only with push on automatic in coentrify.json, and left out it is review. The trunk is the branch trunk names in
 // coentrify.json, main when it is left out. In the main checkout, with the trunk checked out, it counts the commits
 // the trunk holds that its upstream lacks, and refuses the end of the turn once when there are any, telling the
-// agent to push the trunk and any tag it added. A turn that goes on because a stop
+// agent to push the trunk and any tag it added, once the checks on the trunk have passed. A turn that goes on because a stop
 // hook refused it is let through, so a failed push never loops. It reads local refs alone, so it costs
 // nothing offline. A linked worktree, another branch and a trunk without an upstream pass. It judges the working
 // tree of the session's folder, the cwd of the hook's input, since an app can run a worktree session's hook
@@ -41,6 +41,6 @@ if (linked || git('rev-parse', '--abbrev-ref', 'HEAD') !== trunk || git('rev-par
 }
 const ahead = Number(git('rev-list', '--count', `${trunk}@{upstream}..${trunk}`) ?? 0);
 if (ahead > 0) {
-  console.error(`${trunk} is ${ahead} commit${ahead === 1 ? '' : 's'} ahead of its upstream, and push is automatic. Push ${trunk} and any tag this turn added, by name: git push origin ${trunk} <tag> (A Turn's Records Land Together)`);
+  console.error(`${trunk} is ${ahead} commit${ahead === 1 ? '' : 's'} ahead of its upstream, and push is automatic. Push ${trunk} and any tag this turn added, by name: git push origin ${trunk} <tag>. Where the checks on ${trunk} are still to run, run them first, and mend a red ${trunk} before it goes out (A Turn's Records Land Together)`);
   throw new Exit(2);
 }

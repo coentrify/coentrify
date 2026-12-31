@@ -5,7 +5,7 @@
 // usage: commit-gate.mjs, with the hook's JSON on standard input
 //
 // It reads the command, and for a commit or a tag the transcript the JSON names. It refuses a commit sent in one
-// batch after a call that can change something, since that call's result was not read. It refuses a git commit or a git tag that runs right after a ;, or
+// batch after a call that can change something, since that call's result was not read. It refuses a git commit, a git tag or a git push that runs right after a ;, or
 // follows a check piped into grep, tail or head anywhere before it, since the pipe hides the check's exit
 // code. It refuses a git commit that follows a git add in the same command, since the staged list was not
 // read in between, apart from one form: git add -- <paths> && ... && git commit ... -- <paths>, the same plain
@@ -30,7 +30,7 @@ import { entriesFromEnd } from './transcript.mjs';
 import { programWords, simpleCommands } from './shell-words.mjs';
 
 const REFUSAL =
-  "Refused: a commit or tag must hang on the check's exit code with &&, nothing in between. " +
+  "Refused: a commit, a tag or a push must hang on the check's exit code with &&, nothing in between. " +
   "Not after a ';', and not after a check piped into grep, tail or head. " +
   'Save the output and the code instead, and read the output: ' +
   '`check >check.log 2>&1; rc=$?; [ $rc -eq 0 ] && git commit ...` (Gate Commits On Exit Codes).';
@@ -61,16 +61,18 @@ const CONFIG_OPTIONS_WITH_VALUE = new Set(['-f', '--file', '--blob', '--type', '
 const GIT_OPTIONS_WITH_VALUE = new Set(['-C', '-c', '--git-dir', '--work-tree', '--namespace', '--super-prefix', '--config-env']);
 const STASH_READS = new Set(['list', 'show']);
 const HEREDOC = /^<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/;
-const COMMIT = /^\s*(?:\w+=\S+\s+)*git(?:\s+-[cC]\s+\S+)*\s+(commit|tag)\b([\s\S]*)$/;
+const COMMIT = /^\s*(?:\w+=\S+\s+)*git(?:\s+-[cC]\s+\S+)*\s+(commit|tag|push)\b([\s\S]*)$/;
 const ADD = /^\s*(?:\w+=\S+\s+)*git(?:\s+-[cC]\s+\S+)*\s+add\b/;
 const PLAIN_ADD = /^\s*git\s+add\s+--\s+(.+?)\s*$/;
 const AFTER_DASHES = /\s--\s+(.+?)\s*$/;
 const PLAIN_PATH = /^[\w@+.-][\w@+./-]*$/;
+// A push that sends no commit.
+const PUSH_WITHOUT_COMMITS = /\s(?:--delete|-d|--dry-run|-n)\b/;
 const TAG_LISTING = /^\s*(?:$|\||-l\b|--list\b|-n\d*\b|--(?:sort|contains|no-contains|merged|no-merged|points-at|format|column)\b)/;
 const FILTER_PIPE = /\|\s*(?:grep|egrep|fgrep|tail|head)\b/;
 const OPERATORS = /(&&|\|\||;|\n)/;
 const QUOTED = '"Q"';
-const MAY_COMMIT = /\bgit\b[\s\S]*\b(?:commit|tag|stash|rebase|pull|merge)\b/;
+const MAY_COMMIT = /\bgit\b[\s\S]*\b(?:commit|tag|push|stash|rebase|pull|merge)\b/;
 
 function skipDoubleQuoted(text, start) {
   let index = start;
@@ -154,7 +156,7 @@ function ungated(command) {
   const operators = parts.filter((_, index) => index % 2 === 1);
   return segments.some((segment, position) => {
     const match = segment.match(COMMIT);
-    if (!match || (match[1] === 'tag' && TAG_LISTING.test(match[2]))) {
+    if (!match || (match[1] === 'tag' && TAG_LISTING.test(match[2])) || (match[1] === 'push' && PUSH_WITHOUT_COMMITS.test(match[2]))) {
       return false;
     }
     return (position > 0 && operators[position - 1] === ';') || segments.slice(0, position).some((earlier) => FILTER_PIPE.test(earlier));

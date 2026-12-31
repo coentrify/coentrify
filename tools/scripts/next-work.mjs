@@ -17,8 +17,8 @@
 // keeps its place and is marked to be cut first. Landed work with a rework still open is listed apart.
 // The plan, plan.md in the development docs, holds the line: with parts under What Goes Now, what belongs to none of them
 // is out of the line, unless the last part is the rest of the line, and what stands under What Does Not Start is out of it
-// always, both listed apart (The Plan Page). Where less of the plan is ready than builder places are free, the tickets of
-// it to make ready are named.
+// always, the first counted and the second listed (The Plan Page). Where less of the plan is ready than builder places are free, the tickets of
+// it to make ready are named. No line names work outside the plan, since a name in a list of work reads as an offer.
 // With --free nothing shows while every place is taken, nothing is in line, or finished work waits to land.
 import { existsSync, readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
@@ -116,8 +116,8 @@ function saysOf(plan, open, ready, isUnready, known) {
   const inParts = open.filter((ticket) => plan.nameOf(plan.placeOf(ticket)) !== undefined && !plan.stopOf(ticket));
   const stopped = Map.groupBy(ready.filter((ticket) => plan.stopOf(ticket)), (ticket) => plan.stopOf(ticket).name);
   return {
-    isBare: plan.isBare, isOver: plan.parts.length > 0 && parts.length === plan.parts.length && inParts.length === 0,
-    outside: ready.filter((ticket) => !plan.stopOf(ticket) && !plan.isIn(ticket)).map(({ id }) => id).toSorted(byId),
+    isBare: plan.isBare, isHeldTo: plan.parts.length > 0, isOver: plan.parts.length > 0 && parts.length === plan.parts.length && inParts.length === 0,
+    outside: ready.filter((ticket) => !plan.stopOf(ticket) && !plan.isIn(ticket)).map(({ id }) => id),
     stopped: [...stopped].map(([name, tickets]) => ({ name, tickets: tickets.map(({ id }) => id).toSorted(byId) })),
     unready: inParts.filter(isUnready).toSorted((one, other) => plan.placeOf(one) - plan.placeOf(other) || byId(one.id, other.id)).map(({ id }) => id),
     unfiled: parts.filter(({ ids }) => !ids.some((id) => known.has(id))).map(({ name }) => name),
@@ -194,12 +194,14 @@ function flowOf(folder, config) {
 export const inLine = (folder, config) => workOf(folder, config).line;
 
 // What the plan says beside the line, in a line each: what keeps it from filling the free builder places.
-function planLines({ line, says: { isBare, isOver, unready, unfiled } }, free) {
+function planLines({ line, says: { isBare, isHeldTo, isOver, unready, unfiled } }, free) {
   const ready = line.filter(({ part }) => part !== undefined).length;
+  const isNothingReady = isHeldTo && !isOver && line.length === 0 && unready.length === 0 && free > 0;
   return [
     ...(isBare ? [`${GOES_NOW} in the plan names no log entry of the director's, so it holds nothing.`] : []),
     ...(isOver ? ["Nothing of the plan is left open. Write its next parts from the phase's goal, and tell the director."] : []),
     ...(ready < free && unready.length > 0 ? [`The plan has ${ready} ready for ${free} free builder ${free === 1 ? 'place' : 'places'}. Make ready next: ${someOf(unready)}`] : []),
+    ...(isNothingReady ? [`Nothing of the plan is ready for the ${free === 1 ? 'free builder place' : `${free} free builder places`}.`] : []),
     ...unfiled.map((name) => `${name} names nothing that is filed. File its first tickets.`),
   ];
 }
@@ -270,7 +272,7 @@ function printLine(folder, config) {
     ...(plan.length > 0 ? [plan.join('\n')] : []),
     ...(held.length > 0 ? [`Held back:\n${held.map(heldLineOf).join('\n')}`] : []),
     ...(says.stopped.length > 0 ? [`Does not start:\n${says.stopped.map(({ name, tickets }) => `- ${name}: ${tickets.join(', ')}`).join('\n')}`] : []),
-    ...(says.outside.length > 0 ? [`Outside the plan: ${someOf(says.outside)}`] : []),
+    ...(says.outside.length > 0 ? [`${says.outside.length} ${says.outside.length === 1 ? 'ticket with its go stands' : 'tickets with their go stand'} outside the plan.`] : []),
     ...(cameBack.length > 0 ? [`Came back after it was done:\n${cameBack.map(({ id, tickets }) => `- ${id}: ${tickets.join(', ')}`).join('\n')}`] : []),
   ];
   console.log(parts.join('\n\n') || 'Nothing with its go waits for a builder.');

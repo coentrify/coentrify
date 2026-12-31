@@ -29,13 +29,15 @@ The base script that prints the work that waits for a builder in the order it is
 
 - The plan is `plan.md` in the development docs ([The Plan Page](../../standards/behavior/the-plan-page.md)). The parts are the numbered lines under What Goes Now, each a name up to its colon and the ids it needs: tickets, stories, epics, or an ask on the flow.
 - A ticket belongs to the first part that names it, its story, its epic or an ask above it. What it waits on, and what its story waits on, belongs to the same part.
-- With parts written, a ticket that belongs to none is out of the line and listed under Outside the plan. A last part that reads "The rest of the line" puts such tickets back, after every other part.
+- With parts written, a ticket that belongs to none is out of the line. The script says how many with their go stand outside the plan and names none, since a name in a list of work reads as an offer. A last part that reads "The rest of the line" puts such tickets back, after every other part.
 - Each place in line shows its part, such as `for: Paying works from start to finish`.
 - An item under What Does Not Start holds the tickets it names by an id, by their story, their epic or an ask above them, or by their type in code, such as `` `FEAT` ``, apart from those after "apart from". Held tickets are out of the line whatever the parts say, and listed under Does not start with the stop's name. A stop that names no id and no type is held by its reader alone.
 - `priority: now` passes the parts, and a stop only where the log entry it names is later than the stop's. A red trunk passes both.
 - A ticket at a builder goes on, whatever the plan says since.
 - Parts that name no log entry hold nothing, and the script says so. A page without the two headings, such as an older list of what is built, holds nothing either.
 - With fewer tickets of the plan in line than builder places free, the script names those to make ready: with no go, a Question or a To Refine, five at most. `--free` prints the same.
+- With places free and nothing of the plan in line or to make ready, the script says that nothing of the plan is ready, and names no other ticket.
+- Whatever a project builds to name work to start takes its tickets from this script, such as the hook at a turn's end or a check at a session's start.
 - A part that names nothing filed is named, and so is a plan with nothing left open.
 
 ## Around The Line
@@ -68,10 +70,11 @@ The base script that prints the work that waits for a builder in the order it is
 
 - Three tickets come in the order of their go, the newest last.
 - A `now` with its entry comes first, then high, no priority and low. A bare `now` changes nothing and is named.
-- Without a plan, a begun story and a high priority come first. With two parts, the line holds the work of the first and then of the second alone, a story by its epic too, after a red trunk, and names what is outside. With "The rest of the line" as a third part, the others follow.
+- Without a plan, a begun story and a high priority come first. With two parts, the line holds the work of the first and then of the second alone, a story by its epic too, after a red trunk, and counts what is outside. With "The rest of the line" as a third part, the others follow.
 - A ticket of low priority that a part's ticket waits on stands with it, and so does a story its story waits on.
 - Parts with no log entry change nothing and are named, and an older list under the same file name changes nothing.
 - With one of three open tickets ready and two places free, the two others are named to make ready. With two ready, none is. With every part done, the script asks for the next ones.
+- With the plan's one ticket at a builder and two others with their go, neither the line nor `--free` names the two, and both say that nothing of the plan is ready.
 - A stop on `FEAT` and an epic holds both out of the line although the parts name them, leaves in the ticket after "apart from", and holds with no parts written.
 - A `now` from a minute before the stop stays out, and one from a minute after it comes in, as does a red trunk.
 - On the flow a part that names an ask reaches each ticket under it, and so does a stop.

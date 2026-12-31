@@ -17,7 +17,7 @@ The base script of a hook that keeps the trunk pushed with `push` on `automatic`
 
 - The trunk is the branch `trunk` names in `coentrify.json`, `main` when it is left out.
 - In the main checkout, with the trunk checked out, the hook counts the commits the trunk holds that its upstream lacks, such as `git rev-list --count main@{upstream}..main`, and refuses the end of the turn once when there are any.
-- The refusal tells the agent to push the trunk, and any tag it added, by name.
+- The refusal tells the agent to push the trunk, and any tag it added, by name, to run the checks on the trunk first where they are still to run, and to mend a red trunk before it goes out ([Landing](landing.md#push)).
 - A turn that goes on because a stop hook refused it is let through, so a failed push never loops.
 - The hook reads local refs alone, so it costs nothing offline. A linked worktree, another branch and a trunk without an upstream pass.
 - The hook judges the working tree of the session's folder, the `cwd` in the hook's input, since an app can run a worktree session's hook from the main checkout. Where the input names no folder, the hook judges its own.
@@ -30,4 +30,4 @@ The base script of a hook that keeps the trunk pushed with `push` on `automatic`
 - In a linked worktree, on another branch, or with main without an upstream, the end of a turn passes.
 - Run from the main checkout with main a commit ahead, a linked worktree in `cwd` passes, and a folder inside the main checkout refuses.
 - With `push` on `review`, the end of a turn passes.
-- With `trunk` set to `dev`, a `dev` a commit ahead refuses and names `dev`, and a `main` a commit ahead passes.
+- With `trunk` set to `dev`, a `dev` a commit ahead refuses and names `dev` and its checks, and a `main` a commit ahead passes.

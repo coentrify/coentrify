@@ -155,12 +155,16 @@ A check runs once on a tree: every step reads the record of the checks that pass
 
 ## Push
 
-- A push runs no check and passes at once, a version's tag included, so the remote stays as current as the main checkout. The main checks gate every landing, and the tag gate the version.
-- Where builders work in worktrees of one repository, a pre-push hook refuses a push of any branch but main and the branches `promoted` in `coentrify.json` names, and runs no check ([Parallel Agents](../../standards/tooling/parallel-agents.md#landing)).
+- A push runs no check and is answered at once, from the record alone. The main checks gate every landing, and the tag gate the version.
+- A pre-push hook refuses a push of main while the commit it sends holds code that has not passed the main checks. A line on the screen that says so holds nobody back.
+- The commit has passed where the record holds a pass of each main check on its tree, or one the checks would carry to it ([Main Checks](#main-checks)). A commit of pages alone on top of a checked one goes through, and so does a push whose commits all hold pages alone.
+- The refusal of main names each failed check with its log, or the command that runs the checks where a pass is missing, and the last commit that has passed, which goes out by itself: `git push <remote> <commit>:main`.
+- Where the main checks run on the remote after a push, such as in its CI, nothing is recorded before it, so the hook refuses nothing of main.
+- Where builders work in worktrees of one repository, a pre-push hook refuses a push of any branch but main and the branches `promoted` in `coentrify.json` names ([Parallel Agents](../../standards/tooling/parallel-agents.md#landing)).
 - The hook reads git's lines on its input, `<local ref> <local oid> <remote ref> <remote oid>`, and refuses a line that sends a commit to `refs/heads/<name>` outside that list.
-- A tag passes, and so does a deletion, whose local oid is all zeros, so the cleanup can remove a stray copy.
-- The refusal names Parallel Agents and the fix: keep the branch local, and the conductor lands it.
-- A project whose builders push from repositories of their own keeps no pre-push hook.
+- A tag passes, since the tag gate ran its checks, and so does a deletion, whose local oid is all zeros, so the cleanup can remove a stray copy.
+- The refusal of another branch names Parallel Agents and the fix: keep the branch local, and the conductor lands it.
+- A project whose builders push from repositories of their own refuses no branch by its name.
 
 ## Tag Gate
 
@@ -254,8 +258,10 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A docs commit whose commit-msg hook refuses the message for its listed paths, such as a scope the archived ticket's id should hold, refuses with no check run and nothing staged, and one the hook passes commits.
 - A docs commit given a renamed page's old and new path commits the rename.
 - A docs commit with another agent's files staged commits its own paths alone, and leaves the others staged.
-- A push of main, or of a tag, runs no check and passes at once, with uncommitted work in the tree.
-- With builders in worktrees of one repository, a push of `builder-1/feat-1-a-thing` to a scratch bare remote refuses, naming Parallel Agents, and the remote stays without it. A push of main, of a branch `promoted` names, of a tag and a `--delete` pass.
+- A push of a checked main, or of a tag, runs no check and passes at once, with uncommitted work in the tree.
+- A push of main with a red check refuses and names it, and one with a pass missing refuses and names the command. With each pass in the record it goes through, and so does a commit of pages alone on top.
+- With a landing no run has checked on top of a checked commit, a push of main refuses and names the checked commit, and a push of that commit to main goes through.
+- With builders in worktrees of one repository, a push of `builder-1/feat-1-a-thing` to a scratch bare remote refuses, naming Parallel Agents, and the remote stays without it. A push of a checked main, of a branch `promoted` names, of a tag and a `--delete` pass.
 - A cleanup of a landed branch with a remote copy deletes the copy on the remote with the branch, and one whose copy is gone from the remote drops its remote-tracking ref alone.
 - A commit of a log entry runs only the hygiene specs that read the records, and a hygiene check fails a spec the lists lack.
 - A landing that changes one screen runs the browser specs that pass through it, and one that changes a shared helper runs every spec.

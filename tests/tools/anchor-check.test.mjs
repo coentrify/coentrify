@@ -211,3 +211,43 @@ test('a copy of the standards under the docs that git ignores is never read in p
   assert.match(refused.output, /#old-size, which names no heading of standards\/commits\/commits\.md/);
   assert.match(refused.output, /links \/standards\/commits\/gone, and no page stands/);
 });
+
+const TICKET = 'docs/development/tickets/feat-1.md';
+const GOES = 'docs/features/goes.md';
+const LINKS = '[The lamp](/features/lamp#bulbs), [its ticket](/tickets/FEAT-1)\n';
+const open = () => project.run('anchor-check.mjs');
+
+test('a staged page that links a page git does not track refuses, naming it, and passes once both are staged', () => {
+  project = new Project().commit({ 'docs/index.md': '# Shop\n' }).stage({ [GOES]: LINKS });
+  project.write('docs/features/lamp.md', '# Lamp\n\n## Bulbs\n').write(TICKET, '---\nid: FEAT-1\n---\n\n# Lamp\n');
+  const refused = open();
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /goes\.md:1: links \/features\/lamp#bulbs, .*docs\/features\/lamp\.md.*uncommitted.*together/);
+  assert.match(refused.output, /goes\.md:1: links \/tickets\/FEAT-1, .*docs\/development\/tickets\/feat-1\.md.*uncommitted.*together/);
+  project.git('add', '-A');
+  assert.equal(open().status, 0);
+});
+
+test('a staged page is held to its target as the commit holds it, an open change aside, both ways', () => {
+  project = new Project().commit({ 'docs/features/lamp.md': '# Lamp\n\n## Bulbs\n', [TICKET]: '---\nid: FEAT-1\n---\n\n# Lamp\n' }).stage({ [GOES]: LINKS });
+  project.write('docs/features/lamp.md', '# Lamp\n\n## Shades\n');
+  assert.equal(open().status, 0, 'the heading leaves in a change that stays open');
+  project.stage({ [GOES]: '[The lamp](/features/lamp#bulbs)\n' });
+  assert.equal(open().status, 1, 'the heading leaves with the commit');
+  project.write('docs/features/lamp.md', '# Lamp\n\n## Bulbs\n');
+  assert.equal(open().status, 1, 'the heading comes back in a change that stays open');
+});
+
+test('the text a commit takes is read, a later edit of the page aside', () => {
+  project = new Project().stage({ [GOES]: '[Gone](/features/gone)\n' });
+  project.write(GOES, 'No link\n');
+  assert.equal(open().status, 1);
+});
+
+test('an open log entry and a page git ignores hold a staged link', () => {
+  project = new Project().commit({ '.gitignore': 'docs/made/\n', [LOG]: '# 2026-10-25\n' });
+  project.write(LOG, '# 2026-10-25\n\n## 12:57\n').write('docs/made/list.md', '# List\n\n## Open\n').write(GOES, '[Asked](/records/log/2026-10-25#1257), [the list](/made/list#open)\n');
+  project.git('add', GOES);
+  const result = open();
+  assert.equal(result.status, 0, result.output);
+});

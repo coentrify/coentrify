@@ -75,6 +75,7 @@ test('with trunk set to dev, a dev ahead refuses and names dev, and a main ahead
   const refused = project.hook('push-check.mjs', JSON.stringify({ stop_hook_active: false }));
   assert.equal(refused.status, 2);
   assert.match(refused.output, /Push dev /);
+  assert.match(refused.output, /checks.*first.*red/s);
   project.git('checkout', '-q', 'main');
   project.commit({ 'b.md': '# B\n' });
   assert.equal(stop(), 0);

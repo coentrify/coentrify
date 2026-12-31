@@ -17,6 +17,12 @@ A number that falls within its own noise, or that measures skipped work, a cache
 - A gap smaller than the run-to-run range is no difference, and the result reads inconclusive.
 - Errors and failed runs are counted, never dropped.
 
+## Beside The Seconds
+
+- A claim about speed names a count the load of the machine cannot move, such as steps, frames, calls or processes started, beside the seconds. Other work on the machine can double the time of a run, and never changes how much the run did.
+- The seconds alone count only from a run that had the machine to itself, and the claim says so.
+- A count shows that the work got less, and never what a step costs. A change that leaves the count alone and makes each step cheaper is shown by seconds from an idle machine.
+
 ## A Log Read For Its Times
 
 - Every line of a log that is read for its times carries a time, put there by the runner that passes the lines on. A log with a time on some lines hides a wait between two others.

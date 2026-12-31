@@ -4,8 +4,10 @@
 //
 // usage: anchor-check.mjs
 //
-// Run from the root of the project, as a step of the pre-commit hook. It reads the docs in the working tree,
-// the way the wiki build does, from the docs folder coentrify.json names, which is also the wiki's root.
+// Run from the root of the project, as a step of the pre-commit hook. It reads the docs as the commit leaves them,
+// from git's index, in the docs folder coentrify.json names, which is also the wiki's root. A page git does not track
+// yet holds no link, since the branch would stand with a dead one, and the refusal names it. Two things are read from
+// the working tree: the request log, whose entries stay open until they land, and a page git ignores.
 //
 // - A link with an anchor to a page of the docs, from the wiki's root, by a relative path or within its own
 //   page, lands on a heading of its target, slugged the way GitHub slugs it, a repeated heading numbered -1,
@@ -30,7 +32,7 @@
 //   checks its source.
 import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
-import { finish, git, isDocsPage, project, proseLines, stagesAny } from './docs-checks.mjs';
+import { finish, git, isDocsPage, project, proseLines, stagedText, stagesAny } from './docs-checks.mjs';
 import { headingSlug } from './heading-slug.mjs';
 import { Exit } from './exit.mjs';
 
@@ -73,15 +75,28 @@ function isOwnStandard(path) {
   const state = modules[module]?.[file.slice(0, -MARKDOWN.length)];
   return state === undefined || state === CUSTOMIZED;
 }
+
+const pathsOf = (...args) => new Set(git(args).split('\n').filter(Boolean));
+// The pages the commit leaves, those whose text in the working tree is another one, and those git does not track yet.
+const tracked = pathsOf('ls-files', '--cached');
+const changedSince = pathsOf('diff', '--name-only');
+const untracked = pathsOf('ls-files', '--others', '--exclude-standard');
+const isLog = (path) => path.startsWith(`${posix.join(docs, LOG_FOLDER)}/`);
+
+// A page's text as the commit leaves it, or from the working tree where git holds no page of that name.
+const textOf = (path) => (tracked.has(path) && (changedSince.has(path) || !existsSync(path)) ? stagedText(path) : readFileSync(path, 'utf8'));
+const isPage = (path) => path.endsWith(MARKDOWN) && existsSync(path) && statSync(path).isFile();
+// Whether a page holds a link once the commit is made: git tracks it, or no commit ever takes it, or it is an open log.
+const holdsLink = (path) => path.endsWith(MARKDOWN) && (tracked.has(path) || (isPage(path) && (isLog(path) || !untracked.has(path))));
 const ids = new Map();
 
-// Every heading's anchor on a page, a repeated one numbered.
+// Every heading's anchor on a page, a repeated one numbered. An open log is read as it stands.
 function anchorsOf(page) {
   if (!ids.has(page)) {
     const found = new Set();
     const seen = new Map();
     let inCode = false;
-    for (const line of readFileSync(page, 'utf8').split('\n')) {
+    for (const line of (isLog(page) && existsSync(page) ? readFileSync(page, 'utf8') : textOf(page)).split('\n')) {
       if (line.trimStart().startsWith(FENCE)) {
         inCode = !inCode;
       }
@@ -121,19 +136,16 @@ const copyIsIgnored = existsSync(COPY) && git(['ls-files', '--cached', '--others
 const inIgnoredCopy = (path) => copyIsIgnored && path.startsWith(`${COPY}/`);
 
 // The page a link's address names, with or without .md, by its .html name, or as a folder's index or overview,
-// or undefined when no page has it.
-function target(address, page) {
-  for (const path of bases(address, page).filter((base) => !inIgnoredCopy(base))) {
+// or undefined when no page has it. With isOpen, the page that would hold the link were it committed.
+function target(address, page, isOpen = false) {
+  const candidates = bases(address, page).filter((base) => !inIgnoredCopy(base)).flatMap((path) => {
     const stem = path.endsWith(HTML) ? path.slice(0, -HTML.length) : path;
-    const found = [stem, `${stem}${MARKDOWN}`, ...FOLDER_PAGES.map((file) => posix.join(stem, file))].find(
-      (candidate) => existsSync(candidate) && statSync(candidate).isFile() && candidate.endsWith(MARKDOWN),
-    );
-    if (found) {
-      return found;
-    }
-  }
-  return undefined;
+    return [stem, `${stem}${MARKDOWN}`, ...FOLDER_PAGES.map((file) => posix.join(stem, file))];
+  });
+  return candidates.find(isOpen ? isPage : holdsLink);
 }
+const uncommitted = (where, shown, page) =>
+  `${where}: links ${shown}, and ${page} stands uncommitted, so the branch would hold a dead link. Commit both together, or leave the link out until the page is in (Anchor Check)`;
 
 // A link the check reads no further when its page is missing: a file other than a page, and a relative link
 // that leaves the project.
@@ -180,7 +192,7 @@ function checkLogEntry(where, date, anchor) {
 function ticketPages(pages) {
   const found = new Map();
   for (const page of pages.filter((path) => path.startsWith(`${posix.join(docs, TICKETS_FOLDER)}/`))) {
-    const text = readFileSync(page, 'utf8');
+    const text = textOf(page);
     if (text.startsWith(`${FRONT_MATTER}\n`)) {
       const front = text.slice(FRONT_MATTER.length + 1, text.indexOf(`\n${FRONT_MATTER}`, FRONT_MATTER.length));
       const id = front.match(ID_FIELD)?.[1];
@@ -194,13 +206,14 @@ function ticketPages(pages) {
 
 const problems = [];
 const inStandards = (path) => path.startsWith(`${standards}/`);
-const pages = [...new Set(git(['ls-files', '--cached', '--others', '--exclude-standard', '--', docs, standards]).split('\n'))]
-  .filter((path) => path && path.endsWith(MARKDOWN) && existsSync(path))
+const pages = [...tracked]
+  .filter((path) => path.endsWith(MARKDOWN) && (path.startsWith(`${docs}/`) || inStandards(path)))
   .filter((path) => (inStandards(path) ? isOwnStandard(path) : isDocsPage(path, docs)));
 const tickets = ticketPages(pages);
+const openTickets = ticketPages([...untracked].filter(isPage));
 
 for (const page of pages) {
-  const text = readFileSync(page, 'utf8');
+  const text = textOf(page);
   for (const [number, line] of proseLines(text)) {
     for (const [, written, anchor] of line.matchAll(LINK)) {
       if (OUTSIDE.test(written) || (written === '' && anchor === undefined)) {
@@ -220,7 +233,9 @@ for (const page of pages) {
       const ticket = address.match(TICKET_LINK);
       if (ticket) {
         const ticketPage = tickets.get(ticket[1]);
-        if (!ticketPage) {
+        if (!ticketPage && openTickets.has(ticket[1])) {
+          problems.push(uncommitted(where, shown, openTickets.get(ticket[1])));
+        } else if (!ticketPage) {
           problems.push(`${where}: links ${shown}, and no page of the tickets carries the id ${ticket[1]}. Link an id a ticket, a story or an epic carries (Anchor Check)`);
         } else if (anchor !== undefined && !anchorsOf(ticketPage).has(anchor)) {
           problems.push(`${where}: links ${shown}, which names no heading of ${ticketPage}. Link a heading the page has, slugged the way GitHub slugs it (Anchor Check)`);
@@ -228,7 +243,10 @@ for (const page of pages) {
         continue;
       }
       const linked = address === '' ? page : target(address, page);
-      if (!linked) {
+      const open = linked ? undefined : target(address, page, true);
+      if (open) {
+        problems.push(uncommitted(where, shown, open));
+      } else if (!linked) {
         if (!unread(address, page)) {
           problems.push(`${where}: links ${shown}, and no page stands at ${bases(address, page).join(' or ')}. Point the link at a page that exists, or create the page (Anchor Check)`);
         }

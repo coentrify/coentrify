@@ -23,6 +23,10 @@ const PASSES = [
   'ls; git tag -l',
   'ls; git tag | sort',
   'ls; git tag --sort=-v:refname',
+  'npm test && git push origin main',
+  'ls; git push --delete origin side',
+  'ls; git push --dry-run origin main',
+  'npm test; echo git push',
   'git add -- docs/a.md b.md && git diff --cached --name-status && git commit -m "docs: a" -- b.md docs/a.md',
   'git add -- docs/a.md && git commit -m x -- docs/a.md',
 ];
@@ -40,6 +44,9 @@ const REFUSES = [
   'git add -- a; git commit -m x -- a',
   'git add -- a || true && git commit -m x -- a',
   'ls; git tag v1',
+  'npm test; git push origin main',
+  'npm test | tail -3 && git push origin main',
+  'npm test; git -C app push',
 ];
 
 for (const command of PASSES) {
