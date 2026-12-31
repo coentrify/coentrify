@@ -15,8 +15,9 @@ The Tests standards: test design.
 - [Realistic Test Data Variance](realistic-test-data-variance.md) - seeds vary every dimension a feature acts on
 - [Seed Surfaces Every State On Page 1](seed-surfaces-every-state-on-page-1.md) - the seed's first page shows every state a test names
 - [Test Design](test-design.md) - a test profile per app-shield layer, independent tests, every case catching what no other does, one mock layer
+- [Test Design: A Case Loads What It Looks At](test-design-a-case-loads-what-it-looks-at.md) - a part is tested in a small scene with nothing it never looks at, which the parts of its kind share
 - [Test Design: A Miss Teaches The Pick](test-design-a-miss-teaches-the-pick.md) - a check that turns red on main outside the pick is traced to its landing, and the pair is picked from then on
-- [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md) - each case catches what no other does, passes a change to the internals and fails a change to the behavior, runs once and checks a line
+- [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md) - each case holds one thing and catches what no other does, passes a change to the internals and fails a change to the behavior, runs once and checks a line
 - [Test Design: Picking Inside A File](test-design-picking-inside-a-file.md) - a change no check reads picks nothing: a comment, a blank line, or a settings key no check reads
 - [Test Design: Picking Inside A List](test-design-picking-inside-a-list.md) - a changed entry of a shared list asks for its own checks, never for those of the whole list
 - [Test Design: Quick Checks First](test-design-quick-checks-first.md) - a run of picked checks plays the quick ones first, by their measured seconds, and a red one starts no further one

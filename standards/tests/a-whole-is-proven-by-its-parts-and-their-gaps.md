@@ -10,7 +10,7 @@ A run through the whole takes hours, breaks at the first change and says little 
 
 1. The spec: each step says what it asks for at its start and what it leaves behind at its end.
 2. The gaps: code holds what each step leaves behind against what the next one asks for.
-3. The steps: each one is tested alone, started from exactly what its spec says it asks for ([Test Design: The Browser Suite](test-design-the-browser-suite.md)).
+3. The steps: what each step adds of its own is tested alone, started from exactly what its spec says it asks for ([Test Design: The Browser Suite](test-design-the-browser-suite.md)). A step made only of things that each have a case gets none ([Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md#one-thing-per-case)).
 4. The whole: the director plays or uses it, and later the players or the users do.
 
 A layer is worked on once the one before it holds.

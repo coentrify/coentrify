@@ -29,6 +29,7 @@ A run that starts with its longest check ends soonest when everything passes. Wh
 
 ## Related
 
+- [Test Design: A Case Loads What It Looks At](test-design-a-case-loads-what-it-looks-at.md)
 - [Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md)
 - [Landing](../../tools/specs/landing.md#main-checks)
 - [Shift Left](../behavior/shift-left.md)

@@ -17,6 +17,12 @@ A spec for a reporter that holds a whole browser run to the time budget the proj
 - Any other whole run past the budget fails, naming its time, the budget, Test Design and the fix: move a check down a layer, or reach a case's moment by seeded state.
 - A whole run within the budget prints its time beside the budget on its last line.
 
+## What A Test Loads
+
+- The reporter keeps for each test the seconds before its first line, with the scene, the page or the data it loads, beside the seconds of its lines.
+- The full run on main lists each test that loads longer than it plays, the costliest load first, with both times ([Test Design: A Case Loads What It Looks At](../../standards/tests/test-design-a-case-loads-what-it-looks-at.md)). A load that several tests share is counted once and listed with their number.
+- The list refuses nothing.
+
 ## The Check
 
 - A whole run past the budget fails, naming both times and Test Design.
@@ -25,3 +31,4 @@ A spec for a reporter that holds a whole browser run to the time budget the proj
 - A full run on main past the budget fails, whatever the load beside it.
 - A run filtered by name, or one shard of a run, past the budget passes, unjudged.
 - A whole run within the budget passes and prints both times.
+- Of a test with 3 seconds of loading and 2 of lines, and one with 1 and 2, the full run lists the first alone, with both times, and passes. Two tests that share one load are listed as one, with their number.

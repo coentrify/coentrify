@@ -30,6 +30,10 @@ A test makes a record through the product's own constructor, and sets only the f
 
 Each case catches a failure no other case catches, runs once and checks a spec line ([Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)).
 
+## A Case Loads What It Looks At
+
+A case stands its part in a small scene that holds nothing else, shared by the parts of its kind ([Test Design: A Case Loads What It Looks At](test-design-a-case-loads-what-it-looks-at.md)).
+
 ## The Browser Suite
 
 The pyramid of a project's suites and the browser suite's time budget are in [Test Design: The Browser Suite](test-design-the-browser-suite.md).
@@ -55,6 +59,7 @@ Each test type mocks the backend at exactly one layer, never at two for the same
 
 ## Related
 
+- [Test Design: A Case Loads What It Looks At](test-design-a-case-loads-what-it-looks-at.md)
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)
 - [Test Design: Quick Checks First](test-design-quick-checks-first.md)
 - [Test Design: Records Come From The Product](test-design-records-come-from-the-product.md)

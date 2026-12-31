@@ -32,7 +32,6 @@ A project files what it saw at once, on one case, since it can't know whether an
 
 ## Calling A Version
 
-- Issues are worked through at the session's own pace, and never hold a version back.
 - Before the director is asked to call a version, the open issues are listed again. The report says how many wait, those that need a second case apart, and names one that a project is stuck on.
 - The call gives the version's line in `changelog/overview.md` its summary, in place of "the work toward".
 
