@@ -14,6 +14,7 @@ An area is a part of the product with a page of its own, such as the checkout of
 
 - One agent reads all of it: the page, the code, every open ticket on the area and the director's words behind them.
 - The page is corrected first, to the director's newest words.
+- A rule on the page that no message of the director's supports goes into the Veto of the ticket that builds it ([Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md#the-flag-goes-along)).
 - Tickets that overlap are joined.
 - A ticket that a later word overtook is dropped, and named to the director with the words that overtook it.
 - What is left becomes small steps, in an order in which none undoes another ([Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md)).

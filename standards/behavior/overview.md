@@ -49,7 +49,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Filling A Gap](filling-a-gap.md) - a creative choice draws on the director's words, the project, the laws and then the agent's own reasoning, and is never the average
 - [Find The Cause Before Tuning](find-the-cause-before-tuning.md) - one part at a time is switched off until it is known which one causes a fault, and only then is anything changed
 - [Fix The Root Cause](fix-the-root-cause.md) - a state that should never exist is traced to its cause, never guarded, and a refuted hypothesis is reverted with what it motivated
-- [Flag Every Addition Of Your Own](flag-every-addition-of-your-own.md) - name a decision of your own that no law, rule or guideline settles, for a veto. An impactful change is discussed first
+- [Flag Every Addition Of Your Own](flag-every-addition-of-your-own.md) - name a decision of your own that no law, rule or guideline settles, for a veto, and again in each ticket that builds it. An impactful change is discussed first
 - [Free Text Replies, No Buttons](free-text-replies-no-buttons.md) - no answer buttons or wrap-up questions. Ask in prose and keep going. No closing prompts where a dashboard shows the director's inboxes
 - [General Working Rules](general-working-rules.md) - honest assessments, the model only for judgment calls, surface conflicts, read before you write, follow the written conventions
 - [How Much Is Answered In Steps](how-much-is-answered-in-steps.md) - a remark on a size, a place, a speed or a loudness gets three to five real values side by side, the last clearly past what was asked

@@ -16,6 +16,24 @@ The director decides on everything that goes in. A decision that moves into the 
 - Outside a ticket, the report names each addition as its own line.
 - The docs carry a decision from its build on, and the director's verdict on the story settles it ([Docs Hold Only What The Director Decided](docs-hold-only-what-the-director-decided.md)).
 
+## The Flag Goes Along
+
+A design page states every rule in one plain voice ([Docs State Knowledge](../docs/docs-state-knowledge.md)), so the page never shows which rule was the agent's. A ticket that builds from the page finds out, before its builder starts.
+
+- One question is asked of each rule the ticket builds: which message of the director's says this? The answer stands in the request log, never on the page.
+- A rule that a standard or a law gives needs no message, and neither does one the director gave a verdict on.
+- A rule with none of these goes into the ticket's Veto: the rule itself, with the words that it is the agent's. A detail of the rule named there alone hides the rule.
+- Where the rule stands at a level that is the director's, it is named to the director in one line before the builder starts ([Design Control](design-control.md#the-levels)). A rule below that level stands in the Veto alone.
+- The page itself carries no marker.
+
+## Example
+
+An agent works out the booking page of a clinic, and answers a side question by itself: a visit cannot be moved on its last day. A week later a ticket builds the page. The Veto of that ticket says "the last day counts from midnight", and the director, who never heard of the rule, reads a detail. The Veto should say "a visit cannot be moved on its last day, the agent's own rule".
+
+## The Check
+
+- A cold reader, given a ticket, its design page and the log, names each criterion that no message of the director's supports, and finds each one under Veto.
+
 ## Related
 
 - [Docs Hold Only What The Director Decided](docs-hold-only-what-the-director-decided.md)
