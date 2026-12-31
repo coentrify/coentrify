@@ -11,7 +11,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [A Line Claims No Fact Without A Page](a-line-claims-no-fact-without-a-page.md) - a line in a product that states a fact rests on the page that holds the fact
 - [A Maybe Is A Trigger To Investigate](a-maybe-is-a-trigger-to-investigate.md) - an idea the director phrases with uncertainty gets investigated in the same pass, never parked
 - [A Name Describes Its Unit](a-name-describes-its-unit.md) - a name describes its unit clearly and precisely, neither too broad nor too narrow
-- [A Part Names What It Touches](a-part-names-what-it-touches.md) - a spec names what a part sits on, holds and meets, and a change is tried with those few, one layer up and one down
+- [A Part Names What It Touches](a-part-names-what-it-touches.md) - a spec names what a part sits on, holds and meets, and a change is tried with those few, one layer up and one down, and in the places the part can come to
 - [A Picture For A Pick Is Looked At Whole](a-picture-for-a-pick-is-looked-at-whole.md) - a cold judge lists every fault outside the question before the director picks
 - [A Product Is Seen Before It Is Taken Apart](a-product-is-seen-before-it-is-taken-apart.md) - the vibe in words, the key moments in concepts until one style stands, and the parts listed from the picked pictures
 - [A Quiet Tree While A Suite Runs](a-quiet-tree-while-a-suite-runs.md) - no source edits while a suite runs on a live dev server

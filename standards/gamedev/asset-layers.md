@@ -46,6 +46,7 @@ Assets made one prompt at a time differ in style and in scale. Decided in layers
 - An asset is made and checked in the test world first: a flat, neutral level with the game's camera, light and style, where the assets of a type stand in a row beside a human-sized reference. In a 2D game the test world is a test scene.
 - A character is walked in the test world, and a vehicle driven, so scale and motion are checked before the asset is placed.
 - A 3D asset passes the sweeps of [3D Model Review](3d-model-review.md) in the test world: its views, its parts against their references, its joints, its round and small parts, and its faces.
+- An asset that takes something from its place, such as a mirror, a light or a sound, is looked at in the places it can come to before it lands ([A Part Names What It Touches](../behavior/a-part-names-what-it-touches.md#a-place-is-touched-too)).
 - An asset is placed in the world once it passes in the test world, and a capture from there stands as the proof in its ticket's Done part ([Captures And Reels](captures-and-reels.md)).
 - The made asset's references stand on its page in the docs, where the check against its source is seen. The Done part shows the made asset alone ([The Done Part](../tickets-workflow/the-done-part.md)).
 - An asset is scored in the test world beside the yardstick of its type ([Quality Has A Number](../behavior/quality-has-a-number.md)).

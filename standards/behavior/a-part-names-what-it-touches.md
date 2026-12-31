@@ -28,6 +28,14 @@ Ears are calibrated on one head. The head changes, and the ears float. Each part
 - The relation is checked by code where code can see it, such as a gap or an overlap, and otherwise in one capture with the neighbors in place.
 - A break nobody expected becomes a relation in the spec, and its check stands from then on. In a UI the sweep reads the relations and finds the pairs nobody named ([UI Styleguide: The Sweep](../ui/ui-styleguide-the-sweep.md)).
 
+## A Place Is Touched Too
+
+- A part that takes something from its place, such as light, a reflection or an echo, names it as a relation, with the places it can come to. A thing the user can carry comes to more than one.
+- The part is looked at in each place before it lands. Of many places, those that differ most are enough, such as the brightest room and the darkest.
+- A check asks every place for what it has to give, so a new place is caught the day it is made.
+- Where a place gives nothing, the place is mended, and never the part tuned to it.
+- A component of a UI has places too, such as each theme, a dialog and a narrow column.
+
 ## Related
 
 - [Design By Decomposition](design-by-decomposition.md)
