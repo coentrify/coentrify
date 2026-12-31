@@ -1,6 +1,6 @@
 # Test Design: A Case Loads What It Looks At
 
-A case loads the one thing it is about and what that thing needs to work, and nothing else. The parts of one kind share one small scene. The rest of test design is in [Test Design](test-design.md).
+A case loads the bare minimum it needs to test its one thing properly. Cases share a load only where that makes every one of them faster. The rest of test design is in [Test Design](test-design.md).
 
 ## Why
 
@@ -13,11 +13,13 @@ A machine tested inside a furnished house pays for the house. Half of a six-seco
 - What the case looks at decides: a case about a shadow loads its light.
 - A rule that reads data alone loads no scene ([Test Design: The Browser Suite](test-design-the-browser-suite.md#the-pyramid)).
 
-## One Scene For A Kind
+## Sharing A Load
 
-- The parts of one kind share one such scene, and one load plays the cases of every part a run asks for.
+- A change to one part plays that part's cases alone, never those of its whole kind ([Test Design: Picking Inside A List](test-design-picking-inside-a-list.md)).
+- Cases share one load only where the share is faster for every one of them. Both runs are timed: one part's cases alone, and all of them together.
+- A share that makes one part's own run slower is left out, however much the full run gains.
+- A shared scene stands only the parts the run asks for, so a changed machine is loaded alone.
 - Each case stands its own part anew, so no case rests on what another left behind ([Test Design](test-design.md#tests-must-be-independent)).
-- A change to one part plays that part's cases alone ([Test Design: Picking Inside A List](test-design-picking-inside-a-list.md)).
 
 ## What The Empty Scene Leaves Open
 

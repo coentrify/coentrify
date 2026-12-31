@@ -32,7 +32,7 @@ Each case catches a failure no other case catches, runs once and checks a spec l
 
 ## A Case Loads What It Looks At
 
-A case stands its part in a small scene that holds nothing else, shared by the parts of its kind ([Test Design: A Case Loads What It Looks At](test-design-a-case-loads-what-it-looks-at.md)).
+A case loads the bare minimum it needs to test its thing properly ([Test Design: A Case Loads What It Looks At](test-design-a-case-loads-what-it-looks-at.md)).
 
 ## The Browser Suite
 
