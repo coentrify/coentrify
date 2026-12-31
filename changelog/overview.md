@@ -4,7 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
-- [0.12.24](0.12.24.md) - the work toward 0.12.24
+- [0.12.24](0.12.24.md) - a test run leaves nothing behind, a reworked suite gets smaller, a short agreement is a go for one offer, and an area is read as one before its first builder
 - [0.12.23](0.12.23.md) - what matters in a scene reads by light and dark before color, and grass, drawn outlines and what drifts in the air get pages of their own
 - [0.12.22](0.12.22.md) - an exception ends with its reason, an update names each one whose filing is answered, and a worktree goes only once its agent has ended
 - [0.12.21](0.12.21.md) - each system is tested once and by itself, content gets no test, no run plays every case, and the Commit Gate reads loops, script files and skipped hooks
