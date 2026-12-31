@@ -4,7 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
-- [0.12.20](0.12.20.md) - the work toward 0.12.20
+- [0.12.20](0.12.20.md) - a case holds one thing and loads the bare minimum that thing needs, and the full run lists the tests that load longer than they play
 - [0.12.19](0.12.19.md) - a message to a builder is held to the plan like a start, a builder takes the lowest free number, and a new version reaches the conductor
 - [0.12.18](0.12.18.md) - nothing outside the plan is offered, a push hangs on its check, and a link needs its page in the commit
 - [0.12.17](0.12.17.md) - the plan is a page every session loads, a stop is written as a stop, and a gate holds each start to it
