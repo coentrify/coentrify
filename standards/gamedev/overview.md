@@ -30,10 +30,16 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [A Day And A Place Of Their Own](a-day-and-a-place-of-their-own.md) - for a world with people who live in it: a day the player can learn, an exception with its cause on show, and a spot that is somebody's own
 - [A Game Is Tuned For Its Genre](a-game-is-tuned-for-its-genre.md) - a game starts from its genre's conventions and numbers, and departs from them on purpose, where it is its own
 - [A Goal Is One Simple Step](a-goal-is-one-simple-step.md) - for a game that writes its goals out for the player: one verb and one thing, and the rest is found out in the world
+- [A Group Of Enemies Has Roles](a-group-of-enemies-has-roles.md) - for a game whose enemies fight the player in groups: one simple job each, a way around while others pin the player down, turns, a leader whose fall is felt, and talk between two
+- [A Level Folds Back On Itself](a-level-folds-back-on-itself.md) - for a game whose levels the player comes back through: a shortcut opened from the far side, a way back that changed, a side way that comes out ahead
 - [A Level Is Sized By The Body](a-level-is-sized-by-the-body.md) - for a game whose levels a character moves through: sizes from the body, held by code before the art, and dressing that never changes how a level plays
+- [A Level Shows Before It Asks](a-level-shows-before-it-asks.md) - for a game whose levels the player moves through: the goal before the way, the danger before the crossing, a cheap try before the test, and a sign for each secret
 - [A Model Words The Line](a-model-words-the-line.md) - for a game whose characters speak through a language model: the model words the line, and code holds the memory, the prices, the secrets and the deeds
+- [A Place To Fight In](a-place-to-fight-in.md) - for a game whose fights take place in a space the player moves through: ways around, a next cover in view, height with a price, and a quiet place after
 - [A Remark Answers What Just Happened](a-remark-answers-what-just-happened.md) - for a game whose characters speak during play: a line set off by the player's deed or by what the speaker sees, the most special one that fits, a memory of what was said, and silence most of the time
 - [Achievements](achievements.md) - for a game with achievements: a mark for something worth remembering, never for hours, days or luck, and a surprise where the thing is fun already
+- [An Enemy Learns A Habit](an-enemy-learns-a-habit.md) - for a game whose enemies adapt to the player: an answer only to what was seen, a little at a time and in plain sight, with another way always open
+- [An Enemy Loses Well](an-enemy-loses-well.md) - for a game whose enemies fight the player: alive long enough to be seen thinking, each choice said out loud, fair from behind, and a defeat that shows
 - [An Interface Belongs To Its Game](an-interface-belongs-to-its-game.md) - for a game with a HUD or menus: made of something its world has, read at a glance, and a table of which number works in the world and which on the screen
 - [Audience Profile Template](audience-profile-template.md) - who a game is for, by what binds them and how broad or niche they are, never a persona. The profile rules flavors out and favors others
 - [Content Template](content-template.md) - a game's decided content in `docs/content/`, a folder per kind such as characters and questlines: an overview with the kind's fields, and a file per entry that names where it hangs on the skeleton
@@ -62,13 +68,13 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Incremental Pacing: What Keeps The Player Going](incremental-pacing-what-keeps-the-player-going.md) - steps felt as a share, prices in minutes, and a grind as a fault in the pacing
 - [Placing Feedback Starts From The Least](placing-feedback-starts-from-the-least.md) - for a game in which the player places things: the thing stands where the player points, and a mark only on what is wrong
 - [The Title Screen](the-title-screen.md) - for a game with a title screen: the game itself behind a few words, one press to play, and a first start that opens with subtitles, volume and the size of the text
-- [Wayfinding](wayfinding.md) - for a world the player finds the way in: paths, edges, districts, nodes and landmarks, strong and clear, after Kevin Lynch. An edge of the world that holds something, and a sketch-map test after a playtest
+- [Wayfinding](wayfinding.md) - for a world the player finds the way in: paths, edges, districts, nodes and landmarks, strong and clear, after Kevin Lynch. Light, color and sound that lead, an edge of the world that holds something, and a sketch-map test after a playtest
 - [Weighing A Game](weighing-a-game.md) - `coentrify weigh` reads a game's choices as a whole, at the Game Design gate and before Release: a cost nothing answers, choices that pull against each other, choices left unmade
 - [Weighing A Mechanic](weighing-a-mechanic.md) - is it honest, is it any good, and which good idea sits in a bad example
 - [Weighing A Mechanic: Bad Examples](weighing-a-mechanic-bad-examples.md) - known mechanics by what their trick pulls at, each with the good idea in it and an honest form
 - [What Agents Get Wrong In A Game](what-agents-get-wrong-in-a-game.md) - people, places and things agents make well and badly, each with the known fault and the way that worked
 - [What One More Costs](what-one-more-costs.md) - one more hero, weapon or mode is counted before it is promised, and the smallest whole game is named
-- [Word Of A Deed Travels](word-of-a-deed-travels.md) - for a game whose characters react to deeds they hear of: a witness who has to reach somebody, news as fast as whoever carries it, and an enemy that learns only what was seen
+- [Word Of A Deed Travels](word-of-a-deed-travels.md) - for a game whose characters react to deeds they hear of: a witness who has to reach somebody, news as fast as whoever carries it, and an enemy that answers only what was seen
 - [Written Dialog Says Its Thing And Stops](written-dialog-says-its-thing-and-stops.md) - for dialog: one idea a line, few jokes at the end of one, and a set read aloud before it is shown
 
 ### Flavors

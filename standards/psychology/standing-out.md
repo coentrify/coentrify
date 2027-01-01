@@ -26,6 +26,7 @@ A screen can make one thing impossible to miss, and spends that power with every
 - [A Model Is Known By Its Outline](../gamedev/a-model-is-known-by-its-outline.md) - what is treated differently never shares an outline
 - [Clutter Tells Who Was There](../gamedev/clutter-tells-who-was-there.md) - room around what can be used
 - [Colors Are Judged As One Family](../ui/colors-are-judged-as-one-family.md) - a quiet family lets the one color that must be seen be seen
+- [Wayfinding](../gamedev/wayfinding.md#light-color-and-sound) - the brightest spot stands on what can be done next
 
 ## Related
 

@@ -17,7 +17,7 @@ Characters who exist to serve the player all sound alike. A no with a reason beh
 
 - The truth is written first, then the reason to hide it, and the lie last.
 - The lie is the same each time the player asks, and from everybody who is in on it.
-- Something in the world speaks against the lie, and can be found before the lie costs anything: muddy prints between the cellar and the kitchen.
+- Something in the world speaks against the lie, and can be found before it costs anything: muddy prints between the cellar and the kitchen.
 - Finding out gives the player more than the lie took ([Fair Surprise](game-design-laws-world.md#fair-surprise)).
 - Only characters lie. The map, the goals, the prompts and the figures on the screen are true.
 
@@ -25,7 +25,7 @@ Characters who exist to serve the player all sound alike. A no with a reason beh
 
 - A guide or a traveler may lean toward a goal of their own where both roads are good, and what they say of the roads is true.
 - Small signs come long before the reveal, such as a look at the mail slots in passing.
-- A no from the player stands, and the detour is not forced.
+- A no from the player stands.
 - A companion has no hidden goal ([Bonds From Shared Circumstance](game-design-laws-companions.md#bonds-from-shared-circumstance)). A story chooses a betrayal on purpose, since trust lost to a lie does not come back whole.
 
 Rests on: [Trust After A Breach](../psychology/trust-after-a-breach.md).
@@ -37,7 +37,7 @@ Rests on: [Trust After A Breach](../psychology/trust-after-a-breach.md).
 
 ## Fear
 
-- Each fighter has a limit of their own, and looks like it: the recruit runs for the bell, and the veteran backs toward the gate behind a shield. In one study, characters whose deeds did not fit their looks were judged less intelligent and less believable.
+- Each fighter has a limit of their own, and looks like it: the recruit runs for the bell, and the veteran backs toward the gate behind a shield. In one study, deeds that did not fit the looks made characters seem less intelligent and believable, though less so to players used to them.
 - Danger grows when a friend falls or a way out closes.
 - Coming back takes a stretch of safety. The mark for returning lies well below the mark for fleeing, so nobody flips between the two (hysteresis).
 - Fear shows before the flight, so the player can use it.

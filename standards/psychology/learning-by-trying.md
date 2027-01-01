@@ -20,6 +20,7 @@ What the screen itself does not say, most people never learn.
 
 - [Walk The User's Journey](../ui/walk-the-users-journey.md) - a screen shows what is possible and what comes next, with nothing to read first
 - [Tracks, Never Instructs](../gamedev/game-design-laws-guidance.md#tracks-never-instructs) - the player finds the next step
+- [A Level Shows Before It Asks](../gamedev/a-level-shows-before-it-asks.md#the-try-before-the-test) - a first try that costs only a moment
 
 ## Related
 

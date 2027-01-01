@@ -29,6 +29,7 @@ An attack that must play out before the next press counts feels laggy, a hit tha
 
 - Only a few enemies attack at once, each taking a turn (attack tokens), so a crowd reads as a threat and never as a wall of hits. The faster the enemies move, the fewer a player can keep track of, down to one.
 - An enemy off screen holds its attack ([Hidden Mercy](game-design-patterns.md#hidden-mercy)).
+- What each of the others does meanwhile is in [A Group Of Enemies Has Roles](a-group-of-enemies-has-roles.md).
 
 ## How To Apply
 

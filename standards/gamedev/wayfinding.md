@@ -4,7 +4,7 @@ Relevant for: a world the player finds the way in.
 
 A player finds the way by a mental map built from five elements, after Kevin Lynch's *The Image of the City* (1960): paths, edges, districts, nodes and landmarks. A world is easy to find the way in, and to remember, when the five are strong and clear.
 
-Rests on: [Cognitive Maps](../psychology/cognitive-maps.md).
+Rests on: [Cognitive Maps](../psychology/cognitive-maps.md), [Standing Out](../psychology/standing-out.md).
 
 ## Why
 
@@ -27,6 +27,13 @@ A player who can read the world finds the way without a minimap or an arrow, so 
 - In a greybox playtest, ask which landmarks the player found the way by. Where there are none, add a distant landmark.
 - The sketch-map test: after a playtest, the player draws the map from memory. What is forgotten is weak, and what is drawn first works ([Playtest Files](../records/playtest-files.md)).
 
+## Light, Color And Sound
+
+- The brightest spot in a dark place stands on what the player can do next, such as the rungs of a ladder. A bright lamp over a door that never opens sends people to a wall.
+- A color that belongs to something in the world, such as blue on water pipes, leads along it. The color means the same everywhere, comes with a second sign, and shows again at each fork.
+- A sound, such as water behind a rock, leads to what cannot be seen yet, and grows louder along the right way ([Every Player Can Play](every-player-can-play.md#heard-and-seen)).
+- Tracks and damage lead where they run one way, and debris on every side leads nowhere.
+
 ## The Edge Of The World
 
 - Some players walk away from the marked road first, so the edge of the world is built and tried early.
@@ -38,6 +45,8 @@ A player who can read the world finds the way without a minimap or an arrow, so 
 
 ## Related
 
+- [A Level Shows Before It Asks](a-level-shows-before-it-asks.md)
+- [A Level Folds Back On Itself](a-level-folds-back-on-itself.md)
 - [Game Phases: Design](game-phases-design.md)
 - [Game Design Laws: World](game-design-laws-world.md)
 - [Game Design Laws: Guidance](game-design-laws-guidance.md)

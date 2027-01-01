@@ -29,6 +29,7 @@ A game raises curiosity by opening a gap the player can see, and pays it off wit
 - [One True Theory](../gamedev/game-flavors-the-secret.md#one-true-theory) - several answers, and one that is right
 - [A Tool That Opens The World](../gamedev/game-design-patterns-systems.md#a-tool-that-opens-the-world) - a closed place seen early stays a question
 - [Telling Strangers About A Product](../docs/telling-strangers-about-a-product.md) - a question the opening raises is answered before the end
+- [A Level Shows Before It Asks](../gamedev/a-level-shows-before-it-asks.md#the-goal-before-the-way) - a goal in view with the way still open
 
 ## Related
 

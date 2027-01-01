@@ -25,6 +25,8 @@ Each thing that asks for the player's focus takes it from something else, so foc
 - [The Cut Hands The Eye On](../gamedev/film-laws.md#the-cut-hands-the-eye-on) - a shot has one thing to look at
 - [Combat Feel](../gamedev/combat-feel.md#the-crowd) - only a few enemies attack at once, and fewer the faster they move
 - [What Matters Reads Against Its Background](../gamedev/what-matters-reads-against-its-background.md) - fine detail stays where the player looks
+- [An Enemy Loses Well](../gamedev/an-enemy-loses-well.md#said-out-loud) - a player in a fight misses whatever is not plain
+- [A Group Of Enemies Has Roles](../gamedev/a-group-of-enemies-has-roles.md#taking-turns) - only a few attack at once
 
 ## Related
 

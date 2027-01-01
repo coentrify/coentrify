@@ -33,6 +33,7 @@ A game is something the player does, so the feeling of having done it is what ev
 - [Cutscenes](../gamedev/game-flavors-story-delivery.md#cutscenes) - while a scene plays, the player causes nothing
 - [An Interactive Part Is Judged Live](../ui/an-interactive-part-is-judged-live.md) - whether a part answers the hand is felt by the hand
 - [Word Of A Deed Travels](../gamedev/word-of-a-deed-travels.md#what-the-player-can-do) - each part of the way of news is a chance to act
+- [An Enemy Learns A Habit](../gamedev/an-enemy-learns-a-habit.md) - the enemy changes by what the player did
 
 ## Related
 

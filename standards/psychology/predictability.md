@@ -26,6 +26,9 @@ A risk the player can read leaves the rest of the world safe, and a risk that ca
 - [Combat Feel: The Receiving End](../gamedev/combat-feel-the-receiving-end.md#before-the-hit) - each attack shows a sign of its own first
 - [A Character Knows What It Saw](../gamedev/a-character-knows-what-it-saw.md#fair-in-the-players-eyes) - distance and time to react stay alike, so they can be learned
 - [A Day And A Place Of Their Own](../gamedev/a-day-and-a-place-of-their-own.md#the-day) - a day alike often enough to be learned
+- [An Enemy Loses Well](../gamedev/an-enemy-loses-well.md#said-out-loud) - a choice is seen before it is carried out
+- [A Place To Fight In](../gamedev/a-place-to-fight-in.md#before-and-after) - a sign that says safe is always true
+- [A Level Shows Before It Asks](../gamedev/a-level-shows-before-it-asks.md#the-danger-before-the-crossing) - a moving danger is seen for a full turn first
 
 ## Related
 

@@ -25,6 +25,8 @@ A place that unloads takes its state with it. The opened door is shut again, the
 ## While Nobody Is There
 
 - What people do in an unloaded place is worked out from the time that passed when the player returns, never played out unseen: at eight the baker stands at the oven.
+- A world whose own life is the game goes further: people out of sight move as points on a map of roads, and what happens between them is a sum. A point becomes a person at one distance and a point again a little farther out, so nobody flickers at the border (hysteresis).
+- What happened out there reaches the player as news, where somebody could have seen it ([Word Of A Deed Travels](word-of-a-deed-travels.md)).
 - Whoever a task needs has their place and their state in the record, so no task hangs on a place being loaded.
 
 ## The Check
@@ -39,6 +41,7 @@ Rests on: [Presence](../psychology/presence.md).
 ## Sources
 
 - [Procedural Worlds](https://github.com/TheMarco/godot-game-skills/blob/main/skills/godot-procedural-worlds/SKILL.md) in Godot Game Skills, for names that hold and for the door.
+- [Inside The AI Of S.T.A.L.K.E.R.](https://www.gamedeveloper.com/pc/interview-inside-the-ai-of-i-s-t-a-l-k-e-r-i-), Dmitriy Iassenev, 2008, on people who live on far from the player.
 
 ## Related
 

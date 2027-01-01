@@ -141,7 +141,7 @@ Small hidden tricks tilt a tense moment toward the player, so a narrow escape fe
 - The last part of the health bar holds more than it shows, such as 30% of the health behind the last 15% of the bar.
 - A hit that would kill a player on very low health grants a moment of invulnerability instead.
 - A limit that runs out leaves a last moment for what the player already began. A diver's air reaches zero, the screen darkens, the body still drifts up from its last stroke, and it breaks the surface alive.
-- An enemy's first shot misses, so the player gets a moment to react, and an enemy close by aims and hits less.
+- An enemy's first shot misses, and strikes where the player sees it, so the player gets a moment to react, and an enemy close by aims and hits less.
 - An enemy off screen, or behind the player's back, holds or slows its attack.
 - The player's last bullet in a fight does extra damage, so a fight is more often won by a hair.
 - A chase eases after deaths in a row: the pursuers lose a sense at each respawn, and grow fewer if the player keeps dying.
@@ -180,6 +180,7 @@ Small rewards along the intended path lead the player on without a marker: a tra
 
 - A crumb invites and never commands. A crumb is a small reward the world would plausibly hold, never a sign that does the player's thinking ([No Yellow Paint](game-design-laws-guidance.md#no-yellow-paint)).
 - Crumbs gather where the path matters, and thin out where the player should roam freely.
+- A trail that draws a jump in the air follows a jump that was recorded, so whoever follows it lands.
 - A trail can lead off the path to a secret ([Exploration Is Rewarded](game-design-laws-experience.md#exploration-is-rewarded)).
 - Crumbs supplement the landmarks and never replace them ([Wayfinding](wayfinding.md)). Too many crumbs turn the world into a theme-park ride.
 

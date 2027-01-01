@@ -30,6 +30,7 @@ What the player sees means something only against what stands beside it, or what
 - [Taste Of Power](../gamedev/game-flavors-opening.md#taste-of-power) - the climb is measured against what the player once had
 - [A Launch Discount](../gamedev/launch-strategy.md#a-launch-discount) - a steep first discount becomes the price the game is held against
 - [Power Spike](../gamedev/game-design-patterns-stakes.md#power-spike) - strength is felt against the weakness just before it
+- [A Level Folds Back On Itself](../gamedev/a-level-folds-back-on-itself.md#the-shortcut) - the first camp, seen again, shows how far the player came
 
 ## Related
 

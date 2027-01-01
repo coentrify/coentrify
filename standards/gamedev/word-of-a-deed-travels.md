@@ -22,6 +22,7 @@ A town that knows of a theft the second it happens has one mind, and the player 
 - A friend is believed sooner than a stranger.
 - News grows old. A small deed is talked about for some days of the game, and a great one for good.
 - A good deed travels too.
+- Silence is news. A guard who should report and does not is called twice, in the player's hearing, and then two go to that post. Nobody walks straight to the player.
 
 ## What The Player Can Do
 
@@ -30,10 +31,7 @@ A town that knows of a theft the second it happens has one mind, and the player 
 
 ## An Enemy That Learns
 
-- A habit is answered only where somebody saw it and got away to tell.
-- One thing changes at a time, such as a patrol closer to the stairs, and the player can see it before walking into it.
-- The answer costs the enemy something: the old post by the roof ladder now stands empty.
-- Another way stays open. An answer to everything the player likes leaves nothing to like.
+- A habit is answered only where somebody saw it and got away to tell. How the answer comes is in [An Enemy Learns A Habit](an-enemy-learns-a-habit.md).
 
 Rests on: [The Sense Of Agency](../psychology/the-sense-of-agency.md).
 

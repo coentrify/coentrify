@@ -41,7 +41,9 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - animation cancel - a new action ends the current animation early
 - attack tokens - a few tokens limit how many enemies attack at once
 - bullet magnetism - a near miss is bent toward the target
+- bullet sponge - an enemy whose only strength is a lot of health
 - cancel window - the frames in which an attack may be canceled
+- flank - to come at somebody from the side or from behind
 - hit flash - the target flashes for a frame or two as it is hit
 - hit marker - a small mark that says a shot landed
 - hit stop - attacker and target freeze for a few frames on a hit
@@ -49,6 +51,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - hurtbox - the volume of a body that takes damage
 - impact frame - a single drawn frame that marks the hit
 - invincibility frames - a short window after a hit that ignores damage
+- kill zone - the open stretch between two covers, where a fight happens
 - knockback - the target is pushed back along the blow
 - melee magnetism - a swing turns toward the nearest enemy within a cone
 - parry - a guard at the exact moment turns the blow away
@@ -59,6 +62,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - stagger - a strong hit breaks off what the target was doing
 - startup frames - the wind-up before an attack hurts
 - stun-lock - one hit leads into the next with no way out
+- suppressive fire - shots at the gaps around a cover, which keep whoever is behind it there
 - telegraph - the sign an attack gives before it lands
 - time to kill - how long a target stands under steady fire
 - view model - the hands and the held thing as drawn in first person
@@ -251,16 +255,20 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - districts - areas with a shared character
 - edges - boundaries the player does not move along
 - environmental storytelling - the space tells the story through what it holds
+- funnel - ways that run together before something everybody should see
 - gating - access held back until an ability or a key is found
 - hub and spokes - a central area with paths out to regions
 - landmarks - points of reference seen from afar
 - leading lines - shapes in the scene that draw the eye to a goal
 - loop-back shortcut - a path that opens back to an earlier area
 - nodes - junctions and squares the player enters
+- one-way drop - a way down that cannot be climbed again
 - paths - channels the player moves along
 - set dressing - the small things that make a place look used
+- set piece - one big scripted moment in a level
 - sightline - what the player can see from a spot
 - sketch-map test - the player draws the map from memory after play
+- vista - a wide view that opens all at once
 - wayfinding - how a player finds the way by reading the world
 - weenie - a tall distant landmark that pulls the player toward it
 

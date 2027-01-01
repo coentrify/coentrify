@@ -80,6 +80,8 @@ Rests on: [Unity In Variety](../psychology/unity-in-variety.md), [Processing Flu
 
 ## Related
 
+- [A Level Shows Before It Asks](a-level-shows-before-it-asks.md)
+- [A Level Folds Back On Itself](a-level-folds-back-on-itself.md)
 - [Word Of A Deed Travels](word-of-a-deed-travels.md)
 - [A Day And A Place Of Their Own](a-day-and-a-place-of-their-own.md)
 - [Game Design Laws: Experience](game-design-laws-experience.md)

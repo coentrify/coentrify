@@ -13,6 +13,15 @@ A job that runs for the first time on the release itself fails on the release it
 - Each job carries a timeout measured on the trial, and a matrix stops at its first failure where the others prove nothing more.
 - The release script compares the workflow file between the last release and the source. Where they differ, the script refuses until a successful run holds the same file.
 
+## What It Fetches
+
+An unchanged pipeline still breaks when something it fetches is gone. An old system's package server drops its packages while its index still names them, and every test of the product has passed.
+
+- The outside addresses a release pipeline fetches from stand in one list: base images, packages, tools and the services it uploads to.
+- As a release opens, and before its first long job, a script asks for each of them and names the one that gave no answer.
+- The script asks for the thing itself, such as the package file, since an index can name what is no longer there.
+- What an old system needs, and nobody promises to keep, is kept as a copy of the project's own.
+
 ## Related
 
 - [The Pipeline Stands Before It Is Needed](the-pipeline-stands-before-it-is-needed.md)

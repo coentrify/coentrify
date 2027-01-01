@@ -20,6 +20,7 @@ A simulated character needs far less than a mind to be given one by the player.
 ## The Laws On It
 
 - [Emergent](../gamedev/game-flavors-story-structure.md#emergent) - the player tells the story that the simulation only suggests
+- [A Group Of Enemies Has Roles](../gamedev/a-group-of-enemies-has-roles.md) - a few plain jobs are seen as a plan
 
 ## Related
 

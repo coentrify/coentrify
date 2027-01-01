@@ -55,6 +55,7 @@ Rests on: [Controllability](../psychology/controllability.md), [Predictability](
 
 ## Related
 
+- [An Enemy Loses Well](an-enemy-loses-well.md)
 - [Word Of A Deed Travels](word-of-a-deed-travels.md)
 - [A Character Wants Something Of Its Own](a-character-wants-something-of-its-own.md)
 - [Combat Feel: The Receiving End](combat-feel-the-receiving-end.md)

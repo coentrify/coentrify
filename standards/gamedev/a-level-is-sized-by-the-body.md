@@ -39,6 +39,8 @@ Rests on: [The Steering Law](../psychology/the-steering-law.md).
 
 ## Related
 
+- [A Level Shows Before It Asks](a-level-shows-before-it-asks.md)
+- [A Place To Fight In](a-place-to-fight-in.md)
 - [Collision Proxies](collision-proxies.md)
 - [Navigation](navigation.md)
 - [What Agents Get Wrong In A Game](what-agents-get-wrong-in-a-game.md)

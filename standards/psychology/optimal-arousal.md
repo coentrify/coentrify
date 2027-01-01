@@ -22,6 +22,7 @@ A world, a scene or a screen can hold too little or too much, and the right amou
 
 - [Contrast](../gamedev/game-design-laws-world.md#contrast) - neither crammed nor empty, weakly
 - [In Harmony](../gamedev/game-design-laws-own-style.md#in-harmony) - the senses are never overloaded or underloaded
+- [A Place To Fight In](../gamedev/a-place-to-fight-in.md#before-and-after) - a hard fight is followed by a place where nothing attacks
 
 ## Related
 
