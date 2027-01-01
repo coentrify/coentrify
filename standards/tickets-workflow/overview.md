@@ -6,7 +6,7 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [A Builder Starts On A Small Ticket](a-builder-starts-on-a-small-ticket.md) - a larger ticket is cut first or says why it cannot be, and a new wish never joins a ticket at work
 - [A Deciding Ticket Answers One Question](a-deciding-ticket-answers-one-question.md) - a second question becomes a ticket of its own, and a long ticket is first asked whether it holds two
 - [A Round Of Options Is A Ticket](a-round-of-options-is-a-ticket.md) - a small ticket ends in options for the director, and the answer starts the next one, a layer deeper, until every branch reaches its base
-- [A Round Starts From The Newest Version](a-round-starts-from-the-newest-version.md) - a brief names the newest accepted version of each thing in the picture, and a replaced one says so on its own page
+- [A Round Starts From The Newest Version](a-round-starts-from-the-newest-version.md) - a brief names the newest accepted version of each thing in the picture, a replaced one says so on its own page, and a next round keeps the style of the last one shown
 - [A Run Of One Kind](a-run-of-one-kind.md) - many things of one kind are a ticket each, up to ten in a row by one builder, each landing by itself, once the kind is established
 - [A Step Waits For What Replaces Its Base](a-step-waits-for-what-replaces-its-base.md) - a step fitted to a part another step replaces names that step, and the replacement is made first, so nothing is fitted twice
 - [A Ticket Has A Size](a-ticket-has-a-size.md) - small, medium or large beside landed tickets, by novelty, complexity, skill and clarity, never in hours, so work far past its normal tries shows early

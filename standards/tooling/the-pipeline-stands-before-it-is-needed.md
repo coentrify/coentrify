@@ -37,6 +37,7 @@ A pipeline built in the week of the launch fails in the week of the launch. One 
 
 ## Related
 
+- [A Check Reads The Note Of A Build](../tests/a-check-reads-the-note-of-a-build.md)
 - [Branching](../git/branching.md)
 - [Main Stays Green, Work Stays Clean](../commits/main-stays-green-work-stays-clean.md)
 - [Keep Dependencies Current](keep-dependencies-current.md)

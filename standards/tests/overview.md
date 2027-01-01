@@ -3,6 +3,7 @@
 The Tests standards: test design.
 
 - [A Bug's Test Reproduces With Real Input](a-bugs-test-reproduces-with-real-input.md) - a bug's test uses real input and is seen failing first
+- [A Check Reads The Note Of A Build](a-check-reads-the-note-of-a-build.md) - a build notes what it read and what it wrote, and the check at a landing compares the files with the note, never building them again
 - [A Check Runs At Full Size](a-check-runs-at-full-size.md) - whatever others wait for is timed once in a project as large as the largest it will meet, against a limit
 - [A Rewrite Is Compared With The Old Code](a-rewrite-is-compared-with-the-old-code.md) - code written again runs beside the old code over steps taken from its callers and from the edges its rules make, and a step never taken fails the run
 - [A Scripted Player Acts At A Person's Pace](a-scripted-player-acts-at-a-persons-pace.md) - for a product checked by scripted end-to-end play: one driver waits a seeded, person-like delay in the product's own time, a new case runs at the slowest pace first, and a fuzz pass tries input early, late and twice

@@ -33,6 +33,7 @@ The first idea is seldom the best one, and a worked-out idea is hard to let go. 
 
 ## Related
 
+- [A Round Starts From The Newest Version](../tickets-workflow/a-round-starts-from-the-newest-version.md#the-style-stays)
 - [The First Of A Kind Is Shown](../tickets-workflow/the-first-of-a-kind-is-shown.md)
 - [Design By Decomposition](design-by-decomposition.md)
 - [Quality Has A Number](quality-has-a-number.md)

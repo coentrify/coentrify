@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
+- [0.12.32](0.12.32.md) - a check reads the note of a build in place of building again, and a next round of drawings keeps the style of the last
 - [0.12.31](0.12.31.md) - work never waits for a release, a session check that no longer crashes on Node 24 and 26, and the title screen, the interface, remarks, crowds, rain, size and the far world in a game
 - [0.12.30](0.12.30.md) - a set is settled as roles and numbers before any of it is drawn, and trees and wind in a 3D scene
 - [0.12.29](0.12.29.md) - how a 3D scene gets its details: decals, outlines, seams, clutter, and light from the sky and the walls

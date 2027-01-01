@@ -15,6 +15,7 @@ Builders working at once wait on slow checks that start the whole product, such 
 ## Check Once
 
 - A check never runs another check's cases inside its own run, such as a whole-product check that calls the unit suite first.
+- A check never builds again what its builder has just built, and reads the note of that build ([A Check Reads The Note Of A Build](a-check-reads-the-note-of-a-build.md)).
 - A copy is removed, and its removal names the check that still holds its fact.
 
 ## The Pick

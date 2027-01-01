@@ -20,6 +20,7 @@ A test project holds three records, so everything in it is quick. The same code 
 
 - A call per item, such as a query per record or a git command per file, is the usual cause (N+1 query). One call per item within another loop is worse, since the two counts multiply.
 - The cure is one call that reads everything, then work in memory.
+- A check that builds again what it only has to compare is another cause ([A Check Reads The Note Of A Build](a-check-reads-the-note-of-a-build.md)).
 - A slow place is seldom alone. Once one is found, each sibling is timed the same way in the same turn.
 
 ## In Proportion

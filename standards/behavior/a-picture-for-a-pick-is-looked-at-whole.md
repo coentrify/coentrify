@@ -16,7 +16,7 @@ Agents who ask about a layout judge the layout. The director sees the shadow ove
 - A fault of the picture is redone before the picture is shown.
 - A fault of the product gets its ticket at once, and is mended or named before the pick.
 - A stand-in is named on the picture itself, and stands only for what the product cannot show yet ([A Round Starts From The Newest Version](../tickets-workflow/a-round-starts-from-the-newest-version.md)).
-- The pictures of one pick share their light, their angle and their size, so only the question differs.
+- The pictures of one pick share their light, their angle and their size, so only the question differs. A next round keeps the style of the one before ([The Style Stays](../tickets-workflow/a-round-starts-from-the-newest-version.md#the-style-stays)).
 
 ## Related
 
