@@ -1,6 +1,6 @@
 # Search The Log Before Asking
 
-Before a question or a set of concepts goes to the director, the whole request log is searched for what the director already said about the subject.
+Before a question or a set of concepts goes to the director, or a brief changes words on the screen, the whole request log is searched for what the director already said about the subject.
 
 ## Why
 
@@ -19,8 +19,15 @@ A director describes an idea in ten messages over two months. A brief that links
 - Where the log answers the question, nothing is asked, and the answer is written on the page it belongs to.
 - Words spread over many days are gathered on one page the first time their subject comes up, so the next agent finds them in one place.
 
+## Words On The Screen
+
+- Before a brief changes a line the user reads, the log is searched for that line as it stands and for the words that would replace it.
+- An agent's remark, such as "a new user would stall here", names a problem. The words it proposes are searched like any others, since the director may have turned down exactly those.
+- Where the director ruled the words out, the problem is solved another way, or goes back to the director with that entry.
+
 ## The Check
 
+- A brief that changes words on the screen names the entries found for the old line and the new one, or says that there were none.
 - A question names the log entries read for it, in its ticket or on its page and never in the message to the director. A question with none goes back, and so does one with the last message alone.
 - A subject the log holds nothing on says so, with the words that were searched.
 

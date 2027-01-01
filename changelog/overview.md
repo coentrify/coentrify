@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
+- [0.12.35](0.12.35.md) - a look taken from a picture is written down in full, and words on the screen are searched in the log before a brief changes them
 - [0.12.34](0.12.34.md) - enemies that are beaten well, groups with a job each, levels that show a thing before they ask for it, and a release that first asks whether what it fetches is still there
 - [0.12.33](0.12.33.md) - characters that act on what they saw, heard, remember and want, and a plan page where a new wish takes its place in the user's journey
 - [0.12.32](0.12.32.md) - a check reads the note of a build in place of building again, and a next round of drawings keeps the style of the last

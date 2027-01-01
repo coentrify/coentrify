@@ -57,7 +57,7 @@ The director has an always open line to all of the work: every thought goes in a
 
 ## Before Anything Lands
 
-- Every premise is checked against the feature doc and the log before it is briefed.
+- Every premise is checked against the feature doc and the log before it is briefed, and a change to words on the screen by those very words ([Words On The Screen](../behavior/search-the-log-before-asking.md#words-on-the-screen)).
 - Each rule a ticket builds is asked for the director's message behind it, since the page alone never shows which rule was an agent's. A rule with none stands in the ticket's Veto, and one at a level that is the director's is named to the director before the builder starts ([Flag Every Addition Of Your Own](../behavior/flag-every-addition-of-your-own.md#the-flag-goes-along)).
 - An agent's pick that departs from an existing component or pattern is sent back before landing, never passed on as a Veto line. A new style in a round of drawings goes back before the director sees it ([The Style Stays](a-round-starts-from-the-newest-version.md#the-style-stays)).
 - An agent that did exactly what the director named and asks whether the words reach further gets the status quo, never the conductor's wider reading.

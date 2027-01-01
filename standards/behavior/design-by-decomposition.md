@@ -30,6 +30,7 @@ A thing designed as one whole leaves its small parts undecided: a surface withou
 - The agent picks from the project's taste first: what fits and what does not, per kind, each with its reference and its reason, kept with the project's style ([Asset Layers](../gamedev/asset-layers.md#the-taste)).
 - Each pick the director keeps, overturns or gives joins the taste with its reason, so the agent's next picks move toward the director's.
 - Where the kind varies widely, several references are analyzed together as a compound reference, and the spec names which of two kinds it is.
+- A look taken from a picture is written down along the full list of what its kind can have set, such as a person's height, build and age, and only then by what strikes the eye. A plain value is a value too, and one the picture does not show reads open. Whoever draws fills a gap with the usual: a full face nobody wrote down comes out slim.
 - References that show one idea, such as two chairs of the kind a room wants, are averaged: the spec takes what they share, and drops what is odd to one of them.
 - References picked for what makes each one iconic, such as two famous cars, give their iconic elements whole: each element and the base come from one reference, never an average of two, which keeps the iconic part of neither ([Iconic Elements Whole](../gamedev/game-design-laws-own-style.md#iconic-elements-whole)).
 
