@@ -12,6 +12,7 @@ Whoever merges a pull request wants to know what is merged, to answer "is that i
 - Each line is the text version of a proof, which stands in the ticket ([The Proof Ladder](../reporting/the-proof-ladder.md)).
 - A line names its ticket, so the details are one step away.
 - A migration, a new setting or anything else that has to happen by hand at the release is named under a heading of its own.
+- What users told in their last test and will still meet is named under a heading of its own, each with its ticket ([User Test Files](../records/user-test-files.md#before-users-play-again)).
 - Refactors, tests and tooling stay in the commits.
 - Videos, questions and choices stay out. A question goes to the director by [What The Director Sees](what-the-director-sees.md).
 

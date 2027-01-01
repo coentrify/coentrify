@@ -8,4 +8,4 @@ The Records standards: the dated trails a project keeps.
 - [Playtest Files](playtest-files.md) - a numbered file per playtest. Feedback units become work in the project's workflow
 - [Request Log](request-log.md) - log everything the director says before the work is filed, its pages and time headings written by the append script
 - [The DEV Day](the-dev-day.md) - the count of days with a commit, turning at 04:00, carried by every dated record and picked by code
-- [User Test Files](user-test-files.md) - a numbered file per session with real users, in the shape of a playtest file
+- [User Test Files](user-test-files.md) - a numbered file per session with real users, in the shape of a playtest file, whose open items are listed before those users play again
