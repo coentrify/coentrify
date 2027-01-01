@@ -88,6 +88,7 @@ A role is what an agent knows, what it may decide and whom it answers to. "You a
 - Never a list of every contradiction the agent finds turned into questions: a question waits until its topic comes into focus ([Understand The Need](../behavior/understand-the-need.md#reason-or-ask)).
 - A technique of a craft by its established term, such as retopology, never a plain description of it ([Craft Terms](../docs/craft-terms.md)).
 - A hand-over between agents stands in the ticket's own sections on the branch, and the trunk's copy of the ticket names the branch ([The Conductor](the-conductor.md#the-words-to-stop)). A scratchpad, a temp folder or a notes file outside git holds temporary data alone, since the next agent and the director cannot find it.
+- A brief never ties its work to a coming release ([Work Never Waits For A Release](work-never-waits-for-a-release.md)).
 - A brief never asks for commit hashes in a Done part ([The Done Part](the-done-part.md)).
 - The director's words and the conductor's own calls are kept apart in the brief ([Docs State Knowledge](../docs/docs-state-knowledge.md)).
 - A remark of the director's on something shown is briefed with its limit: how far it goes and what stays as it is, as the conductor reads it. A remark on how much is answered with a row of steps instead ([How Much Is Answered In Steps](../behavior/how-much-is-answered-in-steps.md)). "Rougher" alone comes back rough everywhere, and "rougher at the edges, the face as it is" does not.

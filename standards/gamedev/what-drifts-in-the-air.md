@@ -41,6 +41,7 @@ The world always moves a little ([Alive World, Static Actions](game-design-laws-
 
 ## Related
 
+- [Rain Falls Through The World](rain-falls-through-the-world.md)
 - [Game Design Laws: UI](game-design-laws-ui.md)
 - [Visual Effects](visual-effects.md)
 - [Depth Cues](depth-cues.md)

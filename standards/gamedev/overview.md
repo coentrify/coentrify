@@ -27,7 +27,9 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [A Game Is Tuned For Its Genre](a-game-is-tuned-for-its-genre.md) - a game starts from its genre's conventions and numbers, and departs from them on purpose, where it is its own
 - [A Goal Is One Simple Step](a-goal-is-one-simple-step.md) - for a game that writes its goals out for the player: one verb and one thing, and the rest is found out in the world
 - [A Level Is Sized By The Body](a-level-is-sized-by-the-body.md) - for a game whose levels a character moves through: sizes from the body, held by code before the art, and dressing that never changes how a level plays
+- [A Remark Answers What Just Happened](a-remark-answers-what-just-happened.md) - for a game whose characters speak during play: a line set off by the player's deed or by what the speaker sees, the most special one that fits, a memory of what was said, and silence most of the time
 - [Achievements](achievements.md) - for a game with achievements: a mark for something worth remembering, never for hours, days or luck, and a surprise where the thing is fun already
+- [An Interface Belongs To Its Game](an-interface-belongs-to-its-game.md) - for a game with a HUD or menus: made of something its world has, read at a glance, and a table of which number works in the world and which on the screen
 - [Audience Profile Template](audience-profile-template.md) - who a game is for, by what binds them and how broad or niche they are, never a persona. The profile rules flavors out and favors others
 - [Content Template](content-template.md) - a game's decided content in `docs/content/`, a folder per kind such as characters and questlines: an overview with the kind's fields, and a file per entry that names where it hangs on the skeleton
 - [Dialog Holds No Figures](dialog-holds-no-figures.md) - for dialog: a line gives the feeling of a price or a time, and the screen shows the figure
@@ -54,6 +56,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Incremental Pacing](incremental-pacing.md) - a pacing doc per level mirroring the configuration
 - [Incremental Pacing: What Keeps The Player Going](incremental-pacing-what-keeps-the-player-going.md) - steps felt as a share, prices in minutes, and a grind as a fault in the pacing
 - [Placing Feedback Starts From The Least](placing-feedback-starts-from-the-least.md) - for a game in which the player places things: the thing stands where the player points, and a mark only on what is wrong
+- [The Title Screen](the-title-screen.md) - for a game with a title screen: the game itself behind a few words, one press to play, and a first start that opens with subtitles, volume and the size of the text
 - [Wayfinding](wayfinding.md) - for a world the player finds the way in: paths, edges, districts, nodes and landmarks, strong and clear, after Kevin Lynch. An edge of the world that holds something, and a sketch-map test after a playtest
 - [Weighing A Game](weighing-a-game.md) - `coentrify weigh` reads a game's choices as a whole, at the Game Design gate and before Release: a cost nothing answers, choices that pull against each other, choices left unmade
 - [Weighing A Mechanic](weighing-a-mechanic.md) - is it honest, is it any good, and which good idea sits in a bad example
@@ -142,6 +145,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 ### The Picture And The Sound
 
 - [2D Visual Design](2d-visual-design.md) - a scene keeps one projection, and in linear perspective its verticals stay vertical, its edges run to the vanishing point and its repeats converge. Checked with lines drawn over a capture. A layered figure sets its draw order per view
+- [A Crowd Is Many People](a-crowd-is-many-people.md) - for a game with spectators or a crowd: each starts at a moment of their own, all answer what happens in play, and the whole is drawn as one mesh
 - [A Decal Shows What Happened](a-decal-shows-what-happened.md) - for a 3D game: posters, stains, cracks and tire marks laid over a surface, each with a cause, a surface it stays on and a limit
 - [A Reference Can Be Made](a-reference-can-be-made.md) - for a game with things that move by nature, such as foliage in wind, liquids, smoke, cloth or debris: a heavy simulation run once and filmed, and the light version built after it
 - [Antialiasing](antialiasing.md) - chosen per setting from a moving clip and a flicker count, never from stills alone
@@ -157,9 +161,12 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, where the director hears it, never guessed
 - [One Water Wears Many Styles](one-water-wears-many-styles.md) - for a 3D game with stylized water: one shader with named settings, and a recipe per style, from a cartoon to lava
 - [One Wind Moves Everything](one-wind-moves-everything.md) - for a game with wind in its scenes: one direction and one set of gusts that grass, trees, cloth, smoke and sound all read
+- [Rain Falls Through The World](rain-falls-through-the-world.md) - for a 3D game with rain: six layers, streaks that lean with the wind and the viewer's speed, none under a roof, and what rain may hide
+- [Size Is Shown By The Camera](size-is-shown-by-the-camera.md) - for a 3D game with something that should look huge or tiny: a camera at the player's own height, a giant seldom seen whole, and blur that turns a street into a model
 - [Snow Is Built In Layers](snow-is-built-in-layers.md) - for a 3D game with snow: twelve layers, each with a switch and the sign that it is missing
 - [Snow Is Built In Layers: The Cost](snow-is-built-in-layers-the-cost.md) - for a 3D game with snow: the ground worked out on a map from above, only where it changed, and detail near the camera
 - [Sounds Are Found Before They Are Made](sounds-are-found-before-they-are-made.md) - for a game with sound effects: the sound of a real thing is a recording the director picks by ear, and code makes the rest
+- [The Far World Is Only Drawn](the-far-world-is-only-drawn.md) - for a 3D game whose player can see far: a near ring that is built, a far ring that is drawn, and ground that stops behind haze, a hill or a cloud
 - [The Look Of A Scene](the-look-of-a-scene.md) - for a 3D game: rendering techniques picked for the style, added one at a time in an order, and kept only where the picture is better
 - [The Music Of A Win Grows From One Motif](the-music-of-a-win-grows-from-one-motif.md) - for a game that plays music on a win: a larger win plays more of the motif in a rhythm of its own, in the key and on the beat of the track under it
 - [The Music Of A Win Grows From One Motif: The Chords](the-music-of-a-win-grows-from-one-motif-the-chords.md) - for a game that plays music on a win: the ending and the mood picked for what they say

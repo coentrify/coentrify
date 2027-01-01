@@ -12,7 +12,7 @@ A scene can be beautiful and still hide who is playing. Color alone fails a play
 
 - What matters is lighter or darker than what lies behind it, in every place it goes.
 - A body that crosses bright walls and dark ones carries both, such as a light head over a dark coat, so one of the two always stands out.
-- A color kept for one kind of thing is seen at once. The same color all over the scene says nothing.
+- A color kept for one kind of thing is seen at once. The same color all over the scene says nothing. A color that leads the eye has a cause in the world, such as a lit window.
 
 ## A Light Edge
 
@@ -40,9 +40,11 @@ Rests on: [Standing Out](../psychology/standing-out.md), [Color Vision Deficienc
 
 - [Illustrative Rendering In Team Fortress 2](https://www.cs.princeton.edu/courses/archive/fall07/cos597B/papers/mitchell-team-fortress.pdf), Mitchell, Francke and Eng, 2007, on patterns of light and dark, a light edge in place of a dark line, and detail that drowns what matters.
 - [10 Tricks That Make Indie 3D Look Pro](https://x.com/Kong_Hank/status/2138581990542868943), the check in gray.
+- [Visual Tricks That Make AI Games Look Real](https://x.com/ericdjav/status/2138976034402062694), on one warm light in a cold scene.
 
 ## Related
 
+- [A Crowd Is Many People](a-crowd-is-many-people.md)
 - [A Model Is Known By Its Outline](a-model-is-known-by-its-outline.md)
 - [Clutter Tells Who Was There](clutter-tells-who-was-there.md)
 - [Light Gives A Scene Its Shape](light-gives-a-scene-its-shape.md)

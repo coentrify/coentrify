@@ -1,6 +1,6 @@
 # Brief Check
 
-The base script of a hook that refuses the start of an agent in a worktree whose brief gives it no scratch folder of its own, or leaves the worktree to the agent, and its spec ([Agent Roles](../../standards/tickets-workflow/agent-roles.md#every-brief-says)).
+The base script of a hook that refuses the start of an agent in a worktree whose brief gives it no scratch folder of its own, or leaves the worktree to the agent, and the brief of a builder that ties its work to a coming release, and its spec ([Agent Roles](../../standards/tickets-workflow/agent-roles.md#every-brief-says), [Work Never Waits For A Release](../../standards/tickets-workflow/work-never-waits-for-a-release.md)).
 
 ## The Base Script
 
@@ -26,6 +26,15 @@ The base script of a hook that refuses the start of an agent in a worktree whose
 - A builder the harness gives no worktree reads in its brief which one is its own, by its path or by the command that makes it.
 - The refusal gives the line to add, with the path and the branch.
 
+## A Coming Release
+
+- Every builder's brief is read for it, a builder on a machine of its own included. A fork and every other agent pass.
+- A sentence refuses where it speaks of the work, such as land, start, wait or ticket, and puts that work after a release or out of one: "this lands after the release", "start once 1.4 is released", "not for this release".
+- A line that cites a log entry, such as `2026-10-23#1405`, passes, since the director decided it there.
+- The word release counts alone. Release notes, a release date, a release branch and the release of a button pass.
+- A sentence about the product can still match, such as a page built to open after the release. The refusal quotes the words, so they are said another way.
+- A message to a builder already at work is not read.
+
 ## The Check
 
 - A brief for `builder-2` in a worktree with no scratch folder refuses, naming the builder and the line to add. The same brief with a scratch folder that ends in `builder-2` passes, with a slash after it or a word behind the name.
@@ -33,4 +42,6 @@ The base script of a hook that refuses the start of an agent in a worktree whose
 - An agent with no numbered name passes with any folder below the shared one, and refuses with the shared one.
 - A brief for `builder-2` that says "in a free worktree" refuses, and one with the worktree's path or `git worktree add` passes.
 - A tester whose brief names a worktree git lists refuses without its scratch folder.
+- A builder's brief with "This lands after the release." refuses and quotes the sentence, and the same line with a log entry passes.
+- "The sound starts after the release of the button", "the page opens after the release notes" and "the method was removed after v0.170.0, so build on the new one" pass, and so does a tester's brief that names a release.
 - A scout in no worktree, a page about worktrees in its brief, a fork and a message to an agent pass.

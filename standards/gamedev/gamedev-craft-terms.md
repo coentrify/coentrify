@@ -358,14 +358,17 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - speed-sensitive steering - the steering angle narrows with speed
 - spring arm - the pole a third-person camera hangs on, shortened by a wall
 - stick dead zone - the first part of a stick's travel, which counts as nothing
+- tilt-shift - one sharp strip with blur above and below, which makes a scene look like a model
 - traction assist - help that keeps the tires from slipping
 - variable jump height - a tap hops and a hold jumps higher
 - wall jump - a jump that kicks off a wall
 
 ## Narrative
 
+- bark - a short line a character says in passing, set off by what happens
 - branching narrative - a story that splits on the player's choices
 - Chekhov's gun - a detail shown early pays off later
+- contextual dialog - lines picked by the state of the world and what happened before
 - emergent narrative - a story that arises from systems and play
 - foreshadowing - hints of what will come
 - frame story - a story told within another story
@@ -415,6 +418,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - structure of arrays - an array per field, so a pass reads memory in order
 - texture atlas - many small textures packed into one
 - time slicing - heavy work spread over several frames
+- vertex animation texture - a movement baked into a texture, so the graphics card plays it on many copies
 - vertex cache optimization - triangles reordered to reuse transformed vertices
 
 ## Procedural Generation

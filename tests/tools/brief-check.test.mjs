@@ -64,6 +64,46 @@ test('a brief that sends any agent into a listed worktree is asked for the scrat
   passes({ description: 'tester-1', prompt: `Try the bell in ${project.root}/.worktrees/one. Scratch folder: /tmp/s/tester-1` });
 });
 
+test('a brief for a builder never ties its work to a coming release', () => {
+  const own = { description: 'builder-2 on the bell', isolation: 'worktree' };
+  const brief = (line) => ({ ...own, prompt: `Build FEAT-1.\n${line}\n${SCRATCH}` });
+  for (const line of [
+    'This lands after the release.',
+    'Start once the release is out.',
+    'Your branch stays open till the next release goes out.',
+    'The release is on Friday, so this waits until after the release.',
+    'Hold the merge until the next release.',
+    'Your work waits for the release, so take your time.',
+    'Do not land before 1.4 is released.',
+    'The branch lands after v1.4.0.',
+    'This ticket is not for this release.',
+  ]) {
+    refuses(brief(line), /coming release[\s\S]*Work Never Waits For A Release/);
+  }
+  refuses({ description: 'builder-2', prompt: `Build FEAT-1.\nYour worktree: /shop/.worktrees/feat-1.\nIt lands after the release.\n${SCRATCH}` }, /coming release/);
+});
+
+test('a brief may speak of a release where the director said so, or where the product has one', () => {
+  const own = { description: 'builder-2 on the bell', isolation: 'worktree' };
+  const brief = (line) => ({ ...own, prompt: `Build FEAT-1.\n${line}\n${SCRATCH}` });
+  for (const line of [
+    'This lands after the release, by the director at 2026-10-23#1405.',
+    'The sound starts after the release of the button.',
+    'The page opens after the release notes.',
+    'Start the sound when the release is heard.',
+    'The method was removed after v0.170.0, so build on the new one.',
+    'Build the gate that opens after 1.5 seconds.',
+    'This waits on the release branch to be green.',
+    'The app builds with the release settings.',
+    'Land it as soon as it is done, whatever the release holds.',
+    'The shop shows a thank-you to whoever bought it before the release date.',
+  ]) {
+    passes(brief(line));
+  }
+  passes({ description: 'scout-1', prompt: 'Find what lands after the release.' });
+  passes({ name: 'tester-1', isolation: 'worktree', prompt: 'Try it after the release.\nScratch: /tmp/s/tester-1' });
+});
+
 test('an agent that works in no worktree, a fork and another tool pass', () => {
   passes({ description: 'scout-1', prompt: 'Find where the bell rings.' });
   passes({ description: 'find the bell', prompt: 'Leave the worktrees alone.' });

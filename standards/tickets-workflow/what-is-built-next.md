@@ -59,4 +59,5 @@ A shop has its payment page half built, a wrong total filed yesterday and a sear
 - [An Area Is Read Before Its First Builder](an-area-is-read-before-its-first-builder.md)
 - [An Ask That Comes Back](an-ask-that-comes-back.md)
 - [Small Tickets Run As A Relay](small-tickets-run-as-a-relay.md)
+- [Work Never Waits For A Release](work-never-waits-for-a-release.md)
 - [One Thing At A Time](../behavior/one-thing-at-a-time.md)

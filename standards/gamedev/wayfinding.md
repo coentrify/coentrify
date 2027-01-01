@@ -32,6 +32,7 @@ A player who can read the world finds the way without a minimap or an arrow, so 
 - Some players walk away from the marked road first, so the edge of the world is built and tried early.
 - The edge is a thing of the world, such as a sea, a cliff or a snowed-in pass ([No Artificial Gates](game-design-laws-world.md#no-artificial-gates)).
 - What stands beyond it reads as beyond it, such as across open water, since a player walks toward whatever looks within reach.
+- How the world goes on to the eye past its edge is in [The Far World Is Only Drawn](the-far-world-is-only-drawn.md).
 - The edge holds a small find and a way that leads back in, so the walk was worth it. The busy places stay near the center ([Contrast](game-design-laws-world.md#contrast)).
 - Code follows the whole border, and fails where the body gets out, or stops at nothing that is drawn.
 

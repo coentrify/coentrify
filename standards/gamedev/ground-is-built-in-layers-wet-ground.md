@@ -2,7 +2,7 @@
 
 Relevant for: a 3D game with rain or wet ground.
 
-What rain does to a street, a floor or a field, as four layers more. The other layers are in [Ground Is Built In Layers](ground-is-built-in-layers.md).
+What rain does to a street, a floor or a field, as four layers more. Rain in the air is in [Rain Falls Through The World](rain-falls-through-the-world.md). The other layers are in [Ground Is Built In Layers](ground-is-built-in-layers.md).
 
 ## Why
 

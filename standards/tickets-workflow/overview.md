@@ -45,6 +45,7 @@ The Tickets Workflow standards: the work tracked in tickets.
 - [What Is Built Next](what-is-built-next.md) - one order for all that waits, read off the tickets by code: a new message is taken in at once and waits its turn, unless the director asks for it now
 - [What The Director Sees](what-the-director-sees.md) - a message comes only when there is something to judge, to play or to decide, says that first and fits a phone screen, and progress stands in the wiki
 - [Work Item Names](work-item-names.md) - work names show type, topic and direction, in Title Case. A changed behavior is named by its end state, subject first
+- [Work Never Waits For A Release](work-never-waits-for-a-release.md) - work lands in its turn until the director says a word to stop, no ticket is ruled out of a release ahead of time, and no brief ties its work to one
 - [Work Tracking](work-tracking.md) - docs/development: phases and areas over epics over stories over tickets, an id per ticket kept for life, a type that never changes, every list generated from the tickets, archive at the verdict, no status field
 - [Work Tracking: Blocked Stories](work-tracking-blocked-stories.md) - a story waits on a story only for code it builds on, named on its Depends On line, and a state it needs is seeded
 - [Work Tracking: Open Questions](work-tracking-open-questions.md) - a question lives in its ticket, shaped for the director, and one that blocks a builder goes at once

@@ -21,6 +21,7 @@ Timing or a pose that is unclear in its plain state stays unclear under any deta
 ## The Spline Pass
 
 - The spline pass adds the in-betweens, eases the spacing, exaggerates the squash and the stretch, and cleans up the arcs.
+- A style that copies drawn animation skips the in-betweens and keeps its steps to the end (stepped keys), with each pose set by hand. The camera, the character's way through the world and the answer to a press stay smooth.
 - The gate samples the animation in the engine each frame: no joint turns more than a set angle between two frames, a planted foot or a gripping hand holds its contact, and the blends in and out hold ([Rigging For Animation: Runtime Checks](rigging-for-animation-runtime-checks.md)).
 - The gate ends on a clip from the game.
 
@@ -34,6 +35,10 @@ Timing or a pose that is unclear in its plain state stays unclear under any deta
 - A clip is judged against how a person would do it, at full speed and slowed down ([Motion Is Judged In Motion](motion-is-judged-in-motion.md)).
 - A gate's checks run as tests, and a pass with a failing check goes back.
 - Whether the timing reads and the pose has appeal is taste: the agent judges it from the clip for a kind at `system` or lighter, under veto, and asks the director at `thing` and `detail` ([Design Control](../behavior/design-control.md)).
+
+## Sources
+
+- [Guilty Gear Xrd At GDC 2015](https://game.watch.impress.co.jp/docs/news/20150307_691725.html), Game Watch, in Japanese, on a 3D game animated with key poses alone, after drawn animation.
 
 ## Related
 

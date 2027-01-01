@@ -28,7 +28,7 @@ A player who cannot hear the lines, reach a key or read the letters stops in the
 
 ## The Settings
 
-- The settings can be reached before the game starts, and from every pause.
+- The settings can be reached before the game starts, and from every pause. The first start opens with those the first minute depends on ([The Title Screen](the-title-screen.md#the-first-start)).
 - Each setting takes effect at once, and stands as it was set after a restart.
 
 ## The Check

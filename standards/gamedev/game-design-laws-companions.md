@@ -46,7 +46,7 @@ Rests on: [Cognitive Load](../psychology/cognitive-load.md), [Rewards And Feedba
 
 Relevant for: a game with companions or allies.
 
-A companion's remark is not repeated every few minutes. A line said too often stops landing and starts to grate.
+A companion's remark is not repeated every few minutes. A line said too often stops landing and starts to grate. When a remark is said at all, and which one, is in [A Remark Answers What Just Happened](a-remark-answers-what-just-happened.md).
 
 Rests on: [Habituation](../psychology/habituation.md), [Processing Fluency](../psychology/processing-fluency.md).
 

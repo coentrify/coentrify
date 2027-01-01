@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
+- [0.12.31](0.12.31.md) - work never waits for a release, and the title screen, the interface, remarks, crowds, rain, size and the far world in a game
 - [0.12.30](0.12.30.md) - a set is settled as roles and numbers before any of it is drawn, and trees and wind in a 3D scene
 - [0.12.29](0.12.29.md) - how a 3D scene gets its details: decals, outlines, seams, clutter, and light from the sky and the walls
 - [0.12.28](0.12.28.md) - a rule holds for all of its kind, a watch on agents that stand still, a guard that keeps the main checkout on the trunk, and scripts that refuse what they do not know

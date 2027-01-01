@@ -19,6 +19,7 @@ Users run main, so nothing reaches it before the director accepts it, and work g
 
 ## Related
 
+- [Work Never Waits For A Release](work-never-waits-for-a-release.md)
 - [Branching](../git/branching.md)
 - [Main Stays Green, Work Stays Clean](../commits/main-stays-green-work-stays-clean.md)
 - [Parallel Agents](../tooling/parallel-agents.md)

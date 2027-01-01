@@ -27,6 +27,7 @@ Parallax shows depth only in motion, so a scene built on parallax alone goes fla
 - Nothing looks large by itself. Something whose size everybody knows stands beside it, such as a person, a door, a car or a bird.
 - A camera low to the ground looks up at a large thing, and a little haze takes its top.
 - A large thing moves slowly. The time a move takes grows with the square root of the size, so a giant nine times as tall as a person takes about three times as long for a step.
+- What the camera's height and its focus do to the size is in [Size Is Shown By The Camera](size-is-shown-by-the-camera.md).
 
 ## The Check
 

@@ -75,7 +75,7 @@ Weighs: a world that can be built and broken, and blocky by nature.
 
 The world looks made of paper, felt, clay or yarn.
 
-Example: a town of felt and cardboard, with visible stitches.
+Example: a town of felt and cardboard, with visible stitches. The thickness and the cut edges show what a thing is made of, and one shiny plastic tree breaks the whole town.
 
 Weighs: tactile charm, and costly to keep consistent.
 
