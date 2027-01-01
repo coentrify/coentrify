@@ -30,6 +30,7 @@ A sound that repeats the same way fades into the background, which suits an ambi
 - The [Ma](../gamedev/game-design-patterns.md#ma) pattern - a pause lets the response to intensity recover
 - [Narrator](../gamedev/game-flavors-story-delivery.md#narrator) - one voice wears out over a long game
 - [Time Loop](../gamedev/game-flavors-story-structure.md#time-loop) - the same day again dulls, unless something in it is new
+- [Peaks And Rests](../gamedev/game-design-patterns-pace.md#peaks-and-rests) - a rest keeps the next peak strong
 
 ## Related
 

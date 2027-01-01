@@ -42,8 +42,11 @@ export const lines = (text) => text.split('\n').filter(Boolean);
 // every other hour under its date.
 export const momentOf = (entry = '') => entry.replace(BEFORE_THE_TURN, (_, hour) => `#${24 + Number(hour)}`);
 
+// The ids of tickets, stories and epics a text names, each once.
+export const idsIn = (text) => [...new Set(text.match(ANY_ID) ?? [])];
+
 // What the Depends On of a page names.
-export const dependsOn = (text) => [...new Set(text.split(/^## Depends On[ \t]*$/m)[1]?.split(/^## /m)[0].match(ANY_ID) ?? [])];
+export const dependsOn = (text) => idsIn(text.split(/^## Depends On[ \t]*$/m)[1]?.split(/^## /m)[0] ?? '');
 
 // The days on which the director asked for it, read off the log entries under Source.
 const daysOf = (text) => new Set(text.split(/^## Source[ \t]*$/m)[1]?.split(/^## /m)[0].match(LOG_DAY)).size;
@@ -105,7 +108,6 @@ export function planOf(folder) {
 export function readPlan(text) {
   const section = (heading) => text.split(new RegExp(`^## ${heading}[ \\t]*$`, 'm'))[1]?.split(/^## /m)[0] ?? '';
   const nameOf = (line) => line.split(':')[0].trim();
-  const idsIn = (line) => [...new Set(line.match(ANY_ID) ?? [])];
   const now = section(GOES_NOW);
   const stages = now.match(JOURNEY)?.[1].split(/,\s*(?:and\s+)?/) ?? [];
   // A part names the stages it serves behind its own name: Paying works, for paying.

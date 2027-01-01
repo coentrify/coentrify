@@ -1,6 +1,6 @@
 # Game Design Patterns: Stakes
 
-Patterns that make the player weigh what they could win against what they could lose. What a pattern is and when a game uses one is in [Game Design Patterns](game-design-patterns.md).
+Patterns about what the player could win and what they could lose. What a pattern is and when a game uses one is in [Game Design Patterns](game-design-patterns.md).
 
 ## Why
 
@@ -39,6 +39,21 @@ For a short while the player is far stronger, and what hunted them runs.
 - The pattern fails when it comes often, since the strong state then becomes the normal one.
 
 Rests on: [Reference Dependence](../psychology/reference-dependence.md), [Hedonic Adaptation](../psychology/hedonic-adaptation.md).
+
+## The Comeback
+
+Whoever falls behind gets a better chance, so a race or a match stays open to the end. The rivals are people, or the computer's.
+
+- The help is a chance, such as a stronger item, and still has to be used well.
+- The help grows with the gap, and is gone once the gap is closed.
+- The help is one rule for everybody, told as a rule: whoever is last draws from the better box. A mark on one player that says helped takes something away from them.
+- What slows the leader is thrown, seen and can be dodged, and never comes from nowhere.
+- A rival of the computer's falls back by a mistake the player can see, and keeps to the speed its car has.
+- A contest that measures, such as a record or a ranked match, gives no help.
+- A scripted player that stays last on purpose until the final stretch wins no more often than one that plays well from the start.
+- The pattern fails when last is the best place to be.
+
+Rests on: [Suspense](../psychology/suspense.md), [Skill Assistance](../psychology/skill-assistance.md).
 
 ## Related
 

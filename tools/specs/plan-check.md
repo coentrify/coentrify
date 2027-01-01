@@ -4,7 +4,7 @@ The base script that holds the plan where every session reads it, in a shape a s
 
 ## The Base Script
 
-- `node node_modules/coentrify/src/tools/scripts/plan-check.mjs`, run from the root of the project, reads the working tree. With `--staged` it is a step of the pre-commit hook.
+- `node node_modules/coentrify/src/tools/scripts/plan-check.mjs`, run from the root of the project, reads the working tree. With `--staged` it is a step of the pre-commit hook. With `--not-built` and any pages or folders it prints a list and checks nothing else.
 - A project whose entry point is another file marks `plan-check` as `customized` under `checks` in `coentrify.json` and runs its own. An update then reports each change to the base script.
 - The cases under The Check run against the base script in coentrify's own tests.
 
@@ -26,9 +26,18 @@ The base script that holds the plan where every session reads it, in a shape a s
 - Where a line under What Goes Now opens with `The user's journey:`, the check names each stage of it that no part serves, and refuses nothing. A part serves the stages behind its own name, as in `Paying works, for paying: STORY-12`.
 - A part for the whole journey and the rest of the line serve no stage alone. A plan that names no journey gets no word.
 
+## What Is Not Built Yet
+
+- `--not-built docs/features/checkout` reads the knowledge pages there for lines that say `Not Yet Implemented`, whatever their case. With no path it reads every knowledge page. A mark in a code block or a code span is an example, and counts for nothing.
+- Each ticket, story or epic such a line names, and no line of the plan does, is printed once: its id, its priority, its title and the pages that mark it, `now` and `high` first. A ticket with no priority ranks as medium.
+- A ticket that is done is printed after them, since its mark can go, and a mark that names no ticket last, with its line.
+- The first line says how many pages hold a mark, and how many tickets follow. Where nothing is marked, the line says how many pages were read.
+- The list refuses nothing. A path with no knowledge page under it refuses, since it is most likely misspelled.
+
 ## What It Cannot See
 
 - Whether the page says what the director means, and whether an agent holds to a stop that names no ticket and no type.
+- Whether a ticket on the list belongs in the plan.
 
 ## The Check
 
@@ -38,5 +47,7 @@ The base script that holds the plan where every session reads it, in a shape a s
 - A plan of 50 lines passes, and one of 51 refuses with its count.
 - Each missing heading refuses, and so do parts and a stop with no log entry. Two sections that each hold a dash pass.
 - With a journey of finding, trying, paying and coming back, a plan with one part for paying passes and names the other three, and a plan whose parts serve all four passes with no word. A part that only holds the word `trying` serves nothing.
+- With a plan that names FEAT-1, `--not-built` prints FEAT-3 of high priority, EPIC-7 and FEAT-2 of low priority in this order, FEAT-2 once with both its pages, then FEAT-4 as done and a mark with no ticket by its line, and leaves out FEAT-1, a mark in a code block and one in the development docs.
+- `--not-built` with one page or one folder prints only what stands there, refuses a path that holds no knowledge page, and says so where nothing is marked.
 - On the simple workflow a plan of one sentence passes with its import, and refuses without it.
 - An import written and not staged refuses with `--staged`, and a commit of another page passes at once.

@@ -75,7 +75,7 @@ The Psychology standards: findings about people that the laws of games and film 
 - [Seductive Details](seductive-details.md) - interesting extras make the point itself stay less
 - [Shared Experience](shared-experience.md) - people seek to share experiences, and sharing can strengthen the feeling and the bond. Mixed evidence
 - [Similarity](similarity.md) - people are drawn to those like them
-- [Skill Assistance](skill-assistance.md) - help with a skill spoiled neither the fun nor the learning when it was told. Moderate evidence
+- [Skill Assistance](skill-assistance.md) - help with a skill spoiled neither the fun nor the learning when it was told, and hurt where it showed on one of two players. Moderate evidence
 - [Sound Symbolism](sound-symbolism.md) - soft sounds seem round and hard sounds sharp, in names as well
 - [Spatial Memory](spatial-memory.md) - people learn where controls are and go there from memory, so a layout keeps its places
 - [Spoilers](spoilers.md) - knowing the end does not always spoil a story. Mixed evidence

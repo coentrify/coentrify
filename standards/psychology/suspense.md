@@ -30,6 +30,8 @@ A result that can go either way is worth playing for, and one already settled is
 - [Risk Beside Reward](../gamedev/game-design-patterns-stakes.md#risk-beside-reward) - whether it works out is open, and it matters
 - [Press Your Luck](../gamedev/game-design-patterns-stakes.md#press-your-luck) - the next step stays open until it is taken
 - [An Enemy Loses Well](../gamedev/an-enemy-loses-well.md#long-enough-to-be-seen) - an enemy strong enough that the fight stays open for a while
+- [The Comeback](../gamedev/game-design-patterns-stakes.md#the-comeback) - a race stays open to the end
+- [The Closing Space](../gamedev/game-design-patterns-pace.md#the-closing-space) - the room gets smaller, and the way out is still open
 
 ## Related
 

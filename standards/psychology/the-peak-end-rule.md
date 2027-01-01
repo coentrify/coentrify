@@ -24,6 +24,7 @@ The end of a session, a level or a game weighs heavily in how the player remembe
 - [Start And End](../gamedev/game-design-laws-progress.md#start-and-end) - the game has an end
 - [As Long As It Is Interesting](../gamedev/game-design-laws-progress.md#as-long-as-it-is-interesting) - the game ends on a high, with nothing lesser right after the climax
 - [Natural Breaks](../gamedev/game-design-laws-experience.md#natural-breaks) - a break comes after a high, so a session ends well
+- [Peaks And Rests](../gamedev/game-design-patterns-pace.md#peaks-and-rests) - the highest peak comes last, close to the end
 
 ## Related
 

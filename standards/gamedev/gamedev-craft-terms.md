@@ -200,6 +200,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - alertness state - how sure a character is that somebody is there
 - assist mode - options that lower the challenge for any player
 - bad luck protection - the chance of a reward grows with each miss
+- catch-up mechanic - a rule that helps whoever is behind
 - combo - actions that follow closely build a count
 - compulsion loop - a habit loop of action and reward
 - core loop - the main repeated cycle of play
@@ -222,6 +223,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - player agency - the power to make choices that matter, the wrong ones included
 - playtest - observed play by players to test the design
 - press your luck - a pot that grows, to be kept or lost
+- rubber banding - rivals that speed up behind the player and slow down ahead, in secret
 - softlock - a state the player cannot progress out of
 - synergy - parts that do more together than apart
 - systemic design - rules that hold for everything and act on each other

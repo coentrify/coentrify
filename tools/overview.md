@@ -28,7 +28,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Log Alone Check](specs/log-alone-check.md) - refuses a commit that holds the request log alone
 - [Kind Check](specs/kind-check.md) - refuses the go of a ticket whose kind of thing has no accepted example, unless a ticket for the system of that kind comes first, and of one on a screen no page describes
 - [Part Tree Check](specs/part-tree-check.md) - refuses a part tree with a branch that stops before its base, and says at which bases the work starts
-- [Plan Check](specs/plan-check.md) - refuses an entry point that does not load the plan, and a plan too long to load or with a stop that names no word of the director's, and names each stage of the user's journey no part serves
+- [Plan Check](specs/plan-check.md) - refuses an entry point that does not load the plan, and a plan too long to load or with a stop that names no word of the director's, names each stage of the user's journey no part serves, and lists what the pages still mark as not built and the plan leaves out
 - [Ticket Id Check](specs/ticket-id-check.md) - refuses a commit of code or tests without a ticket's or a story's id as its scope, or with one no page holds, in the tickets workflow
 - [Work Tags](specs/work-tags.md) - turns a ticket's tags into the few standards its work must follow, names them when an agent reads the ticket, and refuses an unknown tag in a commit
 - [Coentrify JSON Check](specs/coentrify-json-check.md) - keeps `coentrify.json` true, and refuses a hand edit of a tracked standard

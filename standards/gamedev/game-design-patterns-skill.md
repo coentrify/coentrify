@@ -37,6 +37,7 @@ The player's own best try is there beside them: a see-through rider, or a mark o
 
 - The mark stands in the world, at the place it was reached, so a near miss is seen where it happened ([Odds Are True](game-design-laws-values.md#odds-are-true)).
 - The gap shows during play, and never only at the end.
+- A lost fight shows how far it came: one bar with this try, the best one and the end.
 - The player's own best comes first. A stranger's record comes after it, if at all, and the next one within reach before the best there is.
 - The player can switch the mark off.
 - The pattern fails when the only mark is one the player will never reach.

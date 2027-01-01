@@ -24,6 +24,15 @@ The user's journey: finding, trying, paying, receiving, coming back.
 - Whoever changes the page reads it once against the journey: which stage does each part serve, and which stage has none?
 - A stage with no part is no fault, since a plan is an order and a stage can wait on purpose. The director hears of it in the reply that tells of the change, once per stage.
 
+## What Its Pages Still Mark
+
+A plan filled from what the director said misses what the docs knew all along: a step of the flow, decided and written down, that nobody has built.
+
+- As a stage goes on the plan, its knowledge pages are read for each part marked `(Not Yet Implemented)`. The Plan Check prints the tickets behind those marks that no line of the plan names, each with its priority: `plan-check.mjs --not-built docs/features/checkout`.
+- Each ticket on the list goes into the plan, or is left out on purpose.
+- The ones a user would miss first are named to the director, in the words of the product.
+- The same list shows a mark whose ticket is done, and the mark then goes.
+
 ## One Stage Ahead
 
 - The stage that comes next gets a part of its own for its concepts while its look or its idea is still open, so the director's pick is in before a builder needs it ([Concepts Come Before The Design](concepts-come-before-the-design.md)).
@@ -31,7 +40,7 @@ The user's journey: finding, trying, paying, receiving, coming back.
 
 ## The Check
 
-- The Plan Check, a base script in the tools, names each stage that no part serves, and refuses nothing ([Plan Check](../../tools/specs/plan-check.md#what-it-names)).
+- The Plan Check, a base script in the tools, names each stage that no part serves, and refuses nothing ([Plan Check](../../tools/specs/plan-check.md#what-it-names)). With `--not-built` the check lists what the pages still mark.
 
 ## Related
 

@@ -59,8 +59,9 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Game Design Laws: World](game-design-laws-world.md) - the world the player moves through
 - [Game Design Patterns](game-design-patterns.md) - named patterns a game uses where they fit, such as the No-Gear level, The Fall, the Kishōtenketsu level, Juice, Hitstop And Impact Frame, Coyote Time And Input Buffer, Invincibility Frames, Hidden Mercy, Acceleration And Friction, Easing, Camera Deadzone, the Pity Timer, Chekhov's Gun, Breadcrumbs, The Body Tells The Story and Ma
 - [Game Design Patterns: Choices](game-design-patterns-choices.md) - One Of Three, Counters In A Circle, and One Resource, Two Uses, each with where it fails
+- [Game Design Patterns: Pace](game-design-patterns-pace.md) - Peaks And Rests and The Closing Space, each with where it fails
 - [Game Design Patterns: Skill](game-design-patterns-skill.md) - The Perfect Window, Combo, Race Your Own Best and The Quick Retry, each with where it fails
-- [Game Design Patterns: Stakes](game-design-patterns-stakes.md) - Risk Beside Reward, Press Your Luck and Power Spike, each with where it fails
+- [Game Design Patterns: Stakes](game-design-patterns-stakes.md) - Risk Beside Reward, Press Your Luck, Power Spike and The Comeback, each with where it fails
 - [Game Design Patterns: Systems](game-design-patterns-systems.md) - Parts That Work Together, A Tool That Opens The World and Rules That Meet, each with where it fails
 - [Gameplay Chain Template](gameplay-chain-template.md) - the chain of wants written down as a spec: each want, what makes it felt, its answer, the want it opens, and where the player meets that one before
 - [Goal Legibility Check](goal-legibility-check.md) - for a game with objectives the player follows: a check over the objectives' data that each step's target is seen, its prompt true, its walk short and its goal clear, by thresholds from the design

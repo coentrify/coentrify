@@ -23,6 +23,8 @@ A check run in the editor on the development machine never sees what the export 
 - A second run starts from the save and the settings of the version before.
 - Both runs read that sound reaches the output, with the system muted ([Silent Runs](silent-runs.md)).
 
+- A third presses any input at any moment for about a minute, and looks for a crash alone ([Any Input At Any Moment](../tests/a-scripted-player-acts-at-a-persons-pace-halfway-through-an-input.md#any-input-at-any-moment)).
+
 ## The Source Assets
 
 - A runtime read of a source asset by its file path, a model, a font or an image, fails in a build whose export packs only the imported resources.

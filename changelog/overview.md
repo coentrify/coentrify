@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
+- [0.12.37](0.12.37.md) - peaks and rests, a closing space and a comeback in a game, a minute of any input at any moment before a release, and a list of what the pages mark as not built and the plan leaves out
 - [0.12.36](0.12.36.md) - the open points of the last user test are listed before users play again
 - [0.12.35](0.12.35.md) - a look taken from a picture is written down in full, and words on the screen are searched in the log before a brief changes them
 - [0.12.34](0.12.34.md) - enemies that are beaten well, groups with a job each, levels that show a thing before they ask for it, and a release that first asks whether what it fetches is still there

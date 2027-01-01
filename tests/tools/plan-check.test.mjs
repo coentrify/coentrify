@@ -82,3 +82,40 @@ test('as a step of a commit it reads what is staged, and ends at once where neit
   project.commit({ 'CLAUDE.md': '# Shop\n' });
   assert.equal(project.stage({ 'docs/index.md': '# Shop\n' }).run('plan-check.mjs', '--staged').status, 0);
 });
+
+test('--not-built names the tickets behind the marks that no line of the plan names, the first priority first', () => {
+  const MARK = '(Not Yet Implemented)';
+  const ticket = (id, title, more = '') => `---\nid: ${id}\n${more}---\n\n# ${title}\n`;
+  const pages = {
+    'CLAUDE.md': IMPORT,
+    [PLAN]: page({ now: `From the director ${LOG}.\n\n1. Paying works: FEAT-1` }),
+    'docs/features/checkout/gift.md': `# Gift\n\n- A card [${MARK}](/tickets/FEAT-1).\n- A ribbon ([Not Yet Implemented](/tickets/FEAT-2)).\n- Paper ${MARK}, see [Paper](/tickets/FEAT-3)\n`,
+    'docs/features/checkout/pay.md': `# Pay\n\nA ribbon on the bill ${MARK} [Ribbon](/tickets/FEAT-2), a stamp ${MARK}\n\n- A seal ${MARK}\n- Wax ${MARK} [Wax](/tickets/FEAT-4)\n\n\`\`\`\n- An example ${MARK} FEAT-9\n\`\`\`\n`,
+    'docs/features/search.md': `# Search\n\n- Typos ${MARK} [Typos](/epics/EPIC-7)\n`,
+    'docs/development/notes.md': `A note on ${MARK} FEAT-8\n`,
+    'docs/development/tickets/feat-2.md': ticket('FEAT-2', 'Tie A Ribbon', 'priority: low\n'),
+    'docs/development/tickets/feat-3.md': ticket('FEAT-3', 'Wrap It In Paper', 'priority: high\n'),
+    'docs/development/archive/feat-4.md': ticket('FEAT-4', 'Seal With Wax'),
+  };
+  const all = check(pages, { args: ['--not-built'] });
+  assert.equal(all.status, 0, all.output);
+  assert.deepEqual(all.output.trim().split('\n'), [
+    'plan-check: 3 pages with a mark for a part not built yet, and 4 tickets behind them that no line of docs/development/plan.md names (The Plan Page: The User\'s Journey)',
+    '- FEAT-3, high, Wrap It In Paper: docs/features/checkout/gift.md',
+    '- EPIC-7: docs/features/search.md',
+    '- FEAT-2, low, Tie A Ribbon: docs/features/checkout/gift.md, docs/features/checkout/pay.md',
+    '- FEAT-4 is done, so its mark goes: docs/features/checkout/pay.md',
+    '- A mark with no ticket: docs/features/checkout/pay.md:5',
+  ]);
+  const one = project.run('plan-check.mjs', '--not-built', 'docs/features/search.md');
+  assert.match(one.output, /^plan-check: 1 page with a mark.* and 1 ticket behind it.*\n- EPIC-7/);
+  assert.equal(project.run('plan-check.mjs', '--not-built', 'docs/features/checkout/').output.includes('EPIC-7'), false);
+});
+
+test('--not-built refuses a path with no knowledge page, and says so where nothing is marked', () => {
+  const files = { 'CLAUDE.md': IMPORT, [PLAN]: page(), 'docs/features/search.md': '# Search\n' };
+  refuses(files, /docs\/feature holds no knowledge page/, { args: ['--not-built', 'docs/feature'] });
+  const { status, output } = project.run('plan-check.mjs', '--not-built', 'docs/features');
+  assert.equal(status, 0, output);
+  assert.match(output, /No mark for a part not built yet on 1 page/);
+});

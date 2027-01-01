@@ -29,6 +29,7 @@ A risk the player can read leaves the rest of the world safe, and a risk that ca
 - [An Enemy Loses Well](../gamedev/an-enemy-loses-well.md#said-out-loud) - a choice is seen before it is carried out
 - [A Place To Fight In](../gamedev/a-place-to-fight-in.md#before-and-after) - a sign that says safe is always true
 - [A Level Shows Before It Asks](../gamedev/a-level-shows-before-it-asks.md#the-danger-before-the-crossing) - a moving danger is seen for a full turn first
+- [The Closing Space](../gamedev/game-design-patterns-pace.md#the-closing-space) - each step is shown before it comes
 
 ## Related
 

@@ -30,7 +30,7 @@ An agent asked for tests writes long ones that walk the same ground in new words
 - A change plays the cases of what it changed ([Test Design: Run What A Change Reaches](test-design-run-what-a-change-reaches.md)).
 - A change to a file everything rests on plays a short fixed list, which the testing doc names, such as that the product starts.
 - No run plays every case, whether by the clock, at a story's end or at a version's close.
-- The build is made once, where a version is released, and one or two checks play on it, for what only the build can show, such as a save that survives a restart ([Landing](../../tools/specs/landing.md#tag-gate)).
+- The build is made once, where a version is released, and one or two checks play on it, for what only the build can show, such as a save that survives a restart, or random input ([Landing](../../tools/specs/landing.md#tag-gate)).
 - A variant of a check, such as hurried input or another frame rate, plays while the thing it tests is built or changed, and has no run of its own.
 - A check that makes every landing or release minutes longer is shown to the director before it is built: what it finds that nothing else does, and how long it takes. A standard, a filing or an update is never reason enough.
 - A fault two parts make together, which no case holds, can then reach the director or a user. What passes between the two gets its line and its one case, never a longer test of both.
