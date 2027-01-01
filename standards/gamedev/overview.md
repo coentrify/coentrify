@@ -6,6 +6,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 
 ### Phases And Workflow
 
+- [A Feel Is Tuned While It Plays](a-feel-is-tuned-while-it-plays.md) - for a game whose feel is still being found: a panel changes its numbers during play, two sets are felt one right after the other, and one key sends a remark with its picture and place
 - [A Playtest Asks One Question](a-playtest-asks-one-question.md) - for a game that people outside the project play: the question, what is watched and what each result means are written before, and nobody helps
 - [Game Onboarding](game-onboarding.md) - `coentrify game` asks for the mode first, sets the project up, and runs the phases: a jam entry in one sitting, a full game over many sessions with playtests
 - [Game Onboarding: The Run](game-onboarding-the-run.md) - a run as long as its scope, phase by phase to a playable build, its gates called by the director or by the agent at streamer and autonomous

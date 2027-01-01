@@ -31,6 +31,8 @@ A thing designed as one whole leaves its small parts undecided: a surface withou
 - Each pick the director keeps, overturns or gives joins the taste with its reason, so the agent's next picks move toward the director's.
 - Where the kind varies widely, several references are analyzed together as a compound reference, and the spec names which of two kinds it is.
 - A look taken from a picture is written down along the full list of what its kind can have set, such as a person's height, build and age, and only then by what strikes the eye. A plain value is a value too, and one the picture does not show reads open. Whoever draws fills a gap with the usual: a full face nobody wrote down comes out slim.
+- A name alone, such as a famous film maker's, is no reference yet, since an agent answers it with the clichés around the name. What makes the style is written down first, from the works themselves: how long a shot lasts, what the camera does, what stays unsaid.
+- A feel taken from another product, such as the way a blow lands, is measured in a recording of it, frame by frame: how long it winds up, when it hits, what the camera does and how long it settles. Words such as weight or impact alone tell a builder nothing.
 - References that show one idea, such as two chairs of the kind a room wants, are averaged: the spec takes what they share, and drops what is odd to one of them.
 - References picked for what makes each one iconic, such as two famous cars, give their iconic elements whole: each element and the base come from one reference, never an average of two, which keeps the iconic part of neither ([Iconic Elements Whole](../gamedev/game-design-laws-own-style.md#iconic-elements-whole)).
 

@@ -30,6 +30,7 @@ A check that returns a boolean leaves the value as raw as before, so every funct
 
 ## Related
 
+- [A Rule For Every Input](../tests/a-rule-for-every-input.md)
 - [Make Impossible States Unrepresentable](make-impossible-states-unrepresentable.md)
 - [Code Principles](code-principles.md)
 - [Sweeps Run As Structural Rewrites](../tooling/sweeps-run-as-structural-rewrites.md)

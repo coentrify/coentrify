@@ -35,9 +35,11 @@ A rule is kept on a judgment that it would have caught the mistake. The work aft
 - A mistake that comes back although its rule stood is the proof against the rule. The first question is whether the rule was read. An unread rule changes its place, and a read one its form, such as an instruction that gets a check. Neither is said again louder.
 - A rule that keeps costing more than its mistake did is taken back the way it came in, as `healing` says.
 - One piece of work without the mistake proves nothing, since most mistakes are rare. The rule then simply stands.
+- A rule in doubt, such as after a new model came, is tried with and without ([A Rule That Changes Nothing](always-make-no-mistakes-a-rule-that-changes-nothing.md)).
 
 ## Related
 
 - [Always Make No Mistakes](always-make-no-mistakes.md)
 - [Always Make No Mistakes: A Check That Misses Nothing](always-make-no-mistakes-a-check-that-misses-nothing.md)
+- [Always Make No Mistakes: A Rule That Changes Nothing](always-make-no-mistakes-a-rule-that-changes-nothing.md)
 - [Healing Log](../records/healing-log.md)

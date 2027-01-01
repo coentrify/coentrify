@@ -9,6 +9,7 @@ Somebody asks a stranger for a phone number and gets a no. Next time they word t
 ## Noticing It
 
 - A second try that fails the same way means stuck, and so does work that takes far more tries than the same kind took before.
+- Hours of work with nothing the director could accept or try mean stuck as well, though no step failed. The agents at work are then asked outright what goes wrong, since they often know and say so only when asked.
 - A retry with nothing changed is allowed once, and only for what fails by chance, such as a dropped connection.
 - Each try is written down in a line: what was changed, what was expected, what came out. Tries that differ only in wording count as one.
 

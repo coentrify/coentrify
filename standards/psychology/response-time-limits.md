@@ -32,6 +32,7 @@ An action answered at once feels like the player's own, and a wait the player ca
 - [Smooth At Any Frame Rate](../gamedev/game-design-laws-quality.md#smooth-at-any-frame-rate) - every frame within its budget, and the time from a press to its picture measured
 - [Combat Feel](../gamedev/combat-feel.md#cancels) - the next press is answered inside the attack that runs
 - [Communicate State](../ui/communicate-state.md) - a wait shows that it works, and a long one how far it is
+- [A Wait Has A Limit](../ui/a-wait-has-a-limit.md) - the limit of a wait follows what a person feels
 - [An Interactive Part Is Judged Live](../ui/an-interactive-part-is-judged-live.md) - the time of an answer is felt, and no still shows it
 - [The Quick Retry](../gamedev/game-design-patterns-skill.md#the-quick-retry) - a start within a second keeps the thought whole
 - [Combat Feel: The Swing](../gamedev/combat-feel-the-swing.md#the-three-parts) - the wind-up begins on the press

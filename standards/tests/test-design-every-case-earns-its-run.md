@@ -30,7 +30,7 @@ A case that catches nothing new still costs every run, and one pinned to the int
 
 - The fault the case is for is planted in a scratch copy, and the cases that reach that place are played. One that turns red holds the thing already, and no new case is written. Where that one stands higher than it needs, the lower case takes its place.
 - A case written before its code has no fault to plant yet. The fault is planted once the code stands, and where a lower case turns red too, the higher one goes.
-- Another value, another pace or another order makes a new case only where a line of the spec tells the two apart.
+- Another value, another pace or another order makes a new case only where a line of the spec tells the two apart. Where one rule holds for all values, one case tries many ([A Rule For Every Input](a-rule-for-every-input.md)).
 - A case that walks a long road to one line at its end starts from a state set up for that line ([User Routes Only](user-routes-only.md)).
 - The builder's report names each new case with the fault that it alone turns red on. A case with no such fault goes.
 

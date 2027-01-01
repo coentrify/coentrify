@@ -24,6 +24,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Always Make No Mistakes](always-make-no-mistakes.md) - mistakes are expected and the system catches them, never an agent's care, and one that gets through strengthens the harness
 - [Always Make No Mistakes: A Check That Misses Nothing](always-make-no-mistakes-a-check-that-misses-nothing.md) - a gate refuses where it saw nothing, read half a list or broke down, and is tried once on a huge input and on a crash
 - [Always Make No Mistakes: A Rule Or A Check](always-make-no-mistakes-a-rule-or-a-check.md) - what code can detect gets a check, a judgment call gets an instruction, and a rare mistake found quickly gets neither
+- [Always Make No Mistakes: A Rule That Changes Nothing](always-make-no-mistakes-a-rule-that-changes-nothing.md) - a rule in doubt, such as after a new model came, is tried on work already done, with it and without it, and goes where nothing differs
 - [Always Verify Before Reporting Done](always-verify-before-reporting-done.md) - run the check that matches the change before claiming done
 - [Always Work From A Plan](always-work-from-a-plan.md) - work that survives the session or grows out of scope gets a written plan. In a project all work follows the project's workflow
 - [An Exception Has An End](an-exception-has-an-end.md) - a customized standard, a check or a hook that works around coentrify stands only as long as its reason, and is tried again once its filing is answered
@@ -84,7 +85,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [Standards Maintenance](standards-maintenance.md) - a sweep at the project's upkeep for bloat, stale rules, duplicates, drift and dead links, with a word budget per standard. How a standard is added
 - [Standards Maintenance: Adding A Standard](standards-maintenance-adding-a-standard.md) - a rule with a home is added there, a new standard follows the template, and its overview line stands in alphabetical order
 - [Standards Over Skills](standards-over-skills.md) - on conflict with a skill from outside the project, the standard wins. A wrong line goes into a standard, never into the skill
-- [Stuck Means An Earlier Step](stuck-means-an-earlier-step.md) - a step that keeps failing is most often broken by one before it: walk back to the first that does not hold, then a fresh agent, another way and a plain word upward
+- [Stuck Means An Earlier Step](stuck-means-an-earlier-step.md) - a step that keeps failing is most often broken by one before it: walk back to the first that does not hold, then a fresh agent, another way and a plain word upward, and hours with nothing to accept are stuck as well
 - [Sweeps Enumerate Into Tech-Debt First](sweeps-enumerate-into-tech-debt-first.md) - a sweep lists every instance in one debt entry before fixing
 - [Sync The Docs After Every Change](sync-the-docs-after-every-change.md) - after a landing, grep the docs for its terms and fix what went stale. A plan the landing conflicts with goes to the director as a question
 - [Take It Apart Down To The Base](take-it-apart-down-to-the-base.md) - the same question of every part and of every part of it, until each branch ends at a base, and the work starts there
@@ -100,7 +101,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [The Test Comes Before The Work](the-test-comes-before-the-work.md) - the designer writes each criterion with the way to try it, before the build, and the tester judges by it alone
 - [The Whole Is Looked At](the-whole-is-looked-at.md) - an overview video of the whole product with every release, and in between a look as deep as the change reaches
 - [Things Of One Kind Are Consistent](things-of-one-kind-are-consistent.md) - things of one kind share a structure and a behavior, and fit with the rest
-- [Unattended Runs](unattended-runs.md) - a run without the director watching ends on a check written before it starts, never relaxed and never a duration
+- [Unattended Runs](unattended-runs.md) - a run without the director watching ends on a check written before it starts, never relaxed and never a duration, and a run that starts by itself has come out right by hand first
 - [Understand The Need](understand-the-need.md) - the need before the solution, and the right solution fitted to the need
 - [Upkeep Has Its Moment](upkeep-has-its-moment.md) - upkeep hangs on a phase gate or a month's first work, never on "now and then"
 - [Use US English Everywhere](use-us-english-everywhere.md) - US spelling everywhere. Convert British spellings when touching them

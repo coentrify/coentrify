@@ -41,5 +41,6 @@ Rests on: [The Sense Of Agency](../psychology/the-sense-of-agency.md), [Fitts's 
 
 ## Related
 
+- [A Feel Is Tuned While It Plays](a-feel-is-tuned-while-it-plays.md)
 - [Game Design Patterns](game-design-patterns.md)
 - [Game Design Laws: Quality](game-design-laws-quality.md)

@@ -37,6 +37,7 @@ A comparison sees only the states its steps reach. Hundreds of thousands of rand
 
 ## Related
 
+- [A Rule For Every Input](a-rule-for-every-input.md)
 - [A Rework For Structure Names Its Number](../architecture/a-rework-for-structure-names-its-number.md)
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)
 - [A Scripted Player Acts At A Person's Pace](a-scripted-player-acts-at-a-persons-pace.md)

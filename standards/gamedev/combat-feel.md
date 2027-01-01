@@ -40,6 +40,7 @@ Rests on: [Response Time Limits](../psychology/response-time-limits.md), [Limite
 
 ## Related
 
+- [A Feel Is Tuned While It Plays](a-feel-is-tuned-while-it-plays.md)
 - [Visual Effects](visual-effects.md)
 - [Game Design Patterns](game-design-patterns.md)
 - [Aim Feel](aim-feel.md)

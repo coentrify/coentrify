@@ -68,9 +68,12 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - integration test - a case that checks several units working together
 - mock - a test double that stands in for a dependency and answers scripted calls
 - mutation testing - planting a fault in the code to show a case fails on it
+- performance budget - a limit on what a page or an action may load or take, held by a check
+- property-based testing - stating a rule that holds for every input and letting code make up the inputs
 - red-green - a case seen failing on the faulty code before it passes on the fix
 - regression test - a case that guards a fixed bug from coming back
 - requirements traceability - every spec line tied to the case that checks it, and back
+- shrinking - cutting a failing made-up input down to the smallest one that still fails
 - stub - a test double that returns canned answers and checks nothing
 - test double - any stand-in for a real dependency in a test, such as a stub, a fake or a mock
 - test isolation - every case owning its setup and cleanup, so order and parallelism change nothing

@@ -6,6 +6,7 @@ The UI standards: components and styling.
 - [A Screen Asks One Thing](a-screen-asks-one-thing.md) - one question per screen, the next one in the same place, and no step every user takes every time
 - [A Shown Value Is Live](a-shown-value-is-live.md) - every number, bar and status reads the thing it speaks about, and a check names each one nothing changes
 - [A Thumbnail Shows The Item Alone](a-thumbnail-shows-the-item-alone.md) - beside a large preview, a thumbnail shows the item and the preview the result, and a category has an icon and a word
+- [A Wait Has A Limit](a-wait-has-a-limit.md) - the few waits a user meets most each have a limit, held by what can be counted at a landing and timed before a release
 - [Accessible By Default](accessible-by-default.md) - every screen works by keyboard, by screen reader, in enough contrast and with less motion
 - [An Interactive Part Is Judged Live](an-interactive-part-is-judged-live.md) - the look in stills first, then the feel live, with every state, its time and its curve
 - [Colors Are Judged As One Family](colors-are-judged-as-one-family.md) - all colors on one sheet, side by side and alone, with what they share in words and in numbers

@@ -46,7 +46,7 @@ A rule with a home is added there, and a new standard follows the template and g
 - At the project's upkeep ([Upkeep Has Its Moment](upkeep-has-its-moment.md)).
 - A standard that feels wrong, or does not apply, is noted and goes through healing ([Always Make No Mistakes](always-make-no-mistakes.md)). The task at hand goes on.
 - After a standard changes, by healing or by an update, a sweep of what it touches follows.
-- When the standards feel heavy.
+- When the standards feel heavy, or a new model came: a rule in doubt is tried with and without ([A Rule That Changes Nothing](always-make-no-mistakes-a-rule-that-changes-nothing.md)).
 
 ## How To Apply
 

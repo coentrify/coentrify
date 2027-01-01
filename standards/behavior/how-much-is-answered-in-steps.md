@@ -14,7 +14,7 @@ A remark on how much, such as a size, a place, a speed or a loudness, is answere
 - All else is equal between the steps.
 - Each step is a real value, such as 12, 16, 20 and 24 pixels, and the values stand in the ticket.
 - The step the agent would take is built already, so no answer costs nothing ([What The Director Sees](../tickets-workflow/what-the-director-sees.md#the-message)).
-- Where the product runs in front of the director, a slider that shows its value does the same.
+- Where the product runs in front of the director, a slider that shows its value does the same, such as the panel of a game ([A Feel Is Tuned While It Plays](../gamedev/a-feel-is-tuned-while-it-plays.md)).
 
 ## The Answer
 

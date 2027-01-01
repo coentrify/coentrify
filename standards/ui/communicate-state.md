@@ -21,6 +21,7 @@ Rests on: [Change Blindness](../psychology/change-blindness.md), [Response Time 
 
 ## Related
 
+- [A Wait Has A Limit](a-wait-has-a-limit.md)
 - [A Shown Value Is Live](a-shown-value-is-live.md)
 - [Validation Errors Fire On Submit](validation-errors-fire-on-submit.md)
 - [UI Component Design](ui-component-design.md)

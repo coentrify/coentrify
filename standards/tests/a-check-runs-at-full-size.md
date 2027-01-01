@@ -36,6 +36,7 @@ A test project holds three records, so everything in it is quick. The same code 
 
 ## Related
 
+- [A Wait Has A Limit](../ui/a-wait-has-a-limit.md)
 - [Always Make No Mistakes](../behavior/always-make-no-mistakes.md)
 - [Realistic Test Data Variance](realistic-test-data-variance.md)
 - [Shift Left](../behavior/shift-left.md)

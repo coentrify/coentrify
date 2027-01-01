@@ -14,7 +14,7 @@ An attack that hurts through its whole movement hits what the blade never reache
 - The wind-up begins on the press, so even a slow attack answers at once.
 - The attack hurts during its middle part alone (active frames). The hitbox opens there and closes there.
 - In the recovery the weapon passes through the point of contact, and the body follows and settles before it rests.
-- An attack of 20 frames at 60 a second starts from 7 of wind-up, 4 that hurt and 9 of recovery, before its playtest.
+- An attack of 20 frames at 60 a second starts from 7 of wind-up, 4 that hurt and 9 of recovery, before its playtest. Where the director names a game whose combat feels right, its three lengths are counted from a recording instead ([Design By Decomposition](../behavior/design-by-decomposition.md#references)).
 - A swing turns toward the nearest enemy in the direction the stick points, within a narrow cone (melee magnetism), so a blow aimed near an enemy meets it.
 - Weight comes from the pose, the follow-through and the hit. An attack is never made slow only to seem heavy.
 - The three lengths stand as data, and the animation, the hitbox, the effect and the sound all read them ([Visual Effects](visual-effects.md#the-timing)).

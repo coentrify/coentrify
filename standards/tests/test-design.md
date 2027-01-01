@@ -62,6 +62,7 @@ Each test type mocks the backend at exactly one layer, never at two for the same
 
 ## Related
 
+- [A Rule For Every Input](a-rule-for-every-input.md)
 - [Test Design: A Case Loads What It Looks At](test-design-a-case-loads-what-it-looks-at.md)
 - [Test Design: Every Case Earns Its Run](test-design-every-case-earns-its-run.md)
 - [Test Design: Quick Checks First](test-design-quick-checks-first.md)
