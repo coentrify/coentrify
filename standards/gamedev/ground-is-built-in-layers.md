@@ -18,7 +18,7 @@ Ground often fills more of the picture than anything else. "The ground looks bor
 | Seams | dirt, moss or grass where the ground meets a wall or a post | things stand on it like on a table |
 | Small things | pebbles, twigs, leaves and flowers | the ground was swept this morning |
 | Clusters | small things thick in one spot and thin in the next | nature is planted in rows |
-| Wind | moves what grows, in gusts that cross the field | a field is a photograph |
+| Wind | moves what grows, in gusts that cross the field ([One Wind Moves Everything](one-wind-moves-everything.md)) | a field is a photograph |
 | Rain | darkens the ground, stands in the low spots and draws out the lamps ([Wet Ground](ground-is-built-in-layers-wet-ground.md)) | rain falls and nothing gets wet |
 | Tracks | press the ground down under feet and wheels, and fade | nobody has any weight |
 
@@ -28,7 +28,7 @@ Ground often fills more of the picture than anything else. "The ground looks bor
 - Large patches, the broken repeat and the seams come first, since small things never hide a pattern.
 - A larger texture is no cure for a repeat, since the pattern stays and only gets blurry.
 - Tracks and their fading are one decision ([Snow Is Built In Layers](snow-is-built-in-layers.md#which-ones)).
-- Grass is a stack of its own ([Grass Is Built In Layers](grass-is-built-in-layers.md)).
+- Grass is a stack of its own ([Grass Is Built In Layers](grass-is-built-in-layers.md)), and so is a tree ([Trees Are Built In Layers](trees-are-built-in-layers.md)).
 - A thing that never moves can take a little of the ground's color at its foot. A thing the player can lift keeps its own, since the stain would go along.
 - The place decides what lies there. Leaves lie under a tree, and gravel lies beside a road.
 

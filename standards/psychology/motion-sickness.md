@@ -24,6 +24,7 @@ A player who feels sick stops, and seldom says why.
 - [Driving Feel](../gamedev/driving-feel.md#the-sense-of-speed) - the field of view is a setting
 - [View](../gamedev/film-flavors.md#view) - a viewer feels the swings of a recorded view sooner than the player who made them
 - [Accessible By Default](../ui/accessible-by-default.md) - a user who asks for less motion gets a fade
+- [One Wind Moves Everything](../gamedev/one-wind-moves-everything.md#for-the-player) - the setting for less motion calms the sway
 
 ## Related
 

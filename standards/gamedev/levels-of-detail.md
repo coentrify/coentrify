@@ -21,6 +21,8 @@ Scattered copies, such as grass, rocks and trees, are culled and simplified by g
 - The copies are grouped in cells sized to the view distance and the copies' density, such as 32 meters across, so a cell is culled whole.
 - Each mesh has its own visibility range, long for a big one and short for a small one.
 - A mesh keeps at most about four levels.
+- Grass shrinks into the ground before its cell is dropped ([Grass Is Built In Layers: The Cost](grass-is-built-in-layers-the-cost.md#where-the-field-ends)).
+- A crown stays as full as the near one while its leaves get fewer ([Trees Are Built In Layers: The Light And The Cost](trees-are-built-in-layers-the-light-and-the-cost.md#the-cost)).
 - Past a set level, a mesh casts no shadow, or casts the shadow of a cheaper level (a shadow proxy).
 
 ## The Check

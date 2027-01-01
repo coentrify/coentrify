@@ -52,6 +52,7 @@ An effect that pops on and off reads as a glitch, and one drawn from loose rando
 
 - [Combat Feel](combat-feel.md)
 - [What Drifts In The Air](what-drifts-in-the-air.md)
+- [One Wind Moves Everything](one-wind-moves-everything.md)
 - [Game Design Patterns](game-design-patterns.md)
 - [Captures And Reels](captures-and-reels.md)
 - [Game Flavors: Art Style](game-flavors-art-style.md)

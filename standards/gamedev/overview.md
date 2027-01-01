@@ -149,12 +149,14 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Depth Cues](depth-cues.md) - parallax shows depth while the camera moves and atmospheric perspective in a still, so a scene uses both, one distance setting each layer's speed and haze, and a known size beside what has to look large
 - [Drawn Outlines](drawn-outlines.md) - for a 3D game whose style draws lines around its shapes: a copy turned inside out, a thickness per point, a color the style picks, and a clip that shows where the line breaks
 - [Grass Is Built In Layers](grass-is-built-in-layers.md) - for a 3D game with grass: eight layers, from the color of the ground to the far field, each with a switch and the sign that it is missing
+- [Grass Is Built In Layers: The Cost](grass-is-built-in-layers-the-cost.md) - for a 3D game with grass: a root that is a color, and blades that shrink into the ground before the field ends
 - [Ground Is Built In Layers](ground-is-built-in-layers.md) - for a 3D game with ground the player sees up close: nine layers from relief to tracks, each with a switch and the sign that it is missing
 - [Ground Is Built In Layers: Wet Ground](ground-is-built-in-layers-wet-ground.md) - for a 3D game with rain or wet ground: darker and shinier ground, puddles in the low spots, lamps drawn out between them, and rings where drops land
 - [Light And Shadows](light-and-shadows.md) - a soft light under a high filter, a shallow near cascade and a light that seldom moves, and a shadow judged apart from what it falls on
 - [Light Gives A Scene Its Shape](light-gives-a-scene-its-shape.md) - for a 3D game: the main light from the side, a warm and a cool one, shade with a color, light on what stands near a glow, and few beams, each ending on something chosen
 - [Measure Sound, Never Guess](measure-sound-never-guess.md) - the level of a new sound is measured against a known sound, where the director hears it, never guessed
 - [One Water Wears Many Styles](one-water-wears-many-styles.md) - for a 3D game with stylized water: one shader with named settings, and a recipe per style, from a cartoon to lava
+- [One Wind Moves Everything](one-wind-moves-everything.md) - for a game with wind in its scenes: one direction and one set of gusts that grass, trees, cloth, smoke and sound all read
 - [Snow Is Built In Layers](snow-is-built-in-layers.md) - for a 3D game with snow: twelve layers, each with a switch and the sign that it is missing
 - [Snow Is Built In Layers: The Cost](snow-is-built-in-layers-the-cost.md) - for a 3D game with snow: the ground worked out on a map from above, only where it changed, and detail near the camera
 - [Sounds Are Found Before They Are Made](sounds-are-found-before-they-are-made.md) - for a game with sound effects: the sound of a real thing is a recording the director picks by ear, and code makes the rest
@@ -163,6 +165,8 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [The Music Of A Win Grows From One Motif: The Chords](the-music-of-a-win-grows-from-one-motif-the-chords.md) - for a game that plays music on a win: the ending and the mood picked for what they say
 - [The Music Of A Win Keeps Some Tension](the-music-of-a-win-keeps-some-tension.md) - for a game that plays music on a win: an ending that rewards the player and leaves them wanting more, until a real end
 - [The Surroundings Light The Scene](the-surroundings-light-the-scene.md) - for a 3D game: light from the sky the player sees and from the floor and the walls around, four ways to get it, and a white ball and a mirror in each place
+- [Trees Are Built In Layers](trees-are-built-in-layers.md) - for a 3D game with trees or bushes: ten layers, from the outline to the far crown, each with a switch and the sign that it is missing
+- [Trees Are Built In Layers: The Light And The Cost](trees-are-built-in-layers-the-light-and-the-cost.md) - for a 3D game with trees or bushes: leaves that take the light of the round clump they belong to, and cards cut close
 - [Visual Effects](visual-effects.md) - an effect plays in phases, fast to release and slow to decay, colored by one ramp, drawn from its seed and stepped at a fixed rate
 - [Water Is Built In Layers](water-is-built-in-layers.md) - for a 3D game with water: eleven layers, each with a switch and the sign that it is missing
 - [What Drifts In The Air](what-drifts-in-the-air.md) - for a 3D game, or a 2D scene with depth: a few slow specks that belong to the place, uneven and faded, never in the player's way

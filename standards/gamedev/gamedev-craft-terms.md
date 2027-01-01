@@ -459,6 +459,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - absorption - light lost on its way through water or glass, red first in water
 - albedo - the base color without light or shadow
 - ambient occlusion map - a map of how much ambient light reaches each point
+- alpha test - a pixel of a picture is drawn or dropped by its alpha, with nothing in between
 - baking - detail from a high mesh projected into a low mesh's maps
 - cel shading - light in a few flat steps, as in a cartoon
 - channel packing - several grayscale maps stored in one texture's channels
@@ -469,10 +470,12 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - glints - tiny flashes where grains of a surface mirror the light into the camera
 - interior mapping - rooms drawn behind flat glass by the window's shader, with no room built
 - inverted hull - a copy of a shape, larger and turned inside out, that shows around the shape as a drawn line
+- leaf card - a flat piece with a picture of leaves on it
 - linear color space - stored values proportional to light, for data maps
 - material instance - a copy of a material with its own parameter values
 - metallic - a map that marks metal from non-metal
 - normal map - a map that fakes surface detail in the lighting
+- normal transfer - a mesh is lit as if it had the shape of a simpler one, such as leaves by a ball
 - PBR - physically based rendering of light and materials
 - procedural noise texture - wear and variation computed in the material, with no image
 - refraction - the bent view through water or glass

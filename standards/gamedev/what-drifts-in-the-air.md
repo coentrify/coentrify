@@ -12,7 +12,7 @@ The world always moves a little ([Alive World, Static Actions](game-design-laws-
 
 - What drifts has a source in the place: dust in an old hall, pollen over a meadow, embers above a fire, flakes under a tree in bloom.
 - A clean, a cold or an empty place may have nothing in its air, and says so by that.
-- Wind moves what drifts the way it moves the grass and the smoke.
+- Wind moves what drifts the way it moves the grass and the smoke ([One Wind Moves Everything](one-wind-moves-everything.md)).
 
 ## Few And Uneven
 
@@ -20,6 +20,8 @@ The world always moves a little ([Alive World, Static Actions](game-design-laws-
 - Specks spread evenly and equally bright flatten a scene. In a real one, dust shows where the light is, such as in a beam, and hardly beside it ([Light Gives A Scene Its Shape](light-gives-a-scene-its-shape.md#beams)).
 - A speck takes the color of the light it is in. A firefly has a light of its own, and each one glows in a rhythm of its own.
 - Each speck fades in and fades out, and none pops.
+- A speck fades before it reaches the camera, so none fills the screen.
+- The specks stay in the world as the player walks through them, and never travel along with the camera.
 
 ## Never In The Way
 
@@ -35,6 +37,7 @@ The world always moves a little ([Alive World, Static Actions](game-design-laws-
 ## Sources
 
 - [10 Tricks That Make Indie 3D Look Pro](https://x.com/Kong_Hank/status/2138581990542868943), on sparse specks in layers of depth that fade and pulse apart.
+- [10 Stylized Foliage, Grass And Wind Tricks](https://x.com/Kong_Hank/status/2138970278717804911), on petals that take the wind of the grass and fade near the camera.
 
 ## Related
 

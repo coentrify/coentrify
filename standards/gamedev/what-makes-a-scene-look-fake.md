@@ -20,6 +20,8 @@ Relevant for: a 3D game.
 | The player melts into the wall behind | light against dark, or a thin bright edge ([What Matters Reads Against Its Background](what-matters-reads-against-its-background.md)) | everyone glows like plastic |
 | The floor is wallpaper, or empty | the layers of the ground ([Ground Is Built In Layers](ground-is-built-in-layers.md)) | a floor too busy to read |
 | Grass is a carpet, or flickers in stripes | its own layers ([Grass Is Built In Layers](grass-is-built-in-layers.md)) | the grass hides what the player has to find |
+| Trees are balls, paper or noise | their own layers ([Trees Are Built In Layers](trees-are-built-in-layers.md)) | a wall of leaves |
+| Everything sways on one clock, or each thing its own way | one wind whose gusts cross the scene ([One Wind Moves Everything](one-wind-moves-everything.md)) | a storm on a calm day |
 | Metal is gray paint | something to reflect ([Materials Are Proven First](materials-are-proven-first.md#metal)) | everything is a mirror |
 | A thing came out of its box today | wear where it really comes ([Model Surfaces](model-surfaces.md#the-wear)) | the same dirt everywhere, which reads as a pattern |
 | Boxes are cut from cardboard | an edge that catches the light ([Model Surfaces](model-surfaces.md#the-edges)) | a bar of soap |
@@ -50,11 +52,13 @@ Relevant for: a 3D game.
 - Two pictures side by side teach which sign to look for, and are never a reference to build from. The second one often changes more than its caption says.
 - A list of twenty tricks is a list of signs. A scene takes the few it needs, never all twenty.
 - A number on such a card, such as a percentage of gray, held for one picture at most. The game's own scene sets its own.
+- Code on such a card is worked through before it is used, since a card can warn of a mistake and make it in its own lines.
 
 ## Sources
 
 - [Tricks That Make 3D Games Look Real](https://x.com/cryptowluha/status/2138267182588911958), twenty cards with a before, an after and a common mistake each, the start of the table.
 - [10 Tricks That Make Indie 3D Look Pro](https://x.com/Kong_Hank/status/2138581990542868943), ten more, on shade, light edges, grass and the air.
+- [10 Stylized Foliage, Grass And Wind Tricks](https://x.com/Kong_Hank/status/2138970278717804911), ten more.
 - [Interior Mapping](https://gamedeveloper.com/programming/interior-mapping-rendering-real-rooms-without-geometry), Joost van Dongen, on rooms drawn behind flat glass.
 
 ## Related

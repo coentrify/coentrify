@@ -17,7 +17,7 @@ Grass repeats one blade thousands of times, so one wrong setting fills the pictu
 | Light of the ground | lights a blade the way the ground under it is lit, by the ground's normals | dark stripes flicker over the field, as every blade faces another way |
 | Clumps | give blades that stand together a height, a lean and a turn they share | a machine has sown a lawn |
 | Light from behind | glows through the blades toward a low sun | the field is cardboard at sunset |
-| Wind | gusts that cross the field, strong at the tips and nothing at the roots | the field is a photograph, or it slides over the ground |
+| Wind | gusts that cross the field, strong at the tips and nothing at the roots ([One Wind Moves Everything](one-wind-moves-everything.md)) | the field is a photograph, or it slides over the ground |
 | Passing | bends the blades away from feet and wheels, and lets them rise again | the player walks there as a ghost |
 | Far field | fewer and simpler blades, then the ground's own color alone | a line crosses the field where the grass stops |
 
@@ -37,8 +37,7 @@ Grass repeats one blade thousands of times, so one wrong setting fills the pictu
 
 ## The Cost
 
-- Grass is drawn near the camera and culled by cells ([Levels Of Detail](levels-of-detail.md#scatter)).
-- The dark at the root is a color. A real shadow from each blade costs far more, and belongs to the nearest ones at most.
+What grass costs, and how a field ends without a line, is in [Grass Is Built In Layers: The Cost](grass-is-built-in-layers-the-cost.md).
 
 ## The Check
 
@@ -54,6 +53,7 @@ Grass repeats one blade thousands of times, so one wrong setting fills the pictu
 ## Related
 
 - [Ground Is Built In Layers](ground-is-built-in-layers.md)
+- [Trees Are Built In Layers](trees-are-built-in-layers.md)
 - [A Reference Can Be Made](a-reference-can-be-made.md)
 - [What Makes A Scene Look Fake](what-makes-a-scene-look-fake.md)
 - [Fast By Design: Drawing And Loading](fast-by-design-drawing-and-loading.md)
