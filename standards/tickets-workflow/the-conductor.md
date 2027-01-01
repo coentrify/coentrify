@@ -24,6 +24,7 @@ The director has an always open line to all of the work: every thought goes in a
 - Names a new agent by the lowest number of its role that no live session or running subagent holds ([Agent Roles](agent-roles.md#numbers)).
 - Writes a ticket's `agent` field once the launch's result says the agent started. A launch the harness refuses leaves its ticket with no agent.
 - The Agent Field Reminder, a base script in the tools, reminds the conductor of the field right after each launch whose brief names a ticket ([Agent Field Reminder](../../tools/specs/agent-field-reminder.md)).
+- Has the agents at work watched from outside from the first brief on, since one that waits for a run already over looks like one at work. The Agent Watch, a base script in the tools, runs in the background and ends once an agent stands still, which wakes the conductor ([Agent Watch](../../tools/specs/agent-watch.md)).
 - Addresses agents through a roster written at launch (area, id, branch), each id read from it, never recalled.
 - Goes on until the goal is reached, and never asks whether to ([The Work Goes On By Itself](the-work-goes-on-by-itself.md)).
 

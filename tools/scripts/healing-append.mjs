@@ -25,8 +25,8 @@ function refuse(message) {
   throw new Exit(1);
 }
 
-const [log, wrong, changed, named] = process.argv.slice(2);
-if (log === undefined) {
+const [log, wrong, changed, named, ...unread] = process.argv.slice(2);
+if (log === undefined || unread.length > 0) {
   console.error('healing: usage: healing-append.mjs <log> <what went wrong> <what changed> [commit]');
   throw new Exit(2);
 }

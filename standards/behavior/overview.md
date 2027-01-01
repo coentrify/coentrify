@@ -15,6 +15,7 @@ The Behavior standards: how an agent works and what an agent checks.
 - [A Picture For A Pick Is Looked At Whole](a-picture-for-a-pick-is-looked-at-whole.md) - a cold judge lists every fault outside the question before the director picks
 - [A Product Is Seen Before It Is Taken Apart](a-product-is-seen-before-it-is-taken-apart.md) - the vibe in words, the key moments in concepts until one style stands, and the parts listed from the picked pictures
 - [A Quiet Tree While A Suite Runs](a-quiet-tree-while-a-suite-runs.md) - no source edits while a suite runs on a live dev server
+- [A Rule Holds For All Of Its Kind](a-rule-holds-for-all-of-its-kind.md) - a rule holds for everybody of its kind or is content of one, and a failure that may simply stand gets no rule
 - [A Short Agreement Is A Go For One Offer](a-short-agreement-is-a-go-for-one-offer.md) - "ok" starts work only where one offer stood alone and the answer speaks of it, and a clear yes stays a go whatever follows it
 - [A Suggestion Is A Signal](a-suggestion-is-a-signal.md) - a loose suggestion holds a feeling and a guess at the fix: the feeling is always relevant, it is read more than one way, the cause is found by the expert, and the suggestion is weighed as one fix
 - [A Suggestion Is A Signal: What The Eye Catches First](a-suggestion-is-a-signal-what-the-eye-catches-first.md) - a remark names what was noticed first and hides what lies under it, and faults on several layers mean a layer was dressed up before it held

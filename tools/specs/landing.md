@@ -10,7 +10,15 @@ A check runs once on a tree: every step reads the record of the checks that pass
 - A failing check prints its failures alone, each with its file, its case and its error, then its exit code.
 - Every check's full output stays in a log, in a folder the run names once. Each line carries the time since the check began.
 - A landing prints a line per step, and the files its landing commit changed by count, the merge's own output in a log it names.
+- A check's output goes to its log as it comes, and is never held in memory whole.
+- A check has a limit on its output, 16 MB by default, well past the largest log of a check that passes. Past it the check and every process under it end at once and count as red. The log keeps its first lines, and the report names the check, the limit and the lines repeated most with their counts.
+- A runner inside a check has a lower limit, such as the 8 MB of the Suite Watch, since the runner can name the case and the check cannot ([Suite Watch](suite-watch.md)).
 - An agent reads one line for a pass, and the failure alone for a failure, so a long pass costs no tokens and buries nothing.
+
+## Options
+
+- Each command reads the options of its own, before anything is read or written. An option it does not know refuses, naming the option.
+- An option of another command refuses too, naming the command it belongs to, since an option dropped without a word is taken for one that holds ([A Script Refuses An Option It Does Not Know](../../standards/scripts/a-script-refuses-an-option-it-does-not-know.md)).
 
 ## Branches, Paths And Environment
 
@@ -23,6 +31,7 @@ A check runs once on a tree: every step reads the record of the checks that pass
 ## Merge
 
 - The script lands one branch as one commit on the main branch, `git merge --squash` then a commit: main its one parent, the branch's change its change, and the message it is given its whole message, scoped to the id of what the builder built, a ticket's or a story's ([Commits](../../standards/commits/commits.md#ticket-scope)).
+- The merge refuses a message whose id names no page, on the branch or on main, naming the id. The form of an id alone says nothing. For a commit by hand the Ticket Id Check holds the same ([Ticket Id Check](ticket-id-check.md)).
 - Main then reads as each iteration of work that landed, a story's rework landing as one more commit.
 - The commit is made from an index of its own, a copy taken once the squash and its steps are staged and named by `GIT_INDEX_FILE`. A record another agent stages while a hook runs then stays staged, and out of the landing's commit.
 - Before the squash writes anything, `git merge-tree --write-tree main refs/heads/<branch>` has to exit 0. A conflict refuses there and names its paths, so the main checkout never stands half merged.
@@ -183,6 +192,9 @@ A check runs once on a tree: every step reads the record of the checks that pass
 ## The Check
 
 - A branch of two commits that holds the latest main lands as one commit with main as its one parent, the landing's message as its whole message, `feat(STORY-1): description`, and the branch's tree. A merge commit fails the case, since it brings three commits.
+- A merge called with an option of the docs commit refuses, naming the option and the docs commit, and main is as it was. So does one with an option no command knows.
+- A merge with `feat(FEAT-999): description` refuses where no page holds FEAT-999, and main is as it was.
+- A check that prints one line in an endless loop ends at its limit as red, its first lines in the log, and the report names the check and the line with its count.
 - A ticket's branch lands under the ticket's id, and a story's rework lands as a second commit under the story's id.
 - A merge of a branch that main moved past by a page the branch leaves alone lands, and names one file taken in.
 - A merge of a branch and a main that change files two different slow checks reach lands without a rebase, and the main checks carry the branch's pass of its slow check.

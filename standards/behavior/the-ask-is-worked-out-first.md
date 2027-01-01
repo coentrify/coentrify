@@ -41,6 +41,7 @@ An ask is short because the director trusts the rest to be known. A builder hand
 
 ## Related
 
+- [A Rule Holds For All Of Its Kind](a-rule-holds-for-all-of-its-kind.md)
 - [Understand The Need](understand-the-need.md)
 - [The Quality Of The Question](the-quality-of-the-question.md)
 - [A Cold Look Judges The Result](a-cold-look-judges-the-result.md)

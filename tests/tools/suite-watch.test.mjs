@@ -34,7 +34,7 @@ function launch() {
 }
 
 // Runs a suite of one file under the watch, with an idle time of the seconds given, in a browser where asked.
-function suite(cases, idle, { inBrowser = false } = {}) {
+function suite(cases, idle, { inBrowser = false, output = '' } = {}) {
   folder = mkdtempSync(join(tmpdir(), 'coentrify-suite-'));
   symlinkSync(join(ROOT, 'node_modules'), join(folder, 'node_modules'));
   // The setup file stands inside the project, as it does under node_modules, since a browser run serves no file outside it.
@@ -49,7 +49,8 @@ function suite(cases, idle, { inBrowser = false } = {}) {
     cwd: folder,
     encoding: 'utf8',
     timeout: 120_000,
-    env: { ...process.env, COENTRIFY_SUITE_IDLE: String(idle), CI: 'true' },
+    env: { ...process.env, COENTRIFY_SUITE_IDLE: String(idle), COENTRIFY_SUITE_OUTPUT: output, CI: 'true' },
+    maxBuffer: 256 * 1024 * 1024,
   });
   return { status: result.status, output: `${result.stdout}${result.stderr}`, seconds: (Date.now() - started) / 1_000 };
 }
@@ -73,6 +74,27 @@ test('a suite whose cases keep moving passes, however long it runs', () => {
       "for (const name of ['one', 'two', 'three', 'four']) test(name, pause);\n",
     3,
   );
+  assert.equal(result.status, 0, result.output);
+  assert.doesNotMatch(result.output, /suite watch/);
+});
+
+test('a case that prints without end is ended at the limit on its output, naming the case and the line it repeats', () => {
+  const result = suite(
+    "import { describe, test } from 'vitest';\n" +
+      "describe('lamp', () => {\n  test('lights', () => { console.log('on'); });\n" +
+      "  test('never stops', async () => { for (;;) { console.error('the lamp is out'); await new Promise((done) => setImmediate(done)); } });\n});\n",
+    30,
+    { output: '0.02' },
+  );
+  assert.equal(result.status, 1, result.output);
+  assert.ok(result.seconds < 60, `the run took ${result.seconds} s`);
+  assert.match(result.output, /suite watch: the cases printed more than 0\.02 MB, so the run ends, with exit code 1\. The most came from lamp\.test\.mjs > lamp > never stops/);
+  assert.match(result.output, /\n- \d{3,} times: the lamp is out/);
+  assert.ok(result.output.length < 2_000_000, `${result.output.length} characters came out`);
+});
+
+test('a suite that prints less than the limit passes with no word from the watch', () => {
+  const result = suite("import { test } from 'vitest';\ntest('lights', () => { for (let at = 0; at < 200; at += 1) console.log('on'); });\n", 30, { output: '0.02' });
   assert.equal(result.status, 0, result.output);
   assert.doesNotMatch(result.output, /suite watch/);
 });

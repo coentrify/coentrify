@@ -12,6 +12,7 @@ Forty quests run on one quest system. A test per quest says forty times that the
 - Content is what somebody wrote, drew or set for it: the text of a quest, its steps, its reward.
 - One question tells them apart: could it change because somebody prefers it another way, with nothing broken? Then it is content.
 - An entry that does something no other entry does, such as a machine with a move of its own, brings a piece of system along. That piece gets its case, and the rest of the entry gets none.
+- The piece is built for the whole kind, whoever has it first ([A Rule Holds For All Of Its Kind](../behavior/a-rule-holds-for-all-of-its-kind.md)).
 
 ## The Case
 

@@ -15,5 +15,6 @@ A script run twice, or rerun after it stopped halfway, is the common case, and o
 
 ## Related
 
+- [A Script Refuses An Option It Does Not Know](a-script-refuses-an-option-it-does-not-know.md)
 - [A Script Ends As Its Event Loop Drains](a-script-ends-as-its-event-loop-drains.md)
 - [Thin Wrappers In CI And Hooks](thin-wrappers-in-ci-and-hooks.md)

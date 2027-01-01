@@ -27,8 +27,8 @@ function refuse(message) {
   throw new Exit(1);
 }
 
-const [page, entry] = process.argv.slice(2);
-if (page === undefined || entry === undefined) {
+const [page, entry, ...unread] = process.argv.slice(2);
+if (page === undefined || entry === undefined || unread.length > 0) {
   console.error(`changelog: usage: changelog-append.mjs <page> <entry>, the entry one bullet, ${SHAPE}`);
   throw new Exit(2);
 }

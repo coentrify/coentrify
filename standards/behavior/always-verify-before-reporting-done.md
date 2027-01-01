@@ -12,6 +12,7 @@ Done means it works, and only the matching check shows that.
 - Run the check before declaring done. "I read the diff" never substitutes for "I ran the check" when a check exists.
 - A check written for a task is trusted only once it has failed on a fault planted in a scratch copy, such as the code before the fix or a prop moved into the body, since a check that has only passed may test nothing.
 - The report names the planted fault and the failure it gave.
+- A standing check that moves into another world, such as a bare test scene, is trusted again only once it has failed there ([A Case That Moves Into A Small Scene](../tests/test-design-a-case-loads-what-it-looks-at.md#a-case-that-moves-into-a-small-scene)).
 - A check made for a complaint fails on the very capture or state the complaint was about, and passes on one the director accepted.
 - A check says how many things it looked at, and one that found nothing to look at fails.
 - A count that gets better is read beside the number of things looked at, before and after. A fall in that number is explained before the better count is believed.

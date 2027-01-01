@@ -41,6 +41,7 @@ The player is free to do the wrong thing. Making a mistake, finding out and taki
 - What cannot be done can still be tried, and is refused with its reason.
 - The one limit is a softlock. The design then gives the player a way back, and never takes the choice away ([No Softlock](game-design-laws-progress.md#no-softlock)).
 - What a mistake costs is the game's own choice ([Game Flavors: Mistakes](game-flavors-mistakes.md)).
+- No rule is made to spare the player a failure that may simply stand ([A Rule Holds For All Of Its Kind](../behavior/a-rule-holds-for-all-of-its-kind.md)).
 
 Rests on: [Autonomy, Competence And Relatedness](../psychology/autonomy-competence-and-relatedness.md), [Controllability](../psychology/controllability.md), [The Sense Of Agency](../psychology/the-sense-of-agency.md), [Failure That Leads On](../psychology/failure-that-leads-on.md).
 

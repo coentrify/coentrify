@@ -29,7 +29,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Kind Check](specs/kind-check.md) - refuses the go of a ticket whose kind of thing has no accepted example, unless a ticket for the system of that kind comes first, and of one on a screen no page describes
 - [Part Tree Check](specs/part-tree-check.md) - refuses a part tree with a branch that stops before its base, and says at which bases the work starts
 - [Plan Check](specs/plan-check.md) - refuses an entry point that does not load the plan, and a plan too long to load or with a stop that names no word of the director's, and names each stage of the user's journey no part serves
-- [Ticket Id Check](specs/ticket-id-check.md) - refuses a commit of code or tests without a ticket's or a story's id as its scope, in the tickets workflow
+- [Ticket Id Check](specs/ticket-id-check.md) - refuses a commit of code or tests without a ticket's or a story's id as its scope, or with one no page holds, in the tickets workflow
 - [Work Tags](specs/work-tags.md) - turns a ticket's tags into the few standards its work must follow, names them when an agent reads the ticket, and refuses an unknown tag in a commit
 - [Coentrify JSON Check](specs/coentrify-json-check.md) - keeps `coentrify.json` true, and refuses a hand edit of a tracked standard
 - [Log Append](specs/log-append.md) - adds a message's time heading to the request log, on the page of its DEV day, which turns at 04:00
@@ -52,7 +52,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Update Watch](specs/update-watch.md) - refuses the end of a turn once per newer coentrify, asked of npm past its cache at most once an hour, and starts the update on `update: automatic`
 - [Push Check](specs/push-check.md) - refuses the end of a turn once while the trunk is ahead of its upstream, with `push` on `automatic`
 - [Wiki Start](specs/wiki-start.md) - starts a keeper at the start of a session that keeps the wiki up between session starts, and serves it at the project's `.local` name where `wikiDomain` asks for it
-- [Suite Watch](specs/suite-watch.md) - a vitest reporter that ends a suite in which nothing moves for its idle time, with exit code 1, naming the cases running
+- [Suite Watch](specs/suite-watch.md) - a vitest reporter that ends a suite in which nothing moves for its idle time, or whose cases print past a limit, with exit code 1, naming the cases
 - [Wiki Address Gate](specs/wiki-address-gate.md) - refuses a browser tool's call that would open the wiki by its `.local` name, and names its localhost address
 - [Wiki Link Check](specs/wiki-link-check.md) - refuses the end of a turn whose reply links the wiki by its localhost address where `wikiDomain` is set, and names its `.local` address
 - [Conductor Gate](specs/conductor-gate.md) - refuses an edit of the product from the main session, whose hands stay on the log, the lists and the landings
@@ -60,6 +60,8 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Brief Check](specs/brief-check.md) - refuses the start of an agent in a worktree whose brief gives it no scratch folder of its own, or leaves the worktree to the agent
 - [Flow](specs/flow.md) - works out which tickets are ready on the flow, who is at work, and the one thing that waits for the director
 - [Next Work](specs/next-work.md) - prints the work that waits for a builder in the order it is built, by the plan and by facts in the tickets
+- [Agent Watch](specs/agent-watch.md) - watches the agents at work from outside, and wakes the conductor once one stands still with no run that plays or waits
+- [Trunk Guard](specs/trunk-guard.md) - keeps the main checkout on the trunk through git's own hooks, whatever script switches it
 - [Agent Field Reminder](specs/agent-field-reminder.md) - reminds the conductor, right after a launch whose brief names a ticket, to write the started agent into each ticket's `agent` field
 - [Reload Core Rules](specs/reload-core-rules.md) - prints the plan and the Core Rules after a compaction, whole and under a hook's cap, and names the rest by path
 - [Refuse Wrap-Up Questions](specs/refuse-wrap-up-questions.md) - refuses answer buttons at the end of a turn

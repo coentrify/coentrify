@@ -13,6 +13,7 @@ Agents that work at the same time should not conflict.
 - Each agent works in a git worktree of its own, with the main tree's node modules linked, its own e2e port by argument, its own scratchpad folder for logs and captures, and a second port of its own for any second run.
 - An agent runs no script from outside its own scratchpad folder, apart from the ones the project keeps, since another agent can write over it at any moment.
 - Every worktree runs the git hooks of the main checkout ([Parallel Agents: Shared Hooks](parallel-agents-shared-hooks.md)).
+- The main checkout stays on the trunk, and an agent's script opens with its own folder ([Parallel Agents: The Main Checkout](parallel-agents-the-main-checkout.md)).
 - The main tree's node modules are linked only where the worktree holds no `node_modules` of its own, never inside an existing folder, so a brief tests first: `[ -e node_modules ] || ln -s <main>/node_modules node_modules`.
 - The linked node modules are ignored as `node_modules`, with no trailing slash, since `node_modules/` matches a folder alone and leaves the link untracked, a dirty tree the main checks record nothing on.
 - A fresh worktree lacks what git ignores, and the tool that needs it brings it in: an Electron shell's node modules ([Electron Shell Shape](../electron/electron-shell-shape.md)), the wiki's videos ([Landing](../../tools/specs/landing.md)) and an engine's import ([Quiet Runner](../../tools/specs/quiet-runner.md)).
@@ -34,6 +35,7 @@ Agents that work at the same time should not conflict.
 
 ## Watching Agents
 
+- An agent whose log stands still while none of its runs plays or waits is asked what it waits for, since the notice that a run ended can fail to reach it. The Agent Watch, a base script in the tools, names such an agent ([Agent Watch](../../tools/specs/agent-watch.md)).
 - An agent with no commit for about half an hour gets a look: its uncommitted files, its suite logs, its servers. A builder polishing a detail or rerunning suites then is stopped and told to close from what it has. A long run of several suites with finished items sitting uncommitted is stopped and split into one commit per item with the touched suite only.
 - Whatever watches for agent commits lists every agent branch by pattern and never marks waiting commits as seen when it restarts. After any restart, list what waits, each branch whose `git merge-tree --write-tree main <branch>` differs from main's tree, and land it.
 

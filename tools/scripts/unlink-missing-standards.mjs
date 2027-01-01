@@ -175,7 +175,12 @@ function pages(folder) {
   return found.sort(byParts).map((parts) => join(folder, ...parts));
 }
 
-const folder = process.argv[2] ?? project().standards;
+const [named, ...unread] = process.argv.slice(2);
+if (unread.length > 0) {
+  console.error(`unlink: ${unread[0]} is no argument the script takes, and nothing changed. usage: unlink-missing-standards.mjs [folder]`);
+  throw new Exit(2);
+}
+const folder = named ?? project().standards;
 let isFolder = false;
 try {
   isFolder = statSync(folder).isDirectory();

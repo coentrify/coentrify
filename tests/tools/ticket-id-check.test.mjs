@@ -17,6 +17,31 @@ test('a commit of code with a ticket id as its scope passes', () => {
   assert.equal(stagingCode().message('ticket-id-check.mjs', 'feat(FEAT-123): the upload retries\n').status, 0);
 });
 
+const pageOf = (id) => `---\nid: ${id}\n---\n\n# The Upload\n`;
+const FILED = 'docs/development/features/feat-12-the-upload.md';
+
+test('an id no page holds refuses, in a project that holds pages', () => {
+  project = new Project({ workflow: 'tickets' }).commit({ [FILED]: pageOf('FEAT-12') }).stage({ 'src/upload.ts': 'export const retries = 3;\n' });
+  const refused = project.message('ticket-id-check.mjs', 'feat(FEAT-21): the upload retries\n');
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /FEAT-21 names no page under docs\/development, on this branch or on main/);
+  assert.equal(project.message('ticket-id-check.mjs', 'feat(FEAT-12): the upload retries\n').status, 0);
+  assert.equal(project.message('ticket-id-check.mjs', 'feat(FEAT-1): the upload retries\n').status, 1, 'an id another one opens with');
+});
+
+test('a page the commit brings, one in the archive and one only main holds count', () => {
+  project = new Project({ workflow: 'tickets' }).commit({ 'docs/development/archive/bugs/bug-3-the-door.md': pageOf('BUG-3') });
+  project.git('branch', 'side');
+  project.commit({ [FILED]: pageOf('FEAT-12') });
+  project.git('checkout', '-q', 'side');
+  project.stage({ 'src/upload.ts': 'export const retries = 3;\n', 'docs/development/stories/story-7-uploads.md': pageOf('STORY-7') });
+  for (const id of ['BUG-3', 'FEAT-12', 'STORY-7']) {
+    const { status, output } = project.message('ticket-id-check.mjs', `feat(${id}): the upload retries\n`);
+    assert.equal(status, 0, `${id}: ${output}`);
+  }
+  assert.equal(project.message('ticket-id-check.mjs', 'feat(FEAT-13): the upload retries\n').status, 1);
+});
+
 test("a merge with a story's id passes", () => {
   assert.equal(stagingCode().message('ticket-id-check.mjs', 'feat(STORY-1): users sign up and sign in\n').status, 0);
 });

@@ -16,5 +16,6 @@ A worktree without hooks lets every commit through. With shared ones a new hook 
 
 ## Related
 
+- [Parallel Agents: The Main Checkout](parallel-agents-the-main-checkout.md)
 - [Parallel Agents](parallel-agents.md)
 - [Gate Commits On Exit Codes: Scripts And Hooks](../commits/gate-commits-on-exit-codes-scripts-and-hooks.md)

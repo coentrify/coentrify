@@ -61,6 +61,12 @@ function nameTold({ path }) {
 }
 const roleOfAgent = (agent) => roleOf([agent.name, agent.description]) ?? roleOf([], briefOf(agent));
 
+// What an agent is called: the last name it was given, or its role and number, or else what its record says.
+export function calledOf(agent) {
+  const { role, number } = nameTold(agent) ?? roleOfAgent(agent) ?? {};
+  return role !== undefined && number !== undefined ? `${role}-${number}` : (agent.name ?? agent.description ?? role ?? agent.id);
+}
+
 // Whether a session has started a builder, which makes it the conductor. The session check, npm/bin/coentrify.js, reads the
 // same from the name and the description, and cannot import this file.
 export const hasStartedBuilder = (transcript) => agentsOf(transcript).some(({ name, description }) => isBuilder(roleOf([name, description])));

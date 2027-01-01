@@ -333,7 +333,11 @@ async function hook() {
 }
 
 if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (process.argv.includes(KEEP_FLAG)) {
+  const unread = process.argv.slice(2).find((word) => word !== KEEP_FLAG && word !== STOP_FLAG);
+  if (unread !== undefined) {
+    console.error(`wiki-start: ${unread} is no option of the script, and nothing was started. usage: wiki-start.mjs [${KEEP_FLAG} | ${STOP_FLAG}]`);
+    process.exitCode = 2;
+  } else if (process.argv.includes(KEEP_FLAG)) {
     await keep();
   } else if (process.argv.includes(STOP_FLAG)) {
     await stop();

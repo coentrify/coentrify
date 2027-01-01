@@ -449,7 +449,7 @@ if (isEntryPoint(import.meta.url)) {
     hook();
   } else if (options[0] === '--list') {
     list();
-  } else if (words.length === 0 || !(wait >= 0) || (options.length > 0 && options[0] !== '--wait')) {
+  } else if (words.length === 0 || !(wait >= 0) || (options.length > 0 && (options[0] !== '--wait' || options.length > 2))) {
     console.error(USAGE);
     throw new Exit(1);
   } else {

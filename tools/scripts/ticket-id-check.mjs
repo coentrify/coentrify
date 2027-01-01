@@ -13,11 +13,14 @@
 // read from the file's name, or the id of the story every page it archives names in its story field, as a
 // story's merge archives its tickets, or of the ticket they all stand under. An edit of a page already in the archive, and a page renamed inside it,
 // ask nothing. A commit of docs alone passes with a freeform scope, a subject
-// git writes for a merge passes, and a project on another workflow passes.
+// git writes for a merge passes, and a project on another workflow passes. An id of the workflow's types that no page under
+// docs/development holds, in the working tree or on the trunk, refuses too, since its form alone says nothing. A project that
+// holds no page with an id yet is asked nothing of the kind.
 import { readFileSync } from 'node:fs';
 import { messageLines } from './attribution-check.mjs';
-import { git, isOnTickets, project, stagedText } from './docs-checks.mjs';
+import { PARENT_PREFIXES, TICKET_PREFIXES, git, isOnTickets, project, stagedText } from './docs-checks.mjs';
 import { Exit } from './exit.mjs';
+import { git as found } from './tickets.mjs';
 
 const MARKDOWN = '.md';
 const MERGE_SUBJECT = /^Merge /;
@@ -25,7 +28,10 @@ const SCOPE = /^[a-z]+\(([^()]+)\)!?: /;
 const ID = /^[A-Z][A-Z0-9]*-\d+$/;
 const SHOWN_FILES = 3;
 const WIKI_FOLDERS = ['.vitepress', 'public'];
-const ARCHIVE = 'development/archive';
+const DEVELOPMENT = 'development';
+const ARCHIVE = `${DEVELOPMENT}/archive`;
+const KNOWN = [...TICKET_PREFIXES, ...PARENT_PREFIXES].join('|');
+const KNOWN_ID = new RegExp(`^(?:${KNOWN})-\\d+$`);
 const FILE_ID = /^([a-z][a-z0-9]*-\d+)-/;
 const STORY_FIELD = /^(?:story|parent):\s*([A-Z][A-Z0-9]*-\d+)\s*$/m;
 
@@ -34,7 +40,7 @@ if (file === undefined) {
   console.error('ticket-id: name the file that holds the message, as the commit-msg hook hands it');
   throw new Exit(2);
 }
-const { docs, workflow } = project();
+const { docs, trunk, workflow } = project();
 if (!isOnTickets({ workflow })) {
   throw new Exit(0);
 }
@@ -66,5 +72,17 @@ if (archived.length > 0 && !MERGE_SUBJECT.test(subject) && !archived.includes(sc
 if (code.length > 0 && !MERGE_SUBJECT.test(subject) && !(scope && ID.test(scope))) {
   const shown = code.slice(0, SHOWN_FILES).join(', ') + (code.length > SHOWN_FILES ? ' and more' : '');
   console.error(`ticket-id: "${subject}" commits code or tests, ${shown}, without a ticket's or a story's id as its scope. Write it as feat(FEAT-123): description (Commits, Ticket Scope)`);
+  throw new Exit(1);
+}
+
+// Whether a page of the working tree, or one of the trunk, holds an id that fits: in its front matter, or in its file's name.
+const pages = `${docs}/${DEVELOPMENT}`;
+const holds = (id) => {
+  const line = `^id:[[:space:]]*${id}[[:space:]]*$`;
+  return [['--untracked', line], [line, trunk]].some((where) => found('grep', '-l', '-E', ...where, '--', pages) !== '');
+};
+const isNamed = (id) => found('ls-files', '--cached', '--others', '--exclude-standard', '--', `:(glob)${pages}/**/${id.toLowerCase()}-*${MARKDOWN}`) !== '';
+if (code.length > 0 && !MERGE_SUBJECT.test(subject) && KNOWN_ID.test(scope) && !holds(scope) && !isNamed(scope) && holds(`(${KNOWN})-[0-9]+`)) {
+  console.error(`ticket-id: ${scope} names no page under ${pages}, on this branch or on ${trunk}. Name the ticket the change belongs to, or file it first (Commits, Ticket Scope)`);
   throw new Exit(1);
 }

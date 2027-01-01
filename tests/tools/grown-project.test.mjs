@@ -18,6 +18,7 @@ const reply = { last_assistant_message: undefined };
 // What each script is given: the hook's input, then its arguments.
 const RUNS = {
   'agent-field-reminder': [builder],
+  'agent-watch': [builder, '--hook'],
   'anchor-check': [],
   'attribution-check': [undefined, MESSAGE],
   'brief-check': [builder],
@@ -46,6 +47,7 @@ const RUNS = {
   'reload-core-rules': [],
   'steam-store-pack-check': [],
   'ticket-id-check': [undefined, MESSAGE],
+  'trunk-guard': [undefined, 'post-checkout', 'HEAD', 'HEAD', '1'],
   'update-watch': [{}],
   'wait-gate': [bash('npm test')],
   'wiki-address-gate': [bash('npm test')],

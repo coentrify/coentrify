@@ -26,6 +26,12 @@ A machine tested inside a furnished house pays for the house. Half of a six-seco
 - A part that works on a bare floor can be out of reach where it really stands. Whether the user can get to it is a line of the place, checked on the place's data where that can tell.
 - One case loads the whole product, since only that shows that the product starts.
 
+## A Case That Moves Into A Small Scene
+
+- A small scene can let a broken part pass, such as a floor that carries nothing under a car that reports its speed.
+- A case that moves is seen failing there again, on a planted fault of the part and one of the scene.
+- A case reads what changed in the world, such as the distance covered, and never what the part says of itself.
+
 ## A Whole Product Is Loaded For A Reason
 
 - A suite that loads the whole product names what of the whole it holds, such as that a save opens in the packed app, beside its entry in the project's list of suites. In a project with no such list, the reason stands in the suite's first comment.
