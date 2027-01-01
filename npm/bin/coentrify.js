@@ -125,7 +125,10 @@ function hookInput() {
     };
     const end = () => {
       clearTimeout(timer);
-      process.stdin.destroy();
+      // Let go of, never destroyed: where the input is a file, that frees descriptor 0, the next git call takes the number for
+      // a pipe, and Node 24 and 26 abort as they close it.
+      process.stdin.pause();
+      process.stdin.unref?.();
       resolve(read());
     };
     const timer = setTimeout(end, PATIENCE);

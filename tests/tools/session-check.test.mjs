@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { devNull, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, test } from 'node:test';
@@ -171,6 +171,20 @@ test('a session that has started a builder is the conductor in a worktree too, a
 
 test('on the simple workflow a session in a worktree hears of a version', () => {
   assert.match(checkHooked(withWorktree('simple'), {}), /0\.7\.5 is out/);
+});
+
+test('a run whose input is a file, such as /dev/null, ends well', () => {
+  withWorktree();
+  writeFileSync(join(root, 'empty.txt'), '');
+  for (const path of [devNull, join(root, 'empty.txt'), join(root, 'coentrify.json')]) {
+    const input = openSync(path, 'r');
+    const { status, stdout, stderr } = spawnSync(process.execPath, [BIN, 'check', '--latest', '0.7.0'], { cwd: root, encoding: 'utf8', stdio: [input, 'pipe', 'pipe'] });
+    closeSync(input);
+    assert.equal(status, 0, `${path}: ${stderr}`);
+    assert.match(stdout, /This session/, path);
+  }
+  // Node 24.24 and 26.13 abort on a destroyed input, while 22 and 25.9 say nothing, so a run on those reads the source.
+  assert.doesNotMatch(readFileSync(BIN, 'utf8'), /stdin\.destroy/);
 });
 
 test('a run by hand names a version each time, writes nothing down, and waits for no input', async () => {
