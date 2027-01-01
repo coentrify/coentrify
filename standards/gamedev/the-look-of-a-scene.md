@@ -20,8 +20,8 @@ A model reaches for bloom, fog and a filmic curve all at once, so its games look
 ## The Order
 
 1. The tone mapping curve comes first, since it shifts every color judged after it.
-2. The light and its shadows follow, on plain gray shapes ([Light Gives A Scene Its Shape](light-gives-a-scene-its-shape.md), [Light And Shadows](light-and-shadows.md)).
-3. The surfaces come next: roughness that varies, then a normal map, then procedural noise for wear ([Model Surfaces](model-surfaces.md)).
+2. The light and its shadows follow, on plain gray shapes ([Light Gives A Scene Its Shape](light-gives-a-scene-its-shape.md), [Light And Shadows](light-and-shadows.md)). The light of the sky and of the walls comes with them ([The Surroundings Light The Scene](the-surroundings-light-the-scene.md)).
+3. The surfaces come next: roughness that varies, then a normal map, then procedural noise for wear ([Model Surfaces](model-surfaces.md)). Decals lie over them ([A Decal Shows What Happened](a-decal-shows-what-happened.md)).
 4. Ambient occlusion then settles things on the ground, faint enough that nobody sees it as dirt.
 5. The air is fog, by distance ([Depth Cues](depth-cues.md)), and what drifts in it ([What Drifts In The Air](what-drifts-in-the-air.md)).
 6. The glow is last: emissive surfaces and bloom, on real light sources alone.

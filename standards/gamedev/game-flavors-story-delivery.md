@@ -20,7 +20,7 @@ Rests on: [The Sense Of Agency](../psychology/the-sense-of-agency.md), [Narrativ
 
 ## Environmental Storytelling
 
-The world tells the story, through places, objects and traces.
+The world tells the story, through places, objects and traces ([Clutter Tells Who Was There](clutter-tells-who-was-there.md), [A Decal Shows What Happened](a-decal-shows-what-happened.md)).
 
 Example: a kitchen with two cups, one smashed, and a packed suitcase by the door.
 

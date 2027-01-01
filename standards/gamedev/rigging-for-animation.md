@@ -10,7 +10,7 @@ A real-time engine skins linearly (linear blend skinning), which shrinks a bent 
 
 - A limb's roll spreads along its length: the forearm gets two twist bones, at about half and all of the hand's roll, and the upper arm one, taking its swing and half its roll.
 - Neighboring skin loops then never differ by more than about half the roll, and the wrist only bends.
-- The skeleton passes its own sweep before the skin is shaped ([3D Model Review](3d-model-review.md#the-sweeps)).
+- The skeleton passes its own sweep before the skin is shaped ([3D Model Review: Rigged Models](3d-model-review-rigged-models.md#the-sweeps)).
 
 ## The Skinning
 

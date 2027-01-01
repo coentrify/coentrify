@@ -26,6 +26,7 @@ A level drawn by eye looks right from above. A door is then too low, a stair too
 
 ## Dressing
 
+- What a place is dressed with says who uses it ([Clutter Tells Who Was There](clutter-tells-who-was-there.md)).
 - Dressing a level never changes how it plays: the ground that can be walked, the lines of sight and the cover are the same before and after, and code compares the two.
 - A decoration the player could bump into has no collision, or stands where nobody walks.
 - The dressed level is audited as a whole, beyond each model: what floats above its ground, what sinks into it, what stands inside another thing, and what lies in one plane with another and flickers.

@@ -106,8 +106,11 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 
 ### Assets And Models
 
-- [3D Model Review](3d-model-review.md) - the sweeps a 3D model passes past its stand-in, by its builder and in review: its views, a rigged model's skeleton before its skin, its parts against their references, its joints, its round and small parts, and its faces
+- [3D Model Review](3d-model-review.md) - the sweeps a 3D model passes past its stand-in, by its builder and in review: its views, its outline, its parts against their references, its joints, its round and small parts, and its faces
 - [3D Model Review: Build Checks](3d-model-review-build-checks.md) - the checks a model build runs by code: a shared model diffed against its own change alone, the mesh audit with its budget, and the export round trip into the engine
+- [3D Model Review: Rigged Models](3d-model-review-rigged-models.md) - the views and the sweeps of a model with a skeleton: the skeleton before the skin, and each joint at every bend
+- [A Detail Is Shape, A Map Or A Decal](a-detail-is-shape-a-map-or-a-decal.md) - for a 3D game: where each detail of an asset goes, what a normal map can show and what it never can, and a check against a bright background
+- [A Model Is Known By Its Outline](a-model-is-known-by-its-outline.md) - for a game with things or characters the player has to tell apart: the large shape first, one outline per thing that is treated differently, and a stranger who names it in plain black
 - [A Model Is Measured Against Its Reference](a-model-is-measured-against-its-reference.md) - for a 3D model built after a reference picture: one view first, then the outline, the proportions and what a change touched, and what each measure misses
 - [A Model Is Measured Against Its Reference: The Rounds](a-model-is-measured-against-its-reference-the-rounds.md) - for a 3D model built after a reference picture: the same views each round, the worst few places up close, a number of rounds set before, and views kept out until the end
 - [Asset Layers](asset-layers.md) - assets decided in layers like a feature: the style, the blueprint of a type, the traits of an asset, its spec, its sheet and its files, one dimension at a time. One style connects every list, and every asset is checked in a test world before it is placed
@@ -120,7 +123,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Levels Of Detail](levels-of-detail.md) - each lower level is made from the full one, keeps the silhouette at its switch distance and the same materials, and is captured there
 - [License Beside The File](license-beside-the-file.md) - an outside file, such as a font or a music track, taken where it meets its blueprint, with its maker's license text kept beside it
 - [Materials Are Proven First](materials-are-proven-first.md) - the basic materials side by side on one shape in one light, named by a stranger before an asset wears them, metal with something to reflect, and one list of roles
-- [Model Surfaces](model-surfaces.md) - one texel density per tier, seams on hidden edges, color maps sRGB and data maps linear, no occlusion in the base color, and a bevel sized by its material, wear where its cause is, and an animated property on each copy's own material
+- [Model Surfaces](model-surfaces.md) - one texel density per tier, UV seams on hidden edges, color maps sRGB and data maps linear, no occlusion in the base color, a bevel sized by its material, seams where parts meet, wear where its cause is, and an animated property on each copy's own material
 - [Modeling Character Features](modeling-character-features.md) - a character's features built from their anatomical forms in a smooth union, their points laid on a closed surface and relaxed into the pockets, poles kept where nothing deforms, eyes that are wet and shaded by their lids, and clothes judged part by part in the game's own light
 - [Own Icons](own-icons.md) - own icon sprite, named by concept, with a wiki index page
 - [Sprite Sheet Frames](sprite-sheet-frames.md) - read frame size and row order from the sheet's pixels
@@ -139,8 +142,10 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 ### The Picture And The Sound
 
 - [2D Visual Design](2d-visual-design.md) - a scene keeps one projection, and in linear perspective its verticals stay vertical, its edges run to the vanishing point and its repeats converge. Checked with lines drawn over a capture. A layered figure sets its draw order per view
+- [A Decal Shows What Happened](a-decal-shows-what-happened.md) - for a 3D game: posters, stains, cracks and tire marks laid over a surface, each with a cause, a surface it stays on and a limit
 - [A Reference Can Be Made](a-reference-can-be-made.md) - for a game with things that move by nature, such as foliage in wind, liquids, smoke, cloth or debris: a heavy simulation run once and filmed, and the light version built after it
 - [Antialiasing](antialiasing.md) - chosen per setting from a moving clip and a flicker count, never from stills alone
+- [Clutter Tells Who Was There](clutter-tells-who-was-there.md) - for a game with places the player looks around in: small things in groups that belong to one act, spread by rules, finished by hand, and kept calm
 - [Depth Cues](depth-cues.md) - parallax shows depth while the camera moves and atmospheric perspective in a still, so a scene uses both, one distance setting each layer's speed and haze, and a known size beside what has to look large
 - [Drawn Outlines](drawn-outlines.md) - for a 3D game whose style draws lines around its shapes: a copy turned inside out, a thickness per point, a color the style picks, and a clip that shows where the line breaks
 - [Grass Is Built In Layers](grass-is-built-in-layers.md) - for a 3D game with grass: eight layers, from the color of the ground to the far field, each with a switch and the sign that it is missing
@@ -157,6 +162,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [The Music Of A Win Grows From One Motif](the-music-of-a-win-grows-from-one-motif.md) - for a game that plays music on a win: a larger win plays more of the motif in a rhythm of its own, in the key and on the beat of the track under it
 - [The Music Of A Win Grows From One Motif: The Chords](the-music-of-a-win-grows-from-one-motif-the-chords.md) - for a game that plays music on a win: the ending and the mood picked for what they say
 - [The Music Of A Win Keeps Some Tension](the-music-of-a-win-keeps-some-tension.md) - for a game that plays music on a win: an ending that rewards the player and leaves them wanting more, until a real end
+- [The Surroundings Light The Scene](the-surroundings-light-the-scene.md) - for a 3D game: light from the sky the player sees and from the floor and the walls around, four ways to get it, and a white ball and a mirror in each place
 - [Visual Effects](visual-effects.md) - an effect plays in phases, fast to release and slow to decay, colored by one ramp, drawn from its seed and stepped at a fixed rate
 - [Water Is Built In Layers](water-is-built-in-layers.md) - for a 3D game with water: eleven layers, each with a switch and the sign that it is missing
 - [What Drifts In The Air](what-drifts-in-the-air.md) - for a 3D game, or a 2D scene with depth: a few slow specks that belong to the place, uneven and faded, never in the player's way

@@ -43,6 +43,8 @@ Rests on: [Standing Out](../psychology/standing-out.md), [Color Vision Deficienc
 
 ## Related
 
+- [A Model Is Known By Its Outline](a-model-is-known-by-its-outline.md)
+- [Clutter Tells Who Was There](clutter-tells-who-was-there.md)
 - [Light Gives A Scene Its Shape](light-gives-a-scene-its-shape.md)
 - [Wayfinding](wayfinding.md)
 - [Every Player Can Play](every-player-can-play.md)

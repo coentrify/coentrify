@@ -1,6 +1,6 @@
 # Model Surfaces
 
-How a 3D asset's surface is laid out and stored: its UVs, its texture maps, its edges, its wear and its materials, so it renders as it was painted in every engine and every light.
+How a 3D asset's surface is laid out and stored: its UVs, its texture maps, its edges, its seams, its wear and its materials, so it renders as it was painted in every engine and every light.
 
 ## Why
 
@@ -9,7 +9,7 @@ A surface stored the wrong way looks right in one light and wrong in the next, a
 ## The UVs
 
 - The texel density is the same across an asset and across the kit it stands in, set per tier, and checked by code.
-- A seam sits on a hidden or a construction edge, never across a face the player sees.
+- A UV seam sits on a hidden or a construction edge, never across a face the player sees.
 
 ## The Maps
 
@@ -26,6 +26,15 @@ A surface stored the wrong way looks right in one light and wrong in the next, a
 - The large faces beside a bevel keep flat shading, by normals weighted by the size of each face (face-weighted normals).
 - Old stone and old wood lose a corner here and there, never every one.
 
+## The Seams Between Parts
+
+- A thing made of parts shows where they meet, such as a car door or a row of planks. Without seams it looks cast from one lump.
+- A seam follows how the thing is built and what opens. A line that only decorates reads as a toy.
+- A seam keeps one width, a few millimeters on a car and wider on a gate. The inside is dark, and each edge has its bevel.
+- A wide seam near the player is shape, and a thin one is a groove in the normal map ([A Detail Is Shape, A Map Or A Decal](a-detail-is-shape-a-map-or-a-decal.md)).
+- Screws, hinges and welds stand where something is held.
+- The model's page names each seam, so a review tells it from a gap left by mistake ([3D Model Review](3d-model-review.md#the-sweeps)).
+
 ## The Wear
 
 - Wear sits where its cause is: mud low, dust on flat tops, dirt in corners, bare metal on edges and where hands touch.
@@ -39,6 +48,8 @@ A surface stored the wrong way looks right in one light and wrong in the next, a
 
 ## Related
 
+- [A Detail Is Shape, A Map Or A Decal](a-detail-is-shape-a-map-or-a-decal.md)
+- [A Decal Shows What Happened](a-decal-shows-what-happened.md)
 - [3D Model Review](3d-model-review.md)
 - [Asset List Template](asset-list-template.md)
 - [Levels Of Detail](levels-of-detail.md)

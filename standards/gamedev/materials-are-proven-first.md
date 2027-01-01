@@ -17,7 +17,7 @@ A shared shader without a setting for metal turns every metal into light gray pa
 ## Metal
 
 - Metal shows nothing but what it reflects, so the sample's light holds a sky, a horizon and a darker ground (environment map). In front of an empty background the best metal is gray, whatever its settings.
-- The game's own places give metal the same. An indoor place reflects its own room, never the sky outside.
+- The game's own places give metal the same. An indoor place reflects its own room, never the sky outside ([The Surroundings Light The Scene](the-surroundings-light-the-scene.md)).
 - A thing with metal that can be moved is looked at in the places it can come to, since metal that shines in one room comes out black in a room that gives it nothing ([A Part Names What It Touches](../behavior/a-part-names-what-it-touches.md#a-place-is-touched-too)).
 - Fine scratches and a touch of unevenness break the reflection, since a flawless one belongs to a mirror.
 

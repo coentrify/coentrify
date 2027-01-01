@@ -254,6 +254,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - loop-back shortcut - a path that opens back to an earlier area
 - nodes - junctions and squares the player enters
 - paths - channels the player moves along
+- set dressing - the small things that make a place look used
 - sightline - what the player can see from a spot
 - sketch-map test - the player draws the map from memory after play
 - wayfinding - how a player finds the way by reading the world
@@ -285,6 +286,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - cascade split - the distance where one shadow cascade hands to the next
 - cascaded shadow maps - shadow maps nested by distance from the camera
 - caustics - moving patterns of light focused by water or glass
+- clipping - a light in a picture cut off at plain white, so its true strength is lost
 - contact shadows - short traced shadows where objects meet a surface
 - directional light - a light whose rays are parallel, such as the sun
 - environment map - a picture of the surroundings, for surfaces to reflect
@@ -292,8 +294,12 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - fill light - a soft light that opens the shade
 - global illumination - light that bounces from one surface onto the next
 - height fog - haze that lies thick low down and thins out with height
+- HDRI - a picture of the surroundings that holds their true brightness, so it can light a scene
+- hemisphere light - one color of light from above and one from below
 - ice halo - a ring of light around the sun or the moon, from ice crystals in the air
+- image-based lighting - light taken from a picture of the surroundings
 - key light - the main light of a scene
+- light leaking - light that shows through a wall too thin for the technique
 - light probe - a sample of the light at a point for moving objects
 - middle gray - a surface of 18 percent, the measure of an exposure
 - PCF - percentage-closer filtering that softens shadow map edges
@@ -301,6 +307,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - peter panning - a shadow detached from its caster by too much bias
 - planar reflection - the scene drawn again, mirrored, for one flat surface such as a lake
 - practical light - a lamp that is seen in the scene and lights it
+- reflection probe - a picture of the surroundings taken at one point, for what shines near it
 - rim light - a bright edge that lifts a shape off its background
 - shadow acne - self-shadowing stripes from too little bias
 - shadow bias - an offset that keeps a surface from shadowing itself
@@ -328,6 +335,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - retopology - a clean, light mesh rebuilt over a dense one
 - signed distance field - a shape stored as distance to its surface
 - smooth union - two distance fields joined with a blended seam
+- shut line - the thin gap around a part that opens, such as a car door
 - subdivision surface - a mesh smoothed by repeated subdivision
 - support loop - an edge loop that holds a crease or a joint's shape
 - vertex relaxation - points moved toward their neighbors for even spacing
@@ -454,7 +462,9 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - baking - detail from a high mesh projected into a low mesh's maps
 - cel shading - light in a few flat steps, as in a cartoon
 - channel packing - several grayscale maps stored in one texture's channels
+- decal - a mark laid over a surface, such as a stain or a poster
 - emissive - a surface that shines by itself
+- green channel - the part of a normal map that OpenGL and DirectX read in opposite directions
 - Fresnel effect - a surface reflects more the flatter the angle it is seen at
 - glints - tiny flashes where grains of a surface mirror the light into the camera
 - interior mapping - rooms drawn behind flat glass by the window's shader, with no room built

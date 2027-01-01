@@ -51,6 +51,7 @@ Rests on: [Luminance Contrast](../psychology/luminance-contrast.md), [Standing O
 
 ## Related
 
+- [The Surroundings Light The Scene](the-surroundings-light-the-scene.md)
 - [What Matters Reads Against Its Background](what-matters-reads-against-its-background.md)
 - [What Makes A Scene Look Fake](what-makes-a-scene-look-fake.md)
 - [Wayfinding](wayfinding.md)

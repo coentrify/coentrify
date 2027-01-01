@@ -16,12 +16,18 @@ Relevant for: a 3D game.
 | Every shape looks flat | a light from the side ([Light Gives A Scene Its Shape](light-gives-a-scene-its-shape.md)) | long shadows hide the way |
 | The scene looks like an office | a second light, warm against cool | two colored lamps on a stage |
 | Shade is black paint | the color of the sky in it ([Light Gives A Scene Its Shape](light-gives-a-scene-its-shape.md#shade-has-a-color)) | the whole place is violet |
+| A figure looks pasted into the place | the light of the sky, the floor and the walls around it ([The Surroundings Light The Scene](the-surroundings-light-the-scene.md)) | no shade is left, and every form is flat |
 | The player melts into the wall behind | light against dark, or a thin bright edge ([What Matters Reads Against Its Background](what-matters-reads-against-its-background.md)) | everyone glows like plastic |
 | The floor is wallpaper, or empty | the layers of the ground ([Ground Is Built In Layers](ground-is-built-in-layers.md)) | a floor too busy to read |
 | Grass is a carpet, or flickers in stripes | its own layers ([Grass Is Built In Layers](grass-is-built-in-layers.md)) | the grass hides what the player has to find |
 | Metal is gray paint | something to reflect ([Materials Are Proven First](materials-are-proven-first.md#metal)) | everything is a mirror |
 | A thing came out of its box today | wear where it really comes ([Model Surfaces](model-surfaces.md#the-wear)) | the same dirt everywhere, which reads as a pattern |
 | Boxes are cut from cardboard | an edge that catches the light ([Model Surfaces](model-surfaces.md#the-edges)) | a bar of soap |
+| A car or a machine is cast from one lump | the seams between its parts ([Model Surfaces](model-surfaces.md#the-seams-between-parts)) | a toy made of blocks |
+| Bolts and grooves are stickers from the side | shape, where the outline changes ([A Detail Is Shape, A Map Or A Decal](a-detail-is-shape-a-map-or-a-decal.md)) | tiny parts that flicker from afar |
+| Every wall is the same wall | marks of what happened there ([A Decal Shows What Happened](a-decal-shows-what-happened.md)) | one large stain |
+| Nobody ever lived in the room | small things that somebody left ([Clutter Tells Who Was There](clutter-tells-who-was-there.md)) | a flea market |
+| From afar every prop is a box | an outline of its own ([A Model Is Known By Its Outline](a-model-is-known-by-its-outline.md)) | a street of caricatures |
 | A face stares, and nobody is there | a wet eye under a lid ([Modeling Character Features](modeling-character-features.md#the-eyes)) | eyes of glass |
 | Leaves, ears and cloth are board | light that comes through what is thin | the whole body is a lamp |
 | Lava and lamps are orange paint | their light on what stands near, then a halo | the screen turns to milk |
