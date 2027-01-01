@@ -11,6 +11,7 @@ An ask for three clocks reads as three tickets, and a part all of them carry is 
 The pass ends in tickets alone, and nothing is built in it.
 
 - The groomer finds the kind in the docs, picks which ones are made, and says why in a line.
+- An ask that names no number, or a number with no roles, is settled as a set first ([A Set Is Settled As Roles First](../behavior/a-set-is-settled-as-roles-first.md)).
 - Each thing is taken apart until every branch ends at its base, however deep that is ([Take It Apart Down To The Base](../behavior/take-it-apart-down-to-the-base.md)). The tree stands in the ticket under Part Tree.
 - A part shared by nature whose kind has no accepted example gets one more ticket before it, for the system of its kind ([A Few Before Many](../behavior/a-few-before-many.md)). That ticket holds the research, the concepts, the flavors the kind comes in, such as plain, ornate or worn, and the page the next ones follow.
 

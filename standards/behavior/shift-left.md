@@ -18,6 +18,7 @@ A wrong idea costs a sentence to change while it is an idea, a day once it is bu
 ## Where It Shows
 
 - The need is worked out before the solution ([Understand The Need](understand-the-need.md)).
+- The roles of a set come before its drawings ([A Set Is Settled As Roles First](a-set-is-settled-as-roles-first.md)).
 - Concepts come before a design, and a design before a build ([Concepts Come Before The Design](concepts-come-before-the-design.md)).
 - A few prove the system before the many are made ([A Few Before Many](a-few-before-many.md)).
 - The test is written before the work ([The Test Comes Before The Work](the-test-comes-before-the-work.md)).

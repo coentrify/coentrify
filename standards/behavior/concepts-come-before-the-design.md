@@ -14,6 +14,7 @@ The first idea is seldom the best one, and a worked-out idea is hard to let go. 
 - Each concept draws on what the project decided: its pillars, its flavors, its style and what the director liked before. In a wide round, one reaches past what is expected.
 - A concept of a live view carries small proofs beside it, never a second polish: the user's own color at its hardest, the smallest screen, and the time one full redraw takes. A cold look refuses one that lacks them.
 - A concept of behavior is a short story of what a user does ([Concepts Come Before The Design: How A Product Behaves](concepts-come-before-the-design-how-a-product-behaves.md)).
+- A set, such as the shops of a street, is drawn once its roles and its numbers are settled ([A Set Is Settled As Roles First](a-set-is-settled-as-roles-first.md)).
 - A screen that is one step of several is drawn once the whole sequence is written ([A Screen That Is One Step](concepts-come-before-the-design-how-a-product-behaves.md#a-screen-that-is-one-step)).
 - A concept that a cold look cannot read is redrawn or dropped before it is shown ([A Cold Look Judges The Result](a-cold-look-judges-the-result.md)).
 - The concepts of a round share the product's vibe and differ in strategy. A round that looks for the vibe itself says so ([A Product Is Seen Before It Is Taken Apart](a-product-is-seen-before-it-is-taken-apart.md#the-vibe)).

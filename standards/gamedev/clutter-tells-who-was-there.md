@@ -46,6 +46,7 @@ Rests on: [Standing Out](../psychology/standing-out.md), [Presence](../psycholog
 
 ## Related
 
+- [A Set Is Settled As Roles First](../behavior/a-set-is-settled-as-roles-first.md)
 - [A Decal Shows What Happened](a-decal-shows-what-happened.md)
 - [Game Flavors: Story Delivery](game-flavors-story-delivery.md#environmental-storytelling)
 - [What Matters Reads Against Its Background](what-matters-reads-against-its-background.md)
