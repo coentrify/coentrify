@@ -76,6 +76,8 @@ Rests on: [Parasocial Bonds](../psychology/parasocial-bonds.md), [Predictability
 
 ## Related
 
+- [A Character Remembers What Was Done](a-character-remembers-what-was-done.md)
+- [A Character Wants Something Of Its Own](a-character-wants-something-of-its-own.md)
 - [Game Design Laws: Experience](game-design-laws-experience.md)
 - [Game Design Laws: Progress](game-design-laws-progress.md)
 - [Game Design Laws: UI](game-design-laws-ui.md)

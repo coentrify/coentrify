@@ -15,6 +15,7 @@ Done means it works, and only the matching check shows that.
 - A standing check that moves into another world, such as a bare test scene, is trusted again only once it has failed there ([A Case That Moves Into A Small Scene](../tests/test-design-a-case-loads-what-it-looks-at.md#a-case-that-moves-into-a-small-scene)).
 - A check made for a complaint fails on the very capture or state the complaint was about, and passes on one the director accepted.
 - A check says how many things it looked at, and one that found nothing to look at fails.
+- A sum or an average says how many of its items had a value, and never counts a missing one as zero.
 - A count that gets better is read beside the number of things looked at, before and after. A fall in that number is explained before the better count is believed.
 - A check is never changed in one step with what it guards, and a limit is never loosened to reach a pass.
 - A fix is measured another way than the one that made it, since a wrong measure passes its own fix.

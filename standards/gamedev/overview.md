@@ -23,10 +23,15 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 
 ### Design
 
+- [A Character Knows What It Saw](a-character-knows-what-it-saw.md) - for a game whose characters notice the player: a record of what was seen, heard or told, noticing and letting go in steps, fair in the player's eyes, and a mind that shows
+- [A Character Remembers What Was Done](a-character-remembers-what-was-done.md) - for a game whose characters meet the player more than once: a favor that comes back, a grudge with a way back, a promise on the game's own clock, and a mood that passes
+- [A Character Wants Something Of Its Own](a-character-wants-something-of-its-own.md) - for a game whose characters lie, bargain, take sides or run: a reason behind each of them, and a lie that only a character ever tells
 - [A Choice In Play Has No Best Answer](a-choice-in-play-has-no-best-answer.md) - for a game whose player picks between weapons, routes, upgrades or recipes: each is the best one somewhere, what is kept is also used, and code reads the table
+- [A Day And A Place Of Their Own](a-day-and-a-place-of-their-own.md) - for a world with people who live in it: a day the player can learn, an exception with its cause on show, and a spot that is somebody's own
 - [A Game Is Tuned For Its Genre](a-game-is-tuned-for-its-genre.md) - a game starts from its genre's conventions and numbers, and departs from them on purpose, where it is its own
 - [A Goal Is One Simple Step](a-goal-is-one-simple-step.md) - for a game that writes its goals out for the player: one verb and one thing, and the rest is found out in the world
 - [A Level Is Sized By The Body](a-level-is-sized-by-the-body.md) - for a game whose levels a character moves through: sizes from the body, held by code before the art, and dressing that never changes how a level plays
+- [A Model Words The Line](a-model-words-the-line.md) - for a game whose characters speak through a language model: the model words the line, and code holds the memory, the prices, the secrets and the deeds
 - [A Remark Answers What Just Happened](a-remark-answers-what-just-happened.md) - for a game whose characters speak during play: a line set off by the player's deed or by what the speaker sees, the most special one that fits, a memory of what was said, and silence most of the time
 - [Achievements](achievements.md) - for a game with achievements: a mark for something worth remembering, never for hours, days or luck, and a surprise where the thing is fun already
 - [An Interface Belongs To Its Game](an-interface-belongs-to-its-game.md) - for a game with a HUD or menus: made of something its world has, read at a glance, and a table of which number works in the world and which on the screen
@@ -63,6 +68,7 @@ The Gamedev standards: game development, engine-neutral. A game on Godot finds t
 - [Weighing A Mechanic: Bad Examples](weighing-a-mechanic-bad-examples.md) - known mechanics by what their trick pulls at, each with the good idea in it and an honest form
 - [What Agents Get Wrong In A Game](what-agents-get-wrong-in-a-game.md) - people, places and things agents make well and badly, each with the known fault and the way that worked
 - [What One More Costs](what-one-more-costs.md) - one more hero, weapon or mode is counted before it is promised, and the smallest whole game is named
+- [Word Of A Deed Travels](word-of-a-deed-travels.md) - for a game whose characters react to deeds they hear of: a witness who has to reach somebody, news as fast as whoever carries it, and an enemy that learns only what was seen
 - [Written Dialog Says Its Thing And Stops](written-dialog-says-its-thing-and-stops.md) - for dialog: one idea a line, few jokes at the end of one, and a set read aloud before it is shown
 
 ### Flavors

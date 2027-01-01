@@ -18,5 +18,6 @@ A command the user relies on behaves the same every time, costs no latency and w
 
 ## Related
 
+- [A Model Words The Line](../gamedev/a-model-words-the-line.md)
 - [Prompt Small Models Differently](prompt-small-models-differently.md)
 - [General Working Rules](../behavior/general-working-rules.md)

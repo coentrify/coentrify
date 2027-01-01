@@ -22,6 +22,7 @@ A thousand copies that jump in one frame are one copy, seen a thousand times. A 
 - How many get up and how loud it grows follow how much the moment meant. A crowd that always stands has nothing left for the win.
 - Picture and sound come from the same event, so the roar swells as the people rise.
 - Between two moments the crowd sits, talks and murmurs.
+- In danger, people look at somebody they know. The shopkeeper drops the shutter, the neighbors follow a moment later, and the far end of the square last.
 - A miss gets a gasp or a groan on the player's side. Sudden silence sounds like a verdict, and is kept for a story that wants one.
 
 ## The Cost
@@ -43,6 +44,7 @@ Rests on: [Habituation](../psychology/habituation.md).
 
 - [6,000 Agents On One Game Thread](https://80.lv/articles/6-000-agents-on-one-game-thread-novel-high-performance-framework-for-gpu-driven-crowd-systems/), 80 Level, 2026, on a random start and color per spectator, a wave through the seats, and the measurement above, on an RTX 3070 at 1080p.
 - [Visual Tricks That Make AI Games Look Real](https://x.com/ericdjav/status/2138976034402062694), on a crowd that reacts to the player and never to a timer.
+- [Game Psychology For AI NPCs](https://x.com/jamie_sleight/status/2138789126178509255), on the shutter.
 
 ## Related
 

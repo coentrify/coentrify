@@ -94,6 +94,7 @@ The Psychology standards: findings about people that the laws of games and film 
 - [The Sense Of Agency](the-sense-of-agency.md) - people feel they caused what comes soon, follows the hand and was meant
 - [The Sense Of Speed](the-sense-of-speed.md) - speed is read from the edges that pass and from how wide the view is
 - [The Steering Law](the-steering-law.md) - the width of a path sets the speed people take it at
+- [Trust After A Breach](trust-after-a-breach.md) - trust comes back through a row of good deeds, and a lie on top of the harm leaves a mark. Moderate evidence
 - [Unity In Variety](unity-in-variety.md) - a design pleases most with unity and variety at once, and unity weighs more. Moderate evidence
 - [Variable Reward Schedules](variable-reward-schedules.md) - unpredictable rewards keep behavior up, and spending on paid random ones goes with problem gambling
 - [Wanting Apart From Liking](wanting-apart-from-liking.md) - wanting and liking run on separate systems

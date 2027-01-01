@@ -22,6 +22,7 @@ A companion who answers the player in kind, opening up as the player does, feels
 
 - [Mirroring](../gamedev/game-design-laws-companions.md#mirroring) - a companion opens up as the player opens up
 - [Bonds From Shared Circumstance](../gamedev/game-design-laws-companions.md#bonds-from-shared-circumstance) - a rescue bonds either way
+- [A Favor Comes Back](../gamedev/a-character-remembers-what-was-done.md#a-favor-comes-back) - what comes back fits whoever gives it
 
 ## Related
 

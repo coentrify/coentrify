@@ -80,6 +80,8 @@ Rests on: [Unity In Variety](../psychology/unity-in-variety.md), [Processing Flu
 
 ## Related
 
+- [Word Of A Deed Travels](word-of-a-deed-travels.md)
+- [A Day And A Place Of Their Own](a-day-and-a-place-of-their-own.md)
 - [Game Design Laws: Experience](game-design-laws-experience.md)
 - [Game Design Laws: Progress](game-design-laws-progress.md)
 - [Game Design Laws: UI](game-design-laws-ui.md)

@@ -24,6 +24,8 @@ A risk the player can read leaves the rest of the world safe, and a risk that ca
 - [Contrast](../gamedev/game-design-laws-world.md#contrast) - danger keeps to its area, so the safe haven feels safe
 - [A Loss Is Grieved](../gamedev/game-design-laws-companions.md#a-loss-is-grieved) - a companion is lost only to a risk the player could see coming
 - [Combat Feel: The Receiving End](../gamedev/combat-feel-the-receiving-end.md#before-the-hit) - each attack shows a sign of its own first
+- [A Character Knows What It Saw](../gamedev/a-character-knows-what-it-saw.md#fair-in-the-players-eyes) - distance and time to react stay alike, so they can be learned
+- [A Day And A Place Of Their Own](../gamedev/a-day-and-a-place-of-their-own.md#the-day) - a day alike often enough to be learned
 
 ## Related
 

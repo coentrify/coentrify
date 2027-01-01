@@ -193,6 +193,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 
 ## Game Design
 
+- alertness state - how sure a character is that somebody is there
 - assist mode - options that lower the challenge for any player
 - bad luck protection - the chance of a reward grows with each miss
 - combo - actions that follow closely build a count
@@ -209,9 +210,11 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - ghost - an earlier run shown beside the player
 - greybox - a level built from plain shapes to test layout and play
 - grind - the same play again for a number, with nothing new on the way
+- hysteresis - a higher mark to start than to stop, so a state never flips back and forth
 - intensity curve - the rise and fall of tension over a level or a game
 - juice - generous feedback across the senses for every action
 - kishotenketsu - a four-beat structure of introduction, development, twist and conclusion
+- last known position - where a character last saw somebody, and searches first
 - player agency - the power to make choices that matter, the wrong ones included
 - playtest - observed play by players to test the design
 - press your luck - a pot that grows, to be kept or lost
@@ -219,6 +222,7 @@ A craft's term points the model at a technique it knows, with its pitfalls and f
 - synergy - parts that do more together than apart
 - systemic design - rules that hold for everything and act on each other
 - vertical slice - one complete section at final quality
+- vision cone - the angle and the distance in which a character sees
 
 ## Image Quality
 

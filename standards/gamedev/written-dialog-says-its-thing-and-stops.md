@@ -34,6 +34,7 @@ An agent writes a fact, then a comparison, then a punch line, and does it again 
 
 ## Related
 
+- [A Character Wants Something Of Its Own](a-character-wants-something-of-its-own.md)
 - [A Remark Answers What Just Happened](a-remark-answers-what-just-happened.md)
 - [Dialog Holds No Figures](dialog-holds-no-figures.md)
 - [A Line Claims No Fact Without A Page](../behavior/a-line-claims-no-fact-without-a-page.md)

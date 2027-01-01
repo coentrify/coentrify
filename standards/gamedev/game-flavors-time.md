@@ -65,5 +65,6 @@ Weighs: the game lives alongside the player's life, it waits on the calendar, an
 ## Related
 
 - [Game Flavors](game-flavors.md)
+- [A Day And A Place Of Their Own](a-day-and-a-place-of-their-own.md)
 - [AFK Safe](game-design-laws-experience.md#afk-safe)
 - [Easy Pause](game-design-laws-experience.md#easy-pause)

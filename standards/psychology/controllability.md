@@ -35,6 +35,7 @@ A risk the player can steer teaches, and a setback the player can do nothing abo
 - [Driving Feel](../gamedev/driving-feel.md#handling) - a landing never spins the car out by surprise
 - [Combat Feel: The Receiving End](../gamedev/combat-feel-the-receiving-end.md#before-the-hit) - every attack has a move that beats it
 - [Communicate State](../ui/communicate-state.md) - a locked control says why, so there is something to do about it
+- [A Character Knows What It Saw](../gamedev/a-character-knows-what-it-saw.md#noticing-and-letting-go) - the moment before being noticed is the player's chance to act
 
 ## Related
 

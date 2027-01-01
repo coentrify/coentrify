@@ -38,6 +38,7 @@ Rests on: [Reaction Time](../psychology/reaction-time.md), [Predictability](../p
 
 ## Related
 
+- [A Character Knows What It Saw](a-character-knows-what-it-saw.md)
 - [Combat Feel](combat-feel.md)
 - [Combat Feel: The Hit](combat-feel-the-hit.md)
 - [Fair Surprise](game-design-laws-world.md#fair-surprise)

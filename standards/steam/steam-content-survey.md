@@ -17,5 +17,6 @@ The answer on AI is shown to players on the store page, and a wrong one is hard 
 
 ## Related
 
+- [A Model Words The Line](../gamedev/a-model-words-the-line.md)
 - [Steam Store Assets](steam-store-assets.md)
 - [Made Or Taken, It Fits The Blueprint](../gamedev/game-design-laws-own-style.md#made-or-taken-it-fits-the-blueprint)

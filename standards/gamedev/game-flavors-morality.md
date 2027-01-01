@@ -85,4 +85,5 @@ Rests on: [Reactance](../psychology/reactance.md).
 
 - [Game Flavors](game-flavors.md)
 - [Game Flavors: Choice](game-flavors-choice.md)
+- [Word Of A Deed Travels](word-of-a-deed-travels.md)
 - [Make Yourself](game-design-laws-story.md#make-yourself)
