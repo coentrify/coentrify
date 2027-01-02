@@ -284,3 +284,18 @@ test('a total of the page\'s own rows warns on an added line, and never refuses'
   project = new Project().commit({ [page]: `# Cases\n\nThe table holds 30 cases.\n\n${table}\n` }).stage({ [page]: `# Cases\n\nThe table holds 30 cases.\n\nEach case has an owner.\n\n${table}\n`, 'docs/development/other.md': '# Other\n\nThere are 30 doors.\n' });
   assert.doesNotMatch(project.run('writing-check.mjs').output, /No Total/, 'an older line, and a page with no table');
 });
+
+test('an active page past 400 lines or 30 KB warns and never refuses', () => {
+  const longLines = `# Long\n\n${Array.from({ length: 405 }, (_, i) => `- Entry ${i + 1} holds a short fact.`).join('\n')}\n`;
+  const bigBytes = `# Big\n\n${'A wide paragraph fills space. '.repeat(1100)}\n`;
+  const shortPage = '# Short\n\nA short page stays quiet.\n';
+  for (const [name, content] of [['docs/workspace/long.md', longLines], ['docs/workspace/big.md', bigBytes]]) {
+    const result = check({}, { [name]: content });
+    assert.equal(result.status, 0, result.output);
+    assert.match(result.output, /Docs Are Hierarchical, Explicit And Short/, name);
+    project.remove();
+  }
+  const ok = check({}, { 'docs/workspace/short.md': shortPage });
+  assert.equal(ok.status, 0, ok.output);
+  assert.doesNotMatch(ok.output, /Docs Are Hierarchical, Explicit And Short/);
+});

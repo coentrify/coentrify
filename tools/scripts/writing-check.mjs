@@ -20,7 +20,7 @@
 //   addresses, HTML tags and web addresses, and a command: a fenced block in a shell language, or a code span
 //   that holds a word and a flag or opens with npm, npx, node, git or ./
 // It warns, and refuses nothing, about a number that equals the count of a table's rows on the same page, or of its rows
-// that share a cell, since a number can match by chance.
+// that share a cell, since a number can match by chance, and about an active page past 400 lines or 30 KB.
 import { posix } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
 import { addedLines, finish, git, isDocsPage, isKnowledgePage, isUnread, project, proseLines, stagedChanges, stagedText, stagesAny, withoutAddresses, worktreeChanges } from './docs-checks.mjs';
@@ -59,6 +59,8 @@ const TABLE_ROW = /^\s*\|/;
 const RULE_CELL = /^:?-+:?$/;
 // A count in a sentence, with no unit, date, version or path around it.
 const COUNT = /(?<![\w.,:/#$-])\d{2,}(?![\w%:/-]|[.,]\d)/g;
+const MAX_LINES = 400;
+const MAX_BYTES = 30 * 1024;
 const WIRING = '(Docs Describe Behavior, Not Wiring)';
 
 // The lines of a draft for coentrify whose state reads Filed: its issue's link has taken its place.
@@ -283,6 +285,10 @@ for (const page of pages) {
   const prose = proseLines(text);
   const knowledge = isKnowledgePage(page, docs, standards);
   const raw = text.split('\n');
+  const bytes = Buffer.byteLength(text, 'utf8');
+  if (raw.length > MAX_LINES || bytes > MAX_BYTES) {
+    warnings.push(`${page}: holds ${raw.length} lines (${Math.round(bytes / 1024)} KB). Split a long active page into an overview and focused sibling sub-pages so sessions load only what they need (Docs Are Hierarchical, Explicit And Short)`);
+  }
   const counts = countsOf(prose);
   for (const [number, line] of prose.filter(([number, line]) => counts.size > 0 && added.has(number) && !TABLE_ROW.test(line))) {
     const total = withoutAddresses(line).match(COUNT)?.find((count) => counts.has(Number(count)));

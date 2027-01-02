@@ -7,6 +7,7 @@
 //        lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason"> [--filed <issue, draft or "no: reason">]
 //        lesson.mjs file <page> --kind <kind> --by <name> --filed <issue, draft or "no: reason">
 //        lesson.mjs beyond
+//        lesson.mjs rotate [page]
 //
 // Run from the root of the project. The page is the lessons page, or a ticket with a Done part, whose "### Learned"
 // heading is made when it is missing. A lesson is a heading with its kind and a line per part, "Judged: open" until it
@@ -39,7 +40,8 @@ const USAGE =
   'usage: lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason"> [--beyond <the rule without the project\'s names, or "no: reason">] [--correct]\n' +
   '       lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason"> [--filed <issue, draft or "no: reason">]\n' +
   '       lesson.mjs file <page> --kind <kind> --by <name> --filed <issue, draft or "no: reason">\n' +
-  '       lesson.mjs beyond';
+  '       lesson.mjs beyond\n' +
+  '       lesson.mjs rotate [page]';
 const PARTS = {
   write: ['kind', 'by', 'score', 'happened', 'cause', 'question', 'better', 'change'],
   judge: ['kind', 'by', 'verdict'],
@@ -48,6 +50,7 @@ const PARTS = {
 // The parts an action takes and does not ask of every project.
 const OPTIONAL = { write: ['beyond'], judge: ['filed'], file: [] };
 const BEYOND = 'beyond';
+const ROTATE = 'rotate';
 const CORRECT = 'correct';
 const OPEN = '- Judged: open';
 const JUDGED_LINE = /^- Judged: /;
@@ -370,10 +373,49 @@ function listBeyond() {
   }
 }
 
+// Moves settled lessons from earlier calendar months out of the active lessons page into monthly archive files,
+// keeping open lessons, unfiled lessons and lessons of the current month in place.
+function rotate(page) {
+  const target = page ?? `${settings().folders?.docs ?? 'docs'}/records/lessons.md`;
+  if (!existsSync(target)) {
+    console.log(`lesson: nothing to rotate in ${target}`);
+    return;
+  }
+  const text = readFileSync(target, 'utf8');
+  const now = new Date();
+  const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const due = lessons(text).filter((lesson) => !lesson.open && !isUnfiled(lesson) && lesson.at.slice(0, 7) < currentMonth);
+  if (due.length === 0) {
+    console.log(`lesson: nothing to rotate in ${target}`);
+    return;
+  }
+  const lines = text.split('\n');
+  for (const { start, end } of due.toReversed()) {
+    lines.splice(start, end - start);
+  }
+  const remaining = `${lines.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
+  writeFileSync(target, remaining);
+  const archiveDir = join(dirname(target), 'archive');
+  mkdirSync(archiveDir, { recursive: true });
+  const written = [];
+  for (const [month, group] of Map.groupBy(due, (lesson) => lesson.at.slice(0, 7))) {
+    const file = join(archiveDir, `lessons-${month}.md`);
+    const existing = existsSync(file) ? readFileSync(file, 'utf8').trimEnd() : `# Lessons - ${month}`;
+    const appended = group.map((lesson) => lesson.body).join('\n\n');
+    writeFileSync(file, `${existing}\n\n${appended}\n`);
+    written.push(file);
+  }
+  console.log(`lesson: rotated ${due.length} ${due.length === 1 ? 'lesson' : 'lessons'} from ${target} into ${written.sort().join(', ')}`);
+}
+
 if (isEntryPoint(import.meta.url)) {
   const action = process.argv[2];
   if (action === BEYOND && process.argv.length === 3) {
     listBeyond();
+    throw new Exit(0);
+  }
+  if (action === ROTATE && process.argv.length <= 4) {
+    rotate(process.argv[3]);
     throw new Exit(0);
   }
   if (!Object.hasOwn(PARTS, action ?? '')) {

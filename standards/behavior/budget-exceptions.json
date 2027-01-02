@@ -6,5 +6,9 @@
   "file-a-change-with-coentrify.md": {
     "long": true,
     "reason": "the whole way a change reaches coentrify in one place: who files, where a draft stays, and what an issue may hold"
+  },
+  "work-ends-with-a-look-back-the-lesson.md": {
+    "long": true,
+    "reason": "the lesson template, every field's rule, writing and rotation read as one form"
   }
 }

@@ -39,6 +39,7 @@ Whoever did the work knows what happened, and is the worst judge of what it prov
 
 - The writer runs the Lesson script, which asks for every part and refuses an empty one, a resolve to be more careful and a change with no place ([Lesson](../../tools/specs/lesson.md)).
 - Lessons stand on one page, `docs/records/lessons.md`, and Happened names the ticket. A ticket's Done part waits for no lesson, since the look back comes after the landing.
+- Settled lessons from earlier months rotate into `docs/records/archive/lessons-<YYYY-MM>.md` through `lesson.mjs rotate`, so the active lessons page stays small while open and unfiled lessons stay in view.
 - The writer proposes the change, and does not make it.
 - A lesson that states something wrong is corrected by its writer with `--correct`, until it is judged.
 

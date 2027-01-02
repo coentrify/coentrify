@@ -21,6 +21,7 @@ A hierarchy gives every page the right focus level, for efficient and effective 
 - A summary or a description of a linked page stays at the focus level of the page it stands on, without details or specs.
 - A line in a list relates its item to its siblings and its parent only, so it shows how the items differ in function and where they relate.
 - The focus level of an overview is how it all ties together.
+- An active page that grows past roughly 400 lines or 30 KB is split into an overview and focused sibling sub-pages so a session loads only the part it needs. The Writing Check warns on a changed page past that size.
 
 ## Folders
 

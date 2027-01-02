@@ -7,7 +7,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 - `tools/scripts/lesson.mjs` in the installed package is the script, run from the root of the project. An update brings every change to the script.
 - `node node_modules/coentrify/src/tools/scripts/lesson.mjs write <page> --kind <kind> --by <name> --score <0-100> --happened <text> --cause <text> --question <question or "none: reason"> --better <text> --change <page, ticket or "none: reason"> [--beyond <the rule without the project's names, or "no: reason">]` writes a lesson. With `--correct` its writer writes an open lesson again, every part in full.
 - `node node_modules/coentrify/src/tools/scripts/lesson.mjs judge <page> --kind <kind> --by <name> --verdict <"kept: page, ticket or commit" or "dropped: reason"> [--filed <issue, draft or "no: reason">]` records its verdict.
-- `lesson.mjs file <page> --kind <kind> --by <name> --filed <issue, draft or "no: reason">` takes a lesson for other projects off the list of what is still to be filed, and `lesson.mjs beyond` prints that list.
+- `lesson.mjs file <page> --kind <kind> --by <name> --filed <issue, draft or "no: reason">` takes a lesson for other projects off the list of what is still to be filed, `lesson.mjs beyond` prints that list, and `lesson.mjs rotate [page]` moves settled lessons from earlier months into monthly archive files.
 - A project that needs a script of its own marks `lesson` as `customized` under `checks` in `coentrify.json` and runs its own. An update then reports each change to the base script.
 - The cases under The Check run against the base script in coentrify's own tests.
 
@@ -34,6 +34,7 @@ The base script that writes a lesson in one form and records its verdict, and it
 - The Filed line stands in its lesson: under the verdict, or after the last line of a lesson written by hand with no verdict.
 - A lesson still to be filed is never replaced by the next one of its kind, and a correction keeps the issue its lesson was filed as.
 - The script judges and corrects a lesson on an archived ticket as on an open one.
+- `rotate` moves every settled lesson (judged and not waiting to be filed) whose Written month is earlier than the current month out of the active lessons page into `archive/lessons-<YYYY-MM>.md` beside that page, creating or appending to each monthly file. Open lessons, unfiled lessons and lessons of the current month stay in place.
 - A refusal changes nothing.
 
 ## The Check
@@ -58,3 +59,4 @@ The base script that writes a lesson in one form and records its verdict, and it
 - A lesson that reads `waits:` from an older version, and one with no Filed line, are listed and take their issue.
 - A page with front matter and a lesson with no verdict line keeps its first line after `file`, and the issue stands at the end of that lesson, before the next one.
 - The next lesson of a kind leaves one still to be filed where it stands, and takes the place of one that is filed. A correction keeps the issue.
+- `rotate` moves settled lessons from earlier months into `archive/lessons-<YYYY-MM>.md`, leaves open, unfiled and current-month lessons in place, and says nothing to rotate when none are due.

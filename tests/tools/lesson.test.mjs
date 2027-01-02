@@ -299,3 +299,31 @@ test('a lesson with no verdict line takes its issue at its own end, and the page
   assert.equal(settle(ISSUE).status, 0);
   assert.equal(read(), `---\nid: FEAT-1\n---\n\n${bare}- Filed: ${ISSUE}\n\n${windows}`);
 });
+
+test('rotate moves settled lessons from earlier months into monthly archive files and leaves open, unfiled and current lessons', () => {
+  contributor();
+  write({ kind: 'Doors', beyond: BEYOND });
+  keep({ kind: 'Doors', filed: ISSUE });
+  write({ kind: 'Windows', beyond: BEYOND });
+  keep({ kind: 'Windows' });
+  write({ kind: 'Roofs', beyond: 'no: only our own exporter does this' });
+  write({ kind: 'Floors', beyond: 'no: only our own exporter does this' });
+  keep({ kind: 'Floors' });
+  // Backdate Doors (settled), Windows (unfiled) and Roofs (open) to an earlier month; keep Floors in the current month.
+  const seeded = read()
+    .replace(/(## Doors\n\n- Written: )\d{4}-\d{2}-\d{2}/, '$12025-11-10')
+    .replace(/(## Windows\n\n- Written: )\d{4}-\d{2}-\d{2}/, '$12025-11-12')
+    .replace(/(## Roofs\n\n- Written: )\d{4}-\d{2}-\d{2}/, '$12025-11-14');
+  project.write(PAGE, seeded);
+  const rotated = project.run('lesson.mjs', 'rotate');
+  assert.equal(rotated.status, 0, rotated.output);
+  assert.match(rotated.output, /rotated 1 lesson.*lessons-2025-11\.md/);
+  const active = read();
+  assert.doesNotMatch(active, /## Doors/);
+  assert.match(active, /## Windows/);
+  assert.match(active, /## Roofs/);
+  assert.match(active, /## Floors/);
+  const archived = read('docs/records/archive/lessons-2025-11.md');
+  assert.match(archived, /^# Lessons - 2025-11\n\n## Doors/);
+  assert.match(project.run('lesson.mjs', 'rotate').output, /nothing to rotate/);
+});

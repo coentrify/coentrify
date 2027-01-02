@@ -42,6 +42,10 @@ The base script of a check that holds the shape of what an agent writes in the d
 - A warning refuses nothing, since a number can match by chance. The line names the page, the number and what it counts.
 - A number below 10, one in code, one with a unit written onto it, and one in a date, a version or an address are left out.
 
+## Size
+
+- The check warns, and refuses nothing, on a changed active page past 400 lines or 30 KB, naming its line count and size in KB and pointing to [Docs Are Hierarchical, Explicit And Short](../../standards/docs/docs-are-hierarchical-explicit-and-short.md). Records and archive pages stay out.
+
 ## The Work On A Knowledge Page
 
 - On a knowledge page, the check refuses an added line that names demo, prototype or greybox in any form, outside code and link addresses ([Docs State Knowledge](../../standards/docs/docs-state-knowledge.md#the-product-alone)).
@@ -95,3 +99,4 @@ The base script of a check that holds the shape of what an agent writes in the d
 - A link, an embedded image, a video tag, a web address, `style.md`, `ui` and a json block pass, and so do the same commands on a workspace page and an older line that names a path.
 - With `--worktree` and nothing staged, an added line that opens with "Its" and an untracked page refuse, an older line passes, and the index stays empty.
 - With `--worktree` and a page's path, a page outside the path stays unread.
+- A changed active page past 400 lines or 30 KB warns with its count and size and passes, while a shorter page says nothing.
