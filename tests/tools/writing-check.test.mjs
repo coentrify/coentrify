@@ -299,3 +299,18 @@ test('an active page past 400 lines or 30 KB warns and never refuses', () => {
   assert.equal(ok.status, 0, ok.output);
   assert.doesNotMatch(ok.output, /Docs Are Hierarchical, Explicit And Short/);
 });
+
+test('an added list item over 400 prose characters refuses, while long link URLs and records or archive stay exempt', () => {
+  const longProse = `- ${'A concise clause explains one piece of behavior clearly. '.repeat(9)}\n`;
+  const longUrl = `- See [Settings](https://example.com/${'a/'.repeat(220)}settings.md) for the short rule.\n`;
+  const refused = check({}, { 'docs/features/shop.md': `# Shop\n\n${longProse}` });
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /shop\.md:3:.*400-character cap.*Docs Are Hierarchical, Explicit And Short/);
+  project.remove();
+  const ok = check({}, {
+    'docs/features/shop.md': `# Shop\n\n${longUrl}`,
+    'docs/records/lessons.md': `# Lessons\n\n${longProse}`,
+    'docs/development/archive/old.md': `# Old\n\n${longProse}`,
+  });
+  assert.equal(ok.status, 0, ok.output);
+});

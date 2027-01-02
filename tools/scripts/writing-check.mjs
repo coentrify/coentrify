@@ -11,6 +11,7 @@
 // - a link's text or an image's caption that opens with a pronoun or a pointing word
 // - a list item, a caption or a sentence that opens with a personal pronoun
 // - a list a commit adds a line to, in which three or more items at one indent open with the same label
+// - an added list item whose prose length, after stripping link addresses, exceeds 400 characters
 // - on a knowledge page, a word of the work, an idea marked not decided, or a word that leans on an earlier
 //   state, outside code and link addresses
 // - on a knowledge page, one of the project's phases by its name, the H1 of each page under
@@ -61,6 +62,7 @@ const RULE_CELL = /^:?-+:?$/;
 const COUNT = /(?<![\w.,:/#$-])\d{2,}(?![\w%:/-]|[.,]\d)/g;
 const MAX_LINES = 400;
 const MAX_BYTES = 30 * 1024;
+const MAX_BULLET_CHARS = 400;
 const WIRING = '(Docs Describe Behavior, Not Wiring)';
 
 // The lines of a draft for coentrify whose state reads Filed: its issue's link has taken its place.
@@ -314,6 +316,13 @@ for (const page of pages) {
     const opener = line.match(PRONOUN_OPENER);
     if (opener) {
       problems.push(`${page}:${number}: a sentence or an item opens with "${opener[1]}". Name the thing it stands for (Prose Style, References)`);
+    }
+    const item = line.match(LIST_ITEM);
+    if (item) {
+      const proseLength = item[2].replace(LINK, '$1').trim().length;
+      if (proseLength > MAX_BULLET_CHARS) {
+        problems.push(`${page}:${number}: a list item holds ${proseLength} characters of prose, past the ${MAX_BULLET_CHARS}-character cap. Split it into separate items or a short paragraph under a heading (Docs Are Hierarchical, Explicit And Short, Writing)`);
+      }
     }
     if (!knowledge) {
       continue;

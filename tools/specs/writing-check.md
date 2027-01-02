@@ -36,6 +36,10 @@ The base script of a check that holds the shape of what an agent writes in the d
 - A blank line, a heading or a line of text ends a list, and a deeper item opens a list of its own.
 - The check reads only the lists a commit adds a line to. Two items with the same label pass.
 
+## Long List Items
+
+- The check refuses an added list item (`-`, `*`, or `1.`) whose prose length, after stripping markdown link addresses, exceeds 400 characters, pointing to [Docs Are Hierarchical, Explicit And Short](../../standards/docs/docs-are-hierarchical-explicit-and-short.md#writing). Records and archive pages stay out.
+
 ## Totals
 
 - The check warns about a number on an added line that is also the count of a table's rows on the same page, or of its rows that share a cell, on any page of the docs ([A Page Holds No Total Of Its Own Rows](../../standards/docs/a-page-holds-no-total-of-its-own-rows.md)).
@@ -100,3 +104,4 @@ The base script of a check that holds the shape of what an agent writes in the d
 - With `--worktree` and nothing staged, an added line that opens with "Its" and an untracked page refuse, an older line passes, and the index stays empty.
 - With `--worktree` and a page's path, a page outside the path stays unread.
 - A changed active page past 400 lines or 30 KB warns with its count and size and passes, while a shorter page says nothing.
+- An added list item over 400 prose characters refuses with its page, line and count, while a bullet under 400 prose characters with long link URLs passes, and records and archive pages stay exempt.
