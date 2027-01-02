@@ -4,7 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.13
 
-- [0.13.0](0.13.0.md) - the work toward 0.13.0
+- [0.13.0](0.13.0.md) - plan ticket spans, single-process agent hooks, monthly lesson rotation, doc size and bullet caps, played-tree pass carries, unit-module hash caching and thought-walk prior-knowledge cards
 
 ## Earlier
 

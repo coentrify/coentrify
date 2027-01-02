@@ -36,6 +36,8 @@ Scores say that a player is lost, and never what it missed. Every walk and every
 - A finding is a judgment for the project, never a failure: the walk proposes, and the design decides.
 - Distraction is good or bad by the game's idea: an exploration game invites it, and a dropped main quest may ask for a goal that stands out more on the HUD.
 - A finding goes through refinement like any other new work, so its answer fits the product: a missing need may be met by a label, by a thing in the world, by an introduction, or kept missing by design.
+- Before a playtester stumble becomes a ticket, two questions filter it: would a player who finished the Prior-Knowledge Card know it (if yes, log it for the tutorial gap-check instead of filing a permanent UI band-aid), and does fixing it cross a pinned Design Boundary (if yes, drop it unless the director asks).
+- Explicit director rejections stay pinned in a short Design Boundaries section of the project's laws or design doc so they are never re-proposed from daily logs.
 - A feeling is held against what the game means to make its player feel, and against the persona: twenty attackers may frighten by design in a fighting game, and overwhelm in a game about calm.
 - A part of the design the player never used is no finding: the walk judges the questions the player had and where they led.
 

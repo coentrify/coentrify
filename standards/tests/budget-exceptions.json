@@ -2,5 +2,13 @@
   "tests-craft-terms.md": {
     "long": true,
     "reason": "the established terms of every craft the tests standards cover, a term a line, a list that never splits well"
+  },
+  "the-thought-walk-signals.md": {
+    "long": true,
+    "reason": "the whole signal-to-ticket flow of a thought walk in one part page: closing questions, need before fix, tally and refinement filter"
+  },
+  "the-thought-walk-the-screen.md": {
+    "long": true,
+    "reason": "the whole screen walk procedure in one part page: turns, brief with prior-knowledge card, report and reading"
   }
 }

@@ -20,6 +20,7 @@ Checks prove the parts, and all of them can be green while a newcomer stands los
 - The player reads no file, no page and no code, and is told nothing of the project.
 - A long product is walked in phases, and each player starts with the memory of the ones before ([The Thought Walk: In Phases](the-thought-walk-in-phases.md)).
 - The brief holds the acts, the keys any product of the kind uses, and the goal in the product's own words, such as "do what the list on the screen asks". No person, place or step is named.
+- When a playable build skips a deferred tutorial or prologue, the brief includes a short Prior-Knowledge Card stating only what the tutorial teaches once, with no "Left Out" list (naming what is omitted primes the player to hunt for it). The same card serves later as the gap-check checklist when the tutorial is built.
 - A player stuck at one thing for five turns says so, and is told only to go on.
 
 ## The Report
