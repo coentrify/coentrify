@@ -26,6 +26,7 @@ Builders working at once wait on slow checks that start the whole product, such 
 - A break the pick left out teaches the pick that pair ([A Miss Teaches The Pick](test-design-a-miss-teaches-the-pick.md)).
 - A builder runs the pick, the same list a landing runs, never every check that might touch the change.
 - A new or changed pick is run over the last few dozen landings, read from git, before it is accepted. The report says how many landings picked everything, which file made them, and how long the pick took.
+- A picker audit flags any non-hub source file whose static reach spikes past the project's cap, so the shared helper is split or moved to the short fixed list before it slows down every landing.
 - A registry test fails on a check the pick cannot name, so no check falls outside the picking.
 - The pick judges what changed inside a file before it follows the file's references ([Test Design: Picking Inside A File](test-design-picking-inside-a-file.md)), and a list by its entries ([Test Design: Picking Inside A List](test-design-picking-inside-a-list.md)).
 

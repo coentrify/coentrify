@@ -11,6 +11,7 @@ A run that starts with its longest check ends soonest when everything passes. Wh
 - The order is read off the time each check took last on this machine, never off its level. A unit check can take longer than a whole-product one, and would hold up everything behind it.
 - A check is quick up to ten seconds, or the figure the testing doc states. One with no time yet counts as long.
 - The quick ones play first, side by side. The long ones start once every quick one passed, the longest first, as many at once as the machine holds.
+- A runner that compiles or plays several deterministic unit modules runs them in parallel and caches each module's pass in the shared git folder by the hash of its inputs (build flags, source and test bytes), so untouched modules skip recompiling and replaying.
 
 ## A Check That Reads Another's Output
 
