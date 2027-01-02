@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, s
 import { freemem, homedir, totalmem } from 'node:os';
 import { basename, join } from 'node:path';
 import { isEntryPoint } from './docs-checks.mjs';
+import { hookInput } from './as-hook.mjs';
 import { Exit } from './exit.mjs';
 import { programWords, simpleCommands } from './shell-words.mjs';
 
@@ -168,7 +169,7 @@ export function heavyCommands(command, { heavy, whole }) {
 }
 
 function hook() {
-  const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
+  const payload = JSON.parse(hookInput() || '{}');
   const [found] = heavyCommands(payload.tool_input?.command ?? '', settings());
   if (found) {
     console.error(

@@ -42,6 +42,7 @@ The checks, the append scripts and the Claude Code hooks of the default tracking
 - [Healing Append](specs/healing-append.md) - one entry in the healing log, in a fixed shape
 - [Commit Gate](specs/commit-gate.md) - refuses a commit, a tag or a push that does not hang on its check, a commit that follows a `git add` in the same command, a `git stash`, autostash included, a commit that skips its hooks or stands in a script, a switch in another agent's folder, and an issue at the source created behind a search nobody has read
 - [Hook Scripts Check](specs/hook-scripts-check.md) - names the scripts a git hook calls that the branch lacks, and the rebase that brings them, where worktrees share one set of hooks
+- [Run Hooks](specs/run-hooks.md) - runs several Claude Code hooks for one event inside one Node process, reading standard input once and stopping on the first refusal
 - [Wait Gate](specs/wait-gate.md) - refuses a wait that never ends: a loop that polls a process by pattern, with `pgrep -f` or `ps | grep`, or waits on a file with no cap
 - [Room](specs/room.md) - starts a heavy command only while the computer has room for it, ends it with its caller, lists what plays, and refuses a heavy command started another way
 - [Clean Run](specs/clean-run.md) - runs a suite in a temporary folder of its own, removes the folder as the run ends, names what was left in it, and removes what a killed run left

@@ -14,12 +14,13 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { hookInput } from './as-hook.mjs';
 import { Exit } from './exit.mjs';
 
 const DEFAULT_TRUNK = 'main';
 const AUTOMATIC = 'automatic';
 
-const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
+const payload = JSON.parse(hookInput() || '{}');
 const folder = typeof payload.cwd === 'string' && existsSync(payload.cwd) ? payload.cwd : process.cwd();
 
 function git(...args) {

@@ -13,6 +13,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, posix, relative, sep } from 'node:path';
 import { TICKET_PREFIXES, isEntryPoint, stagedChanges, stagedText } from './docs-checks.mjs';
+import { hookInput } from './as-hook.mjs';
 import { Exit } from './exit.mjs';
 
 const PROJECT_FILE = 'coentrify.json';
@@ -138,7 +139,7 @@ function line(path) {
 function hook() {
   let payload;
   try {
-    payload = JSON.parse(readFileSync(0, 'utf8'));
+    payload = JSON.parse(hookInput());
   } catch {
     return;
   }

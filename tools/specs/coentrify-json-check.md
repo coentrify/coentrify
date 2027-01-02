@@ -5,7 +5,7 @@ The base script of the check that keeps a project's `coentrify.json` true, and i
 ## The Base Script
 
 - `tools/scripts/coentrify-json-check.mjs` in the installed package is the check. A project's pre-commit hook runs `node node_modules/coentrify/src/tools/scripts/coentrify-json-check.mjs --staged`, so an update brings every change to the check. Without `--staged`, the check reads the file on disk and holds only its values.
-- With `--staged`, the check runs on a commit that stages a file it reads: `coentrify.json`, `package.json`, `package-lock.json` or a file under the standards. Any other commit ends the check at once.
+- With `--staged`, the check runs on a commit that stages a file it reads: `coentrify.json`, `.claude/settings.json`, `package.json`, `package-lock.json` or a file under the standards. Any other commit ends the check at once.
 - A project that needs a check of its own marks `coentrify-json-check` as `customized` under `checks` in `coentrify.json` and runs its own script. An update then reports each change to the base script.
 - The cases under The Check run against the base script in coentrify's own tests.
 
@@ -23,6 +23,7 @@ The base script of the check that keeps a project's `coentrify.json` true, and i
 - The check fails on a `tags` that is no table, on a tag that is not lowercase letters, digits and hyphens, and on a tag whose pages are no list or not on disk.
 - The check fails on a `room` that is no table, holds a key other than `heavy` and `whole`, or holds anything but a list of commands under one.
 - The check fails on a library under `libraries` without a `source`, or with a `filing` other than `automatic` or `review`.
+- The check fails when `.claude/settings.json` wraps a hook command in `npm run`, `pnpm run` or `yarn run`, naming the event and pointing to direct `node` or [Run Hooks](run-hooks.md) ([Thin Wrappers In CI And Hooks](../../standards/scripts/thin-wrappers-in-ci-and-hooks.md)).
 - As a pre-commit step the check also refuses a commit that changes a tracked standard by hand. The commit passes once the state is `customized`, or when the commit changes the version, as an update does.
 - A commit that adopts a standard passes the same way: the staged file lists a standard that the last commit's does not, a module's `source` key aside, since an adoption brings the links to it back in the tracked standards.
 - A commit that changes a tracked standard also passes when the staged file matches its source in the installed coentrify, apart from the links the unlink script removes. So a customized standard set back to its source may turn tracked in any commit.
@@ -45,3 +46,4 @@ The base script of the check that keeps a project's `coentrify.json` true, and i
 - A commit that adopts a standard and edits tracked standards passes.
 - A commit that changes `coentrify.json` without adopting a standard, and edits a tracked standard, refuses.
 - A commit that turns a customized standard tracked passes when its file matches the installed source apart from the removed links, and refuses while a line of the project's own stays in the file.
+- A `.claude/settings.json` whose hook calls `npm run --silent hooks:commit-gate` fails, and one that calls `node node_modules/coentrify/src/tools/scripts/run-hooks.mjs commit-gate.mjs` passes.

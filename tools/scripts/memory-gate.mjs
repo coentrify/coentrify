@@ -9,6 +9,7 @@
 // Every other call passes silently.
 import { readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
+import { hookInput } from './as-hook.mjs';
 import { Exit } from './exit.mjs';
 
 const SOURCE = 'node_modules/coentrify/src/standards/behavior/general-working-rules.md';
@@ -24,7 +25,7 @@ export function writesMemory(input) {
 }
 
 if (isEntryPoint(import.meta.url)) {
-  const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
+  const payload = JSON.parse(hookInput() || '{}');
   if (writesMemory(payload.tool_input)) {
     console.error(
       `Refused: the harness's memory folder reaches no other agent or session, and the director can neither read nor veto it (General Working Rules, The Repository Holds The Project's Knowledge, ${SOURCE}). ` +

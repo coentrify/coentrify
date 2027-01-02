@@ -193,3 +193,14 @@ test("a known record and one of the project's own on disk pass, and an unknown o
   assert.equal(run().status, 1);
   assert.match(run().output, /The known ones are log, .*quality/);
 });
+
+test('a .claude/settings.json hook wrapped in npm run refuses, and direct node or run-hooks passes', () => {
+  const settings = (command) => JSON.stringify({ hooks: { PreToolUse: [{ matcher: 'Bash', hooks: [{ type: 'command', command }] }] } });
+  setUp();
+  project.stage({ '.claude/settings.json': settings('npm run --silent hooks:commit-gate') });
+  const refused = run(true);
+  assert.equal(refused.status, 1);
+  assert.match(refused.output, /PreToolUse.*run-hooks\.mjs/);
+  project.stage({ '.claude/settings.json': settings('node node_modules/coentrify/src/tools/scripts/run-hooks.mjs commit-gate.mjs wait-gate.mjs') });
+  assert.equal(run(true).status, 0, run(true).output);
+});

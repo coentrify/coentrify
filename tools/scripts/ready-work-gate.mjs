@@ -31,6 +31,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { agentAt, isBuilder, newNameIn, numbersGiven, roleOf, wasTold } from './agents.mjs';
 import { isEntryPoint, isOnTickets } from './docs-checks.mjs';
 import { ticketIds } from './agent-field-reminder.mjs';
+import { hookInput } from './as-hook.mjs';
 import { Exit } from './exit.mjs';
 import { isFlow, landsFirst, namedIn, treeOf } from './flow.mjs';
 import { buildersAtWork, isNow, lineOf, list, placesOf, workOf } from './next-work.mjs';
@@ -232,7 +233,7 @@ function refuseStart(call, given, tree, folder, config) {
 }
 
 function hook(config) {
-  const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
+  const payload = JSON.parse(hookInput() || '{}');
   const folder = `${config.folders?.docs ?? 'docs'}/development`;
   const call = callOf(payload, folder);
   if (call === undefined) {

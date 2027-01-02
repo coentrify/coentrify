@@ -12,6 +12,7 @@
 // nothing. A reminder, never a refusal: it always exits 0, and a call the harness refused runs no
 // PostToolUse hook.
 import { existsSync, readFileSync } from 'node:fs';
+import { hookInput } from './as-hook.mjs';
 import { PARENT_PREFIXES, TICKET_PREFIXES, isEntryPoint } from './docs-checks.mjs';
 
 const TICKETS = 'tickets';
@@ -48,7 +49,7 @@ export function reminder(input) {
 if (isEntryPoint(import.meta.url)) {
   const config = existsSync('coentrify.json') ? JSON.parse(readFileSync('coentrify.json', 'utf8')) : {};
   if (config.workflow === TICKETS) {
-    const hook = JSON.parse(readFileSync(0, 'utf8') || '{}');
+    const hook = JSON.parse(hookInput() || '{}');
     const line = reminder(hook.tool_input ?? {});
     if (line !== undefined) {
       console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: line } }));

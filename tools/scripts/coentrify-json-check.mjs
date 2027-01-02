@@ -24,6 +24,8 @@ import { Exit } from './exit.mjs';
 
 const NAME = 'coentrify.json';
 const FILE = 'coentrify.json';
+const CLAUDE_SETTINGS = '.claude/settings.json';
+const HOOK_WRAPPER = /\b(?:npm|pnpm|yarn)\s+(?:run|run-script)\b/;
 const STAGED_FLAG = '--staged';
 const STATES = ['tracked', 'customized'];
 const TRACKED = 'tracked';
@@ -250,8 +252,38 @@ function stagedProblems(config) {
   return problems;
 }
 
+// Checks .claude/settings.json for hook commands wrapped in npm/pnpm/yarn run, which add CLI startup overhead on every
+// tool call and turn end (Thin Wrappers In CI And Hooks).
+function claudeSettingsProblems(staged) {
+  const stagedSettings = staged && spawnSync('git', ['cat-file', '-e', `:${CLAUDE_SETTINGS}`]).status === 0;
+  if (!stagedSettings && !existsSync(CLAUDE_SETTINGS)) {
+    return [];
+  }
+  const text = stagedSettings ? git(['show', `:${CLAUDE_SETTINGS}`]) : readFileSync(CLAUDE_SETTINGS, 'utf8');
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return [];
+  }
+  const problems = [];
+  for (const [event, groups] of Object.entries(data?.hooks ?? {})) {
+    for (const group of Array.isArray(groups) ? groups : []) {
+      for (const entry of Array.isArray(group?.hooks) ? group.hooks : []) {
+        const command = entry?.command;
+        if (typeof command === 'string' && HOOK_WRAPPER.test(command)) {
+          problems.push(
+            `${CLAUDE_SETTINGS} wraps a ${event} hook in a package runner ("${command}"). Call \`node <script>\` directly, or batch hooks through \`node node_modules/coentrify/src/tools/scripts/run-hooks.mjs\` (Thin Wrappers In CI And Hooks)`,
+          );
+        }
+      }
+    }
+  }
+  return problems;
+}
+
 const staged = process.argv.includes(STAGED_FLAG);
-const READS = [FILE, 'package.json', 'package-lock.json'];
+const READS = [FILE, CLAUDE_SETTINGS, 'package.json', 'package-lock.json'];
 const standardsRoot = `${project().standards}/`;
 if (staged && !stagedPaths().some((path) => READS.includes(path) || path.startsWith(standardsRoot))) {
   throw new Exit(0);
@@ -261,4 +293,4 @@ if (!inIndex && !existsSync(FILE)) {
   finish(NAME, [`there is no ${FILE} at the root of the project. Write it as the onboarding does ${READ_IT}`]);
 }
 const config = parse(inIndex ? git(['show', `:${FILE}`]) : readFileSync(FILE, 'utf8'), FILE);
-finish(NAME, [...validate(config), ...(staged ? stagedProblems(config) : [])]);
+finish(NAME, [...validate(config), ...claudeSettingsProblems(staged), ...(staged ? stagedProblems(config) : [])]);

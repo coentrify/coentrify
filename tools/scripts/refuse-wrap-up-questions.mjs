@@ -9,6 +9,7 @@
 // the closing message. Every other call passes silently, the recap alone included.
 import { readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
+import { hookInput } from './as-hook.mjs';
 import { Exit } from './exit.mjs';
 
 // The wrap-up call as each app names it: Claude Code's, and the desktop app's Code tab's.
@@ -24,7 +25,7 @@ export function asks(input) {
 }
 
 if (isEntryPoint(import.meta.url)) {
-  const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
+  const payload = JSON.parse(hookInput() || '{}');
   if (asks(payload.tool_input)) {
     console.error(
       `Refused: the wrap-up carries a question or answer buttons, and the director answers in free text (Free Text Replies, No Buttons, ${SOURCE}). Send the recap alone, with no ask and no actions, then ask in prose in the closing message, or take the call on judgment where it has no conflict.`,

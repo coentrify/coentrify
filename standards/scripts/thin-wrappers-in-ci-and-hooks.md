@@ -1,10 +1,10 @@
 # Thin Wrappers In CI And Hooks
 
-Git hooks and CI workflow steps are thin dispatchers: each is a one-line `npm run <name>` call and nothing else. The real sequence of commands lives in `package.json`.
+Git hooks and CI workflow steps are thin dispatchers: each is a one-line `npm run <name>` call and nothing else. Agent harness hooks call Node directly or batch through one Node process instead of `npm run`.
 
 ## Why
 
-Every behavior is found in `package.json`, and runs the same from CI, a hook or by hand.
+Git hooks and CI run once per commit or build, so naming every sequence in `package.json` keeps human and automated runs identical. Agent harness hooks fire on every tool call and turn end, where `npm run` adds hundreds of milliseconds of CLI startup per hook and extra indirection in `package.json`.
 
 ## How To Apply
 
@@ -18,8 +18,8 @@ Every behavior is found in `package.json`, and runs the same from CI, a hook or 
 
   `ci:<name>` calls a task as well (e.g. `"ci:lint": "npm run lint:affected"`, where `"lint:affected": "nx affected --target=lint --base=origin/main"`).
 - A CI run on main itself takes the last commit that passed as its base, or lints everything, since `origin/main` is then the commit under test and nothing counts as affected.
-- Editing an existing hook or CI step: move any inline commands into a matching npm script first.
-- Wrap even a one-line command, for consistency.
+- Editing an existing git hook or CI step: move any inline commands into a matching npm script first, even for a one-line command.
+- Agent harness hooks (such as `.claude/settings.json`) call `node <script>` directly, or batch hooks for one event through [Run Hooks](../../tools/specs/run-hooks.md) (`node node_modules/coentrify/src/tools/scripts/run-hooks.mjs <hook1> <hook2> ...`), never `npm run`. A project script shared with CI stays one file that both `package.json` and the harness hook call. The Coentrify JSON Check refuses `npm run` wrappers in `.claude/settings.json`.
 
 ## Related
 

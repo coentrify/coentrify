@@ -10,6 +10,7 @@
 // summary, passes. The refusal names the wiki's localhost address, with the --port of start:wiki where it has
 // one. A refusal exits 2 with its reason, which Claude Code hands back to the agent.
 import { existsSync, readFileSync } from 'node:fs';
+import { hookInput } from './as-hook.mjs';
 import { isEntryPoint } from './docs-checks.mjs';
 
 const PORT_FLAG = /--port[= ](\d+)/;
@@ -54,7 +55,7 @@ function readJson(path) {
 }
 
 if (isEntryPoint(import.meta.url)) {
-  const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
+  const payload = JSON.parse(hookInput() || '{}');
   const domain = readJson('coentrify.json').wikiDomain;
   const port = readJson('package.json').scripts?.['start:wiki']?.match(PORT_FLAG)?.[1];
   const found = refusals(payload.tool_input ?? {}, domain, port);

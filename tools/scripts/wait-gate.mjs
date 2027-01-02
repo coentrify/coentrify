@@ -17,6 +17,7 @@
 // Claude Code hands back to the agent.
 import { readFileSync } from 'node:fs';
 import { isEntryPoint } from './docs-checks.mjs';
+import { hookInput } from './as-hook.mjs';
 import { Exit } from './exit.mjs';
 
 const CAPPED_WAIT = "`timeout 600 sh -c 'until [ -s run.log ]; do sleep 5; done'`";
@@ -158,7 +159,7 @@ export function refusals(whole) {
 }
 
 if (isEntryPoint(import.meta.url)) {
-  const payload = JSON.parse(readFileSync(0, 'utf8') || '{}');
+  const payload = JSON.parse(hookInput() || '{}');
   const found = refusals(payload.tool_input?.command ?? '');
   if (found.length > 0) {
     console.error(found.join('\n'));

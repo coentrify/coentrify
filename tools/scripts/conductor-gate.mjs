@@ -12,6 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, sep } from 'node:path';
 import { isEntryPoint, isOnTickets } from './docs-checks.mjs';
+import { hookInput } from './as-hook.mjs';
 import { Exit } from './exit.mjs';
 
 const CONFIG = 'coentrify.json';
@@ -59,7 +60,7 @@ export function productFile({ tool_input: input, cwd = process.cwd(), agent_id: 
 }
 
 if (isEntryPoint(import.meta.url)) {
-  const file = productFile(JSON.parse(readFileSync(0, 'utf8') || '{}'));
+  const file = productFile(JSON.parse(hookInput() || '{}'));
   if (file !== undefined) {
     console.error(
       `Refused: ${file} is the product's, and the main session builds nothing (The Conductor, ${SOURCE}). ` +
