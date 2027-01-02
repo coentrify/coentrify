@@ -22,6 +22,12 @@ A record typed by hand holds the fields it had that day. A field added later bre
 - A case about the id itself, such as its length or that two differ, is the only one that names its shape.
 - A cheap trial: the function that gives the ids gives others in a scratch copy, and only the cases about the id fail.
 
+## Saving
+
+- A test of saving gathers the state from the product itself, so a new part is in it on the day it is added. A refused part is named.
+- Every source that gives the saved state a part picks that test, read from the code and held by a case.
+- Two faults prove the test: a real part taken off the list, and a made-up part the list never heard of.
+
 ## Example
 
 A test of an overdue invoice makes the invoice the way the shop does, then sets its due date. The test never types the whole invoice.

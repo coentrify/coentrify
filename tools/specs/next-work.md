@@ -27,7 +27,7 @@ The base script that prints the work that waits for a builder in the order it is
 
 ## The Plan
 
-- The plan is `plan.md` in the development docs ([The Plan Page](../../standards/behavior/the-plan-page.md)). The parts are the numbered lines under What Goes Now, each a name up to its colon and the ids it needs: tickets, stories, epics, or an ask on the flow.
+- The plan is `plan.md` in the development docs ([The Plan Page](../../standards/behavior/the-plan-page.md)). The parts are the numbered lines under What Goes Now, each a name up to its colon and the ids it needs: tickets, stories, epics, or an ask on the flow. Two ids of one prefix joined by `to`, linked or bare, such as `[FEAT-10](/tickets/FEAT-10) to [FEAT-20](/tickets/FEAT-20)`, name every id from the first to the last. Two prefixes, or an end below its start, are no span.
 - A ticket belongs to the first part that names it, its story, its epic or an ask above it. What it waits on, and what its story waits on, belongs to the same part.
 - With parts written, a ticket that belongs to none is out of the line. The script says how many with their go stand outside the plan and names none, since a name in a list of work reads as an offer. A last part that reads "The rest of the line" puts such tickets back, after every other part.
 - Each place in line shows its part, such as `for: Paying works from start to finish`.
@@ -74,6 +74,7 @@ The base script that prints the work that waits for a builder in the order it is
 - Three tickets come in the order of their go, the newest last.
 - A `now` with its entry comes first, then high, no priority and low. A bare `now` changes nothing and is named.
 - Without a plan, a begun story and a high priority come first. With two parts, the line holds the work of the first and then of the second alone, a story by its epic too, after a red trunk, and counts what is outside. With "The rest of the line" as a third part, the others follow.
+- With a part that names `[FEAT-10](/tickets/FEAT-10) to [FEAT-12](/tickets/FEAT-12)`, the line names FEAT-10, FEAT-11 and FEAT-12 in order, the gate lets FEAT-11 start and refuses FEAT-9 and FEAT-13, and two prefixes or an end below its start name only their two ends.
 - A ticket of low priority that a part's ticket waits on stands with it, and so does a story its story waits on.
 - Parts with no log entry change nothing and are named, and an older list under the same file name changes nothing.
 - With one of three open tickets ready and two places free, the two others are named to make ready. With two ready, none is. With every part done, the script asks for the next ones.

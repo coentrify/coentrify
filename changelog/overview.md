@@ -4,6 +4,7 @@ What changed in each version of coentrify. A version's page opens with its summa
 
 ## 0.12
 
+- [0.12.39](0.12.39.md) - the work toward 0.12.39
 - [0.12.38](0.12.38.md) - a panel that tunes a feel during play, a test that makes up its own inputs, a limit for the waits of a product, and a trial for a rule that may change nothing
 - [0.12.37](0.12.37.md) - peaks and rests, a closing space and a comeback in a game, a minute of any input at any moment before a release, and a list of what the pages mark as not built and the plan leaves out
 - [0.12.36](0.12.36.md) - the open points of the last user test are listed before users play again

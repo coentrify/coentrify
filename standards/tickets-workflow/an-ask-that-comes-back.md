@@ -9,6 +9,8 @@ Most of what is said twice was filed right the first time, and its ticket still 
 ## Taking It In
 
 - Before a ticket is filed, the thing the message names is searched among the tickets that wait, that are at work and that are done ([Work Workflow: Intake](work-workflow.md#intake)).
+- The new words are read beside the whole waiting ticket before the entry joins its Source. A ticket whose title or criteria no longer fit both messages is written anew in the same turn.
+- A second complaint about a thing whose ticket still waits is a reason to doubt the first reading.
 - A ticket that has not landed gets the new log entry under its Source, and any new word in the section it belongs to.
 - A ticket that has landed stays as it is ([Work Tracking: The Archive](work-tracking.md#the-archive)). A new ticket names it in its `rework` field, and starts from the question why the first one did not settle it ([Feedback Starts A Dive](../behavior/feedback-starts-a-dive.md)).
 - Whether two messages mean the same thing is a judgment. Where they may differ, the ticket says in what.

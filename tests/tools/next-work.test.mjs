@@ -461,3 +461,15 @@ test('no line names work outside the plan, and the free places say so where noth
   assert.doesNotMatch(`${free()}${next()}`, /FEAT-[13]/);
   assert.match(next(), /Nothing of the plan is ready/);
 });
+
+test('a span of one prefix in the plan names every ticket from its first end to its last', () => {
+  setUp({ 'FEAT-9': {}, 'FEAT-10': {}, 'FEAT-11': {}, 'FEAT-12': {}, 'FEAT-13': {}, 'BUG-12': {} });
+  project.commit(plan(['The loop: [FEAT-10](/tickets/FEAT-10) to [FEAT-12](/tickets/FEAT-12)']));
+  assert.deepEqual(order(), ['FEAT-10', 'FEAT-11', 'FEAT-12']);
+  assert.equal(launch('Build FEAT-11.').status, 0);
+  assert.equal(launch('Build FEAT-9.').status, 2);
+  assert.equal(launch('Build FEAT-13.').status, 2);
+  project.commit(plan(['The loop: [FEAT-12](/tickets/FEAT-12) to [FEAT-10](/tickets/FEAT-10), [FEAT-10](/tickets/FEAT-10) to [BUG-12](/tickets/BUG-12)']));
+  assert.deepEqual(order(), ['BUG-12', 'FEAT-10', 'FEAT-12']);
+  assert.equal(launch('Build FEAT-11.').status, 2);
+});

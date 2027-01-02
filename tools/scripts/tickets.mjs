@@ -4,8 +4,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { PARENT_PREFIXES, TICKET_PREFIXES, readObjects } from './docs-checks.mjs';
 
 const FRONT = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
-const ID = new RegExp(`^(?:${[...TICKET_PREFIXES, ...PARENT_PREFIXES].join('|')})-\\d+$`);
-const ANY_ID = new RegExp(`\\b(?:${[...TICKET_PREFIXES, ...PARENT_PREFIXES].join('|')})-\\d+\\b`, 'g');
+const PREFIXES = [...TICKET_PREFIXES, ...PARENT_PREFIXES].join('|');
+const ID = new RegExp(`^(?:${PREFIXES})-\\d+$`);
+const ANY_ID = new RegExp(`\\b(?:${PREFIXES})-\\d+\\b`, 'g');
+const SPAN = new RegExp(`(?:\\[(${PREFIXES})-(\\d+)\\]\\([^)]*\\)|\\b(${PREFIXES})-(\\d+)\\b)[ \\t]+to[ \\t]+(?:\\[(${PREFIXES})-(\\d+)\\]\\([^)]*\\)|\\b(${PREFIXES})-(\\d+)\\b)`, 'g');
 const HELD = /^## (?:Question|To Refine)[ \t]*$/m;
 export const PARENT = new RegExp(`^(?:${PARENT_PREFIXES.join('|')})-`);
 const PARENT_ID = `id: *(${PARENT_PREFIXES.join('|')})-[0-9]+`;
@@ -42,8 +44,16 @@ export const lines = (text) => text.split('\n').filter(Boolean);
 // every other hour under its date.
 export const momentOf = (entry = '') => entry.replace(BEFORE_THE_TURN, (_, hour) => `#${24 + Number(hour)}`);
 
-// The ids of tickets, stories and epics a text names, each once.
-export const idsIn = (text) => [...new Set(text.match(ANY_ID) ?? [])];
+// The ids of tickets, stories and epics a text names, each once. Two ids of one prefix joined by "to", linked or bare,
+// name the whole span from the first to the last. Two prefixes, or an end below its start, stay as the two ends alone.
+const expanded = (text) => text.replace(SPAN, (whole, linkA, numA, bareA, bareNumA, linkB, numB, bareB, bareNumB) => {
+  const [prefix, start, other, end] = [linkA ?? bareA, Number(numA ?? bareNumA), linkB ?? bareB, Number(numB ?? bareNumB)];
+  if (prefix !== other || end < start) {
+    return whole;
+  }
+  return Array.from({ length: end - start + 1 }, (_, step) => `${prefix}-${start + step}`).join(' ');
+});
+export const idsIn = (text) => [...new Set(expanded(text).match(ANY_ID) ?? [])];
 
 // What the Depends On of a page names.
 export const dependsOn = (text) => idsIn(text.split(/^## Depends On[ \t]*$/m)[1]?.split(/^## /m)[0] ?? '');

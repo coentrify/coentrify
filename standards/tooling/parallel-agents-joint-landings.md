@@ -12,6 +12,8 @@ Each landing changes the trunk under the other branch, so both play their long r
 - Two branches join, never more, so one red line never holds many finished tickets.
 - One agent holds the joint branch, and the other hands its commits over.
 - Every check the joined changes reach plays once, on the joint branch's head.
+- A step that changes the trunk goes through a command that checks the verdict itself, never through a bare merge after a printed one.
+- A judgment of a merged tree runs in a fresh process, so a stack that adds or removes tests is judged by the merged tree's own lists.
 
 ## The Closing Time
 

@@ -18,6 +18,7 @@ A changed file and the check it breaks often share no reference, and what ties t
 - The mend strikes the files of that landing that had no part in the break.
 - A pass carried across a rebase reads the pairs as the pick does.
 - A pair leaves once the reference graph reaches the check by itself, or once its file or its check is gone.
+- A check that walks over everything of a kind is picked by everything it walks over, read from what the check builds and never from a depth of references.
 - The replay over past landings shows what the pairs cost.
 
 ## The Check
@@ -26,6 +27,7 @@ A changed file and the check it breaks often share no reference, and what ties t
 - A red check the pick had named yields no pair.
 - A pass is not carried across a change to a file paired with its check.
 - A pair whose check the graph reaches is dropped.
+- A check that walks over everything of a kind is picked by a file far from the check's own script.
 
 ## Related
 

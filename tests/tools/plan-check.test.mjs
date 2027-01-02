@@ -119,3 +119,16 @@ test('--not-built refuses a path with no knowledge page, and says so where nothi
   assert.equal(status, 0, output);
   assert.match(output, /No mark for a part not built yet on 1 page/);
 });
+
+test('--not-built counts every id inside a span of one prefix in the plan as planned', () => {
+  const pages = {
+    'CLAUDE.md': IMPORT,
+    [PLAN]: page({ now: `From the director ${LOG}.\n\n1. Paying works: [FEAT-1](/tickets/FEAT-1) to [FEAT-9](/tickets/FEAT-9)` }),
+    'docs/features/checkout.md': '# Checkout\n\n- A receipt (Not Yet Implemented) [Receipt](/tickets/FEAT-5)\n',
+  };
+  const { status, output } = check(pages, { args: ['--not-built'] });
+  assert.equal(status, 0, output);
+  assert.match(output, /and 0 tickets behind it/);
+  project.write(PLAN, page({ now: `From the director ${LOG}.\n\n1. Paying works: [FEAT-9](/tickets/FEAT-9) to [FEAT-1](/tickets/FEAT-1), FEAT-1 to BUG-9` }));
+  assert.match(project.run('plan-check.mjs', '--not-built').output, /- FEAT-5:/);
+});
