@@ -38,7 +38,7 @@ The base script of a check that holds the shape of what an agent writes in the d
 
 ## Long List Items
 
-- The check refuses an added list item (`-`, `*`, or `1.`) whose prose length, after stripping markdown link addresses, exceeds 400 characters, pointing to [Docs Are Hierarchical, Explicit And Short](../../standards/docs/docs-are-hierarchical-explicit-and-short.md#writing). Records and archive pages stay out.
+- The check refuses an added list item (`-`, `*`, or `1.`) whose prose length, after stripping markdown link addresses, exceeds 400 characters, pointing to [Docs Are Hierarchical, Explicit And Short](../../standards/docs/docs-are-hierarchical-explicit-and-short.md#writing). Records, archive and adopted standards stay out.
 
 ## Totals
 
@@ -48,7 +48,7 @@ The base script of a check that holds the shape of what an agent writes in the d
 
 ## Size
 
-- The check warns, and refuses nothing, on a changed active page past 400 lines or 30 KB, naming its line count and size in KB and pointing to [Docs Are Hierarchical, Explicit And Short](../../standards/docs/docs-are-hierarchical-explicit-and-short.md). Records and archive pages stay out.
+- The check warns, and refuses nothing, on a changed active page past 400 lines or 30 KB, naming its line count and size in KB and pointing to [Docs Are Hierarchical, Explicit And Short](../../standards/docs/docs-are-hierarchical-explicit-and-short.md). Records, archive and adopted standards stay out.
 
 ## The Work On A Knowledge Page
 

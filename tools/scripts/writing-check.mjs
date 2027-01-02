@@ -287,8 +287,9 @@ for (const page of pages) {
   const prose = proseLines(text);
   const knowledge = isKnowledgePage(page, docs, standards);
   const raw = text.split('\n');
+  const isStandard = page.startsWith(`${standards}/`);
   const bytes = Buffer.byteLength(text, 'utf8');
-  if (raw.length > MAX_LINES || bytes > MAX_BYTES) {
+  if (!isStandard && (raw.length > MAX_LINES || bytes > MAX_BYTES)) {
     warnings.push(`${page}: holds ${raw.length} lines (${Math.round(bytes / 1024)} KB). Split a long active page into an overview and focused sibling sub-pages so sessions load only what they need (Docs Are Hierarchical, Explicit And Short)`);
   }
   const counts = countsOf(prose);
@@ -318,7 +319,7 @@ for (const page of pages) {
       problems.push(`${page}:${number}: a sentence or an item opens with "${opener[1]}". Name the thing it stands for (Prose Style, References)`);
     }
     const item = line.match(LIST_ITEM);
-    if (item) {
+    if (!isStandard && item) {
       const proseLength = item[2].replace(LINK, '$1').trim().length;
       if (proseLength > MAX_BULLET_CHARS) {
         problems.push(`${page}:${number}: a list item holds ${proseLength} characters of prose, past the ${MAX_BULLET_CHARS}-character cap. Split it into separate items or a short paragraph under a heading (Docs Are Hierarchical, Explicit And Short, Writing)`);

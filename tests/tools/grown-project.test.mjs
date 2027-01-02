@@ -47,6 +47,7 @@ const RUNS = {
   'reload-core-rules': [],
   'steam-store-pack-check': [],
   'ticket-id-check': [undefined, MESSAGE],
+  'run-hooks': [bash('npm test'), 'commit-gate.mjs', 'wait-gate.mjs'],
   'trunk-guard': [undefined, 'post-checkout', 'HEAD', 'HEAD', '1'],
   'update-watch': [{}],
   'wait-gate': [bash('npm test')],
